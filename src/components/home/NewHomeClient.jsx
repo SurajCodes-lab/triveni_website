@@ -213,7 +213,7 @@ function PopularRoutes() {
 const SERVICES = [
   {
     title: 'Outstation Cabs',
-    desc: 'One-way & round-trip to 500+ cities',
+    desc: 'One-way & round-trip to 50+ cities',
     price: 'From ₹11/km',
     icon: Car,
     href: '/outstation-cabs',

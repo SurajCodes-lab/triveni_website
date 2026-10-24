@@ -528,7 +528,6 @@ export default function ToursWithGuideHub() {
 
 function TrustMarquee() {
   const items = [
-    'Featured in Lonely Planet',
     '10,000+ travellers served',
     'Ministry of Tourism · Licensed',
     'GST Registered',

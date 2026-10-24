@@ -140,7 +140,7 @@ function TrustSeal({ tone = 'dark' }) {
       </div>
       <div className="min-w-0">
         <p className={`text-[0.65rem] font-black uppercase tracking-[0.22em] ${isDark ? 'text-amber-400' : 'text-amber-600'}`}>Triveni TrustSeal</p>
-        <p className={`text-xs font-semibold ${isDark ? 'text-white/70' : 'text-slate-600'}`}>4.9★ · 10,000+ trips · Since 2018</p>
+        <p className={`text-xs font-semibold ${isDark ? 'text-white/70' : 'text-slate-600'}`}>4.9★ · 10,000+ trips · Since 2015</p>
       </div>
     </div>
   );
@@ -547,10 +547,10 @@ export default function RouteClientContent({
               <Users className="w-4 h-4 text-blue-500" /> 10,000+ Trips
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <Shield className="w-4 h-4 text-green-500" /> Since 2018
+              <Shield className="w-4 h-4 text-green-500" /> Since 2015
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <MapPin className="w-4 h-4 text-red-500" /> 500+ Cities
+              <MapPin className="w-4 h-4 text-red-500" /> 50+ Cities
             </span>
           </div>
         </div>

@@ -1061,7 +1061,7 @@ export const travelBlogPosts = [
           <h3>Skip the Planning - Book Ready-Made Tour</h3>
           <p>Our <a href="/same-day-agra-tour-from-delhi" class="font-bold text-blue-600">Same Day Agra Tour</a> includes hotel pickup, AC car, driver, and flexible timing.</p>
           <a href="/same-day-agra-tour-from-delhi" class="cta-button">Book Same Day Agra Tour - ₹3,500 →</a>
-          <p class="text-sm">⭐ 4.9 Rating | 2000+ Happy Customers</p>
+          <p class="text-sm">⭐ 4.9 Rating | 10,000+ Happy Customers</p>
         </div>
       </div>
 
@@ -1400,7 +1400,7 @@ export const travelBlogPosts = [
         </div>
 
         <div class="benefit-box">
-          <h4>⭐ 2000+ Happy Customers</h4>
+          <h4>⭐ 10,000+ Happy Customers</h4>
           <p>4.9-star rating. Read our reviews and see why tourists love our tours!</p>
         </div>
 
@@ -1545,7 +1545,7 @@ export const travelBlogPosts = [
       <p>We respond within minutes! 💬</p>
 
       <div class="social-proof">
-        <p class="text-center text-lg font-bold">Join 2000+ Happy Travelers!</p>
+        <p class="text-center text-lg font-bold">Join 10,000+ Happy Travelers!</p>
         <p class="text-center">⭐⭐⭐⭐⭐ 4.9/5 Rating</p>
         <p class="text-center">"Best Taj Mahal tour! Driver was punctual, car was clean, and the guide was amazing. Highly recommend!" - Sarah, USA</p>
       </div>

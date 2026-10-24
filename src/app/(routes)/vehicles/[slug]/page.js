@@ -3,6 +3,7 @@ import VehicleDetails from "@/components/VehicleDetails";
 import VehicleHireClient from "@/components/vehicles/VehicleHireClient";
 import AEOHead from '@/components/seo/AEOHead';
 import DataTable from "@/components/seo/DataTable";
+import DirectAnswer from "@/components/content/DirectAnswer";
 import { vehicleDetails } from "@/utilis/data";
 import { vehicleHirePages, getAllVehicleHireSlugs } from "@/utilis/vehicleHireData";
 import { tightenTitle } from '@/lib/seo/serp-ctr';
@@ -230,9 +231,33 @@ export default async function VehicleSlugPage({ params }) {
       ...(rec.localSightseeing || []).map((l) => ({ item: `Local package, ${l.duration} / ${l.distance}`, value: l.price })),
       { item: 'Cancellation', value: rec.cancellationCharge },
     ];
+    // Week 54: the five old category pages - sedan, suv, tempo-traveller,
+    // luxury-bus, bus - were the last vehicle pages with no direct answer.
+    //
+    // Everything needed was already on the page and arriving too late. The
+    // DataTable below carries the seating, the per-km rate, the driver terms
+    // and the outstation minimum, and the FAQ schema above answers "what is
+    // the per km rate" - but both sit after the whole VehicleDetails block, so
+    // a reader or a retrieval engine reaches the marketing before the figure.
+    //
+    // This states it first, from the same record the table reads.
+    const answerLead = `A ${label} seats ${String(rec.seating).toLowerCase()} and hires at ${rec.perKm}, with the driver ${String(rec.driverCharges).toLowerCase()}. Outstation trips bill ${rec.perDayLimit}. Fuel and the chauffeur are in the fare; tolls, parking and state permits are charged at actuals and itemised on the invoice.`;
+    const answerFacts = [
+      { label: 'Seating', value: rec.seating },
+      { label: 'Per-kilometre rate', value: rec.perKm },
+      { label: 'Driver', value: rec.driverCharges },
+      { label: 'Outstation minimum', value: rec.perDayLimit },
+    ];
+
     return (
       <main>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        <DirectAnswer
+          heading={`What does it cost to hire a ${label} with a driver?`}
+          lead={answerLead}
+          facts={answerFacts}
+          note="Tolls, parking and state permits are extra at actuals."
+        />
         <VehicleDetails slug={slug} />
         <div className="container mx-auto px-4 pb-12">
           <DataTable

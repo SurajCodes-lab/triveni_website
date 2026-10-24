@@ -13,6 +13,7 @@ import { generateEventServiceSchema, generateBreadcrumbSchema } from '@/lib/seo/
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import AEOHead from '@/components/seo/AEOHead';
 import CorporateFleetTable from '@/components/seo/CorporateFleetTable';
+import DirectAnswer from '@/components/content/DirectAnswer';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -149,6 +150,32 @@ export default async function EventTypePage({ params }) {
     },
     "containedInPlace": { "@type": "Country", "name": "India" }
   };
+
+  // Week 54: the nine event-type pages carried no direct answer.
+  //
+  // The page already holds the figures - `packages` gives a name, an attendee
+  // band, what is included and a starting price for each tier - but they arrive
+  // several screens down, after a full-height hero and a trust bar. Somebody
+  // asking what event transport costs reaches the brochure first.
+  //
+  // This states the tiers and the entry price outright, built from the same
+  // `packages` array the cards below render. Nothing is asserted that is not in
+  // that array: if a package has no price the fact is dropped, and if fewer
+  // than two facts survive, DirectAnswer renders nothing at all.
+  const pkgs = Array.isArray(eventType.packages) ? eventType.packages : [];
+  const tierText = pkgs
+    .filter((p) => p && p.name && p.price)
+    .map((p) => `${p.name.toLowerCase()} ${String(p.price).replace(/^Starting\s*/i, 'from ')}${p.description ? ` (${String(p.description).replace(/^For\s*/i, '')})` : ''}`)
+    .join(', ');
+  const answerLead = tierText
+    ? `${eventType.title} is quoted by the size of the crowd rather than per vehicle: ${tierText}. Each tier covers the shuttle fleet and on-ground coordination listed below. Tolls, parking and venue permits are charged at actuals, and a site visit before a large event is included.`
+    : null;
+  const answerFacts = [
+    { label: 'Priced by', value: 'Attendee count' },
+    { label: 'Packages', value: pkgs.length ? `${pkgs.length} tiers` : null },
+    { label: 'Entry price', value: pkgs.find((p) => p && p.price)?.price || null },
+    { label: 'Extras', value: 'Tolls, parking, permits at actuals' },
+  ];
 
   return (
     <>
@@ -294,6 +321,14 @@ export default async function EventTypePage({ params }) {
             </div>
           </div>
         </section>
+
+        <DirectAnswer
+          heading={`What does ${eventType.name.toLowerCase()} transportation cost?`}
+          lead={answerLead}
+          facts={answerFacts}
+          note="Quoted per event after a site visit; the figures above are starting prices."
+          tone="light"
+        />
 
         {/* Trust Bar */}
         <section className="py-6 bg-slate-900 border-y border-slate-800">

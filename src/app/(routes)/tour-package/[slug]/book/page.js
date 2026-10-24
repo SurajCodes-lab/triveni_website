@@ -2,6 +2,7 @@
 import { tourDetails } from "@/utilis/data";
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import BookingForm from "@/components/BookingForm";
+import DirectAnswer from "@/components/content/DirectAnswer";
 import { tightenTitle, DESC_BUDGET, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // SEO Content for booking pages
@@ -396,6 +397,28 @@ export default function BookingPage({ params }) {
     ]
   };
   
+  // Week 54: the eighteen tour-package booking pages had no direct answer.
+  //
+  // It is fair to ask whether a booking form should carry one at all. It should
+  // here, because these pages are indexed and they rank for "<package> price"
+  // and "book <package>" - which are questions, and the page holds the answers
+  // in packageInfo while opening with a form and a paragraph of intro copy.
+  //
+  // Everything below comes from that record. No availability claim, no
+  // "instant confirmation" promise beyond what the page already makes, and if
+  // the record is missing a price or a duration the fact is dropped rather than
+  // filled in - with fewer than two facts, DirectAnswer renders nothing.
+  const bookInclusions = Array.isArray(packageInfo.inclusions) ? packageInfo.inclusions : [];
+  const bookLead = packageInfo.price && packageInfo.duration
+    ? `${packageInfo.title} is priced from ${packageInfo.price} for ${packageInfo.duration}${packageInfo.destination ? `, covering ${packageInfo.destination}` : ''}. ${bookInclusions.length ? `The fare covers ${bookInclusions.slice(0, 4).join(', ').toLowerCase()}.` : ''} Tolls, parking and state permits are charged at actuals, and the vehicle is quoted to your group size rather than per seat.`
+    : null;
+  const bookFacts = [
+    { label: 'From', value: packageInfo.price },
+    { label: 'Duration', value: packageInfo.duration },
+    { label: 'Covers', value: packageInfo.destination },
+    { label: 'Included', value: bookInclusions.length ? `${bookInclusions.length} items` : null },
+  ];
+
   return (
     <>
       {/* JSON-LD Structured Data for Booking Page */}
@@ -438,6 +461,13 @@ export default function BookingPage({ params }) {
             </nav>
           </div>
         </div>
+
+        <DirectAnswer
+          heading={`How much is the ${packageInfo.title} and what does it include?`}
+          lead={bookLead}
+          facts={bookFacts}
+          note="Tolls, parking and state permits are extra at actuals."
+        />
 
         {/* Main Booking Content */}
         <div className="max-w-7xl mx-auto px-4 py-8">

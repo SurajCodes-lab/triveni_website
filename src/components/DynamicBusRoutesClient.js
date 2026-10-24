@@ -647,7 +647,7 @@ export default function DynamicBusRoutesClient({ data }) {
               <Shield className="h-4 w-4 text-green-500" /> Since 2015
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <MapPin className="h-4 w-4 text-red-500" /> 500+ Cities
+              <MapPin className="h-4 w-4 text-red-500" /> 50+ Cities
             </span>
           </div>
 

@@ -667,10 +667,10 @@ export default function CityServiceClient({
               <Users className="w-4 h-4 text-blue-500" /> 10,000+ Trips
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <Shield className="w-4 h-4 text-green-500" /> Since 2018
+              <Shield className="w-4 h-4 text-green-500" /> Since 2015
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <MapPin className="w-4 h-4 text-red-500" /> 500+ Cities
+              <MapPin className="w-4 h-4 text-red-500" /> 50+ Cities
             </span>
           </div>
         </div>

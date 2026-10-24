@@ -810,10 +810,10 @@ export default function CityWeddingPageClient({ city, citySlug, relatedRoutes = 
                 <Users className="w-4 h-4 text-amber-600" /> 10,000+ Happy Couples
               </span>
               <span className="flex items-center gap-1.5 font-medium">
-                <Shield className="w-4 h-4 text-amber-600" /> Since 2018
+                <Shield className="w-4 h-4 text-amber-600" /> Since 2015
               </span>
               <span className="flex items-center gap-1.5 font-medium">
-                <MapPin className="w-4 h-4 text-amber-600" /> 500+ Cities
+                <MapPin className="w-4 h-4 text-amber-600" /> 50+ Cities
               </span>
             </div>
           </div>
