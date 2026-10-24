@@ -5,6 +5,7 @@
 
 import { GUIDE_LANGUAGES, TOUR_VEHICLES } from './toursWithGuideData';
 import { groupDigits } from '@/utilis/pricing';
+import { getLanguage } from '@/utilis/tourGuide/languages';
 
 // ==================== PICKUP POINTS ====================
 const PICKUP_POINTS = {
@@ -102,6 +103,40 @@ export function getGuideCredentials(language = 'English') {
     dailyFee: lang.dailyFee,
     feeNote: 'Day rate is fixed at booking — no surcharge after confirmation.',
     proofOfLicense: 'Photo of guide ID + license is shared on WhatsApp at confirmation.',
+
+    // Week 55: the fields above are identical on all 80 pages in this family —
+    // same authority, same licence type, same experience line, same four
+    // skills. Only the language name and the day rate varied, which is why the
+    // family measured 4.0% unique against its closest sibling, the worst on the
+    // site.
+    //
+    // src/utilis/tourGuide/languages.js already held what actually differs
+    // between one guide language and the next, for all ten of them, and nothing
+    // referenced it. The `register` line is the valuable one: it names what that
+    // language's commentary has to solve rather than asserting fluency. A guide
+    // working in Japanese at the Taj is not doing the same job as one working in
+    // Spanish there, and that is a real thing to tell a reader choosing between
+    // them.
+    //
+    // Each is passed through only if the language record carries it, so a
+    // language without one renders without it.
+    ...(() => {
+      // Both files key on the same ten lowercase names; the thin record carries
+      // only a display name, so it is lowercased to match.
+      const rich = getLanguage(String(lang.name || '').toLowerCase());
+      if (!rich) return {};
+      return {
+        script: rich.script,
+        nativeRendering: rich.nativeName || lang.nativeName,
+        adjective: rich.adjective,
+        markets: rich.markets,
+        travellerNote: rich.travellerNote,
+        register: rich.register,
+        pronunciation: rich.pronunciation,
+        noticeNote: rich.noticeNote,
+      };
+    })(),
+
     extraSkills: [
       'Mughal & Rajput history specialisation',
       'Conversational fluency, not just reading-level',

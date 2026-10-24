@@ -522,6 +522,51 @@ export default function ToursWithGuideClient({
               <CredRow label="Proof" value={guideCred.proofOfLicense} />
             </ul>
 
+            {/* Week 55: what differs between one guide language and the next.
+                The rows above are the same on all 80 pages in this family; these
+                come from the per-language record and are the reason one of these
+                pages is not interchangeable with another. */}
+            {(guideCred.register || guideCred.travellerNote || guideCred.pronunciation) && (
+              <div className="mt-6 pt-5 border-t border-emerald-300/20">
+                <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-emerald-300/80 mb-3">
+                  Working in {guideCred.spokenLanguage || 'this language'}
+                </p>
+
+                {guideCred.register && (
+                  <p className="text-sm leading-relaxed text-emerald-50/90">{guideCred.register}</p>
+                )}
+
+                {guideCred.travellerNote && (
+                  <p className="mt-3 text-sm leading-relaxed text-emerald-100/70">{guideCred.travellerNote}</p>
+                )}
+
+                {guideCred.pronunciation && (
+                  <p className="mt-3 text-sm leading-relaxed text-emerald-100/70">{guideCred.pronunciation}</p>
+                )}
+
+                <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {guideCred.markets && (
+                    <div>
+                      <dt className="text-[10px] font-bold tracking-[0.2em] uppercase text-emerald-300/70">Travellers from</dt>
+                      <dd className="mt-1 text-sm text-emerald-50/90">{guideCred.markets}</dd>
+                    </div>
+                  )}
+                  {guideCred.noticeNote && (
+                    <div>
+                      <dt className="text-[10px] font-bold tracking-[0.2em] uppercase text-emerald-300/70">Notice needed</dt>
+                      <dd className="mt-1 text-sm text-emerald-50/90">{guideCred.noticeNote}</dd>
+                    </div>
+                  )}
+                  {guideCred.script && (
+                    <div>
+                      <dt className="text-[10px] font-bold tracking-[0.2em] uppercase text-emerald-300/70">Script</dt>
+                      <dd className="mt-1 text-sm text-emerald-50/90">{guideCred.script}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            )}
+
             <div className="mt-6 pt-5 border-t border-emerald-300/20">
               <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-emerald-300/80 mb-3">Specialisations</p>
               <div className="flex flex-wrap gap-2">
