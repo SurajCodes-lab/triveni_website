@@ -14,6 +14,13 @@ import {
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
 import { phoneNumber } from '@/utilis/contact';
 import Link from 'next/link';
+// Week 54: the name and the strapline were taken with `tour.title.split('–')`
+// in nine places in this file, which splits on the bare en dash. One of the
+// thirteen titles uses that character unspaced inside the name, so the <h1>
+// rendered "Mathura" over "Vrindavan" and dropped "Barsana Tour" entirely.
+// These two split on the SPACED dash. directAnswers imports nothing but
+// indefiniteArticle, so it is safe in the client bundle.
+import { tourShortName, tourStrapline } from '@/utilis/directAnswers';
 
 // SEO Components
 import { FAQSection } from '@/components/seo/FAQSection';
@@ -47,7 +54,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
     <div className="min-h-screen bg-white overflow-hidden">
       <SetStickyCta
         price={tour.pricing?.starting || ''}
-        label={tour.title.split('–')[0].trim()}
+        label={tourShortName(tour.title)}
         whatsappText={stickyWhatsappText}
       />
       {/* HERO SECTION */}
@@ -86,7 +93,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
               </li>
               <ChevronRight className="w-4 h-4 text-white/50" />
               <li className="text-orange-300 font-medium truncate max-w-[150px] md:max-w-none">
-                {tour.title.split('–')[0].trim()}
+                {tourShortName(tour.title)}
               </li>
             </ol>
           </nav>
@@ -112,13 +119,16 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mb-4 md:mb-6"
           >
+            {/* Both halves had to change together. Fixing only the name would
+                print the full "Mathura–Vrindavan–Barsana Tour" over
+                "Vrindavan" - a word the line above has already shown. */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black mb-3 md:mb-4 leading-tight tracking-tight drop-shadow-2xl px-2">
               <span className="block text-white drop-shadow-lg">
-                {tour.title.split('–')[0].trim()}
+                {tourShortName(tour.title)}
               </span>
-              {tour.title.split('–')[1] && (
+              {tourStrapline(tour.title) && (
                 <span className="block bg-gradient-to-r from-orange-300 via-amber-300 to-yellow-300 bg-clip-text text-transparent drop-shadow-2xl text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-2">
-                  {tour.title.split('–')[1].trim()}
+                  {tourStrapline(tour.title)}
                 </span>
               )}
             </h1>
@@ -205,7 +215,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
 
           {/* Quick Enquiry Form */}
           <div className="mt-8 flex justify-center">
-            <QuickEnquiryForm fromCity="Delhi" toCity={tour.title.split('–')[0].trim()} pageType="route" />
+            <QuickEnquiryForm fromCity="Delhi" toCity={tourShortName(tour.title)} pageType="route" />
           </div>
         </div>
 
@@ -564,13 +574,13 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
       {/* SEO: FAQ Section */}
       <FAQSection
         faqs={generateTourFAQs({
-          tourName: tour.title.split('–')[0].trim(),
+          tourName: tourShortName(tour.title),
           city: tour.destinations?.[0] || 'India',
           duration: tour.duration,
           price: tour.pricing?.starting || 'Contact for pricing',
           highlights: tour.highlights?.slice(0, 3).map(h => h.text) || []
         })}
-        title={`FAQs About ${tour.title.split('–')[0].trim()}`}
+        title={`FAQs About ${tourShortName(tour.title)}`}
         subtitle="Get answers to common questions about this pilgrimage tour"
         variant="cards"
       />
@@ -596,7 +606,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                 <span className="font-semibold text-sm md:text-base">Begin Your Spiritual Journey</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 bg-clip-text text-transparent px-4">
-                Book {tour.title.split('–')[0].trim()} Today
+                Book {tourShortName(tour.title)} Today
               </h2>
               <p className="text-base md:text-lg lg:text-xl text-gray-700 mb-6 md:mb-10 leading-relaxed max-w-3xl mx-auto px-4">
                 Experience divine blessings with comfort and safety. Professional drivers, clean vehicles, and 24/7 support throughout your pilgrimage.

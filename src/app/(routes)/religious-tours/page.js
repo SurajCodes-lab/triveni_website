@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { religiousTours } from '@/utilis/religiousTourData';
+import { tourShortName } from '@/utilis/directAnswers';
 // Centralized icon imports for better bundle optimization
 import { Calendar, MapPin, Star, ChevronRight, Phone, Shield, Clock, Users, Heart } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
@@ -271,7 +272,7 @@ export default function ReligiousToursPage() {
                       <div className="absolute bottom-0 left-0 right-0 p-5">
                         <div className="text-orange-300 text-sm font-medium mb-1">{tour.subtitle}</div>
                         <h3 className="text-xl font-bold text-white leading-tight">
-                          {tour.title.split('–')[0].trim()}
+                          {tourShortName(tour.title)}
                         </h3>
                       </div>
                     </div>

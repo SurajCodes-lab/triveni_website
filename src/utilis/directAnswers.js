@@ -572,19 +572,51 @@ function splitSeason(bestTime) {
   };
 }
 
-/** The short name of a tour, with the strapline dropped.
+/**
+ * A pilgrimage tour's name and its strapline, split correctly.
  *
- *  These records put the strapline after a SPACED en dash - "Char Dham Yatra -
- *  The Ultimate Himalayan Pilgrimage" - but one title uses the same character
- *  UNSPACED inside the name itself: "Mathura-Vrindavan-Barsana Tour - The
- *  Divine Land of Lord Krishna". Splitting on the bare character, which is what
- *  the page and its metadata both do, leaves "Mathura", and the first draft of
- *  this deriver duly produced "Can the Mathura be done in 1 day from Delhi?".
- *  Splitting on the spaced dash keeps the real name intact. */
-function tourShortName(title) {
+ * These records put the strapline after a SPACED en dash - "Char Dham Yatra –
+ * The Ultimate Himalayan Pilgrimage" - but one title uses the same character
+ * UNSPACED inside the name itself:
+ *
+ *   "Mathura–Vrindavan–Barsana Tour – The Divine Land of Lord Krishna"
+ *
+ * Splitting on the bare character leaves "Mathura", and the first draft of
+ * deriveReligiousTourAnswer duly produced "Can the Mathura be done in 1 day
+ * from Delhi?". Splitting on the SPACED dash keeps the real name intact.
+ *
+ * EXPORTED, AND WHY (Week 54)
+ * ---------------------------
+ * `tour.title.split('–')[0]` was the site's own idiom in twelve places across
+ * this family - generateMetadata, the itinerary table, the index card, the
+ * breadcrumb, the sticky CTA, the enquiry form, the FAQ generator and heading,
+ * the closing CTA, and both halves of the <h1> - so every one of them mangled
+ * the same record. The page served `<title>Mathura Package | ₹4,500` and an
+ * <h1> reading "Mathura / Vrindavan" with "Barsana Tour" dropped entirely,
+ * while the JSON-LD used `tour.title` whole and stated the name correctly. The
+ * structured data and the visible page disagreed about what the page was
+ * called.
+ *
+ * Both halves are exported because fixing only the name is worse than fixing
+ * neither: the <h1> would then render the full name over "Vrindavan", which
+ * repeats a word it has already shown.
+ *
+ * This module imports nothing but `indefiniteArticle`, so it is safe to import
+ * into the client component as well as the server page.
+ */
+const SPACED_DASH = /\s+[–—-]\s+/;
+
+export function tourShortName(title) {
   const s = String(title || '').trim();
-  const parts = s.split(/\s+[–—-]\s+/);
-  return (parts[0] || s).trim();
+  return (s.split(SPACED_DASH)[0] || s).trim();
+}
+
+/** The strapline after the name, or null when the title carries none. */
+export function tourStrapline(title) {
+  const s = String(title || '').trim();
+  const at = s.search(SPACED_DASH);
+  if (at < 0) return null;
+  return s.slice(at).replace(SPACED_DASH, '').trim() || null;
 }
 
 // ---------------------------------------------------------------------------

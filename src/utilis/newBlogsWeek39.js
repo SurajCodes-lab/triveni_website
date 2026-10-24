@@ -28,7 +28,7 @@ const newBlogsWeek39 = [
       text: "Book Delhi to Manali Cab",
       link: "/one-way-cab/delhi-to-manali"
     },
-    content: `<p class="blog-lead">The <strong>Delhi to Manali road trip</strong> covers roughly 535 km and takes 12-14 hours of driving via Chandigarh, Bilaspur and Mandi. The fastest route is NH-44 to Chandigarh, then NH-3 (Kiratpur-Manali highway) through Bilaspur, Sundernagar, Mandi and the Aut tunnel. Most travellers leave Delhi late evening to reach Manali by next morning, or drive through the day with stops. Book a <a href="/one-way-cab/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">Delhi to Manali one-way cab</a> if you are heading further into Himachal, or a <a href="/one-way-cab/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">round-trip cab</a> for a return holiday.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">The <strong>Delhi to Manali road trip</strong> covers roughly 535 km and takes 12-14 hours of driving via Chandigarh, Bilaspur and Mandi. The fastest route is NH-44 to Chandigarh, then NH-3 (Kiratpur-Manali highway) through Bilaspur, Sundernagar, Mandi and the Aut tunnel. Most travellers leave Delhi late evening to reach Manali by next morning, or drive through the day with stops. Book a <a href="/one-way-cab/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">Delhi to Manali one-way cab</a> if you are heading further into Himachal, or a <a href="/one-way-cab/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">round-trip cab</a> for a return holiday.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Delhi to Manali Route at a Glance</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -124,7 +124,7 @@ const newBlogsWeek39 = [
       text: "Plan Char Dham Yatra",
       link: "/chardham-yatra"
     },
-    content: `<p class="blog-lead">A full <strong>Char Dham Yatra</strong> - Yamunotri, Gangotri, Kedarnath and Badrinath - covers around 1,600 km of mountain driving and takes 10-12 days from Haridwar or Rishikesh. The traditional order is Yamunotri, then Gangotri, then Kedarnath, then Badrinath. Cost depends mainly on vehicle choice and trip length; a family in a car spends less per head than a small group, while a <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller</a> is most economical for 8-14 pilgrims. Explore our <a href="/chardham-yatra" class="text-blue-600 hover:underline font-semibold">Char Dham Yatra package</a> for a fully planned itinerary.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">A full <strong>Char Dham Yatra</strong> - Yamunotri, Gangotri, Kedarnath and Badrinath - covers around 1,600 km of mountain driving and takes 10-12 days from Haridwar or Rishikesh. The traditional order is Yamunotri, then Gangotri, then Kedarnath, then Badrinath. Cost depends mainly on vehicle choice and trip length; a family in a car spends less per head than a small group, while a <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller</a> is most economical for 8-14 pilgrims. Explore our <a href="/chardham-yatra" class="text-blue-600 hover:underline font-semibold">Char Dham Yatra package</a> for a fully planned itinerary.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Char Dham Route & Distances</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -213,7 +213,7 @@ const newBlogsWeek39 = [
       text: "Compare Tempo & Bus Options",
       link: "/tempo-traveller"
     },
-    content: `<p class="blog-lead">For group travel in 2026, book a <strong>Tempo Traveller</strong> when your group is up to 26 people and a <strong>bus</strong> when you are 27 or more. Tempo Travellers (12-26 seats) are more agile on hill roads and city lanes, while buses (27-56 seats) are best for large tour groups, weddings and corporate events on highways. Both are billed per km and, importantly, charged the same for one-way and round-trip. See live options on our <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller page</a> and <a href="/bus-routes" class="text-blue-600 hover:underline font-semibold">bus routes page</a>.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">For group travel in 2026, book a <strong>Tempo Traveller</strong> when your group is up to 26 people and a <strong>bus</strong> when you are 27 or more. Tempo Travellers (12-26 seats) are more agile on hill roads and city lanes, while buses (27-56 seats) are best for large tour groups, weddings and corporate events on highways. Both are billed per km and, importantly, charged the same for one-way and round-trip. See live options on our <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller page</a> and <a href="/bus-routes" class="text-blue-600 hover:underline font-semibold">bus routes page</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Quick Comparison</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -294,7 +294,7 @@ const newBlogsWeek39 = [
       text: "Plan Your Ladakh Trip",
       link: "/leh-ladakh-trip-cost-from-delhi"
     },
-    content: `<p class="blog-lead">The <strong>best time to visit Ladakh is May to September</strong>, when the Srinagar-Leh and Manali-Leh highways are open, and high passes like Khardung La and Chang La are accessible. July and August are the warmest and most reliable for Pangong Lake and Nubra Valley, while September brings clear skies and thinning crowds. Winter (November-March) is only for hardy travellers as most roads close. See our <a href="/leh-ladakh-trip-cost-from-delhi" class="text-blue-600 hover:underline font-semibold">Leh Ladakh trip cost from Delhi</a> guide to plan the budget.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">The <strong>best time to visit Ladakh is May to September</strong>, when the Srinagar-Leh and Manali-Leh highways are open, and high passes like Khardung La and Chang La are accessible. July and August are the warmest and most reliable for Pangong Lake and Nubra Valley, while September brings clear skies and thinning crowds. Winter (November-March) is only for hardy travellers as most roads close. See our <a href="/leh-ladakh-trip-cost-from-delhi" class="text-blue-600 hover:underline font-semibold">Leh Ladakh trip cost from Delhi</a> guide to plan the budget.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Ladakh Season Overview</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -377,7 +377,7 @@ const newBlogsWeek39 = [
       text: "Book Delhi to Jaipur Cab",
       link: "/delhi-to-jaipur"
     },
-    content: `<p class="blog-lead">A <strong>Delhi to Jaipur day trip</strong> is entirely doable: the distance is about 280 km and the drive takes roughly 5 hours each way on NH-48 (the Delhi-Jaipur Expressway). Leave Delhi by 5-6 AM, spend 6-7 hours sightseeing in Jaipur, and return by night. For a relaxed pace, a one-night stay is better, but a well-planned same-day visit covers Amber Fort, City Palace and Hawa Mahal. Book a <a href="/delhi-to-jaipur" class="text-blue-600 hover:underline font-semibold">Delhi to Jaipur cab</a> or add a guided <a href="/sightseeing/jaipur" class="text-blue-600 hover:underline font-semibold">Jaipur sightseeing</a> tour.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">A <strong>Delhi to Jaipur day trip</strong> is entirely doable: the distance is about 280 km and the drive takes roughly 5 hours each way on NH-48 (the Delhi-Jaipur Expressway). Leave Delhi by 5-6 AM, spend 6-7 hours sightseeing in Jaipur, and return by night. For a relaxed pace, a one-night stay is better, but a well-planned same-day visit covers Amber Fort, City Palace and Hawa Mahal. Book a <a href="/delhi-to-jaipur" class="text-blue-600 hover:underline font-semibold">Delhi to Jaipur cab</a> or add a guided <a href="/sightseeing/jaipur" class="text-blue-600 hover:underline font-semibold">Jaipur sightseeing</a> tour.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Route & Distance</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -464,7 +464,7 @@ const newBlogsWeek39 = [
       text: "See Monsoon Trip Packages",
       link: "/monsoon-road-trip-packages"
     },
-    content: `<p class="blog-lead">The best <strong>monsoon road trips from Delhi</strong> in 2026 head to rain-shadow deserts and Himalayan valleys that stay dry - Spiti Valley and Ladakh - or to lake cities like Udaipur that look their best in the rains. The trips to avoid are the landslide-prone lower Himalayan hills (parts of Uttarakhand and Himachal on the Manali-Kullu axis) during peak downpours. Choosing the right region keeps you safe and scenic. Browse our <a href="/monsoon-road-trip-packages" class="text-blue-600 hover:underline font-semibold">monsoon road trip packages</a> for curated options.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">The best <strong>monsoon road trips from Delhi</strong> in 2026 head to rain-shadow deserts and Himalayan valleys that stay dry - Spiti Valley and Ladakh - or to lake cities like Udaipur that look their best in the rains. The trips to avoid are the landslide-prone lower Himalayan hills (parts of Uttarakhand and Himachal on the Manali-Kullu axis) during peak downpours. Choosing the right region keeps you safe and scenic. Browse our <a href="/monsoon-road-trip-packages" class="text-blue-600 hover:underline font-semibold">monsoon road trip packages</a> for curated options.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Where to Go in Monsoon</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -539,7 +539,7 @@ const newBlogsWeek39 = [
       text: "Book Delhi to Katra Cab",
       link: "/one-way-cab/delhi-to-katra"
     },
-    content: `<p class="blog-lead">To reach <strong>Vaishno Devi from Delhi</strong>, drive about 600 km to Katra (10-11 hours) via the Jammu highway; Katra is the base town for the shrine. From Katra, the darshan involves a ~12 km trek (or pony, palki, battery car or helicopter) up to the Bhawan at ~5,200 ft. Many pilgrims combine the trip with Amritsar. Book a <a href="/one-way-cab/delhi-to-katra" class="text-blue-600 hover:underline font-semibold">Delhi to Katra cab</a> or explore flexible <a href="/outstation-cabs" class="text-blue-600 hover:underline font-semibold">outstation cabs</a>.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">To reach <strong>Vaishno Devi from Delhi</strong>, drive about 600 km to Katra (10-11 hours) via the Jammu highway; Katra is the base town for the shrine. From Katra, the darshan involves a ~12 km trek (or pony, palki, battery car or helicopter) up to the Bhawan at ~5,200 ft. Many pilgrims combine the trip with Amritsar. Book a <a href="/one-way-cab/delhi-to-katra" class="text-blue-600 hover:underline font-semibold">Delhi to Katra cab</a> or explore flexible <a href="/outstation-cabs" class="text-blue-600 hover:underline font-semibold">outstation cabs</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">How to Reach Katra</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -624,7 +624,7 @@ const newBlogsWeek39 = [
       text: "Explore Sightseeing Tours",
       link: "/sightseeing"
     },
-    content: `<p class="blog-lead">The classic <strong>Golden Triangle tour</strong> connects Delhi, Agra and Jaipur in a loop of roughly 720 km, usually done over 4-6 days. The standard order is Delhi to Agra (230 km) for the Taj Mahal and Agra Fort, Agra to Jaipur (240 km) via Fatehpur Sikri, then Jaipur to Delhi (280 km). It is India's most popular first-timer circuit because it packs Mughal and Rajput heritage into one comfortable road trip. Browse our <a href="/sightseeing" class="text-blue-600 hover:underline font-semibold">sightseeing tours</a> or start with an <a href="/agra-day-trip-from-delhi" class="text-blue-600 hover:underline font-semibold">Agra day trip from Delhi</a>.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">The classic <strong>Golden Triangle tour</strong> connects Delhi, Agra and Jaipur in a loop of roughly 720 km, usually done over 4-6 days. The standard order is Delhi to Agra (230 km) for the Taj Mahal and Agra Fort, Agra to Jaipur (240 km) via Fatehpur Sikri, then Jaipur to Delhi (280 km). It is India's most popular first-timer circuit because it packs Mughal and Rajput heritage into one comfortable road trip. Browse our <a href="/sightseeing" class="text-blue-600 hover:underline font-semibold">sightseeing tours</a> or start with an <a href="/agra-day-trip-from-delhi" class="text-blue-600 hover:underline font-semibold">Agra day trip from Delhi</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">The Loop at a Glance</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -708,7 +708,7 @@ const newBlogsWeek39 = [
       text: "Book Spiti August Trip",
       link: "/spiti-valley-august-trip"
     },
-    content: `<p class="blog-lead"><strong>Spiti Valley in August</strong> works because it sits in the rain shadow of the greater Himalayas - a cold high-altitude desert that stays largely dry even as the monsoon drenches the rest of North India. August offers open passes, comfortable daytime temperatures and green barley fields in villages like Langza and Kibber. The catch is the approach: enter carefully via Shimla-Kinnaur and exit via Manali (or the reverse) with buffer days. See our <a href="/spiti-valley-august-trip" class="text-blue-600 hover:underline font-semibold">Spiti Valley August trip</a> for a monsoon-timed itinerary.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer"><strong>Spiti Valley in August</strong> works because it sits in the rain shadow of the greater Himalayas - a cold high-altitude desert that stays largely dry even as the monsoon drenches the rest of North India. August offers open passes, comfortable daytime temperatures and green barley fields in villages like Langza and Kibber. The catch is the approach: enter carefully via Shimla-Kinnaur and exit via Manali (or the reverse) with buffer days. See our <a href="/spiti-valley-august-trip" class="text-blue-600 hover:underline font-semibold">Spiti Valley August trip</a> for a monsoon-timed itinerary.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Why August is Special</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -789,7 +789,7 @@ const newBlogsWeek39 = [
       text: "Compare One-Way & Round Trip",
       link: "/one-way-cab"
     },
-    content: `<p class="blog-lead">A <strong>one-way cab is cheaper when you are not returning</strong> by the same route or same day (you pay only for the distance you travel, plus a return-empty allowance), while a <strong>round-trip cab</strong> is better value when you come back within a day or two, because the driver waits and the vehicle is not booked twice. The exception: for Tempo Travellers and buses, one-way and round-trip cost the same, since the large vehicle must return to base regardless. Compare on our <a href="/one-way-cab" class="text-blue-600 hover:underline font-semibold">one-way cab</a> and <a href="/round-trip" class="text-blue-600 hover:underline font-semibold">round-trip cab</a> pages.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">A <strong>one-way cab is cheaper when you are not returning</strong> by the same route or same day (you pay only for the distance you travel, plus a return-empty allowance), while a <strong>round-trip cab</strong> is better value when you come back within a day or two, because the driver waits and the vehicle is not booked twice. The exception: for Tempo Travellers and buses, one-way and round-trip cost the same, since the large vehicle must return to base regardless. Compare on our <a href="/one-way-cab" class="text-blue-600 hover:underline font-semibold">one-way cab</a> and <a href="/round-trip" class="text-blue-600 hover:underline font-semibold">round-trip cab</a> pages.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Quick Decision Table</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -870,7 +870,7 @@ const newBlogsWeek39 = [
       text: "Book Delhi to Rishikesh Cab",
       link: "/delhi-to-rishikesh"
     },
-    content: `<p class="blog-lead">Delhi to <strong>Haridwar is about 220 km and Rishikesh about 240 km</strong>, a 5-6 hour drive on NH-334/NH-7 via Meerut and Roorkee. Together they make the ideal weekend getaway from Delhi - Haridwar for the Ganga Aarti at Har Ki Pauri and Rishikesh for temples, yoga and river rafting. You can cover both in two days. Book a <a href="/delhi-to-rishikesh" class="text-blue-600 hover:underline font-semibold">Delhi to Rishikesh cab</a> or a <a href="/one-way-cab/delhi-to-haridwar" class="text-blue-600 hover:underline font-semibold">Delhi to Haridwar cab</a>.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">Delhi to <strong>Haridwar is about 220 km and Rishikesh about 240 km</strong>, a 5-6 hour drive on NH-334/NH-7 via Meerut and Roorkee. Together they make the ideal weekend getaway from Delhi - Haridwar for the Ganga Aarti at Har Ki Pauri and Rishikesh for temples, yoga and river rafting. You can cover both in two days. Book a <a href="/delhi-to-rishikesh" class="text-blue-600 hover:underline font-semibold">Delhi to Rishikesh cab</a> or a <a href="/one-way-cab/delhi-to-haridwar" class="text-blue-600 hover:underline font-semibold">Delhi to Haridwar cab</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Route & Distance</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -954,7 +954,7 @@ const newBlogsWeek39 = [
       text: "Plan 7-Day Himachal Tour",
       link: "/7-day-himachal-tour-by-car"
     },
-    content: `<p class="blog-lead">A classic <strong>Delhi to Shimla-Manali Himachal trip</strong> covers roughly 1,150 km round trip over 6-7 days, and the main cost driver is your vehicle. At canonical per-km rates, transport ranges from a budget sedan at Rs 11/km to a spacious Tempo Traveller at Rs 20-28/km, on top of stays and food. The typical loop is Delhi to Shimla (350 km), Shimla to Manali (250 km), then Manali back to Delhi (535 km). Use our <a href="/7-day-himachal-tour-by-car" class="text-blue-600 hover:underline font-semibold">7-day Himachal tour by car</a> for a ready itinerary or a <a href="/delhi-to-shimla" class="text-blue-600 hover:underline font-semibold">Delhi to Shimla cab</a> to start.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">A classic <strong>Delhi to Shimla-Manali Himachal trip</strong> covers roughly 1,150 km round trip over 6-7 days, and the main cost driver is your vehicle. At canonical per-km rates, transport ranges from a budget sedan at Rs 11/km to a spacious Tempo Traveller at Rs 20-28/km, on top of stays and food. The typical loop is Delhi to Shimla (350 km), Shimla to Manali (250 km), then Manali back to Delhi (535 km). Use our <a href="/7-day-himachal-tour-by-car" class="text-blue-600 hover:underline font-semibold">7-day Himachal tour by car</a> for a ready itinerary or a <a href="/delhi-to-shimla" class="text-blue-600 hover:underline font-semibold">Delhi to Shimla cab</a> to start.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Route & Distances</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -1038,7 +1038,7 @@ const newBlogsWeek39 = [
       text: "Book Mathura Vrindavan Cab",
       link: "/one-way-cab/delhi-to-mathura"
     },
-    content: `<p class="blog-lead"><strong>Mathura from Delhi is about 145 km and Vrindavan about 160 km</strong>, a 3 to 3.5 hour drive via the Yamuna Expressway - making the birthplace of Lord Krishna an easy same-day pilgrimage. The twin towns hold the Krishna Janmabhoomi, Banke Bihari, ISKCON and Prem Mandir temples. Note that many temples close midday, so plan around darshan timings. Book a <a href="/one-way-cab/delhi-to-mathura" class="text-blue-600 hover:underline font-semibold">Delhi to Mathura cab</a>, or for the festival rush try our <a href="/janmashtami-mathura-vrindavan-cab" class="text-blue-600 hover:underline font-semibold">Janmashtami Mathura Vrindavan cab</a>.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer"><strong>Mathura from Delhi is about 145 km and Vrindavan about 160 km</strong>, a 3 to 3.5 hour drive via the Yamuna Expressway - making the birthplace of Lord Krishna an easy same-day pilgrimage. The twin towns hold the Krishna Janmabhoomi, Banke Bihari, ISKCON and Prem Mandir temples. Note that many temples close midday, so plan around darshan timings. Book a <a href="/one-way-cab/delhi-to-mathura" class="text-blue-600 hover:underline font-semibold">Delhi to Mathura cab</a>, or for the festival rush try our <a href="/janmashtami-mathura-vrindavan-cab" class="text-blue-600 hover:underline font-semibold">Janmashtami Mathura Vrindavan cab</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Distance & Route</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -1129,7 +1129,7 @@ const newBlogsWeek39 = [
       text: "Book a Tempo Traveller",
       link: "/tempo-traveller"
     },
-    content: `<p class="blog-lead"><strong>Tempo Traveller rent in 2026 ranges from Rs 20 per km for a 12-seater to Rs 28 per km for a 26-seater</strong>, with the 16, 17 and 20-seaters in between. Rates are charged per kilometre with a minimum of 250-300 km per day for outstation trips, and one-way is billed the same as round-trip because the vehicle returns to base. This rate card and inclusions help you budget accurately. Book directly on our <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller page</a>.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer"><strong>Tempo Traveller rent in 2026 ranges from Rs 20 per km for a 12-seater to Rs 28 per km for a 26-seater</strong>, with the 16, 17 and 20-seaters in between. Rates are charged per kilometre with a minimum of 250-300 km per day for outstation trips, and one-way is billed the same as round-trip because the vehicle returns to base. This rate card and inclusions help you budget accurately. Book directly on our <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller page</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">2026 Tempo Traveller Rate Card</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -1210,7 +1210,7 @@ const newBlogsWeek39 = [
       text: "Plan 5-Day Rajasthan Trip",
       link: "/5-day-rajasthan-road-trip-jaipur-udaipur-jodhpur"
     },
-    content: `<p class="blog-lead">A <strong>5-day Rajasthan road trip from Delhi</strong> covering Jaipur, Udaipur and Jodhpur runs about 1,500 km and packs in the state's three most iconic cities - the Pink City, the City of Lakes and the Blue City. The usual flow is Delhi to Jaipur (280 km), Jaipur to Udaipur (395 km), Udaipur to Jodhpur (250 km), then Jodhpur back towards Delhi. It is best done by private cab so you can stop at forts and stepwells along the way. Use our ready <a href="/5-day-rajasthan-road-trip-jaipur-udaipur-jodhpur" class="text-blue-600 hover:underline font-semibold">5-day Rajasthan road trip</a> plan.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer">A <strong>5-day Rajasthan road trip from Delhi</strong> covering Jaipur, Udaipur and Jodhpur runs about 1,500 km and packs in the state's three most iconic cities - the Pink City, the City of Lakes and the Blue City. The usual flow is Delhi to Jaipur (280 km), Jaipur to Udaipur (395 km), Udaipur to Jodhpur (250 km), then Jodhpur back towards Delhi. It is best done by private cab so you can stop at forts and stepwells along the way. Use our ready <a href="/5-day-rajasthan-road-trip-jaipur-udaipur-jodhpur" class="text-blue-600 hover:underline font-semibold">5-day Rajasthan road trip</a> plan.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Route & Distances</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">

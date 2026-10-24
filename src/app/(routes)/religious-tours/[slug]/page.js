@@ -6,7 +6,7 @@ import { tightenTitle } from '@/lib/seo/serp-ctr';
 import DataTable from '@/components/seo/DataTable';
 import ArrivalGuide from '@/components/content/ArrivalGuide';
 import DirectAnswer from '@/components/content/DirectAnswer';
-import { deriveReligiousTourAnswer } from '@/utilis/directAnswers';
+import { deriveReligiousTourAnswer, tourShortName } from '@/utilis/directAnswers';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -31,8 +31,15 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  // Extract tour name for concise titles (under 60 chars per Google guidelines)
-  const tourName = tour.title.split('–')[0].trim();
+  // Extract tour name for concise titles (under 60 chars per Google guidelines).
+  //
+  // Week 54: was `tour.title.split('–')[0]`, which splits on the bare en dash.
+  // One of the thirteen titles uses that character unspaced INSIDE the name -
+  // "Mathura–Vrindavan–Barsana Tour – The Divine Land of Lord Krishna" - so the
+  // bare split returned "Mathura" and this page titled itself "Mathura Package
+  // | ₹4,500 | Book Now" while its own JSON-LD stated the full name.
+  // tourShortName splits on the SPACED dash. The other twelve are unaffected.
+  const tourName = tourShortName(tour.title);
   const startingPrice = tour.pricing?.starting || 'Contact';
 
   // Concise title under 60 characters
@@ -98,7 +105,7 @@ export default async function ReligiousTourPage({ params }) {
   // The itinerary table below used `tour.name` and rendered the literal word
   // "undefined" on all 13 pages. Derive the short name the same way
   // generateMetadata does, so the two stay in step.
-  const tourName = tour.title.split('–')[0].trim();
+  const tourName = tourShortName(tour.title);
 
   // Structured data for SEO
   const structuredData = {
