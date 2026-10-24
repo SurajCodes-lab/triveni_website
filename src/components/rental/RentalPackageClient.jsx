@@ -15,7 +15,10 @@ import { phoneNumber } from '@/utilis/contact';
 import { FAQSection } from '@/components/seo/FAQSection';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 
-const RentalPackageClient = ({ rental, heroImage, fleetImages }) => {
+/* `shortAnswer` is an already-rendered server element, passed in because
+   DirectAnswer is a server component and this is a client one. It defaults to
+   null, so the rental pages that do not pass one are unchanged. */
+const RentalPackageClient = ({ rental, heroImage, fleetImages, shortAnswer = null }) => {
   const [showAllUses, setShowAllUses] = useState(false);
 
   const whatsappMessage = encodeURIComponent(`Hi! I want to book ${rental.title}. Please share availability and pricing details.`);
@@ -140,6 +143,10 @@ const RentalPackageClient = ({ rental, heroImage, fleetImages }) => {
           </div>
         </div>
       </section>
+
+      {/* The short answer, directly after the hero and above the vehicle
+          cards it summarises. */}
+      {shortAnswer}
 
       {/* VEHICLE OPTIONS - Timer/clock style cards */}
       <section className="py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white">

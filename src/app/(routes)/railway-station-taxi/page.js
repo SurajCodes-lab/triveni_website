@@ -7,6 +7,8 @@ import BookingJourney from '@/components/shared/BookingJourney';
 import InclusionBadges from '@/components/shared/InclusionBadges';
 import SectionDivider from '@/components/shared/SectionDivider';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveStationHubAnswer } from '@/utilis/directAnswers';
 
 export const revalidate = 3600;
 
@@ -169,6 +171,17 @@ export default function RailwayStationTaxiHub() {
             </div>
           </div>
         </section>
+
+        {/* The short answer, directly after the hero. Derived from the station
+            records themselves, which is also why the count here and the count
+            in the hero agree: both read getAllStationSlugs(). The page's own
+            metadata still says "27 Stations" and the data holds 33. */}
+        {(() => {
+          const a = deriveStationHubAnswer(Object.values(railwayStations));
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} tone="dark" />
+          ) : null;
+        })()}
 
         {/* Social Proof */}
         <SocialProofStrip theme="dark" />

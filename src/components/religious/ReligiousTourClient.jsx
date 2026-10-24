@@ -25,7 +25,11 @@ import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import SocialProofStrip from '@/components/shared/SocialProofStrip';
 import InclusionBadges from '@/components/shared/InclusionBadges';
 
-const ReligiousTourClient = ({ tour }) => {
+/* `shortAnswer` arrives as an already-rendered element from the server page.
+   It has to come in as a prop rather than be imported here: DirectAnswer is a
+   server component, and this file is a client component. Same arrangement as
+   CityWeddingPageClient and TripCostClient, for the same reason. */
+const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
   const [activeDay, setActiveDay] = useState(null);
 
   const handleBookNowClick = useCallback((serviceName = '') => {
@@ -223,6 +227,14 @@ const ReligiousTourClient = ({ tour }) => {
           </div>
         </motion.div>
       </section>
+
+      {/* The short answer, rendered on the server. It sits here, directly after
+          the hero, because everything above it is the title and the booking
+          furniture and the first PROSE on the page used to be the "About This
+          Sacred Journey" description several screens down. A pilgrim asking how
+          many days the yatra takes, what it costs and whether the season is
+          open now meets all three before anything else. */}
+      {shortAnswer}
 
       <SocialProofStrip theme="dark" />
 

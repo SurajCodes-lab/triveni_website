@@ -5,6 +5,8 @@ import AEOHead from '@/components/seo/AEOHead';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import DataTable from '@/components/seo/DataTable';
 import ArrivalGuide from '@/components/content/ArrivalGuide';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveReligiousTourAnswer } from '@/utilis/directAnswers';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -165,7 +167,19 @@ export default async function ReligiousTourPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <AEOHead pageType="tour" data={{ url: `/religious-tours/${resolvedParams.slug}`, title: tour.title || '' }} />
-      <ReligiousTourClient tour={tour} />
+      {/* Rendered here on the server and passed in, so the block is in the
+          served HTML rather than produced after hydration. The deriver returns
+          null for a record without a duration, a published starting fare and a
+          route, in which case the page keeps the shape it had. */}
+      <ReligiousTourClient
+        tour={tour}
+        shortAnswer={(() => {
+          const a = deriveReligiousTourAnswer(tour);
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} />
+          ) : null;
+        })()}
+      />
 
       {/* These two blocks used to render above ReligiousTourClient, which is
           where the hero and the h1 live. The measured effect was that the page

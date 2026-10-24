@@ -24,6 +24,8 @@
 // wording says so — see deriveTollAnswer, which carries forward the distinction
 // tollCostData already makes for its two reviewed corridors.
 
+import { articleFor } from './indefiniteArticle';
+
 /** Parse "60 km" or 60 into 60. Returns null when there is no usable number. */
 function km(value) {
   if (typeof value === 'number' && Number.isFinite(value)) return value;
@@ -487,5 +489,816 @@ export function deriveTripCostAnswer(t) {
       'Parking, state entry and the driver night allowance are charged at actual and are not in ' +
       'the figure above — we would rather give you a smaller number you can check than a rounder ' +
       'one you cannot. Ask and we will estimate all three for your dates.',
+  };
+}
+
+
+// ---------------------------------------------------------------------------
+// Shared parsing for the records that describe a journey as a chain of places
+// and a season as a sentence. Used by the pilgrimage deriver below.
+// ---------------------------------------------------------------------------
+
+/** "Delhi -> Haridwar -> Yamunotri -> Delhi" into { start, end, waypoints, loops }.
+ *  Duplicates are collapsed, because a loop route names its origin twice and a
+ *  few of these chains repeat a halt on the way back. */
+function parseChain(route) {
+  const points = String(route || '')
+    .split(/\s*(?:→|->)\s*/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (points.length < 2) return null;
+  const start = points[0];
+  const end = points[points.length - 1];
+  const loops = end.toLowerCase() === start.toLowerCase();
+  const waypoints = [...new Set(points.slice(1, loops ? -1 : undefined))];
+  return { start, end, waypoints, loops };
+}
+
+/** A list of names as English prose, capped so a sentence stays readable:
+ *  "Haridwar, Yamunotri and Gangotri", or "A, B, C, D, E and seven more".
+ *
+ *  When an item contains its own "and" the final conjunction is preceded by a
+ *  comma, because "toll and parking and food and beverages" is unreadable and
+ *  "toll and parking, and food and beverages" is not. */
+function prose(list, cap = 5) {
+  const items = (Array.isArray(list) ? list : []).filter(Boolean);
+  if (!items.length) return null;
+  if (items.length === 1) return items[0];
+  const joint = items.some((i) => /\band\b/i.test(String(i))) ? ', and ' : ' and ';
+  if (items.length <= cap) return `${items.slice(0, -1).join(', ')}${joint}${items[items.length - 1]}`;
+  return `${items.slice(0, cap).join(', ')}${joint}${items.length - cap} more`;
+}
+
+/** Small counts spelled out, for the places a sentence would otherwise open
+ *  with a bare digit. Above six the digit reads better than the word. */
+const COUNT_WORD = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+const countWord = (n) => COUNT_WORD[n] || String(n);
+
+/** The season window and its caveat, as separate halves.
+ *
+ *  These fields come in three shapes, and the first version of this split only
+ *  handled one of them. "October to March (Pleasant weather), Janmashtami
+ *  (August/September) for special celebrations" was returned whole as the
+ *  window, which then printed an entire sentence inside a one-line fact cell.
+ *
+ *    "May to October"                              window only
+ *    "June to September (Hemkund Sahib open)"      window + trailing caveat
+ *    "October to March (Pleasant), Holi for ..."   window + mid-string caveat
+ *
+ *  So the window is everything before the first bracket or comma, and the
+ *  caveat is whatever follows, brackets stripped but capitalisation left alone.
+ *  Lowercasing its first letter turned "Hemkund Sahib open season" into
+ *  "hemkund Sahib open season". */
+function splitSeason(bestTime) {
+  const s = String(bestTime || '').replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  const cut = s.search(/[(,]/);
+  if (cut < 0) return { window: s, caveat: null, yearRound: /year.?round/i.test(s) };
+  const window = s.slice(0, cut).trim().replace(/[,;]$/, '');
+  // Both brackets go, not just the closing one. Stripping ")" alone left
+  // "Janmashtami (August/September for special celebrations" - an unclosed
+  // bracket published mid-sentence on two of the thirteen pages.
+  const caveat = s
+    .slice(cut)
+    .replace(/[()]/g, '')
+    .replace(/^[,;\s]+/, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[,;.]$/, '')
+    .trim();
+  return {
+    window: window || s,
+    caveat: caveat || null,
+    yearRound: /year.?round/i.test(window),
+  };
+}
+
+/** The short name of a tour, with the strapline dropped.
+ *
+ *  These records put the strapline after a SPACED en dash - "Char Dham Yatra -
+ *  The Ultimate Himalayan Pilgrimage" - but one title uses the same character
+ *  UNSPACED inside the name itself: "Mathura-Vrindavan-Barsana Tour - The
+ *  Divine Land of Lord Krishna". Splitting on the bare character, which is what
+ *  the page and its metadata both do, leaves "Mathura", and the first draft of
+ *  this deriver duly produced "Can the Mathura be done in 1 day from Delhi?".
+ *  Splitting on the spaced dash keeps the real name intact. */
+function tourShortName(title) {
+  const s = String(title || '').trim();
+  const parts = s.split(/\s+[–—-]\s+/);
+  return (parts[0] || s).trim();
+}
+
+// ---------------------------------------------------------------------------
+// Pilgrimage tour packages  -  /religious-tours/{slug}
+//
+// Thirteen pages, and when the answer gap was measured all thirteen were in it.
+// The reason is visible in the component: ReligiousTourClient opens with a hero
+// (badge, h1, tagline, a three-cell stats strip, two CTAs, a trust row and an
+// enquiry form) and the first prose on the page is the "About This Sacred
+// Journey" description - written to move somebody who has already decided,
+// not to answer the question that brought them.
+//
+// What a pilgrim asks first is settled by the data these records already hold:
+// how many days, what it costs, which towns the road goes through, and whether
+// the season is open. The last of those decides whether the trip is possible at
+// all - Hemkund Sahib, Kedarnath and the Amarnath cave are each shut for most
+// of the year.
+//
+// WHERE THE FIGURES COME FROM
+//   duration, pricing.starting, bestTime   the tour's own record, verbatim
+//   the towns, and how many                parsed from the record's `route`
+//   itinerary days                         itinerary.length
+//
+// WHAT IS DELIBERATELY NOT HERE
+//   * No kilometre figure. These records carry a chain of place names and no
+//     distance. Inventing one for a Himalayan circuit would mislead twice over:
+//     the roads, not the distance, are why the trip takes the days it does.
+//   * No highlights.length. The first draft published it as "Sacred sites", and
+//     it is 4 on all thirteen records - a fact identical on every page in the
+//     family, which is the kind of filler this block exists to replace. Every
+//     fact below varies across the thirteen.
+// ---------------------------------------------------------------------------
+export function deriveReligiousTourAnswer(tour) {
+  if (!tour || !tour.title) return null;
+
+  const name = tourShortName(tour.title);
+  const chain = parseChain(tour.route);
+  const season = splitSeason(tour.bestTime);
+  const price = money(tour.pricing?.starting);
+  const days = (Array.isArray(tour.itinerary) ? tour.itinerary : []).filter((d) => d && d.title);
+  const duration = String(tour.duration || '').trim();
+
+  // Without a duration, a published starting fare and a route there is nothing
+  // specific to put at the top of the page.
+  if (!duration || !price || !chain || !chain.waypoints.length) return null;
+
+  // Is the duration a single figure ("2 Days") or a range ("2 - 3 Days")? Only
+  // a single figure can honestly be asked as a yes/no question; asking "can it
+  // be done in 2 days" and answering "2 - 3 days" argues with itself.
+  const fixed = /^\s*\d+\s*(day|night)/i.test(duration) && !/[–—-]|to\s*\d/.test(duration);
+  const nights = Number((duration.match(/\d+/) || [])[0]) || null;
+
+  const heading = fixed
+    ? `Can the ${name} be done in ${duration.toLowerCase()} from ${chain.start}?`
+    : nights && nights >= 10
+      ? `How many days does the ${name} take by road, and what does it cost?`
+      : `How long is the ${name} from ${chain.start}, and when should you go?`;
+
+  // The towns are the most page-specific thing in the record: Yamunotri,
+  // Gangotri, Kedarnath and Badrinath cannot describe the Golden Temple run,
+  // and the count alone separates a two-stop darshan from a twelve-stop
+  // Jyotirlinga circuit.
+  const townClause = prose(chain.waypoints);
+
+  // The caveat is appended after a full stop and kept verbatim. An earlier
+  // version lowercased its first letter to run it on after a semicolon, which
+  // turned "Hemkund Sahib open season" into "hemkund Sahib open season" - these
+  // notes begin with a proper noun as often as with a verb, so the sentence is
+  // shaped around the data rather than the data edited to fit the sentence.
+  const seasonSentence = !season
+    ? ''
+    : season.yearRound
+      ? `It runs year-round.${season.caveat ? ` ${season.caveat}.` : ''}`
+      : season.caveat
+        ? `Go ${season.window}. ${season.caveat}.`
+        : `The season is ${season.window}.`;
+
+  // "The 12 Jyotirlinga Tour by Car runs ... by road" says it twice. Two of
+  // these thirteen titles already carry the mode.
+  const byRoad = /\bby (car|cab|road)\b/i.test(name) ? '' : ' by road';
+
+  const lead =
+    `The ${name} runs ${duration.toLowerCase()}${byRoad} from ${chain.start}` +
+    (chain.loops ? ' and back' : ` through to ${chain.end}`) +
+    `, from ${price} per vehicle. ` +
+    `The road goes through ${townClause}` +
+    (days.length ? `, and the published itinerary sets out ${plural(days.length, 'day', 'days')}` : '') +
+    '. ' +
+    seasonSentence;
+
+  const facts = [
+    { label: 'Duration', value: duration },
+    { label: 'From, per vehicle', value: price },
+    days.length ? { label: 'Itinerary days', value: String(days.length) } : null,
+    { label: chain.loops ? 'Starts and ends' : 'Starts at', value: chain.start },
+    { label: 'Halts on the route', value: String(chain.waypoints.length) },
+    season ? { label: 'Best time', value: season.window } : null,
+  ].filter(Boolean);
+
+  return {
+    heading,
+    lead,
+    facts,
+    note:
+      'The fare is per vehicle rather than per head, and covers the car, the driver and fuel. ' +
+      'Stays, meals, temple registration where it applies, and pony, palki or helicopter hire are ' +
+      'separate; tolls, parking and state permits are charged at actual.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Rupee ranges, for the records that price a row as "X - Y" rather than as a
+// single figure. Returns the ends as numbers so the extremes of a table can be
+// found; `open` marks "₹10,000+", where the top end is not stated.
+// ---------------------------------------------------------------------------
+function rupeeRange(value) {
+  const s = String(value ?? '');
+  const nums = (s.match(/\d[\d,]*/g) || []).map((n) => Number(n.replace(/,/g, ''))).filter(Number.isFinite);
+  if (!nums.length) return null;
+  return { low: Math.min(...nums), high: Math.max(...nums), open: /\+/.test(s) };
+}
+
+/** The leading number of a seater label: "17 Seater AC Tempo with DJ" -> 17. */
+function seats(label) {
+  const m = String(label || '').match(/(\d+)\s*[- ]?\s*seater/i);
+  return m ? Number(m[1]) : null;
+}
+
+// ---------------------------------------------------------------------------
+// Wedding car models  -  /wedding/cars/{slug}
+//
+// Four pages: Audi, BMW, Mercedes and the vintage collection. Every one of the
+// queries that reaches them carries the word "price" - the Week 52 record lists
+// "audi booking for marriage price", "bmw on rent for marriage price",
+// "mercedes booking for marriage price" - and the page answered it in a table
+// several screens below a dark hero.
+//
+// The block answers the priced question outright, and it is built from the
+// page's own models table so it cannot drift away from the rows beneath it.
+// That drift has already happened once on these pages: the BMW and Audi meta
+// descriptions read "Starting Rs 15,000" while both tables began at ₹12,000.
+//
+// What separates the four is the table itself - the cheapest car, the flagship,
+// the spread between them, how many bodies are offered and which one the record
+// marks for the bride's entry. Those are five different sets of figures, not one
+// sentence with a badge swapped.
+// ---------------------------------------------------------------------------
+export function deriveWeddingCarAnswer(carModel) {
+  if (!carModel || !carModel.name) return null;
+
+  const models = (Array.isArray(carModel.models) ? carModel.models : [])
+    .map((m) => ({ ...m, _r: rupeeRange(m?.pricePerDay) }))
+    .filter((m) => m.name && m._r);
+  if (models.length < 2) return null;
+
+  const byLow = [...models].sort((a, b) => a._r.low - b._r.low);
+  const cheapest = byLow[0];
+  const flagship = [...models].sort((a, b) => b._r.high - a._r.high)[0];
+
+  // The record says what each body is for. The one marked for the bride is the
+  // car the question is usually actually about.
+  const brideCar = models.find((m) => /bride/i.test(m.ideal || '')) || null;
+  const biggest = [...models].sort(
+    (a, b) => (km(b.capacity) || 0) - (km(a.capacity) || 0),
+  )[0];
+
+  const decor = (Array.isArray(carModel.decorationOptions) ? carModel.decorationOptions : [])
+    .map((d) => ({ ...d, _r: rupeeRange(d?.price) }))
+    .filter((d) => d.name && d._r)
+    .sort((a, b) => a._r.low - b._r.low);
+
+  const brand = carModel.brand || carModel.name;
+  const sameCar = flagship.name === cheapest.name;
+  // "A Audi wedding car" on the dry run. articleFor already knows that an
+  // initialism follows the letter's sound, so BMW keeps "a" while Audi takes
+  // "an" - which is why this is the shared helper rather than a vowel test.
+  const art = articleFor(brand);
+
+  const lead =
+    `${art === 'an' ? 'An' : 'A'} ${brand} wedding car is ${money(cheapest._r.low)} a day at the entry point - that is the ` +
+    `${cheapest.name}, ${String(cheapest.type || '').toLowerCase()}, ${cheapest.capacity} - rising to ` +
+    `${money(flagship._r.high)} for the ${flagship.name}. ` +
+    `${plural(models.length, 'body is', 'bodies are')} offered` +
+    (sameCar ? '' : `, and the spread between the two ends is ${money(flagship._r.high - cheapest._r.low)}`) +
+    '. ' +
+    (brideCar
+      ? `The record marks the ${brideCar.name} for the bride's entry at ${brideCar.pricePerDay}. `
+      : '') +
+    (decor.length
+      ? `Decoration is quoted separately, from ${money(decor[0]._r.low)} for ${decor[0].name.toLowerCase()}.`
+      : 'Decoration is quoted separately by the florist.');
+
+  // `models.length` is deliberately not a fact row: it is 4 on all four of
+  // these records, so publishing it would put an identical cell on every page
+  // in the family. It stays in the lead, where it reads as context rather than
+  // as one of the page's distinguishing figures. The day-rate range replaces
+  // it, and that differs on all four.
+  const facts = [
+    { label: 'Entry car, per day', value: `${cheapest.name} - ${cheapest.pricePerDay}` },
+    { label: 'Flagship, per day', value: `${flagship.name} - ${flagship.pricePerDay}` },
+    { label: 'Day-rate range', value: `${money(cheapest._r.low)} - ${money(flagship._r.high)}` },
+    brideCar ? { label: "For the bride's entry", value: brideCar.name } : null,
+    // Only when it is a third car. On the vintage record the largest cabin IS
+    // the entry car, and a row repeating a row above it is noise.
+    biggest && km(biggest.capacity) && biggest.name !== cheapest.name && biggest.name !== flagship.name
+      ? { label: 'Largest cabin', value: `${biggest.name} - ${biggest.capacity}` }
+      : null,
+    decor.length ? { label: 'Decoration from', value: money(decor[0]._r.low) } : null,
+  ].filter(Boolean);
+
+  return {
+    heading: `What does ${art} ${brand} wedding car cost per day?`,
+    lead,
+    facts,
+    note:
+      'The day rate covers the car, a uniformed chauffeur and fuel. Flower work is priced by the ' +
+      'florist and quoted on its own, and parking or venue entry is charged at actual. Rates vary ' +
+      'with the date: a peak-season wedding weekend sits at the top of each range.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Baraat tempo traveller  -  /wedding/baraat-tempo-traveller
+//
+// A different question from the car pages. Nobody asks what a baraat tempo
+// costs per seat; they ask which size fits the procession and whether the DJ
+// comes with it. The record answers both - four seater sizes, each with its own
+// price band and its own equipment list - and the smallest one is the only
+// option WITHOUT a DJ, which is the single most useful thing on the page and
+// was buried in a table.
+// ---------------------------------------------------------------------------
+export function deriveBaraatTempoAnswer(service) {
+  if (!service) return null;
+
+  const options = (Array.isArray(service.options) ? service.options : [])
+    .map((o) => ({ ...o, _r: rupeeRange(o?.price), _seats: seats(o?.name) }))
+    .filter((o) => o.name && o._r);
+  if (options.length < 2) return null;
+
+  const sorted = [...options].sort((a, b) => a._r.low - b._r.low);
+  const smallest = sorted[0];
+  const largest = sorted[sorted.length - 1];
+  const withDj = options.filter((o) =>
+    /dj/i.test(o.name) || (o.features || []).some((f) => /dj/i.test(f)),
+  );
+  const seatCounts = options.map((o) => o._seats).filter((n) => n !== null);
+
+  const lead =
+    `A baraat tempo traveller is ${money(smallest._r.low)} to ${money(largest._r.high)} for the ` +
+    `procession, depending on size: ${plural(options.length, 'configuration', 'configurations')} ` +
+    (seatCounts.length >= 2
+      ? `from ${Math.min(...seatCounts)} seats up to ${Math.max(...seatCounts)}`
+      : 'are offered') +
+    `, all air-conditioned and decorated. ` +
+    (withDj.length && withDj.length < options.length
+      ? `${plural(withDj.length, 'of them carries', 'of them carry')} a DJ system - the ${smallest.name} ` +
+        `has a basic music system instead, so if the baraat is dancing behind the vehicle the ` +
+        `${withDj[0].name} at ${withDj[0].price} is the smallest that will do it. `
+      : '') +
+    `The driver works to the pace of the procession and stops with it.`;
+
+  const facts = [
+    { label: 'Smallest option', value: `${smallest.name} - ${smallest.price}` },
+    { label: 'Largest option', value: `${largest.name} - ${largest.price}` },
+    seatCounts.length >= 2 ? { label: 'Seats available', value: `${Math.min(...seatCounts)}-${Math.max(...seatCounts)}` } : null,
+    { label: 'Configurations', value: String(options.length) },
+    withDj.length ? { label: 'With a DJ system', value: `${withDj.length} of ${options.length}` } : null,
+  ].filter(Boolean);
+
+  return {
+    heading: 'What does a baraat tempo traveller with a DJ cost, and what size do you need?',
+    lead,
+    facts,
+    note:
+      'The price is for the procession, with the decoration listed against each option and fuel ' +
+      'and the driver included. A custom decoration theme, a live DJ operator and a fog machine ' +
+      'are arranged on request and priced separately.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Wedding car decoration  -  /wedding/car-decoration-packages
+//
+// This page prices a service rather than a vehicle, so its answer is shaped by
+// what is in each tier rather than by a seat count or a badge: four packages,
+// each with its own flower list, and only the top two touching the interior.
+// The figure people want is the entry price and what it does and does not buy.
+// ---------------------------------------------------------------------------
+export function deriveCarDecorationAnswer(service) {
+  if (!service) return null;
+
+  const packages = (Array.isArray(service.packages) ? service.packages : [])
+    .map((p) => ({ ...p, _r: rupeeRange(p?.price) }))
+    .filter((p) => p.name && p._r)
+    .sort((a, b) => a._r.low - b._r.low);
+  if (packages.length < 2) return null;
+
+  const entry = packages[0];
+  const top = packages[packages.length - 1];
+  const custom = packages.find((p) => p._r.open) || null;
+  const itemCounts = packages.map((p) => (Array.isArray(p.includes) ? p.includes.length : 0));
+
+  const lead =
+    `Wedding car decoration starts at ${money(entry._r.low)} and runs to ${money(top._r.low)}` +
+    (top._r.open ? ' and up' : ` - ${money(top._r.high)}`) +
+    `, across ${plural(packages.length, 'package', 'packages')}. ` +
+    `${entry.name} at ${entry.price} is ${String(entry.description || '').replace(/\.$/, '').toLowerCase()}, ` +
+    `covering ${plural(itemCounts[0], 'item', 'items')}. ` +
+    `${top.name} at ${top.price} covers ${plural(itemCounts[itemCounts.length - 1], 'item', 'items')}` +
+    (custom && custom !== top ? ` and a fully custom theme is quoted from ${money(custom._r.low)}` : '') +
+    `. Fresh flowers are used on every tier.`;
+
+  const facts = [
+    { label: 'Entry package', value: `${entry.name} - ${entry.price}` },
+    { label: 'Top package', value: `${top.name} - ${top.price}` },
+    { label: 'Packages', value: String(packages.length) },
+    { label: 'In the entry package', value: `${itemCounts[0]} items` },
+    { label: 'In the top package', value: `${itemCounts[itemCounts.length - 1]} items` },
+  ].filter(Boolean);
+
+  return {
+    heading: 'What does wedding car decoration cost, and what is in each package?',
+    lead,
+    facts,
+    note:
+      'Decoration is priced on its own because the flowers are bought for the day, and the figure ' +
+      'moves with the vehicle: a tempo traveller or a bus takes more work than a sedan. Flowers ' +
+      'are sourced on the morning of the event.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Doli / vidai car  -  /wedding/doli-car-rental
+//
+// The one page in this family where the question is not really about price at
+// all - "what is a doli car" is the query - but the record answers both, and it
+// is the only page here whose options are organised by the CAR rather than by a
+// size or a tier. So the block names the actual cars against each band, which
+// is what somebody choosing between a Dzire and an S-Class for the vidai needs
+// in front of them.
+// ---------------------------------------------------------------------------
+export function deriveDoliCarAnswer(service) {
+  if (!service) return null;
+
+  const options = (Array.isArray(service.options) ? service.options : [])
+    .map((o) => ({ ...o, _r: rupeeRange(o?.price) }))
+    .filter((o) => o.name && o._r)
+    .sort((a, b) => a._r.low - b._r.low);
+  if (options.length < 2) return null;
+
+  const entry = options[0];
+  const top = options[options.length - 1];
+  const vintage = options.find((o) => /vintage|classic/i.test(`${o.name} ${o.car || ''}`)) || null;
+  const named = options.filter((o) => o.car).length;
+
+  const lead =
+    `The doli car is the decorated vehicle the bride leaves in after the vidai, and it is ` +
+    `${money(entry._r.low)} to ${money(top._r.high)} for the day. ` +
+    `${plural(options.length, 'tier is', 'tiers are')} published: ${entry.name} at ${entry.price} ` +
+    (entry.car ? `(${entry.car}) ` : '') +
+    `through to ${top.name} at ${top.price}` +
+    (top.car ? ` (${top.car})` : '') +
+    '. ' +
+    (vintage && vintage !== entry && vintage !== top
+      ? `A ${vintage.car || vintage.name} is also offered at ${vintage.price}. `
+      : '') +
+    `Every tier includes the floral work, the red carpet and a chauffeur, and the car reaches the ` +
+    `venue before the ceremony rather than at it.`;
+
+  const facts = [
+    { label: 'Entry tier', value: `${entry.name} - ${entry.price}` },
+    { label: 'Top tier', value: `${top.name} - ${top.price}` },
+    { label: 'Tiers published', value: String(options.length) },
+    named ? { label: 'Named cars', value: String(named) } : null,
+    vintage ? { label: 'Vintage option', value: vintage.price } : null,
+  ].filter(Boolean);
+
+  return {
+    heading: 'What is a doli car, and what does one cost for the vidai?',
+    lead,
+    facts,
+    note:
+      'The rate covers the car, the chauffeur, fuel and the decoration listed against the tier. ' +
+      'Many families book a separate car for the baraat and the doli; booked together they are ' +
+      'quoted as one job.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// The airport hub  -  /airport-service
+//
+// A hub page cannot answer a corridor's question, and it should not try: the
+// 32 city and terminal pages beneath it already carry distance, drive time and
+// fares for their own airport. What the hub can answer, and nothing else on the
+// site does, is "where do you actually operate, and on what basis is an airport
+// transfer billed".
+//
+// THE FIELD THAT CANNOT BE AGGREGATED
+// -----------------------------------
+// `city.distance` reads "25 km from city center" on 17 of the 23 records and
+// something else entirely on the rest: "50 km from Kullu Airport", "140 km from
+// Lucknow Airport", "72 km from Delhi, 130 km from Agra". A naive min/max over
+// the field reports "Jodhpur 5 km, Ayodhya 140 km" - and Ayodhya's 140 km is
+// the drive to somebody else's airport, not its own airport's distance from
+// town. So the extremes are taken ONLY over the records that state the figure
+// as "from city center", and the sentence says that is what they are.
+//
+// The three cities served from a neighbouring airport are named rather than
+// averaged away, because a traveller planning Ayodhya needs to know there is no
+// Ayodhya airport before anything else on the page is useful.
+// ---------------------------------------------------------------------------
+export function deriveAirportHubAnswer(cityRecords, rates) {
+  const cities = (Array.isArray(cityRecords) ? cityRecords : []).filter((c) => c && c.name && c.airport);
+  if (cities.length < 5) return null;
+
+  const codes = new Set(cities.map((c) => c.airportCode).filter(Boolean));
+  // "Via Dehradun Airport" in the terminals field is the record's own way of
+  // saying this city has no airport of its own.
+  const via = cities.filter((c) => /^via\b/i.test(String(c.terminals || '')));
+  const multi = cities.filter((c) => (km(c.terminals) || 0) > 1);
+  const mostTerminals = [...multi].sort((a, b) => (km(b.terminals) || 0) - (km(a.terminals) || 0))[0] || null;
+  const destinations = cities.reduce((n, c) => n + (Array.isArray(c.popularDestinations) ? c.popularDestinations.length : 0), 0);
+
+  // Extremes over the comparable subset only - see the note above.
+  const ownCity = cities
+    .filter((c) => /from city cent/i.test(String(c.distance || '')) && km(c.distance) !== null)
+    .map((c) => ({ ...c, _km: km(c.distance) }))
+    .sort((a, b) => a._km - b._km);
+  const nearest = ownCity[0] || null;
+  const furthest = ownCity.length > 1 ? ownCity[ownCity.length - 1] : null;
+
+  const perKm = rates?.perKm?.sedan;
+  const localBase = rates?.localBase?.sedan;
+  const localKm = rates?.localIncludedKm;
+  const localHours = rates?.localHours;
+
+  if (!destinations) return null;
+
+  const lead =
+    `Triveni Cabs runs airport transfers in ${plural(cities.length, 'city', 'cities')} across ` +
+    `${plural(codes.size, 'airport', 'airports')}, with ${plural(destinations, 'destination', 'destinations')} ` +
+    `priced across the set. ` +
+    (via.length
+      ? (via.length === 1
+          ? `One of those cities has no airport of its own and is served from a neighbouring one - `
+          : `${countWord(via.length)} of those cities have no airport of their own and are served from a neighbouring one - `) +
+        `${prose(via.map((c) => c.name))}. `
+      : '') +
+    (mostTerminals
+      ? `${countWord(multi.length)} ${multi.length === 1 ? 'airport has' : 'airports have'} more than one terminal, ` +
+        `${mostTerminals.airport.replace(/\s*\([^)]*\)\s*$/, '')} with ${km(mostTerminals.terminals)}. `
+      : '') +
+    (nearest && furthest
+      ? `Of the ${ownCity.length} whose airport sits in their own city, ${nearest.name} is the ` +
+        `shortest run at ${nearest._km} km from the centre and ${furthest.name} the longest at ` +
+        `${furthest._km} km. `
+      : '') +
+    (perKm
+      ? `A sedan transfer is billed at ${money(perKm)} a km` +
+        (localBase && localKm && localHours
+          ? `, or on the ${localHours}-hour / ${localKm} km local package from ${money(localBase)} for a run inside the city`
+          : '') +
+        `, fixed before the journey.`
+      : `Every fare is fixed before the journey.`);
+
+  const facts = [
+    { label: 'Cities covered', value: String(cities.length) },
+    { label: 'Airports', value: String(codes.size) },
+    { label: 'Destinations priced', value: String(destinations) },
+    multi.length ? { label: 'Multi-terminal airports', value: String(multi.length) } : null,
+    nearest ? { label: 'Shortest run to a city centre', value: `${nearest.name} - ${nearest._km} km` } : null,
+    perKm ? { label: 'Sedan, per km', value: money(perKm) } : null,
+  ].filter(Boolean);
+
+  return {
+    heading: 'Which airports does Triveni Cabs cover, and how is an airport taxi priced?',
+    lead,
+    facts,
+    note:
+      'Fares include fuel, the driver and GST. Airport parking and entry, tolls and any state ' +
+      'permit are charged at actual. Arrivals are tracked against the flight, so a delayed flight ' +
+      'does not lose the car, and each city has its own page with that airport’s exact pickup ' +
+      'points and fare table.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// The railway station hub  -  /railway-station-taxi
+//
+// Same reasoning as the airport hub, and one data trap of its own. Taken
+// straight, the cheapest priced drop in the set is "Red Fort from Old Delhi
+// Railway Station, Rs 150 over 0 km" - the distance field on that row is zero,
+// which is not a 0 km drive but a missing figure. A hub sentence built on it
+// would have published "from Rs 150 for a 0 km run". Rows without a positive
+// distance are excluded from the extremes, which moves the cheapest honestly to
+// the 1 km run from Katra station to the Vaishno Devi base camp.
+//
+// The page's own metadata says "27 Stations" and `getAllStationSlugs()` returns
+// 33, so the count here is taken from the data rather than from the copy.
+// ---------------------------------------------------------------------------
+export function deriveStationHubAnswer(stationRecords) {
+  const stations = (Array.isArray(stationRecords) ? stationRecords : []).filter((s) => s && s.name);
+  if (stations.length < 5) return null;
+
+  const cities = new Set(stations.map((s) => s.city).filter(Boolean));
+  const drops = [];
+  for (const s of stations) {
+    for (const d of Array.isArray(s.destinations) ? s.destinations : []) {
+      const fare = km(d?.sedanFare);
+      const dist = km(d?.distance);
+      if (d?.name && fare !== null && dist !== null && dist > 0) {
+        drops.push({ station: s.name, name: d.name, fare, dist });
+      }
+    }
+  }
+  if (drops.length < 10) return null;
+
+  const byFare = [...drops].sort((a, b) => a.fare - b.fare);
+  const cheapest = byFare[0];
+  const byDist = [...drops].sort((a, b) => a.dist - b.dist);
+  const longest = byDist[byDist.length - 1];
+  const shortHops = drops.filter((d) => d.dist < 10).length;
+  const perStation = stations.map((s) => (Array.isArray(s.destinations) ? s.destinations.length : 0));
+  const lo = Math.min(...perStation);
+  const hi = Math.max(...perStation);
+
+  const lead =
+    `Triveni Cabs meets trains at ${plural(stations.length, 'railway station', 'railway stations')} ` +
+    `in ${plural(cities.size, 'city', 'cities')}, with ${plural(drops.length, 'station-to-destination fare', 'station-to-destination fares')} ` +
+    `published across them. They run from ${money(cheapest.fare)} for the ${cheapest.dist} km run from ` +
+    `${cheapest.station} to ${cheapest.name}, up to the ${longest.dist} km drive from ${longest.station} ` +
+    `to ${longest.name}. ${shortHops} of the fares are for drops under 10 km, which is the ` +
+    `station-to-hotel case most arrivals actually need. ` +
+    (lo === hi
+      ? `Each station page lists ${plural(lo, 'priced destination', 'priced destinations')}, where the driver waits, and the trains the station is on.`
+      : `Each station page lists ${lo} to ${hi} priced destinations, where the driver waits, and the trains the station is on.`);
+
+  const facts = [
+    { label: 'Stations covered', value: String(stations.length) },
+    { label: 'Cities', value: String(cities.size) },
+    { label: 'Fares published', value: String(drops.length) },
+    { label: 'Cheapest published drop', value: `${money(cheapest.fare)} - ${cheapest.name}, ${cheapest.dist} km` },
+    { label: 'Longest published run', value: `${longest.dist} km - ${longest.station} to ${longest.name}` },
+    { label: 'Drops under 10 km', value: String(shortHops) },
+  ].filter(Boolean);
+
+  return {
+    heading: 'Which railway stations does Triveni Cabs serve, and what does a station taxi cost?',
+    lead,
+    facts,
+    note:
+      'Fares are for a sedan and include fuel, the driver and GST; an SUV is priced separately on ' +
+      'each station page. Tolls and parking are at actual. Train running status is tracked, so a ' +
+      'late train moves the dispatch rather than the booking.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Airport pickup plus city tour  -  /airport-city-tour-combo
+//
+// The question here is specifically whether one booking covers both legs, and
+// what the package stops covering. The record holds the whole answer - hours,
+// included kilometres, three fares and the overage rates - and the page put it
+// below a full-height hero.
+// ---------------------------------------------------------------------------
+export function deriveAirportComboAnswer(rental) {
+  if (!rental || !rental.duration || !rental.km) return null;
+
+  const fares = rental.fares || {};
+  const priced = Object.entries(fares).filter(([, v]) => money(v));
+  if (priced.length < 2) return null;
+
+  // SUV, not "Suv", and "an" before both of the vehicle names that need it.
+  const VEHICLE = { sedan: 'Sedan', suv: 'SUV', ertiga: 'Ertiga', innova: 'Innova', tempo: 'Tempo Traveller' };
+  const vehicleName = (k) => VEHICLE[k] || `${k.charAt(0).toUpperCase()}${k.slice(1)}`;
+  // "₹3,500 in a Sedan" on the dry run, then "in an innova" when everything was
+  // lowercased. Only the generic body types are common nouns; Innova, Ertiga
+  // and Tempo Traveller are model names and keep their capitals, and SUV is an
+  // initialism that keeps its capitals and takes "an".
+  const GENERIC = new Set(['sedan', 'suv']);
+  const inProse = (k) =>
+    VEHICLE[k] === 'SUV' ? 'SUV' : GENERIC.has(k) ? vehicleName(k).toLowerCase() : vehicleName(k);
+  const fareList = priced.map(([k, v]) => `${money(v)} in ${articleFor(inProse(k))} ${inProse(k)}`);
+  // These fields already carry their unit - "₹12/km", "₹200/hr" - so they are
+  // printed as they stand. Appending "a km" produced "₹12/km a km".
+  const extraKm = rental.extraKm?.sedan ? String(rental.extraKm.sedan) : null;
+  const extraHour = rental.extraHour?.sedan ? String(rental.extraHour.sedan) : null;
+  const exclusions = (Array.isArray(rental.exclusions) ? rental.exclusions : []).filter(Boolean);
+  // `km` reads "120 km included", so the word is dropped before the sentence
+  // adds its own - "for 12 hours and 120 km included" read as an afterthought.
+  const includedKm = String(rental.km).replace(/\s*included\s*$/i, '').trim();
+
+  const lead =
+    `One car and one driver for ${rental.duration} and ${includedKm}: ${prose(fareList)}. ` +
+    `The driver meets the flight with a name board and the same vehicle then does the sightseeing, ` +
+    `so there is no second booking and no second fare. ` +
+    (extraKm || extraHour
+      ? `Past the package a sedan is ${[extraKm, extraHour].filter(Boolean).join(' and ')}. `
+      : '') +
+    (exclusions.length
+      ? // Lowercased so the list reads as prose rather than as table headings,
+        // and joined by `prose` so there is one "and" rather than two.
+        `${prose(exclusions.slice(0, 3).map((e) => String(e).toLowerCase())).replace(/^./, (c) => c.toUpperCase())} are not included.`
+      : '');
+
+  const facts = [
+    { label: 'Duration', value: rental.duration },
+    { label: 'Kilometres included', value: includedKm },
+    ...priced.map(([k, v]) => ({ label: vehicleName(k), value: money(v) })),
+    extraKm ? { label: 'Extra km, sedan', value: extraKm } : null,
+    extraHour ? { label: 'Extra hour, sedan', value: extraHour } : null,
+  ].filter(Boolean);
+
+  return {
+    heading: 'What does the airport pickup and city tour combo include, and what does it cost?',
+    lead,
+    facts,
+    note:
+      'The fare covers the vehicle, the driver and fuel for the hours and kilometres stated. ' +
+      'Monument entry, tolls, parking and food are separate, and overage is charged per extra ' +
+      'kilometre and per extra hour at the rates on this page.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Delhi NCR airports compared  -  /delhi-ncr-airports-guide
+//
+// The page's own title asks "which one should you fly into?" and its own matrix
+// answers it - but the answer was only legible by reading eight rows of a table
+// and comparing three columns in your head. Counting the rows each airport wins
+// turns that into a sentence, and the sentence is not the one a reader expects:
+// IGI, the default answer for everybody, is the shortest drive for only three
+// of the eight destinations the page compares.
+//
+// Both arguments come from the page's own constants, so the block cannot drift
+// from the table it summarises. The matrix is labelled in the source as
+// approximate road distances, and the wording keeps that qualification.
+// ---------------------------------------------------------------------------
+export function deriveNcrAirportsAnswer(airports, matrix) {
+  const list = (Array.isArray(airports) ? airports : []).filter((a) => a && a.code && a.short);
+  const rows = (Array.isArray(matrix) ? matrix : []).filter((r) => r && r.place);
+  if (list.length < 2 || rows.length < 3) return null;
+
+  const keyFor = (code) => String(code || '').toLowerCase();
+  const wins = new Map(list.map((a) => [a.code, 0]));
+  for (const r of rows) {
+    const vals = list
+      .map((a) => ({ code: a.code, v: km(r[keyFor(a.code)]) }))
+      .filter((x) => x.v !== null);
+    if (!vals.length) continue;
+    const best = Math.min(...vals.map((x) => x.v));
+    for (const x of vals) if (x.v === best) wins.set(x.code, wins.get(x.code) + 1);
+  }
+
+  const byWins = [...wins.entries()]
+    .map(([code, n]) => ({ code, n, a: list.find((x) => x.code === code) }))
+    .sort((x, y) => y.n - x.n);
+  if (!byWins[0] || byWins[0].n === 0) return null;
+
+  // The two rows where the margin against the biggest airport is largest are
+  // the ones worth naming, because they are where the default answer is wrong.
+  const biggest = list.find((a) => (km(a.terminals) || 0) > 1) || list[0];
+  const gaps = rows
+    .map((r) => {
+      const base = km(r[keyFor(biggest.code)]);
+      const other = list
+        .filter((a) => a.code !== biggest.code)
+        .map((a) => ({ a, v: km(r[keyFor(a.code)]) }))
+        .filter((x) => x.v !== null)
+        .sort((x, y) => x.v - y.v)[0];
+      if (base === null || !other) return null;
+      return { place: r.place, base, winner: other.a, v: other.v, gap: base - other.v };
+    })
+    .filter(Boolean)
+    .sort((x, y) => y.gap - x.gap);
+
+  // A sentence should not open with a bare digit, and the winner list read
+  // "A is the shortest drive for 3, B is the shortest drive for 3 and C is the
+  // shortest drive for 2" - the phrase three times for one idea.
+  const counted = byWins.filter((w) => w.n > 0);
+
+  const lead =
+    `${countWord(list.length)} commercial ${list.length === 1 ? 'airport serves' : 'airports serve'} Delhi NCR: ` +
+    `${prose(list.map((a) => `${a.short} (${a.code})`))}. ` +
+    `Across the ${rows.length} destinations compared on this page, ${counted[0].a.short} is the ` +
+    `shortest drive for ${counted[0].n} of them` +
+    (counted.length > 1
+      ? `, ${prose(counted.slice(1).map((w) => `${w.a.short} for ${w.n}`))}`
+      : '') +
+    '. ' +
+    (gaps.length > 1
+      ? `The two that catch people out: ${gaps[0].place} is ${gaps[0].v} km from ${gaps[0].winner.short} ` +
+        `against ${gaps[0].base} km from ${biggest.short}, and ${gaps[1].place} is ${gaps[1].v} km ` +
+        `from ${gaps[1].winner.short} against ${gaps[1].base} km from ${biggest.short}. `
+      : '') +
+    `${biggest.short} still has far more flights than the ${list.length === 3 ? 'other two together' : 'others'}, ` +
+    `so check the flight first and the drive second. Distances are approximate by road.`;
+
+  const facts = [
+    { label: 'Airports', value: String(list.length) },
+    { label: 'Destinations compared', value: String(rows.length) },
+    ...byWins
+      .filter((w) => w.n > 0)
+      .map((w) => ({ label: `${w.a.short} is nearest for`, value: `${w.n} of ${rows.length}` })),
+    gaps.length ? { label: `Biggest saving over ${biggest.short}`, value: `${gaps[0].place} - ${gaps[0].gap} km` } : null,
+  ].filter(Boolean);
+
+  return {
+    heading: 'How many airports does Delhi NCR have, and which one is nearest to you?',
+    lead,
+    facts,
+    note:
+      'Road distances are approximate and vary with the exact address and the time of day. ' +
+      `Triveni Cabs runs flight-tracked pickups with nameboard meet and greet at all ${countWord(list.length).toLowerCase()}, ` +
+      `including every ${biggest.short.replace(/^Delhi\s+/, '')} terminal, at a fare fixed before you fly.`,
   };
 }

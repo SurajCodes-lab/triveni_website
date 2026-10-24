@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import DataTable from '@/components/seo/DataTable';
 import AEOHead from '@/components/seo/AEOHead';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveWeddingCarAnswer } from '@/utilis/directAnswers';
 import { getWeddingCarModel, getAllWeddingCarModelSlugs } from '@/utilis/weddingCarModels';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import {
@@ -267,6 +269,18 @@ export default async function WeddingCarModelPage({ params }) {
           </div>
 
         </section>
+
+        {/* Week 54: the short answer, directly after the hero and above the
+            model table it is derived from. Every query that reaches these four
+            pages carries the word "price", and the price lived in that table
+            below a full-height hero. tone="dark" because this page is
+            bg-slate-950 and the default light card would read as a fault. */}
+        {(() => {
+          const a = deriveWeddingCarAnswer(carModel);
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} tone="dark" />
+          ) : null;
+        })()}
 
         {/* Week 49: the model table, from the models this page already publishes with their per-day prices. */}
         {Array.isArray(carModel.models) && carModel.models.length > 1 && (

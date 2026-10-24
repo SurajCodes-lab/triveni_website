@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getWeddingSpecialService } from '@/utilis/weddingCarModels';
 import DataTable from '@/components/seo/DataTable';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveCarDecorationAnswer } from '@/utilis/directAnswers';
 import { getWeddingPages } from '@/utilis/linkingHelper';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import {
@@ -160,6 +162,15 @@ export default function CarDecorationPage() {
             </div>
           </div>
         </section>
+
+        {/* Week 54: the short answer. tone stays light — this page is on
+            #FFFBF5, so the default palette is the right one. */}
+        {(() => {
+          const a = deriveCarDecorationAnswer(data);
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} />
+          ) : null;
+        })()}
 
         {/* === SECTION: Description + Professional Touch === */}
         {Array.isArray(service.packages) && service.packages.length > 1 && (

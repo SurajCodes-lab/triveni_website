@@ -1,6 +1,8 @@
 import { getRentalBySlug } from '@/utilis/rentalPackageData';
 import RentalPackageClient from '@/components/rental/RentalPackageClient';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveAirportComboAnswer } from '@/utilis/directAnswers';
 
 const rental = getRentalBySlug('airport-city-tour-combo');
 
@@ -39,7 +41,21 @@ export default function AirportCityTourComboPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <RentalPackageClient rental={rental} heroImage={heroImage} fleetImages={fleetImages} />
+      {/* The combo's whole proposition is that one booking covers the airport
+          leg and the sightseeing. That was stated in prose several screens
+          down; the block says it, prices all three vehicles, and names what
+          the package stops covering. */}
+      <RentalPackageClient
+        rental={rental}
+        heroImage={heroImage}
+        fleetImages={fleetImages}
+        shortAnswer={(() => {
+          const a = deriveAirportComboAnswer(rental);
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} />
+          ) : null;
+        })()}
+      />
     </>
   );
 }

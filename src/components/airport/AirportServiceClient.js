@@ -62,7 +62,10 @@ const SERVICES = [
 
 const wa = (text) => `https://wa.me/917668570551?text=${encodeURIComponent(text)}`;
 
-export default function AirportServiceClient({ faqData }) {
+/* `shortAnswer` is rendered on the server and passed in, the same arrangement
+   CityAirportServiceClient already uses: DirectAnswer is a server component and
+   this file is a client component. */
+export default function AirportServiceClient({ faqData, shortAnswer = null }) {
   const [openFaq, setOpenFaq] = useState(0);
   const heroWa = 'Hi Triveni Cabs™, I need an airport taxi with flight tracking & meet-and-greet. Please share availability and fare.';
 
@@ -127,6 +130,12 @@ export default function AirportServiceClient({ faqData }) {
           </div>
         </div>
       </section>
+
+      {/* The short answer, directly after the hero. The stats board below it
+          shows round numbers ("50+ Cities", "10,000+ Transfers"); this says
+          exactly how many cities and airports are actually published here, and
+          on what basis a transfer is billed. */}
+      {shortAnswer}
 
       {/* ══ LIVE STATS BOARD ══ */}
       <section className="relative px-4 py-10">

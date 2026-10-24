@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getWeddingSpecialService } from '@/utilis/weddingCarModels';
 import DataTable from '@/components/seo/DataTable';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveDoliCarAnswer } from '@/utilis/directAnswers';
 import { getWeddingPages } from '@/utilis/linkingHelper';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import {
@@ -140,6 +142,17 @@ export default function DoliCarPage() {
             </div>
           </div>
         </section>
+
+        {/* Week 54: the short answer. This is the one page in the family whose
+            top query is a definition rather than a price ("what is a doli
+            car"), so the lead answers that first and prices it second.
+            tone="dark" to match #0F0A1A. */}
+        {(() => {
+          const a = deriveDoliCarAnswer(data);
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} tone="dark" />
+          ) : null;
+        })()}
 
         {/* === SECTION: The Vidai Promise === */}
         {Array.isArray(service.options) && service.options.length > 1 && (

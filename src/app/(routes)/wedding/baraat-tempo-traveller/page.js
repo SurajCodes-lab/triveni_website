@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getWeddingSpecialService } from '@/utilis/weddingCarModels';
 import DataTable from '@/components/seo/DataTable';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveBaraatTempoAnswer } from '@/utilis/directAnswers';
 import { getWeddingPages } from '@/utilis/linkingHelper';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import {
@@ -155,6 +157,16 @@ export default function BaraatTempoPage() {
             </div>
           </div>
         </section>
+
+        {/* Week 54: the short answer. The useful fact on this page — that the
+            smallest tempo is the only one WITHOUT a DJ — was a cell in the
+            table below. tone="dark" to match bg-slate-950. */}
+        {(() => {
+          const a = deriveBaraatTempoAnswer(data);
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} tone="dark" />
+          ) : null;
+        })()}
 
         {/* === SECTION: The Baraat Experience — warm light band === */}
         {Array.isArray(service.options) && service.options.length > 1 && (

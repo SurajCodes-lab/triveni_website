@@ -6,6 +6,8 @@ import {
   getAccent, HeroPhoto, SerifHeading, TrustSeal, LaneStrip, GOLD_BTN, GHOST_BTN, FOIL,
 } from '@/components/airport/AirportKit';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveNcrAirportsAnswer } from '@/utilis/directAnswers';
 
 export const revalidate = 3600;
 
@@ -173,6 +175,20 @@ export default function DelhiNcrAirportsGuidePage() {
             <TrustSeal compact className="mt-6 max-w-md" />
           </div>
         </section>
+
+        {/* The short answer, directly after the hero. The page's own h1 asks
+            "which one should you fly into?" and the answer was only legible by
+            reading eight rows of the distance matrix and comparing three
+            columns in your head. Counting the rows each airport wins makes it
+            a sentence - and the sentence is not the expected one: IGI is the
+            shortest drive for three of the eight. Both arguments are the
+            page's own constants, so this cannot drift from the table. */}
+        {(() => {
+          const a = deriveNcrAirportsAnswer(AIRPORTS, MATRIX);
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} tone="dark" />
+          ) : null;
+        })()}
 
         {/* ══ THE THREE AIRPORTS ══ */}
         <section className="relative overflow-hidden px-4 py-16 md:py-20">

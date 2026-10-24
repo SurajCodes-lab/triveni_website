@@ -3,6 +3,10 @@ import AirportServiceClient from "@/components/airport/AirportServiceClient";
 import AEOHead from '@/components/seo/AEOHead';
 import { getAllAirportPlaces } from '@/utilis/airportOutstationData';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveAirportHubAnswer } from '@/utilis/directAnswers';
+import { getAllCities } from '@/utilis/airportCityData';
+import { PER_KM, LOCAL_PACKAGE } from '@/utilis/pricing';
 
 export const revalidate = 3600;
 
@@ -264,7 +268,23 @@ export default function AirportServicePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <AEOHead pageType="airport" data={{ url: '/airport-service', title: 'Airport Taxi Service' }} />
-      <AirportServiceClient faqData={faqData} />
+      {/* The rate card is passed in rather than written into the sentence, so
+          the hub can never quote a per-km figure the rest of the site has moved
+          off. Same reason the city pages price from fareFor(). */}
+      <AirportServiceClient
+        faqData={faqData}
+        shortAnswer={(() => {
+          const a = deriveAirportHubAnswer(getAllCities(), {
+            perKm: PER_KM,
+            localBase: LOCAL_PACKAGE.base,
+            localIncludedKm: LOCAL_PACKAGE.includedKm,
+            localHours: 4,
+          });
+          return a ? (
+            <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} tone="dark" />
+          ) : null;
+        })()}
+      />
     </>
   );
 }
