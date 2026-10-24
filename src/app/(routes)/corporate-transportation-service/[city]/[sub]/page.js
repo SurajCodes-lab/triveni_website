@@ -14,6 +14,7 @@ import {
 } from "@/utilis/corporateTransportData";
 import { getIndustryBySlug } from "@/utilis/corporateIndustryData";
 import { getUseCaseBySlug } from "@/utilis/corporateUseCaseData";
+import { getCorporateCityLocal } from "@/utilis/corporateCityLocal";
 import { getRatingAndReviews } from "@/lib/seo/review-helpers";
 import {
   getSpeakableSchema,
@@ -24,7 +25,6 @@ import {
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { corporateComboFaqs } from '@/utilis/corporateComboFaqs';
-import { getCorporateCityLocal } from '@/utilis/corporateCityLocal';
 const SITE_URL = "https://www.trivenicabs.in";
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -222,10 +222,33 @@ export default async function CorporateComboPage({ params }) {
     ],
   };
 
+  // Week 55: the city's local operating detail, passed through to the page.
+  //
+  // WHY THIS WAS THE FAULT
+  // ----------------------
+  // corporateCityLocal holds, for all nine corporate cities, five fields that
+  // are genuinely different city to city: the industry mix, the named commute
+  // corridors staff are actually collected from, the shift pattern that city
+  // actually runs, the airport and realistic transfer times, and a local note
+  // that is often a compliance constraint rather than a travel tip (Delhi's
+  // commercial-vehicle age limit and the inter-state permit position being the
+  // clearest example).
+  //
+  // Week 54 wired this into the FAQ generator, which was the right first step
+  // and not enough on its own: FAQ answers sit collapsed at the foot of the
+  // page, so the content was present in the markup and absent from what a
+  // reader sees and from most of what gets compared when the family is measured
+  // for distinctiveness.
+  //
+  // This puts the same five facts in the page body, high up, where the city
+  // half of a "BPO transport in Gurgaon" query is answered before the subject
+  // half. The data was always here; it was reaching the schema and not the page.
+  const local = getCorporateCityLocal(citySlug);
+
   return (
     <>
       <CorporateComboClient
-        data={{ city, item, kind, citySlug, subSlug, intro, faqs, otherSubs, sameSubOtherCities }}
+        data={{ city, item, kind, citySlug, subSlug, intro, faqs, otherSubs, sameSubOtherCities, local }}
         jsonLd={jsonLd}
       />
       {/* Week 49: the fleet-and-rate table, from the corporate fleet records, on every combination page. */}

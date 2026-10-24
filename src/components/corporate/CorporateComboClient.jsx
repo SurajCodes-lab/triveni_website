@@ -51,7 +51,7 @@ const GoldCta = ({ href, onClick, children, external = false }) => (
 
 export default function CorporateComboClient({ data, jsonLd }) {
   const [openFaq, setOpenFaq] = useState(0);
-  const { city, item, kind, citySlug, subSlug, intro, faqs, otherSubs, sameSubOtherCities } = data;
+  const { city, item, kind, citySlug, subSlug, intro, faqs, otherSubs, sameSubOtherCities, local } = data;
 
   const heading = `${item.name} Transport in ${city.name}`;
   const waText = `Hi, I need ${item.name} corporate transport in ${city.name}. Please share a proposal.`;
@@ -185,6 +185,81 @@ export default function CorporateComboClient({ data, jsonLd }) {
           </div>
         </div>
       </section>
+
+      {/* ===== HOW THIS CITY ACTUALLY RUNS — dark =====
+          Week 55. The five fields below differ genuinely from city to city and
+          were reaching only the nine city-level pages, not these 126. They are
+          the difference between a page about BPO transport and a page about BPO
+          transport in Gurgaon. Each block is conditional on its own field. */}
+      {local && (
+        <section className="bg-slate-950">
+          <div className="max-w-7xl mx-auto px-4 py-16 md:py-24">
+            <Eyebrow>On the ground</Eyebrow>
+            <h2 className="font-display-serif mt-2 text-2xl md:text-4xl font-bold tracking-tight text-white">
+              How corporate travel actually runs in {city.name}
+            </h2>
+
+            <div className="mt-10 grid gap-8 lg:grid-cols-2">
+              {local.shiftPattern && (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-300">
+                    The shift pattern here
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-slate-300">{local.shiftPattern}</p>
+                </div>
+              )}
+
+              {local.industryMix && (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-300">
+                    What drives demand in {city.name}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-slate-300">{local.industryMix}</p>
+                </div>
+              )}
+            </div>
+
+            {Array.isArray(local.commuteCorridors) && local.commuteCorridors.length > 0 && (
+              <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-300">
+                  The corridors staff are collected from
+                </h3>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {local.commuteCorridors.map((c, i) => (
+                    <li key={i} className="flex gap-3 leading-relaxed text-slate-300">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-8 grid gap-8 lg:grid-cols-2">
+              {local.airportAccess && local.airportAccess.note && (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-300">
+                    Airport transfers
+                  </h3>
+                  {local.airportAccess.airport && (
+                    <p className="mt-3 font-semibold text-white">{local.airportAccess.airport}</p>
+                  )}
+                  <p className="mt-2 leading-relaxed text-slate-300">{local.airportAccess.note}</p>
+                </div>
+              )}
+
+              {local.localNote && (
+                <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-300">
+                    Worth knowing before you contract
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-slate-200">{local.localNote}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ===== CHALLENGES (industry) / HOW IT WORKS (usecase) — dark ===== */}
       {kind === "industry" && Array.isArray(item.challenges) && (
