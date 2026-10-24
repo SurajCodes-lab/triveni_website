@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { getLocalTaxiCity, getAllLocalTaxiSlugs, getRelatedLocalTaxiCities } from '@/utilis/localTaxiCityData';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import LocalTaxiCityClient from '@/components/local-taxi/LocalTaxiCityClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';

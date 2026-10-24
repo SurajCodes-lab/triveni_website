@@ -23,7 +23,7 @@ import Script from 'next/script';
 import AEOHead from '@/components/seo/AEOHead';
 import CityFaresTable from '@/components/seo/CityFaresTable';
 import RelatedLinks from '@/components/seo/RelatedLinks';
-import { getSiloHubLinks, getCityTopicalLinks } from '@/lib/seo/linkingHelper';
+import { getCityTopicalLinks } from '@/lib/seo/linkingHelper';
 // Aliased is unnecessary here — these names do not clash with the lib/seo import
 // above. They pull in sightseeingData.js (1.24 MB), which is exactly why they are
 // called here rather than inside the client component.
@@ -848,7 +848,7 @@ export default async function SightseeingDetailPage({ params }) {
             __html: JSON.stringify(getComparisonSchema({
               slug: `sightseeing/${slug}`,
               title: `${tour.name} — Sedan vs SUV vs Tempo Traveller`,
-              description: `Compare vehicle options for the ${tour.name}: best for, seating capacity and price (AC sedan from ₹${(tour.price?.sedan || lowestPrice).toLocaleString()}, SUV from ₹${(tour.price?.suv || lowestPrice).toLocaleString()}, Tempo Traveller from ₹${(tour.price?.tempoTraveller || highestPrice).toLocaleString()}).`,
+              description: tightenDescription(`Compare vehicle options for the ${tour.name}: best for, seating capacity and price (AC sedan from ₹${(tour.price?.sedan || lowestPrice).toLocaleString()}, SUV from ₹${(tour.price?.suv || lowestPrice).toLocaleString()}, Tempo Traveller from ₹${(tour.price?.tempoTraveller || highestPrice).toLocaleString()}).`),
               rows: [
                 { feature: 'AC Sedan (1-3 passengers)' },
                 { feature: 'SUV (4-6 passengers)' },
@@ -1057,7 +1057,9 @@ export default async function SightseeingDetailPage({ params }) {
               "@type": "ReserveAction",
               "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://wa.me/917668570551",
+                "urlTemplate": `https://wa.me/917668570551?text=${encodeURIComponent(
+                  `Hi Triveni Cabs, I would like to book: ${tour.title}`,
+                )}`,
                 "inLanguage": "en",
                 "actionPlatform": [
                   "https://schema.org/DesktopWebPlatform",
@@ -1193,12 +1195,23 @@ export default async function SightseeingDetailPage({ params }) {
             />
           ) : null;
         })()}
-        <RelatedLinks
-          heading="Other Triveni Cabs™ services"
-          links={getSiloHubLinks('sightseeing', 6)}
-          ariaLabel="Other service categories"
-          tone="slate"
-        />
+        {/* REMOVED Week 54: a third service-link block.
+            This page carried three, stacked in the last 40% of it:
+
+              Other Services in Delhi          8 links, each with a description
+              Other Triveni Cabs™ services     6 links   <- this one
+              Related Triveni Cabs™ Services  12 links, sitewide furniture
+
+            26 links covering about 12 distinct destinations. One-Way Cab,
+            Round Trip Cab, Wedding Cars and Airport appeared in all three.
+
+            This is the block that went because every one of its six links is
+            already in one of the other two, and it was the only one with no
+            descriptive text under each link. The measured finding from the
+            template-fingerprint work this week is that internal link VOLUME
+            does not drive position on this site - the top-three toll pages
+            have 11-17 inbound links - so three blocks are dilution rather
+            than equity. */}
       </div>
       <AdventureActivities path={`/sightseeing/${slug}`} />
     </>

@@ -14,6 +14,7 @@ import FAQSection from '@/components/seo/FAQSection';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, Check, X, ArrowRight, Scale } from '@/components/ui/icons';
+import { waHref } from '@/utilis/whatsapp';
 
 export default function ComparisonPage({
   slug,
@@ -115,7 +116,7 @@ export default function ComparisonPage({
               <Link href="tel:+917668570551" className="inline-flex items-center justify-center gap-2 bg-amber-400 text-slate-950 px-6 py-3 rounded-xl font-bold hover:bg-amber-300 transition-all">
                 <Phone className="h-4 w-4" /> Talk to us to decide
               </Link>
-              <Link href="https://wa.me/917668570551" className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-6 py-3 rounded-xl font-bold border border-slate-200 hover:bg-slate-50 transition-all">
+              <Link href={waHref(`Hi Triveni Cabs, I am deciding between ${leftName} and ${rightName}. Please advise and share a quote.`)} className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-6 py-3 rounded-xl font-bold border border-slate-200 hover:bg-slate-50 transition-all">
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </Link>
             </div>
@@ -153,7 +154,7 @@ export default function ComparisonPage({
             <Link href="tel:+917668570551" className="inline-flex items-center gap-2 bg-slate-950 text-white px-8 py-4 rounded-2xl font-bold shadow-lg hover:bg-slate-800 transition-all">
               <Phone className="h-5 w-5" /> Call: 7668570551
             </Link>
-            <Link href="https://wa.me/917668570551" className="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-slate-950 px-8 py-4 rounded-2xl font-bold border border-slate-900/10 hover:bg-white/30 transition-all">
+            <Link href={waHref(`Hi Triveni Cabs, I am deciding between ${leftName} and ${rightName}. Please advise and share a quote.`)} className="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-slate-950 px-8 py-4 rounded-2xl font-bold border border-slate-900/10 hover:bg-white/30 transition-all">
               <MessageCircle className="h-5 w-5" /> WhatsApp us
             </Link>
           </div>

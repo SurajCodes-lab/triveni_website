@@ -186,7 +186,7 @@ export default async function RoadTripPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `road-trip/${slug}`,
     headline: `${trip.name} Road Trip — ${trip.totalDistance} km, ${trip.totalDays}-Day Itinerary`,
-    description: `Day-by-day ${trip.name} itinerary covering ${routeCities.join(', ')} over ${trip.totalDays} days and ${trip.totalDistance} km, with chauffeur cab fares from ₹${trip.totalCost.sedan.toLocaleString('en-IN')}.`,
+    description: tightenDescription(`Day-by-day ${trip.name} itinerary covering ${routeCities.join(', ')} over ${trip.totalDays} days and ${trip.totalDistance} km, with chauffeur cab fares from ₹${trip.totalCost.sedan.toLocaleString('en-IN')}.`),
     image: ogImage,
     speakableSelectors: ['.speakable-headline', '.speakable-lead'],
   });

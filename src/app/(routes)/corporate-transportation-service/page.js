@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import {
   corporateServices,
   corporateBenefits,
@@ -49,7 +48,7 @@ import {
   Play,
   Star
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 export const revalidate = 3600;
@@ -94,7 +93,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Corporate Transportation Service — Employee & Executive Fleet Solutions Across North India',
-    description: 'From employee pick-up & drop to executive travel and airport transfers — monthly cab contracts with GST invoicing, dedicated account manager, GPS tracking, MIS reports and a 500+ vehicle fleet. Trusted by 500+ companies.',
+    description: tightenDescription('From employee pick-up & drop to executive travel and airport transfers — monthly cab contracts with GST invoicing, dedicated account manager, GPS tracking, MIS reports and a 500+ vehicle fleet. Trusted by 500+ companies.'),
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/corporate-transportation-service',

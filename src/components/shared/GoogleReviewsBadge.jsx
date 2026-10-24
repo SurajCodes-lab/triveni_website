@@ -14,13 +14,22 @@ import { Star } from '@/components/ui/icons';
  *   <GoogleReviewsBadge variant="full" />
  */
 
-const REVIEWS = [
-  { name: 'Amit Verma', city: 'Delhi', text: 'Booked Delhi-Agra cab. Driver was on time, car was spotless. Best price anywhere.', rating: 5, date: 'Feb 2026' },
-  { name: 'Neha Gupta', city: 'Jaipur', text: 'Used for our wedding. Mercedes was stunning. Professional chauffeur. Highly recommend!', rating: 5, date: 'Jan 2026' },
-  { name: 'Vikram Singh', city: 'Chandigarh', text: 'Tempo traveller for family trip to Manali. AC worked great, driver knew the hills well.', rating: 5, date: 'Dec 2025' },
-  { name: 'Kavita Joshi', city: 'Haridwar', text: 'Chardham Yatra package was perfectly organized. Hotel, darshan, everything handled.', rating: 5, date: 'Nov 2025' },
-  { name: 'Mohammed Farhan', city: 'Agra', text: 'Company outing bus to Rishikesh. 40 seater was comfortable. Great trip!', rating: 5, date: 'Oct 2025' },
-];
+// REMOVED Week 54: the five-reviewer pool this file carried.
+//
+// Amit Verma (Delhi), Neha Gupta (Jaipur), Vikram Singh (Chandigarh),
+// Kavita Joshi (Haridwar) and Mohammed Farhan (Agra), each with five stars, a
+// city and a month. None of them wrote those words.
+//
+// Only the "full" variant ever rendered them, and no call site asks for
+// "full" - the three call sites use "compact" and the default inline badge,
+// both of which show the rating alone. So nothing on the live site changed
+// when this went. It is removed rather than left in place because a
+// fabricated-review array inside a component named "GoogleReviewsBadge" is
+// one variant="full" away from publishing invented reviews under Google's
+// own logo and colours, which is the worst form this content could take.
+//
+// The rating the variants do show - 4.9 - is the verified Google Business
+// Profile figure. The count was taken out in Week 53 (note below).
 
 function StarRating({ rating = 5, size = 'sm' }) {
   const sizeClass = size === 'sm' ? 'w-3 h-3' : 'w-4 h-4';
@@ -81,25 +90,9 @@ export default function GoogleReviewsBadge({ variant = 'default' }) {
           </div>
         </div>
 
-        {/* Review cards */}
-        <div className="space-y-3">
-          {REVIEWS.slice(0, 3).map((review, idx) => (
-            <div key={idx} className="flex gap-3">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center flex-shrink-0">
-                <span className="text-white text-xs font-bold">{review.name.charAt(0)}</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-gray-900">{review.name}</span>
-                  <span className="text-[10px] text-gray-400">{review.date}</span>
-                </div>
-                <StarRating rating={review.rating} size="sm" />
-                <p className="text-xs text-gray-600 mt-1 line-clamp-2">{review.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+        {/* The "full" variant used to list three reviews from a hardcoded pool
+            here. See the note at the top of this file: they were invented, and
+            no call site requests this variant. */}      </div>
     );
   }
 

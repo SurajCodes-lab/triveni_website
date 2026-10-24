@@ -179,7 +179,7 @@ export const defaultTriveniStats = [
   {
     value: '4.8/5',
     label: 'Customer Rating',
-    detail: 'Based on 2,500+ reviews',
+    detail: 'Based on 354 reviews',
     icon: 'rating'
   },
   {

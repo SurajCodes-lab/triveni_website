@@ -26,6 +26,8 @@ import LongTailFAQ from '@/components/seo/LongTailFAQ';
 import { getCitationsForRoute } from '@/utilis/outboundCitations';
 import { getFounderQuoteForContext } from '@/utilis/expertQuotes';
 import { generateLongTailFaqs } from '@/utilis/longTailFaqGenerator';
+import { PER_KM } from '@/utilis/pricing';
+import { routeClimbs } from '@/utilis/routeTerrain';
 // canonicalLink keeps these internal links off the Week 43 redirects — see
 // src/lib/seo/canonical-link.js for why a prefix rule cannot do this.
 import { canonicalLink } from '@/lib/seo/canonical-link';
@@ -69,13 +71,28 @@ export default function TravelByCarClient({
     slug: route.slug || `${route.origin}-to-${route.destination}`,
   });
   const heroImage = getCityImage(route.destination) || getCityImage(route.origin);
-  const totalSegDist = route.roadMap.reduce((s, r) => s + r.distance, 0) || route.totalDistance;
+  const totalSegDist = (route.roadMap || []).reduce((s, r) => s + (Number(r.distance) || 0), 0) || route.totalDistance;
 
-  const seasons = [
-    { key: 'winter', label: 'Winter', sub: 'Dec — Feb', icon: '❄', text: route.seasonalWarnings.winter, accent: 'bg-sky-500', ring: 'ring-sky-200' },
-    { key: 'monsoon', label: 'Monsoon', sub: 'Jul — Sep', icon: '🌧', text: route.seasonalWarnings.monsoon, accent: 'bg-emerald-500', ring: 'ring-emerald-200' },
-    { key: 'summer', label: 'Summer', sub: 'Apr — Jun', icon: '☀', text: route.seasonalWarnings.summer, accent: 'bg-amber-500', ring: 'ring-amber-200' },
-  ];
+  // Week 54: a wave-3 corridor has no stage table and no per-season warnings —
+  // see travelByCarWave3.js for why neither is invented. Both blocks are
+  // therefore conditional, and the page shows a route line and the written
+  // best-time note in their place. Reading route.seasonalWarnings.winter
+  // unguarded would throw on all 178 of them.
+  const hasStageTable = Array.isArray(route.roadMap) && route.roadMap.length > 0;
+  // The road map where there is one, the written notes where there is not — the
+  // 178 generated corridors have no map, and reading terrain from the map alone
+  // returns false for every one of them. See routeTerrain.js.
+  const hilly = routeClimbs(route.roadMap, [
+    route.highway, route.roadCondition, route.bestTime, route.localTip,
+    ...(route.routeNotes || []), route.description,
+  ]);
+  const seasons = route.seasonalWarnings
+    ? [
+        { key: 'winter', label: 'Winter', sub: 'Dec — Feb', icon: '❄', text: route.seasonalWarnings.winter, accent: 'bg-sky-500', ring: 'ring-sky-200' },
+        { key: 'monsoon', label: 'Monsoon', sub: 'Jul — Sep', icon: '🌧', text: route.seasonalWarnings.monsoon, accent: 'bg-emerald-500', ring: 'ring-emerald-200' },
+        { key: 'summer', label: 'Summer', sub: 'Apr — Jun', icon: '☀', text: route.seasonalWarnings.summer, accent: 'bg-amber-500', ring: 'ring-amber-200' },
+      ].filter((s) => String(s.text || '').trim())
+    : [];
 
   return (
     <div className="min-h-screen bg-[#f8f7f4] text-slate-900">
@@ -275,7 +292,11 @@ export default function TravelByCarClient({
         </div>
       </section>
 
-      {/* ━━━ ROAD SEGMENTS: Expandable detail cards ━━━ */}
+      {/* ━━━ ROAD SEGMENTS: Expandable detail cards ━━━
+          Only where a stage table exists. The 178 wave-3 corridors carry no
+          roadMap — see travelByCarWave3.js — and get the route line below
+          instead of an empty list under a "0 segments" heading. ━━━ */}
+      {hasStageTable && (
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <ScrollReveal>
@@ -334,6 +355,99 @@ export default function TravelByCarClient({
           </div>
         </div>
       </section>
+
+      )}
+
+      {/* ━━━ THE ROUTE: for a corridor with no stage table ━━━ */}
+      {!hasStageTable && (route.routeLine?.length > 0 || route.highway || route.roadCondition) && (
+        <section className="py-12 sm:py-16 px-4 sm:px-6">
+          <div className="max-w-4xl mx-auto">
+            <ScrollReveal>
+              <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1">The Route</p>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-6">
+                How the {route.origin} to {route.destination} drive runs
+              </h2>
+            </ScrollReveal>
+
+            {route.routeLine?.length > 0 && (
+              <ScrollReveal>
+                <ol className="flex flex-wrap items-center gap-x-2 gap-y-3 mb-8">
+                  {[route.origin, ...route.routeLine, route.destination].map((place, i, arr) => (
+                    <li key={`${place}-${i}`} className="flex items-center gap-2">
+                      <span className={`px-3 py-1.5 rounded-full text-sm font-bold ${i === 0 || i === arr.length - 1 ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}`}>
+                        {place}
+                      </span>
+                      {i < arr.length - 1 && <ChevronRight className="w-4 h-4 text-slate-300" aria-hidden="true" />}
+                    </li>
+                  ))}
+                </ol>
+              </ScrollReveal>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {route.highway && (
+                <ScrollReveal>
+                  <div className="bg-white rounded-2xl border border-slate-100 p-5 h-full">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Navigation className="w-4 h-4 text-emerald-600" />
+                      <h3 className="font-black text-slate-900 text-sm">Highway</h3>
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">{route.highway}</p>
+                  </div>
+                </ScrollReveal>
+              )}
+              {route.roadCondition && (
+                <ScrollReveal delay={40}>
+                  <div className="bg-white rounded-2xl border border-slate-100 p-5 h-full">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Route className="w-4 h-4 text-emerald-600" />
+                      <h3 className="font-black text-slate-900 text-sm">Road condition</h3>
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">{route.roadCondition}</p>
+                  </div>
+                </ScrollReveal>
+              )}
+              {route.namedStops?.length > 0 && (
+                <ScrollReveal delay={80}>
+                  <div className="bg-white rounded-2xl border border-slate-100 p-5 h-full">
+                    <div className="flex items-center gap-2 mb-2">
+                      <MapPin className="w-4 h-4 text-emerald-600" />
+                      <h3 className="font-black text-slate-900 text-sm">Towns on the way</h3>
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">{route.namedStops.join(' · ')}</p>
+                    {/* No kilometre figure against each: the records name the towns
+                        but not their distance from the start, and a number invented
+                        to fill that gap would read exactly like a measured one. */}
+                  </div>
+                </ScrollReveal>
+              )}
+              {route.bestTime && (
+                <ScrollReveal delay={120}>
+                  <div className="bg-white rounded-2xl border border-slate-100 p-5 h-full">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Calendar className="w-4 h-4 text-emerald-600" />
+                      <h3 className="font-black text-slate-900 text-sm">When to go</h3>
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">{route.bestTime}</p>
+                  </div>
+                </ScrollReveal>
+              )}
+            </div>
+
+            {route.localTip && (
+              <ScrollReveal delay={160}>
+                <div className="mt-4 bg-emerald-50 rounded-2xl border border-emerald-100 p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Info className="w-4 h-4 text-emerald-700" />
+                    <h3 className="font-black text-emerald-900 text-sm">Worth knowing</h3>
+                  </div>
+                  <p className="text-emerald-900/80 text-sm leading-relaxed">{route.localTip}</p>
+                </div>
+              </ScrollReveal>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* ━━━ PRICING: Premium bento layout ━━━ */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-900">
@@ -397,14 +511,30 @@ export default function TravelByCarClient({
         <span className="h-px w-12 bg-gradient-to-l from-transparent to-emerald-300" />
       </div>
 
-      {/* ━━━ SEASON TABS + TIPS: Bento asymmetric ━━━ */}
+      {/* ━━━ SEASON TABS + TIPS: Bento asymmetric ━━━
+          Every panel below is conditional on having something to put in it. The
+          178 generated corridors carry no per-season warnings, no hand-written
+          driving tips, no food-stop list and no fuel-station count, and without
+          these gates the live pages rendered five confident headings — "Seasonal
+          Road Conditions", "Driving Tips", "Food Stops", "Fuel Planning" — over
+          nothing at all. The heading itself also changes, because "When to Go"
+          above an empty panel is worse than no panel. ━━━ */}
+      {(seasons.length > 0 || route.drivingTips.length > 0 || route.foodStops.length > 0
+        || route.bestCarType || route.petrolStops > 0) && (
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
-            <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1">When to Go</p>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-8">Seasonal Road Conditions</h2>
+            <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1">
+              {seasons.length > 0 ? 'When to Go' : 'Before You Drive'}
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-8">
+              {seasons.length > 0
+                ? 'Seasonal Road Conditions'
+                : `Planning the ${route.origin} to ${route.destination} drive`}
+            </h2>
           </ScrollReveal>
 
+          {seasons.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
             {/* Season tabs */}
             <div className="lg:col-span-2 flex flex-row lg:flex-col gap-2">
@@ -439,9 +569,12 @@ export default function TravelByCarClient({
               ))}
             </div>
           </div>
+          )}
 
           {/* Tips + Food bento row */}
+          {(route.drivingTips.length > 0 || route.foodStops.length > 0) && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
+            {route.drivingTips.length > 0 && (
             <ScrollReveal className="lg:col-span-2">
               <div className="bg-white rounded-2xl border border-slate-100 p-6 h-full">
                 <div className="flex items-center gap-2 mb-5">
@@ -458,7 +591,9 @@ export default function TravelByCarClient({
                 </div>
               </div>
             </ScrollReveal>
+            )}
 
+            {route.foodStops.length > 0 && (
             <ScrollReveal stagger={100}>
               <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl border border-amber-100 p-6 h-full">
                 <div className="flex items-center gap-2 mb-5">
@@ -475,20 +610,34 @@ export default function TravelByCarClient({
                 </div>
               </div>
             </ScrollReveal>
+            )}
           </div>
+          )}
 
           {/* Car + Fuel recommendation */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            {route.bestCarType && (
             <ScrollReveal>
               <div className="bg-slate-900 rounded-2xl p-6 text-white">
                 <Car className="w-5 h-5 text-[#FACF2D] mb-3" />
                 <h3 className="font-black mb-2">Best Car for This Trip</h3>
                 <p className="text-white/50 text-sm leading-relaxed">
                   We recommend <span className="text-[#FACF2D] font-bold">{route.bestCarType}</span> for the {route.origin} to {route.destination} drive.
-                  {route.bestCarType.toLowerCase().includes('suv') ? ' Mountain roads and luggage space make SUVs ideal.' : ' Well-maintained highway makes a sedan the perfect, cost-effective choice.'}
+                  {/* Keyed on the route's terrain, not on the vehicle's name.
+                      Reading 'suv' out of bestCarType told every reader of a
+                      390 km plains corridor that "mountain roads make SUVs
+                      ideal" — Delhi to Ajmer recommends an SUV for distance and
+                      luggage, and crosses no mountain. */}
+                  {hilly
+                    ? ' On a long climb engine and ground clearance matter more than seat count.'
+                    : route.totalDistance >= 250
+                      ? ' Over this distance the extra legroom and boot space are what you notice.'
+                      : ' Well-maintained highway makes a sedan the comfortable, cost-effective choice.'}
                 </p>
               </div>
             </ScrollReveal>
+            )}
+            {route.petrolStops > 0 && (
             <ScrollReveal stagger={80}>
               <div className="bg-slate-900 rounded-2xl p-6 text-white">
                 <Fuel className="w-5 h-5 text-emerald-400 mb-3" />
@@ -499,9 +648,12 @@ export default function TravelByCarClient({
                 </p>
               </div>
             </ScrollReveal>
+            )}
           </div>
         </div>
       </section>
+
+      )}
 
       {/* ━━━ RICH UI: Infographic + Calculator + Quote + Long-Tail FAQ + Citations ━━━ */}
       <TravelByCarRichBlock route={route} />
@@ -559,15 +711,34 @@ export default function TravelByCarClient({
 
 function TravelByCarRichBlock({ route }) {
   const distanceKm = route.totalDistance || 250;
-  const sedanFareNum = parseInt((route.cabFares?.sedan || '').replace(/[^0-9]/g, ''), 10) || 4000;
-  const drivingHours = parseFloat((route.drivingTime || '5').toString().replace(/[^0-9.]/g, '')) || 5;
+  const sedanFareNum = parseInt((route.cabFares?.sedan || '').replace(/[^0-9]/g, ''), 10) || 0;
+
+  // drivingTime is written as a range — "12-13 hours". Stripping every
+  // non-digit character from that string concatenates the two ends of the
+  // range: "12-13 hours" became 1213, and the panel would have displayed a
+  // 1,213-hour drive to Manali the moment it was given a real number to show.
+  // Take the first figure in the range, which is what "from" means anyway.
+  const drivingHours = (() => {
+    const m = String(route.drivingTime || '').match(/\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : 0;
+  })();
+
+  // petrolStops, not fuelStops. The record has never carried a fuelStops field,
+  // so this read undefined on all 87 pages and fell through to a constant —
+  // Delhi to Manali has 8 stations in its record and the panel claimed 3.
+  const fuelStopCount = Number(route.petrolStops) || 0;
+
   const stats = [
     { value: distanceKm, suffix: ' km', label: 'Total distance', sublabel: 'one-way' },
     { value: drivingHours, suffix: ' hr', label: 'Driving time', sublabel: 'plus stops', format: 'decimal' },
     { value: sedanFareNum, prefix: '₹', label: 'Sedan from', sublabel: 'all-inclusive', format: 'compact' },
-    { value: route.fuelStops?.length || 3, label: 'Fuel stops', sublabel: 'recommended en-route' },
-  ];
+    { value: fuelStopCount, label: 'Fuel stations', sublabel: 'en route' },
+  ].filter((s) => s.value > 0);
 
+  // The route facts below are what make this block differ between corridors.
+  // Without them the generator has nothing to select on and every driving guide
+  // gets the same questions — which is exactly what it was doing: 71.2% of this
+  // block's text was shared with the same block on an unrelated route.
   const longTailFaqs = generateLongTailFaqs({
     mode: 'travel-by-car',
     origin: route.origin,
@@ -578,6 +749,11 @@ function TravelByCarRichBlock({ route }) {
     suvFare: route.cabFares?.suv,
     tempoFare: route.cabFares?.tempo,
     highway: route.highway,
+    roadMap: route.roadMap,
+    foodStops: route.foodStops,
+    petrolStops: route.petrolStops,
+    seasonalWarnings: route.seasonalWarnings,
+    bestCarType: route.bestCarType,
   });
 
   const founderQuote = getFounderQuoteForContext('travel-by-car');
@@ -599,11 +775,17 @@ function TravelByCarRichBlock({ route }) {
             <PriceCalculator
               distanceKm={distanceKm}
               mode="one-way"
+              // Rates come from the rate card rather than being typed here.
+              // They were sedan 11 / SUV 14 / tempo 20 and 24, while the fare
+              // table higher up the same page computes from PER_KM — so the
+              // page quoted an SUV at ₹14/km in the calculator and ₹15/km in
+              // the table, for the same journey. pricing.js exists precisely to
+              // stop that, and says so in its own header.
               vehicles={[
-                { key: 'sedan', label: 'Sedan', ratePerKm: 11 },
-                { key: 'suv', label: 'SUV', ratePerKm: 14 },
-                { key: 'tempo12', label: '12-Seater', ratePerKm: 20 },
-                { key: 'tempo17', label: '17-Seater', ratePerKm: 24 },
+                { key: 'sedan', label: 'Sedan', ratePerKm: PER_KM.sedan },
+                { key: 'suv', label: 'SUV', ratePerKm: PER_KM.suv },
+                { key: 'innova', label: 'Innova', ratePerKm: PER_KM.innova },
+                { key: 'tempo', label: 'Tempo Traveller', ratePerKm: PER_KM.tempo },
               ]}
               tone="emerald"
               originName={route.origin}

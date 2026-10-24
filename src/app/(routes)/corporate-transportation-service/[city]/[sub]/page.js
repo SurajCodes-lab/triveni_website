@@ -23,6 +23,8 @@ import {
 } from "@/lib/seo/speakable-helpers";
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { corporateComboFaqs } from '@/utilis/corporateComboFaqs';
+import { getCorporateCityLocal } from '@/utilis/corporateCityLocal';
 const SITE_URL = "https://www.trivenicabs.in";
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -46,27 +48,40 @@ function buildIntro(city, item) {
   return `Triveni Cabs™ runs ${item.name} corporate transport in ${city.name} — employee pick-up & drop, shift shuttles, executive travel and airport transfers, billed from ₹11/km. ${areas ? `We cover ${city.name} hubs like ${areas}, ` : ""}with a dedicated account manager, GST invoicing, MIS reports, GPS-tracked vehicles, verified drivers and a 30-minute backup guarantee on 24/7 operations.`;
 }
 
-function buildComboFaqs(city, item, kind) {
-  const areas = (Array.isArray(city.businessAreas) ? city.businessAreas : [])
-    .slice(0, 3)
-    .map((a) => a.name || a)
-    .join(", ");
-  const combo = [
-    {
-      question: `How much does ${item.name} corporate transport cost in ${city.name}?`,
-      answer: `${item.name} corporate transport in ${city.name} starts at ₹11/km, with per-trip, monthly-package and annual-contract options. Final pricing depends on headcount, shift timings, vehicle mix and routes. Share your requirement on 7668570551 or request a proposal and we send a transparent, GST-invoiced quote within 2–4 hours.`,
-    },
-    {
-      question: `Which ${city.name} areas do you cover for ${item.name} transport?`,
-      answer: `We cover all major ${city.name} corporate clusters${areas ? `, including ${areas}` : ""}, plus business parks, SEZs and residential pickup zones across the city. Drivers know ${city.name} routes and gate access, so employees reach on time.`,
-    },
-    {
-      question: `How do we start ${item.name} transport for our ${city.name} office?`,
-      answer: `Share your roster (headcount, addresses, shift timings) by call, WhatsApp or the online form. We optimise routes, assign right-sized vehicles and a dedicated account manager, and go live — usually within 24–48 hours for ${city.name} accounts.`,
-    },
-  ];
-  return [...combo, ...(item.faqs || [])];
+/**
+ * Week 54: the questions now read corporateCityLocal as well.
+ *
+ * Corporate service is 140 pages at 2.2% unique share — the worst in the
+ * uniqueness audit. The cause is structural: a page is a city crossed with an
+ * industry, and the old FAQ used only the city NAME and the industry NAME in
+ * otherwise fixed prose, plus four questions lifted whole from the industry
+ * record and therefore identical on every city that industry appears in.
+ *
+ * corporateCityLocal holds the genuinely local operating facts for all nine
+ * combo cities — five named commute corridors, the city's shift pattern, its
+ * industry weighting, real airport timings, and a local compliance note — and
+ * this page never imported it. That is the content belonging to Delhi x IT and
+ * to nothing else. See corporateComboFaqs.js.
+ *
+ * The industry's own questions are appended after the derived ones rather than
+ * replaced: they answer real industry questions and they are the fallback if a
+ * city's local record is ever missing.
+ */
+function buildComboFaqs(city, item, kind, local) {
+  const derived = corporateComboFaqs(city, item, local, kind);
+  const own = Array.isArray(item.faqs) ? item.faqs : [];
+  // Drop an industry question whose subject a derived question already covers,
+  // so the page does not ask about pricing or shifts twice.
+  const covered = derived.map((d) => d.question.toLowerCase());
+  const keep = own.filter((f) => {
+    const q = String(f.question || '').toLowerCase();
+    const topic = /shift|timing|price|pricing|cost|bill|vehicle|fleet|start|onboard/.exec(q);
+    if (!topic) return true;
+    return !covered.some((c) => c.includes(topic[0]));
+  });
+  return [...derived, ...keep];
 }
+
 
 export async function generateMetadata({ params }) {
   const { city: citySlug, sub: subSlug } = await params;
@@ -115,7 +130,7 @@ export default async function CorporateComboPage({ params }) {
   const today = (getContentUpdatedOn(`/corporate-transportation-service/${citySlug}/${subSlug}`) || getTodayDate());
 
   const intro = buildIntro(city, item);
-  const faqs = buildComboFaqs(city, item, kind);
+  const faqs = buildComboFaqs(city, item, kind, getCorporateCityLocal(citySlug));
   const { aggregateRating, review } = getRatingAndReviews(`corp-${citySlug}-${subSlug}`, "corporate");
 
   const otherSubs = getCorporateSubSlugs()

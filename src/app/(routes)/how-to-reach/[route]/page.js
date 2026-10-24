@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getHowToReachRoute, getAllHowToReachSlugs, getRelatedHowToReachRoutes } from '@/utilis/howToReachRouteData';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import HowToReachClient from '@/components/how-to-reach/HowToReachClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';

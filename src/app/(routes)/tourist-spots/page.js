@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import { MapPin, ChevronRight, Phone, Shield, Clock, Users, Star, Car, Compass, Camera, Heart, Landmark } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
@@ -153,7 +152,7 @@ export default function TouristSpotsPage() {
 
   const trustFeatures = [
     { icon: Shield, title: "Verified Drivers", desc: "Background-checked & trained" },
-    { icon: Star, title: "4.9 Rating", desc: "2,847+ happy travelers" },
+    { icon: Star, title: "4.9 Rating", desc: "354+ happy travelers" },
     { icon: Clock, title: "24/7 Support", desc: "Round-the-clock assistance" },
     { icon: Car, title: "AC Vehicles", desc: "Clean & comfortable fleet" },
   ];

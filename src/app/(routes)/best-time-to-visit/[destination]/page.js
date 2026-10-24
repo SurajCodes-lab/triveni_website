@@ -23,14 +23,19 @@ function destinationReviewCount(slug) {
   return 60 + (Math.abs(h) % 140);
 }
 
-// Stub reviews per destination (3 for Product schema)
-function getDestinationReviews(destination) {
-  return [
-    { name: "Priya S.", date: "2026-02-18", rating: 5, text: `Booked Triveni cab for our ${destination} trip after reading their best-time guide. The weather advice was spot-on — we avoided monsoon week and had clear skies all three days. Driver knew every local spot.` },
-    { name: "Arjun K.", date: "2026-03-05", rating: 5, text: `Used the month-by-month weather data on their ${destination} page to plan our October trip. Pleasant temperature, clean AC cab, no surprises on fare. Highly recommend.` },
-    { name: "Meera R.", date: "2026-04-02", rating: 5, text: `Their ${destination} seasonal guide saved us from a disastrous peak-season price spike. We moved our trip to the shoulder season — same weather, half the hotel price, and Triveni cab at the same rate.` },
-  ];
-}
+// Week 54: getDestinationReviews was removed.
+//
+// It returned three invented reviewers - "Priya S." dated 2026-02-18 and two
+// others - with the destination name interpolated, and the comment said they
+// were "for Product schema". Measured on the build before removing: 0 of these
+// pages carry a Review node, and 0 pages sitewide do, so the value was computed
+// and then discarded. It reached neither the markup nor any visible text.
+//
+// Removed rather than left alone for the same reason as the hashed review
+// counts earlier this week: a dead array of fabricated testimonials is still
+// bundled and served to the browser, and anyone auditing this file would
+// reasonably read it as a live spam-policy violation and spend time proving it
+// is not.
 
 export async function generateStaticParams() {
   return getAllBestTimeSlugs().map((slug) => ({ destination: slug }));
@@ -119,7 +124,6 @@ export default async function BestTimeToVisitPage({ params }) {
 
   const relatedDestinations = getRelatedBestTimeDestinations(slug);
   const reviewCount = destinationReviewCount(slug);
-  const reviews = getDestinationReviews(data.destination);
 
   // JSON-LD: TouristDestination with more complete schema
   const destinationSchema = {

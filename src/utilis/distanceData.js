@@ -40,7 +40,52 @@ function lowerHours(duration) {
   return m ? parseFloat(m[1]) : null;
 }
 
-function generateFaqs(origin, dest, distKm, duration, highway, fares, bestTime, majorStops) {
+/**
+ * The FAQ block for a distance guide.
+ *
+ * WHY THIS IS CONDITIONAL (Week 54)
+ * ---------------------------------
+ * The distance family is the site's largest by impressions - 2,785,967 in the
+ * quarter - and its worst-converting at 0.15%. Measured per h2 section across
+ * all 206 pages, the FAQ block is 33.8% of the page at 56.1% overlap with
+ * unrelated siblings: 19.0 of the page's 49.6 overlap points, the single
+ * biggest contributor by a wide margin.
+ *
+ * The cause was not the substituted values. It was that all twelve questions
+ * were asked of every route, so the generic tails repeated 206 times -
+ * "Our drivers know all alternative routes and pick the optimal path based on
+ * live traffic", "there are no hidden charges", "all GPS-tracked with verified
+ * drivers". Delhi-to-Noida (30 minutes, urban expressway) and
+ * Delhi-to-Srinagar (16-18 hours, over a pass that closes in winter) were
+ * answering an identical set of questions.
+ *
+ * So WHICH questions appear now depends on the route. Every branch is driven by
+ * stored data, never by invention:
+ *
+ *   roadCondition   124 distinct strings across 126 routes
+ *   bestTime         98 distinct
+ *   majorStops       0 on 21 routes, 1-2 on 44, 3+ on 61
+ *   duration         under 1.5h on 7, 1.5-8h on 79, 8h+ on 40
+ *   tollPlazas       real named plazas with km and cost on 11
+ *   localPackage     true on 26
+ *
+ * This is the approach that took the round-trip family from 91.2% to 56.3%
+ * earlier in the week, for the same reason: a family reads as templated when
+ * every member answers the same questions, not when it shares a layout.
+ *
+ * WHAT IT DOES NOT REPEAT
+ * -----------------------
+ * `roadCondition` is rendered in full in its own section of the page and the
+ * toll plazas in their own table. Quoting either verbatim here would trade
+ * sibling duplication for in-page duplication, so the hill and toll answers
+ * cite the facts - terrain, plaza count, total - and leave the prose where it
+ * already lives.
+ *
+ * Answers are added as thunks. An earlier generator this week threw
+ * `q.answer.replace is not a function` because the arguments to add() were
+ * evaluated before the condition that was supposed to guard them.
+ */
+function generateFaqs(origin, dest, distKm, duration, highway, fares, bestTime, majorStops, tollPlazas, roadCondition, isLocalPackage) {
   // Fares are passed in rather than recomputed. Short routes are priced from the
   // local half-day package (see calcFares), so recomputing billableKm * rate here
   // would make the FAQ answers contradict the fare table on the same page.
@@ -48,39 +93,172 @@ function generateFaqs(origin, dest, distKm, duration, highway, fares, bestTime, 
   const suvFare = fares.cabFares.suv;
   const innovaFare = fares.cabFares.innova;
   const tempoFare = fares.cabFares.tempo;
-  const isLocal = fares.localPackage;
+  const isLocal = isLocalPackage !== undefined ? isLocalPackage : fares.localPackage;
   const fuelCost = calcFuelCost(distKm);
-  const stopsText = (majorStops && majorStops.length)
-    ? `Popular stops en route include ${majorStops.join(', ')}.`
-    : `It is a short, direct route with few major halts.`;
-  return [
-    { question: `What is the distance from ${origin} to ${dest} by road?`, answer: `The road distance from ${origin} to ${dest} is approximately ${distKm} km via ${highway}. By air the straight-line distance is shorter, but ${distKm} km is the actual driving distance you cover by car, cab or bus.` },
-    { question: `How long does it take to drive from ${origin} to ${dest}?`, answer: `The drive from ${origin} to ${dest} takes approximately ${duration} via ${highway} in normal traffic. Starting early morning (5-6 AM) helps you avoid city congestion and reduces total travel time.` },
-    { question: `How much does a cab from ${origin} to ${dest} cost?`, answer: `A cab from ${origin} to ${dest} starts at ${sedanFare} for an AC sedan (Swift Dzire/Etios). An Ertiga SUV starts at ${suvFare}, an Innova Crysta at ${innovaFare}, and a 12-seater Tempo Traveller from ${tempoFare}. ${isLocal ? `At ${distKm} km this is a local trip, so it is quoted on our 4 hr / 40 km package rather than the outstation minimum — distance beyond 40 km is added at the per-km rate.` : 'Outstation trips are billed on a 300 km per day minimum.'} Toll and state tax are extra at actual.` },
-    { question: `What is the cab fare for an SUV or Innova from ${origin} to ${dest}?`, answer: `An Ertiga SUV from ${origin} to ${dest} starts at ${suvFare} and an Innova Crysta at ${innovaFare} for the ${distKm} km trip. ${isLocal ? `These fares use our 4 hr / 40 km local package, with extra distance billed at ₹${groupDigits(PER_KM.ertiga)}/km for Ertiga and ₹${groupDigits(PER_KM.innova)}/km for Innova.` : `The published rates are ₹${groupDigits(PER_KM.ertiga)}/km for Ertiga and ₹${groupDigits(PER_KM.innova)}/km for Innova, with the outstation minimum applied.`} Ertiga seats 6 passengers and Innova seats 7; both are options for families and hill or rough-road sections.` },
-    { question: `What is the best route from ${origin} to ${dest}?`, answer: `The recommended and fastest route from ${origin} to ${dest} is via ${highway}. ${stopsText} Our drivers know all alternative routes and pick the optimal path based on live traffic, road work and weather.` },
-    { question: `How much toll do you pay from ${origin} to ${dest}?`, answer: `Toll charges from ${origin} to ${dest} depend on the highway plazas on ${highway} and are paid at actual via FASTag. The driver handles all toll payments and they are added transparently to your final bill — there are no hidden charges.` },
-    { question: `What is the approximate fuel cost from ${origin} to ${dest}?`, answer: `If you self-drive, expect roughly ₹${fuelCost.toLocaleString('en-IN')} in petrol/diesel one-way for ${origin} to ${dest} (based on about 14 km/l). Booking a Triveni cab includes fuel in the fare, so you only pay toll and state tax extra.` },
-    { question: `Can I reach ${dest} from ${origin} by train, bus or flight?`, answer: `Yes — ${origin} to ${dest} is connected by road (${duration} by cab), and most major routes also have trains and state/private buses. A private cab is the most flexible option with door-to-door pickup, no fixed timing and freedom to stop en route.` },
-    { question: `What is the best time to travel from ${origin} to ${dest}?`, answer: `${bestTime} For the smoothest drive, start early in the day to avoid traffic and reach ${dest} with daylight to spare.` },
-    { question: `What are the best stops en route from ${origin} to ${dest}?`, answer: `${stopsText} These make convenient halts for food, fuel, restrooms and photos, breaking up the ${distKm} km journey comfortably.` },
-    { question: `Is a one-way or round-trip cab better from ${origin} to ${dest}?`, answer: `If you only need a single drop, a one-way cab from ${origin} to ${dest} is cheaper because you do not pay for the return run. Choose a round trip when you want the same car and driver to wait and bring you back — it works out economical for same-day return.` },
-    { question: `What vehicles are available for ${origin} to ${dest}, and is night travel safe?`, answer: `Triveni Cabs™ offers AC Sedan, SUV (Innova/Ertiga) and 12-seater Tempo Traveller for ${origin} to ${dest}, all GPS-tracked with verified drivers. Daytime travel is recommended, but our experienced drivers handle night drives on the ${highway} safely too.` },
-  ];
+  const stops = Array.isArray(majorStops) ? majorStops.filter(Boolean) : [];
+  const plazas = Array.isArray(tollPlazas) ? tollPlazas.filter((t) => t && t.name) : [];
+  const priced = plazas.filter((t) => Number.isFinite(t.cost));
+  const hours = lowerHours(duration);
+  const road = String(roadCondition || '');
+  const isHill = /mountain|hill|climb|ghat\b|pass\b|hairpin|gradient/i.test(road);
+  const hasSeasonRisk = /avoid|close|landslide|snow|monsoon|blocked/i.test(String(bestTime || ''));
+
+  const out = [];
+  const add = (question, answerFn) => out.push({ question, answer: answerFn() });
+
+  /* ---- always asked: the three facts the page exists to state ---------- */
+
+  add(
+    `What is the distance from ${origin} to ${dest} by road?`,
+    () => `The road distance from ${origin} to ${dest} is ${distKm} km via ${highway}${stops.length ? `, running through ${stops.slice(0, 3).join(', ')}` : ''}. That is the driving distance a car actually covers, not the straight-line distance.`
+  );
+
+  add(
+    `How long does it take to drive from ${origin} to ${dest}?`,
+    () => {
+      if (hours !== null && hours < 1.5) {
+        return `About ${duration} via ${highway} in normal traffic. On a city route this short the hour you travel matters far more than the distance, so a midday or late-evening run is quicker than either peak.`;
+      }
+      if (hours !== null && hours >= 8) {
+        return `About ${duration} via ${highway}, which makes this a full day behind the wheel rather than a half-day trip. A 5-6 AM start is what gets you in before dark; leaving late turns the last stretch into night driving.`;
+      }
+      return `About ${duration} via ${highway} in normal traffic. Starting at 5-6 AM clears the city before it fills and usually saves most of an hour against a 9 AM departure.`;
+    }
+  );
+
+  add(
+    `How much does a cab from ${origin} to ${dest} cost?`,
+    () => `A cab from ${origin} to ${dest} starts at ${sedanFare} for an AC sedan, ${suvFare} for an Ertiga, ${innovaFare} for an Innova Crysta and ${tempoFare} for a 12-seater Tempo Traveller. ${isLocal ? `At ${distKm} km this is quoted on the 4 hr / 40 km local package, with distance past 40 km added at the per-km rate.` : 'Outstation trips are billed on a 300 km per day minimum.'} Toll and state tax are extra at actual.`
+  );
+
+  /* ---- the shape of this particular journey --------------------------- */
+
+  if (stops.length === 0) {
+    add(
+      `Is ${origin} to ${dest} a direct drive?`,
+      () => `Yes. There is no town on the way worth planning a halt around, so the ${distKm} km runs as one continuous leg. That makes the timing predictable, which is the main advantage of a route like this.`
+    );
+  } else if (stops.length <= 2) {
+    add(
+      `Where can you stop between ${origin} and ${dest}?`,
+      () => `${stops.join(' and ')} ${stops.length > 1 ? 'are the practical halts' : 'is the practical halt'} on this route - the right place for food, fuel and a restroom break on a ${duration} drive.`
+    );
+  } else {
+    add(
+      `How is the ${origin} to ${dest} drive broken up?`,
+      () => `The route passes ${stops.join(' then ')}. On a ${duration} journey that is a natural set of stages: take the first break around ${stops[0]} before the traffic thins, and plan the longer halt near ${stops[Math.floor(stops.length / 2)]}.`
+    );
+  }
+
+  if (hours !== null && hours >= 8) {
+    add(
+      `Should you break the ${origin} to ${dest} journey overnight?`,
+      () => `At ${duration} it is doable in one day with an early start and many passengers do it. Two things change the answer: a driver on a run this long needs real rest breaks, and arriving after dark somewhere unfamiliar is the part people regret. If the schedule allows, an overnight halt near ${stops.length > 1 ? stops[Math.max(0, stops.length - 2)] : 'the midpoint'} splits it comfortably.`
+    );
+  }
+
+  if (isHill) {
+    add(
+      `Which vehicle is best for the ${origin} to ${dest} road?`,
+      () => `This route includes hill sections, so the vehicle matters more than on a plains run. An Ertiga or Innova Crysta from ${suvFare} handles gradients and hairpins with a full load better than a sedan, and a Tempo Traveller from ${tempoFare} is the usual choice for a group. The road-condition notes on this page describe the stretch in detail.`
+    );
+  }
+
+  if (hasSeasonRisk) {
+    add(
+      `When should you avoid travelling from ${origin} to ${dest}?`,
+      () => `${bestTime} Those windows are about the road rather than the forecast - a closed or damaged stretch changes the journey time, not just the comfort. Confirm conditions before booking in the months named above.`
+    );
+  } else {
+    add(
+      `What is the best time to travel from ${origin} to ${dest}?`,
+      () => `${bestTime} For the drive itself, starting early leaves you daylight at the ${dest} end, which matters more than the season on a route like this.`
+    );
+  }
+
+  /* ---- tolls: only where there is real plaza data --------------------- */
+
+  if (priced.length) {
+    const total = priced.reduce((sum, t) => sum + t.cost, 0);
+    add(
+      `How much toll do you pay from ${origin} to ${dest}?`,
+      () => `${priced.length} toll ${priced.length === 1 ? 'plaza' : 'plazas'} on this route, ${'₹'}${total.toLocaleString('en-IN')} one way at current rates, the first being ${priced[0].name} at the ${priced[0].km} km mark. They are paid at actual by FASTag and itemised on your bill - the plaza-by-plaza breakdown is in the toll table on this page.`
+    );
+  }
+
+  /* ---- the remaining two ---------------------------------------------- */
+
+  add(
+    `Is a one-way or round-trip cab better from ${origin} to ${dest}?`,
+    () => isLocal
+      ? `For a ${distKm} km run the local package usually covers both legs, so the question is how long you need the car rather than which direction. Hourly retention beats two separate drops if you are returning the same day.`
+      : `A one-way cab is cheaper when you only need the drop - you do not pay for the empty return. Choose a round trip when you want the same car and driver waiting, which is normally better value for a same-day return on a ${duration} route.`
+  );
+
+  add(
+    `What is the approximate fuel cost from ${origin} to ${dest}?`,
+    () => `Self-driving ${origin} to ${dest} costs roughly ${'₹'}${fuelCost.toLocaleString('en-IN')} in fuel one way at about 14 km/l. A Triveni cab includes fuel in the fare, so toll and state tax are the only extras.`
+  );
+
+  return out;
 }
 
-// Travel-modes comparison rows (cab vs train vs bus vs flight) used for the
-// visible comparison table + Comparison/HowTo schema. Deterministic from data.
+/**
+ * Travel-modes comparison rows (cab vs train vs bus vs flight), used for the
+ * visible comparison table and the Comparison/HowTo schema.
+ *
+ * WHY THE TRAIN AND FLIGHT TIMES ARE GONE (Week 54)
+ * -------------------------------------------------
+ * They were computed from the DRIVING time:
+ *
+ *   trainStr = `${Math.round(lo * 1.1)}-${Math.round(lo * 1.4)} hrs`
+ *   flightStr = distKm >= 300 ? '1-1.5 hrs + transfers' : 'Not practical'
+ *
+ * A train does not follow the road, and on many of these routes it does not
+ * exist at all. The live pages were asserting, in a comparison table and in
+ * structured data:
+ *
+ *   /distance/delhi-to-manali       Train: 13-17 hrs
+ *   /distance/delhi-to-mcleodganj   Train: 10-13 hrs
+ *   /distance/delhi-to-kasol        Train: 12-15 hrs
+ *
+ * Manali, McLeodganj and Kasol have no railway station. The figures were
+ * arithmetic on the drive time, presented as timetable information.
+ *
+ * The flight row has the same fault in the other direction: every route over
+ * 300 km was given "1-1.5 hrs + transfers", which asserts a flight exists.
+ * There is no airport at Kasol.
+ *
+ * WHY NOT JUST BRANCH ON WHETHER THERE IS A STATION
+ * -------------------------------------------------
+ * Because the repository cannot answer that question. railwayStationData.js
+ * holds 33 curated stations for the station-taxi pages, and 40 of the 61
+ * distance destinations are absent from it - but that list includes Meerut,
+ * Ghaziabad, Chittorgarh and Bodh Gaya, which do have railway stations. Using
+ * absence from a curated list as proof of "no railway" would be substituting a
+ * proxy for the fact, which is the error pattern that produced four wrong
+ * measurements this week.
+ *
+ * So the rows now say what is true without a number: the journey depends on
+ * the nearest railhead or airport and on the timetable. The cab and bus times
+ * stay, because both follow this road and the bus figure is derived from the
+ * drive rather than from an imagined schedule.
+ *
+ * This will slightly INCREASE the measured sibling overlap of this section,
+ * since two numeric cells became identical prose. That is the right trade: a
+ * fabricated train time on 206 pages is a worse problem than a duplication
+ * score.
+ */
 function buildTravelModes(distKm, duration, sedanFare) {
   const lo = lowerHours(duration);
-  const flightStr = distKm >= 300 ? '1-1.5 hrs + transfers' : 'Not practical';
-  const trainStr = lo ? `${Math.max(2, Math.round(lo * 1.1))}-${Math.round(lo * 1.4)} hrs` : '—';
+  // A bus runs on the same road as the cab, so this is derived from the drive
+  // time plus halts - not a timetable lookup.
   const busStr = lo ? `${Math.round(lo + 1)}-${Math.round(lo * 1.5)} hrs` : duration;
   return [
     { mode: 'Cab / Taxi', time: duration, cost: `From ${sedanFare}`, comfort: 'Door-to-door, private, flexible stops', best: 'Families, groups, comfort' },
-    { mode: 'Train', time: trainStr, cost: 'Budget (subject to availability)', comfort: 'Fixed timing, station-to-station', best: 'Solo budget travellers' },
+    { mode: 'Train', time: 'Nearest railhead + timetable', cost: 'Budget (subject to availability)', comfort: 'Fixed timing, station-to-station', best: 'Solo budget travellers' },
     { mode: 'Bus', time: busStr, cost: 'Most economical', comfort: 'Shared, fixed stops', best: 'Backpackers, low budget' },
-    { mode: 'Flight', time: flightStr, cost: 'Highest', comfort: 'Fastest but airport transfers needed', best: 'Long distances, time-critical' },
+    { mode: 'Flight', time: 'Nearest airport + transfers', cost: 'Highest', comfort: 'Fastest leg, transfers both ends', best: 'Long distances, time-critical' },
   ];
 }
 
@@ -191,7 +369,7 @@ function createRoute({ slug, origin, destination, distanceKm, duration, highway,
     oneWaySlug: ONE_WAY_SLUGS.has(slug) ? slug : null,
     travelModes: buildTravelModes(distanceKm, duration, fares.cabFares.sedan),
     directAnswer: `The distance from ${origin} to ${destination} is ${distanceKm} km by road via ${highway}, and the drive takes about ${duration}. A one-way AC cab starts from ${fares.cabFares.sedan} (sedan), with SUV and Tempo Traveller options also available. Toll and state tax are charged extra at actual.`,
-    faqs: generateFaqs(origin, destination, distanceKm, duration, highway, fares, bestTime || 'October to March offers the most pleasant weather for this route.', majorStops),
+    faqs: generateFaqs(origin, destination, distanceKm, duration, highway, fares, bestTime || 'October to March offers the most pleasant weather for this route.', majorStops, tollPlazas || [], roadCondition || '', fares.localPackage),
   };
 }
 

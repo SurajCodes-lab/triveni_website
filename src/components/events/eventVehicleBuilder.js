@@ -1,3 +1,4 @@
+import { tightenTitle } from '@/lib/seo/serp-ctr';
 // src/components/events/eventVehicleBuilder.js
 // Metadata + JSON-LD for vehicle-for-event landing pages.
 import { eventVehicles } from "@/utilis/eventVehicleData";
@@ -14,7 +15,9 @@ const SITE_URL = "https://www.trivenicabs.in";
 export function buildEventVehicleMetadata(slug) {
   const d = eventVehicles[slug];
   const url = `${SITE_URL}/${d.slug}`;
-  const title = `${d.name} on Rent ${d.priceFrom} | AC + Coordinator`;
+  // Week 54: wrapped so the rendered <title> respects DISPLAY_BUDGET (58).
+  // "Tempo Traveller for Events on Rent ₹23/km | AC + Coordinator" is 60.
+  const title = tightenTitle(`${d.name} on Rent ${d.priceFrom} | AC + Coordinator`);
   const description = `${d.tagline}. ${d.seating}, dedicated event coordinator, GST invoice, 24/7 support. Weddings, corporate events & festivals. Call 7668570551.`;
   const ogTitle = `${d.name} — ${d.seating}, From ${d.priceFrom} | Triveni Cabs™`;
 

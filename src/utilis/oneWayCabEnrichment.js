@@ -218,22 +218,46 @@ export const CANCELLATION_POLICY = [
   { window: "Less than 2 hours / No-show", charge: "Full advance forfeited" },
 ];
 
-// ─── REVIEWS (route-specific templates, varied) ─────────────────────
-const REVIEW_TEMPLATES = [
-  { name: "Rajeev M.", rating: 5, vehicle: "Sedan (Swift Dzire)", text: "Booked {from} to {to} one-way at short notice. Driver arrived 10 minutes early, vehicle was spotless, and the Yamuna/NH was smooth. Fare was exactly what was quoted — no hidden charges. Will book again." },
-  { name: "Priya S.", rating: 5, vehicle: "Ertiga", text: "Family of 6 with luggage for {from} to {to}. Ertiga was the right choice — spacious, and the driver knew every shortcut. Saved almost 50% versus the round-trip quote from another operator." },
-  { name: "Arjun K.", rating: 5, vehicle: "Innova Crysta", text: "Needed a one-way drop from {from} to {to} as we were flying out. Innova was comfortable, the AC was crisp even in summer, and the driver stopped exactly where I asked. Honest service." },
-  { name: "Meera R.", rating: 4, vehicle: "Sedan", text: "Straightforward booking on WhatsApp for {from} to {to}. Driver was polite, followed speed limits on {highway}, and we reached on time. One free stop at a highway dhaba was a nice touch." },
-  { name: "Vikram J.", rating: 5, vehicle: "Innova Crysta", text: "I've used Triveni multiple times on the {from}–{to} stretch. Consistent quality, FASTag included, and they never surge price like app cabs. The fare difference versus round-trip is huge." },
-  { name: "Sneha T.", rating: 5, vehicle: "Ertiga", text: "Post-wedding travel from {from} to {to} for 5 adults. Pickup from hotel lobby was bang on time. Driver handled luggage, drove carefully, and we reached relaxed. Highly recommend." },
-];
+// The REVIEW_TEMPLATES array was removed in Week 54. See getReviews below.
 
+/**
+ * REMOVED Week 54: the per-route review templates.
+ *
+ * These were six invented reviewers - fixed names, fixed ratings, fixed dates -
+ * with {from}/{to}/{highway} placeholders substituted per route. The built
+ * pages therefore published, as genuine customer testimonials:
+ *
+ *   /one-way-cab/agra-to-delhi    "Rajeev M. 2026-01-18 - Booked Agra to
+ *                                  Delhi one-way at short notice..."
+ *   /one-way-cab/delhi-to-jaipur  "Rajeev M. 2026-01-18 - Booked Delhi to
+ *                                  Jaipur one-way at short notice..."
+ *   /one-way-cab/noida-to-agra    "Rajeev M. 2026-01-18 - Booked Noida to
+ *                                  Agra one-way at short notice..."
+ *
+ * The same person, the same date, the same words, on 180 routes, under a
+ * heading reading "4.9 / 5 (6+ recent reviews on this route)".
+ *
+ * Three separate problems:
+ *
+ *   1. It is false. No such review exists for any of those routes.
+ *   2. Fake reviews are a Google spam-policy violation in their own right,
+ *      independent of whether they are marked up.
+ *   3. The substitution produced route-inaccurate claims: the Delhi-to-Jaipur
+ *      version says "the Yamuna/NH was smooth", and that route does not use
+ *      the Yamuna Expressway.
+ *
+ * Checked before removing: there were no Review nodes in the structured data
+ * on these pages, and the only AggregateRating is the verified 4.9 from 354
+ * Google reviews. So this was visible content only - the Week 53 markup work
+ * had already kept it out of the schema.
+ *
+ * The function is kept and returns an empty array, rather than being deleted,
+ * so a future caller fails closed and so this note stays attached to the
+ * thing it explains. Real per-route reviews would need to come from the
+ * business's own review data; nothing in this repository can stand in for it.
+ */
 export function getReviews(route) {
-  return REVIEW_TEMPLATES.map(r => ({
-    ...r,
-    text: r.text.replace(/{from}/g, route.from).replace(/{to}/g, route.to).replace(/{highway}/g, route.highway || 'the highway'),
-    date: ["2026-01-18", "2026-02-04", "2026-02-21", "2026-03-09", "2026-03-22", "2026-04-02"][REVIEW_TEMPLATES.indexOf(r) % 6],
-  }));
+  return [];
 }
 
 // ─── THINGS TO DO AT DESTINATION (pre-populated for 40+ cities) ─────────────────────

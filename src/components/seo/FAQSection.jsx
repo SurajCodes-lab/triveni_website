@@ -156,9 +156,16 @@ const FAQSection = ({
       )}
 
       {/* FAQ Section */}
+      {/* Week 54: aria-labelledby only when there IS a heading to point at.
+          GuidePage renders its own SectionHead above this block and passes
+          title="" on purpose to avoid a duplicate heading — but the <h2> was
+          emitted anyway, so 77 pages shipped an empty <h2 id="faq-heading">
+          AND a section whose accessible name resolved to that empty string.
+          An empty heading is announced as a blank level by a screen reader
+          and gives a crawler an outline entry with no label. */}
       <section
         className={cn('py-12 md:py-16', className)}
-        aria-labelledby="faq-heading"
+        {...(title ? { 'aria-labelledby': 'faq-heading' } : { 'aria-label': 'Frequently asked questions' })}
         {...props}
       >
         <div className="container mx-auto px-4">
@@ -168,12 +175,14 @@ const FAQSection = ({
               <HelpCircle className="w-4 h-4" />
               <span>FAQs</span>
             </div>
-            <h2
-              id="faq-heading"
-              className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3"
-            >
-              {title}
-            </h2>
+            {title && (
+              <h2
+                id="faq-heading"
+                className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3"
+              >
+                {title}
+              </h2>
+            )}
             {subtitle && (
               <p className="text-gray-600 text-lg max-w-2xl mx-auto">
                 {subtitle}

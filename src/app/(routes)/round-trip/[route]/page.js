@@ -15,7 +15,7 @@ import { getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate, get
 // client component or blog.js lands in the browser bundle.
 import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
 import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { BASE_URL } from '@/lib/seo/constants';
 export const revalidate = 3600;
@@ -39,7 +39,14 @@ export async function generateMetadata({ params }) {
   // "how much / how far / how long" before the click. Parentheticals are
   // stripped from route.duration to keep the whole line inside ~160 characters.
   const snippetDuration = String(route.duration).replace(/\s*\([^)]*\)\s*/g, ' ').trim();
-  const description = `Sedan ₹${route.sedanRaw.toLocaleString('en-IN')} round trip · ${route.distanceKm.toLocaleString('en-IN')} km each way · ${snippetDuration} · 4.9★ Triveni Cabs™. Same driver throughout, 10% off.`;
+  // Week 54: the journey is named in it. Built from fare, distance and
+  // duration alone, any two routes sharing those three figures got a
+  // byte-identical snippet - /round-trip/delhi-to-bareilly,
+  // /round-trip/delhi-to-corbett and /round-trip/delhi-to-dehradun are all
+  // 260 km at ₹5,940. Same fault and same fix as the one-way family.
+  const description = tightenDescription(
+    `Sedan ₹${route.sedanRaw.toLocaleString('en-IN')} round trip · ${route.distanceKm.toLocaleString('en-IN')} km each way · ${snippetDuration} · ${route.origin} to ${route.destination} return cab. 4.9★ Triveni Cabs™, same driver throughout, 10% off.`
+  );
   // Social cards are not length-capped the way a SERP snippet is, so they keep
   // the fuller pitch.
   const socialDescription = `Book ${route.origin} to ${route.destination} round trip cab from ₹${route.sedanRaw.toLocaleString('en-IN')}. ${route.distanceKm} km one-way via ${route.highway}. Driver stays with you. ${route.nightHalt ? 'Night halt included.' : 'Same day return.'} 10% round trip discount. AC sedan, SUV, Tempo Traveller. Call 7668570551.`;
@@ -128,7 +135,7 @@ export default async function RoundTripPage({ params }) {
     serviceType: `Round Trip Cab Service ${route.origin} to ${route.destination}`,
     name: `${route.origin} to ${route.destination} Round Trip Cab by Triveni Cabs — ₹${route.sedanRaw.toLocaleString('en-IN')}`,
     brand: { '@type': 'Brand', name: 'Triveni Cabs' },
-    description: `Book round trip cab from ${route.origin} to ${route.destination} and back. ${route.distanceKm} km one-way, ${route.duration} via ${route.highway}. Sedan from ₹${route.sedanRaw.toLocaleString('en-IN')}. Driver stays with you.`,
+    description: tightenDescription(`Book round trip cab from ${route.origin} to ${route.destination} and back. ${route.distanceKm} km one-way, ${route.duration} via ${route.highway}. Sedan from ₹${route.sedanRaw.toLocaleString('en-IN')}. Driver stays with you.`),
     provider: {
       '@type': 'LocalBusiness',
       '@id': 'https://www.trivenicabs.in/#organization',
@@ -224,7 +231,7 @@ export default async function RoundTripPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `round-trip/${slug}`,
     headline: `${route.origin} to ${route.destination} Round Trip Cab (2026) — Fare, Itinerary & Booking Guide`,
-    description: `Complete guide to booking a ${route.origin} to ${route.destination} round trip cab: fares from ₹${route.sedanRaw.toLocaleString('en-IN')}, ${route.distanceKm} km one-way via ${route.highway}, ${route.totalRoundTripKm} km round trip, driver stays with you, 10% discount.`,
+    description: tightenDescription(`Complete guide to booking a ${route.origin} to ${route.destination} round trip cab: fares from ₹${route.sedanRaw.toLocaleString('en-IN')}, ${route.distanceKm} km one-way via ${route.highway}, ${route.totalRoundTripKm} km round trip, driver stays with you, 10% discount.`),
     image: getOgImageForSlug(slug),
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first'],

@@ -367,9 +367,32 @@ function getRelatedToursByCity__raw(city, currentSlug = '', limit = 4) {
   const cityInfo = getCityInfo(city);
   if (!cityInfo) return [];
 
+  // Week 54: attach the tour's real hero image.
+  //
+  // RelatedTours renders its photo as `{tour.image && <Image …/>}`, and the
+  // hardcoded cityInfo.tours entries carry name, slug, duration and price but
+  // no `image` - so the condition never fired and the related-tours grid
+  // rendered as four lines of plain text on every page that shows it. The
+  // nearby-destinations list twenty lines below this one does carry image
+  // paths, which is why that grid has always had pictures and this one has not.
+  //
+  // The path is resolved from sightseeingData by slug rather than copied into
+  // the list, so there is one source for a tour's imagery and a new tour does
+  // not need its picture registered in two places. `heroImage` first because
+  // that is the image the tour's own page leads with; images[0] is the
+  // fallback for the entries that have the array but not the field.
   return cityInfo.tours
     .filter(tour => tour.slug !== currentSlug)
-    .slice(0, limit);
+    .slice(0, limit)
+    .map((tour) => {
+      if (tour.image) return tour;
+      const full = sightseeingTours?.[tour.slug]
+        || (typeof getAllTours === 'function'
+          ? getAllTours().find((t) => t && t.slug === tour.slug)
+          : null);
+      const image = full?.heroImage || (Array.isArray(full?.images) ? full.images[0] : null);
+      return image ? { ...tour, image } : tour;
+    });
 }
 
 /**
@@ -694,13 +717,14 @@ function getPopularCities__raw() {
 function getPopularTours__raw(limit = 8) {
   const allTours = getAllTours();
 
-  // Sort by popularity (reviews) and return top tours
+  // Week 54: this sorted by `reviews.totalReviews` descending, so the tours
+  // that got internal links from across the site were chosen by an invented
+  // number - 91 distinct fabricated counts, now removed from sightseeingData.js.
+  //
+  // Authoring order replaces it. It is a human decision by whoever maintains
+  // the data file, stable across builds, and it does not claim to measure
+  // popularity. If real booking volume becomes available, sort by that.
   return allTours
-    .sort((a, b) => {
-      const aReviews = a.reviews?.totalReviews || 0;
-      const bReviews = b.reviews?.totalReviews || 0;
-      return bReviews - aReviews;
-    })
     .slice(0, limit)
     .map(tour => ({
       name: tour.name,

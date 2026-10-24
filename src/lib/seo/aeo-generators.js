@@ -547,7 +547,7 @@ export function generatePeopleAlsoAsk(pageType, data = {}) {
     tour: [
       {
         question: `Is ${tourName} worth it?`,
-        answer: `Yes, ${tourName} is highly recommended with a 4.8/5 rating from 2,500+ customers. It covers all major attractions with an experienced driver-guide, AC vehicle, and flexible timing. Customization is available at no extra cost.`
+        answer: `Yes, ${tourName} is highly recommended with a 4.9/5 rating from 354 customers. It covers all major attractions with an experienced driver-guide, AC vehicle, and flexible timing. Customization is available at no extra cost.`
       },
       {
         question: `Can I customize ${tourName}?`,
@@ -557,7 +557,7 @@ export function generatePeopleAlsoAsk(pageType, data = {}) {
     city: [
       {
         question: `Which is the best taxi service in ${city}?`,
-        answer: `Triveni Cabs™ is among the top-rated taxi services in ${city} with a 4.8/5 customer rating. We offer 24/7 availability, transparent pricing from ₹11/km, verified drivers, and GPS-tracked vehicles across all vehicle types.`
+        answer: `Triveni Cabs™ is among the top-rated taxi services in ${city} with a 4.9/5 customer rating. We offer 24/7 availability, transparent pricing from ₹11/km, verified drivers, and GPS-tracked vehicles across all vehicle types.`
       },
       {
         question: `How to book a cheap taxi in ${city}?`,

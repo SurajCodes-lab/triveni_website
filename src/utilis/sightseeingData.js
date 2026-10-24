@@ -1,3 +1,27 @@
+/*
+ * A NOTE ON PER-TOUR RATINGS  (Week 54)
+ *
+ * Until this week every tour in this file carried:
+ *
+ *     reviews: { averageRating: 4.7, totalReviews: 3421 }
+ *
+ * 132 of them, with 91 distinct counts between 987 and 8,932 and ratings from
+ * 4.3 to 4.9. None of it was collected. The display was removed earlier in the
+ * week, but the objects were still being passed to client components as props,
+ * so they were serialised into the flight payload of 188 built pages - present
+ * in the HTML, invisible to a reader, and readable by a crawler.
+ *
+ * They also decided internal linking: getPopularTours__raw() in
+ * linkingHelper.js ranked tours by totalReviews and returned the top of that
+ * list as "popular tours". Invented numbers were choosing which tours got
+ * links from across the site.
+ *
+ * Both are gone. The rating this business can publish is the 4.9 from 354
+ * reviews on its Google Business Profile, which belongs on the organisation
+ * node and is already there. It is a rating of the service, not of one tour.
+ *
+ * Do not add a per-tour rating back unless there is per-tour data behind it.
+ */
 // Sightseeing Tours Data
 
 export const sightseeingTours = {
@@ -133,10 +157,6 @@ export const sightseeingTours = {
                 "Start Day 2 by 8 AM to beat Solang Valley traffic and parking queues",
                 "Keep ID copies handy for inter-state and Atal Tunnel/Rohtang checkpoints"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 1640
-          },
           "coordinates": {
                 "latitude": 32.2396,
                 "longitude": 77.1887
@@ -293,10 +313,6 @@ export const sightseeingTours = {
                 "Book the Christmas-New Year window early for the best snow chances",
                 "Mall Road is vehicle-free - your driver drops you at the lift/Cart Road point"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 1490
-          },
           "coordinates": {
                 "latitude": 31.1048,
                 "longitude": 77.1734
@@ -447,10 +463,6 @@ export const sightseeingTours = {
                 "Book the April tulip-festival window early; Srinagar hotels fill fast",
                 "Budget separately for Gondola tickets and union pony/local-taxi at inner points"
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 1280
-          },
           "coordinates": {
                 "latitude": 34.0837,
                 "longitude": 74.7973
@@ -583,10 +595,6 @@ export const sightseeingTours = {
                 "Keep multiple ID copies - Inner Line checkpoints check permits repeatedly",
                 "Mobile network is limited; download offline maps and inform family in advance"
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 940
-          },
           "coordinates": {
                 "latitude": 34.1526,
                 "longitude": 77.5771
@@ -719,10 +727,6 @@ export const sightseeingTours = {
                 "Network is patchy; download offline maps and inform family of your plan",
                 "Pack warm layers and a sleeping-bag liner for the Chandratal camp night"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 760
-          },
           "coordinates": {
                 "latitude": 32.227,
                 "longitude": 78.0719
@@ -820,7 +824,6 @@ export const sightseeingTours = {
         "Carry ID proof and water bottle",
         "Best time to visit Lotus Temple is early morning"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 3421 },
       coordinates: { latitude: 28.6139, longitude: 77.2090 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -997,7 +1000,6 @@ export const sightseeingTours = {
         "Try local Kumaoni cuisine and Bal Mithai sweets",
         "Visit Tiffin Top for best sunrise views"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 2145 },
       coordinates: { latitude: 29.3803, longitude: 79.4636 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -1220,7 +1222,6 @@ export const sightseeingTours = {
         "Try local chaat and Maggi at mountain stalls",
         "Carry jacket even in summer for evening chill"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 1987 },
       coordinates: { latitude: 30.4598, longitude: 78.0644 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -1541,7 +1542,6 @@ export const sightseeingTours = {
         "Dhikala zone requires overnight stay permit",
         "Maintain silence during safari for better sightings"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 2543 },
       coordinates: { latitude: 29.5300, longitude: 78.7700 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (jungle terrain)",
@@ -1765,7 +1765,6 @@ export const sightseeingTours = {
         "Mathura-Vrindavan is strictly vegetarian - no eggs/alcohol",
         "Keep valuables safe in crowded temples"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3124 },
       coordinates: { latitude: 27.4924, longitude: 77.6737 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -2082,7 +2081,6 @@ export const sightseeingTours = {
         "Try royal thali for lunch experience",
         "Photography allowed but respect hotel guests' privacy"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 1654 },
       coordinates: { latitude: 27.9833, longitude: 76.3833 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access (heritage structure)",
@@ -2302,7 +2300,6 @@ export const sightseeingTours = {
         "Alwar famous for milk cake (kalakand) - try local sweets",
         "Sariska temple visit requires 20km drive inside reserve"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 1432 },
       coordinates: { latitude: 27.4728, longitude: 76.3950 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (safari terrain)",
@@ -2594,7 +2591,6 @@ export const sightseeingTours = {
         "Monkey Point has many monkeys, don't carry food openly",
         "Town closes early, plan evening activities accordingly"
       ],
-      reviews: { averageRating: 4.4, totalReviews: 1245 },
       coordinates: { latitude: 30.8983, longitude: 76.9650 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access (hilly terrain)",
@@ -2818,7 +2814,6 @@ export const sightseeingTours = {
         "Carry warm clothes (evenings can be cold)",
         "Perfect destination for senior citizens and families"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 987 },
       coordinates: { latitude: 29.8413, longitude: 78.6810 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -3121,7 +3116,6 @@ export const sightseeingTours = {
         "Lanes are narrow, walking is the best way to explore",
         "Be prepared for sensory overload and spiritual intensity"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4567 },
       coordinates: { latitude: 25.3176, longitude: 82.9739 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (narrow lanes, ghats with steps)",
@@ -3361,7 +3355,6 @@ export const sightseeingTours = {
         "Temple security strict during peak times - follow all protocols",
         "Distance: Delhi to Khatu Shyam 280 km, approximately 5.5-6 hours drive"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3845 },
       coordinates: { latitude: 27.6017, longitude: 74.9784 },
       groupSize: "1-15 persons",
       accessibility: "Wheelchair accessible but very challenging during crowded periods, long drive not ideal for elderly",
@@ -3678,7 +3671,6 @@ export const sightseeingTours = {
         "Budget approximately ₹8,000-15000 per person for hotels, food & monument tickets",
         "Consider extending to 4-5 days for more relaxed pace"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 8456 },
       coordinates: { latitude: 28.6139, longitude: 77.2090 },
       groupSize: "1-17 persons (depending on vehicle type)",
       accessibility: "Partially wheelchair accessible (many monuments have stairs and uneven terrain)",
@@ -3934,7 +3926,6 @@ export const sightseeingTours = {
         "Budget approximately ₹10,000-20000 per person for hotels, food & monuments",
         "This pace is ideal for families with children or elderly travelers"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 6234 },
       coordinates: { latitude: 28.6139, longitude: 77.2090 },
       groupSize: "1-17 persons (depending on vehicle type)",
       accessibility: "Partially wheelchair accessible",
@@ -4258,7 +4249,6 @@ export const sightseeingTours = {
         "Budget approximately ₹12,000-25000 per person for hotels, food, monuments & activities",
         "This tour pace perfect for photography enthusiasts and culture lovers"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4567 },
       coordinates: { latitude: 28.6139, longitude: 77.2090 },
       groupSize: "1-17 persons (depending on vehicle type)",
       accessibility: "Partially wheelchair accessible (extra time allows for accessible route planning)",
@@ -4537,10 +4527,6 @@ export const sightseeingTours = {
                 "Keep sunglasses, sunscreen and a scarf handy for the dunes",
                 "Pre-book fort and haveli entries in peak season to save time"
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 1874
-          },
           "coordinates": {
                 "latitude": 26.9157,
                 "longitude": 70.9083
@@ -4685,10 +4671,6 @@ export const sightseeingTours = {
                 "Consider a stop at Chittorgarh to break the long drive",
                 "Pre-book palace entries in peak season to avoid queues"
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 1638
-          },
           "coordinates": {
                 "latitude": 24.5854,
                 "longitude": 73.7125
@@ -4785,7 +4767,6 @@ export const sightseeingTours = {
         "Bargain at local markets - first price is usually negotiable",
         "Photography is restricted in some palace areas - check before clicking"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 2847 },
       coordinates: { latitude: 26.9124, longitude: 75.7873 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -5078,7 +5059,6 @@ export const sightseeingTours = {
         "Try local Rajasthani and Gujarati cuisine",
         "Early morning at Nakki Lake is most peaceful"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 1245 },
       coordinates: { latitude: 24.5926, longitude: 72.7156 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -5300,7 +5280,6 @@ export const sightseeingTours = {
         "Maintain silence during safari for better wildlife spotting",
         "Winter months (Dec-Feb) are best for sightings"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1876 },
       coordinates: { latitude: 26.0173, longitude: 76.5026 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (safari terrain)",
@@ -5594,7 +5573,6 @@ export const sightseeingTours = {
         "Thursday is special at Ajmer Sharif (qawwali performances)",
         "Pushkar Camel Fair in November attracts huge crowds"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 2134 },
       coordinates: { latitude: 26.4499, longitude: 74.6399 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -5816,7 +5794,6 @@ export const sightseeingTours = {
         "Vehicle allowed inside fort for easier exploration",
         "Best photographed during golden hour"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1567 },
       coordinates: { latitude: 24.8829, longitude: 74.6230 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (vehicle access available)",
@@ -6114,7 +6091,6 @@ export const sightseeingTours = {
         "Junagarh Fort has air-conditioned museum rooms",
         "Desert gets very cold in winter nights - carry warm clothes"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 1345 },
       coordinates: { latitude: 28.0229, longitude: 73.3119 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -6346,7 +6322,6 @@ export const sightseeingTours = {
         "Temple has strict security during peak times",
         "Distance: Jaipur to Khatu Shyam 180 km, approximately 4 hours drive"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4567 },
       coordinates: { latitude: 27.6017, longitude: 74.9784 },
       groupSize: "1-15 persons",
       accessibility: "Wheelchair accessible but can be challenging during crowded periods",
@@ -6638,7 +6613,6 @@ export const sightseeingTours = {
         "Fatehpur Sikri requires lots of walking",
         "Carry sunscreen and water"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4523 },
       coordinates: { latitude: 27.1751, longitude: 78.0421 },
       groupSize: "1-15 persons",
       accessibility: "Wheelchair accessible with assistance",
@@ -6861,7 +6835,6 @@ export const sightseeingTours = {
         "Winter months (Nov-Feb) best for migratory birds",
         "Carry camera with zoom lens for photography"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 876 },
       coordinates: { latitude: 27.1584, longitude: 77.5277 },
       groupSize: "1-15 persons",
       accessibility: "Partially accessible - rickshaw safaris available"
@@ -6933,7 +6906,6 @@ export const sightseeingTours = {
         "Respect religious site - modest dress recommended",
         "Allow 3-4 hours to explore properly"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 2145 },
       coordinates: { latitude: 27.0945, longitude: 77.6619 },
       groupSize: "1-15 persons",
       accessibility: "Limited due to stairs and uneven surfaces",
@@ -7160,7 +7132,6 @@ export const sightseeingTours = {
         "Evening aarti at temples is a must-see experience",
         "Prem Mandir best visited in evening for light show"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3421 },
       coordinates: { latitude: 27.4924, longitude: 77.6737 },
       groupSize: "1-15 persons",
       accessibility: "Moderate - some temples have stairs",
@@ -7487,10 +7458,6 @@ export const sightseeingTours = {
                 "Local taxis may be required for the last stretch to Solang/Rohtang in peak season",
                 "Keep motion-sickness remedies handy for the winding ghat roads"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 1789
-          },
           "coordinates": {
                 "latitude": 32.2432,
                 "longitude": 77.1892
@@ -7640,10 +7607,6 @@ export const sightseeingTours = {
                 "Check road status in winter as snow can affect the Kufri stretch",
                 "Wear sturdy shoes for the walk up to Jakhoo Temple"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 2015
-          },
           "coordinates": {
                 "latitude": 31.1048,
                 "longitude": 77.1734
@@ -7735,7 +7698,6 @@ export const sightseeingTours = {
         "Sector 17 market closed on Mondays",
         "Carry comfortable shoes for walking"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 1823 },
       coordinates: { latitude: 30.7333, longitude: 76.7794 },
       groupSize: "1-15 persons",
       accessibility: "Fully wheelchair accessible",
@@ -7957,7 +7919,6 @@ export const sightseeingTours = {
         "Weather can be cool even in summer, carry light jacket",
         "Mall Road is best explored on foot"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 892 },
       coordinates: { latitude: 30.8984, longitude: 76.9656 },
       groupSize: "1-15 persons",
       accessibility: "Limited due to hilly terrain and stairs",
@@ -8231,7 +8192,6 @@ export const sightseeingTours = {
         "Try Tibetan momos and thukpa in McLeod Ganj",
         "Book accommodation in advance during peak season"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 1456 },
       coordinates: { latitude: 32.2190, longitude: 76.3234 },
       groupSize: "1-15 persons",
       accessibility: "Moderate due to hilly terrain, limited wheelchair access",
@@ -8453,7 +8413,6 @@ export const sightseeingTours = {
         "Book hotel with valley view for best experience",
         "Try local Himachali cuisine"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1234 },
       coordinates: { latitude: 32.5445, longitude: 75.9470 },
       groupSize: "1-15 persons",
       accessibility: "Moderate due to hilly terrain, limited wheelchair access",
@@ -8725,7 +8684,6 @@ export const sightseeingTours = {
         "Respect local culture despite hippie atmosphere",
         "Road can be narrow and winding - prone to motion sickness"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1876 },
       coordinates: { latitude: 32.0102, longitude: 77.3147 },
       groupSize: "1-15 persons",
       accessibility: "Difficult due to treks and terrain - not wheelchair accessible",
@@ -8973,7 +8931,6 @@ export const sightseeingTours = {
         "Chandratal accessible only June-September",
         "Pack medicines, sunscreen, lip balm, and energy bars"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 892 },
       coordinates: { latitude: 32.2396, longitude: 78.0474 },
       groupSize: "1-15 persons (smaller groups recommended)",
       accessibility: "Not wheelchair accessible - challenging terrain and high altitude",
@@ -9304,10 +9261,6 @@ export const sightseeingTours = {
                 "Wear comfortable non-slip shoes for the walk and pony tracks at Jakhoo and Kufri.",
                 "Check snow-season road conditions; your driver will advise if chains are needed."
           ],
-          "reviews": {
-                "averageRating": 4.7,
-                "totalReviews": 3120
-          },
           "coordinates": {
                 "latitude": 31.1048,
                 "longitude": 77.1734
@@ -9406,7 +9359,6 @@ export const sightseeingTours = {
         "Book Kufri activities in advance during peak season",
         "Try local Himachali food"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 2156 },
       coordinates: { latitude: 31.1048, longitude: 77.1734 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access due to hills",
@@ -9627,7 +9579,6 @@ export const sightseeingTours = {
         "Try local Himachali cuisine at Chail",
         "Photography permitted at cricket ground - great photo opportunities"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1543 },
       coordinates: { latitude: 30.8840, longitude: 77.1734 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access due to hills and adventure activities",
@@ -9901,7 +9852,6 @@ export const sightseeingTours = {
         "Wear comfortable walking shoes for nature trails",
         "Less crowded than Shimla - ideal for peaceful day out"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 987 },
       coordinates: { latitude: 31.0469, longitude: 77.2545 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (golf course accessible, nature trails difficult)",
@@ -10143,7 +10093,6 @@ export const sightseeingTours = {
         "Carry warm clothes - temperature drops in evening",
         "Option to take one-way trip and return by bus/flight"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 2341 },
       coordinates: { latitude: 31.6340, longitude: 77.1100 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible due to long mountain drives",
@@ -10475,10 +10424,6 @@ export const sightseeingTours = {
                 "Carry sunscreen, sunglasses and warm layers regardless of season at high altitude.",
                 "Negotiate adventure-activity rates upfront and use registered operators only."
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 2980
-          },
           "coordinates": {
                 "latitude": 32.2432,
                 "longitude": 77.1892
@@ -10583,7 +10528,6 @@ export const sightseeingTours = {
         "Old Manali cafes serve great food",
         "Vashisht springs separate timings for men and women"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3241 },
       coordinates: { latitude: 32.2396, longitude: 77.1887 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible",
@@ -10816,7 +10760,6 @@ export const sightseeingTours = {
         "Booking Solang activities separately saves time",
         "Weather can change quickly - be prepared for sudden snow/rain"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4521 },
       coordinates: { latitude: 32.3723, longitude: 77.2490 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible - extreme terrain and high altitude",
@@ -11092,7 +11035,6 @@ export const sightseeingTours = {
         "Photography allowed but be respectful inside religious places",
         "Visit Gurudwara kitchen to see rice/dal cooked using hot spring water"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 2876 },
       coordinates: { latitude: 32.0233, longitude: 77.3467 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Gurudwara accessible, hot springs require steps)",
@@ -11321,7 +11263,6 @@ export const sightseeingTours = {
         "Tosh has guesthouses if you want to stay overnight",
         "Chalal village (across river from Kasol) is alternative to Tosh - shorter walk"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3156 },
       coordinates: { latitude: 32.0098, longitude: 77.3147 },
       groupSize: "1-12 persons (vehicle dependent)",
       accessibility: "Not wheelchair accessible - involves trekking",
@@ -11647,10 +11588,6 @@ export const sightseeingTours = {
                 "Dress modestly and conservatively as this is a deeply religious city.",
                 "Keep valuables secure and avoid carrying large amounts of cash in crowded ghat zones."
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 2640
-          },
           "coordinates": {
                 "latitude": 29.9457,
                 "longitude": 78.1642
@@ -11749,7 +11686,6 @@ export const sightseeingTours = {
         "Keep belongings safe during Aarti - very crowded",
         "Try local street food but stick to hygienic stalls"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3421 },
       coordinates: { latitude: 29.9457, longitude: 78.1642 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (ghats difficult)",
@@ -12009,7 +11945,6 @@ export const sightseeingTours = {
         "Keep valuables safe during crowded Aarti",
         "Photography allowed but be respectful during ceremonies"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 1876 },
       coordinates: { latitude: 29.9457, longitude: 78.1642 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (bridges have steps, ghats difficult)",
@@ -12322,7 +12257,6 @@ export const sightseeingTours = {
         "Try local Garhwali cuisine at Mussoorie restaurants",
         "Bargain at Mall Road shops for souvenirs"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 892 },
       coordinates: { latitude: 29.9457, longitude: 78.1642 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Kempty Falls has many steps)",
@@ -12594,7 +12528,6 @@ export const sightseeingTours = {
         "Morning boat ride on Naini Lake is most peaceful",
         "Mansa Devi ropeway opens at 6 AM, go early to avoid queues"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1243 },
       coordinates: { latitude: 29.9457, longitude: 78.1642 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Naina Peak trek not accessible, caves difficult)",
@@ -12926,10 +12859,6 @@ export const sightseeingTours = {
                 "Reach Triveni Ghat at least 30 minutes before the aarti to find a comfortable seat on the steps.",
                 "Carry a light jacket for the evening and the breezy bridge areas, even in summer."
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 2890
-          },
           "coordinates": {
                 "latitude": 30.0869,
                 "longitude": 78.2676
@@ -13025,7 +12954,6 @@ export const sightseeingTours = {
         "No alcohol or non-veg in Rishikesh",
         "Waterproof bag for valuables during rafting"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 3142 },
       coordinates: { latitude: 30.0869, longitude: 78.2676 },
       groupSize: "1-15 persons",
       accessibility: "Not accessible for wheelchair users",
@@ -13261,7 +13189,6 @@ export const sightseeingTours = {
         "If visiting in winter, confirm skiing facilities operational",
         "Distance: Rishikesh to Joshimath 250 km (8-9 hours), Joshimath to Auli 16 km (cable car or road)"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 2145 },
       coordinates: { latitude: 30.5377, longitude: 79.5730 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (mountain terrain, cable car, high altitude, skiing activities)",
@@ -13538,7 +13465,6 @@ export const sightseeingTours = {
         "Kempty Falls best avoided during monsoon",
         "Try local Maggi at mountain stalls"
       ],
-      reviews: { averageRating: 4.4, totalReviews: 1745 },
       coordinates: { latitude: 30.3165, longitude: 78.0322 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -13797,7 +13723,6 @@ export const sightseeingTours = {
         "Cable car tickets sell out fast - buy early",
         "Wear comfortable shoes for Mall Road walking"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 1523 },
       coordinates: { latitude: 30.4598, longitude: 78.0644 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Mall Road accessible, other sites have steps)",
@@ -14102,7 +14027,6 @@ export const sightseeingTours = {
         "Try local pahadi cuisine at Dhanaulti restaurants",
         "Best in autumn for clear mountain views"
       ],
-      reviews: { averageRating: 4.3, totalReviews: 987 },
       coordinates: { latitude: 30.4276, longitude: 78.2597 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Eco Parks accessible, temple trek not accessible)",
@@ -14363,7 +14287,6 @@ export const sightseeingTours = {
         "Cable car is the easiest way to reach Auli",
         "Gorson Bugyal trek requires moderate fitness"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1234 },
       coordinates: { latitude: 30.5239, longitude: 79.5701 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (mountain terrain, skiing activities)",
@@ -14688,10 +14611,6 @@ export const sightseeingTours = {
                 "Try the langar at the Golden Temple for a humbling, free community meal experience.",
                 "Revisit the Golden Temple after dark to see it beautifully illuminated and far less crowded."
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 2470
-          },
           "coordinates": {
                 "latitude": 31.634,
                 "longitude": 74.8723
@@ -14785,7 +14704,6 @@ export const sightseeingTours = {
         "No tobacco/alcohol near Golden Temple",
         "Wagah ceremony cancelled during bad weather"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4234 },
       coordinates: { latitude: 31.6200, longitude: 74.8765 },
       groupSize: "1-15 persons",
       accessibility: "Golden Temple fully wheelchair accessible",
@@ -15003,7 +14921,6 @@ export const sightseeingTours = {
         "Stay hydrated, can get crowded and hot",
         "Photography allowed but follow security guidelines"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 3567 },
       coordinates: { latitude: 31.6043, longitude: 74.5725 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access due to crowds",
@@ -15269,7 +15186,6 @@ export const sightseeingTours = {
         "Hire a guide for deeper historical insights",
         "Modest dress recommended at all sites"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 2891 },
       coordinates: { latitude: 31.6200, longitude: 74.8765 },
       groupSize: "1-15 persons",
       accessibility: "Most sites wheelchair accessible except Jallianwala Bagh",
@@ -15542,10 +15458,6 @@ export const sightseeingTours = {
                 "For the best Blue City photos visit the lanes in the soft light of late afternoon.",
                 "Pre-book the Flying Fox zip-line if you want the adventure slot, as it can fill up in peak season."
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 1520
-          },
           "coordinates": {
                 "latitude": 26.2389,
                 "longitude": 73.0243
@@ -15641,7 +15553,6 @@ export const sightseeingTours = {
         "Try Makhaniya Lassi near Clock Tower",
         "Audio guide recommended at Mehrangarh Fort"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 2341 },
       coordinates: { latitude: 26.2967, longitude: 73.0187 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access in old city",
@@ -15928,7 +15839,6 @@ export const sightseeingTours = {
         "Try dal baati churma in Jodhpur, Rajasthani thali in Udaipur",
         "Distance Jodhpur to Udaipur: 250 km (6 hours with stops)"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 1456 },
       coordinates: { latitude: 26.2967, longitude: 73.0187 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access at heritage sites",
@@ -16210,10 +16120,6 @@ export const sightseeingTours = {
                 "Book the boat ride early in the day as afternoon slots near sunset sell out quickly.",
                 "Ask your driver to recommend a rooftop restaurant at Fateh Sagar or Lake Pichola for a memorable lunch view."
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 1840
-          },
           "coordinates": {
                 "latitude": 24.5854,
                 "longitude": 73.7125
@@ -16308,7 +16214,6 @@ export const sightseeingTours = {
         "Lake Palace can only be visited if staying there",
         "Monsoon Palace sunset views are spectacular"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3156 },
       coordinates: { latitude: 24.5854, longitude: 73.7125 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -16597,7 +16502,6 @@ export const sightseeingTours = {
         "Try Rajasthani dal baati in Udaipur, local street food in Mount Abu",
         "Distance Udaipur to Mount Abu: 165 km (3.5 hours)"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1234 },
       coordinates: { latitude: 24.5854, longitude: 73.7125 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible, hilly terrain in Mount Abu",
@@ -16820,7 +16724,6 @@ export const sightseeingTours = {
         "Photography unrestricted - great spot for panoramic shots",
         "Distance from Udaipur: 85 km, 2 hours drive"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 2967 },
       coordinates: { latitude: 25.1529, longitude: 73.5857 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (steep climbs and stairs)",
@@ -17092,7 +16995,6 @@ export const sightseeingTours = {
         "Aarti timing varies, check locally",
         "Book accommodation in advance during festive seasons"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 2734 },
       coordinates: { latitude: 26.7922, longitude: 82.1998 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -17319,7 +17221,6 @@ export const sightseeingTours = {
         "If attending evening aarti at Saryu Ghat, add 1.5 hours to tour",
         "Local distance: All sites within 10 km radius, easy local transport"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 5234 },
       coordinates: { latitude: 26.7922, longitude: 82.1998 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Hanuman Garhi not accessible due to 70 steps, other temples mostly accessible)",
@@ -17590,7 +17491,6 @@ export const sightseeingTours = {
         "Heritage walk requires moderate walking",
         "Ahmedabad is vegetarian city"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 1923 },
       coordinates: { latitude: 23.0225, longitude: 72.5714 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible",
@@ -17824,7 +17724,6 @@ export const sightseeingTours = {
         "Book Junagadh hotel near Girnar base for Day 2 convenience",
         "Distance: Ahmedabad to Junagadh 330 km, approximately 5 hours drive"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 1654 },
       coordinates: { latitude: 21.5222, longitude: 70.4579 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (fort and Girnar have extensive stairs)",
@@ -18131,7 +18030,6 @@ export const sightseeingTours = {
         "Diu is small - can be explored in 1-1.5 days comfortably",
         "Distance: Ahmedabad to Somnath 400 km (7 hrs), Somnath to Diu 90 km (1.5 hrs)"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 2876 },
       coordinates: { latitude: 20.8880, longitude: 70.4014 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (temple and fort challenging, beaches accessible)",
@@ -18411,10 +18309,6 @@ export const sightseeingTours = {
                 "Carry cash for camel and jeep safaris and for shopping in the fort's handicraft lanes.",
                 "Evenings in the desert can get chilly in winter, so bring a light jacket if staying for the camp."
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 1360
-          },
           "coordinates": {
                 "latitude": 26.9157,
                 "longitude": 70.9083
@@ -18521,7 +18415,6 @@ export const sightseeingTours = {
         "Bargain at shops inside fort and havelis",
         "Kuldhara visit optional if short on time - can skip to reach Sam dunes earlier"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 2456 },
       coordinates: { latitude: 26.9157, longitude: 70.9083 },
       groupSize: "1-15 persons",
       accessibility: "Limited wheelchair access (narrow fort lanes, sandy dunes)",
@@ -18812,7 +18705,6 @@ export const sightseeingTours = {
         "Don't miss sunset views from Boulevard Road along Dal Lake",
         "Mobile connectivity is generally good in Srinagar city"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 2847 },
       coordinates: { latitude: 34.0837, longitude: 74.7973 },
       groupSize: "1-15 persons",
       accessibility: "Partially accessible (Shankaracharya Temple has steep stairs)",
@@ -19044,7 +18936,6 @@ export const sightseeingTours = {
         "Best photography during early morning and late afternoon golden hours",
         "In winter, SUV highly recommended over sedan for snow-covered roads"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4521 },
       coordinates: { latitude: 34.0484, longitude: 74.3805 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible due to cable car and high altitude terrain",
@@ -19324,7 +19215,6 @@ export const sightseeingTours = {
         "Don't miss Baisaran Valley - short pony ride but spectacular views",
         "Respect local environment - don't litter in pristine valleys"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 3654 },
       coordinates: { latitude: 34.0161, longitude: 75.3150 },
       groupSize: "1-15 persons",
       accessibility: "Limited accessibility due to mandatory union cabs and valley terrain",
@@ -19558,7 +19448,6 @@ export const sightseeingTours = {
         "Visit Nilagrad River - locals believe the red water has healing properties",
         "If visiting in May-June, don't miss the golden wildflower meadows"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 2943 },
       coordinates: { latitude: 34.3000, longitude: 75.2900 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible due to trekking terrain and high altitude",
@@ -19851,7 +19740,6 @@ export const sightseeingTours = {
         "In winter, SUV highly recommended over sedan for snow-covered roads",
         "Allow buffer time in itinerary for weather delays or road conditions"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4521 },
       coordinates: { latitude: 34.0837, longitude: 74.7973 },
       groupSize: "1-15 persons",
       accessibility: "Partially accessible (some locations have stairs and rough terrain)",
@@ -20084,7 +19972,6 @@ export const sightseeingTours = {
         "Respect monastery timings and photography restrictions",
         "Stay hydrated but avoid alcohol to prevent altitude sickness"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 5234 },
       coordinates: { latitude: 34.1526, longitude: 77.5771 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible due to high altitude and rough terrain",
@@ -20370,7 +20257,6 @@ export const sightseeingTours = {
         "Dress modestly when visiting religious monuments",
         "Try famous Lucknowi paan at Hazratganj"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 2156 },
       coordinates: { latitude: 26.8467, longitude: 80.9462 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Bhool Bhulaiya not accessible)",
@@ -20594,7 +20480,6 @@ export const sightseeingTours = {
         "Keep some cash for temple donations and local purchases",
         "Distance: Lucknow to Ayodhya 135 km, approximately 3 hours drive"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 1876 },
       coordinates: { latitude: 26.7922, longitude: 82.1998 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Hanuman Garhi has 70 steps, other temples mostly accessible)",
@@ -20874,7 +20759,6 @@ export const sightseeingTours = {
         "Respect religious sentiments at Sangam - very sacred for Hindus",
         "Distance: Lucknow to Prayagraj 200 km, approximately 4 hours drive"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 2234 },
       coordinates: { latitude: 25.4358, longitude: 81.8463 },
       groupSize: "1-15 persons",
       accessibility: "Mostly wheelchair accessible except boat ride at Sangam",
@@ -21102,7 +20986,6 @@ export const sightseeingTours = {
         "Bhairavnath darshan considered important after Mata darshan",
         "Respect queue system and maintain sanctity of shrine"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 8932 },
       coordinates: { latitude: 33.0311, longitude: 74.9500 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (trek required), palanquin services available",
@@ -21389,7 +21272,6 @@ export const sightseeingTours = {
         "Respect the sanctity of prayer and meditation zones",
         "Best time for photos at Mahabodhi is early morning or evening"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 3421 },
       coordinates: { latitude: 24.6958, longitude: 84.9914 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (Mahabodhi complex accessible, Nalanda ruins challenging)",
@@ -21618,7 +21500,6 @@ export const sightseeingTours = {
         "Mobile connectivity limited at higher altitudes",
         "Medical certificate required for senior citizens at some places"
       ],
-      reviews: { averageRating: 4.8, totalReviews: 6789 },
       coordinates: { latitude: 30.7333, longitude: 79.0667 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (treks required), helicopter/pony services available",
@@ -21906,7 +21787,6 @@ export const sightseeingTours = {
         "Holy dip at Hemkund lake optional but water is freezing cold",
         "Respect the fragile ecosystem - stay on marked trails"
       ],
-      reviews: { averageRating: 4.9, totalReviews: 4156 },
       coordinates: { latitude: 30.7268, longitude: 79.6008 },
       groupSize: "1-15 persons",
       accessibility: "Not wheelchair accessible (trekking required)",
@@ -22135,7 +22015,6 @@ export const sightseeingTours = {
         "Carry ID proof for fort entry",
         "Best time for photography at Sangam is sunrise or sunset"
       ],
-      reviews: { averageRating: 4.5, totalReviews: 2789 },
       coordinates: { latitude: 25.4358, longitude: 81.8463 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (boat ride and fort not accessible)",
@@ -22424,7 +22303,6 @@ export const sightseeingTours = {
         "Keep environment clean - avoid littering in meadow",
         "Combine with Dalhousie sightseeing for complete hill station experience"
       ],
-      reviews: { averageRating: 4.7, totalReviews: 3567 },
       coordinates: { latitude: 32.5465, longitude: 76.0493 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (meadow accessible, temple and sanctuary challenging)",
@@ -22657,7 +22535,6 @@ export const sightseeingTours = {
         "Plan route efficiently to cover maximum havelis",
         "Some frescoes fading - visit soon to see this heritage"
       ],
-      reviews: { averageRating: 4.6, totalReviews: 1890 },
       coordinates: { latitude: 28.0549, longitude: 75.1424 },
       groupSize: "1-15 persons",
       accessibility: "Partially wheelchair accessible (some havelis have narrow entrances and stairs)",
@@ -22917,7 +22794,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Agra/Diwan_i_kHAS.jpg"
       ],
       tips: ["Wear comfortable walking shoes", "Carry cash for bazaar shopping", "Best started early morning to avoid heat", "Try fresh petha at the workshop"],
-      reviews: { averageRating: 4.5, totalReviews: 876 },
       coordinates: { latitude: 27.1767, longitude: 78.0081 },
       groupSize: "1-10 persons",
       accessibility: "Moderate - involves walking through narrow lanes",
@@ -22961,7 +22837,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Agra/Diwan_i_kHAS.jpg"
       ],
       tips: ["Come hungry - there is a lot of food to try", "Carry cash for street food stalls", "Morning tours have fresher food options", "Inform driver of any dietary restrictions"],
-      reviews: { averageRating: 4.6, totalReviews: 654 },
       coordinates: { latitude: 27.1767, longitude: 78.0081 },
       groupSize: "1-8 persons",
       accessibility: "Easy - mostly vehicle-based with short walks",
@@ -23003,7 +22878,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Agra/Baby_Taj.jpg"
       ],
       tips: ["Book night tickets well in advance from ASI website", "Only 400 tickets available per night", "Viewing slot is 30 minutes, plan accordingly", "No tripods allowed, use high ISO for photos", "Check ASI website for moonlight schedule"],
-      reviews: { averageRating: 4.9, totalReviews: 432 },
       coordinates: { latitude: 27.1751, longitude: 78.0421 },
       groupSize: "1-8 persons",
       accessibility: "Easy",
@@ -23047,7 +22921,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Agra/Jama_Masjid.jpg"
       ],
       tips: ["Bargain at bazaars for best prices", "Genuine marble shops give certificate of authenticity", "Avoid touts near Taj area shops", "Ask for live demonstration at marble workshops"],
-      reviews: { averageRating: 4.4, totalReviews: 567 },
       coordinates: { latitude: 27.1767, longitude: 78.0081 },
       groupSize: "1-10 persons",
       accessibility: "Easy",
@@ -23091,7 +22964,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Agra/Mehtab_Bagh.jpg"
       ],
       tips: ["Carry binoculars for wildlife spotting", "Wear earth-toned clothes", "Best bird watching in early morning", "Sunscreen and hat essential"],
-      reviews: { averageRating: 4.7, totalReviews: 345 },
       coordinates: { latitude: 26.8500, longitude: 78.2100 },
       groupSize: "1-10 persons",
       accessibility: "Moderate - involves boat ride and walking",
@@ -23136,7 +23008,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Agra/agra_fort.jpg"
       ],
       tips: ["Arrive before sunrise for best Taj lighting", "Carry wide-angle and telephoto lenses", "Mehtab Bagh gives iconic reflection shot", "Avoid haze by visiting in winter months"],
-      reviews: { averageRating: 4.8, totalReviews: 298 },
       coordinates: { latitude: 27.1751, longitude: 78.0421 },
       groupSize: "1-6 persons",
       accessibility: "Easy",
@@ -23177,7 +23048,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Agra/Fathepur_shikiri.jpg"
       ],
       tips: ["Arrive at Mehtab Bagh 45 min before sunset", "Less crowded alternative to main Taj", "Perfect for couples and photographers", "Baby Taj has more intricate inlay than Taj itself"],
-      reviews: { averageRating: 4.7, totalReviews: 512 },
       coordinates: { latitude: 27.1751, longitude: 78.0421 },
       groupSize: "1-12 persons",
       accessibility: "Easy - wheelchair accessible",
@@ -23226,7 +23096,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Delhi/Outub_Minar.jpg"
       ],
       tips: ["Come hungry - portions are generous", "Carry cash for street food vendors", "Morning is best for freshest food", "Avoid Mondays (some shops closed)"],
-      reviews: { averageRating: 4.7, totalReviews: 1234 },
       coordinates: { latitude: 28.6562, longitude: 77.2310 },
       groupSize: "1-8 persons",
       accessibility: "Moderate - involves walking in crowded lanes",
@@ -23271,7 +23140,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Delhi/Lotus Temple.jpg"
       ],
       tips: ["Akshardham closed on Mondays", "Carry camera with night mode", "Book Akshardham fountain show tickets early", "Dress warmly in winter evenings"],
-      reviews: { averageRating: 4.6, totalReviews: 987 },
       coordinates: { latitude: 28.6139, longitude: 77.2090 },
       groupSize: "1-12 persons",
       accessibility: "Easy - mostly vehicle-based",
@@ -23317,7 +23185,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Delhi/India_Gate.jpg"
       ],
       tips: ["Akshardham closed on Mondays", "Dress modestly for all temples", "Remove shoes before entering temples", "Free langar (meal) at Bangla Sahib"],
-      reviews: { averageRating: 4.7, totalReviews: 876 },
       coordinates: { latitude: 28.6139, longitude: 77.2090 },
       groupSize: "1-15 persons",
       accessibility: "Mostly wheelchair accessible",
@@ -23361,7 +23228,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Delhi/Raj_Ghat.jpg"
       ],
       tips: ["Bargain at Sarojini and Janpath for best deals", "Carry cash for street markets", "Khan Market is premium, less bargaining", "Avoid Mondays (some markets closed)"],
-      reviews: { averageRating: 4.5, totalReviews: 765 },
       coordinates: { latitude: 28.6139, longitude: 77.2090 },
       groupSize: "1-8 persons",
       accessibility: "Moderate - involves walking in markets",
@@ -23494,10 +23360,6 @@ export const sightseeingTours = {
                 "Remove leather items before entering the ghats and certain temples.",
                 "Carry a head covering for the Ajmer Sharif Dargah visit."
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 2150
-          },
           "coordinates": {
                 "latitude": 26.4899,
                 "longitude": 74.5511
@@ -23570,7 +23432,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Ajmer_Pushkar/Ana_Sagar_Lake_Ajmer.jpg"
       ],
       tips: ["Cover your head at Ajmer Dargah", "Non-veg food restricted in Pushkar", "Buy rose petals for Dargah offering", "Avoid Pushkar Lake touts"],
-      reviews: { averageRating: 4.6, totalReviews: 543 },
       coordinates: { latitude: 26.4897, longitude: 74.5511 },
       groupSize: "1-12 persons",
       accessibility: "Moderate",
@@ -23698,10 +23559,6 @@ export const sightseeingTours = {
                 "Keep water and a hat handy for the camel farm and outdoor stops",
                 "Photography fees apply separately at Junagarh Fort and some temples"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 964
-          },
           "coordinates": {
                 "latitude": 28.0229,
                 "longitude": 73.3119
@@ -23775,7 +23632,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Bikaner/Rampuria Havelis.jpg"
       ],
       tips: ["Remove shoes at Karni Mata temple", "Try camel milk ice cream at research centre", "Junagarh Fort best visited early morning", "Buy authentic bhujia from local shops"],
-      reviews: { averageRating: 4.5, totalReviews: 432 },
       coordinates: { latitude: 28.0229, longitude: 73.3119 },
       groupSize: "1-12 persons",
       accessibility: "Moderate",
@@ -23902,10 +23758,6 @@ export const sightseeingTours = {
                 "Photography is restricted inside the Dilwara Temples",
                 "Wear comfortable shoes for the steps at Adhar Devi and Guru Shikhar"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 1187
-          },
           "coordinates": {
                 "latitude": 24.5926,
                 "longitude": 72.7156
@@ -23979,7 +23831,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Mount_Abu/Dilwara_Temple_Interior.jpg"
       ],
       tips: ["No photography inside Dilwara Temples", "Guru Shikhar gets chilly, carry jacket", "Sunset Point gets crowded, arrive early", "Try local Dal Bati Churma"],
-      reviews: { averageRating: 4.6, totalReviews: 398 },
       coordinates: { latitude: 24.5926, longitude: 72.7156 },
       groupSize: "1-12 persons",
       accessibility: "Moderate - some walking involved",
@@ -24106,10 +23957,6 @@ export const sightseeingTours = {
                 "Morning safaris are cold in winter - bring a warm layer",
                 "Keep noise to a minimum inside the park to improve sighting chances"
           ],
-          "reviews": {
-                "averageRating": 4.9,
-                "totalReviews": 2143
-          },
           "coordinates": {
                 "latitude": 26.0173,
                 "longitude": 76.5026
@@ -24180,7 +24027,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Ranthambore/Bird Watching_Over 300 species of birds.jpg"
       ],
       tips: ["Book safari permits weeks in advance on official portal", "Morning safaris have better tiger sighting", "Carry binoculars and telephoto camera lens", "Wear neutral earth-tone clothing"],
-      reviews: { averageRating: 4.8, totalReviews: 678 },
       coordinates: { latitude: 26.0173, longitude: 76.5026 },
       groupSize: "1-6 persons",
       accessibility: "Easy - vehicle-based safari",
@@ -24306,10 +24152,6 @@ export const sightseeingTours = {
                 "The Vijay Stambh staircase is narrow - not ideal for those uneasy with heights",
                 "Hire a local guide at the fort gate for the richest telling of the legends"
           ],
-          "reviews": {
-                "averageRating": 4.7,
-                "totalReviews": 842
-          },
           "coordinates": {
                 "latitude": 24.8887,
                 "longitude": 74.6269
@@ -24381,7 +24223,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Chittorgarh/Kirti_Stambh.jpg"
       ],
       tips: ["Wear comfortable walking shoes - fort is massive", "Carry water as limited shops inside", "Hire a guide for the fascinating history", "Evening sound-light show is excellent"],
-      reviews: { averageRating: 4.7, totalReviews: 456 },
       coordinates: { latitude: 24.8879, longitude: 74.6460 },
       groupSize: "1-12 persons",
       accessibility: "Moderate-Difficult - steep climbs",
@@ -24515,10 +24356,6 @@ export const sightseeingTours = {
                 "Mall Road may be vehicle-restricted in the evenings; your driver will park nearby and guide you.",
                 "Wear comfortable shoes and carry a light jacket for the breezy ridgetop walks."
           ],
-          "reviews": {
-                "averageRating": 4.7,
-                "totalReviews": 1980
-          },
           "coordinates": {
                 "latitude": 30.4598,
                 "longitude": 78.0644
@@ -24591,7 +24428,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Mussoorie/company_garden.jpg"
       ],
       tips: ["Carry warm clothes year-round", "Avoid monsoon (heavy rainfall)", "Try Tibetan momos on Mall Road", "Ropeway queues long on weekends"],
-      reviews: { averageRating: 4.5, totalReviews: 1123 },
       coordinates: { latitude: 30.4598, longitude: 78.0644 },
       groupSize: "1-12 persons",
       accessibility: "Moderate",
@@ -24724,10 +24560,6 @@ export const sightseeingTours = {
                 "Peak-season lakeside areas can be vehicle-restricted; your driver will park nearby and guide you.",
                 "Wear comfortable shoes for the short walks and pony tracks to the viewpoints."
           ],
-          "reviews": {
-                "averageRating": 4.7,
-                "totalReviews": 2310
-          },
           "coordinates": {
                 "latitude": 29.3919,
                 "longitude": 79.4542
@@ -24801,7 +24633,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Nainital/Bhimtal_Lake.jpg"
       ],
       tips: ["Book hotels in advance during peak season", "Carry warm clothes even in summer", "Try Bal Mithai local sweet", "Tiffin Top requires moderate fitness"],
-      reviews: { averageRating: 4.6, totalReviews: 987 },
       coordinates: { latitude: 29.3803, longitude: 79.4636 },
       groupSize: "1-12 persons",
       accessibility: "Moderate",
@@ -24850,7 +24681,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Jim_Corbett/elephant_safari.jpg"
       ],
       tips: ["Book safari permits on official website weeks in advance", "Morning safaris have best wildlife activity", "Wear earth-tone clothing for best sightings", "Jhirna zone open year-round"],
-      reviews: { averageRating: 4.7, totalReviews: 876 },
       coordinates: { latitude: 29.5300, longitude: 78.7747 },
       groupSize: "1-6 persons",
       accessibility: "Easy - vehicle-based",
@@ -24899,7 +24729,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Dehradun/Forest_Research_Institute.jpg"
       ],
       tips: ["Acclimatize properly before summit push", "Carry warm layers, it is cold at top even in summer", "Start Chandrashila trek before dawn for sunrise", "Trek closed December to March due to snow"],
-      reviews: { averageRating: 4.8, totalReviews: 567 },
       coordinates: { latitude: 30.4893, longitude: 79.2170 },
       groupSize: "1-10 persons",
       accessibility: "Moderate-Difficult - requires trekking fitness",
@@ -24952,7 +24781,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Dharamshala/Namgyal_Monastery.webp"
       ],
       tips: ["Dalai Lama temple closed on Sundays", "Try Tibetan momos and thukpa", "Carry rain gear", "Bhagsu waterfall hike is rocky, wear good shoes"],
-      reviews: { averageRating: 4.7, totalReviews: 876 },
       coordinates: { latitude: 32.2190, longitude: 76.3234 },
       groupSize: "1-12 persons",
       accessibility: "Moderate - some hiking involved",
@@ -25080,10 +24908,6 @@ export const sightseeingTours = {
                 "Start early to enjoy Khajjiar meadow before the afternoon crowds",
                 "Keep cash handy for horse rides and meadow activities at Khajjiar"
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 1526
-          },
           "coordinates": {
                 "latitude": 32.5387,
                 "longitude": 75.9707
@@ -25157,7 +24981,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Dalhousie/St_Johns_Church.jpg"
       ],
       tips: ["Khajjiar is a UNESCO listed destination", "Carry warm clothes even in summer", "Try local Madra cuisine", "Dainkund Peak gets windy, carry windbreaker"],
-      reviews: { averageRating: 4.6, totalReviews: 567 },
       coordinates: { latitude: 32.5375, longitude: 75.9700 },
       groupSize: "1-12 persons",
       accessibility: "Moderate",
@@ -25206,7 +25029,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Kasol/Chalal_Trek.jpg"
       ],
       tips: ["Cash only in Kasol - ATMs unreliable", "Wear sturdy trekking shoes for Kheerganga", "Start trek early morning", "Avoid monsoon (July-August) for Kheerganga"],
-      reviews: { averageRating: 4.7, totalReviews: 789 },
       coordinates: { latitude: 32.0101, longitude: 77.3148 },
       groupSize: "1-10 persons",
       accessibility: "Difficult - requires trekking fitness",
@@ -25341,10 +25163,6 @@ export const sightseeingTours = {
                 "Reach Dashashwamedh Ghat at least 45 minutes early to secure a good spot for the Ganga Aarti.",
                 "Be respectful and avoid photographing the cremation ghats out of consideration for grieving families."
           ],
-          "reviews": {
-                "averageRating": 4.8,
-                "totalReviews": 2030
-          },
           "coordinates": {
                 "latitude": 25.3176,
                 "longitude": 82.9739
@@ -25419,7 +25237,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Varanasi/Sarnath.jpg"
       ],
       tips: ["Sunrise boat ride is unmissable", "Dress modestly at temples", "Ganga Aarti starts at sunset, arrive 30 min early for seats", "Try Banarasi paan after the aarti"],
-      reviews: { averageRating: 4.9, totalReviews: 2345 },
       coordinates: { latitude: 25.3176, longitude: 83.0064 },
       groupSize: "1-12 persons",
       accessibility: "Moderate - ghat steps involved",
@@ -25470,7 +25287,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Lucknow/Hazratganj.jpg"
       ],
       tips: ["Bara Imambara labyrinth needs guide to navigate", "Try galawati kebab at Tunday original shop", "Buy authentic chikankari from Hazratganj", "Visit during evening for best Imambara lighting"],
-      reviews: { averageRating: 4.7, totalReviews: 987 },
       coordinates: { latitude: 26.8467, longitude: 80.9462 },
       groupSize: "1-12 persons",
       accessibility: "Moderate - some walking and steps",
@@ -25520,7 +25336,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Ayodhya/Saryu_River_Ghat.jpg"
       ],
       tips: ["Temple darshan queues long on weekends", "Dress modestly and remove shoes", "Mobile phones not allowed inside main temple", "Visit during Ram Navami for grand celebrations"],
-      reviews: { averageRating: 4.8, totalReviews: 1567 },
       coordinates: { latitude: 26.7922, longitude: 82.1998 },
       groupSize: "1-15 persons",
       accessibility: "Moderate - Hanuman Garhi has steep steps",
@@ -25570,7 +25385,6 @@ export const sightseeingTours = {
         "/images/sightseeing/Prayagraj/Khusro_Bagh.jpg"
       ],
       tips: ["Reach Sangam early for peaceful dip", "Carry change of clothes for holy dip", "Visit during Magh Mela for extraordinary experience", "Try local chaat near Civil Lines"],
-      reviews: { averageRating: 4.6, totalReviews: 654 },
       coordinates: { latitude: 25.4358, longitude: 81.8463 },
       groupSize: "1-12 persons",
       accessibility: "Moderate - boat and ghat steps",

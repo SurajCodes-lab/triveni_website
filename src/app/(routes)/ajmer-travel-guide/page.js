@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Sunrise, Camera, Coffee, ShoppingBag, Thermometer, Hotel, Landmark, Compass, BookOpen, Scroll } from '@/components/ui/icons';
 import { getArticleSchema, getSpeakableSchema, withSpeakableFAQ, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import QuickAnswer from '@/components/seo/QuickAnswer';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import HowToReachTable from '@/components/seo/HowToReachTable';
 
 export const revalidate = 3600;
@@ -70,7 +70,7 @@ export default function AjmerTravelGuidePage() {
   const articleSchema = getArticleSchema({
     slug: 'ajmer-travel-guide',
     headline: 'Ajmer Travel Guide 2026 — Ajmer Sharif Dargah, Forts, Lakes, Food & Tips',
-    description: 'Complete Ajmer travel guide. Ajmer Sharif Dargah, Adhai Din Ka Jhonpra, Ana Sagar Lake, Taragarh Fort, Nareli Jain Temple, monthly weather, Mughlai food, dargah etiquette and transport. Updated for 2026.',
+    description: tightenDescription('Complete Ajmer travel guide. Ajmer Sharif Dargah, Adhai Din Ka Jhonpra, Ana Sagar Lake, Taragarh Fort, Nareli Jain Temple, monthly weather, Mughlai food, dargah etiquette and transport. Updated for 2026.'),
     image: '/images/sightseeing/Ajmer_Pushkar/Ajmer_shariff_hero_section.jpg',
     datePublished: '2026-01-15',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.faq-section .faq-answer-1']

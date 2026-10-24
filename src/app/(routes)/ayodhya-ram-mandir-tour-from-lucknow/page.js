@@ -396,7 +396,7 @@ export default function AyodhyaRamMandirTourFromLucknow() {
                 Our Lucknow-Ayodhya drivers know insider tips that save hours. They know which parking area near Ram Mandir fills up last, the shortcut through Faizabad town that avoids the main bazaar congestion, and which entry gate has the shortest darshan queue at different times. They also recommend the best authentic Ayodhya peda shops and local <Link href="/religious-tours" className="text-emerald-600 hover:text-teal-600 underline underline-offset-2">pilgrimage stops</Link> that most tourists miss.
               </p>
               <p>
-                Ready to book? Call <strong>7668570551</strong> or WhatsApp us anytime. Read our <Link href="/reviews" className="text-emerald-600 hover:text-teal-600 underline underline-offset-2">4.8-star customer reviews</Link> from 2,800+ verified pilgrims. Free cancellation up to 24 hours before pickup. Triveni Cabs™ — trusted by thousands for their most sacred journeys.
+                Ready to book? Call <strong>7668570551</strong> or WhatsApp us anytime. Read our <Link href="/reviews" className="text-emerald-600 hover:text-teal-600 underline underline-offset-2">4.9-star customer reviews</Link> from 354 verified pilgrims. Free cancellation up to 24 hours before pickup. Triveni Cabs™ — trusted by thousands for their most sacred journeys.
               </p>
             </div>
           </div>

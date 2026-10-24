@@ -91,7 +91,7 @@ const TRUST_FAQS = [
   {
     q: "Where can I read independent reviews of Triveni Cabs™?",
     a:
-      "Independent verified reviews appear on Google (search 'Triveni Cabs™ Agra'), Tripadvisor, and Justdial. We display our 4.9 / 5 aggregate from over 10,000 verified bookings.",
+      "Independent verified reviews appear on Google (search 'Triveni Cabs™ Agra'), Tripadvisor, and Justdial. Our Google Business Profile shows 4.9 / 5 from 354 reviews, which is the figure this site publishes everywhere it shows a rating.",
   },
 ];
 
@@ -286,7 +286,7 @@ export default function TrustPage() {
               Where can I read independent reviews?
             </h2>
             <p className="direct-answer text-slate-800 leading-relaxed">
-              Triveni Cabs™ holds a 4.9 / 5 average across more than 10,000 verified Google reviews.
+              Triveni Cabs™ holds a 4.9 / 5 rating from 354 reviews on its Google Business Profile.
               Independent feedback is also visible on Tripadvisor and Justdial. We invite every
               customer to leave a verified review after their trip.
             </p>

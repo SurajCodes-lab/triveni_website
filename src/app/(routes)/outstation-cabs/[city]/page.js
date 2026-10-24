@@ -7,7 +7,7 @@ import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getHowToSchema, getCityPlaceSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
 export const revalidate = 3600;
@@ -134,7 +134,7 @@ export default async function OutstationCityCabPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `outstation-cabs/${slug}`,
     headline: `Outstation Cabs from ${cityData.city} \u2014 Routes, Fares & Booking 2026`,
-    description: `Outstation cab booking guide for ${cityData.city}: fares from \u20B9${lowestFare.toLocaleString('en-IN')}, ${cityData.popularRoutes.length}0+ one-way and round-trip routes, vehicle options, and inclusions.`,
+    description: tightenDescription(`Outstation cab booking guide for ${cityData.city}: fares from \u20B9${lowestFare.toLocaleString('en-IN')}, ${cityData.popularRoutes.length}0+ one-way and round-trip routes, vehicle options, and inclusions.`),
     image: ogImage,
     datePublished: '2026-01-01',
     dateModified: (getContentUpdatedOn(`/outstation-cabs/${slug}`) || getTodayDate()),

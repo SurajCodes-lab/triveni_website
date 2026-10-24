@@ -1,6 +1,7 @@
 // src/utilis/busVsCabData.js - Complete data for 20 bus vs cab comparison pages
 // Cab Pricing: Sedan ₹11/km, SUV ₹15/km
 import { rupees } from './pricing';
+import { busVsCabFaqs } from './busVsCabFaqs';
 
 // The sedan/SUV fares below were already formatted with Indian grouping, but the
 // FAQ and scenario strings interpolated the raw numbers, so one page could read
@@ -455,7 +456,29 @@ export const busVsCabRoutes = {
 
 // Helper functions for bus vs cab pages
 export function getBusVsCabRoute(slug) {
-  return busVsCabRoutes[slug] || null;
+  const route = busVsCabRoutes[slug];
+  if (!route) return null;
+
+  // Week 54: questions computed from this route's own numbers.
+  //
+  // With the place names neutralised the 20 stored FAQ sets are 92.9% identical,
+  // while the rest of this family is the most distinctive content on the site —
+  // the hand-written verdict shares 0.0% between routes and the six scenarios
+  // 10.0%. The data was specific and the questions were not reading it.
+  //
+  // The generated set also resolves a contradiction the pages carried: the cost
+  // table says Bus wins on family cost on 19 of 20 routes, while three routes
+  // open their verdict with "Cab wins for families & groups of 2+". Both are
+  // defensible — one is about money, the other about time and door-to-door —
+  // but a page asserting both without saying so reads as careless. See
+  // busVsCabFaqs.js.
+  const derived = busVsCabFaqs(route);
+  return derived.length >= 5 ? { ...route, faqs: derived } : route;
+}
+
+/** The stored questions, for comparison. Not rendered. */
+export function getStoredBusVsCabFaqs(slug) {
+  return busVsCabRoutes[slug]?.faqs || [];
 }
 
 export function getAllBusVsCabSlugs() {

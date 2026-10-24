@@ -9,6 +9,7 @@ import { useState, useMemo } from 'react';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
+import { waHref } from '@/utilis/whatsapp';
 
 export default function TripCostClient({ data, media }) {
   // Optional destination photography. Shape:
@@ -514,7 +515,8 @@ export default function TripCostClient({ data, media }) {
               Call 7668570551
             </a>
             <a
-              onClick={() => trackWhatsAppClick('trip_cost')} href="https://wa.me/917668570551"
+              onClick={() => trackWhatsAppClick('trip_cost')}
+              href={waHref(`Hi Triveni Cabs, I would like a quote for a trip from ${data.origin} to ${data.destination}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-3 bg-amber-500 text-white font-black px-8 py-4 rounded-2xl hover:bg-amber-400 hover:shadow-2xl hover:shadow-amber-400/30 hover:scale-105 transition-all duration-300 text-lg"

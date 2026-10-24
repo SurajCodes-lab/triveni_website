@@ -116,7 +116,9 @@ export default function CityGuideLayout({ post, relatedLinks }) {
           <main className="lg:col-span-8">
             {/* Quick Navigation */}
             <div className="bg-slate-50 rounded-xl p-6 mb-8 border border-slate-200">
-              <h3 className="font-display-serif font-bold text-slate-900 mb-4">In This Guide</h3>
+              {/* Week 54: a callout label, not a document section. As an <h3>
+                  directly after the <h1> it skipped a heading level. */}
+              <p className="font-display-serif font-bold text-slate-900 mb-4">In This Guide</p>
               <div className="flex flex-wrap gap-2">
                 {['Top Attractions', 'Where to Eat', 'Shopping', 'Getting Around', 'Where to Stay', 'Local Tips'].map((item, i) => (
                   <span key={i} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm">

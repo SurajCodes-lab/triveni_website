@@ -1,14 +1,13 @@
 import ContactClient from "./ContactClient";
 import { getSpeakableSchema } from "@/lib/seo/speakable-helpers";
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import { COMPANY_INFO, BASE_URL } from "@/lib/seo/constants";
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 const PAGE_URL = `${BASE_URL}/contact`;
-const REVIEW_COUNT = String(getDeterministicReviewCount("contact"));
-
+// REVIEW_COUNT removed Week 54: computed from a hash of the slug and never
+// referenced anywhere in this file. See business-rating.js for the real figure.
 export const metadata = {
   title: tightenTitle("Contact Us — 24/7 Support, Call 7668570551"),
   description: "Contact Triveni Cabs™ for reliable taxi booking across India. 24/7 customer support, instant WhatsApp booking, and quick response times.",

@@ -19,7 +19,7 @@
  *  - originName / destinationName: optional for WhatsApp pre-fill
  */
 import { useMemo, useState } from 'react';
-import { groupDigits } from '@/utilis/pricing';
+import { groupDigits, PER_KM } from '@/utilis/pricing';
 
 const TONES = {
   amber: { bg: 'from-amber-50 to-yellow-50', accent: 'amber', border: 'border-amber-200', text: 'text-amber-800', btn: 'bg-amber-700 hover:bg-amber-800' },
@@ -31,11 +31,16 @@ const TONES = {
 export default function PriceCalculator({
   distanceKm = 200,
   mode = 'one-way',
+  // Defaults come from the rate card. They were typed here as 11 / 14 / 20 / 24,
+  // of which only the sedan matched what the pages around this calculator
+  // publish — and "SUV (Innova/Ertiga)" at one rate is itself wrong, because the
+  // card prices an Ertiga at ₹15 and an Innova at ₹18. A caller that wants
+  // different vehicles still passes its own list.
   vehicles = [
-    { key: 'sedan', label: 'Sedan',  ratePerKm: 11, baseFare: 0, minKm: 0 },
-    { key: 'suv',   label: 'SUV (Innova/Ertiga)', ratePerKm: 14, baseFare: 0, minKm: 0 },
-    { key: 'tempo12', label: '12-Seater Tempo', ratePerKm: 20, baseFare: 0, minKm: 0 },
-    { key: 'tempo17', label: '17-Seater Tempo', ratePerKm: 24, baseFare: 0, minKm: 0 },
+    { key: 'sedan',  label: 'Sedan',            ratePerKm: PER_KM.sedan,  baseFare: 0, minKm: 0 },
+    { key: 'ertiga', label: 'Ertiga',           ratePerKm: PER_KM.ertiga, baseFare: 0, minKm: 0 },
+    { key: 'innova', label: 'Innova',           ratePerKm: PER_KM.innova, baseFare: 0, minKm: 0 },
+    { key: 'tempo',  label: 'Tempo Traveller',  ratePerKm: PER_KM.tempo,  baseFare: 0, minKm: 0 },
   ],
   tone = 'amber',
   whatsappPhone = '917668570551',

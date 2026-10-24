@@ -1,6 +1,39 @@
 // Individually written additions. Loaded by server pages, never the full client dataset.
 // Sources support visitor facts; journey checklists are practical planning advice.
 export const priorityPageGuides = {
+  // ── Listing-only overrides (Week 54) ────────────────────────────────────
+  //
+  // These two entries carry a metaTitle and metaDescription and no on-page
+  // block, because the on-page content is already written in attractionBlogs.js
+  // and does not need replacing. Only the listing does.
+  //
+  // WHY: both pages printed the opening hours in the title tag —
+  //   "Qutub Minar Delhi Timings & Tickets: 7 AM-5 PM, Entry ₹35"
+  //   "Agra Fort Timings & Tickets: 6 AM-6 PM, Entry ₹40"
+  // — and they are the two worst performers in a seventeen-page cluster that
+  // carries 965,003 impressions at 0.27%. Measured across the cluster, a clock
+  // time in the title appears on 0% of the better half and 40% of the worse
+  // half. A searcher who reads "7 AM-5 PM" in the result has the answer and no
+  // reason to click; serp-ctr.js states the rule in its own header — "Never
+  // lead a title or description with the fact Google already displays."
+  //
+  // The times and fees stay on the page, in its structured data and in its
+  // answer block, where they serve the reader who did click.
+  //
+  // Prices are deliberately NOT removed from other titles in the cluster: City
+  // Palace prints two rupee figures and converts at 0.30%, above the better
+  // half's threshold, so the evidence does not support a blanket rule. See
+  // week54/monument-cluster-finding.md, including the detector bug that made
+  // the price signal look far stronger than it is.
+  '/blog/qutub-minar-delhi-complete-guide-2026': {
+    metaTitle: 'Qutub Minar: Timings, Metro Access & Visit Guide',
+    metaDescription: 'Plan a Qutub Minar visit: when to arrive, the nearest metro and the walk from it, what the Qutb complex actually contains beyond the minaret, and where a cab can wait.',
+  },
+  '/blog/agra-fort-complete-guide-2026': {
+    metaTitle: 'Agra Fort: Timings, Taj Views & Visit Guide',
+    metaDescription: 'Plan an Agra Fort visit: which gate you enter by, where the Taj Mahal views are from inside the fort, how long the walk takes, and how to pair it with a Taj Mahal trip.',
+  },
+
   '/blog/akshardham-temple-delhi-guide-2026': {
     metaTitle: 'Akshardham Delhi: Timings & Visit Planning',
     metaDescription: 'Check Akshardham entry and darshan times, Monday closure, exhibition tickets, phone rules and practical return-pickup advice for your Delhi visit.',

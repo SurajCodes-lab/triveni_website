@@ -314,7 +314,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Taj Mahal Tour Today</h3>
 <p class="mb-4">Travel in comfort with experienced drivers who know the best routes and timings for your Taj Mahal visit.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Taj%20Mahal%20Tour." class="text-white underline">7668570551</a></p>
 <a href="/same-day-agra-tour-from-delhi" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Same-Day Agra Tour</a>
 </div>`,
     date: "2026-02-01",
@@ -479,7 +479,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Agra Day Trip</h3>
 <p class="mb-4">Our experienced drivers pick you up at 4 AM and ensure you see the best of Agra before returning to Delhi by evening. Over 500+ same-day trips completed since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Agra%20Day%20Trip." class="text-white underline">7668570551</a></p>
 <a href="/same-day-agra-tour-from-delhi" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Same-Day Agra Tour</a>
 </div>`,
     date: "2026-02-01",
@@ -741,7 +741,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Road Trip Cab</h3>
 <p class="mb-4">Reliable outstation cabs with experienced drivers for all destinations from Delhi. AC sedans, SUVs, and tempo travellers available. 500+ trips completed since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Road%20Trip%20Cab." class="text-white underline">7668570551</a></p>
 <a href="/outstation-cabs" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Outstation Cab</a>
 </div>`,
     date: "2026-02-01",
@@ -939,7 +939,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Explore Rajasthan by Road</h3>
 <p class="mb-4">Our experienced Rajasthan drivers know every route, every shortcut, and the best dhaba stops. Comfortable AC cars for your royal road trip. Over 500+ Rajasthan trips since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Explore%20Rajasthan%20by%20Road." class="text-white underline">7668570551</a></p>
 <a href="/outstation-cabs" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Rajasthan Road Trip</a>
 </div>`,
     date: "2026-02-01",
@@ -1100,7 +1100,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Family Jaipur Tour</h3>
 <p class="mb-4">Spacious SUVs and tempo travellers with patient, family-friendly drivers who know kid-safe routes and stops. 500+ family trips completed since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Family%20Jaipur%20Tour." class="text-white underline">7668570551</a></p>
 <a href="/sightseeing/jaipur" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Family Tour</a>
 </div>`,
     date: "2026-02-01",
@@ -1286,7 +1286,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Safe & Reliable Transport for Solo Women</h3>
 <p class="mb-4">All our drivers are verified with background checks. GPS tracking on every trip. 24/7 customer support. Share trip details with family. Trusted by hundreds of solo women travelers since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20solo%20women%20travel%20guide%20and%20would%20like%20a%20quote%20for%20a%20trip." class="text-white underline">7668570551</a></p>
 <a href="/contact" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Safe Travel</a>
 </div>`,
     date: "2026-02-01",
@@ -1447,7 +1447,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Holi Trip to Mathura</h3>
 <p class="mb-4">Comfortable AC cab from Delhi with experienced driver who knows festival routes and parking spots. Over 500+ festival trips completed since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Holi%20Trip%20to%20Mathura." class="text-white underline">7668570551</a></p>
 <a href="/contact" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Holi Tour</a>
 </div>`,
     date: "2026-02-01",
@@ -1599,7 +1599,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Diwali Trip Early</h3>
 <p class="mb-4">Celebrate Diwali at India's most spectacular destinations with reliable transport and experienced drivers. Over 500+ festival trips since 2015. No last-minute cancellations.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Diwali%20Trip%20Early." class="text-white underline">7668570551</a></p>
 <a href="/contact" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Diwali Trip</a>
 </div>`,
     date: "2026-02-01",
@@ -1714,7 +1714,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your New Year Cab</h3>
 <p class="mb-4">Fix the room, then tell us the town, the dates and the head count. We will put a hill-experienced driver and the right vehicle on it.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20New%20Year%20Cab." class="text-white underline">7668570551</a></p>
 <a href="/contact" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book NYE Trip</a>
 </div>
 <p class="text-gray-700 leading-relaxed mb-4"><strong>Read next:</strong> <a href="/blog/new-year-2027-road-trips-from-delhi-where-to-drive-cab-cost">New Year 2027 Road Trips from Delhi: Where to Drive for the Night and What the Cab Costs</a></p>
@@ -1940,7 +1940,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Escape the Heat - Book Your Hill Station Cab</h3>
 <p class="mb-4">Experienced hill drivers who know every curve. Comfortable sedans, SUVs, and tempo travellers for your summer getaway. 500+ mountain trips since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20a%20cab%20for%20a%20hill%20station%20trip." class="text-white underline">7668570551</a></p>
 <a href="/outstation-cabs" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Hill Station Trip</a>
 </div>`,
     date: "2026-02-01",
@@ -2099,7 +2099,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Monsoon-Ready Cabs Available</h3>
 <p class="mb-4">Our vehicles are monsoon-checked with good tyres, working wipers, and defoggers. Experienced drivers trained for rainy conditions. 500+ monsoon trips since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20monsoon%20travel%20guide%20and%20would%20like%20a%20quote%20for%20a%20trip." class="text-white underline">7668570551</a></p>
 <a href="/contact" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Monsoon Trip</a>
 </div>`,
     date: "2026-02-01",
@@ -2264,7 +2264,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Pushkar Fair Trip</h3>
 <p class="mb-4">Comfortable cab from Jaipur or Delhi with experienced driver who knows fair parking and navigation. 500+ Rajasthan trips since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Pushkar%20Fair%20Trip." class="text-white underline">7668570551</a></p>
 <a href="/contact" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Pushkar Trip</a>
 </div>`,
     date: "2026-02-01",
@@ -2461,7 +2461,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Tempo Traveller Today</h3>
 <p class="mb-4">Transparent pricing, well-maintained vehicles, experienced drivers. 9 to 26 seater options available. 500+ group trips completed since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Tempo%20Traveller." class="text-white underline">7668570551</a></p>
 <a href="/tempo-traveller" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">View Tempo Traveller Options</a>
 </div>`,
     date: "2026-02-01",
@@ -2644,7 +2644,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your First Outstation Trip</h3>
 <p class="mb-4">Transparent pricing, no hidden charges, well-maintained vehicles, experienced drivers. 500+ outstation trips since 2015. Your first trip will be stress-free.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20First%20Outstation%20Trip." class="text-white underline">7668570551</a></p>
 <a href="/outstation-cabs" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Outstation Cab</a>
 </div>`,
     date: "2026-02-01",
@@ -2820,7 +2820,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Dream Wedding Car</h3>
 <p class="mb-4">Luxury, vintage, and decorated wedding cars with professional chauffeurs. 500+ wedding bookings since 2015. Make your special day perfect.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Dream%20Wedding%20Car." class="text-white underline">7668570551</a></p>
 <a href="/wedding" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">View Wedding Cars</a>
 </div>`,
     date: "2026-02-01",
@@ -3012,7 +3012,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Ready for Your Road Trip?</h3>
 <p class="mb-4">Pack your bags - we will handle the vehicle, driver, and navigation. All our cars are road-trip ready with emergency equipment. 500+ trips since 2015.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20a%20quote%20for%20a%20trip." class="text-white underline">7668570551</a></p>
 <a href="/outstation-cabs" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Road Trip Cab</a>
 </div>`,
     date: "2026-02-01",
@@ -3188,7 +3188,7 @@ const newBlogs2026 = [
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Golden Triangle Tour - Tolls Included</h3>
 <p class="mb-4">No toll surprises. Our packages include clear toll cost breakdowns. Pay only what you see in the quote.</p>
-<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" class="text-white underline">7668570551</a></p>
+<p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Golden%20Triangle%20Tour%20-%20Tolls%20Included." class="text-white underline">7668570551</a></p>
 <a href="/sightseeing/golden-triangle-tour-3-days" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Golden Triangle</a>
 </div>`,
     date: "2026-02-01",

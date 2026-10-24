@@ -98,7 +98,7 @@ const faqCategories = [
       },
       {
         q: "What is your customer rating?",
-        a: "Triveni Cabs™ has a 4.9-star rating based on 10,000+ customer reviews. We're proud of our 98% customer satisfaction rate. Our reviews consistently highlight professional drivers, clean vehicles, transparent pricing, and punctual service."
+        a: "Triveni Cabs™ holds a 4.9-star rating from 354 reviews on its Google Business Profile. Those reviews consistently highlight professional drivers, clean vehicles, transparent pricing, and punctual service."
       }
     ]
   },

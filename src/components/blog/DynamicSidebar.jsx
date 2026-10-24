@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { rupeeText } from '@/utilis/pricing';
+import { waHref } from '@/utilis/whatsapp';
 
 // Highway lane marking — the recurring v2 divider motif.
 const LANE = 'bg-[repeating-linear-gradient(90deg,#FACF2D_0_18px,transparent_18px_34px)]';
@@ -48,7 +49,7 @@ export default function DynamicSidebar({ post, relatedLinks, theme = 'blue' }) {
         </p>
         <div className="relative space-y-3">
           <a
-            href="https://wa.me/917668570551"
+            href={waHref(`Hi Triveni Cabs, I would like a quote for a ${cityName || 'cab'} trip.`)}
             onClick={() => trackWhatsAppClick('blog_sidebar', '', 'sidebar_booking')}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-black transition-colors hover:bg-[#3ae07a]"
           >

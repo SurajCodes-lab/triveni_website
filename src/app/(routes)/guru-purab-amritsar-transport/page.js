@@ -1,4 +1,3 @@
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 

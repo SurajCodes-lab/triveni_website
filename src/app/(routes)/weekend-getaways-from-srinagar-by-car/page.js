@@ -2,7 +2,7 @@ import { getWeekendGetaway, resolveWeekendLinks, otherWeekendCities } from '@/ut
 import WeekendGetawaysClient from '@/components/weekend/WeekendGetawaysClient';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveWeekendAnswer } from '@/utilis/directAnswers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53, wave 2. One of seven weekend lists for cities that had a local-taxi
 // page but neither a weekend list nor a day-trip list.
@@ -24,7 +24,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('5 Weekend Getaways from Srinagar by Car 2026 | Triveni Cabs'),
-  description: '5 weekend trips from Srinagar by car, 50 to 420 km. Gulmarg (50 km), Sonamarg (80 km) and Verinag and Kokernag (80 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.',
+  description: tightenDescription('5 weekend trips from Srinagar by car, 50 to 420 km. Gulmarg (50 km), Sonamarg (80 km) and Verinag and Kokernag (80 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.'),
   keywords: 'weekend getaways from srinagar, weekend trips from srinagar by car, srinagar weekend destinations, short trips from srinagar, road trips from srinagar, places to stay near srinagar',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

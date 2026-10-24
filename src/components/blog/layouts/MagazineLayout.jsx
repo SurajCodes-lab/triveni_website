@@ -12,6 +12,7 @@ import {
 import DynamicSidebar from '../DynamicSidebar';
 import WhatsAppCTA from '../WhatsAppCTA';
 import { rupeeText } from '@/utilis/pricing';
+import { waHref } from '@/utilis/whatsapp';
 
 export default function MagazineLayout({ post, relatedLinks }) {
   const formattedDate = new Date(post.date || Date.now()).toLocaleDateString('en-US', {
@@ -103,11 +104,11 @@ export default function MagazineLayout({ post, relatedLinks }) {
       <div className="max-w-7xl mx-auto px-4 py-10 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left Column - Quick Info */}
-          <aside className="lg:col-span-3 order-2 lg:order-1">
+          <aside className="lg:col-span-3 order-2 lg:order-1" aria-label="Article details">
             <div className="sticky top-8 space-y-8">
               {/* Quick Facts */}
               <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Quick Facts</h3>
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Quick Facts</p>
                 <dl className="space-y-4 text-sm">
                   <div>
                     <dt className="text-gray-500">Best Time to Visit</dt>
@@ -126,7 +127,7 @@ export default function MagazineLayout({ post, relatedLinks }) {
 
               {/* Share Box */}
               <div className="bg-[#FACF2D]/10 border border-[#FACF2D]/30 p-6 rounded-2xl">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-3">Share Article</h3>
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-3">Share Article</p>
                 <div className="flex gap-2">
                   <button className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-slate-600 hover:text-amber-700 transition-colors shadow-sm">
                     <Share2 className="w-4 h-4" />
@@ -136,7 +137,7 @@ export default function MagazineLayout({ post, relatedLinks }) {
 
               {/* Tags */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Topics</h3>
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Topics</p>
                 <div className="flex flex-wrap gap-2">
                   {post.tags?.slice(0, 5).map((tag, i) => (
                     <span key={i} className="rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:border-[#FACF2D] hover:bg-[#FACF2D] hover:text-black cursor-pointer">
@@ -259,7 +260,7 @@ export default function MagazineLayout({ post, relatedLinks }) {
               Get Quote
             </Link>
             <a
-              href="https://wa.me/917668570551"
+              href={waHref(`Hi Triveni Cabs, I read your article "${post?.title}" and would like a quote for a trip.`)}
               className="bg-green-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-600 transition-colors"
             >
               WhatsApp Us

@@ -50,7 +50,7 @@ import { placesToVisitPages } from "@/utilis/placesToVisitData";
 import { getAllHowToReachCities } from "@/utilis/howToReachData";
 import { getAllBestTimeSlugs } from "@/utilis/bestTimeToVisitData";
 import { getAllRoundTripSlugs } from "@/utilis/roundTripData";
-import { getAllTravelByCarSlugs } from "@/utilis/travelByCarData";
+import { getAllTravelByCarSlugs, getTravelByCarDuplicates } from "@/utilis/travelByCarData";
 import { getAllTollCostSlugs } from "@/utilis/tollCostData";
 import { getAllTaxiFareSlugs } from "@/utilis/taxiFareData";
 import { getAllBusVsCabSlugs } from "@/utilis/busVsCabData";
@@ -1423,8 +1423,15 @@ export default function sitemap() {
     });
   });
 
-  // Travel-by-Car Guides (40 routes)
-  getAllTravelByCarSlugs().forEach((slug) => {
+  // Travel-by-Car Guides — count comes from the data, not from this comment,
+  // which said 40 while the family was at 87 and is now at 265.
+  //
+  // Four of those declare a different page as canonical (a second slug for a
+  // journey that already had a guide — see travelByCarData.js). A sitemap is a
+  // list of pages we are asking to have indexed, so a page that points its
+  // canonical elsewhere does not belong in it.
+  const travelByCarDuplicates = new Set(getTravelByCarDuplicates().map((d) => d.slug));
+  getAllTravelByCarSlugs().filter((slug) => !travelByCarDuplicates.has(slug)).forEach((slug) => {
     urls.push({
       url: `${baseUrl}/travel-by-car/${slug}`,
       lastModified: lastContentUpdate,

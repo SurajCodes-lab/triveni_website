@@ -271,7 +271,8 @@ export const trackPhoneCall = (location, phoneNumber = '') => {
   });
   // Log the call to the Sheet as a "call placed" event (page + time) so the
   // Sheet shows the full enquiry picture alongside form leads + WhatsApp.
-  postLeadEvent({ type: 'call_placed', location });
+  // Not posted: a tel: tap has no number attached either, and the call
+  // itself leaves no record the CRM can read. Counted in GA4 only.
 };
 
 /**
@@ -294,21 +295,6 @@ export const trackPhoneCall = (location, phoneNumber = '') => {
  * @param {string} context - Additional context (service type, package name, etc.)
  * @returns {string} tracking token (caller can append ?ref=<token> to the wa.me URL)
  */
-// Fire-and-forget log of an event to the lead Sheet (via /api/lead).
-// Used for WhatsApp click/sent + phone-call events so the Sheet shows the full
-// enquiry picture, not just form leads. Never blocks UX.
-const postLeadEvent = (body) => {
-  if (typeof window === 'undefined') return;
-  try {
-    fetch('/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({ source: window.location.pathname, ...body }),
-    }).catch(() => {});
-  } catch { /* never block UX */ }
-};
-
 // When a WhatsApp intent was last recorded, by any call site. The site-wide
 // interceptor uses this to record intent ONLY for links that have no tracking
 // handler of their own — checked after the click finishes dispatching, so a link
@@ -347,7 +333,11 @@ export const trackWhatsAppClick = (location, message = '', context = '') => {
     inquiry_context: context,
     tracking_token: trackingToken,
   });
-  postLeadEvent({ type: 'whatsapp_click', location, toCity: context || '' });
+  // Deliberately not posted to the lead list. A click is intent, not an
+  // enquiry: it carries no name and no number, and a list of them sitting
+  // beside real customers is noise the office has to read past. The gate
+  // captures the number and posts a real lead instead. This stays in GA4,
+  // where an engagement count belongs.
   // Arm the two-step funnel: if the user comes back to the tab after >8s,
   // they probably actually sent the message. Fires once.
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
@@ -367,7 +357,9 @@ export const trackWhatsAppClick = (location, message = '', context = '') => {
             value: 250,
             currency: 'INR',
           });
-          postLeadEvent({ type: 'whatsapp_sent', location, elapsed_ms: elapsed });
+          // Not posted either, and this one was never a fact: it fires when
+          // the tab regains focus after eight seconds, which infers a message
+          // was typed. The real conversion is now the number the gate took.
         }
         document.removeEventListener('visibilitychange', onVisible);
       }

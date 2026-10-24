@@ -218,7 +218,7 @@ export default function TwelveVsSeventeenSeaterPage() {
             <p className="text-slate-300 mb-6">Tell us your group size and route — we will recommend 12 or 17 seater and quote a fixed fare.</p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href="tel:+917668570551" className="bg-yellow-400 text-black px-6 py-3 rounded-full font-bold hover:bg-yellow-300">Call +91 76685 70551</a>
-              <a href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="bg-green-600 text-white px-6 py-3 rounded-full font-bold hover:bg-green-700">WhatsApp Quote</a>
+              <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20am%20deciding%20between%20a%2012%20seater%20and%20a%2017%20seater%20tempo%20traveller.%20Please%20advise%20and%20share%20a%20quote." target="_blank" rel="noopener noreferrer" className="bg-green-600 text-white px-6 py-3 rounded-full font-bold hover:bg-green-700">WhatsApp Quote</a>
             </div>
           </div>
 

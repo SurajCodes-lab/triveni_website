@@ -609,7 +609,7 @@ export default function AboutClient() {
                 {[
                   { icon: Shield, text: "Government-registered transport operator" },
                   { icon: BadgeCheck, text: "All vehicles carry comprehensive insurance" },
-                  { icon: Star, text: "4.8/5 average rating across 10,000+ rides" },
+                  { icon: Star, text: "4.9/5 rating from 354 Google reviews" },
                   { icon: CheckCircle2, text: "100% background-verified drivers" }
                 ].map((item, index) => (
                   <div key={index} className="flex flex-col items-center text-center gap-3">
@@ -678,7 +678,7 @@ export default function AboutClient() {
               {
                 icon: ThumbsUp,
                 title: "Customer Satisfaction",
-                description: "10,000+ happy customers with 4.8/5 average rating.",
+                description: "A 4.9/5 rating from 354 verified Google reviews.",
                 gradient: "from-indigo-400 to-violet-500"
               }
             ].map((item, index) => (

@@ -42,6 +42,7 @@ import { getFounderQuoteForContext } from '@/utilis/expertQuotes';
 // src/lib/seo/canonical-link.js for why a prefix rule cannot do this.
 import { canonicalLink } from '@/lib/seo/canonical-link';
 import { clientRouteExists } from '@/lib/seo/client-route-exists';
+import { PER_KM } from '@/utilis/pricing';
 
 export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLinks = [], seasonalCallout = null, roadParagraph = null, planningGuide = null }) {
   const region = getRegionTheme(route.to);
@@ -1003,6 +1004,11 @@ export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLin
       {/* ═══════════════════════════════════════════════════════════════
           CUSTOMER REVIEWS — route-specific social proof
          ═══════════════════════════════════════════════════════════════ */}
+      {/* Week 54: guarded. The review templates behind this were invented
+          (see getReviews in oneWayCabEnrichment.js) and now return an empty
+          array, so without this guard the page would render the heading and
+          "(0+ recent reviews on this route)" over nothing. */}
+      {reviews.length > 0 && (
       <section className="py-16 md:py-24 px-4 sm:px-6 relative">
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-amber-950/8 to-slate-950" />
         <div className="relative max-w-6xl mx-auto">
@@ -1036,6 +1042,7 @@ export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLin
           </div>
         </div>
       </section>
+      )}
 
       {/* ═══════════════════════════════════════════════════════════════
           SEASONAL TRAVEL TIPS
@@ -1133,10 +1140,16 @@ export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLin
                 // minKm mirrors the 300 km billing floor in calcFares(), so the
                 // calculator's default sedan estimate matches the fare quoted in
                 // the hero, the QuickAnswer and the vehicle cards.
-                { key: 'sedan', label: 'Sedan', ratePerKm: 11, minKm: 300 },
-                { key: 'suv', label: 'SUV', ratePerKm: 14, minKm: 300 },
-                { key: 'tempo12', label: '12-Seater', ratePerKm: 20, minKm: 300 },
-                { key: 'tempo17', label: '17-Seater', ratePerKm: 24, minKm: 300 },
+                //
+                // Week 54: the rates themselves are now read from the rate card
+                // instead of typed here. Only the sedan had ever matched it. A
+                // built page prints ₹11, ₹15, ₹18 and ₹23 per km fifty times
+                // over, and the calculator beside it offered ₹14, ₹20 and ₹24 —
+                // three figures that appear nowhere else on the page.
+                { key: 'sedan', label: 'Sedan', ratePerKm: PER_KM.sedan, minKm: 300 },
+                { key: 'suv', label: 'SUV', ratePerKm: PER_KM.suv, minKm: 300 },
+                { key: 'innova', label: 'Innova', ratePerKm: PER_KM.innova, minKm: 300 },
+                { key: 'tempo', label: 'Tempo Traveller', ratePerKm: PER_KM.tempo, minKm: 300 },
               ]}
               tone="amber"
               originName={route.from}

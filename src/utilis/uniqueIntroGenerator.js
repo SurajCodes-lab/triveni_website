@@ -14,6 +14,8 @@
  * Pure, dependency-free, server-safe. Returns a plain string.
  */
 
+import { articleFor } from './indefiniteArticle';
+
 function hashStr(s) {
   let h = 2166136261;
   const str = String(s || '');
@@ -25,13 +27,16 @@ function hashStr(s) {
 }
 
 // Several phrasings per slot → combinatorial variety across thousands of pages.
+// articleFor moved to src/utilis/indefiniteArticle.js — the taxi-fare question
+// generator needed the same thing, so it is shared rather than written twice.
+
 const OPENERS = [
   (o, d) => `Travelling from ${o} to ${d}?`,
-  (o, d) => `Planning a ${o} to ${d} trip?`,
+  (o, d) => `Planning ${articleFor(o)} ${o} to ${d} trip?`,
   (o, d) => `Need a reliable ride from ${o} to ${d}?`,
   (o, d) => `Booking a cab from ${o} to ${d}?`,
   (o, d) => `Heading to ${d} from ${o}?`,
-  (o, d) => `Looking for a ${o}–${d} cab you can trust?`,
+  (o, d) => `Looking for ${articleFor(o)} ${o}–${d} cab you can trust?`,
 ];
 
 const ROUTE_FACTS = [

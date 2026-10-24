@@ -1,3 +1,4 @@
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 // Outstation Cab City Data
 // Complete information for 15 city-specific outstation cab pages
 
@@ -101,7 +102,7 @@ const outstationCityData = {
       { question: "Is one-way cab available from Jaipur to Delhi?", answer: "Yes, one-way cabs from Jaipur to Delhi, Agra, and other cities are available at ₹11/km sedan. You pay only for one direction, saving up to 50%. Jaipur to Delhi one-way is approx ₹3,300." },
       { question: "What types of vehicles are available for Jaipur outstation?", answer: "Sedan (Swift Dzire/Etios, 4 pax), SUV (Innova Crysta/Ertiga, 6 pax), and Tempo Traveller (12-26 pax). All AC, GPS-tracked, and sanitized. Luxury options also available on request." },
       { question: "Are Jaipur outstation cabs available for airport pickup?", answer: "Yes, we provide Jaipur Airport to outstation direct transfers. Skip city traffic and head directly to Udaipur, Jodhpur, or any destination. Airport pickup with flight tracking. Pre-book for hassle-free service." },
-      { question: "What is the cancellation policy for Jaipur outstation cabs?", answer: "Free cancellation up to 6 hours before pickup. 50% charge for cancellations within 6 hours. No charge if we fail to provide service. Rescheduling is free with 4 hours notice." },
+      { question: "What is the cancellation policy for Jaipur outstation cabs?", answer: cancellationAnswer('a Jaipur outstation booking') },
     ],
     relatedCities: ["delhi", "agra", "udaipur", "jodhpur"],
   },

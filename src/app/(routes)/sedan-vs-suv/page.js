@@ -316,7 +316,7 @@ export default function SedanVsSuvPage() {
                 <Phone className="w-5 h-5" />
                 Call: +91 76685 70551
               </a>
-              <a href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-full font-bold hover:bg-green-700">
+              <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20am%20deciding%20between%20a%20sedan%20and%20an%20SUV.%20Please%20advise%20and%20share%20a%20quote." target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-full font-bold hover:bg-green-700">
                 WhatsApp Us
               </a>
             </div>

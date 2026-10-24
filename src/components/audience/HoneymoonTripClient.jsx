@@ -6,6 +6,7 @@ import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { filterClientLinks } from '@/lib/seo/client-route-exists';
+import { waHref } from '@/utilis/whatsapp';
 
 /* Verified destination hero photos (public/images/sightseeing/<City>/) */
 const HERO_IMAGES = {
@@ -29,7 +30,7 @@ const GHOST_CTA_DARK =
 
 export default function HoneymoonTripClient({ data }) {
   const phoneNumber = '7668570551';
-  const whatsappLink = 'https://wa.me/917668570551';
+  const whatsappLink = waHref('Hi Triveni Cabs, I am planning a honeymoon trip and would like a quote.');
 
   // Hub page rendering
   if (data.isHub) {

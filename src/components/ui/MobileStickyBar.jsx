@@ -3,8 +3,11 @@
 import { Phone } from '@/components/ui/icons';
 import { trackPhoneCall, trackWhatsAppClick } from '@/utilis/analytics';
 import { useStickyCta } from '@/components/ui/StickyCtaContext';
+import { waHref, enquiryMessage } from '@/utilis/whatsapp';
+import { usePathname } from 'next/navigation';
 
 export default function MobileStickyBar() {
+  const pathname = usePathname();
   const { config, openQuote } = useStickyCta();
   const hasPrice = Boolean(config?.price);
 
@@ -30,7 +33,7 @@ export default function MobileStickyBar() {
       <div className="flex items-stretch w-full">
         {/* Call Now — 25% width */}
         <a
-          href="tel:+917668570551"
+          href="tel:+917668570551" data-keep-call
           onClick={() => trackPhoneCall('mobile_sticky_bar')}
           aria-label="Call Triveni Cabs"
           className="flex min-w-0 items-center justify-center gap-1 px-1 bg-[#FACF2D] text-black font-bold py-3.5 min-h-[62px] text-[11px] sm:text-xs"
@@ -72,7 +75,7 @@ export default function MobileStickyBar() {
 
         {/* WhatsApp — 25% width */}
         <a
-          href="https://wa.me/917668570551"
+          href={waHref(enquiryMessage(pathname))}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackWhatsAppClick('mobile_sticky_bar_whatsapp')}

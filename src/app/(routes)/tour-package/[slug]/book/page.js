@@ -157,7 +157,11 @@ export async function generateMetadata({ params }) {
   const metaDescription = `${tightenDescription(content.intro, DESC_BUDGET - commercialTail.length - 1)} ${commercialTail}`;
 
   return {
-    title: `${content.title} | ${packageInfo.price}`,
+    // Week 54: wrapped. The stored content.title is 55 characters and the price
+    // was appended after it, taking the rendered <title> to 66 - the same shape
+    // as the layout title.template removed in Week 53. tightenTitle drops the
+    // price when it would sit past Google's cut, where it protects nothing.
+    title: tightenTitle(`${content.title} | ${packageInfo.price}`),
     description: metaDescription,
     openGraph: {
       title: `${content.title} - Instant Confirmation`,

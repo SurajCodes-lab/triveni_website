@@ -72,7 +72,13 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
               </h1>
               <p className="mt-2 font-mono text-sm tracking-wide text-slate-400">{data.airport} · {data.destinationState}</p>
 
+              {/* Week 54: `question` was never passed here, so this family's answer
+                  box had no heading above it while every other family that
+                  renders AirportAnswerBox gets one. The fare question already
+                  has its own <h2> over the fare cards below, so this asks the
+                  distance question instead of competing with it. */}
               <AirportAnswerBox updatedOn={data.updatedOn}
+                question={`How far is ${data.destination} from ${data.airportCity} Airport?`}
                 answer={`A taxi from ${data.airport} to ${data.destination} costs ₹${groupDigits(data.fares.sedan.price)} for a sedan, ₹${groupDigits(data.fares.suv.price)} for an SUV and ₹${groupDigits(data.fares.tempo.price)} for a Tempo Traveller. The ${data.distance} airport transfer takes ${data.time}${data.highway ? ` via ${data.highway}` : ''}. Flight tracking and meet-and-greet are included.`}
                 facts={[{ label: 'Distance', value: data.distance }, { label: 'Drive time', value: data.time }, { label: 'Sedan fare', value: `₹${groupDigits(data.fares.sedan.price)}` }, { label: 'Pickup', value: data.terminals[0]?.pickup || 'Confirm the meeting point when booking' }]} />
 

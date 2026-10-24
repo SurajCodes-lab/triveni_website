@@ -1,4 +1,3 @@
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import ServicesClient from './ServicesClient';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 

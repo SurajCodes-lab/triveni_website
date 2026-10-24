@@ -103,7 +103,7 @@ export default function TajMahalPrivateTourPage() {
                     <div><span className="text-gray-500">Sedan:</span> <span className="font-bold text-purple-700">{tour.sedanUSD}</span> <span className="text-gray-400">({tour.sedanINR})</span></div>
                     <div><span className="text-gray-500">SUV:</span> <span className="font-bold text-purple-700">{tour.suvUSD}</span> <span className="text-gray-400">({tour.suvINR})</span></div>
                   </div>
-                  <a href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="block text-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-xl transition-colors">Book This Tour</a>
+                  <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20a%20private%20Taj%20Mahal%20tour%20from%20Delhi." target="_blank" rel="noopener noreferrer" className="block text-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-xl transition-colors">Book This Tour</a>
                 </div>
               ))}
             </div>

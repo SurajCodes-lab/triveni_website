@@ -702,7 +702,7 @@ export function generateTempoServiceSchema(origin, destination, price, seats) {
   return generateServiceSchema({
     name: `${origin} to ${destination} Tempo Traveller Service`,
     slug: `tempo-traveller/${origin.toLowerCase().replace(/\s+/g, '-')}-to-${destination.toLowerCase().replace(/\s+/g, '-')}`,
-    description: `Book ${seats}-seater AC tempo traveller from ${origin} to ${destination}. Professional drivers, pushback seats, GPS tracking. 4.9★ rated by 2,500+ groups.`,
+    description: `Book ${seats}-seater AC tempo traveller from ${origin} to ${destination}. Professional drivers, pushback seats, GPS tracking. 4.9★ rated by 354 groups.`,
     serviceType: 'Tempo Traveller Rental',
     price: price,
     priceUnit: 'per trip',

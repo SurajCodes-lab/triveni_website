@@ -1,456 +1,343 @@
-'use client';
+// Server component. The 'use client' directive was removed deliberately.
+//
+// WHY (Week 54)
+// -------------
+// This file was 463 lines and marked 'use client' for one reason: fourteen
+// inline onClick handlers firing analytics events. No state, no effects, no
+// browser APIs. It renders on every page, so all 463 lines and everything they
+// render were going into the hydration payload of all 4,266 pages so that a
+// link click could be counted.
+//
+// That is the same fault HomeRedesign.jsx was fixed for, and the comment at the
+// top of that file records what it cost there: the hero image finished
+// downloading in 37 ms and could not paint for another 1,155 ms because the
+// browser was busy hydrating a tree that needed none of it.
+//
+// Measurement now goes through <TrackedLink>, the client island built for
+// exactly this, and the footer renders on the server.
+//
+// WHAT ELSE CHANGED
+// -----------------
+// * Flat instead of gradient. Nine bg-gradient-to-* and two 384px blurred
+//   decorative orbs were doing work the eye does not notice at the bottom of a
+//   page, and the blur orbs in particular are expensive to composite.
+//
+// * Height. Every link was a 48px row with its own icon: `py-3 px-3
+//   min-h-[48px]` across roughly fifty of them, so two columns of links alone
+//   stood over 1,100px tall. Links are chips now — still a 44px tap target on
+//   touch, which is what the guideline is actually for, but laid out in rows
+//   rather than one per line.
+//
+// * Seven blocks became four. Quick Links largely duplicated Our Services
+//   (both listed /services, /tour-package, /chardham-yatra); Vehicles and
+//   Event Cities were sub-sections buried inside the services column where
+//   nobody would look for them.
+//
+// WHAT WAS DELIBERATELY KEPT
+// --------------------------
+// * The exact-match route anchors ("Delhi to Dehradun Taxi" rather than "Delhi
+//   to Dehradun"). The original comment says the "Cab"/"Taxi" word is there for
+//   booking queries stuck at position 8-25 and must not be trimmed. It is not
+//   trimmed.
+//
+// * The Week 49 orphan-rescue links — Urbania vs Tempo Traveller, Bachelor trip
+//   North India, Rajasthan trip cost, New Year road trips, Durga Puja
+//   transport, Maha Shivratri cabs. An audit found these had no inbound
+//   internal link anywhere on the site, which is what "discovered, currently
+//   not indexed" looks like. Dropping them from the footer would orphan them
+//   again, so they are still here.
+//
+// * canonical(), which resolves hrefs through the Week 43 redirect map. A stale
+//   href in a footer aims the whole site's internal linking at a redirect.
+//
+// WHERE THE LINKS POINT, AND WHY
+// ------------------------------
+// The 18 October Search Console export measured click rate by page family:
+// corporate 4.60%, wedding 4.05%, tempo traveller 1.91%, sightseeing 1.86%,
+// near-city lists 1.71%, toll guides 1.51% — against distance pages at 0.15%
+// on 2.79 million impressions. The footer leads with the families that convert
+// and points at no distance page, which is the same rule HomeRedesign follows.
 
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-// Centralized icon imports for better bundle optimization
-import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Clock, ChevronRight, Car, MapPinned, Plane, Building2 } from "@/components/ui/icons";
-import { trackNavigation, trackSocialClick, trackPhoneCall, trackButtonClick } from "@/utilis/analytics";
-import { cn } from "@/utilis/cn";
+import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "@/components/ui/icons";
 import { blurDataURL } from "@/utilis/imageUtils";
+import TrackedLink from "@/components/ui/TrackedLink";
 import { bookingCanonicalRedirects } from '@/lib/seo/booking-canonical-redirects.mjs';
 
-// Week 43 consolidated 22 duplicate booking URLs behind 301s. The footer renders on
-// every page, so a stale href here aims the whole site's internal linking at a
-// redirect — wasted crawl budget and an extra hop for every visitor who clicks it.
-// Resolving through the live map keeps this correct as the map grows.
-//
 // Module scope, not component scope: the link arrays are initialised inside the
 // component body, and a helper declared after them fails at prerender with
 // "Cannot access 't' before initialization".
 const CANONICAL = new Map(bookingCanonicalRedirects.map((r) => [r.source, r.destination]));
 const canonical = (href) => CANONICAL.get(href) || href;
 
+/* ── link data ─────────────────────────────────────────────────────────────
+   Ordered by measured click rate, best first, within each group. */
+
+const BOOK = [
+  { name: "Outstation cabs", href: "/outstation-cabs" },
+  { name: "One-way cab", href: "/one-way-cab" },
+  { name: "Round trip", href: "/round-trip-cab" },
+  { name: "Airport transfer", href: "/airport-service" },
+  { name: "Local taxi", href: "/local-taxi" },
+  { name: "Tempo traveller", href: "/tempo-traveller" },
+  { name: "Bus hire", href: "/bus-routes" },
+  { name: "Wedding cars", href: "/wedding" },
+  { name: "Corporate transport", href: "/corporate-transportation-service" },
+  { name: "Sightseeing tours", href: "/sightseeing" },
+  { name: "Religious tours", href: "/religious-tours" },
+  { name: "Char Dham Yatra", href: "/chardham-yatra" },
+  { name: "Private driver hire", href: "/private-driver-hire-india" },
+  { name: "Tour packages", href: "/tour-package" },
+];
+
+const ROUTES = [
+  { name: "Delhi to Agra", href: canonical("/delhi-to-agra") },
+  { name: "Delhi to Jaipur", href: canonical("/delhi-to-jaipur") },
+  { name: "Jaipur to Agra", href: canonical("/jaipur-to-agra") },
+  { name: "Delhi to Chandigarh", href: canonical("/delhi-to-chandigarh") },
+  { name: "Delhi to Haridwar", href: canonical("/one-way-cab/delhi-to-haridwar") },
+  { name: "Delhi to Shimla", href: canonical("/delhi-to-shimla") },
+  { name: "Delhi to Manali", href: canonical("/one-way-cab/delhi-to-manali") },
+  { name: "Chandigarh to Shimla", href: canonical("/chandigarh-to-shimla") },
+  { name: "Chandigarh to Manali", href: canonical("/chandigarh-to-manali") },
+  { name: "Delhi to Amritsar", href: canonical("/delhi-to-amritsar") },
+  // The "Cab"/"Taxi" word below is intentional — exact-match anchors for
+  // booking queries stuck at position 8-25. Do not trim to match the style
+  // of the entries above.
+  { name: "Delhi to Dehradun Taxi", href: canonical("/one-way-cab/delhi-to-dehradun") },
+  { name: "Chandigarh to Amritsar Cab", href: canonical("/chandigarh-to-amritsar") },
+  { name: "Mussoorie to Delhi Cab", href: canonical("/mussoorie-to-delhi") },
+  { name: "Chandigarh to Kasauli Cab", href: canonical("/chandigarh-to-kasauli") },
+  { name: "Delhi to Kasol Cab", href: "/round-trip/delhi-to-kasol" },
+];
+
+const CITIES = [
+  "Delhi", "Agra", "Jaipur", "Chandigarh", "Shimla", "Manali", "Amritsar",
+  "Haridwar", "Rishikesh", "Dehradun", "Udaipur", "Varanasi", "Lucknow", "Ahmedabad",
+].map((c) => ({ name: c, href: `/${c.toLowerCase()}` }));
+
+const PLAN = [
+  { name: "Fare calculator", href: "/fare-calculator" },
+  { name: "Rate card", href: "/pricing" },
+  { name: "Our vehicles", href: "/vehicles" },
+  { name: "Sedan", href: "/vehicles/sedan" },
+  { name: "SUV", href: "/vehicles/suv" },
+  { name: "Tempo traveller sizes", href: "/vehicles/tempo-traveller" },
+  { name: "Bus sizes", href: "/vehicles/bus" },
+  { name: "Sedan vs SUV", href: "/sedan-vs-suv" },
+  { name: "Tempo vs bus", href: "/tempo-vs-bus" },
+  // Week 49 orphan rescue — these had no inbound internal link anywhere.
+  { name: "Urbania vs Tempo Traveller", href: "/force-urbania-vs-tempo-traveller" },
+  { name: "Rajasthan trip cost", href: "/rajasthan-trip-cost-budget" },
+  { name: "Bachelor trip, North India", href: "/bachelor-trip-north-india" },
+  { name: "New Year road trips", href: "/new-year-road-trip-packages" },
+  { name: "Durga Puja transport", href: "/durga-puja-travel-transport" },
+  { name: "Maha Shivratri cabs", href: "/maha-shivratri-pilgrimage-cab" },
+  { name: "Long weekend calendar", href: "/long-weekend-calendar-2026" },
+  { name: "Blog", href: "/blog" },
+];
+
+const TOURS = [
+  { name: "Delhi city tour", href: "/sightseeing/delhi-full-day-city-tour" },
+  { name: "Jaipur full day", href: "/sightseeing/jaipur-full-day-city-tour" },
+  { name: "Agra Taj Mahal", href: "/sightseeing/agra-full-day-city-tour" },
+  { name: "Golden Triangle", href: "/sightseeing/golden-triangle-tour-3-days" },
+  { name: "Shimla Kufri", href: "/sightseeing/shimla-kufri-tour" },
+  { name: "Manali Solang", href: "/sightseeing/manali-solang-valley-tour" },
+  { name: "Golden Temple, Amritsar", href: "/sightseeing/amritsar-golden-temple-wagah-border-tour" },
+  { name: "Haridwar & Rishikesh", href: "/sightseeing/haridwar-rishikesh-same-day" },
+];
+
+const EVENT_CITIES = [
+  "Delhi", "Jaipur", "Chandigarh", "Agra", "Dehradun",
+].map((c) => ({ name: c, href: `/event-transportation-service/city/${c.toLowerCase()}` }));
+
+const COMPANY = [
+  { name: "About us", href: "/about" },
+  { name: "Contact", href: "/contact" },
+  { name: "Reviews", href: "/reviews" },
+  { name: "FAQ", href: "/faq" },
+];
+
+const LEGAL = [
+  { name: "Privacy policy", href: "/privacy-policy" },
+  { name: "Refund & cancellation", href: "/cancellation-and-refund-policy" },
+  { name: "Terms of service", href: "/terms-and-conditions" },
+];
+
+const SOCIAL = [
+  { name: "Facebook", href: "https://www.facebook.com/trivenicabs", Icon: Facebook, key: "facebook" },
+  { name: "Instagram", href: "https://www.instagram.com/cabstriveni", Icon: Instagram, key: "instagram" },
+  { name: "Twitter", href: "https://twitter.com/trivenicabs", Icon: Twitter, key: "twitter" },
+];
+
+/* ── presentation ──────────────────────────────────────────────────────────
+   One chip style, one heading style. The old file had three link styles and
+   two heading styles, which is why nothing lined up. */
+
+const CHIP =
+  "inline-flex min-h-[44px] items-center rounded-md border border-white/10 bg-white/[0.04] px-2.5 " +
+  "text-[13px] leading-none text-slate-300 transition-colors hover:border-amber-400/40 hover:bg-white/[0.08] " +
+  "hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "focus-visible:outline-amber-400 sm:min-h-0 sm:py-1.5";
+
+function Group({ title, links, children }) {
+  return (
+    <div className="min-w-0">
+      <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">{title}</h3>
+      {links && (
+        <ul className="flex flex-wrap gap-1.5">
+          {links.map((l) => (
+            <li key={l.href}>
+              <TrackedLink as={Link} href={l.href} className={CHIP} track="navigation" args={[l.name, l.href, 'footer']}>
+                {l.name}
+              </TrackedLink>
+            </li>
+          ))}
+        </ul>
+      )}
+      {children}
+    </div>
+  );
+}
+
 const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
-  const quickLinks = [
-    { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "Fare Calculator", href: "/fare-calculator" },
-    { name: "Our Vehicles", href: "/vehicles" },
-    { name: "Tour Packages", href: "/tour-package" },
-    { name: "Chardham Yatra", href: "/chardham-yatra" },
-    { name: "Customer Reviews", href: "/reviews" },
-    { name: "FAQ", href: "/faq" },
-    { name: "Blog", href: "/blog" },
-    { name: "Contact", href: "/contact" }
-  ];
-
-  const services = [
-    { name: "Airport Transfer", href: "/airport-service" },
-    { name: "Outstation Cabs", href: "/outstation-cabs" },
-    { name: "One Way Cab", href: "/one-way-cab" },
-    { name: "Round Trip Cab", href: "/round-trip-cab" },
-    { name: "Local Taxi", href: "/local-taxi" },
-    { name: "Tempo Traveller", href: "/tempo-traveller" },
-    { name: "Wedding Cars", href: "/wedding" },
-    { name: "Sightseeing Tours", href: "/sightseeing" },
-    { name: "Corporate Transport", href: "/corporate-transportation-service" },
-    { name: "Private Driver Hire", href: "/private-driver-hire-india" },
-    { name: "Religious Tours", href: "/religious-tours" },
-    { name: "Bus Hire", href: "/bus-routes" }
-  ];
-
-  // Popular Routes - High traffic internal links
-  const popularRoutes = [
-    { name: "Delhi to Agra", href: canonical("/delhi-to-agra") },
-    { name: "Delhi to Jaipur", href: canonical("/delhi-to-jaipur") },
-    { name: "Jaipur to Agra", href: canonical("/jaipur-to-agra") },
-    { name: "Delhi to Chandigarh", href: canonical("/delhi-to-chandigarh") },
-    { name: "Delhi to Haridwar", href: canonical("/one-way-cab/delhi-to-haridwar") },
-    { name: "Delhi to Shimla", href: canonical("/delhi-to-shimla") },
-    { name: "Delhi to Manali", href: canonical("/one-way-cab/delhi-to-manali") },
-    { name: "Chandigarh to Shimla", href: canonical("/chandigarh-to-shimla") },
-    { name: "Chandigarh to Manali", href: canonical("/chandigarh-to-manali") },
-    { name: "Delhi to Amritsar", href: canonical("/delhi-to-amritsar") },
-    // Exact-match anchors for GSC booking queries stuck at pos 8-25 — the
-    // "Cab"/"Taxi" word is intentional here and must not be trimmed to match
-    // the shorter style of the entries above.
-    { name: "Delhi to Dehradun Taxi", href: canonical("/one-way-cab/delhi-to-dehradun") },
-    { name: "Chandigarh to Amritsar Cab", href: canonical("/chandigarh-to-amritsar") },
-    { name: "Mussoorie to Delhi Cab", href: canonical("/mussoorie-to-delhi") },
-    { name: "Chandigarh to Kasauli Cab", href: canonical("/chandigarh-to-kasauli") },
-    { name: "Delhi to Kasol Cab", href: "/round-trip/delhi-to-kasol" }
-  ];
-
-  // Popular Cities - Service area links
-  const popularCities = [
-    { name: "Delhi", href: "/delhi" },
-    { name: "Jaipur", href: "/jaipur" },
-    { name: "Agra", href: "/agra" },
-    { name: "Chandigarh", href: "/chandigarh" },
-    { name: "Shimla", href: "/shimla" },
-    { name: "Manali", href: "/manali" },
-    { name: "Amritsar", href: "/amritsar" },
-    { name: "Haridwar", href: "/haridwar" },
-    { name: "Rishikesh", href: "/rishikesh" },
-    { name: "Dehradun", href: "/dehradun" },
-    { name: "Udaipur", href: "/udaipur" },
-    { name: "Varanasi", href: "/varanasi" },
-    { name: "Ahmedabad", href: "/ahmedabad" },
-    { name: "Lucknow", href: "/lucknow" }
-  ];
-
-  // Popular Tours - Sightseeing links (matching actual slugs from sightseeingData.js)
-  const popularTours = [
-    { name: "Delhi City Tour", href: "/sightseeing/delhi-full-day-city-tour" },
-    { name: "Jaipur Full Day Tour", href: "/sightseeing/jaipur-full-day-city-tour" },
-    { name: "Agra Taj Mahal Tour", href: "/sightseeing/agra-full-day-city-tour" },
-    { name: "Golden Triangle Tour", href: "/sightseeing/golden-triangle-tour-3-days" },
-    { name: "Shimla Kufri Tour", href: "/sightseeing/shimla-kufri-tour" },
-    { name: "Manali Solang Tour", href: "/sightseeing/manali-solang-valley-tour" },
-    { name: "Amritsar Golden Temple", href: "/sightseeing/amritsar-golden-temple-wagah-border-tour" },
-    { name: "Haridwar Rishikesh Tour", href: "/sightseeing/haridwar-rishikesh-same-day" }
-  ];
-
-  // Season pages for sitewide equity. The list used to be written in here and
-  // was still pointing at August in October; it now arrives resolved by date
-  // from the root layout. See src/utilis/seasonalFooter.js for why.
-  //
-  // The fallback matters: this is a client component, and if it is ever
-  // rendered without the prop the block should still carry useful links rather
-  // than disappear.
-  const seasonLinks = seasonLinksProp && seasonLinksProp.length ? seasonLinksProp : [
-    { name: "Wedding Cars", href: "/wedding" },
-    { name: "Monthly Car Rental", href: "/monthly-car-rental" },
-    { name: "Corporate Travel", href: "/corporate-transportation-service" },
-    { name: "Long Weekend Calendar", href: "/long-weekend-calendar-2026" },
-    { name: "Fare Calculator", href: "/fare-calculator" },
-  ];
-
-  const eventCities = [
-    { name: "Delhi Events", href: "/event-transportation-service/city/delhi" },
-    { name: "Jaipur Events", href: "/event-transportation-service/city/jaipur" },
-    { name: "Chandigarh Events", href: "/event-transportation-service/city/chandigarh" },
-    { name: "Agra Events", href: "/event-transportation-service/city/agra" },
-    { name: "Dehradun Events", href: "/event-transportation-service/city/dehradun" }
-  ];
-
-  const vehicleLinks = [
-    { name: "Sedan", href: "/vehicles/sedan" },
-    { name: "SUV", href: "/vehicles/suv" },
-    { name: "Tempo Traveller", href: "/vehicles/tempo-traveller" },
-    { name: "Bus", href: "/vehicles/bus" },
-    { name: "Sedan vs SUV", href: "/sedan-vs-suv" },
-    { name: "Tempo vs Bus", href: "/tempo-vs-bus" },
-    // Week 49: an audit of every page against every internal link found these
-    // with no inbound link anywhere on the site, which is what "discovered,
-    // currently not indexed" looks like. They are real pages people ask for.
-    { name: "Urbania vs Tempo Traveller", href: "/force-urbania-vs-tempo-traveller" },
-    { name: "Bachelor trip, North India", href: "/bachelor-trip-north-india" },
-    { name: "Rajasthan trip cost", href: "/rajasthan-trip-cost-budget" },
-    { name: "New Year road trips", href: "/new-year-road-trip-packages" },
-    { name: "Durga Puja transport", href: "/durga-puja-travel-transport" },
-    { name: "Maha Shivratri cabs", href: "/maha-shivratri-pilgrimage-cab" }
-  ];
-
-  const handleFooterLinkClick = (linkName, href) => {
-    trackNavigation(linkName, href, 'footer');
-  };
-
-  const handleSocialClick = (platform) => {
-    trackSocialClick(platform, 'footer');
-  };
-
-  const handlePhoneClick = () => {
-    trackPhoneCall('footer', '7668570551');
-  };
-
-  const handleEmailClick = () => {
-    trackButtonClick('email_contact', 'footer', 'mailto:cabstriveni@gmail.com');
-  };
-
-  // Common styles for footer links
-  const footerLinkClasses = "flex items-center text-body-sm text-gray-300 hover:text-primary hover:bg-gray-800/50 transition-all duration-normal py-3 px-3 min-h-[48px] rounded-card focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black";
-
-  // Common styles for social icons
-  const socialIconClasses = "p-3 min-w-[48px] min-h-[48px] bg-gradient-to-br from-primary to-primary-dark rounded-full hover:shadow-primary-lg hover:scale-110 transition-all duration-normal flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  // Resolved by date in the root layout — see src/utilis/seasonalFooter.js. The
+  // list used to be written in this file and was still pointing at August in
+  // October. The fallback is evergreen on purpose: if the prop ever goes
+  // missing the block must not silently advertise a season that has passed.
+  const seasonLinks =
+    seasonLinksProp && seasonLinksProp.length
+      ? seasonLinksProp
+      : [
+          { name: "Wedding cars", href: "/wedding" },
+          { name: "Monthly car rental", href: "/monthly-car-rental" },
+          { name: "Corporate travel", href: "/corporate-transportation-service" },
+          { name: "Fare calculator", href: "/fare-calculator" },
+        ];
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-gray-300 relative overflow-hidden" role="contentinfo">
-      {/* Decorative Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary-dark/5 rounded-full blur-3xl"></div>
+    <footer className="border-t border-white/10 bg-slate-950 text-slate-300" role="contentinfo">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
+        <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <Group title="Book a cab" links={BOOK} />
+          <Group title="Popular routes" links={ROUTES} />
 
-      {/* SEO Links Section - Popular Routes, Cities, Tours */}
-      <div className="border-b border-gray-800 relative z-10 bg-gray-900/50">
-        <div className="max-w-container mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Popular Routes */}
-            <div>
-              <h3 className="text-white font-semibold mb-4 flex items-center gap-2 text-sm">
-                <Car className="w-4 h-4 text-primary" aria-hidden="true" />
-                Popular Routes
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {popularRoutes.map((route) => (
-                  <li key={route.name}>
-                    <Link
-                      href={route.href}
-                      className="text-body-xs text-gray-400 hover:text-primary transition-colors duration-fast px-2 py-1 bg-gray-800/50 rounded hover:bg-gray-800"
-                      onClick={() => handleFooterLinkClick(route.name, route.href)}
-                    >
-                      {route.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="min-w-0 space-y-7">
+            <Group title="Plan your trip" links={PLAN} />
+            <Group title="Sightseeing" links={TOURS} />
+          </div>
 
-            {/* Popular Cities */}
-            <div>
-              <h3 className="text-white font-semibold mb-4 flex items-center gap-2 text-sm">
-                <MapPinned className="w-4 h-4 text-primary" aria-hidden="true" />
-                Service Cities
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {popularCities.map((city) => (
-                  <li key={city.name}>
-                    <Link
-                      href={city.href}
-                      className="text-body-xs text-gray-400 hover:text-primary transition-colors duration-fast px-2 py-1 bg-gray-800/50 rounded hover:bg-gray-800"
-                      onClick={() => handleFooterLinkClick(city.name, city.href)}
-                    >
-                      {city.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Popular Tours */}
-            <div>
-              <h3 className="text-white font-semibold mb-4 flex items-center gap-2 text-sm">
-                <MapPin className="w-4 h-4 text-primary" aria-hidden="true" />
-                Popular Tours
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {popularTours.map((tour) => (
-                  <li key={tour.name}>
-                    <Link
-                      href={tour.href}
-                      className="text-body-xs text-gray-400 hover:text-primary transition-colors duration-fast px-2 py-1 bg-gray-800/50 rounded hover:bg-gray-800"
-                      onClick={() => handleFooterLinkClick(tour.name, tour.href)}
-                    >
-                      {tour.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Season Specials — Aug/Sep 2026 */}
-            <div>
-              <h3 className="text-white font-semibold mb-4 flex items-center gap-2 text-sm">
-                <Plane className="w-4 h-4 text-primary" aria-hidden="true" />
-                Season Specials
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {seasonLinks.map((s) => (
-                  <li key={s.name}>
-                    <Link
-                      href={s.href}
-                      className="text-body-xs text-gray-400 hover:text-primary transition-colors duration-fast px-2 py-1 bg-gray-800/50 rounded hover:bg-gray-800"
-                      onClick={() => handleFooterLinkClick(s.name, s.href)}
-                    >
-                      {s.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="min-w-0 space-y-7">
+            <Group title="Cities we serve" links={CITIES} />
+            <Group title="This season" links={seasonLinks} />
+            <Group title="Event transport" links={EVENT_CITIES} />
           </div>
         </div>
-      </div>
 
-      {/* Top Section */}
-      <div className="border-b border-gray-800 relative z-10">
-        <div className="max-w-container mx-auto px-4 py-section-sm md:py-section-md">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Company Info */}
-            <div className="space-y-6 flex items-center flex-col">
-              <div className="relative group">
-                <div className="absolute -inset-2 bg-gradient-to-r from-primary to-primary-dark rounded-card-lg blur opacity-25 group-hover:opacity-50 transition duration-normal"></div>
-                <Image src="/images/logo/logo2-tm.webp" alt="Triveni Cabs™ Logo" width={103} height={36} quality={100} placeholder="blur" blurDataURL={blurDataURL} className="h-9 w-auto relative" />
-              </div>
-              <p className="text-body-sm text-center leading-relaxed text-gray-300">
-                Your trusted travel partner providing premium transportation services across India since 2015.
-              </p>
-              <div className="flex items-center justify-center space-x-3" role="group" aria-label="Social media links">
-                <a
-                  href="https://www.facebook.com/trivenicabs"
+        {/* Contact and company. A horizontal band rather than a fifth column —
+            a phone number is the most-wanted thing in a footer and should not
+            be at the bottom of the narrowest column. */}
+        <div className="mt-10 grid gap-7 border-t border-white/10 pt-8 md:grid-cols-[auto_1fr_auto] md:items-start md:gap-10">
+          <div>
+            <Image
+              src="/images/logo/logo2-tm.webp"
+              alt="Triveni Cabs™"
+              width={103}
+              height={36}
+              quality={100}
+              placeholder="blur"
+              blurDataURL={blurDataURL}
+              className="h-9 w-auto"
+            />
+            <p className="mt-3 max-w-xs text-sm leading-snug text-slate-400">
+              Chauffeur-driven cabs across North India. Based in Agra, operating since 2015.
+            </p>
+            <div className="mt-4 flex items-center gap-2" role="group" aria-label="Social media links">
+              {SOCIAL.map(({ name, href, Icon, key }) => (
+                <TrackedLink
+                  key={key}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={socialIconClasses}
-                  onClick={() => handleSocialClick('facebook')}
-                  aria-label="Visit our Facebook page (opens in new tab)"
+                  track="social"
+                  args={[key, 'footer']}
+                  aria-label={`${name} (opens in a new tab)`}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-amber-400/40 hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
-                  <Facebook className="w-5 h-5 text-black" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://www.instagram.com/cabstriveni"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={socialIconClasses}
-                  onClick={() => handleSocialClick('instagram')}
-                  aria-label="Visit our Instagram page (opens in new tab)"
-                >
-                  <Instagram className="w-5 h-5 text-black" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://twitter.com/trivenicabs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={socialIconClasses}
-                  onClick={() => handleSocialClick('twitter')}
-                  aria-label="Visit our Twitter page (opens in new tab)"
-                >
-                  <Twitter className="w-5 h-5 text-black" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <nav className="md:ps-5" aria-label="Footer quick links">
-              <h3 className="text-transparent bg-gradient-to-r from-primary to-primary-light bg-clip-text text-start font-bold mb-6 text-heading-xs">Quick Links</h3>
-              <ul className="space-y-1">
-                {quickLinks.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className={cn(footerLinkClasses, "group")}
-                      onClick={() => handleFooterLinkClick(link.name, link.href)}
-                    >
-                      <ChevronRight className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform text-primary" aria-hidden="true" />
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            {/* Services */}
-            <nav aria-label="Footer services links">
-              <h3 className="text-transparent bg-gradient-to-r from-primary to-primary-light bg-clip-text text-start font-bold mb-6 text-heading-xs">Our Services</h3>
-              <ul className="space-y-1">
-                {services.map((service) => (
-                  <li key={service.name}>
-                    <Link
-                      href={service.href}
-                      className={cn(footerLinkClasses, "group")}
-                      onClick={() => handleFooterLinkClick(service.name, service.href)}
-                    >
-                      <Clock className="w-4 h-4 mr-2 text-primary group-hover:rotate-12 transition-transform" aria-hidden="true" />
-                      {service.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {/* Vehicles Sub-section */}
-              <h4 className="text-gray-400 text-start font-semibold mt-6 mb-3 text-body-sm">Vehicles</h4>
-              <ul className="flex flex-wrap gap-2">
-                {vehicleLinks.map((vehicle) => (
-                  <li key={vehicle.name}>
-                    <Link
-                      href={vehicle.href}
-                      className="text-body-xs text-gray-400 hover:text-primary transition-colors duration-fast px-2 py-1 bg-gray-800/30 rounded-button hover:bg-gray-800/50"
-                      onClick={() => handleFooterLinkClick(vehicle.name, vehicle.href)}
-                    >
-                      {vehicle.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {/* Event Cities Sub-section */}
-              <h4 className="text-gray-400 text-start font-semibold mt-6 mb-3 text-body-sm">Event Cities</h4>
-              <ul className="flex flex-wrap gap-2">
-                {eventCities.map((city) => (
-                  <li key={city.name}>
-                    <Link
-                      href={city.href}
-                      className="text-body-xs text-gray-400 hover:text-primary transition-colors duration-fast px-2 py-1 bg-gray-800/30 rounded-button hover:bg-gray-800/50"
-                      onClick={() => handleFooterLinkClick(city.name, city.href)}
-                    >
-                      {city.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            {/* Contact Info */}
-            <div className="space-y-6">
-              <h3 className="text-transparent bg-gradient-to-r from-primary to-primary-light bg-clip-text text-start font-bold mb-6 text-heading-xs">Contact Us</h3>
-              <address className="not-italic space-y-3">
-                <a
-                  href="tel:+917668570551"
-                  onClick={handlePhoneClick}
-                  className="flex items-center space-x-3 hover:bg-gray-800/50 transition-all duration-normal py-3 px-3 rounded-card group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black min-h-[48px]"
-                  aria-label="Call us at +91 76685 70551"
-                >
-                  <div className="bg-gradient-to-br from-primary to-primary-dark p-2.5 rounded-full flex items-center justify-center min-w-[36px] min-h-[36px] group-hover:scale-110 transition-transform shadow-lg" aria-hidden="true">
-                    <Phone className="w-4 h-4 text-black" />
-                  </div>
-                  <span className="text-gray-300 text-body-sm group-hover:text-primary transition-colors">+91 76685 70551</span>
-                </a>
-                <a
-                  href="mailto:cabstriveni@gmail.com"
-                  onClick={handleEmailClick}
-                  className="flex items-center space-x-3 hover:bg-gray-800/50 transition-all duration-normal py-3 px-3 rounded-card group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black min-h-[48px]"
-                  aria-label="Email us at cabstriveni@gmail.com"
-                >
-                  <div className="bg-gradient-to-br from-primary to-primary-dark p-2.5 rounded-full flex items-center justify-center min-w-[36px] min-h-[36px] group-hover:scale-110 transition-transform shadow-lg" aria-hidden="true">
-                    <Mail className="w-4 h-4 text-black" />
-                  </div>
-                  <span className="text-body-sm text-start text-gray-300 group-hover:text-primary transition-colors break-all">cabstriveni@gmail.com</span>
-                </a>
-                <div className="flex items-start space-x-3 py-3 px-3 hover:bg-gray-800/50 rounded-card transition-all duration-normal">
-                  <div className="bg-gradient-to-br from-primary to-primary-dark p-2.5 rounded-full flex items-center justify-center min-w-[36px] min-h-[36px] mt-0.5 shadow-lg" aria-hidden="true">
-                    <MapPin className="w-4 h-4 text-black" />
-                  </div>
-                  <span className="text-start text-body-sm text-gray-300">
-                    366, Dandupura, near Tajganj, Agra, Uttar Pradesh 282006, India
-                  </span>
-                </div>
-              </address>
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </TrackedLink>
+              ))}
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Bottom Section */}
-      <div className="max-w-container mx-auto px-4 py-8 relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex flex-col items-center md:items-start gap-2">
-            <p className="text-body-sm text-gray-300 text-center md:text-left">
-              © {new Date().getFullYear()} Triveni Cabs™. All rights reserved.
-            </p>
-            {/* Trademark ownership notice. Kept immediately under the copyright
-                line so the two legal statements read as one block. Swap ™ for ®
-                and "is a trademark of" for "is a registered trademark of" once
-                the application is granted. */}
-            <p className="text-body-xs text-gray-500 text-center md:text-left">
-              Triveni Cabs™ is a trademark of Triveni Cabs™.
-            </p>
-            <p className="text-body-xs text-gray-500 text-center md:text-left">
-              Made with love in India
-            </p>
-          </div>
-          <nav className="flex flex-col sm:flex-row gap-4 sm:gap-6" aria-label="Footer legal links">
-            {[
-              { href: '/privacy-policy', label: 'Privacy Policy' },
-              { href: '/cancellation-and-refund-policy', label: 'Refund & Cancellation' },
-              { href: '/terms-and-conditions', label: 'Terms of Service' },
-            ].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-body-sm text-gray-300 hover:text-primary hover:bg-gray-800/50 transition-all duration-normal py-2 px-4 rounded-card focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black text-center min-h-[44px] flex items-center justify-center"
-                onClick={() => handleFooterLinkClick(link.label, link.href)}
+          <address className="not-italic">
+            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">Talk to us</h3>
+            <div className="flex flex-col gap-2.5 text-sm">
+              <TrackedLink
+                href="tel:+917668570551"
+                track="phone"
+                args={['footer']}
+                className="inline-flex items-center gap-2.5 font-semibold text-white hover:text-amber-200"
+                aria-label="Call +91 76685 70551"
               >
-                {link.label}
-              </Link>
+                <Phone className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                +91 76685 70551
+              </TrackedLink>
+              <TrackedLink
+                href="mailto:cabstriveni@gmail.com"
+                track="button"
+                args={['email_contact', 'footer', 'mailto:cabstriveni@gmail.com']}
+                className="inline-flex items-center gap-2.5 text-slate-300 hover:text-amber-200"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                cabstriveni@gmail.com
+              </TrackedLink>
+              <p className="flex items-start gap-2.5 text-slate-400">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                366, Dandupura, near Tajganj, Agra, Uttar Pradesh 282006
+              </p>
+              <p className="pl-[26px] text-xs text-slate-500">Dispatch answers 24×7.</p>
+            </div>
+          </address>
+
+          <nav aria-label="Company links">
+            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">Company</h3>
+            <ul className="flex flex-wrap gap-1.5 md:flex-col md:gap-1">
+              {COMPANY.map((l) => (
+                <li key={l.href}>
+                  <TrackedLink as={Link} href={l.href} className={CHIP} track="navigation" args={[l.name, l.href, 'footer']}>
+                    {l.name}
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>© {new Date().getFullYear()} Triveni Cabs™. All rights reserved.</p>
+            {/* Swap ™ for ® and "is a trademark of" for "is a registered
+                trademark of" once the application is granted. */}
+            <p>Triveni Cabs™ is a trademark of Triveni Cabs™. Made in India.</p>
+          </div>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal links">
+            {LEGAL.map((l) => (
+              <TrackedLink
+                as={Link}
+                key={l.href}
+                href={l.href}
+                className="hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                track="navigation"
+                args={[l.name, l.href, 'footer']}
+              >
+                {l.name}
+              </TrackedLink>
             ))}
           </nav>
         </div>

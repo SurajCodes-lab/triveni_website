@@ -419,7 +419,7 @@ export default function BlogPostPageClient({ post, tripCTA = null, relatedLinks 
               ))}
             </dl>
             <p className="mt-3 text-xs text-slate-500 m-0">
-              As printed in this guide{glance.publishedLabel ? `, published ${glance.publishedLabel}` : ''}. Hours and fees change on festival days; the driver checks the day&apos;s timing before you leave.
+              As printed in this guide{glance.publishedLabel ? `, published ${glance.publishedLabel}` : ''}.{' '}{glance.note || <>Hours and fees change on festival days; the driver checks the day&apos;s timing before you leave.</>}
             </p>
           </section>
         </div>

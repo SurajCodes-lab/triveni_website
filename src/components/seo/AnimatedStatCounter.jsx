@@ -25,17 +25,40 @@ export default function AnimatedStatCounter({
   labelClassName = 'text-xs md:text-sm uppercase tracking-widest text-white/60',
   format = 'integer', // 'integer' | 'decimal' | 'compact'
 }) {
-  const [display, setDisplay] = useState(0);
+  // Seeded with the real figure, NOT with zero.
+  //
+  // Week 54: this was `useState(0)`, so the server-rendered HTML carried a zero
+  // in every slot and the real number only ever existed in the browser. Measured
+  // across the build: 1,956 counters on 704 pages served "0 km", "0.0 hr" and
+  // "₹0" where the distance, the drive time and the fare belong. On the driving
+  // guides that block also carries the speakable-headline class — so the page's
+  // nominated answer was four zeros under a subtitle promising verified figures.
+  //
+  // The count-up is kept, because it only ever mattered for a stat you scroll
+  // down to. It now runs from zero on the client for a counter that starts
+  // off-screen, and a counter already in view simply shows its value.
+  const [display, setDisplay] = useState(value);
   const [seen, setSeen] = useState(false);
   const ref = useRef(null);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !ref.current) return;
+    if (seen) return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduce) {
       setDisplay(value);
       return;
     }
+    // Already on screen when the browser took over: leave the real figure alone
+    // rather than blanking it to zero and counting back up to it.
+    const box = ref.current.getBoundingClientRect();
+    const inView = box.top < window.innerHeight && box.bottom > 0;
+    if (inView) {
+      setSeen(true);
+      setDisplay(value);
+      return;
+    }
+    setDisplay(0);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !seen) {

@@ -418,7 +418,7 @@ const QuickInfoSection = ({ formattedCityName, details }) => {
     {
       icon: Star,
       title: "Top Rated",
-      value: "4.8/5 Rating",
+      value: "4.9/5 Rating",
       description: "Excellent customer satisfaction"
     }
   ], [formattedCityName]);

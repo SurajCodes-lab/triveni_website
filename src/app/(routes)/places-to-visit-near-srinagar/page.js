@@ -1,6 +1,6 @@
 import { placesToVisitPages } from '@/utilis/placesToVisitData';
 import PlacesToVisitClient from '@/components/places/PlacesToVisitClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53, wave 3. One of seven near-city destination lists for cities that had
 // a local-taxi page but neither a day-trip list nor a weekend list.
@@ -23,7 +23,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('8 Places to Visit Near Srinagar by Car | Triveni Cabs'),
-  description: `Best places to visit near Srinagar by car. Shankaracharya Temple (7 km), Mughal Gardens (12 km), Dachigam National Park (22 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`,
+  description: tightenDescription(`Best places to visit near Srinagar by car. Shankaracharya Temple (7 km), Mughal Gardens (12 km), Dachigam National Park (22 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`),
   keywords: 'places to visit near srinagar, places near srinagar, day trips from srinagar, tourist places near srinagar, srinagar nearby places, places to visit near srinagar by car',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

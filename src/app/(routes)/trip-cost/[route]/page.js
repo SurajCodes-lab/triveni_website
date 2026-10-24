@@ -4,7 +4,7 @@ import TripCostClient from '@/components/trip-cost/TripCostClient';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveTripCostAnswer } from '@/utilis/directAnswers';
 import { servedHref } from '@/lib/seo/route-exists';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 
 // Week 53. The end-to-end cost page — the one cost question the site answered in
@@ -33,11 +33,16 @@ export async function generateMetadata({ params }) {
   const title = tightenTitle(
     `${t.origin} to ${t.destination} Trip Cost: ${total} All In (Fare + Toll)`,
   );
-  const description =
+  // Wrapped, because this is assembled from place names and so its length
+  // varies with them: 9 of the 44 trip-cost pages crossed the 200-character
+  // ceiling, "Statue of Unity to Ahmedabad" worst at 209. A literal can be
+  // written to fit; a template has to be clamped.
+  const description = tightenDescription(
     `What a ${t.origin} to ${t.destination} trip actually costs: ${sedan.display} cab fare for ` +
     `${t.km} km plus ${t.toll.car === null ? 'toll' : `₹${t.toll.car.toLocaleString('en-IN')} toll`} ` +
     `across ${t.toll.plazas.length} plaza${t.toll.plazas.length === 1 ? '' : 's'} = ${total}. ` +
-    `Plus parking, state entry and the driver night allowance at actual. Call 7668570551.`;
+    `Plus parking, state entry and the driver night allowance at actual. Call 7668570551.`,
+  );
 
   return {
     title,
@@ -89,44 +94,89 @@ export default async function TripCostPage({ params }) {
     { label: 'FASTag and tolls on highway trips', href: servedHref('/fastag-and-tolls-on-highway-trips') },
   ].filter((l) => l.href);
 
+  // Week 54 — rewritten after block attribution.
+  //
+  // This block was 28.4% of the page at 65% overlap with an unrelated corridor,
+  // and the cause was not thin data: these answers already read the all-in
+  // figure, the toll, the plaza count, the fuel figures and the state crossing.
+  // The cause was REPETITION WITHIN THE PAGE. The sentence
+  //
+  //   "Parking, state entry and the driver night allowance are charged at
+  //    actual on top and are not in that figure"
+  //
+  // appeared in the all-in answer, again in the "does the fare include toll"
+  // answer, and a third time as a dedicated section — "The three charges we
+  // will not put a number on" — which is 23.3% of the page and 86.8% identical
+  // between corridors. Three statements of one policy on one page.
+  //
+  // It is now stated once, in the section built for it, and the answers point
+  // at it instead of restating it. The space goes to the plaza list, which is
+  // the most corridor-specific thing on the record and was only in a table.
+  const plazas = (t.toll.plazas || []).filter((p) => p && p.name);
+  const fastagPlazas = plazas.filter((p) => p.acceptsFASTag);
+  const rupee = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
+  const andList = (arr) => {
+    const a = arr.filter(Boolean);
+    if (a.length <= 1) return a[0] || '';
+    if (a.length === 2) return `${a[0]} and ${a[1]}`;
+    return `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+  };
+
   const faqs = [
     {
       question: `How much does a ${t.origin} to ${t.destination} trip cost in total?`,
       answer:
-        `${t.allInSedanDisplay} for a sedan, being ${sedan.display} cab fare for the ${t.km} km plus ` +
-        `₹${(t.toll.car || 0).toLocaleString('en-IN')} in toll across ${t.toll.plazas.length} plaza` +
-        `${t.toll.plazas.length === 1 ? '' : 's'}${t.toll.estimate ? ' as a planning estimate' : ''}. ` +
-        `The fare includes the vehicle, fuel, the driver and GST. Parking, state entry and the ` +
-        `driver night allowance are charged at actual on top and are not in that figure.`,
+        `${t.allInSedanDisplay} for a sedan: ${sedan.display} cab fare for the ${t.km} km plus ` +
+        `${rupee(t.toll.car)} in toll across ${plazas.length} plaza` +
+        `${plazas.length === 1 ? '' : 's'}${t.toll.estimate ? ' as a planning estimate' : ''}. ` +
+        `${t.highway ? `The route is ${t.highway}${t.duration ? `, ${t.duration}` : ''}. ` : ''}` +
+        `Three charges sit on top of that figure and are listed further down this page rather than ` +
+        `being guessed at here.`,
     },
+    plazas.length
+      ? {
+          question: `Which toll plazas are on the ${t.origin} to ${t.destination} route?`,
+          answer:
+            `${plazas.length} of them: ` +
+            `${andList(
+              plazas
+                .slice(0, 6)
+                .map(
+                  (p) =>
+                    `${p.name}${Number.isFinite(Number(p.location)) ? ` at ${p.location} km` : ''}` +
+                    `${Number(p.carCost) ? `, ${rupee(p.carCost)} for a car` : ''}`
+                )
+            )}` +
+            `${plazas.length > 6 ? `, and ${plazas.length - 6} more` : ''}. ` +
+            `${fastagPlazas.length === plazas.length
+              ? 'All of them take FASTag, so the driver does not queue for cash.'
+              : fastagPlazas.length
+                ? `${fastagPlazas.length} of the ${plazas.length} take FASTag; the rest are cash lanes.`
+                : ''}`,
+        }
+      : null,
     {
       question: `What is the toll from ${t.origin} to ${t.destination}?`,
       answer:
-        `₹${(t.toll.car || 0).toLocaleString('en-IN')} for a car and ` +
-        `₹${(t.toll.suv || t.toll.car || 0).toLocaleString('en-IN')} for an SUV, across ` +
-        `${t.toll.plazas.length} plaza${t.toll.plazas.length === 1 ? '' : 's'} over ${t.km} km. ` +
-        `The plaza-by-plaza breakdown is on this page.` +
+        `${rupee(t.toll.car)} for a car and ${rupee(t.toll.suv || t.toll.car)} for an SUV, ` +
+        `across ${plazas.length} plaza${plazas.length === 1 ? '' : 's'} over ${t.km} km — ` +
+        `about ${rupee(Math.round((t.toll.car || 0) / Math.max(t.km, 1) * 100) / 100)} a kilometre. ` +
+        `The driver pays each plaza on the road and the receipts are available, so you pay what the ` +
+        `road charged rather than an estimate.` +
         (t.toll.estimate
-          ? ' These are planning estimates built from the published plaza schedule rather than a notified tariff.'
+          ? ' These figures are planning estimates built from the published plaza schedule rather than a notified tariff.'
           : ''),
     },
     {
       question: `Is it cheaper to drive myself from ${t.origin} to ${t.destination}?`,
       answer: t.fuel && t.fuel.petrol
-        ? `The fuel alone is about ₹${t.fuel.petrol.toLocaleString('en-IN')} on petrol or ` +
-          `₹${(t.fuel.diesel || 0).toLocaleString('en-IN')} on diesel, plus the same toll. That is ` +
-          `less than the chauffeur-driven fare and it is not the same product — it excludes the ` +
-          `car, the rental or the wear, and the ${t.duration || 'hours'} at the wheel.`
+        ? `On fuel alone, about ${rupee(t.fuel.petrol)} on petrol or ${rupee(t.fuel.diesel)} on diesel, ` +
+          `plus the same toll — so roughly ${rupee((t.fuel.petrol || 0) + (t.toll.car || 0))} against ` +
+          `${t.allInSedanDisplay} chauffeur-driven. ` +
+          `The gap is not the whole story: that figure excludes the car itself, its wear, and ` +
+          `${t.duration || 'the hours'} of your own driving.`
         : `Self-drive fuel plus the same toll is usually less than the chauffeur-driven fare, but it ` +
           `excludes the vehicle, the wear and the driving itself.`,
-    },
-    {
-      question: `Does the ${t.origin} to ${t.destination} fare include toll?`,
-      answer:
-        `No. Every fare on this site covers the vehicle, fuel, the driver and GST; tolls, parking, ` +
-        `state entry and the driver night allowance are charged at actual on top. The driver pays ` +
-        `each plaza on the road, usually by FASTag, and the receipts are available. This page exists ` +
-        `to add the fare and the toll together, which no other page on the site does.`,
     },
     {
       question: `Is there a state entry charge on the ${t.origin} to ${t.destination} route?`,
@@ -135,12 +185,22 @@ export default async function TripCostPage({ params }) {
           `Ask us which states this route crosses and we will tell you before you travel.`
         : t.crossing.crosses
           ? `Yes. This route runs from ${t.crossing.from} into ${t.crossing.to}, so a state entry levy ` +
-            `applies, set by the state government and charged at actual. Some routes also cross an ` +
-            `intermediate state — ask us for the full count on your itinerary.`
+            `applies, set by the state government and charged at actual.`
           : `No, not for a locally registered vehicle: both ${t.origin} and ${t.destination} are in ` +
             `${t.crossing.from}. A vehicle registered in another state pays on entry.`,
     },
-  ];
+    t.vehicles && t.vehicles.length > 1
+      ? {
+          question: `What does the ${t.origin} to ${t.destination} trip cost in a bigger vehicle?`,
+          answer:
+            `${andList(
+              t.vehicles.slice(0, 4).map((v) => `${v.name.split(' (')[0]} ${v.display}`)
+            )} for the ${t.km} km, each at its published per-km rate. ` +
+            `The toll rises too on anything above a car — ${rupee(t.toll.suv || t.toll.car)} rather ` +
+            `than ${rupee(t.toll.car)} — because plazas charge by axle class, not by what you paid for the hire.`,
+        }
+      : null,
+  ].filter(Boolean);
 
   const faqSchema = {
     '@context': 'https://schema.org',

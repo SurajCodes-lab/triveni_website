@@ -450,7 +450,7 @@ export default function AyodhyaRamMandirTourFromDelhi() {
                 Our <Link href="/pricing" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">Ayodhya tour pricing</Link> is fully transparent. The sedan rate of ₹8,500 covers the complete round-trip — including fuel, tolls, expressway charges, driver allowance, and night halt charges. You only pay for your accommodation and meals separately. Compare this with train tickets (₹800-2,500 per person, unreliable timing) or flights to Lucknow plus cab (₹5,000+ per person) — our <strong>private cab to Ayodhya from Delhi</strong> is the most convenient option for families and groups of 3-4 pilgrims.
               </p>
               <p>
-                Have questions? Call us directly at <strong>7668570551</strong> or email <strong>cabstriveni@gmail.com</strong>. You can also read what previous pilgrims say about their experience on our <Link href="/reviews" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">customer reviews page</Link>, where we maintain a 4.8/5 rating across 2,800+ verified reviews. Our cancellation policy is flexible — free cancellation up to 24 hours before pickup.
+                Have questions? Call us directly at <strong>7668570551</strong> or email <strong>cabstriveni@gmail.com</strong>. You can also read what previous pilgrims say about their experience on our <Link href="/reviews" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">customer reviews page</Link>, where we maintain a 4.9/5 rating across 354 verified reviews. Our cancellation policy is flexible — free cancellation up to 24 hours before pickup.
               </p>
             </div>
           </div>

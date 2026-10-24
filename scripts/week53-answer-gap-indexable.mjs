@@ -60,10 +60,31 @@ const familyOf = (p) => (FAMILY.find(([re]) => re.test(p)) || [, "Other"])[1];
 // Prose cues, as the baseline used them.
 const CUE = /quick\s*answer|at a glance|in short|direct answer|short answer|the short answer/i;
 
+
 // Structural markers: a section built to be the page's answer block. These are
 // the ids and classes the site's own answer components emit.
+/**
+ * CORRECTED Week 54. This accepted `direct-answer` only as an ID, plus the
+ * `speakable-lead` class. But `AirportAnswerBox` - the block the airport,
+ * terminal, city-airport, wedding, cab-service, tour-package and event
+ * families all render through `FamilyFacts` - marks its answer with a CLASS:
+ *
+ *   <p className="direct-answer text-base leading-relaxed"
+ *      data-snippet-type="direct-answer">
+ *   <dl className="key-facts key-stats ...">
+ *
+ * So every page using it scored as having NO answer block. That is what put
+ * 122 airport/station pages in the gap list while all 67 airport transfers
+ * already carried a full answer - distance, drive time and three fares - in
+ * the hero. Acting on that figure produced a duplicate block that had to be
+ * reverted.
+ *
+ * `data-speakable` and `data-snippet-type` are included because they are the
+ * markers that cannot be mistaken for styling, and `answer-box` because that
+ * is the wrapper's own class.
+ */
 const STRUCT =
-  /id="(direct-answer|city-quick-answer|distance-summary|quick-answer)"|class="[^"]*speakable-lead/;
+  /id="(direct-answer|city-quick-answer|distance-summary|quick-answer)"|class="[^"]*(speakable-lead|direct-answer|key-facts|answer-box)|data-snippet-type="direct-answer"|data-speakable="true"/;
 
 /** Strip tags, scripts and styles to get something close to what a reader (or a
  *  retrieval engine working on rendered text) actually sees. */
@@ -128,14 +149,68 @@ for (const p of pages) {
   if (has) totals.either++;
   else totals.none++;
 
-  // Depth: where the cue falls in the RENDERED text, as a percentage.
+  // Depth: how much of the page's VISIBLE TEXT comes before the answer block.
+  //
+  // CORRECTED TWICE in Week 54, and the second correction is the point.
+  //
+  // It originally timed the CUE phrase only. A page can satisfy `has` through
+  // the STRUCT marker while its first cue phrase sits elsewhere, and 265 of
+  // the 305 pages reported as buried were /travel-by-car, where:
+  //
+  //   question-form H2 "How far is Agra from Delhi by car?"   8.6%
+  //   the speakable-lead answer paragraph                     8.9%
+  //   the "Quick Answer" eyebrow being timed                 63.8%
+  //
+  // The first fix matched a question-shaped phrase in the stripped text as a
+  // stand-in for STRUCT. That was no better: on /best-car-for-wedding-2026 it
+  // matched the FAQ heading "How much does a wedding car cost per day in
+  // 2026?" at 80.8%, while `id="direct-answer"` sits at 1.1% of the document.
+  // Both versions measured a PROXY for the block instead of the block.
+  //
+  // So measure the marker itself. STRUCT matches ids and class names, which do
+  // not survive tag stripping - but its byte offset in the HTML is exact, and
+  // the visible text BEFORE that offset is exactly what a reader passes to
+  // reach it. No proxy, no question-shaped guess.
   let depth = null;
   if (has) {
-    const text = renderedText(html);
-    const m = text.match(CUE);
-    if (m && text.length > 0) {
-      depth = Math.round((m.index / text.length) * 100);
-      if (depth > 35) buried.push({ route: p.route, depth });
+    // CORRECTED AGAIN Week 54, third time, and this one is about the DENOMINATOR.
+    //
+    // Depth was measured over the whole document, so the sitewide header -
+    // the festival banner, the skip link and the mega-nav with its forty-odd
+    // links - counted as text the reader passes through to reach the answer.
+    //
+    // On a long page that is noise. On a short one it dominates:
+    //
+    //   /railway-station-taxi/moradabad   10,364 chars of body text
+    //                                     ~4,000 of it the banner and nav
+    //                                     answer block reported at 39.4%
+    //
+    // The outline of that page is <h1> then straight into content, and the
+    // answer block is the first thing after the nav. All 28 pages reported as
+    // buried were station pages short enough for the shared header to be two
+    // fifths of their text.
+    //
+    // Every built page has <main id="main-content">, so depth is now measured
+    // inside it. What a reader scrolls past within the page is the question;
+    // the nav is the same on all 4,266 and is not what buries anything.
+    const mainAt = html.search(/<main/i);
+    const scope = mainAt >= 0 ? html.slice(mainAt) : html;
+    const total = renderedText(scope).length;
+    if (total > 0) {
+      // Scripts and styles first: a cue phrase inside a JSON payload is not
+      // something a reader ever reaches.
+      const visible = scope
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style>/gi, " ");
+      const offsets = [];
+      for (const re of [STRUCT, CUE]) {
+        const m = visible.match(re);
+        if (m) offsets.push(renderedText(visible.slice(0, m.index)).length);
+      }
+      if (offsets.length) {
+        depth = Math.round((Math.min(...offsets) / total) * 100);
+        if (depth > 35) buried.push({ route: p.route, depth });
+      }
     }
   }
 

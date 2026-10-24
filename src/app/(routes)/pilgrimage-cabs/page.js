@@ -82,7 +82,7 @@ export default function Page() {
             <Link href="tel:+917668570551" className="inline-flex items-center justify-center gap-2 bg-amber-400 text-slate-950 px-8 py-4 rounded-2xl font-bold shadow-lg hover:bg-amber-300 transition-all">
               <Phone className="h-5 w-5" /> Plan your yatra — 7668570551
             </Link>
-            <Link href="https://wa.me/917668570551" className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur border border-white/20 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all">
+            <Link href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20a%20pilgrimage%20trip." className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur border border-white/20 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all">
               <MessageCircle className="h-5 w-5" /> WhatsApp
             </Link>
           </div>
@@ -205,7 +205,7 @@ export default function Page() {
           <p className="text-slate-900/70 text-lg mb-8 max-w-xl mx-auto">Upfront fare, respectful driver, AC guaranteed. Tell us your destination and dates.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="tel:+917668570551" className="inline-flex items-center gap-2 bg-slate-950 text-white px-8 py-4 rounded-2xl font-bold shadow-lg hover:bg-slate-800 transition-all"><Phone className="h-5 w-5" /> Call: 7668570551</Link>
-            <Link href="https://wa.me/917668570551" className="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-slate-950 px-8 py-4 rounded-2xl font-bold border border-slate-900/10 hover:bg-white/30 transition-all"><MessageCircle className="h-5 w-5" /> WhatsApp us</Link>
+            <Link href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20a%20pilgrimage%20trip." className="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-slate-950 px-8 py-4 rounded-2xl font-bold border border-slate-900/10 hover:bg-white/30 transition-all"><MessageCircle className="h-5 w-5" /> WhatsApp us</Link>
           </div>
         </div>
       </section>

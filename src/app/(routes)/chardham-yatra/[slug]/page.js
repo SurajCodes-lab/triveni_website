@@ -1,3 +1,4 @@
+import { tightenTitle } from '@/lib/seo/serp-ctr';
 import Link from 'next/link';
 import { getRouteBySlug, getAllSlugs } from '@/utilis/chardhamYatraData';
 import ChardhamVehicleHubClient from './ChardhamVehicleHubClient';
@@ -57,7 +58,12 @@ export async function generateMetadata({ params }) {
   const mergedKeywords = Array.from(new Set([...(route.seo.keywords || []), ...semanticTerms])).slice(0, 24);
 
   return {
-    title: route.seo.title,
+    // Week 54: wrapped in tightenTitle. The stored seo.title values run to 65
+    // characters and this family was the only one not passing them through the
+    // display budget at all - 24 of the 45 titles over the 58-character budget
+    // were here. openGraph and twitter keep the full string: a social card is
+    // not length-capped the way a search result is.
+    title: tightenTitle(route.seo.title),
     description: route.seo.description,
     keywords: mergedKeywords.join(', '),
     alternates: {

@@ -1,7 +1,6 @@
 import React from "react";
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import Image from "next/image";
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import Link from "next/link";
 import AEOHead from '@/components/seo/AEOHead';
 import FamilyFacts from '@/components/seo/FamilyFacts';
@@ -807,7 +806,7 @@ export default function TourPackagePage({ params }) {
                     </div>
                     <div className="flex items-center text-gray-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
-                      <span>4.8/5 Average Rating</span>
+                      <span>4.9/5 Average Rating</span>
                     </div>
                     <div className="flex items-center text-gray-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-2" />

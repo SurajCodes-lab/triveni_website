@@ -4,7 +4,7 @@ import { busFleet, busRoutes } from '@/utilis/busRoutesData';
 import BusMainClient from '@/components/BusMainClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getSpeakableSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -419,7 +419,7 @@ export default function BusRoutesPage() {
   const articleSchema = getArticleSchema({
     slug: 'bus-routes',
     headline: 'Bus Hire in India (2026) — 22 to 56 Seater AC Coach Rental Fares, Sizes & Booking Guide',
-    description: 'Complete guide to renting a bus in India: 22-56 seater AC coaches from ₹30/km, seater-size comparison, Volvo vs AC bus, what is included, and how to book for weddings, corporate, pilgrimage and group tours.',
+    description: tightenDescription('Complete guide to renting a bus in India: 22-56 seater AC coaches from ₹30/km, seater-size comparison, Volvo vs AC bus, what is included, and how to book for weddings, corporate, pilgrimage and group tours.'),
     image: '/images/bus/hero_section_image.webp',
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']

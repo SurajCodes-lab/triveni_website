@@ -40,7 +40,10 @@ export async function generateMetadata({ params }) {
   const pageDescription = `Book ${tourName} package. ${tour.duration} with AC transport, expert guides. Comfortable darshan experience. Call 7668570551.`;
 
   return {
-    title: pageTitle,
+  // Week 54: wrapped in tightenTitle so the rendered <title> respects
+  // DISPLAY_BUDGET (58). openGraph and twitter keep the untrimmed string -
+  // a social card is not length-capped the way a search result is.
+    title: tightenTitle(pageTitle),
     description: pageDescription,
     authors: [{ name: 'Triveni Cabs™' }],
     alternates: {

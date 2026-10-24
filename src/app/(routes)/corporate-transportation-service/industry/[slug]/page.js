@@ -52,7 +52,10 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: industry.metaTitle,
+    // Week 54: wrapped so the rendered <title> respects DISPLAY_BUDGET (58).
+    // The openGraph/twitter titles below keep the untrimmed string, because a
+    // social card is not length-capped the way a search result is.
+    title: tightenTitle(industry.metaTitle),
     description: industry.metaDescription,
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',

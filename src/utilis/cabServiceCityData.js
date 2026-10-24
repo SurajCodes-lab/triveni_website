@@ -1,4 +1,8 @@
 import { groupDigits } from '@/utilis/pricing';
+import { cabServiceFaqs } from './cabServiceFaqs';
+// SUV was ₹14/km here against the rate card's ₹15 — the same drift found in
+// four fare calculators this week. Read from pricing.js so it cannot recur.
+import { PER_KM } from './pricing';
 // src/utilis/cabServiceCityData.js - Complete data for 15 Cab Service City Hub pages
 
 function createCity({ slug, city, tagline, serviceOverrides, fleetOverrides, popularRoutes, faqOverrides }) {
@@ -12,7 +16,7 @@ function createCity({ slug, city, tagline, serviceOverrides, fleetOverrides, pop
 
   const defaultFleet = [
     { type: 'Sedan', model: 'Swift Dzire / Etios', perKm: 11, seats: 4, img: '/images/car/swift_dzire.jpg' },
-    { type: 'SUV', model: 'Innova Crysta / Ertiga', perKm: 14, seats: 6, img: '/images/car/innova_crysta.jpg' },
+    { type: 'SUV', model: 'Innova Crysta / Ertiga', perKm: PER_KM.suv, seats: 6, img: '/images/car/innova_crysta.jpg' },
     { type: 'Luxury', model: 'BMW / Mercedes', perKm: 35, seats: 4, img: '/images/wedding/luxury_car.jpg' },
     { type: 'Tempo Traveller', model: 'Force Traveller 12-Seater', perKm: 23, seats: 12, img: '/images/tempo/12_seater.jpg' },
   ];
@@ -352,7 +356,31 @@ const cabServiceCities = {
 };
 
 export function getCabServiceCity(slug) {
-  return cabServiceCities[slug] || null;
+  const city = cabServiceCities[slug];
+  if (!city) return null;
+
+  // Week 54: the questions are built from this city's own popular routes
+  // rather than read from the stored `faqs` array.
+  //
+  // With the city name neutralised, the 28 stored FAQ sets are 100% identical
+  // to each other — exactly, not approximately. The family measures 77.6%
+  // overlap between unrelated siblings on only 657 distinctive trigrams per
+  // page, and this block is 21.3% of that.
+  //
+  // Each city meanwhile carries five real destinations with a distance, a fare
+  // and a drive time, and the questions named none of them. See
+  // cabServiceFaqs.js. The fleet and the five service products are identical
+  // across all 28 cities and are left identical, because they are.
+  //
+  // The stored array stays as the fallback for a city whose route list is too
+  // thin to ask anything real of.
+  const derived = cabServiceFaqs(city);
+  return derived.length >= 4 ? { ...city, faqs: derived } : city;
+}
+
+/** The stored questions, for comparison. Not rendered. */
+export function getStoredCabServiceFaqs(slug) {
+  return cabServiceCities[slug]?.faqs || [];
 }
 
 export function getAllCabServiceSlugs() {

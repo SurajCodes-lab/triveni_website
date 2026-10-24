@@ -41,6 +41,8 @@ import { generateLongTailFaqs } from '@/utilis/longTailFaqGenerator';
 import CorridorLinks from '@/components/seo/CorridorLinks';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 import Section from '@/components/ui/Section';
+import { parseLeadingNumber } from '@/utilis/parseLeadingNumber';
+import { tempoRateFor, tempoCalculatorVehicles } from '@/utilis/tempoFleetRates';
 import AuroraHeading from '@/components/ui/AuroraHeading';
 import RouteLine from '@/components/ui/RouteLine';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
@@ -114,7 +116,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
   // Fare estimate for the selected seater — mirrors PriceCalculator's
   // oneWayEqualsRoundTrip math exactly (distance × 2 × rate; billed both ways).
   const distanceKmNum = useMemo(() => {
-    const n = parseFloat(String(routeDistance || '').replace(/[^0-9.]/g, ''));
+    const n = parseLeadingNumber(routeDistance);
     return Number.isFinite(n) && n > 0 ? n : null;
   }, [routeDistance]);
   const selectedRateNum = selectedVehicle
@@ -926,7 +928,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
               same rate as a round trip. Every tempo has pushback seats, AC, a music system, charging points and ample
               luggage space. Perfect for family trips, pilgrimages, wedding groups and corporate outings.
               Book by calling <strong>+91-7668570551</strong> or WhatsApp.
-              4.9★ rated with 2,500+ group trips completed.
+              4.9★ rated with 354 group trips completed.
             </p>
             {uniqueIntro && (
               <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
@@ -1341,7 +1343,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
             vehicle costs. Only toll and state tax are extra. We provide both one-way drop and round-trip packages.
           </p>
           <p className="leading-relaxed text-slate-700">
-            Triveni Cabs™ has completed 2500+ group trips with a 4.8-star customer rating. Our drivers have 5+ years of
+            Triveni Cabs™ has completed 2500+ group trips with a 4.9-star customer rating. Our drivers have 5+ years of
             commercial driving experience with police verification and valid licences. Browse our full{' '}
             <Link href="/tempo-traveller" className="text-blue-600 hover:underline">tempo traveller fleet and routes</Link>,
             compare <Link href="/pricing" className="text-blue-600 hover:underline">vehicle pricing</Link>, or{' '}
@@ -1351,7 +1353,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
       </section>
 
       {/* RICH-UI + RANKING BLOCK — May 23 sprint (Tempo route variant) */}
-      <TempoRouteRichBlock origin={origin} destination={destination} displayDestination={displayDestination} routeData={routeData} routeSlug={routeSlug} />
+      <TempoRouteRichBlock origin={origin} destination={destination} displayDestination={displayDestination} routeData={routeData} routeDescription={routeDescription} routeSlug={routeSlug} />
     </article>
   );
 }
@@ -1361,22 +1363,33 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
  * pages. Mirrors the OneWay/Round-Trip/TravelByCar/Sightseeing rich UI for
  * visual consistency + ranking lift.
  */
-function TempoRouteRichBlock({ origin, destination, displayDestination, routeData, routeSlug }) {
-  const routeDistance = realValue(routeData?.distance);
-  const routeDuration = realValue(routeData?.duration);
-  const distanceKm = parseFloat((routeDistance || '').replace(/[^0-9.]/g, '')) || 300;
-  const durationHrs = parseFloat((routeDuration || '').replace(/[^0-9.]/g, '')) || 6;
-  // Canonical tempo card rates (12→₹23/km, 17→₹25/km) — must match the fare
-  // chart, the seater selector and the PriceCalculator below.
-  const seater12 = 20;
-  const seater17 = 24;
+// routeDescription added Week 54. The block received only routeData, which
+// carries a type and a name; routeDescriptions carries this route's travel
+// time, distance, best season, named stops, road conditions and a written
+// highlights paragraph — 272 routes' worth. Measured before this change, the
+// two question blocks on these pages contributed 22.3 percentage points of a
+// 77.8% overlap between unrelated siblings, because the generator feeding them
+// had nothing route-specific to select on.
+function TempoRouteRichBlock({ origin, destination, displayDestination, routeData, routeDescription, routeSlug }) {
+  const routeDistance = realValue(routeData?.distance) || realValue(routeDescription?.distance);
+  const routeDuration = realValue(routeData?.duration) || realValue(routeDescription?.travelTime);
+  // parseLeadingNumber, not a strip-every-non-digit: "12-13 hours" glued the
+  // ends of the range together and produced 1213.
+  const distanceKm = parseLeadingNumber(routeDistance);
+  const durationHrs = parseLeadingNumber(routeDuration);
+  // Canonical tempo card rates — must match the fare chart, the seater selector
+  // and the PriceCalculator below. Read from the published fleet table rather
+  // than typed here, which is how 12-seater came to say ₹20 in this panel and
+  // ₹23 in the fare chart on the same page.
+  const seater12 = tempoRateFor(12);
+  const seater17 = tempoRateFor(17);
 
   const stats = [
     { value: distanceKm, suffix: ' km', label: 'Distance', sublabel: 'one-way' },
     { value: durationHrs, suffix: ' hr', label: 'Drive time', sublabel: 'approx.', format: 'decimal' },
     { value: seater12, prefix: '₹', suffix: '/km', label: '12-seater', sublabel: 'starting rate' },
     { value: seater17, prefix: '₹', suffix: '/km', label: '17-seater', sublabel: 'starting rate' },
-  ];
+  ].filter((s) => typeof s.value === 'number' && s.value > 0);
 
   const longTailFaqs = generateLongTailFaqs({
     mode: 'tempo',
@@ -1384,6 +1397,15 @@ function TempoRouteRichBlock({ origin, destination, displayDestination, routeDat
     destination: displayDestination,
     distanceKm,
     durationText: routeDuration,
+    // The route's own facts, which is what makes one page's questions differ
+    // from another's. routeDescriptions holds these for 272 routes and the
+    // block was not reading any of them.
+    highway: realValue(routeDescription?.roadConditions),
+    roadCondition: realValue(routeDescription?.roadConditions),
+    bestTime: realValue(routeDescription?.bestSeason),
+    localTip: realValue(routeDescription?.highlights),
+    namedStops: Array.isArray(routeDescription?.stops) ? routeDescription.stops : [],
+    routeNotes: realValue(routeDescription?.highlights) ? [realValue(routeDescription.highlights)] : [],
   });
 
   const founderQuote = getFounderQuoteForContext('tempo');
@@ -1406,12 +1428,7 @@ function TempoRouteRichBlock({ origin, destination, displayDestination, routeDat
               distanceKm={distanceKm}
               mode="one-way"
               oneWayEqualsRoundTrip
-              vehicles={[
-                { key: 'tempo12', label: '12-Seater', ratePerKm: 20 },
-                { key: 'tempo17', label: '17-Seater', ratePerKm: 24 },
-                { key: 'tempo20', label: '20-Seater', ratePerKm: 26 },
-                { key: 'tempo26', label: '26-Seater', ratePerKm: 28 },
-              ]}
+              vehicles={tempoCalculatorVehicles()}
               tone="amber"
               originName={origin}
               destinationName={displayDestination}

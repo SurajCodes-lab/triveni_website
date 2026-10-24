@@ -186,9 +186,17 @@ export const RelatedTours = ({
                 </div>
               )}
               <div className="p-4">
-                <h3 className="break-words font-semibold leading-snug text-gray-900 transition-colors group-hover:text-amber-700 mb-2">
+                {/* Week 54: a card label, not a document section. These cards
+                    sit inside an anchor in a link grid, and as <h3> they put
+                    one heading in the outline per link - 8 for the services
+                    grid and 4 for the tours grid on every page that renders
+                    them (33 pages). /sightseeing/delhi-full-day-city-tour had
+                    74 headings, 48 of them h3, and most were link labels like
+                    these. The link text is still the accessible name of the
+                    anchor; it is just no longer a section of the page. */}
+                <p className="break-words font-semibold leading-snug text-gray-900 transition-colors group-hover:text-amber-700 mb-2">
                   {tour.name}
-                </h3>
+                </p>
                 <div className="flex items-center justify-between text-sm">
                   {tour.duration && (
                     <span className="flex items-center gap-1 text-gray-500">
@@ -327,9 +335,10 @@ export const CrossServiceLinks = ({
                 <div className="inline-flex p-3 bg-amber-50 rounded-full mb-3 group-hover:bg-amber-100 transition-colors">
                   <Icon className="w-6 h-6 text-amber-600" />
                 </div>
-                <h3 className="font-semibold text-gray-900 group-hover:text-amber-700 transition-colors mb-1">
+                {/* Week 54: a card label, not a section — see the note above. */}
+                <p className="font-semibold text-gray-900 group-hover:text-amber-700 transition-colors mb-1">
                   {service.name}
-                </h3>
+                </p>
                 <p className="text-sm text-gray-500 line-clamp-2">
                   {service.description}
                 </p>

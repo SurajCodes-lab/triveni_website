@@ -406,7 +406,20 @@ export default function BusVsCabClient({ route, relatedRoutes }) {
               <span className="text-[11px] font-bold text-[#FACF2D] uppercase tracking-widest">Final Verdict</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-4">Our Recommendation</h2>
-            <p className="text-white/50 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-6">{route.verdict}</p>
+            {/* Week 54: marked as this page's answer.
+                All 20 bus-vs-cab pages counted as having no answer block, and
+                that was a marker problem rather than a content one. The page
+                answers twice already: the Quick Verdict grid in the hero at
+                2.5% depth (solo / couple / family winners, route-specific -
+                Manali returns "Family Cab", Shimla "Family Bus"), and this
+                prose recommendation at 27.6% average depth, under the 35%
+                threshold.
+
+                So nothing was added. The grid is three one-word winners and
+                would read as "Solo Bus Couple Bus Family Cab" if it were
+                marked for speech; this paragraph is the sentence that actually
+                states the verdict, so the marker goes here. */}
+            <p className="direct-answer text-white/50 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-6" data-snippet-type="direct-answer">{route.verdict}</p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a onClick={() => trackPhoneCall('bus_vs_cab_verdict')} href="tel:+917668570551"
                 className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-8 py-3.5 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">

@@ -97,7 +97,7 @@ const SpecialTransportClient = ({ service, heroImage, fleetImages }) => {
           <div className="flex flex-wrap justify-center gap-3 mb-10">
             {[
               { icon: Shield, text: "Verified Drivers" },
-              { icon: Star, text: "4.8 Rated" },
+              { icon: Star, text: "4.9★ Rated" },
               { icon: Clock, text: "24/7 Available" }
             ].map((badge, i) => (
               <div key={i} className="flex items-center gap-2 bg-white/[0.07] backdrop-blur-xl rounded-full px-5 py-2.5 border border-white/10 hover:border-amber-500/30 transition-all duration-300">
@@ -310,7 +310,7 @@ const SpecialTransportClient = ({ service, heroImage, fleetImages }) => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {[
               { icon: Shield, title: "Verified & Safe", desc: "Every driver background-checked" },
-              { icon: Star, title: "4.8 Star Rating", desc: "2,800+ happy customers" },
+              { icon: Star, title: "4.9 Star Rating", desc: "354 Google reviews" },
               { icon: Clock, title: "Always On Time", desc: "Punctual and reliable service" },
               { icon: Heart, title: "We Care", desc: "Empathetic, patient drivers" }
             ].map((item, i) => (

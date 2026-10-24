@@ -1,4 +1,5 @@
 import { groupDigits } from '@/utilis/pricing';
+import { taxiFareFaqs } from './taxiFareFaqs';
 // src/utilis/taxiFareData.js - Complete data for 18 city taxi fare pages
 // Base Rates: Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km | Minimum Fare: ₹300
 
@@ -373,7 +374,31 @@ export const taxiFareCities = {
 
 // Helper functions for taxi fare pages
 export function getTaxiFareCity(slug) {
-  return taxiFareCities[slug] || null;
+  const city = taxiFareCities[slug];
+  if (!city) return null;
+
+  // Week 54: the questions are generated from this city's own fare table rather
+  // than read from the stored `faqs` array.
+  //
+  // Measured with the city name neutralised, the eighteen stored FAQ sets are
+  // 95.3% identical to each other, and compared block by block on the built
+  // pages the FAQ section is 1,613 characters and 100% identical between Agra
+  // and Amritsar — the largest block on the page and the biggest single
+  // contributor to this family's 81.4% overlap, the worst on the site.
+  //
+  // Meanwhile each city carries eight real named journeys with a distance and a
+  // fare — "Taj Mahal to Agra Fort, 4 km, ₹300" — and none of it reached the
+  // questions. See taxiFareFaqs.js. Generated: 62.7% overlap.
+  //
+  // The stored array is kept as the fallback, so a city whose table is too thin
+  // to ask anything real of still has questions rather than none.
+  const derived = taxiFareFaqs(city);
+  return derived.length >= 5 ? { ...city, faqs: derived } : city;
+}
+
+/** The stored questions, for comparison. Not rendered anywhere. */
+export function getStoredTaxiFareFaqs(slug) {
+  return taxiFareCities[slug]?.faqs || [];
 }
 
 export function getAllTaxiFareSlugs() {

@@ -1,3 +1,4 @@
+import { roundTripFaqs } from './roundTripFaqs';
 // src/utilis/roundTripData.js - Complete data for 25 round-trip route pages
 // Pricing: Round trip = one-way fare * 2 with 10% discount
 // Per km: Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km (min 300km billing per direction)
@@ -1457,7 +1458,28 @@ export function cityToGeoSlug(cityName) {
 }
 
 export function getRoundTripRoute(slug) {
-  return roundTripRoutes[slug] || null;
+  const route = roundTripRoutes[slug];
+  if (!route) return null;
+
+  // Week 54: questions computed from this route's own numbers.
+  //
+  // Measured across the 79 routes with the place names neutralised, the stored
+  // FAQs were 91.2% identical while the hand-written content on the same record
+  // was not: the suggested itinerary 6.6%, the local tip 0.0%, the best-time
+  // note 0.0%. Same pattern as every family audited this week.
+  //
+  // The generated set also surfaces the one fact only a round-trip page has:
+  // totalRoundTripKm against totalBillableKm. Delhi to Lansdowne travels 500 km
+  // and bills 600, and that 100 km gap is the 300 km per day minimum — the
+  // reason a short round trip costs more than twice its one-way. It was in the
+  // data and in none of the questions. See roundTripFaqs.js.
+  const derived = roundTripFaqs(route);
+  return derived.length >= 5 ? { ...route, faqs: derived } : route;
+}
+
+/** The stored questions, for comparison. Not rendered. */
+export function getStoredRoundTripFaqs(slug) {
+  return roundTripRoutes[slug]?.faqs || [];
 }
 
 export function getAllRoundTripSlugs() {

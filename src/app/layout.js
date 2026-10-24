@@ -12,11 +12,16 @@ import "@/styles/globals.css";
 // @vercel/analytics removed — site runs on Lightsail; the injected
 // /_vercel/insights/script.js 404'd on every page (console error sitewide).
 import { ratingAndReviews } from '@/lib/seo/business-rating';
+import { PER_KM } from '@/utilis/pricing';
 import { StickyCtaProvider } from '@/components/ui/StickyCtaContext';
 import ResponsiveTables from '@/components/ui/ResponsiveTables';
 
 // Dynamic imports for non-critical client components (code-split from main bundle)
 const WhatsAppFloat = dynamic(() => import("@/components/layout/WhatsAppFloat"));
+// Asks for a phone number before any WhatsApp link opens. Mounted once here
+// rather than wrapped around 480 links — it listens on the document, so it also
+// catches the links inside blog HTML, which are strings and take no component.
+const WhatsAppGate = dynamic(() => import("@/components/lead/WhatsAppGate"));
 const DesktopQuoteButton = dynamic(() => import("@/components/ui/DesktopQuoteButton"));
 const MobileStickyBar = dynamic(() => import("@/components/ui/MobileStickyBar"));
 const PageTracker = dynamic(() => import("@/components/analytics/PageTracker"));
@@ -347,7 +352,12 @@ const structuredData = {
       "itemListElement": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sedan Car Rental", "description": "4 passenger sedan rental starting ₹11/km" }, "price": "11", "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "11", "priceCurrency": "INR", "unitText": "per kilometer" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SUV Car Rental", "description": "6-7 passenger SUV rental starting ₹15/km" }, "price": "15", "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "15", "priceCurrency": "INR", "unitText": "per kilometer" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tempo Traveller Rental", "description": "12-26 passenger tempo traveller starting ₹23/km" }, "price": "20", "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "20", "priceCurrency": "INR", "unitText": "per kilometer" } },
+        // Week 54: this declared price "20" twice while its own description said
+        // "starting ₹23/km", in the sitewide LocalBusiness node — so every page
+        // on the site published a tempo rate that contradicts the rate card and
+        // the sentence beside it. The sedan and SUV offers above were already
+        // correct at 11 and 15; only this one had drifted.
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tempo Traveller Rental", "description": `12-26 passenger tempo traveller starting ₹${PER_KM.tempo}/km` }, "price": String(PER_KM.tempo), "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": String(PER_KM.tempo), "priceCurrency": "INR", "unitText": "per kilometer" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manali Tour Package", "description": "5 Days 4 Nights Manali tour from Mumbai" }, "price": "9999", "priceCurrency": "INR" },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kashmir Tour Package", "description": "5 Days 4 Nights Kashmir tour from Delhi" }, "price": "16999", "priceCurrency": "INR" },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rajasthan Tour Package", "description": "7 Days 6 Nights Rajasthan tour from Jaipur" }, "price": "19999", "priceCurrency": "INR" }
@@ -378,7 +388,15 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="antialiased">
+      {/* `calls-limited` keeps the call buttons to the header, the mobile
+          sticky bar, the contact page and anything marked data-keep-call —
+          see globals.css. Set NEXT_PUBLIC_CALL_CTAS=all to show them all
+          again. */}
+      <body
+        className={`antialiased${
+          process.env.NEXT_PUBLIC_CALL_CTAS === 'all' ? '' : ' calls-limited'
+        }`}
+      >
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -505,6 +523,7 @@ export default function RootLayout({ children }) {
             <Header seasonalNav={getSeasonalNavItems(new Date(), 8)} />
             <main id="main-content" className="flex-grow pb-[64px] md:pb-0" role="main">
               {children}
+              <WhatsAppGate />
             </main>
             <Suspense fallback={null}>
               <AutoRelatedFooter />

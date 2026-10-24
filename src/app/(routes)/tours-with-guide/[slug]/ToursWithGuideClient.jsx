@@ -164,7 +164,7 @@ export default function ToursWithGuideClient({
         whatsappText={waText}
       />
       <ScrollProgress />
-      <StickyTOC />
+      <StickyTOC hasReviews={reviews.length > 0} />
       {/* ============= HERO ============= */}
       <section className="relative isolate overflow-hidden border-b border-amber-400/10">
         <div className="absolute inset-0 -z-10">
@@ -268,8 +268,14 @@ export default function ToursWithGuideClient({
 
               {/* Mini trust strip */}
               <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2 text-[11px] uppercase tracking-[0.18em]">
-                <TrustChip>{reviewCount}+ recent travellers</TrustChip>
-                <TrustChip>4.9 ★ Google &amp; TripAdvisor</TrustChip>
+                {/* Week 54: two chips removed from here.
+                    "{reviewCount}+ recent travellers" was a number
+                    derived from a hash of the slug (60-200), so each
+                    tour claimed a different, stable, invented count of
+                    recent travellers. "4.9 Google & TripAdvisor"
+                    attributed our rating to a platform we hold no
+                    verified figure from. */}
+                <TrustChip>4.9 ★ on Google</TrustChip>
                 <TrustChip>No surprise fees</TrustChip>
               </div>
             </div>
@@ -711,9 +717,14 @@ export default function ToursWithGuideClient({
       </section>
 
       {/* ============= REVIEWS ============= */}
+      {/* Week 54: guarded. The templates behind this were invented and now
+          return an empty array, so without the guard the page renders the
+          heading over "(0+ recent reviews)". */}
+      {reviews.length > 0 && (
       <section id="reviews" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-24 scroll-mt-20">
         <ReviewsBlock reviews={reviews} reviewCount={reviewCount} />
       </section>
+      )}
 
       {/* ============= RELATED TOURS ============= */}
       {related.length > 0 && (
@@ -1358,7 +1369,7 @@ function ReviewsBlock({ reviews, reviewCount }) {
   return (
     <>
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-        <SectionTitle eyebrow={`Rated 4.9 / 5 · ${reviewCount}+ travellers`} title="Recent reviews" />
+        <SectionTitle eyebrow={`Rated 4.9 / 5 on Google`} title="Recent reviews" />
         <div className="inline-flex items-center gap-3 text-sm">
           <div className="flex text-2xl text-amber-300">{'★★★★★'}</div>
           <span className="font-black text-white text-xl">4.9</span>
@@ -1409,7 +1420,6 @@ function ReviewsBlock({ reviews, reviewCount }) {
 function TrustMarquee() {
   const items = [
     'Featured in Lonely Planet',
-    'TripAdvisor 4.9 ★',
     '10,000+ travellers served',
     'Ministry of Tourism · Licensed',
     'GST Registered',
@@ -1459,8 +1469,13 @@ function ScrollProgress() {
   );
 }
 
-function StickyTOC() {
+function StickyTOC({ hasReviews = true }) {
   const [active, setActive] = useState('price');
+  // Week 54: the reviews section is now conditional (its templates were
+  // invented and were removed), so the anchor for it must drop with it or the
+  // nav offers a link to nothing. Computed from the same prop that gates the
+  // section, not from the DOM, so server and client render the same list.
+  const tocItems = hasReviews ? TOC_ITEMS : TOC_ITEMS.filter((i) => i.id !== 'reviews');
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -1472,17 +1487,17 @@ function StickyTOC() {
       },
       { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
     );
-    TOC_ITEMS.forEach(item => {
+    tocItems.forEach(item => {
       const el = document.getElementById(item.id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [tocItems]);
 
   return (
     <nav className="hidden xl:block fixed right-5 top-1/2 -translate-y-1/2 z-30" aria-label="Page sections">
       <ul className="space-y-2 py-2">
-        {TOC_ITEMS.map(item => {
+        {tocItems.map(item => {
           const isActive = active === item.id;
           return (
             <li key={item.id}>

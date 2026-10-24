@@ -2,7 +2,7 @@ import { getWeekendGetaway, resolveWeekendLinks, otherWeekendCities } from '@/ut
 import WeekendGetawaysClient from '@/components/weekend/WeekendGetawaysClient';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveWeekendAnswer } from '@/utilis/directAnswers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53. One of 22 new weekend-getaway lists, for the cab-hub cities that had
 // none. The weekend theme converts at 1.68% against a 0.60% site average, and
@@ -24,7 +24,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('8 Weekend Getaways from Shimla by Car 2026 | Triveni Cabs'),
-  description: '8 weekend trips from Shimla by car, 45 to 250 km. Chail (45 km), Narkanda and Hatu Peak (65 km), Kasauli (75 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.',
+  description: tightenDescription('8 weekend trips from Shimla by car, 45 to 250 km. Chail (45 km), Narkanda and Hatu Peak (65 km), Kasauli (75 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.'),
   keywords: 'weekend getaways from shimla, weekend trips from shimla by car, shimla weekend destinations, short trips from shimla, road trips from shimla, places to stay near shimla',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import AirportServiceClient from "@/components/airport/AirportServiceClient";
 import AEOHead from '@/components/seo/AEOHead';
 import { getAllAirportPlaces } from '@/utilis/airportOutstationData';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -15,7 +15,7 @@ export const metadata = {
   },
   openGraph: {
     title: "🚖 Book Airport Taxi in 60 Seconds | Flight Tracking + On-Time Guarantee",
-    description: "India's most trusted airport transfer service! ✓ Real-time flight tracking ✓ Meet & greet ✓ Luggage help ✓ Zero cancellation fee. Serving Delhi IGI, Jaipur, Chandigarh & 50+ cities. Pre-book for guaranteed rates!",
+    description: tightenDescription("India's most trusted airport transfer service! ✓ Real-time flight tracking ✓ Meet & greet ✓ Luggage help ✓ Zero cancellation fee. Serving Delhi IGI, Jaipur, Chandigarh & 50+ cities. Pre-book for guaranteed rates!"),
     type: "website",
     locale: "en_IN",
     siteName: "Triveni Cabs™",

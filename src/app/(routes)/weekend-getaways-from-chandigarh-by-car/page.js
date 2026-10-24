@@ -187,7 +187,7 @@ export default function WeekendGetawaysFromChandigarhPage() {
                   <a href="tel:7668570551" className="inline-flex items-center gap-3 bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 text-black font-bold px-8 py-4 rounded-2xl transition-all duration-300 shadow-lg shadow-cyan-500/25">
                     <Phone className="w-5 h-5" /> Call 7668570551
                   </a>
-                  <a href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-2xl transition-all duration-300 font-semibold">
+                  <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20a%20weekend%20getaway%20from%20Chandigarh%20by%20car." target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-2xl transition-all duration-300 font-semibold">
                     WhatsApp Us
                   </a>
                 </div>

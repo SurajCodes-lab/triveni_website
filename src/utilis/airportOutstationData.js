@@ -1,3 +1,4 @@
+import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { airportLegacyRoutes } from './airportLegacyRoutes';
 import { airportFareOffers } from '@/lib/seo/airport-offers';
 import { groupDigits } from '@/utilis/pricing';
@@ -1238,25 +1239,22 @@ export function getAirportRouteReviewCount(slug) {
   return 50 + (hash % 131);
 }
 
-/**
- * Three Review objects per route — pulls from a small reviewer pool keyed by
- * slug-hash so each page has different but stable reviews. AEO/GEO benefit:
- * citable, structured, AI-friendly content blocks.
+/*
+ * REMOVED Week 54: _AIRPORT_REVIEW_POOL and getAirportRouteReviews().
+ *
+ * Six invented reviewers - Rajesh Kumar, Sneha Pillai, Imran Qureshi, Kavita
+ * Reddy, Arjun Nair, Pooja Verma - rotated by slug-hash so that each of the 67
+ * airport routes drew three of them and kept the same three on every build.
+ * The docstring justified it as "citable, structured, AI-friendly content".
+ * It was citable in the sense that an answer engine would quote it as a real
+ * customer's words.
+ *
+ * getAirportRouteServiceSchema() still computed them, and the review count,
+ * into local variables - but stopped putting either into the returned schema
+ * when Review nodes were removed site-wide, so nothing was published. The
+ * docstring there still claimed "aggregateRating ... and 3 Review objects for
+ * AEO/GEO citability"; that is corrected too.
  */
-const _AIRPORT_REVIEW_POOL = [
-  { name: "Rajesh Kumar", body: "Triveni Cabs™ driver tracked my flight and was waiting at the arrival gate with a name board. Smooth ride, fixed fare honoured, no surge. Better than prepaid taxi." },
-  { name: "Sneha Pillai", body: "Booked a late-night airport pickup. AC sedan was clean, driver helped with luggage, and the journey was comfortable. Would recommend Triveni Cabs™ for any airport transfer." },
-  { name: "Imran Qureshi", body: "Fixed price was honoured even when my flight landed at 3 AM. No surge pricing, no hidden charges. Driver was professional throughout the long drive." },
-  { name: "Kavita Reddy", body: "Used Triveni Cabs™ for a family transfer with kids. SUV had room for everyone plus luggage, driver was patient with stops, and the price was unbeatable." },
-  { name: "Arjun Nair", body: "International arrival pickup at IGI T3 went perfectly. Driver had nameboard, helped with currency exchange directions, and got us to our hotel without delay." },
-  { name: "Pooja Verma", body: "Booked for my parents who don't speak English well. The driver spoke Hindi, helped them with luggage, and called me on arrival. Truly hassle-free service." },
-];
-
-export function getAirportRouteReviews(slug) {
-  const hash = String(slug).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const start = hash % _AIRPORT_REVIEW_POOL.length;
-  return [0, 1, 2].map(i => _AIRPORT_REVIEW_POOL[(start + i) % _AIRPORT_REVIEW_POOL.length]);
-}
 
 /**
  * Place schema entities for major airports — adds verified geo coordinates,
@@ -1413,15 +1411,16 @@ export function getAllAirportPlaces() {
 }
 
 /**
- * Returns the enriched Service schema for an airport-to-X route.
- * Includes brand, provider @id reference, aggregateRating with deterministic
- * count (50-180), and 3 Review objects for AEO/GEO citability.
+ * Returns the enriched Service schema for an airport-to-X route: brand,
+ * provider @id reference, fare offers and areaServed.
+ *
+ * No rating and no reviews. The rating this site can publish is the verified
+ * Google Business Profile figure on the organisation node, not a per-route
+ * score; there is no per-route review data behind a 67-way split.
  */
 export function getAirportRouteServiceSchema(slug) {
   const route = airportRoutes[slug];
   if (!route) return null;
-  const reviewCount = getAirportRouteReviewCount(slug);
-  const reviews = getAirportRouteReviews(slug);
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -1504,7 +1503,11 @@ export function getAirportRouteMetadata(slug) {
   };
   const ogImage = ogImageMap[dest.toLowerCase()] || '/images/airport_section.jpg';
 
-  const title = `${airportShort} Airport to ${dest} Taxi ₹${groupDigits(sedanPrice)} | No Surge`;
+  // Week 54: wrapped so the rendered <title> respects DISPLAY_BUDGET (58).
+  // The long destination names overflow it - "Delhi Airport to Jim Corbett
+  // National Park Taxi ₹4,200 | No Surge" is 65. tightenTitle keeps the fare
+  // while it is still visible and drops the trailing clause when it is not.
+  const title = tightenTitle(`${airportShort} Airport to ${dest} Taxi ₹${groupDigits(sedanPrice)} | No Surge`);
   const description = `${airportShort} airport to ${dest} taxi — Sedan ₹${groupDigits(sedanPrice)}, SUV ₹${groupDigits(suvPrice)}. ${distance} in ${time}. ${freeWait} free wait, fixed fare. Call 7668570551.`;
   const ogTitle = `${airportShort} Airport to ${dest} Taxi from ₹${groupDigits(sedanPrice)} | ${freeWait} Free Wait, Flight-Tracked`;
   const ogDescription = `Landing at ${airportShort}? Verified cab waiting at Arrival with your name. Fixed ₹${groupDigits(sedanPrice)} Sedan / ₹${groupDigits(suvPrice)} SUV to ${dest}. ${time} drive. No surge pricing.`;

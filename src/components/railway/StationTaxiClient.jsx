@@ -143,7 +143,26 @@ export default function StationTaxiClient({ data }) {
                 <span className={`block ${FOIL}`}>Taxi Service</span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base md:text-lg">{description}</p>
+              {/* Week 54: marked as the lead answer.
+                  These seven root-level station pages carried NO answer marker
+                  of any kind - no direct-answer, answer-box, key-facts or
+                  speakable-lead - which is why they sat in the answer-gap list.
+                  They did not need a new block: this paragraph already answers.
+                  Its text is the `description` literal in each station's own
+                  page.js - not railwayStationData's `description`, which is the
+                  long station history and is rendered elsewhere.
+
+                    "Pre-booked taxi from New Delhi Railway Station (NDLS) to
+                     Connaught Place, India Gate, IGI Airport & across
+                     Delhi-NCR. Fixed fares, AC vehicles..."
+
+                  Station code, destinations and the pricing basis, in the first
+                  sentence after the h1. Adding a second block saying the same
+                  thing is the mistake made on the airport-transfer pages
+                  earlier this week. So this only marks what is already here -
+                  `speakable-lead` is the class /travel-by-car uses and the one
+                  the answer-gap audit recognises. */}
+              <p className="speakable-lead mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base md:text-lg">{description}</p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link onClick={() => trackPhoneCall('station_taxi')} href="tel:+917668570551" className={`${GOLD_BTN} ${CTA_SIZE}`}>
@@ -640,6 +659,10 @@ export default function StationTaxiClient({ data }) {
       </section>
 
       {/* ====== CUSTOMER REVIEWS — dark band ====== */}
+      {/* Week 54: guarded. The templates behind this were invented and now
+          return an empty array, so without the guard the page renders the
+          heading over "(0+ recent reviews)". */}
+      {reviews.length > 0 && (
       <section className="px-4 py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
           <SerifHeading
@@ -675,6 +698,7 @@ export default function StationTaxiClient({ data }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* ====== CANCELLATION POLICY — warm-light band ====== */}
       <section className="bg-gradient-to-b from-[#FFF6DC] via-amber-50/60 to-white px-4 py-16 text-slate-900 md:py-24">

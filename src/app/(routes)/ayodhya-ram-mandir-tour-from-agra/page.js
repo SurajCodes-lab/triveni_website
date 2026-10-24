@@ -321,7 +321,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
 
               <h3 className="text-xl font-bold text-stone-800 mt-8 mb-3">Booking and Cancellation</h3>
               <p>
-                Book your Agra to Ayodhya Ram Mandir cab by calling <strong>7668570551</strong> or WhatsApp us anytime. We accept bookings 24/7 and can arrange same-day departure from Agra if vehicles are available. Free cancellation up to 24 hours before pickup. Read our <Link href="/reviews" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">customer reviews</Link> — we are rated 4.8/5 across 2,800+ verified reviews by pilgrims who trusted us with their sacred journey.
+                Book your Agra to Ayodhya Ram Mandir cab by calling <strong>7668570551</strong> or WhatsApp us anytime. We accept bookings 24/7 and can arrange same-day departure from Agra if vehicles are available. Free cancellation up to 24 hours before pickup. Read our <Link href="/reviews" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">customer reviews</Link> — we are rated 4.9/5 across 354 verified reviews by pilgrims who trusted us with their sacred journey.
               </p>
             </div>
           </div>
@@ -382,7 +382,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
                 { href: "/sightseeing/ayodhya", title: "Ayodhya Sightseeing Tour", desc: "Full-day Ayodhya temple darshan package" },
                 { href: "/religious-tours/mathura-vrindavan-barsana-tour", title: "Mathura Vrindavan Tour", desc: "Visit Krishna's birthplace near Agra" },
                 { href: "/safety", title: "Our Safety Standards", desc: "GPS tracking, verified drivers, 24/7 helpline" },
-                { href: "/reviews", title: "Customer Reviews", desc: "Rated 4.8/5 by thousands of pilgrims" },
+                { href: "/reviews", title: "Customer Reviews", desc: "4.9/5 from 354 reviews on our Google Business Profile" },
               ].map((item, idx) => (
                 <Link key={idx} href={item.href} className="group bg-white rounded-xl p-4 shadow-sm border border-amber-100 hover:border-amber-300 hover:shadow-md transition-all">
                   <h4 className="font-bold text-stone-800 text-sm mb-1 group-hover:text-amber-700 transition-colors">{item.title}</h4>

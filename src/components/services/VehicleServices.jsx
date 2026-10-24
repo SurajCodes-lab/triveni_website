@@ -16,8 +16,11 @@ import WhyBook from "./WhyBook";
 import Link from "next/link";
 import Image from "next/image";
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
+import { openWhatsApp, enquiryMessage } from '@/utilis/whatsapp';
+import { usePathname } from 'next/navigation';
 
 const VehicleServices = () => {
+  const pathname = usePathname();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleSlides, setVisibleSlides] = useState(3);
 
@@ -51,7 +54,7 @@ const VehicleServices = () => {
   const handleClick = () => {
     
     trackWhatsAppClick('vehicle_services');
-    window.open(`https://wa.me/${phoneNumber}`, '_blank');
+    openWhatsApp(enquiryMessage(pathname, 'I would like a quote for a vehicle'));
   };
 
   return (

@@ -56,6 +56,7 @@ import {
 } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
 import CabSearchWidget from './CabSearchWidget';
+import { waHref } from '@/utilis/whatsapp';
 // searchUtils is NOT imported here, for the reason given in CabSearchWidget:
 // it reads the 470 KiB cityRoutesData.js. getPopularRoutes() takes no arguments,
 // so its eight cards are resolved on the server and passed down as props.
@@ -84,22 +85,28 @@ function Hero({ cities = [] }) {
         className="-z-20 object-cover object-center"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/30" />
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:py-14">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
+        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
         <div className="min-w-0">
         <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-amber-900">
           <Sparkles className="h-3.5 w-3.5" /> North India specialists since 2015
         </p>
 
-        <h1 className="mt-4 max-w-2xl text-balance text-[2rem] font-black leading-[1.08] tracking-tight text-white sm:text-5xl">
-          Outstation cabs.{' '}<br />Your next trip starts at{' '}
+        {/* The <br /> here was unconditional, so desktop paid for a line break
+            it did not need and the hero carried an empty band under the
+            headline. It is now mobile-only: narrow screens still get the two
+            line shape, which reads better at 2rem, and from sm up the headline
+            flows and sits on one line. max-w widened at lg for the same reason —
+            constraining it to 2xl was what forced the wrap in the first place. */}
+        <h1 className="mt-3 max-w-2xl text-balance text-[2rem] font-black leading-[1.06] tracking-tight text-white sm:mt-4 sm:text-[2.75rem] lg:max-w-3xl lg:text-5xl">
+          Outstation cabs.{' '}<br className="sm:hidden" />Your next trip starts at{' '}
           <span className="text-amber-300">₹11/km.</span>
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-100 sm:text-lg">
-          One-way trips, round trips and airport pickups across North India.
-          Choose your route and vehicle, then confirm the fare and inclusions with our team.
+        <p className="mt-3 max-w-2xl text-base leading-snug text-slate-100 sm:text-lg">
+          One-way trips, round trips and airport pickups across North India — pick your
+          route and vehicle, and we confirm the fare and what is included.
         </p>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {['Delhi', 'Agra', 'Jaipur', 'Chandigarh'].map((city) => (
             <Link key={city} href={`/${city.toLowerCase()}`} className="inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-amber-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">
               {city} <ArrowRight className="ml-2 h-3.5 w-3.5" aria-hidden="true" />
@@ -483,7 +490,7 @@ function ClosingCTA() {
           <TrackedLink
             track="whatsapp"
             args={['home_closing_cta']}
-            href={`https://wa.me/91${phoneNumber}`}
+            href={waHref('Hi Triveni Cabs, I would like a quote for a trip.')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3.5 font-black text-white transition hover:bg-emerald-800"

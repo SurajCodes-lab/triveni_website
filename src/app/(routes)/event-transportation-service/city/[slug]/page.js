@@ -1,3 +1,4 @@
+import { tightenTitle } from '@/lib/seo/serp-ctr';
 import Link from 'next/link';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import Image from 'next/image';
@@ -54,7 +55,10 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: city.metaTitle,
+    // Week 54: wrapped so the rendered <title> respects DISPLAY_BUDGET (58).
+    // The openGraph/twitter titles below keep the untrimmed string, because a
+    // social card is not length-capped the way a search result is.
+    title: tightenTitle(city.metaTitle),
     description: city.metaDescription,
     keywords: city.keywords.join(', '),
     authors: [{ name: 'Triveni Cabs™' }],

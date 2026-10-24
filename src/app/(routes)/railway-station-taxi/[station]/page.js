@@ -5,7 +5,7 @@ import RailwayStationClient from '@/components/railway/RailwayStationClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getCityPlaceSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
 export const revalidate = 3600;
@@ -240,7 +240,7 @@ export default async function RailwayStationPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `railway-station-taxi/${slug}`,
     headline: `${station.name} Taxi — Fixed Fares, Platform Pickup & 24/7 Cabs in ${station.city}`,
-    description: `How to book a taxi from ${station.name} (${station.stationCode || ''}), ${station.city}: fixed fares from ₹${groupDigits(lowestFare)}, prepaid platform pickup, night availability, AC sedan & SUV options and verified drivers.`,
+    description: tightenDescription(`How to book a taxi from ${station.name} (${station.stationCode || ''}), ${station.city}: fixed fares from ₹${groupDigits(lowestFare)}, prepaid platform pickup, night availability, AC sedan & SUV options and verified drivers.`),
     image: '/images/triveni-cabs-og.jpg',
     datePublished: '2026-01-01',
     dateModified: (getContentUpdatedOn(`/railway-station-taxi/${slug}`) || getTodayDate()),

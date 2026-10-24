@@ -702,48 +702,21 @@ function TrustSection() {
           <GoogleReviewsBadge variant="compact" />
         </div>
 
-        {/* Premium Testimonials */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {[
-            { name: "Rajesh Kumar", city: "Delhi \u2192 Agra Trip", text: "Booked outstation cab for Agra. Driver was on time, car was clean and AC worked perfectly. Best rates compared to other services. Will definitely book again!", rating: 5 },
-            { name: "Priya Sharma", city: "Wedding Car Booking", text: "Used Triveni for our wedding. The decorated Fortuner was stunning! Driver was professional and punctual. Everyone complimented the car. Highly recommend!", rating: 5 },
-          ].map((review, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative p-6 sm:p-8 rounded-[24px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_30px_rgba(0,0,0,0.06)]"
-            >
-              {/* Large quote mark */}
-              <div className="absolute top-4 right-6 text-6xl sm:text-7xl font-serif text-amber-200/50 leading-none select-none">&ldquo;</div>
+        {/* REMOVED Week 54: two invented customer testimonials.
 
-              <div className="relative">
-                <div className="flex gap-0.5 mb-4">
-                  {Array.from({ length: review.rating }).map((_, j) => (
-                    <Star key={j} className="w-4.5 h-4.5 text-amber-400 fill-amber-400" />
-                  ))}
-                </div>
-                <p className="text-gray-600 leading-relaxed mb-6 text-sm sm:text-base">{review.text}</p>
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FACF2D] to-amber-400 flex items-center justify-center shadow-lg">
-                    <span className="text-sm font-bold text-gray-900">{review.name.charAt(0)}</span>
-                  </div>
-                  <div>
-                    <p className="text-base font-bold text-gray-900">{review.name}</p>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-500">{review.city}</span>
-                      <span className="flex items-center gap-1 text-[10px] text-green-600 font-bold bg-green-50 px-2 py-0.5 rounded-full">
-                        <CheckCircle className="w-3 h-3" /> Verified
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+            The grid here rendered a hardcoded pair - "Rajesh Kumar, Delhi to
+            Agra Trip" and "Priya Sharma, Wedding Car Booking" - each with five
+            stars, an avatar initial and a green "Verified" badge. Neither
+            person wrote those words and nothing about them was verified; the
+            badge asserted a check that never happened.
+
+            This page was missed in the pass that stripped the same content
+            from ~270 other pages, because there the reviews come from shared
+            REVIEW_TEMPLATES arrays while here they were written inline.
+
+            What stays is the element directly above: GoogleReviewsBadge in
+            its compact form, which shows the verified rating - 4.9 on the
+            Google Business Profile - and nothing that is not measured. */}
       </div>
     </section>
   );

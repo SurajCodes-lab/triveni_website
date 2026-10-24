@@ -5,9 +5,12 @@ import { ChevronLeft, ChevronRight, PhoneCall, ShieldCheck, Star, Users } from "
 import React, { useState, useEffect } from "react";
 import { phoneNumber } from "../../../utilis/data";
 import { trackWhatsAppClick } from '@/utilis/analytics';
+import { openWhatsApp, pageLabel } from '@/utilis/whatsapp';
+import { usePathname } from 'next/navigation';
 import Image from "next/image"; // Import Next.js Image component
 
 const CarSliderStandard = ({ cars, currentIndex, setCurrentIndex, title }) => {
+  const pathname = usePathname();
     const [visibleSlides, setVisibleSlides] = useState(3);
     
     useEffect(() => {
@@ -45,7 +48,9 @@ const CarSliderStandard = ({ cars, currentIndex, setCurrentIndex, title }) => {
 
     const handleClick = () => {
       trackWhatsAppClick('car_slider_standard');
-      window.open(`https://wa.me/${phoneNumber}`, '_blank');
+      openWhatsApp(
+        `Hi Triveni Cabs, I would like a quote for ${title || 'a vehicle'}.\n\nI was looking at: ${pageLabel(pathname)}`,
+      );
     };
 
     return (

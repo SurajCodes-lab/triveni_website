@@ -385,7 +385,7 @@ export default function VehiclesPage() {
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                         <a
-                          href="https://wa.me/917668570551"
+                          href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20a%20vehicle."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-yellow-500 hover:text-yellow-600 transition-all"
@@ -463,7 +463,7 @@ export default function VehiclesPage() {
                 Call: +91 76685 70551
               </a>
               <a
-                href="https://wa.me/917668570551"
+                href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20a%20vehicle."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-4 lg:px-5 lg:py-2 lg:text-[13px] rounded-full font-bold hover:bg-green-700 transition-all"

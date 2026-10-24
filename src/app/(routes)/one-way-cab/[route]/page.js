@@ -17,7 +17,7 @@ import { getArticleSchema, getSpeakableSchema, getCityPlaceSchema, getComparison
 // client component or blog.js lands in the browser bundle.
 import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
 import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { BASE_URL } from '@/lib/seo/constants';
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -56,8 +56,26 @@ export async function generateMetadata({ params }) {
   // Fare-first snippet: the concrete numbers lead so the SERP result answers
   // "how much / how far / how long" before the click. Parentheticals are
   // stripped from route.time to keep the whole line inside ~160 characters.
+  //
+  // Week 54: the journey is now named in it. The snippet was built from the
+  // fare, distance and duration alone, so any two routes sharing those three
+  // figures got a byte-identical description — 98 pages across 44 groups,
+  // including these three, which are not the same journey in any sense:
+  //
+  //   /one-way-cab/corbett-to-delhi     "Sedan ₹3,300 · 260 km · 5-6 hours ·
+  //   /one-way-cab/dehradun-to-delhi     fuel, driver & AC included · 4.9★
+  //   /one-way-cab/delhi-to-bareilly     Triveni Cabs™. Doorstep pickup..."
+  //
+  // The titles were already distinct; only the snippets were interchangeable.
+  // Adding the origin-destination pair costs about 20 characters out of a
+  // ~40-character margin (the line was ~120 against a 160-char render and a
+  // 200-char policy ceiling), so the fare still leads and nothing visible is
+  // pushed out. tightenDescription enforces the ceiling for the longest city
+  // pairs rather than trusting the arithmetic.
   const snippetTime = String(route.time).replace(/\s*\([^)]*\)\s*/g, ' ').trim();
-  const description = `Sedan ${route.oneWayFares.sedan} · ${route.distance} · ${snippetTime} · fuel, driver & AC included · 4.9★ Triveni Cabs™. Doorstep pickup, no return fare.`;
+  const description = tightenDescription(
+    `Sedan ${route.oneWayFares.sedan} · ${route.distance} · ${snippetTime} · ${route.from} to ${route.to} drop taxi. Fuel, driver & AC included · 4.9★ Triveni Cabs™. No return fare.`
+  );
 
   const keywords = [
     `one way cab ${route.from} to ${route.to}`,
@@ -273,7 +291,7 @@ export default async function OneWayCabRoutePage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `one-way-cab/${slug}`,
     headline: `One Way Cab ${route.from} to ${route.to} (2026) — Fare, Distance, Time & Booking`,
-    description: `One-way cab from ${route.from} to ${route.to}: ${route.distance} in ${route.time} via ${route.highway}. Sedan ${route.oneWayFares.sedan}, save ${route.savingsPercent} vs round trip. Doorstep pickup, FASTag, verified driver.`,
+    description: tightenDescription(`One-way cab from ${route.from} to ${route.to}: ${route.distance} in ${route.time} via ${route.highway}. Sedan ${route.oneWayFares.sedan}, save ${route.savingsPercent} vs round trip. Doorstep pickup, FASTag, verified driver.`),
     image: getOgImageForSlug(slug),
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
@@ -311,7 +329,7 @@ export default async function OneWayCabRoutePage({ params }) {
   const comparisonSchema = getComparisonSchema({
     slug: `one-way-cab/${slug}`,
     title: `${route.from} to ${route.to}: One-Way Cab vs Round-Trip Fare`,
-    description: `Compare one-way and round-trip cab fares for ${route.from} to ${route.to}. A one-way Sedan is ${route.oneWayFares.sedan} versus ${route.roundTripFares.sedan} for a round trip — a saving of about ${route.savingsPercent} when you only need a single drop.`,
+    description: tightenDescription(`Compare one-way and round-trip cab fares for ${route.from} to ${route.to}. A one-way Sedan is ${route.oneWayFares.sedan} versus ${route.roundTripFares.sedan} for a round trip — a saving of about ${route.savingsPercent} when you only need a single drop.`),
     rows: [
       { feature: `One-way Sedan fare (${route.oneWayFares.sedan})` },
       { feature: `Round-trip Sedan fare (${route.roundTripFares.sedan})` },

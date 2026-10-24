@@ -263,7 +263,7 @@ const Header = ({ seasonalNav = [] }) => {
             {/* Phone Number & Login */}
             <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
               <a
-                href="tel:+917668570551"
+                href="tel:+917668570551" data-keep-call
                 onClick={handlePhoneClick}
                 className="flex items-center flex-shrink-0 hover:opacity-80 transition-opacity rounded-md focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
                 aria-label="Call us at +91 76685 70551, available 24/7"
@@ -361,7 +361,7 @@ const Header = ({ seasonalNav = [] }) => {
             {/* Contact Section in Mobile Menu */}
             <div className="mt-8 pt-6 border-t border-gray-700">
               <a
-                href="tel:+917668570551"
+                href="tel:+917668570551" data-keep-call
                 onClick={handlePhoneClick}
                 className="flex items-center justify-center gap-3 bg-gradient-to-r from-primary to-primary-dark text-black font-bold py-4 px-6 rounded-badge hover:shadow-primary-lg transition-all duration-normal transform hover:scale-105"
               >

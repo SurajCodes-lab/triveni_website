@@ -4,7 +4,7 @@ import SightseeingMainClient from './SightseeingMainClient';
 import { getAllTours, tourCategories, featuredTours } from '@/utilis/sightseeingData';
 import AEOHead from '@/components/seo/AEOHead';
 // May 2026 SEO overhaul: real reviews + brand entity
-import { getRatingAndReviews, getDeterministicReviewCount } from '@/lib/seo/review-helpers';
+import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSightseeingReviews } from '@/lib/seo/review-helpers';
 // June 2026 deep AEO/GEO: Speakable + Article for the hub
 import { getSpeakableSchema, getArticleSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
@@ -90,8 +90,9 @@ export default function SightseeingPage() {
 
   // May 2026: real per-hub review pool (replaces hardcoded 10K count + sample reviews)
   const hubRatingReviews = getRatingAndReviews('sightseeing-hub', 'sightseeing');
-  const hubReviewCount = getDeterministicReviewCount('sightseeing-hub', 800, 1400);
-
+  // hubReviewCount removed Week 54: a count between 800 and 1,400 derived from
+  // a hash of the string 'sightseeing-hub', declared and never used. The hub's
+  // own client already reads VERIFIED.reviewCount — see SightseeingMainClient.
   // Consolidate all schemas into a single script tag (reduces DOM nodes & parse time)
   const schemas = [
     { "@context": "https://schema.org", "@type": "TouristTrip", "name": "Premium Sightseeing Tours - Triveni Cabs™", "description": "Expert-curated sightseeing tours across India covering heritage sites, cultural landmarks, and architectural marvels with professional guides and comfortable transportation.", "url": "https://www.trivenicabs.in/sightseeing", "provider": { "@type": "TravelAgency", "name": "Triveni Cabs™", "telephone": "+91-7668570551", "url": "https://www.trivenicabs.in" }, "touristType": ["Families", "Solo Travelers", "Couples", "Groups", "International Tourists", "Domestic Tourists"], "itinerary": allTours.map(tour => ({ "@type": "Trip", "name": tour.name, "description": tour.shortDescription, "url": `https://www.trivenicabs.in/sightseeing/${tour.slug}` })) },

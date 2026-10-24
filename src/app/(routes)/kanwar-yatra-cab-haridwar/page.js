@@ -376,7 +376,7 @@ export default function KanwarYatraCabHaridwar() {
                 The Kanwar Yatra route sees heavy traffic during Shravan, and safety is our top priority. All our vehicles undergo a pre-trip safety check before every yatra departure — tires, brakes, AC, and engine health are verified. Drivers are experienced, background-verified professionals who have completed defensive driving training. We carry a first-aid kit and maintain a direct line to emergency services along the route.
               </p>
               <p>
-                Book your <strong>Kanwar Yatra cab to Haridwar</strong> by calling <strong>7668570551</strong> or WhatsApp us with your group size and preferred departure time. Read our <Link href="/reviews" className="text-orange-600 hover:text-indigo-600 underline underline-offset-2">customer reviews</Link> — we are rated 4.8/5 by thousands of kanwariyas. Har Har Mahadev!
+                Book your <strong>Kanwar Yatra cab to Haridwar</strong> by calling <strong>7668570551</strong> or WhatsApp us with your group size and preferred departure time. Read our <Link href="/reviews" className="text-orange-600 hover:text-indigo-600 underline underline-offset-2">customer reviews</Link> — we are rated 4.9/5 by thousands of kanwariyas. Har Har Mahadev!
               </p>
             </div>
           </div>

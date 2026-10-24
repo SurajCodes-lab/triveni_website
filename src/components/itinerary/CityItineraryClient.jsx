@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
+import { waHref } from '@/utilis/whatsapp';
 
 /* ─── Inline keyframe styles ─── */
 const animStyles = `
@@ -125,7 +126,7 @@ export default function CityItineraryClient({ data }) {
                 <a onClick={() => trackPhoneCall('city_itinerary')} href="tel:7668570551" className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-orange-600 via-yellow-600 to-orange-600 bg-[length:200%_auto] hover:bg-right text-white font-bold px-7 py-4 rounded-2xl transition-all duration-500 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105">
                   <Phone className="w-5 h-5 group-hover:" /> Call 7668570551
                 </a>
-                <a onClick={() => trackWhatsAppClick('city_itinerary')} href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2.5 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-7 py-4 rounded-2xl transition-all duration-500 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-500/35 hover:scale-105">
+                <a onClick={() => trackWhatsAppClick('city_itinerary')} href={waHref(`Hi Triveni Cabs, I would like a quote for a ${data?.city || 'city'} itinerary trip.`)} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2.5 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-7 py-4 rounded-2xl transition-all duration-500 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-500/35 hover:scale-105">
                   <WhatsAppIcon className="w-5 h-5 group-hover:" /> WhatsApp
                 </a>
               </div>
@@ -645,14 +646,14 @@ export default function CityItineraryClient({ data }) {
                 <a onClick={() => trackPhoneCall('city_itinerary')} href="tel:7668570551" className="group inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-orange-600 via-yellow-600 to-orange-600 bg-[length:200%_auto] hover:bg-right text-white font-bold px-10 py-4.5 rounded-2xl transition-all duration-500 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 text-base">
                   <Phone className="w-5 h-5 group-hover:" /> Call 7668570551
                 </a>
-                <a onClick={() => trackWhatsAppClick('city_itinerary')} href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-10 py-4.5 rounded-2xl transition-all duration-500 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-500/35 hover:scale-105 border border-emerald-500/30 text-base">
+                <a onClick={() => trackWhatsAppClick('city_itinerary')} href={waHref(`Hi Triveni Cabs, I would like a quote for a ${data?.city || 'city'} itinerary trip.`)} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-10 py-4.5 rounded-2xl transition-all duration-500 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-500/35 hover:scale-105 border border-emerald-500/30 text-base">
                   <WhatsAppIcon className="w-5 h-5 group-hover:" /> WhatsApp Us
                 </a>
               </div>
 
               <div className="flex items-center justify-center gap-6 md:gap-8 mt-8 text-xs text-white/40">
                 <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Verified Drivers</span>
-                <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> 4.8/5 Rating</span>
+                <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> 4.9/5 Rating</span>
                 <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> 5000+ Trips</span>
               </div>
             </div>

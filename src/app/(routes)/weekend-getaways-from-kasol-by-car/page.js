@@ -2,7 +2,7 @@ import { getWeekendGetaway, resolveWeekendLinks, otherWeekendCities } from '@/ut
 import WeekendGetawaysClient from '@/components/weekend/WeekendGetawaysClient';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveWeekendAnswer } from '@/utilis/directAnswers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53, wave 2. One of seven weekend lists for cities that had a local-taxi
 // page but neither a weekend list nor a day-trip list.
@@ -24,7 +24,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('6 Weekend Getaways from Kasol by Car 2026 | Triveni Cabs'),
-  description: '6 weekend trips from Kasol by car, 75 to 230 km. Manali (75 km), Jibhi and Tirthan Valley (120 km) and Kaza and Spiti (180 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.',
+  description: tightenDescription('6 weekend trips from Kasol by car, 75 to 230 km. Manali (75 km), Jibhi and Tirthan Valley (120 km) and Kaza and Spiti (180 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.'),
   keywords: 'weekend getaways from kasol, weekend trips from kasol by car, kasol weekend destinations, short trips from kasol, road trips from kasol, places to stay near kasol',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

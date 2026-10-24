@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import {
   eventCategories,
   eventServices,
@@ -50,7 +49,7 @@ import {
   Car,
   HelpCircle
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 export const revalidate = 3600;
@@ -94,7 +93,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Event Transportation — Wedding, Corporate, MICE & Festival Fleet Across North India',
-    description: 'From wedding guest shuttles and decorated baraat cars to conference fleets, concert shuttles and exhibition transport — one coordinator, 500+ vehicles, fixed pricing, GST invoicing and 24/7 event-day support. Trusted for 500+ events.',
+    description: tightenDescription('From wedding guest shuttles and decorated baraat cars to conference fleets, concert shuttles and exhibition transport — one coordinator, 500+ vehicles, fixed pricing, GST invoicing and 24/7 event-day support. Trusted for 500+ events.'),
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/event-transportation-service',
@@ -357,7 +356,7 @@ export default function EventTransportationPage() {
   const comparisonSchemas = getComparisonSchema({
     slug: pageSlug,
     title: 'Event Transportation: Triveni Cabs™ vs Typical Event Vendors',
-    description: 'Feature-by-feature comparison of Triveni Cabs™ event transportation versus typical local single-city event vendors across account management, GST invoicing, pricing model, fleet coordination, driver verification and backup SLA.',
+    description: tightenDescription('Feature-by-feature comparison of Triveni Cabs™ event transportation versus typical local single-city event vendors across account management, GST invoicing, pricing model, fleet coordination, driver verification and backup SLA.'),
     rows: eventVsTypicalVendor,
     mentions: ['Wedding transportation', 'Corporate event transport', 'MICE transport', 'GST invoice', 'Festival shuttle']
   });
@@ -366,7 +365,7 @@ export default function EventTransportationPage() {
   const articleSchema = getArticleSchema({
     slug: pageSlug,
     headline: 'Event Transportation Service in India — Wedding, Corporate, MICE & Festival Group Transport',
-    description: 'A complete guide to event transportation in North India: event types, fleet capacity, transparent pricing, how to book, multi-city coverage, planning checklist and how Triveni Cabs™ compares to typical event vendors.',
+    description: tightenDescription('A complete guide to event transportation in North India: event types, fleet capacity, transparent pricing, how to book, multi-city coverage, planning checklist and how Triveni Cabs™ compares to typical event vendors.'),
     image: ogImage,
     datePublished: '2026-01-01',
     dateModified: (getContentUpdatedOn('/event-transportation-service') || getTodayDate()),

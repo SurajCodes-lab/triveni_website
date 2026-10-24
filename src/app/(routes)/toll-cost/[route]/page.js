@@ -13,7 +13,7 @@ import {
   getSpeakableSchema, getArticleSchema, getHowToSchema,
   getComparisonSchema, getCityPlaceSchema, getTodayDate,
 } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -177,7 +177,7 @@ export default async function TollCostPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `toll-cost/${slug}`,
     headline: `${route.origin} to ${route.destination} Toll Cost & Plaza List 2026`,
-    description: `Plaza-by-plaza toll breakdown for the ${route.totalDistance} km ${route.origin}–${route.destination} highway: ₹${groupDigits(route.totalTollCost.car)} car, ₹${groupDigits(route.totalTollCost.suv)} SUV across ${route.tollPlazas.length} plaza(s), with FASTag tips and toll-inclusive cab fares.`,
+    description: tightenDescription(`Plaza-by-plaza toll breakdown for the ${route.totalDistance} km ${route.origin}–${route.destination} highway: ₹${groupDigits(route.totalTollCost.car)} car, ₹${groupDigits(route.totalTollCost.suv)} SUV across ${route.tollPlazas.length} plaza(s), with FASTag tips and toll-inclusive cab fares.`),
     image: ogImage,
     speakableSelectors: ['.speakable-headline', '.speakable-lead'],
   });

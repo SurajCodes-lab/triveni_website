@@ -119,7 +119,7 @@ export default function MonumentLayout({ post, relatedLinks }) {
               <div className="flex items-start gap-3">
                 <BookOpen className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-display-serif font-bold text-slate-900 mb-1">Historical Significance</h3>
+                  <p className="font-display-serif font-bold text-slate-900 mb-1">Historical Significance</p>
                   <p className="text-slate-700 text-sm">{post.excerpt}</p>
                 </div>
               </div>

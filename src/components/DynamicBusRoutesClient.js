@@ -30,6 +30,8 @@ import InclusionBadges from '@/components/shared/InclusionBadges';
 // Rich UI + ranking-lift components — wired May 23 2026
 import InfographicPanel from '@/components/seo/InfographicPanel';
 import PriceCalculator from '@/components/seo/PriceCalculator';
+import { parseLeadingNumber } from '@/utilis/parseLeadingNumber';
+import { BUS_RATES, busCalculatorVehicles } from '@/utilis/busFleetRates';
 import OutboundCitations from '@/components/seo/OutboundCitations';
 import ExpertQuote from '@/components/seo/ExpertQuote';
 import LongTailFAQ from '@/components/seo/LongTailFAQ';
@@ -37,7 +39,6 @@ import { getCitationsForRoute } from '@/utilis/outboundCitations';
 import { getFounderQuoteForContext } from '@/utilis/expertQuotes';
 import { generateLongTailFaqs } from '@/utilis/longTailFaqGenerator';
 import CorridorLinks from '@/components/seo/CorridorLinks';
-import QuickAnswer from '@/components/seo/QuickAnswer';
 import Section from '@/components/ui/Section';
 import AuroraHeading from '@/components/ui/AuroraHeading';
 import RouteLine from '@/components/ui/RouteLine';
@@ -131,7 +132,7 @@ export default function DynamicBusRoutesClient({ data }) {
   // Fare estimate for the selected coach — one-way billed both ways
   // (distance × 2 × lower bound of the per-km range), labelled "from ≈".
   const distanceKmNum = useMemo(() => {
-    const n = parseFloat(String(routeDistance || '').replace(/[^0-9.]/g, ''));
+    const n = parseLeadingNumber(routeDistance);
     return Number.isFinite(n) && n > 0 ? n : null;
   }, [routeDistance]);
   const selectedLowRate = lowRateOf(selectedBus);
@@ -607,31 +608,25 @@ export default function DynamicBusRoutesClient({ data }) {
         )}
       </Section>
 
-      {/* ============================================ */}
-      {/* AEO QUICK ANSWER — above-the-fold extractable answer */}
-      {/* ============================================ */}
-      <section className="relative overflow-hidden bg-slate-950 px-4 pb-12 pt-4 sm:px-6">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-56 w-[34rem] -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl" aria-hidden />
-        <div className="relative mx-auto max-w-4xl">
-          {/* Serif display heading carries the question; QuickAnswer keeps the answer */}
-          <h2 className="font-display-serif mb-5 text-balance text-center text-[1.6rem] font-black leading-[1.15] tracking-tight text-white sm:text-4xl">
-            {origin} to {destination} bus:{' '}
-            <span className="text-gradient-gold">what does it cost to hire one?</span>
-          </h2>
-          <div className="border-gradient-gold glass-dark rounded-3xl p-2 sm:p-3">
-            <QuickAnswer
-              tone="dark"
-              answer={`${origin} to ${destination} bus hire: ${minSeats}–${maxSeats} seater AC coaches from ₹${groupDigits(minRate)}/km, rising to about ₹${groupDigits(maxRate)}/km for the largest luxury Volvo${routeDistance ? `, covering roughly ${routeDistance}` : ''}${routeDuration ? ` in around ${routeDuration}` : ''}. One-way is billed as a round trip, since the coach returns to base either way — there is no one-way discount on bus charter. For groups under 26, a tempo traveller (₹23/km depending on seater) usually works out cheaper per seat. Every coach is AC with pushback seats and the rate covers fuel and driver; tolls, parking, state permits and the driver night allowance are billed extra. This is a private charter for your group, not a scheduled seat-booking service.`}
-              facts={[
-                { label: 'Distance', value: routeDistance },
-                { label: 'Drive time', value: routeDuration },
-                { label: `From (${minSeats} seater)`, value: `₹${groupDigits(minRate)}/km` },
-                { label: 'Seating', value: `${minSeats} to ${maxSeats} seats` },
-              ].filter((f) => realValue(f.value))}
-            />
-          </div>
-        </div>
-      </section>
+      {/* ============================================
+          The "AEO QUICK ANSWER" section that used to sit here was REMOVED in
+          Week 54. It was a second answer block asking the same question as the
+          DIRECT ANSWER BOX forty lines below, on the same page:
+
+            h2  "{origin} to {destination} bus: what does it cost to hire one?"
+            h2  "{origin} to {destination} bus hire - what does it cost in 2026?"
+
+          Both carried the same four facts (distance, duration, starting rate,
+          seating) and both contained the sentence "One-way is billed as a
+          round trip, since the coach returns to base either way". Two blocks
+          competing for one featured snippet on one page, measured at 88.4% and
+          72.9% sibling overlap and 17.4% of the page between them.
+
+          Its answer text was the better of the two - it was the only place
+          that named what the rate excludes and that this is a private charter
+          rather than a seat booking - so that content moved INTO the direct
+          answer box rather than being deleted with the block.
+          ============================================ */}
 
       <SocialProofStrip theme="dark" />
 
@@ -674,16 +669,22 @@ export default function DynamicBusRoutesClient({ data }) {
                 </div>
               ))}
             </div>
+            {/* Week 54: this is now the page's ONLY cost answer. The two
+                sentences about what the rate excludes and about this being a
+                private charter came from the duplicate block that was removed
+                above - they were the one thing it said that this did not, and
+                they answer the question a group actually asks second. The
+                marketing tail ("4.9★ rated with 10,000+ group trips") went,
+                because the trust strip eight lines up already carries it. */}
             <p className="faq-answer speakable-lead text-base leading-relaxed text-slate-700 md:text-lg">
               <strong>{origin} to {destination} bus hire</strong> starts at <strong>₹{groupDigits(minRate)}/km</strong> for a {minSeats} seater AC mini bus and
               runs to about <strong>₹{groupDigits(maxRate)}/km</strong> for a {maxSeats} seater luxury Volvo.
               {routeDistance && ` The route covers approximately ${routeDistance}`}{routeDuration && ` and takes around ${routeDuration}`}.
-              A one-way drop is billed as a round trip, because the coach returns to base either way.
-              Triveni Cabs™ runs {minSeats} to {maxSeats} seater AC coaches with pushback seats,
-              entertainment systems, GPS tracking and professional drivers — ideal for corporate outings, wedding groups,
-              pilgrimages and school trips. For a group of twelve or fewer, a <strong>12-seater Tempo Traveller at ₹23/km</strong>
-              usually costs less per seat. Book by calling <strong>+91-7668570551</strong> or WhatsApp for instant confirmation.
-              4.9★ rated with 10,000+ group trips completed.
+              A one-way drop is billed as a round trip, because the coach returns to base either way — there is no
+              one-way discount on bus charter. The rate covers fuel and the driver; tolls, parking, state permits and
+              the driver night allowance are billed extra at actual. This is a private charter for your own group,
+              not a scheduled seat-booking service. For a group of twelve or fewer, a <strong>12-seater Tempo Traveller at ₹23/km</strong>
+              usually costs less per seat.
             </p>
             {uniqueIntro && (
               <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
@@ -1079,22 +1080,34 @@ export default function DynamicBusRoutesClient({ data }) {
       </section>
 
       {/* RICH-UI + RANKING BLOCK — May 23 sprint (Bus route variant) */}
-      <BusRouteRichBlock origin={origin} destination={destination} routeData={routeData} />
+      <BusRouteRichBlock origin={origin} destination={destination} routeData={routeData} routeDescription={routeDescription} />
     </article>
   );
 }
 
-function BusRouteRichBlock({ origin, destination, routeData }) {
-  const routeDistance = realValue(routeData?.distance);
-  const routeDuration = realValue(routeData?.duration);
-  const distanceKm = parseFloat((routeDistance || '').replace(/[^0-9.]/g, '')) || 400;
-  const durationHrs = parseFloat((routeDuration || '').replace(/[^0-9.]/g, '')) || 8;
+// routeDescription added Week 54, for the same reason as the tempo block: the
+// parent resolves it, uses it for the fact strip, and did not pass it down.
+// busRouteDescriptions holds travel time, distance, best season, named stops,
+// coach-type guidance and travel tips for 88 routes, and none of it was
+// reaching the question block — which is 74.6% shared between unrelated bus
+// routes as a result.
+function BusRouteRichBlock({ origin, destination, routeData, routeDescription }) {
+  const routeDistance = realValue(routeData?.distance) || realValue(routeDescription?.distance);
+  const routeDuration = realValue(routeData?.duration) || realValue(routeDescription?.travelTime);
+  // parseLeadingNumber, not a strip-every-non-digit: "10-11 hours" glued the
+  // ends of the range together and produced 1011.
+  const distanceKm = parseLeadingNumber(routeDistance);
+  const durationHrs = parseLeadingNumber(routeDuration);
+  const smallestCoach = BUS_RATES[0];
+  const largestCoach = BUS_RATES[BUS_RATES.length - 1];
+  // Coach rates from the published fleet table rather than typed here, so the
+  // panel cannot name a figure the fare chart below it does not.
   const stats = [
     { value: distanceKm, suffix: ' km', label: 'Distance', sublabel: 'one-way' },
     { value: durationHrs, suffix: ' hr', label: 'Drive time', sublabel: 'approx.', format: 'decimal' },
-    { value: 30, prefix: '₹', suffix: '/km', label: '22-seater', sublabel: 'starting' },
-    { value: 65, prefix: '₹', suffix: '/km', label: '56-seater', sublabel: 'luxury Volvo' },
-  ];
+    smallestCoach && { value: smallestCoach.fromRatePerKm, prefix: '₹', suffix: '/km', label: `${smallestCoach.seats}-seater`, sublabel: 'starting' },
+    largestCoach && { value: largestCoach.fromRatePerKm, prefix: '₹', suffix: '/km', label: `${largestCoach.seats}-seater`, sublabel: 'largest coach' },
+  ].filter((s) => s && typeof s.value === 'number' && s.value > 0);
 
   const longTailFaqs = generateLongTailFaqs({
     mode: 'bus',
@@ -1102,6 +1115,13 @@ function BusRouteRichBlock({ origin, destination, routeData }) {
     destination,
     distanceKm,
     durationText: routeDuration,
+    // This route's own facts. Without them the generator has only the
+    // universal set to select from and every bus page asks the same thing.
+    bestTime: realValue(routeDescription?.bestSeason),
+    localTip: realValue(routeDescription?.travelTips),
+    roadCondition: realValue(routeDescription?.busTypes),
+    namedStops: Array.isArray(routeDescription?.stops) ? routeDescription.stops : [],
+    routeNotes: realValue(routeDescription?.highlights) ? [realValue(routeDescription.highlights)] : [],
   });
 
   const founderQuote = getFounderQuoteForContext('all');
@@ -1124,12 +1144,10 @@ function BusRouteRichBlock({ origin, destination, routeData }) {
               distanceKm={distanceKm}
               mode="one-way"
               oneWayEqualsRoundTrip
-              vehicles={[
-                { key: 'bus22', label: '22-Seater', ratePerKm: 30 },
-                { key: 'bus35', label: '35-Seater', ratePerKm: 42 },
-                { key: 'bus45', label: '45-Seater', ratePerKm: 52 },
-                { key: 'bus56', label: '56-Seater', ratePerKm: 65 },
-              ]}
+              // From the published fleet table. Typed here, the 35-seater was
+              // offered at ₹42/km and the 45-seater at ₹52/km, both ABOVE the
+              // ceiling of the range the fare chart on the same page publishes.
+              vehicles={busCalculatorVehicles()}
               tone="cyan"
               originName={origin}
               destinationName={destination}

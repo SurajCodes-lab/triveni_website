@@ -10,6 +10,10 @@ import {
 // Rich UI + ranking-lift components — wired May 23 2026
 import InfographicPanel from '@/components/seo/InfographicPanel';
 import PriceCalculator from '@/components/seo/PriceCalculator';
+import { parseLeadingNumber } from '@/utilis/parseLeadingNumber';
+import { tempoRateFor } from '@/utilis/tempoFleetRates';
+import { VERIFIED } from '@/lib/seo/business-rating';
+import { tempoCalculatorVehicles } from '@/utilis/tempoFleetRates';
 import OutboundCitations from '@/components/seo/OutboundCitations';
 import ExpertQuote from '@/components/seo/ExpertQuote';
 import LongTailFAQ from '@/components/seo/LongTailFAQ';
@@ -729,7 +733,7 @@ export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 
                     <a href="tel:+917668570551" className="bg-[#1a1206] text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-black hover:-translate-y-0.5 transition-all shadow-xl lg:w-auto lg:px-5 lg:py-2 lg:text-[13px]">
                         Call +91-7668570551
                     </a>
-                    <a href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="bg-white text-[#1a1206] px-10 py-4 rounded-full font-bold text-lg hover:bg-amber-50 hover:-translate-y-0.5 transition-all shadow-xl lg:w-auto lg:px-5 lg:py-2 lg:text-[13px]">
+                    <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20Char%20Dham%20Yatra%20by%20tempo%20traveller." target="_blank" rel="noopener noreferrer" className="bg-white text-[#1a1206] px-10 py-4 rounded-full font-bold text-lg hover:bg-amber-50 hover:-translate-y-0.5 transition-all shadow-xl lg:w-auto lg:px-5 lg:py-2 lg:text-[13px]">
                         WhatsApp Booking
                     </a>
                 </div>
@@ -773,13 +777,18 @@ export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 
 }
 
 function ChardhamRichBlock({ title, origin, destination, duration }) {
-  const durationDays = parseFloat((duration || '10').toString().replace(/[^0-9.]/g, '')) || 10;
+  // "10-11 days" stripped of non-digits is 1011, not 10.
+  const durationDays = parseLeadingNumber(duration);
+  // The 17-seater rate is read from the published fleet table. It was typed
+  // here as ₹28/km, which is the 26-seater's rate — the 17-seater is ₹25.
+  // The rating comes from business-rating.js for the same reason the markup
+  // does: one figure, one place, and nothing published that is not evidenced.
   const stats = [
     { value: durationDays, suffix: ' days', label: 'Yatra duration', sublabel: 'incl. all dhams' },
     { value: 4, label: 'Dhams covered', sublabel: 'Yamunotri, Gangotri, Kedarnath, Badrinath' },
-    { value: 28, prefix: '₹', suffix: '/km', label: '17-seater', sublabel: 'starting rate' },
-    { value: 4.9, suffix: ' / 5', label: 'Pilgrim rating', sublabel: 'verified reviews', format: 'decimal' },
-  ];
+    { value: tempoRateFor(17), prefix: '₹', suffix: '/km', label: '17-seater', sublabel: 'starting rate' },
+    VERIFIED && { value: VERIFIED.ratingValue, suffix: ' / 5', label: 'Pilgrim rating', sublabel: `${VERIFIED.source}, ${VERIFIED.reviewCount} reviews`, format: 'decimal' },
+  ].filter((s) => s && typeof s.value === 'number' && s.value > 0);
 
   const longTailFaqs = generateLongTailFaqs({
     mode: 'tempo',
@@ -808,12 +817,10 @@ function ChardhamRichBlock({ title, origin, destination, duration }) {
             <PriceCalculator
               distanceKm={1600}
               mode="round-trip"
-              vehicles={[
-                { key: 'tempo12', label: '12-Seater', ratePerKm: 20 },
-                { key: 'tempo17', label: '17-Seater', ratePerKm: 24 },
-                { key: 'tempo20', label: '20-Seater', ratePerKm: 26 },
-                { key: 'tempo26', label: '26-Seater', ratePerKm: 28 },
-              ]}
+              // Read from the published fleet table — see tempoFleetRates.js.
+              // Typed here, three of these four contradicted the fare chart on
+              // the same page.
+              vehicles={tempoCalculatorVehicles()}
               tone="amber"
               originName={origin || 'Haridwar'}
               destinationName={destination || 'Char Dham'}

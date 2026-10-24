@@ -12,7 +12,7 @@ import { chardhamRoutes, getChardhamExtendedFaqs, DHAM_FACTS } from '@/utilis/ch
 import { generateTempoMetadata } from '@/lib/seo/metadata-factory';
 import { generateTempoServiceSchema } from '@/lib/seo/schema-generators';
 import { VERIFIED } from '@/lib/seo/business-rating';
-import { getRatingAndReviews, getYatraReviews, getDeterministicReviewCount } from '@/lib/seo/review-helpers';
+import { getRatingAndReviews, getYatraReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import DynamicTempoRoutesClient from '@/components/DynamicTempoRoutes';
 import { getCorridorLinks } from '@/utilis/corridorLinks';

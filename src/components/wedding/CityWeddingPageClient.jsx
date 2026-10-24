@@ -86,8 +86,26 @@ const CityWeddingHero = ({ city }) => {
             <span className="text-gold-foil">{city.name}</span>
           </h1>
 
-          {/* Week 48: the direct answer (the city description and its published price range). */}
-          <FamilyFacts family="wedding" data={city} />
+          {/* Week 54: the FamilyFacts answer box that used to sit here was
+              REMOVED. The page carried TWO <h2> elements with the identical
+              text "What does a wedding car cost in {city}?" on all 31 wedding
+              city pages — this one at 0.6% depth and the DirectAnswer block
+              (rendered from deriveWeddingCityAnswer in the page) at 7.1%.
+
+              Two Week-48 additions that did not know about each other. Both
+              stated the same price range, and the city description appeared in
+              both, so the page also repeated its own marketing paragraph.
+
+              The DirectAnswer block is the one kept, because it is the specific
+              one: "A wedding car in Agra runs ₹7,000 - ₹40,000 per day... 5
+              vehicles are in regular wedding use here, led by the BMW 5 Series,
+              and 4 named venues are covered." Its facts (day rate, vehicles in
+              wedding use, venues covered, most asked for) are a superset of the
+              three this block showed (city, price range, popular cars).
+
+              The car-model DataTable from the same component is still rendered
+              further down with `details` — that is a table, not a second
+              answer, and it is not affected. */}
           {/* Week 48: the wedding-car guide, linked from every wedding city page. */}
           <p className="mt-4 text-sm text-amber-50/90">
             Not sure which car for which moment? Read <Link href="/best-car-for-wedding-2026" className="font-semibold underline decoration-amber-300 underline-offset-2 hover:text-white">which car for the bride entry, the groom entry, the vidai and the baraat in 2026</Link>.
@@ -763,6 +781,23 @@ export default function CityWeddingPageClient({ city, citySlug, relatedRoutes = 
         {/* The short answer, rendered on the server. Placed above the trust
             strip so it is the first prose a reader or a retrieval engine meets. */}
         {shortAnswer}
+        {/* Fallback, and currently dead on purpose.
+            deriveWeddingCityAnswer returns null when a city has no published
+            price range or fewer than two cars in its fleet list. All 28 city
+            pages currently satisfy it, so this does not render anywhere - it is
+            here so that a city losing its price data degrades to the older
+            answer box instead of to no answer at all.
+
+            (The three non-city pages under /wedding/ - baraat-tempo-traveller,
+            car-decoration-packages, doli-car-rental - have their own route
+            files and never used this component, so they are unaffected either
+            way. They were never the reason for this guard.)
+
+            It goes here rather than in the hero because `shortAnswer` is only
+            in scope in this component - putting it in the hero sub-component
+            failed the build with "ReferenceError: shortAnswer is not defined"
+            on /wedding/faridabad. */}
+        {!shortAnswer && <FamilyFacts family="wedding" data={city} />}
 
         {/* Trust Strip */}
         <div className="bg-white border-b border-amber-100 py-3">

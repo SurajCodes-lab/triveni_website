@@ -229,7 +229,7 @@ export default function BusStandTaxiHubPage() {
                   Call Now - 7668570551
                 </a>
                 <a
-                  href="https://wa.me/917668570551"
+                  href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20need%20a%20taxi%20to%20or%20from%20a%20bus%20stand.%20Please%20share%20a%20quote."
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${GHOST_BTN} ${CTA_SIZE}`}
@@ -253,7 +253,7 @@ export default function BusStandTaxiHubPage() {
                 { icon: Bus, value: '13+', label: 'Bus Stands' },
                 { icon: Clock, value: '24/7', label: 'Availability' },
                 { icon: Shield, value: '100%', label: 'Safe Rides' },
-                { icon: Star, value: '4.8/5', label: 'Customer Rating' },
+                { icon: Star, value: '4.9/5', label: 'Customer Rating' },
               ].map((stat, i) => (
                 <div key={i} className="flex items-center gap-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#FACF2D]/40 bg-gradient-to-br from-amber-400/20 via-transparent to-transparent">
@@ -566,7 +566,7 @@ export default function BusStandTaxiHubPage() {
                 Call 7668570551
               </a>
               <a
-                href="https://wa.me/917668570551"
+                href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20need%20a%20taxi%20to%20or%20from%20a%20bus%20stand.%20Please%20share%20a%20quote."
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${GHOST_BTN} ${CTA_SIZE}`}

@@ -422,7 +422,7 @@ const FestivalTripClient = ({ festival }) => {
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
             {[
               { icon: Shield, title: 'Verified Drivers', desc: 'Background-checked, experienced drivers' },
-              { icon: Star, title: '4.8 Rating', desc: '2,800+ happy customers' },
+              { icon: Star, title: '4.9 Rating', desc: '354 Google reviews' },
               { icon: Clock, title: '24/7 Support', desc: 'Round-the-clock helpline' },
               { icon: Car, title: 'Clean AC Vehicles', desc: 'Well-maintained fleet' },
             ].map((item, i) => (

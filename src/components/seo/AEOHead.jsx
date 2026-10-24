@@ -17,7 +17,6 @@
  */
 
 import { BASE_URL, COMPANY_INFO, AGGREGATE_RATING } from '@/lib/seo/constants';
-import { getDeterministicReviewCount } from '@/lib/seo/review-helpers';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 function buildSpeakableSchema(url, title, updatedOn) {

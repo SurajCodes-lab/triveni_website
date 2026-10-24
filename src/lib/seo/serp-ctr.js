@@ -197,8 +197,44 @@ export const DISPLAY_BUDGET = 58;
  * the metadata factory because most pages assemble their own title and call this
  * function directly -- a guard applied only in the factory reached none of them.
  */
+/**
+ * Drop a trailing pipe-segment that the cut left half-finished.
+ *
+ * WHY (Week 54)
+ * -------------
+ * ORPHAN_TAIL removes a dangling stop word ("… by", "… and"), which is the
+ * common case. It cannot see the other one: a cut that lands INSIDE a
+ * meaningful segment leaves a fragment that reads as a mistake rather than as
+ * a shortened title.
+ *
+ *   "Luxury Char Dham Yatra Package 2026 | Fortuner, Premium SUV | VIP"
+ *     tightened to  "… 2026 | Fortuner, Premium"      <- "SUV" cut off
+ *   "Group Char Dham Yatra by Bus 2026 | 22-56 Seater | Temple Trusts"
+ *     tightened to  "… | 22-56 Seater | Temple"       <- "Trusts" cut off
+ *
+ * A half-named vehicle is worse in a search result than no mention of it, so
+ * the whole segment goes. Detected by comparing against the ORIGINAL segments:
+ * if the result's last segment is a strict prefix of the segment it came from,
+ * it was truncated rather than deliberately written that way.
+ *
+ * Guarded so it can never gut a title: at least one segment and 12 characters
+ * must survive, or the input is returned untouched - the same floor
+ * dropOrphanTail uses.
+ */
+function dropTruncatedSegment(result, original) {
+  const parts = String(result || '').split(/\s*\|\s*/).filter(Boolean);
+  if (parts.length < 2) return result;
+  const last = parts[parts.length - 1];
+  const originals = String(original || '').split(/\s*\|\s*/).map((p) => p.trim());
+  const wasCut = originals.some((o) => o.length > last.length && o.startsWith(last));
+  if (!wasCut) return result;
+  const kept = parts.slice(0, -1).join(' | ').trim();
+  return kept.length >= 12 ? kept : result;
+}
+
 export function tightenTitle(title, max = DISPLAY_BUDGET) {
-  return dropOrphanTail(tightenCore(deduplicateBrand(title), max));
+  const base = deduplicateBrand(title);
+  return dropTruncatedSegment(dropOrphanTail(tightenCore(base, max)), base);
 }
 
 function tightenCore(title, max) {

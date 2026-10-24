@@ -433,7 +433,7 @@ export default function PlacesToVisitClient({ data, allCities }) {
               { icon: Car, title: 'Clean AC Vehicles', desc: 'Well-maintained Sedans and SUVs with AC, first-aid kits, and GPS tracking for every trip.', gradient: 'from-green-500 to-teal-500' },
               { icon: Zap, title: 'Instant Booking', desc: 'Call or WhatsApp 7668570551. Get a quote in 2 minutes. No app download needed.', gradient: 'from-teal-500 to-cyan-500' },
               { icon: Clock, title: '24/7 Availability', desc: 'Early morning, late night, or weekends. We are available 365 days a year for your trips.', gradient: 'from-cyan-500 to-teal-500' },
-              { icon: Star, title: '4.8-Star Rating', desc: 'Rated 4.8/5 by 2,800+ happy travellers. Consistent quality on every trip.', gradient: 'from-emerald-500 to-teal-500' },
+              { icon: Star, title: '4.9-Star Rating', desc: '4.9/5 from 354 reviews on our Google Business Profile. Consistent quality on every trip.', gradient: 'from-emerald-500 to-teal-500' },
             ].map((feature, i) => (
               <div key={i} className="group bg-white border border-stone-200 rounded-2xl p-7 hover:shadow-2xl hover:shadow-teal-500/10 hover:border-teal-200 hover:-translate-y-1 transition-all duration-500">
                 <div className={`w-12 h-12 rounded-2xl bg-gradient-to-r ${feature.gradient} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>

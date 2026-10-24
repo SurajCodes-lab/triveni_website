@@ -480,7 +480,7 @@ export function generateBlogFAQs({ city, title, tags = [], category }) {
   // Always add generic travel booking FAQ
   faqs.push({
     question: `Why choose ${COMPANY_INFO.name} for travel?`,
-    answer: `${COMPANY_INFO.name} is rated 4.9★ by 10,000+ travellers. We offer AC vehicles, verified drivers, transparent pricing with no hidden charges, 24/7 availability, and GPS-tracked rides. Trusted by families, corporates, and tourists across 50+ cities in India.`
+    answer: `${COMPANY_INFO.name} holds a 4.9-star rating on its Google Business Profile, from 354 verified reviews. We offer AC vehicles, verified drivers, transparent pricing with no hidden charges, 24/7 availability, and GPS-tracked rides. Trusted by families, corporates, and tourists across 50+ cities in India.`
   });
 
   faqs.push({

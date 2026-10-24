@@ -8,6 +8,7 @@ import { FAQSection } from '@/components/seo/FAQSection';
 import { useState, useMemo } from 'react';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
+import { waHref } from '@/utilis/whatsapp';
 
 export default function DestinationCompareClient({ data, images }) {
   // Optional per-page photography. Shape:
@@ -510,7 +511,8 @@ export default function DestinationCompareClient({ data, images }) {
                     Call 7668570551
                   </a>
                   <a
-                    onClick={() => trackWhatsAppClick('destination_compare')} href="https://wa.me/917668570551"
+                    onClick={() => trackWhatsAppClick('destination_compare')}
+              href={waHref(`Hi Triveni Cabs, I would like a quote. I was comparing: ${data.title}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 bg-green-500 hover:bg-green-400 text-white font-black px-6 py-3.5 rounded-2xl hover:scale-105 hover:shadow-xl transition-all duration-300 text-sm"

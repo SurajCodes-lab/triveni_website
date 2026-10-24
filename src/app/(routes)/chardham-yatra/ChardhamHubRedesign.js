@@ -78,7 +78,7 @@ const comparisonData = [
 const trustFeatures = [
   { icon: Mountain, title: 'Experienced Hill Drivers', desc: '10+ years on Char Dham mountain roads. They know every blind turn, safe halt and weather window.' },
   { icon: ShieldCheck, title: 'Safety First', desc: 'GPS-tracked vehicles, verified drivers, first-aid and daytime-only driving as mandated on the circuit.' },
-  { icon: Star, title: '4.9★ Rated Service', desc: 'Trusted by 10,000+ pilgrims across the Garhwal Himalayas. Rated 4.9/5 for Char Dham travel.' },
+  { icon: Star, title: '4.9★ Rated Service', desc: 'Trusted by pilgrims across the Garhwal Himalayas, with a 4.9/5 rating on our Google Business Profile.' },
   { icon: IndianRupee, title: 'Transparent Pricing', desc: 'Fuel, tolls, state taxes and driver included. You see the full, all-inclusive cost upfront.' },
   { icon: Phone, title: '24/7 Trip Support', desc: 'A dedicated coordinator for your entire yatra. Call anytime, day or night, through the circuit.' },
   { icon: Flame, title: 'Oxygen-Equipped', desc: 'High-altitude support on request for Kedarnath (3,583 m) and Badrinath, plus free registration help.' },

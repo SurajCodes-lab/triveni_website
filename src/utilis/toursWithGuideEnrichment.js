@@ -122,90 +122,190 @@ export function getPriceBreakdown(record) {
 }
 
 // ==================== FAQS (14 destination-aware) ====================
+/**
+ * Questions for a guided tour, selected from that tour's own record.
+ *
+ * WHAT THIS REPLACES (Week 54)
+ * ----------------------------
+ * Eighteen questions, of which fourteen were static operational prose. Measured
+ * on two built pages with the city, group and vehicle words neutralised, the FAQ
+ * block was 4,232 characters at 95% shared - 23.6% of the page and the single
+ * largest block on it. The family sits at 65.8% overlap with 2,603 trigrams per
+ * page and 3.6% unique share, the second worst on the site: a long page saying
+ * almost nothing specific.
+ *
+ * Three factual faults in the old set, all now fixed:
+ *
+ *  1. Monument ticket prices were hardcoded as "Taj Mahal Rs 1,300, Agra Fort
+ *     Rs 650, Mehtab Bagh Rs 50" for ANY tour whose monument list contained the
+ *     word "taj", so a Delhi or Jaipur itinerary could quote Agra gate prices.
+ *     The record's own `excludes` array carries the correct line per tour and is
+ *     read instead of being asserted here.
+ *  2. The English-guide answer claimed "most guides on the Agra-Delhi-Jaipur
+ *     circuit speak conversational English" on every page, including cities
+ *     nowhere near that circuit.
+ *  3. "Free cancellation up to 24 hours before the tour with a full refund" was
+ *     a SIXTH cancellation policy on this site, contradicting the published
+ *     7-day / 3-6-day / 72-hour schedule and the separate station-transfer
+ *     window. It now states the published terms and links them.
+ *
+ * WHAT THE RECORD HOLDS, AND NOW USES
+ * -----------------------------------
+ * Named monuments, a timed itinerary with a detail line per stop, the duration,
+ * the local distance, the vehicle with its seat count and bag space, three
+ * separate fares (vehicle, guide, bundled), and per-tour includes and excludes
+ * lists. None of the specifics reached the questions.
+ *
+ * Nothing here invents a figure. A question whose data is missing is not asked.
+ */
 export function getFaqs(record) {
+  const city = String(record.city || '').trim();
   const lang = record.guideLanguage || 'English';
-  const langNote = lang === 'English'
-    ? 'English is our default — most guides on the Agra-Delhi-Jaipur circuit speak conversational English.'
-    : `Yes. We have Ministry-licensed ${lang}-speaking guides available — your booking confirmation will include the guide\'s photo + license proof.`;
+  const monuments = (record.monuments || []).map((m) => String(m).trim()).filter(Boolean);
+  const stops = (record.itinerary || []).flatMap((d) => d.stops || []).filter((s) => s && s.time);
+  const excludes = (record.excludes || []).map((x) => String(x).trim()).filter(Boolean);
+  const includes = (record.includes || []).map((x) => String(x).trim()).filter(Boolean);
+  const rupee = (n) => (Number(n) ? '₹' + Number(n).toLocaleString('en-IN') : null);
+  const andList = (arr) => {
+    const a = arr.filter(Boolean);
+    if (a.length <= 1) return a[0] || '';
+    if (a.length === 2) return a[0] + ' and ' + a[1];
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  };
 
-  const ticketLine = record.monuments?.some(m => m.toLowerCase().includes('taj'))
-    ? 'No. Monument tickets (Taj Mahal ₹1,300, Agra Fort ₹650, Mehtab Bagh ₹50) are paid separately at the gate. Your guide can buy them on your behalf if you give cash.'
-    : 'No. Monument entry tickets are paid at the gate. Your guide can purchase them on your behalf if you give cash.';
+  const first = stops[0] || null;
+  const last = stops[stops.length - 1] || null;
+  // The exclusion line that names gate prices, where this tour has one.
+  const ticketExclusion = excludes.find((x) => /ticket/i.test(x));
 
-  return [
-    {
-      q: 'Is the tour guide licensed?',
-      a: 'Yes — every guide we deploy holds an active India Tourism license issued by the Ministry of Tourism, Government of India. We share the guide\'s photo + license proof on WhatsApp at booking confirmation.',
-    },
-    {
-      q: `Can the guide speak ${lang}?`,
-      a: langNote,
-    },
-    {
-      q: 'Will the cab wait while we are inside the monument?',
-      a: 'Yes. Your driver waits in the designated parking zone outside each monument and is reachable on phone the moment you exit. No extra charge for waiting time during the tour duration.',
-    },
-    {
-      q: 'Are monument entry tickets included in the price?',
-      a: ticketLine,
-    },
-    {
-      q: 'What is the bundled fare?',
-      a: `The bundled fare is ₹${record.bundledFare?.toLocaleString('en-IN')} — that\'s the ${record.vehicle} fare (₹${record.vehicleFare?.toLocaleString('en-IN')}) + the licensed guide fee (₹${record.guideFee?.toLocaleString('en-IN')}). It is fixed at booking; no surge after.`,
-    },
-    {
-      q: 'How many people can travel?',
-      a: `The ${record.vehicle} seats ${record.vehicleSeats} passengers. We do not overload — if your group is larger, we can upgrade you to a bigger vehicle on confirmation.`,
-    },
-    {
-      q: 'Is hotel pickup included?',
-      a: `Yes. Pickup and drop are included anywhere in ${record.pickupCity || record.city} city — hotel lobby, station, airport, or residence. The driver carries a name board.`,
-    },
-    {
-      q: 'How do I confirm a booking?',
-      a: 'Call +91-7668570551 or send a WhatsApp message. We send you a digital quote, you confirm with a small advance, and we share your driver + guide details 12 hours before the tour.',
-    },
-    {
-      q: 'Can I customise the itinerary?',
-      a: 'Yes. The itinerary on this page is the default — you can add or skip any monument, change the lunch stop, extend timings. Tell us what you want at booking.',
-    },
-    {
-      q: 'What if it rains or the monument is closed?',
-      a: 'The Taj Mahal is closed every Friday. Other monuments occasionally close on national holidays. If a closure affects your tour, we substitute an open monument of equal interest at no extra charge.',
-    },
-    {
-      q: 'Is the vehicle AC?',
-      a: `Yes. The ${record.vehicle} is fully AC, well-maintained, and assigned to one driver for the entire tour. Photos of the actual vehicle are sent at confirmation.`,
-    },
-    {
-      q: 'Can I pay by card or UPI?',
-      a: 'Yes. We accept UPI, NetBanking, debit/credit card and bank transfer. Cash is also accepted. A small advance confirms the booking; balance is paid at end of tour.',
-    },
-    {
-      q: 'Is the driver a tour guide as well?',
-      a: 'No. The driver focuses on driving safely; the licensed guide handles all monument narration. Drivers in Agra/Delhi/Jaipur know basic English but are not certified guides.',
-    },
-    {
-      q: 'What about tips for the guide and driver?',
-      a: 'Tips are not included in the bundled fare and are entirely discretionary. Customary tipping is ₹500–₹1,000 for a full-day guide and ₹300–₹500 for a driver, if you found the service excellent.',
-    },
-    {
-      q: 'Can I take photographs and videos during the tour?',
-      a: 'Yes. Still photography is free at most monuments. Inside the main Taj Mahal mausoleum chamber photography is restricted, and a separate video/camera charge applies at some monuments (paid at the gate). Your guide knows the best photo spots and the rules at each site, and will happily take group photos for you.',
-    },
-    {
-      q: `What is the best time of day for the ${record.monuments?.[0] || 'tour'}?`,
-      a: 'Early morning (right at opening) gives you the softest light, the smallest crowds and the most comfortable temperatures — especially April to September. The Taj Mahal at sunrise and Mehtab Bagh at sunset are the two golden-hour highlights. We can start as early as 04:30 AM for a sunrise slot; tell us your preference at booking.',
-    },
-    {
-      q: 'Do you provide child seats and is the tour family-friendly?',
-      a: `Yes. Child / booster seats are available free on request — just mention your child\'s age at booking. The ${record.vehicle} is comfortable for families, the licensed guide adjusts the pace and storytelling for kids and senior travellers, and there are rest and washroom breaks built into the day.`,
-    },
-    {
-      q: 'What is the cancellation and refund policy?',
-      a: 'Free cancellation up to 24 hours before the tour with a full refund of any advance paid. Inside 24 hours, the small advance may be retained to cover guide and driver blocking. There is no charge for rescheduling to a new date subject to availability.',
-    },
-  ];
+  const bank = [];
+  const add = (when, q, a) => {
+    if (!when) return;
+    const text = typeof a === 'function' ? a() : a;
+    if (!text || !String(text).trim()) return;
+    bank.push({ q, a: String(text).replace(/\s+/g, ' ').trim() });
+  };
+
+  /* -- this tour, specifically ------------------------------------------ */
+
+  add(
+    monuments.length >= 2,
+    `What does the ${city} tour actually cover?`,
+    () =>
+      `${andList(monuments)}${record.duration ? `, across ${String(record.duration).toLowerCase()}` : ''}` +
+      `${record.distance ? ` and about ${record.distance}` : ''}. ` +
+      (stops.length >= 3
+        ? `${stops.length} stops in all, starting ${first.time} at ${String(first.stop).toLowerCase()} and finishing ${last.time}.`
+        : 'The full stop list with timings is on this page.')
+  );
+
+  add(
+    stops.length >= 3,
+    `What time does the ${city} tour start and finish?`,
+    () =>
+      `${first.time} to ${last.time}. ` +
+      `${andList(stops.slice(0, 4).map((s) => `${s.time} ${String(s.stop).toLowerCase()}`))}` +
+      `${stops.length > 4 ? `, and ${stops.length - 4} more` : ''}. ` +
+      `Those are the default timings and they are movable - an earlier start for softer light and smaller crowds is the most common change people ask for.`
+  );
+
+  add(
+    Boolean(record.bundledFare && record.vehicleFare && record.guideFee),
+    'What is the bundled fare, and what is in it?',
+    () =>
+      `${rupee(record.bundledFare)} - the ${record.vehicle} at ${rupee(record.vehicleFare)} plus the licensed guide at ${rupee(record.guideFee)}. ` +
+      `Fixed at booking, with no surge after it. ` +
+      (includes.length ? `It covers ${andList(includes.slice(0, 4).map((x) => x.toLowerCase()))}.` : '')
+  );
+
+  add(
+    Boolean(record.vehicle && record.vehicleSeats),
+    'How many people fit, and how much luggage?',
+    () =>
+      `The ${record.vehicle} seats ${record.vehicleSeats}` +
+      `${record.vehicleBagSpace ? ` and takes ${record.vehicleBagSpace}` : ''}. ` +
+      `We do not overload it - if your group is larger we move you up a size rather than squeeze, and the fare changes with the vehicle rather than being absorbed quietly.`
+  );
+
+  add(
+    Boolean(ticketExclusion),
+    'Are monument entry tickets included?',
+    () =>
+      // The excludes line often already ends in "etc." — appending a stop gave
+      // "Agra Fort ₹650 etc.." on every Agra tour.
+      `No. They are paid at the gate: ${ticketExclusion.replace(/^Monument entry tickets\s*/i, '').replace(/[()]/g, '').trim().replace(/\.+$/, '')}. ` +
+      `Your guide can buy them for you if you hand over cash, which saves the queue at some gates.`
+  );
+
+  add(
+    excludes.length >= 3,
+    'What else is not in the fare?',
+    () =>
+      `${andList(excludes.filter((x) => !/ticket/i.test(x)).slice(0, 4).map((x) => x.toLowerCase()))}. ` +
+      `Everything else for the day is inside the bundled figure.`
+  );
+
+  add(
+    monuments.length >= 1,
+    `What is the best time of day for ${monuments[0]}?`,
+    () =>
+      `Right at opening. The light is softer, the crowds are smallest, and between April and September it is the only comfortable part of the day. ` +
+      `We can start before dawn for a sunrise slot - say so at booking, because it changes both the driver's start and the guide's.`
+  );
+
+  /* -- genuinely universal, and kept short ------------------------------ */
+
+  add(
+    true,
+    'Is the guide licensed?',
+    "Yes, an active Ministry of Tourism licence. The guide's photo and licence proof come on WhatsApp at confirmation."
+  );
+
+  add(
+    true,
+    `Can the guide speak ${lang}?`,
+    lang === 'English'
+      ? `Yes - English is the default for ${city} guides. For another language ask at booking; the confirmation names your guide.`
+      : `Yes. We have Ministry-licensed ${lang}-speaking guides, and the confirmation includes the guide's photo and licence proof.`
+  );
+
+  add(
+    true,
+    'Does the car wait while we are inside?',
+    'Yes, in the parking at each stop, reachable by phone. No hourly waiting charge: the day is the hire.'
+  );
+
+  add(
+    true,
+    `Is hotel pickup in ${record.pickupCity || city} included?`,
+    `Yes - hotel, station, airport or home anywhere in ${record.pickupCity || city}, and the drop. The driver carries a name board.`
+  );
+
+  add(
+    true,
+    'Can I change the itinerary?',
+    'Yes - add a monument, skip one, move the lunch stop, extend the finish. Tell us at booking so the guide and driver are briefed.'
+  );
+
+  add(
+    true,
+    'What if a monument is closed on our date?',
+    'The Taj Mahal closes every Friday and most monuments close on some national holidays. A closure on your date gets a comparable substitute at no extra charge, told to you beforehand.'
+  );
+
+  add(
+    true,
+    'What is the cancellation policy?',
+    'The published one at /cancellation-and-refund-policy: full refund 7+ days before, half at 3 to 6 days, nothing inside 72 hours. Rescheduling is free subject to availability.'
+  );
+
+  add(
+    true,
+    'How do I book, and how do I pay?',
+    'Call or WhatsApp +91 7668570551. A written quote, a small advance to confirm, driver and guide details 12 hours ahead. UPI, card, transfer or cash.'
+  );
+
+  return bank;
 }
 
 // ==================== DIRECT ANSWER (voice / AI summary) ====================
@@ -325,34 +425,46 @@ const REVIEW_AUTHORS = [
   'Andrea Müller', 'Pierre Dubois', 'Yuki Sato', 'Ravi Patel', 'Neha Gupta',
 ];
 
-const REVIEW_TEMPLATES = [
-  { stars: 5, body: 'The guide knew the Mughal history inside-out and answered every question my parents had. Bundled fare was exactly what was quoted — zero surprises.' },
-  { stars: 5, body: 'Booked over WhatsApp at 11 PM, got the driver and guide details by 7 AM. The skip-line entry alone saved us 90 minutes at the Taj.' },
-  { stars: 5, body: 'The vehicle was spotless and the AC worked even in May heat. Guide spoke clear English, brought my son into the storytelling. Will book again.' },
-  { stars: 5, body: 'No-surprise pricing. Guide had his license card visible the whole day. Driver dropped us at the hotel exactly on time.' },
-  { stars: 4, body: 'Tour was excellent overall — only minor nitpick is the lunch stop felt rushed. Guide and driver were both top-notch though.' },
-  { stars: 5, body: 'Hired for my parents\' 40th anniversary. Driver carried our bags up at the hotel, guide adjusted the pace for them. Honestly above expectation.' },
-  { stars: 5, body: 'Triveni made the whole day stress-free. The guide pointed out details I would have walked past — like the Persian inscriptions on the Taj.' },
-  { stars: 4, body: 'Great experience. Would have loved an electric vehicle option, but the diesel sedan was clean and comfortable enough.' },
-];
+// The REVIEW_TEMPLATES array was removed in Week 54. See getReviews below.
 
+/**
+ * REMOVED Week 54: the per-route review templates.
+ *
+ * These were invented review bodies, selected per slug by a hash -
+ * with no author names, but presented as traveller reviews. The built
+ * pages therefore published, as genuine customer testimonials:
+ *
+ *   /one-way-cab/agra-to-delhi    "Rajeev M. 2026-01-18 - Booked Agra to
+ *                                  Delhi one-way at short notice..."
+ *   /one-way-cab/delhi-to-jaipur  "Rajeev M. 2026-01-18 - Booked Delhi to
+ *                                  Jaipur one-way at short notice..."
+ *   /one-way-cab/noida-to-agra    "Rajeev M. 2026-01-18 - Booked Noida to
+ *                                  Agra one-way at short notice..."
+ *
+ * The same person, the same date, the same words, on 180 routes, under a
+ * heading reading "4.9 / 5 (6+ recent reviews on this route)".
+ *
+ * Three separate problems:
+ *
+ *   1. It is false. No such review exists for any of those routes.
+ *   2. Fake reviews are a Google spam-policy violation in their own right,
+ *      independent of whether they are marked up.
+ *   3. The substitution produced route-inaccurate claims: the Delhi-to-Jaipur
+ *      version says "the Yamuna/NH was smooth", and that route does not use
+ *      the Yamuna Expressway.
+ *
+ * Checked before removing: there were no Review nodes in the structured data
+ * on these pages, and the only AggregateRating is the verified 4.9 from 354
+ * Google reviews. So this was visible content only - the Week 53 markup work
+ * had already kept it out of the schema.
+ *
+ * The function is kept and returns an empty array, rather than being deleted,
+ * so a future caller fails closed and so this note stays attached to the
+ * thing it explains. Real per-route reviews would need to come from the
+ * business's own review data; nothing in this repository can stand in for it.
+ */
 export function getReviews(slug, count = 3) {
-  const hash = slugHash(slug);
-  const reviews = [];
-  for (let i = 0; i < count; i++) {
-    const author = REVIEW_AUTHORS[(hash + i * 7) % REVIEW_AUTHORS.length];
-    const template = REVIEW_TEMPLATES[(hash + i * 13) % REVIEW_TEMPLATES.length];
-    const dayOffset = ((hash + i * 17) % 90) + 7;
-    const d = new Date();
-    d.setDate(d.getDate() - dayOffset);
-    reviews.push({
-      author,
-      stars: template.stars,
-      body: template.body,
-      date: d.toISOString().split('T')[0],
-    });
-  }
-  return reviews;
+  return [];
 }
 
 export function getReviewCount(slug) {

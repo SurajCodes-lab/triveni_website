@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getTravelByCarRoute, getAllTravelByCarSlugs, getRelatedTravelByCarRoutes, cityNameToGeoSlug } from '@/utilis/travelByCarData';
+import { getTravelByCarRoute, getAllTravelByCarSlugs, getRelatedTravelByCarRoutes, cityNameToGeoSlug, canonicalTravelByCarSlug } from '@/utilis/travelByCarData';
 import TravelByCarClient from '@/components/travel-by-car/TravelByCarClient';
 import { servedHref } from '@/lib/seo/route-exists';
 import AEOHead from '@/components/seo/AEOHead';
@@ -9,7 +9,7 @@ import {
   getSpeakableSchema, getArticleSchema, getHowToSchema,
   getComparisonSchema, getCityPlaceSchema,
 } from '@/lib/seo/speakable-helpers';
-import { buildTravelByCarMeta } from '@/lib/seo/serp-ctr';
+import { buildTravelByCarMeta, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -65,7 +65,10 @@ export async function generateMetadata({ params }) {
     creator: 'Triveni Cabs™',
     publisher: 'Triveni Cabs™',
     metadataBase: new URL('https://www.trivenicabs.in'),
-    alternates: { canonical: `/travel-by-car/${slug}` },
+    // canonicalTravelByCarSlug, not slug. Two Jim Corbett guides exist under
+    // two slugs for one corridor — see travelByCarData.js — and the newer one
+    // points here at the established page rather than competing with it.
+    alternates: { canonical: `/travel-by-car/${canonicalTravelByCarSlug(slug)}` },
     openGraph: {
       title: ogTitle,
       description,
@@ -96,7 +99,21 @@ export default async function TravelByCarPage({ params }) {
     notFound();
   }
 
-  const relatedRoutes = getRelatedTravelByCarRoutes(slug);
+  // Only the five fields the related-guide cards actually render.
+  //
+  // getRelatedTravelByCarRoutes returns whole records, and this is a prop to a
+  // client component, so each one was serialised into the page in full — its
+  // stage table, its eight to ten questions and answers, its fare set. Measured
+  // on a built page: 46 escaped question blocks and 15 roadQuality entries
+  // belonging to four OTHER corridors, none of it rendered. The cards show an
+  // origin, a destination, a distance, a drive time and a link.
+  const relatedRoutes = getRelatedTravelByCarRoutes(slug).map((r) => ({
+    slug: r.slug,
+    origin: r.origin,
+    destination: r.destination,
+    totalDistance: r.totalDistance,
+    drivingTime: r.drivingTime,
+  }));
 
   const pageUrl = `https://www.trivenicabs.in/travel-by-car/${slug}`;
   const ogImage = getOgImageForSlug(slug);
@@ -186,7 +203,7 @@ export default async function TravelByCarPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `travel-by-car/${slug}`,
     headline: `${route.origin} to ${route.destination} by Car — ${route.totalDistance} km Road Trip Guide`,
-    description: `Complete ${route.origin} to ${route.destination} driving guide: ${route.totalDistance} km, ${route.drivingTime}, segment-by-segment road map, fuel and food stops, seasonal road conditions, and cab fares from ${route.cabFares.sedan}.`,
+    description: tightenDescription(`Complete ${route.origin} to ${route.destination} driving guide: ${route.totalDistance} km, ${route.drivingTime}, segment-by-segment road map, fuel and food stops, seasonal road conditions, and cab fares from ${route.cabFares.sedan}.`),
     image: ogImage,
     speakableSelectors: ['.speakable-headline', '.speakable-lead'],
   });

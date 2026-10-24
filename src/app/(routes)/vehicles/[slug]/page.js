@@ -87,7 +87,7 @@ export async function generateMetadata({ params }) {
   const seo = seoMapping[slug];
   if (seo) {
     return {
-      title: seo.title,
+      title: tightenTitle(seo.title),
       description: seo.description,
       alternates: { canonical: `https://www.trivenicabs.in/vehicles/${slug}` },
       openGraph: {

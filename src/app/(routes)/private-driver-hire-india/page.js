@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar, Heart } from '@/components/ui/icons';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
@@ -246,7 +245,7 @@ export default function PrivateDriverHirePage() {
                   <p className="text-sm text-stone-500 mb-4">{p.best}</p>
                   <div className="text-3xl font-black text-amber-400 mb-1">{p.perDay}</div>
                   <div className="text-sm text-stone-500 mb-6">{p.perKm}</div>
-                  <a href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className={`block text-center font-bold py-3.5 rounded-xl transition-all ${
+                  <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20to%20hire%20a%20private%20driver." target="_blank" rel="noopener noreferrer" className={`block text-center font-bold py-3.5 rounded-xl transition-all ${
                     i === 1
                       ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40'
                       : 'bg-white/10 text-white hover:bg-amber-500/20 border border-white/10 hover:border-amber-500/30'

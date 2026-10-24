@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { getPackage, getAllPackageSlugs, getRelatedPackages } from '@/utilis/packageData';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import HotelCabPackageClient from '@/components/packages/HotelCabPackageClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';

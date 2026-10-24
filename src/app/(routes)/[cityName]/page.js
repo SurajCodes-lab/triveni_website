@@ -26,7 +26,7 @@ import AdventureActivities from '@/components/content/AdventureActivities';
 import { getRoadParagraph } from "@/utilis/roadParagraphs";
 import CityLocalInfoSection from "@/components/cities/CityLocalInfoSection";
 import AEOHead from '@/components/seo/AEOHead';
-import { getRatingAndReviews, getDeterministicReviewCount } from '@/lib/seo/review-helpers';
+import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getComparisonSchema, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import CorridorLinks from '@/components/seo/CorridorLinks';
@@ -57,6 +57,7 @@ import CityQuickAnswer from '@/components/content/CityQuickAnswer';
 import CityPickupPoints from '@/components/seo/CityPickupPoints';
 import WeekGuidesForCity from '@/components/seo/WeekGuidesForCity';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { tightenDescription } from '@/lib/seo/serp-ctr';
 
 const allCityRoutes = {
   ...cityRoutesData,
@@ -429,7 +430,7 @@ export default function CityNamePage({ params }) {
     const routeArticleSchema = getArticleSchema({
       slug: cityName,
       headline: `${formattedCityName} to ${formattedDestination} Taxi (2026) — Fare, Distance, Duration & Booking`,
-      description: `Complete guide to booking a ${formattedCityName} to ${formattedDestination} cab: fares from ₹${groupDigits(startingPrice)}, ${estimatedDistance} distance, ${estimatedTime} journey time, AC sedan/SUV/tempo options and one-way vs round-trip pricing.`,
+      description: tightenDescription(`Complete guide to booking a ${formattedCityName} to ${formattedDestination} cab: fares from ₹${groupDigits(startingPrice)}, ${estimatedDistance} distance, ${estimatedTime} journey time, AC sedan/SUV/tempo options and one-way vs round-trip pricing.`),
       image: '/images/triveni-cabs-og.jpg',
       authorName: 'editorial',
       speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
@@ -1062,6 +1063,12 @@ export default function CityNamePage({ params }) {
           cityRoutes={cityRoutesData[formattedCityName] || defaultRoutes[formattedCityName] || []}
           builtCorridorSlugs={knownRoutes.filter((p) => p.startsWith(`/${cityName}-to-`)).map((p) => p.slice(1))}
           bestTimeInfo={bestTimeToVisitData[formattedCityName] || null}
+          afterHero={
+            <CityQuickAnswer
+              city={formattedCityName}
+              routes={cityRoutesData[formattedCityName] || defaultRoutes[formattedCityName] || []}
+            />
+          }
         />
 
         {/* Week 48: the guides written for this city's searches (weekend
@@ -1070,9 +1077,10 @@ export default function CityNamePage({ params }) {
             city with no guide. */}
         {/* Week 51: a direct answer at the top of the city hub, built from this
             city's own route records — the answer shape the corridor and distance
-            families already had. */}
+            families already had. Week 54: it now renders through the
+            `afterHero` slot above, because here it sat behind the whole hero
+            and services block — 64.8% of the visible text on /bikaner. */}
         <AdventureActivities path={`/${cityName}`} />
-        <CityQuickAnswer city={formattedCityName} routes={cityRoutesData[formattedCityName] || defaultRoutes[formattedCityName] || []} />
         {/* Week 49: the fact table the city pages lacked, from the city's own route records and the rate card. */}
         <CityFaresTable city={formattedCityName} citySlug={cityName} routes={cityRoutesData[formattedCityName] || defaultRoutes[formattedCityName] || []} />
         <CityPickupPoints city={formattedCityName} citySlug={cityName} />

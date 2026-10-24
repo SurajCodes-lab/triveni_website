@@ -4,6 +4,8 @@
 import { PER_KM } from './pricing';
 import { travelByCarReverse } from './travelByCarReverse';
 import { travelByCarWave2 } from './travelByCarWave2';
+import { travelByCarFaqs } from './travelByCarFaqs';
+import { travelByCarWave3 } from './travelByCarWave3';
 
 function calcFares(distanceKm) {
   const billableKm = Math.max(distanceKm, 300);
@@ -41,30 +43,149 @@ function generateFaqs(origin, dest, distKm, drivingTime, bestCarType, sedanFare)
   ];
 }
 
+/**
+ * Append derived questions to a hand-written set, skipping any that ask what
+ * the hand-written ones already ask.
+ *
+ * Similarity is measured on the content words of the question, because that is
+ * where the collision actually is: "Where should I break the Manali to Delhi
+ * journey?" and "Where can we break the Manali to Delhi journey?" are the same
+ * question, and a page that asks both looks careless in a way that no overlap
+ * metric would flag.
+ */
+const STOP_WORDS = new Set([
+  'a', 'an', 'the', 'is', 'are', 'do', 'does', 'did', 'to', 'from', 'on', 'in', 'at', 'of',
+  'for', 'and', 'or', 'i', 'we', 'you', 'my', 'our', 'can', 'should', 'would', 'will',
+  'what', 'where', 'when', 'how', 'which', 'why', 'it', 'this', 'that', 'be', 'by',
+  'much', 'many', 'long', 'there', 'any', 'get', 'got',
+]);
+
+function questionTokens(q, ignore) {
+  return new Set(
+    String(q || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w && w.length > 2 && !STOP_WORDS.has(w) && !ignore.has(w))
+  );
+}
+
+function tooSimilar(q, existing, ignore) {
+  const t = questionTokens(q, ignore);
+  if (!t.size) return true;
+  for (const e of existing) {
+    const o = questionTokens(e, ignore);
+    if (!o.size) continue;
+    let shared = 0;
+    for (const w of t) if (o.has(w)) shared++;
+    // Half the content words in common means the same question in other words.
+    if (shared / Math.min(t.size, o.size) >= 0.5) return true;
+  }
+  return false;
+}
+
+/**
+ * @param {{question:string,answer:string}[]} own       hand-written, kept and led with
+ * @param {{question:string,answer:string}[]} derived   candidates to append
+ * @param {string[]} places   origin and destination — excluded from the comparison
+ *
+ * The place names have to be excluded or the test rejects everything: every
+ * question on the page names both cities by construction, so "Is the Manali to
+ * Delhi drive scenic?" and "Is the drive from Manali to Delhi easier than Delhi
+ * to Manali?" share three content words out of four and read as duplicates when
+ * they are nothing of the kind. Measured: with the names left in, all 8 derived
+ * questions were rejected on all 42 pages.
+ */
+function mergeFaqs(own, derived, places = [], cap = 10) {
+  const ignore = new Set(
+    places
+      .flatMap((p) => String(p || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/))
+      .filter(Boolean)
+  );
+  const out = [...own];
+  const asked = own.map((f) => f.question);
+  for (const f of derived) {
+    if (out.length >= cap) break;
+    if (tooSimilar(f.question, asked, ignore)) continue;
+    out.push(f);
+    asked.push(f.question);
+  }
+  return out;
+}
+
 function createTravelRoute({
   slug, origin, destination, totalDistance, drivingTime,
   roadMap, drivingTips, petrolStops, foodStops,
   seasonalWarnings, bestCarType, faqs: customFaqs,
-  relatedRoutes
+  relatedRoutes,
+  // Week 54 — what a wave-3 corridor carries in place of a stage table. The 87
+  // hand-written guides leave these empty and supply roadMap instead; the
+  // generated ones are the other way round. Both are valid shapes for this
+  // record and the renderer picks the block it has data for.
+  highway, roadCondition, bestTime, localTip, description,
+  routeNotes, routeLine, namedStops, canonicalSlug,
 }) {
   const fares = calcFares(totalDistance);
-  const defaultFaqs = generateFaqs(origin, destination, totalDistance, drivingTime, bestCarType, fares.cabFares.sedan);
-  return {
+  const record = {
     slug,
     origin,
     destination,
     totalDistance,
     drivingTime,
-    roadMap,
-    drivingTips,
-    petrolStops,
-    foodStops,
-    seasonalWarnings,
-    bestCarType,
+    // Normalised so neither the renderer nor the FAQ generator has to guard
+    // against undefined-vs-empty on every read.
+    roadMap: Array.isArray(roadMap) ? roadMap : [],
+    drivingTips: Array.isArray(drivingTips) ? drivingTips : [],
+    // Number(null) is 0 and Number('') is 0, both finite — so a record that
+    // deliberately has no fuel-station count came through as a count of zero,
+    // and a page then told the reader "with only 0 fuel stations on the route".
+    // Absence has to be tested before coercion.
+    petrolStops:
+      petrolStops === null || petrolStops === undefined || petrolStops === '' || !Number.isFinite(Number(petrolStops))
+        ? null
+        : Number(petrolStops),
+    foodStops: Array.isArray(foodStops) ? foodStops : [],
+    seasonalWarnings: seasonalWarnings || null,
+    bestCarType: bestCarType || '',
+    highway: highway || '',
+    roadCondition: roadCondition || '',
+    bestTime: bestTime || '',
+    localTip: localTip || '',
+    description: description || '',
+    routeNotes: Array.isArray(routeNotes) ? routeNotes : [],
+    routeLine: Array.isArray(routeLine) ? routeLine : [],
+    namedStops: Array.isArray(namedStops) ? namedStops : [],
+    // Set only on a second slug for a journey that already has a guide.
+    canonicalSlug: canonicalSlug || null,
     ...fares,
     relatedRoutes: relatedRoutes || [],
-    faqs: customFaqs || defaultFaqs,
   };
+
+  // Week 54: questions derived from this corridor's own record, replacing the
+  // twelve name-swapped ones generateFaqs() produced. Those twelve were 32% of
+  // the page's distinctive text and 82.7% of it was shared with the same block
+  // on an unrelated route — the largest single source of a 67.7% page-level
+  // overlap between corridors that have nothing to do with each other.
+  //
+  // travelByCarFaqs returns [] when a record is too thin to ask anything real
+  // of, and generateFaqs stands in for that case: a page with no questions at
+  // all is worse than a page with generic ones, and 45 records were written
+  // before the richer fields existed.
+  const derived = travelByCarFaqs(record);
+  const fallback = generateFaqs(origin, destination, totalDistance, drivingTime, bestCarType, fares.cabFares.sedan);
+
+  if (customFaqs?.length) {
+    // The 42 reverse guides were given six hand-derived questions last quarter.
+    // Those stay, and lead — they answer the one thing a reverse page uniquely
+    // can, which is how the journey differs from the direction people have
+    // already read about. The derived questions are appended where they do not
+    // cover ground the six already cover, which takes those pages from six
+    // questions to nine or ten without repeating any of them.
+    record.faqs = mergeFaqs(customFaqs, derived, [origin, destination]);
+  } else {
+    record.faqs = derived.length >= 5 ? derived : fallback;
+  }
+  return record;
 }
 
 const travelByCarRoutesBase = {
@@ -1148,6 +1269,11 @@ export const travelByCarRoutes = {
   ...travelByCarRoutesBase,
   ...travelByCarWave2(createTravelRoute),
   ...travelByCarReverse(createTravelRoute),
+  // Week 54 wave 3 — the 178 bookable corridors that had no driving guide,
+  // generated by scripts/week54-gen-travel-corridors.mjs. These carry no
+  // stage-by-stage roadMap because none exists for them and it cannot be
+  // derived from a total distance; see the header of travelByCarWave3.js.
+  ...travelByCarWave3(createTravelRoute),
 };
 
 // ═══════════════════════════════════════════
@@ -1167,6 +1293,51 @@ export function cityNameToGeoSlug(name) {
     .replace(/\s+/g, '-');
 }
 
+/**
+ * The slug a guide should declare as canonical — itself, unless it is a second
+ * slug for a journey that already has a guide.
+ *
+ * WHY (Week 54)
+ * -------------
+ * The wave-3 generator skipped a corridor whose SLUG already had a guide. It did
+ * not check whether the JOURNEY already had one under a different slug, and the
+ * build manifest serves more than one slug for some corridors. Four duplicates
+ * were published before this was caught:
+ *
+ *   delhi-to-jim-corbett  = delhi-to-corbett   (260 km, Jim Corbett National Park)
+ *   jim-corbett-to-delhi  = corbett-to-delhi
+ *   delhi-to-kaza         = delhi-to-spiti     (destination "Kaza (Spiti Valley)")
+ *   delhi-to-srinagar     = delhi-to-kashmir   (destination "Srinagar (Kashmir)")
+ *
+ * Same journey, same distance, same generated title. Two URLs competing for one
+ * query, and the newer one thinner because it has no stage table.
+ *
+ * The generator compares origin and destination now, so it cannot recur. These
+ * four are already live, and the fix for a published duplicate is a canonical
+ * rather than a deletion: withdrawing the URL would 404 a live address, which is
+ * worse than a page that renders and declines to claim it is the canonical
+ * answer. The mapping is read off the records, so it cannot drift from what the
+ * generator decided.
+ *
+ * Checked and deliberately NOT treated as duplicates:
+ *   delhi-to-spiti (680 km, to Kaza) vs delhi-to-spiti-valley (730 km, to the
+ *     valley) — different destinations and a 50 km difference. That gap is a
+ *     data question worth settling; it is not one page.
+ *   amritsar-to-wagah-border (30 km) vs golden-temple-to-wagah-border (31 km) —
+ *     the Golden Temple is a specific point in Amritsar, both are real searches,
+ *     and one kilometre apart is consistent rather than contradictory.
+ */
+export function canonicalTravelByCarSlug(slug) {
+  return travelByCarRoutes[slug]?.canonicalSlug || slug;
+}
+
+/** Every guide whose canonical is a different page. */
+export function getTravelByCarDuplicates() {
+  return Object.entries(travelByCarRoutes)
+    .filter(([, r]) => r?.canonicalSlug)
+    .map(([slug, r]) => ({ slug, canonical: r.canonicalSlug }));
+}
+
 export function getTravelByCarRoute(slug) {
   return travelByCarRoutes[slug] || null;
 }
@@ -1178,8 +1349,57 @@ export function getAllTravelByCarSlugs() {
 export function getRelatedTravelByCarRoutes(slug) {
   const route = travelByCarRoutes[slug];
   if (!route) return [];
-  return route.relatedRoutes
+
+  const resolved = route.relatedRoutes
     .map(rs => travelByCarRoutes[rs])
     .filter(Boolean)
     .slice(0, 4);
+  if (resolved.length) return resolved;
+
+  // Week 54: the 178 generated corridors have no hand-picked relatedRoutes, and
+  // an empty list meant 178 new pages with no outbound link to a sibling and no
+  // inbound link from one — reachable only from the hub. The hub alone is a
+  // thin way to be discovered.
+  //
+  // So where no list was written, siblings are found by shared endpoint. The
+  // reverse direction first, because it is the single most useful link on a
+  // corridor page; then guides that share this route's origin or destination.
+  // All of them are real pages, looked up in this same record set rather than
+  // assembled from a naming convention.
+  const [from, to] = slug.split('-to-');
+  const reverse = `${to}-to-${from}`;
+
+  // Tiered by how useful the link is, then ordered inside each tier by a hash
+  // of the pair.
+  //
+  // The hash is not decoration. Taking the first four matches in object order
+  // meant the Delhi-origin guides — which are declared first — filled every
+  // slot on every page, so they collected hundreds of inbound links while 67
+  // corridors received none at all. Ordering by hash spreads the inbound links
+  // across the family, and because it is a hash rather than a shuffle the
+  // choice is stable across builds.
+  const tierOf = (other) => {
+    if (other === reverse) return 0;
+    const [of_, ot] = other.split('-to-');
+    if (ot === to) return 1; // same destination: closest intent
+    if (of_ === from) return 2; // same origin
+    if (of_ === to || ot === from) return 3; // connects at one end
+    return 99;
+  };
+
+  const pairHash = (other) => {
+    let h = 2166136261;
+    const str = `${slug}|${other}`;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h;
+  };
+
+  return Object.keys(travelByCarRoutes)
+    .filter((other) => other !== slug && tierOf(other) < 99)
+    .sort((x, y) => tierOf(x) - tierOf(y) || pairHash(x) - pairHash(y))
+    .slice(0, 4)
+    .map((s) => travelByCarRoutes[s]);
 }

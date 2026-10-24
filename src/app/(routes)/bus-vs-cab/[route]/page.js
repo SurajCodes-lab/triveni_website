@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getBusVsCabRoute, getAllBusVsCabSlugs, getRelatedBusVsCabRoutes } from '@/utilis/busVsCabData';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import BusVsCabClient from '@/components/bus-vs-cab/BusVsCabClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';

@@ -230,15 +230,34 @@ export default function QuickEnquiryForm({ fromCity = '', toCity = '', pageType 
         </div>
       )}
 
-      {/* Heading */}
+      {/* Week 54: this title was an <h3> and is now a <p>.
+          
+          It is a widget label, not a section of the document, and as a heading
+          it was wrong in two different ways depending on where the form sat:
+
+            /agra-to-delhi        h1 -> h3 "Get Instant Quote" -> h2
+                                  a skipped level, 905 pages' worth
+            /one-way-cab/...      h2 "Get a Quick Quote in 2 Min" -> h3 "Get
+                                  Instant Quote"
+                                  correctly nested, but saying the same thing
+                                  as the h2 immediately above it
+
+          So promoting it to <h2> would have fixed the first case and broken
+          the second. Taking it out of the outline fixes both: the pages that
+          wrap the form in their own heading keep that heading, and the pages
+          that do not no longer skip a level.
+
+          The form keeps an accessible name through aria-label below, so it is
+          still a reachable `form` landmark for a screen reader - which an
+          <h3> inside a <div> was not giving it anyway. */}
       <div className="flex items-center gap-2 mb-4">
         <div className="w-8 h-8 rounded-lg bg-[#FACF2D]/20 flex items-center justify-center">
           <Phone className="w-4 h-4 text-[#FACF2D]" />
         </div>
-        <h3 className="text-lg font-bold text-white">Get Instant Quote</h3>
+        <p className="text-lg font-bold text-white">Get Instant Quote</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-3" noValidate aria-label="Get an instant quote">
         {/* Phase 1: Name + Phone (always visible) */}
         <div className="relative">
           <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />

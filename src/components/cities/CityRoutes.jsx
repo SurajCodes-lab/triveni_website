@@ -17,6 +17,7 @@ import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { canonicalClientHref } from '@/lib/seo/client-route-exists';
 import { groupDigits } from '@/utilis/pricing';
+import { waHref } from '@/utilis/whatsapp';
 
 // Helper function to create route slug
 function createRouteSlug(cityName, destination) {
@@ -330,7 +331,8 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
               Call {phoneNumber}
             </a>
             <a
-              onClick={() => trackWhatsAppClick('city_routes')} href={`https://wa.me/${phoneNumber}`}
+              onClick={() => trackWhatsAppClick('city_routes')}
+              href={waHref(`Hi Triveni Cabs, I would like a quote for a cab in ${cityName}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 border border-white/20"

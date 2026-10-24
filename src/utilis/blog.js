@@ -1061,7 +1061,7 @@ export const travelBlogPosts = [
           <h3>Skip the Planning - Book Ready-Made Tour</h3>
           <p>Our <a href="/same-day-agra-tour-from-delhi" class="font-bold text-blue-600">Same Day Agra Tour</a> includes hotel pickup, AC car, driver, and flexible timing.</p>
           <a href="/same-day-agra-tour-from-delhi" class="cta-button">Book Same Day Agra Tour - ₹3,500 →</a>
-          <p class="text-sm">⭐ 4.8 Rating | 2000+ Happy Customers</p>
+          <p class="text-sm">⭐ 4.9 Rating | 2000+ Happy Customers</p>
         </div>
       </div>
 
@@ -1401,7 +1401,7 @@ export const travelBlogPosts = [
 
         <div class="benefit-box">
           <h4>⭐ 2000+ Happy Customers</h4>
-          <p>4.8-star rating. Read our reviews and see why tourists love our tours!</p>
+          <p>4.9-star rating. Read our reviews and see why tourists love our tours!</p>
         </div>
 
         <div class="benefit-box">
@@ -1460,7 +1460,7 @@ export const travelBlogPosts = [
 
         <div class="faq-item">
           <h4>Q: Can I customize the itinerary?</h4>
-          <p>A: Yes! Our tours are flexible. Want to skip Agra Fort? Want to add Fatehpur Sikri? Just let us know when booking. <a href="https://wa.me/917668570551" class="text-blue-600 hover:underline" target="_blank">WhatsApp us</a> to discuss.</p>
+          <p>A: Yes! Our tours are flexible. Want to skip Agra Fort? Want to add Fatehpur Sikri? Just let us know when booking. <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20a%20quote%20for%20a%20trip." class="text-blue-600 hover:underline" target="_blank">WhatsApp us</a> to discuss.</p>
         </div>
 
         <div class="faq-item">
@@ -1538,7 +1538,7 @@ export const travelBlogPosts = [
       <h2>Contact Us</h2>
       <p>Have questions? Need help planning your trip?</p>
       <ul>
-        <li><strong>WhatsApp:</strong> <a href="https://wa.me/917668570551" target="_blank" rel="noopener" class="text-blue-600 hover:underline">+91 76685 70551</a></li>
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20a%20quote%20for%20a%20trip." target="_blank" rel="noopener" class="text-blue-600 hover:underline">+91 76685 70551</a></li>
         <li><strong>Call:</strong> +91 76685 70551</li>
         <li><strong>Email:</strong> cabstriveni@gmail.com</li>
       </ul>
@@ -1546,7 +1546,7 @@ export const travelBlogPosts = [
 
       <div class="social-proof">
         <p class="text-center text-lg font-bold">Join 2000+ Happy Travelers!</p>
-        <p class="text-center">⭐⭐⭐⭐⭐ 4.8/5 Rating</p>
+        <p class="text-center">⭐⭐⭐⭐⭐ 4.9/5 Rating</p>
         <p class="text-center">"Best Taj Mahal tour! Driver was punctual, car was clean, and the guide was amazing. Highly recommend!" - Sarah, USA</p>
       </div>
     `,

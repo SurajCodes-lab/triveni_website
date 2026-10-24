@@ -15,6 +15,7 @@ import { trackWhatsAppClick } from '@/utilis/analytics';
 // Rich UI + ranking-lift components — wired May 23 2026
 import InfographicPanel from '@/components/seo/InfographicPanel';
 import PriceCalculator from '@/components/seo/PriceCalculator';
+import { tempoCalculatorVehicles } from '@/utilis/tempoFleetRates';
 import OutboundCitations from '@/components/seo/OutboundCitations';
 import ExpertQuote from '@/components/seo/ExpertQuote';
 import LongTailFAQ from '@/components/seo/LongTailFAQ';
@@ -1040,12 +1041,10 @@ function TempoCityRichBlock({ cityData }) {
               distanceKm={250}
               mode="one-way"
               oneWayEqualsRoundTrip
-              vehicles={[
-                { key: 'tempo12', label: '12-Seater', ratePerKm: 20 },
-                { key: 'tempo17', label: '17-Seater', ratePerKm: 24 },
-                { key: 'tempo20', label: '20-Seater', ratePerKm: 26 },
-                { key: 'tempo26', label: '26-Seater', ratePerKm: 28 },
-              ]}
+              // Read from the published fleet table — see tempoFleetRates.js.
+              // Typed here, three of these four contradicted the fare chart on
+              // the same page.
+              vehicles={tempoCalculatorVehicles()}
               tone="amber"
               originName={city}
               destinationName=""

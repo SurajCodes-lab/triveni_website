@@ -15,6 +15,7 @@ import StickyPriceBar from '@/components/shared/StickyPriceBar';
 import InclusionBadges from '@/components/shared/InclusionBadges';
 import SocialProofStrip from '@/components/shared/SocialProofStrip';
 import SectionDivider from '@/components/shared/SectionDivider';
+import { waHref } from '@/utilis/whatsapp';
 
 // ─── Ultra-Premium v2 vocabulary ────────────────────────────────────────────
 const FOIL =
@@ -121,7 +122,7 @@ export default function BusStandClient({ stand, slug, allStands, faqs }) {
                   <span>Call Now - 7668570551</span>
                 </a>
                 <a
-                  href="https://wa.me/917668570551"
+                  href={waHref(`Hi Triveni Cabs, I need a taxi at ${stand?.name || 'the bus stand'}. Please share a quote.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick('bus_stand')}
@@ -663,7 +664,7 @@ export default function BusStandClient({ stand, slug, allStands, faqs }) {
               Call 7668570551
             </a>
             <a
-              href="https://wa.me/917668570551"
+              href={waHref(`Hi Triveni Cabs, I need a taxi at ${stand?.name || 'the bus stand'}. Please share a quote.`)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick('bus_stand')}

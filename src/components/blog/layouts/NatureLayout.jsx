@@ -125,10 +125,12 @@ export default function NatureLayout({ post, relatedLinks }) {
           <main className="lg:col-span-8">
             {/* Nature Tips Box */}
             <div className="bg-slate-50 rounded-xl p-6 mb-8 border border-slate-200">
-              <h3 className="font-display-serif font-bold text-slate-900 mb-3 flex items-center gap-2">
+              {/* Week 54: a callout label, not a document section. As an <h3>
+                  directly after the <h1> it skipped a heading level. */}
+              <p className="font-display-serif font-bold text-slate-900 mb-3 flex items-center gap-2">
                 <TreePine className="w-5 h-5 text-amber-600" />
                 Travel Tips for This Destination
-              </h3>
+              </p>
               <ul className="grid md:grid-cols-2 gap-2 text-slate-700 text-sm">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" /> Carry warm clothes even in summer

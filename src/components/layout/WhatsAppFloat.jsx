@@ -3,8 +3,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { MessageCircle } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackHover } from '@/utilis/analytics';
+import { openWhatsApp, enquiryMessage } from '@/utilis/whatsapp';
+import { usePathname } from 'next/navigation';
 
 const WhatsAppFloat = ({ phoneNumber = "1234567890" }) => {
+  const pathname = usePathname();
   const [isFocused, setIsFocused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -16,7 +19,7 @@ const WhatsAppFloat = ({ phoneNumber = "1234567890" }) => {
 
   const handleClick = useCallback(() => {
     trackWhatsAppClick('floating_button', '', 'floating_whatsapp_widget');
-    window.open(`https://wa.me/${phoneNumber}`, '_blank', 'noopener,noreferrer');
+    openWhatsApp(enquiryMessage(pathname));
   }, [phoneNumber]);
 
   const handleHoverStart = useCallback(() => {

@@ -2,7 +2,7 @@ import { getWeekendGetaway, resolveWeekendLinks, otherWeekendCities } from '@/ut
 import WeekendGetawaysClient from '@/components/weekend/WeekendGetawaysClient';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveWeekendAnswer } from '@/utilis/directAnswers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53, wave 2. One of seven weekend lists for cities that had a local-taxi
 // page but neither a weekend list nor a day-trip list.
@@ -24,7 +24,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('6 Weekend Getaways from Ranthambore by Car 2026 | Triveni Cabs'),
-  description: '6 weekend trips from Ranthambore by car, 110 to 290 km. Bundi (110 km), Kota (150 km) and Jaipur (160 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.',
+  description: tightenDescription('6 weekend trips from Ranthambore by car, 110 to 290 km. Bundi (110 km), Kota (150 km) and Jaipur (160 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.'),
   keywords: 'weekend getaways from ranthambore, weekend trips from ranthambore by car, ranthambore weekend destinations, short trips from ranthambore, road trips from ranthambore, places to stay near ranthambore',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

@@ -7,6 +7,7 @@ import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { filterClientLinks } from '@/lib/seo/client-route-exists';
+import { waHref } from '@/utilis/whatsapp';
 
 /* Verified destination hero photos (public/images/) */
 const HERO_IMAGES = {
@@ -27,7 +28,7 @@ const GHOST_CTA_DARK =
 
 export default function FriendsTripClient({ data }) {
   const phoneNumber = '7668570551';
-  const whatsappLink = 'https://wa.me/917668570551';
+  const whatsappLink = waHref('Hi Triveni Cabs, I am planning a trip with friends and would like a quote.');
   const [openFaq, setOpenFaq] = useState(null);
 
   // Bachelor page has a special "topDestinations" section

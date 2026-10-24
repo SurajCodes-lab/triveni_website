@@ -30,18 +30,33 @@
 // The anchor is rendered exactly as before — every prop passes straight through,
 // so styling, target, rel and children are untouched.
 
-import { trackPhoneCall, trackWhatsAppClick } from '@/utilis/analytics';
+import {
+  trackPhoneCall, trackWhatsAppClick, trackNavigation, trackSocialClick, trackButtonClick,
+} from '@/utilis/analytics';
 
+// Week 54: navigation, social and button added for the footer. The footer was
+// 'use client' for exactly the reason described above — fourteen onClick
+// trackers and nothing else — which pulled a 463-line component into the
+// hydration payload of all 4,266 pages.
 const TRACKERS = {
   phone: trackPhoneCall,
   whatsapp: trackWhatsAppClick,
+  navigation: trackNavigation,
+  social: trackSocialClick,
+  button: trackButtonClick,
 };
 
-export default function TrackedLink({ track, args = [], children, ...rest }) {
+/**
+ * `as` lets an internal link render through next/link while keeping the
+ * measurement. Without it the footer's internal links would become plain
+ * anchors and lose client-side navigation and prefetch — a real regression in
+ * exchange for the hydration saving, which is not a trade worth making.
+ */
+export default function TrackedLink({ track, args = [], children, as: As = 'a', ...rest }) {
   const fire = TRACKERS[track];
 
   return (
-    <a
+    <As
       {...rest}
       onClick={() => {
         // Never let a measurement failure block the click. The href does the
@@ -54,6 +69,6 @@ export default function TrackedLink({ track, args = [], children, ...rest }) {
       }}
     >
       {children}
-    </a>
+    </As>
   );
 }

@@ -5,7 +5,7 @@ import {
   AirportShell, AirportBackdrop, AirportCrumb, FlightStatusPill,
   getAccent, HeroPhoto, SerifHeading, TrustSeal, LaneStrip, GOLD_BTN, GHOST_BTN, FOIL,
 } from '@/components/airport/AirportKit';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -101,7 +101,7 @@ function best(row) {
 const articleSchema = {
   '@context': 'https://schema.org', '@type': 'Article',
   headline: 'Delhi NCR Airports Compared: IGI vs Jewar vs Hindon',
-  description: 'A comparison of the three commercial airports serving Delhi NCR — Indira Gandhi International, Noida International at Jewar, and Hindon at Ghaziabad — with road distances to every major NCR destination.',
+  description: tightenDescription('A comparison of the three commercial airports serving Delhi NCR — Indira Gandhi International, Noida International at Jewar, and Hindon at Ghaziabad — with road distances to every major NCR destination.'),
   author: { '@type': 'Organization', name: 'Triveni Cabs', url: 'https://www.trivenicabs.in' },
   publisher: { '@type': 'Organization', name: 'Triveni Cabs', '@id': 'https://www.trivenicabs.in/#organization' },
   mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL },

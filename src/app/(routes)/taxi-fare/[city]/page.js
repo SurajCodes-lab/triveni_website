@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { getTaxiFareCity, getAllTaxiFareSlugs, getRelatedTaxiFareCities } from '@/utilis/taxiFareData';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import CityTaxiFareClient from '@/components/taxi-fare/CityTaxiFareClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';

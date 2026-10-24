@@ -1,6 +1,34 @@
-// src/utilis/vehicleRouteHireData.js - Vehicle-specific route hire data for 30 vehicle-route pages
+// src/utilis/vehicleRouteHireData.js - Vehicle-specific route hire data
 // Pricing: perKm rate * max(distanceKm, 300) minimum billing
-import { getDeterministicReviewCount } from '@/lib/seo/review-helpers';
+//
+// WEEK 54 — THE PER-KM RATES NOW COME FROM THE RATE CARD
+// ------------------------------------------------------
+// Three of the six types priced differently here from pricing.js, which is what
+// the city pages use:
+//
+//     innova               14  ->  PER_KM.innova  18
+//     ertiga               13  ->  PER_KM.ertiga  15
+//     traveller-12-seater  20  ->  PER_KM.tempo   23
+//     innova-crysta        18      already the card rate
+//     dzire                11      already the card rate
+//     fortuner             22      NOT on the rate card - see below
+//
+// So /innova-hire/delhi-to-manali quoted ₹14/km while /one-way-cab and
+// /cab-service quoted ₹18 for the same vehicle on the same road. On the client's
+// instruction the rate card wins, and these pages now read it.
+//
+// This CHANGES PUBLISHED FARES, because fare = perKm * max(km, 300) and is
+// computed rather than stored: 105 entries, of which the innova set rises about
+// 29%, ertiga about 15% and the 12-seater about 15%. dzire and innova-crysta are
+// unchanged. The round-trip figure and the fare breakdown follow automatically.
+//
+// FORTUNER IS LEFT AT 22. The rate card has no Fortuner entry, and the nearest
+// line on the city-page fleet is "SUV ₹15" — mapping a Fortuner to an Ertiga's
+// rate would cut it by a third, which is plainly not what a rate-card alignment
+// is meant to do. Adding a Fortuner rate to the card is a pricing decision, so
+// it is raised in the week's record rather than guessed at here.
+import { PER_KM } from './pricing';
+import { vehicleHireFaqs } from './vehicleHireFaqs';
 
 const vehicles = {
   "innova": {
@@ -10,7 +38,7 @@ const vehicles = {
     luggage: "3 large bags",
     ac: true,
     fuelType: "Diesel",
-    perKm: 14,
+    perKm: PER_KM.innova,  // was 14 — now the card rate, like every other family
     idealFor: ["Family trips", "Hill stations"],
     features: ["Spacious", "Powerful engine", "Large boot"],
     image: "/images/car/innova_crysta.jpg",
@@ -34,7 +62,7 @@ const vehicles = {
     luggage: "2 large bags",
     ac: true,
     fuelType: "Petrol/CNG",
-    perKm: 13,
+    perKm: PER_KM.ertiga,  // was 13
     idealFor: ["Budget family", "City tours"],
     features: ["Fuel efficient", "Comfortable", "Value for money"],
     image: "/images/car/ertiga.jpg",
@@ -46,7 +74,7 @@ const vehicles = {
     luggage: "2 medium bags",
     ac: true,
     fuelType: "Petrol/CNG",
-    perKm: 11,
+    perKm: PER_KM.sedan,  // was 11 — already the card rate
     idealFor: ["Couples", "Solo", "Business"],
     features: ["Compact", "Fuel efficient", "City-friendly"],
     image: "/images/car/swift_dzire.jpg",
@@ -58,7 +86,7 @@ const vehicles = {
     luggage: "3 large bags",
     ac: true,
     fuelType: "Diesel",
-    perKm: 18,
+    perKm: PER_KM.innova,  // was 18 — already the card rate
     idealFor: ["Premium family", "Business"],
     features: ["Captain seats", "Premium interiors", "Smooth ride"],
     image: "/images/car/innova_crysta.jpg",
@@ -70,7 +98,7 @@ const vehicles = {
     luggage: "12 bags",
     ac: true,
     fuelType: "Diesel",
-    perKm: 20,
+    perKm: PER_KM.tempo,  // was 20
     idealFor: ["Groups", "Pilgrimages", "Corporate"],
     features: ["Spacious", "Push-back seats", "Luggage carrier"],
     image: "/images/tempo/12_seater.jpg",
@@ -370,7 +398,13 @@ for (const [vehicleType, routeSlugs] of Object.entries(vehicleRouteDefs)) {
       bookingSteps: getBookingSteps(vehicle.name, info.origin, info.destination, fare),
       internalLinks: getInternalLinks(vehicleType, routeSlug, info.origin, info.destination),
       roundTripFare: Math.round(fare * 2 * 0.9),
-      reviewCount: getDeterministicReviewCount(`${vehicleType}-${routeSlug}`),
+      // reviewCount removed Week 54. It was getDeterministicReviewCount(`${vehicleType}-${routeSlug}`), which
+      // returns min + (hash(slug) % range) — a review count invented from the
+      // page address, 74 distinct values across 105 entries. Verified in the
+      // built HTML before removing: it reached neither the markup nor any
+      // visible text, so this was dead data shipped in the RSC payload rather
+      // than a published claim. The only reviewCount on any of the 4,266 pages
+      // is the verified 354 from business-rating.js.
     };
   }
 }
@@ -381,7 +415,31 @@ for (const [vehicleType, routeSlugs] of Object.entries(vehicleRouteDefs)) {
 
 /** Get a specific vehicle-route combination */
 export function getVehicleHireRoute(vehicleType, routeSlug) {
-  return vehicleRouteMap[`${vehicleType}::${routeSlug}`] || null;
+  const entry = vehicleRouteMap[`${vehicleType}::${routeSlug}`];
+  if (!entry) return null;
+
+  // Week 54: questions generated from the route AND the vehicle.
+  //
+  // The ten stored FAQs were the only block on these pages that varied with
+  // neither axis — measured with the place names neutralised, 93.8% shared
+  // between two routes for the same vehicle, 85.7% between two vehicles on the
+  // same route, 81.6% between two of each. The family reports 60.6% overlap at
+  // 4.3% unique share and this was the cause.
+  //
+  // The `whyThisVehicle` block on the same record is the model for what it
+  // should look like: 92.3% shared between routes for one vehicle, because it
+  // is about the vehicle, and 0.0% between different vehicles on different
+  // routes. See vehicleHireFaqs.js.
+  //
+  // Generated: 85.4% / 63.9% / 63.8% on the same three axes — better on all
+  // three, worse on none.
+  const derived = vehicleHireFaqs(entry, getVehicleSpec(vehicleType));
+  return derived.length >= 5 ? { ...entry, faqs: derived } : entry;
+}
+
+/** The stored questions, for comparison. Not rendered. */
+export function getStoredVehicleHireFaqs(vehicleType, routeSlug) {
+  return vehicleRouteMap[`${vehicleType}::${routeSlug}`]?.faqs || [];
 }
 
 /** Get all routes for a specific vehicle type */

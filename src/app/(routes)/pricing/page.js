@@ -413,7 +413,7 @@ export default function PricingPage() {
             All our prices include driver allowance, fuel charges, and base fare. Toll and state taxes are
             additional. Use our <strong>Fare Calculator</strong> above to get instant estimates for popular routes
             like Delhi to Agra, Delhi to Manali, Delhi to Jaipur, and 50+ more. For custom quotes,{' '}
-            <a href="https://wa.me/917668570551" target="_blank" rel="noopener noreferrer" className="text-green-600 hover:underline">WhatsApp us</a> or
+            <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20would%20like%20a%20quote%20for%20a%20trip." target="_blank" rel="noopener noreferrer" className="text-green-600 hover:underline">WhatsApp us</a> or
             call <a href="tel:+917668570551" className="text-blue-600 hover:underline">7668570551</a> for instant booking.
           </p>
         </div>

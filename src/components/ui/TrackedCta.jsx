@@ -1,6 +1,8 @@
 'use client';
 
 import { trackPhoneCall, trackWhatsAppClick } from '@/utilis/analytics';
+import { waHref, enquiryMessage } from '@/utilis/whatsapp';
+import { usePathname } from 'next/navigation';
 
 /**
  * TrackedCta — a thin client wrapper around a CTA anchor so that server
@@ -24,9 +26,10 @@ export default function TrackedCta({
   ariaLabel,
   children,
 }) {
+  const pathname = usePathname();
   const isCall = type === 'call';
   const resolvedHref =
-    href || (isCall ? 'tel:+917668570551' : 'https://wa.me/917668570551');
+    href || (isCall ? 'tel:+917668570551' : waHref(enquiryMessage(pathname)));
 
   const handleClick = () => {
     if (isCall) {

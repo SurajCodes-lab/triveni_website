@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { STATION_TRANSFER_WINDOWS } from "@/lib/seo/cancellation-policy";
 import { motion, useInView } from "framer-motion";
 // Centralized icon imports for better bundle optimization
 import {
@@ -351,6 +352,53 @@ export default function CancellationClient() {
                 </div>
               </div>
             </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* STATION TRANSFERS — their own window.
+          Added Week 54. These four lines were already published on all 33
+          railway-station pages while this page described only the 7-day /
+          3-6 day / 72-hour schedule and never mentioned station transfers. A
+          reader comparing the two found a contradiction; the terms themselves
+          were never in conflict, because they govern different products.
+          Nobody books a station pickup a week ahead, and "no refund inside 72
+          hours" applied to a taxi meeting a train would deny a refund to every
+          station booking ever made. Both are now stated. */}
+      <section className="py-12 sm:py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4">
+          <AnimatedSection>
+            <div className="text-center mb-10">
+              <span className="text-amber-600 font-semibold text-sm tracking-widest uppercase">Station Pickups</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-3">Railway station transfers work to a shorter clock</h2>
+              <p className="text-gray-600 mt-4 max-w-2xl mx-auto leading-relaxed">
+                The schedule above is for a journey booked in advance. A taxi meeting a
+                train is booked hours ahead, not days, so station transfers run to their
+                own window — and a delayed or cancelled train is never charged for.
+              </p>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200">
+              <table className="w-full text-left">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-5 py-4 text-sm font-bold text-gray-900">When you cancel</th>
+                    <th className="px-5 py-4 text-sm font-bold text-gray-900">What is charged</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {STATION_TRANSFER_WINDOWS.map((row) => (
+                    <tr key={row.window} className="border-t border-gray-100">
+                      <td className="px-5 py-4 text-sm font-semibold text-gray-800">{row.window}</td>
+                      <td className="px-5 py-4 text-sm text-gray-600">{row.charge}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-gray-500 mt-4 text-center">
+              The first 60 minutes of waiting after your train actually arrives is free, and the
+              clock starts at actual arrival rather than the scheduled time.
+            </p>
           </AnimatedSection>
         </div>
       </section>

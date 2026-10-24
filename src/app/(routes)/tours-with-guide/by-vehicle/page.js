@@ -19,7 +19,7 @@ import {
   getComparisonSchema,
   getTodayDate,
 } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
 
@@ -146,7 +146,7 @@ export default function ByVehicleHub() {
       ...getComparisonSchema({
         slug: 'tours-with-guide/by-vehicle',
         title: 'Guided Tour Vehicles Compared by Seats, Fare and Best Use',
-        description: 'Compare guided-tour vehicle classes — Swift Dzire sedan, Ertiga MPV, Innova Crysta SUV, Force Urbania, Maharaja Tempo Traveller, 20-seater mini-bus, 45-seater Volvo coach and BMW/Audi luxury — by seating capacity, starting bundled fare and ideal traveller group.',
+        description: tightenDescription('Compare guided-tour vehicle classes — Swift Dzire sedan, Ertiga MPV, Innova Crysta SUV, Force Urbania, Maharaja Tempo Traveller, 20-seater mini-bus, 45-seater Volvo coach and BMW/Audi luxury — by seating capacity, starting bundled fare and ideal traveller group.'),
         rows: VEHICLE_FEE_ROWS,
         mentions: ['Swift Dzire', 'Innova Crysta', 'Force Urbania', 'Maharaja Tempo Traveller', 'Volvo coach', 'Golden Triangle', 'licensed tour guide'],
       }).map(node => ({ ...node, '@context': undefined })),

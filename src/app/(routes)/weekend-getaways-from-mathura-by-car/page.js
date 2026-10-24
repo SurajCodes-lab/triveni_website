@@ -2,7 +2,7 @@ import { getWeekendGetaway, resolveWeekendLinks, otherWeekendCities } from '@/ut
 import WeekendGetawaysClient from '@/components/weekend/WeekendGetawaysClient';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveWeekendAnswer } from '@/utilis/directAnswers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53. One of 22 new weekend-getaway lists, for the cab-hub cities that had
 // none. The weekend theme converts at 1.68% against a 0.60% site average, and
@@ -24,7 +24,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('7 Weekend Getaways from Mathura by Car 2026 | Triveni Cabs'),
-  description: '7 weekend trips from Mathura by car, 40 to 290 km. Bharatpur (40 km), Agra (60 km), Delhi (150 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.',
+  description: tightenDescription('7 weekend trips from Mathura by car, 40 to 290 km. Bharatpur (40 km), Agra (60 km), Delhi (150 km) and more — distance, driving time, the return fare for a sedan and an SUV, and how each weekend actually runs. Chauffeur-driven, fare fixed before travel. Call 7668570551.'),
   keywords: 'weekend getaways from mathura, weekend trips from mathura by car, mathura weekend destinations, short trips from mathura, road trips from mathura, places to stay near mathura',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

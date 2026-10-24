@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getTravelOptionsRoute, getAllTravelOptionsSlugs, getRelatedTravelRoutes } from '@/utilis/travelOptionsData';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import TravelOptionsClient from '@/components/travel-options/TravelOptionsClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { tightenTitle } from '@/lib/seo/serp-ctr';

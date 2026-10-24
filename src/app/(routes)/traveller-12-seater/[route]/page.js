@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { getVehicleHireRoute, getAllVehicleHireRoutes, getVehicleSpec } from '@/utilis/vehicleRouteHireData';
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import VehicleHireClient from '@/components/vehicle-hire/VehicleHireClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { tightenTitle } from '@/lib/seo/serp-ctr';

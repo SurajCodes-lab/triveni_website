@@ -2,7 +2,7 @@ import { getMonthlyRentalCity, otherMonthlyRentalCities, buildMonthlyFaqs, MONTH
 import MonthlyRentalCityClient from '@/components/rental/MonthlyRentalCityClient';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveMonthlyRentalAnswer } from '@/utilis/directAnswers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53. One of 19 new monthly-rental city pages, for the cab-hub cities with
 // no city-level page — city coverage existed only inside the corporate family,
@@ -25,7 +25,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Monthly Car Rental Pushkar with Driver | ₹35,000/Month'),
-  description: 'Monthly car rental with driver in Pushkar. Sedan ₹35,000, SUV ₹50,000, Innova ₹60,000 per month with 2,500 km and 8 hours a day included. One car, one driver, 30 days. Fuel, driver and GST included. Call 7668570551.',
+  description: tightenDescription('Monthly car rental with driver in Pushkar. Sedan ₹35,000, SUV ₹50,000, Innova ₹60,000 per month with 2,500 km and 8 hours a day included. One car, one driver, 30 days. Fuel, driver and GST included. Call 7668570551.'),
   keywords: 'monthly car rental pushkar, monthly cab pushkar, car on monthly rent pushkar, long term car rental pushkar, monthly driver hire pushkar, corporate car rental pushkar, monthly taxi pushkar',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

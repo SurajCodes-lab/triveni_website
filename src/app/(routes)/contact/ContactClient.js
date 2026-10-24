@@ -291,7 +291,9 @@ export default function ContactClient() {
   };
 
   return (
-    <div className="bg-slate-950">
+    // The page exists to be contacted on, so every call link here stays
+    // visible regardless of the site-wide rule.
+    <div className="bg-slate-950" data-keep-call>
       <SetStickyCta label="Talk to us 24x7" whatsappText={WA_TEXT} />
 
       {/* ---------------------------------------------------------------- HERO */}

@@ -5,7 +5,7 @@ import VehicleHireClient from '@/components/vehicle-hire/VehicleHireClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 const VEHICLE_TYPE = 'dzire';
 const VEHICLE_SLUG = 'dzire-hire';
@@ -153,7 +153,7 @@ export default async function VehicleHirePage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `${VEHICLE_SLUG}/${slug}`,
     headline: `${vehicleSpec.name} on Rent ${routeData.origin} to ${routeData.destination}: Fare, Specs & Booking`,
-    description: `Complete guide to hiring a ${vehicleSpec.name} from ${routeData.origin} to ${routeData.destination} — all-inclusive fare Rs ${routeData.fare.toLocaleString('en-IN')}, ${routeData.distanceKm} km, ${routeData.duration}.`,
+    description: tightenDescription(`Complete guide to hiring a ${vehicleSpec.name} from ${routeData.origin} to ${routeData.destination} — all-inclusive fare Rs ${routeData.fare.toLocaleString('en-IN')}, ${routeData.distanceKm} km, ${routeData.duration}.`),
     image: imageUrl,
     dateModified: (getContentUpdatedOn(`/${VEHICLE_SLUG}/${slug}`) || getTodayDate()),
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']

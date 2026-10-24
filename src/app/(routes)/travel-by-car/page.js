@@ -63,7 +63,12 @@ export default function Page() {
       {
         '@type': 'ItemList',
         '@id': `${url}#itemlist`,
-        numberOfItems: items.length,
+        // Week 54: the family went from 87 guides to 265, and numberOfItems was
+        // declaring the full count while itemListElement carried only the first
+        // 200 — a list that says it has 265 entries and ships 200. The cap
+        // stays (an ItemList is a sample, not a sitemap) and the count now
+        // describes what is actually in it.
+        numberOfItems: Math.min(items.length, 200),
         itemListElement: items.slice(0, 200).map((it, i) => ({
           '@type': 'ListItem',
           position: i + 1,

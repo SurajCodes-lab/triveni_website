@@ -44,7 +44,8 @@ function blogSeasonalCallout(post) {
 import AEOHead from '@/components/seo/AEOHead';
 import { getSpeakableSchema, getTodayDate, getCityPlaceSchema, getHowToSchema } from '@/lib/seo/speakable-helpers';
 import { buildAttractionBlogMeta, attractionGuideEntity, tightenTitle } from '@/lib/seo/serp-ctr';
-import { getMonumentGlance } from '@/lib/seo/monument-glance';
+import { getAttractionSchema, getAttractionId } from '@/lib/seo/attraction-schema';
+import { getMonumentGlance, getDestinationGlance } from '@/lib/seo/monument-glance';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 // ISR - Revalidate every hour (3600 seconds)
 export const revalidate = 3600;
@@ -104,12 +105,26 @@ function generateArticleSchema(post) {
     // about[] — anchor the post to a real-world city Place entity (geo coords)
     // when the post targets a city we have geo data for. GEO entity grounding.
     ...(() => {
-      if (!post.city) return {};
-      const place = getCityPlaceSchema(String(post.city).toLowerCase(), { idSlug: `blog/${post.slug}` });
-      if (!place) return {};
-      // Strip @context for embedding inside the BlogPosting node
-      const { "@context": _ctx, ...placeNode } = place;
-      return { "about": [placeNode] };
+      const about = [];
+      // The monument FIRST. Until Week 54 this array held only the city, so a
+      // page titled "Akshardham Temple Delhi" told Google it was about Delhi.
+      // The attraction node itself is emitted as its own script tag; this is a
+      // reference to it by @id, which is how one node gets described once and
+      // pointed at from everywhere else.
+      // getAttractionId, not getAttractionSchema: a sibling post emits no node
+      // of its own but is still ABOUT the monument, so it references the
+      // primary post's @id. One entity, described once, pointed at twice.
+      const attractionId = getAttractionId(post, blogPosts);
+      if (attractionId) about.push({ "@id": attractionId });
+      if (post.city) {
+        const place = getCityPlaceSchema(String(post.city).toLowerCase(), { idSlug: `blog/${post.slug}` });
+        if (place) {
+          // Strip @context for embedding inside the BlogPosting node
+          const { "@context": _ctx, ...placeNode } = place;
+          about.push(placeNode);
+        }
+      }
+      return about.length ? { "about": about } : {};
     })()
   };
 }
@@ -564,13 +579,18 @@ export default async function BlogPostPage({ params }) {
     notFound();
   }
 
-  // Week 48: the at-a-glance rows (hours, closed day, ticket) for the monument guides.
-  const glance = getMonumentGlance(post);
+  // Week 48: the at-a-glance rows (hours, closed day, ticket) for the monument
+  // guides. Week 54 adds the destination shape for the five guides that have no
+  // single opening time to state - see monument-glance.js. Monument first; a
+  // post is never on both lists.
+  const glance = getMonumentGlance(post) || getDestinationGlance(post);
 
   const articleSchema = generateArticleSchema(post);
   const breadcrumbSchema = generateBreadcrumbSchema(post);
   const howToSchema = isHowToPost(post) ? generateHowToSchema(post) : null;
   const faqSchema = post.faqs?.length > 0 ? generateFaqSchema(post) : null;
+  // Week 54: the monument itself. Null for the ~166 editorial posts.
+  const attractionSchema = getAttractionSchema(post, blogPosts);
   // Route-aware booking box — resolved server-side so the fare comes straight
   // from oneWayCabData and the client only receives a few plain strings.
   const tripCTA = buildTripCTA(post);
@@ -587,6 +607,16 @@ export default async function BlogPostPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {/* TouristAttraction Structured Data — the monument the page is about.
+          Week 54: the cluster carried nine schema types and none of them
+          described the attraction itself. Facts come from the post's own
+          attractionData, which is what the visible panel already renders. */}
+      {attractionSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(attractionSchema) }}
+        />
+      )}
       {/* FAQPage Structured Data — only for posts with structured faqs[] */}
       {faqSchema && (
         <script

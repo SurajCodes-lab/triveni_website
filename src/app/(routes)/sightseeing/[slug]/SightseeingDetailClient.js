@@ -42,9 +42,8 @@ import { generateTourFAQs } from '@/lib/seo/faq-generator';
 // linkingHelper is NOT imported here. It pulls in sightseeingData.js (1.24 MB)
 // and this is a client component, so the whole dataset shipped to the browser on
 // all 170 sightseeing pages. Both results now arrive as props.
-// May 2026: real reviews + urgency signals from sightseeingEnrichment
+// Week 54: the rating shown here is the verified business rating only.
 import { VERIFIED } from '@/lib/seo/business-rating';
-import { getUrgencySignals as getSightseeingUrgency } from '@/utilis/sightseeingEnrichment';
 import TourFareTable from '@/components/seo/TourFareTable';
 
 /* Emerald lane motif — a quiet road-lane divider, this family's signature. */
@@ -136,8 +135,9 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
   const tourCity = tour.name.split(' ')[0];
   const relatedContent = relatedContentProp;
   // Week 53: the per-slug review list and count were removed from this page —
-  // both were generated, not collected. See the rating block below.
-  const urgency = getSightseeingUrgency(tour.slug);
+  // both were generated, not collected. Week 54 finished that job: the per-tour
+  // rating and total, and the hash-derived "live urgency" figures, are gone too.
+  // The only rating on the page is now the verified one, from VERIFIED below.
 
   // --- Quick Answer (AEO/GEO) — fact-first summary built only from tour data ---
   // cityLabel comes from the sightseeingData grouping; tourCity is a first-word
@@ -178,9 +178,10 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
     { label: 'Duration', value: tour.duration },
     fromFare ? { label: 'Starts from', value: `₹${fromFare.toLocaleString()}` } : null,
     { label: 'Pickup', value: `Free ${pickupCity} pickup` },
-    tour.reviews?.averageRating
-      ? { label: 'Rating', value: `${tour.reviews.averageRating}★` }
-      : { label: 'Stops covered', value: `${(tour.highlights || []).length}+` }
+    // Week 54: was `tour.reviews.averageRating` with a fallback to the stop
+    // count. The rating was invented per tour, so the fallback is now the only
+    // branch - and it was the honest one all along.
+    { label: 'Stops covered', value: `${(tour.highlights || []).length}+` }
   ].filter(Boolean);
 
   const bookingMessage = `Hello! I'm interested in booking the ${tour.name} tour. Can you provide more details?`;
@@ -289,12 +290,12 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
                     {tour.difficulty}
                   </span>
                 )}
-                {tour.reviews && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-slate-950/60 px-4 py-1.5 text-xs font-bold text-amber-300 backdrop-blur-sm">
-                    <Star className="h-3.5 w-3.5" fill="currentColor" />
-                    {tour.reviews.averageRating} ({tour.reviews.totalReviews})
-                  </span>
-                )}
+                {/* REMOVED Week 54: a per-tour rating badge reading "4.7 (3421)".
+                    sightseeingData.js stores a `reviews` object per tour -
+                    { averageRating: 4.7, totalReviews: 3421 } on this one, 2543
+                    on another - and none of it came from collected reviews.
+                    Worse, the same page carries the verified Google figure
+                    (4.9 from 354) further down, so it contradicted itself. */}
               </div>
 
               <h1 className="speakable-headline max-w-4xl text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
@@ -392,21 +393,24 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
         </div>
       </div>
 
-      {/* Live urgency strip — May 2026 conversion lift */}
-      <div className="bg-emerald-600 px-4 py-2 text-xs text-white sm:text-sm">
-        <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-center">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-white"></span>
-            <strong>{urgency.viewingNow}</strong> people viewing now
-          </span>
-          <span className="flex items-center gap-1.5">
-            <strong>{urgency.bookedThisMonth}</strong> booked in the last 30 days
-          </span>
-          <span className="hidden items-center gap-1.5 sm:flex">
-            Last booked <strong>{urgency.lastBooked}</strong> ago
-          </span>
-        </div>
-      </div>
+      {/* REMOVED Week 54: the "live urgency strip".
+          It published, on 132 sightseeing pages:
+
+            "13 people viewing now · 70 booked in the last 30 days ·
+             Last booked 12 min ago"
+
+          None of it was measured. getUrgencySignals derived all three from a
+          character-sum hash of the SLUG:
+
+            bookedThisMonth = 30 + (hash % 70)
+            viewingNow      = 3 + (hash % 12)
+            lastBooked      = ['12 min','34 min','1 hour','2 hours','4 hours'][hash % 5]
+
+          So the figures never changed, never reflected anyone, and were a
+          function of the URL. Presenting invented live activity as fact is a
+          deceptive-practice problem as well as an untrue one, and it is the
+          same class as the templated customer reviews removed from 270 pages
+          earlier this week. */}
 
       {/* === QUICK ANSWER (AEO/GEO) — fact-first, kept high on the page === */}
       <section className="bg-slate-950 px-4 pt-6 pb-2">
@@ -437,7 +441,14 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
       <section className="border-b border-emerald-500/20 bg-slate-950 px-4 py-6 lg:hidden">
         <div className="rounded-2xl border border-emerald-500/25 bg-white/5 p-5 shadow-2xl backdrop-blur-xl">
           <div className="mb-3 text-center">
-            <h3 className="text-lg font-bold text-white">Get a Quote in 2 Min</h3>
+            {/* Week 54: a form label, not a section. The page had FIVE CTA
+                headings - this one, "Get an instant fare estimate", "Ready to
+                experience X?", "Book your Delhi cab" and "Book a cab". A call
+                to action does not earn an impression; five of them in the
+                outline bury the ones that do. The fare-estimate block keeps its
+                h2 because it answers a query ("what does it cost"); the rest are
+                labels. */}
+            <p className="text-lg font-bold text-white">Get a Quote in 2 Min</p>
             <p className="mt-0.5 text-xs text-slate-400">Reply on WhatsApp in ~2 minutes · No spam</p>
           </div>
           <QuickEnquiryForm fromCity={tourCity} toCity="" pageType="sightseeing" />
@@ -457,7 +468,7 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
                 at a glance
               </span>
             </h2>
-            <div className="key-info mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            <div className="key-info mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4">
               <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 text-center">
                 <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Duration</p>
                 <p className="text-lg font-black text-emerald-300 sm:text-xl">{tour.duration}</p>
@@ -470,10 +481,13 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
                 <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Highlights</p>
                 <p className="text-lg font-black text-white sm:text-xl">{tour.highlights?.length || 0}+</p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 text-center">
-                <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Rating</p>
-                <p className="text-lg font-black text-emerald-300 sm:text-xl">{tour.reviews?.averageRating || 4.8}★</p>
-              </div>
+              {/* Week 54: a fourth tile here read `{tour.reviews?.averageRating || 4.8}★`.
+                  Both halves were invented - the per-tour rating stored in
+                  sightseeingData, and a hardcoded 4.8 for any tour without one.
+                  It is removed rather than replaced: `groupSize` is the obvious
+                  candidate and the hero already shows it, and substituting one
+                  number for another is how the 4.8 got here. Three real facts
+                  beat four with one made up, so the grid is three columns. */}
             </div>
             <p className="faq-answer text-base leading-relaxed text-slate-300 md:text-lg">
               The <strong className="text-white">{tour.name}</strong> follows a fixed itinerary over {durationPhrase} with door-to-door AC transport.
@@ -576,7 +590,15 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
                                 {index + 1}
                               </span>
                               <div>
-                                <h3 className="mb-1 text-base font-bold text-white sm:text-lg">{placeName}</h3>
+                                {/* Week 54: a card label, not a section.
+                          All six Tour Highlights are named again in the Detailed
+                          Itinerary below - Red Fort, Akshardham, India Gate, Lotus
+                          Temple, Qutub Minar and Humayun’s Tomb, 6 of 6 - so the
+                          outline named every monument twice. The itinerary is the
+                          block that keeps its headings: it is a real sequence and it
+                          also covers Jama Masjid and Raj Ghat. All of the descriptive
+                          text here stays; only the outline entry goes. */}
+                                <p className="mb-1 text-base font-bold text-white sm:text-lg">{placeName}</p>
                                 {description && (
                                   <p className={`text-xs sm:text-sm ${imageUrl ? 'text-slate-300' : 'text-slate-400'}`}>
                                     {description}
@@ -944,12 +966,13 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
 
         <div className="container relative z-10 mx-auto px-4 text-center sm:px-6">
           <Compass className="mx-auto mb-5 h-9 w-9 text-emerald-300" aria-hidden />
-          <h2 className="mx-auto max-w-3xl text-2xl font-black leading-tight text-white sm:text-3xl md:text-4xl">
+          {/* Week 54: a closing CTA, demoted from h2 - see the note above. */}
+          <p className="mx-auto max-w-3xl text-2xl font-black leading-tight text-white sm:text-3xl md:text-4xl">
             Ready to experience{' '}
             <span className="font-serif italic font-medium bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-600 bg-clip-text text-transparent">
               {tour.name}?
             </span>
-          </h2>
+          </p>
           <p className="mx-auto mb-7 mt-4 max-w-2xl text-sm text-emerald-100/70 sm:text-base">
             Book now and create unforgettable memories — one message, and your car, driver and itinerary are set.
           </p>

@@ -2750,7 +2750,7 @@ Book your Delhi to Jodhpur one-way cab on WhatsApp or call 7668570551 for a fixe
     bestTime: "Depart 5 AM to reach Udaipur by sunset over the lakes",
     description: `A one-way cab from Delhi to Udaipur is built for travellers heading to the City of Lakes for a lakeside wedding, a Mewar heritage holiday, or a Rajasthan loop that flows onward toward Mount Abu or Gujarat without returning the taxi empty. Honeymoon couples, palace-hotel guests and film/event crews favour the one-way because you only pay for the forward 660 km rather than funding a pointless return drive.
 
-Using the calcFares rates on the full 660 km billable distance, a sedan works out to about ₹7,260, an Ertiga to roughly ₹9,900, and an Innova Crysta to around ₹11,880 for the door-to-door drop. A round-trip taxi would bill both legs plus multi-day driver allowances, so a one-way booking typically saves several thousand rupees on this long Mewar haul.
+At the published per-km rates, with the full 660 km billable distance, a sedan works out to about ₹7,260, an Ertiga to roughly ₹9,900, and an Innova Crysta to around ₹11,880 for the door-to-door drop. A round-trip taxi would bill both legs plus multi-day driver allowances, so a one-way booking typically saves several thousand rupees on this long Mewar haul.
 
 The drive runs almost entirely along NH-48, leaving Delhi through Gurgaon and Behror into Jaipur, then continuing through Ajmer, Bhilwara and the historic fort town of Chittorgarh before the road climbs into the Aravalli folds that cradle Udaipur. The final hour through Mewar's hills, lakes and terraced fields is one of the prettiest approaches in Rajasthan.
 
@@ -2781,7 +2781,7 @@ To book your Delhi to Udaipur one-way taxi, message us on WhatsApp or call 76685
     bestTime: "Start before dawn (4:30-5 AM); consider an overnight Jodhpur halt",
     description: `A one-way cab from Delhi to Jaisalmer is the practical choice for the long haul to the Golden City, whether you are heading out for a Sam Sand Dunes desert camp, a fort-stay holiday, an army-posting at the Pokhran-Jaisalmer belt, or a Rajasthan trip that ends in the Thar without bringing the taxi all the way back. Because it is one of the longest drives in the state, paying only for the forward 790 km instead of a return makes a real difference.
 
-On the calcFares rates the full 790 km is billable, so a sedan comes to roughly ₹8,690, an Ertiga to about ₹11,850, and an Innova Crysta to around ₹14,220 for the complete drop. A return taxi would bill both legs plus two or more days of driver allowance, so a one-way Jaisalmer booking saves a substantial sum and spares you the empty homeward kilometres.
+At the published per-km rates the full 790 km is billable, so a sedan comes to roughly ₹8,690, an Ertiga to about ₹11,850, and an Innova Crysta to around ₹14,220 for the complete drop. A return taxi would bill both legs plus two or more days of driver allowance, so a one-way Jaisalmer booking saves a substantial sum and spares you the empty homeward kilometres.
 
 The route runs NH-48 from Delhi through Jaipur and Ajmer, then onward via Beawar toward Jodhpur, before striking west on NH-125 across the open Thar through Pokhran into Jaisalmer. The last stretch is classic desert highway, with sand on both shoulders, windmills on the horizon and the golden Jaisalmer Fort rising into view as you arrive.
 
@@ -2810,7 +2810,7 @@ For a 790 km trip the Innova Crysta is strongly recommended for comfort and lugg
     bestTime: "Leave by 5:30 AM to reach Pushkar before the afternoon heat",
     description: `A one-way cab from Delhi to Pushkar suits pilgrims heading for the famous Brahma Temple and the holy Pushkar Lake, travellers timing the Pushkar Camel Fair, and tourists on a Rajasthan circuit that continues to Ajmer, Jodhpur or Udaipur rather than turning back to Delhi. Because Pushkar sits just beyond Ajmer, the one-way fare lets you pay only for the forward 400 km instead of an unnecessary return.
 
-Under the calcFares rates the full 400 km is billable, so a sedan is about ₹4,400, an Ertiga roughly ₹6,000, and an Innova Crysta around ₹7,200 for the complete drop. A round-trip taxi would charge both legs plus driver waiting, so the one-way saves you a clear sum on this devotional run.
+At the published per-km rates the full 400 km is billable, so a sedan is about ₹4,400, an Ertiga roughly ₹6,000, and an Innova Crysta around ₹7,200 for the complete drop. A round-trip taxi would charge both legs plus driver waiting, so the one-way saves you a clear sum on this devotional run.
 
 The drive takes NH-48 out of Delhi through Gurgaon and Behror into Jaipur, then continues past Kishangarh's marble market and Ajmer before the road climbs the short Nag Pahar pass down into the temple town of Pushkar. The final descent over the Snake Mountain into the lake-ringed valley is a memorable arrival, with the ghats and the Brahma Temple spire visible below.
 
@@ -2839,7 +2839,7 @@ For a 400 km drive a sedan is comfortable for a couple, while families on a pilg
     bestTime: "Start by 5:30 AM to reach the Dargah by midday",
     description: `A one-way cab from Delhi to Ajmer is the most-booked option for devotees visiting the revered Ajmer Sharif Dargah of Khwaja Moinuddin Chishti, as well as travellers continuing onward to Pushkar, Jodhpur or Udaipur on a wider Rajasthan trip. Since most pilgrims do not need the taxi to wait or return, the one-way fare means paying only for the forward 390 km rather than a wasteful round leg.
 
-On the calcFares rates the full 390 km is billable, so a sedan comes to about ₹4,290, an Ertiga to roughly ₹5,850, and an Innova Crysta to around ₹7,020 for the complete drop. A return taxi would bill both directions plus driver waiting at the Dargah, so a one-way Ajmer booking saves a meaningful amount on this devotional run.
+At the published per-km rates the full 390 km is billable, so a sedan comes to about ₹4,290, an Ertiga to roughly ₹5,850, and an Innova Crysta to around ₹7,020 for the complete drop. A return taxi would bill both directions plus driver waiting at the Dargah, so a one-way Ajmer booking saves a meaningful amount on this devotional run.
 
 The drive follows NH-48 from Delhi through Gurgaon, Behror and Shahpura into Jaipur, then continues past Dudu and the Kishangarh marble belt before reaching Ajmer in its bowl of the Aravalli hills, with Ana Sagar Lake and Taragarh Fort framing the town. It is a well-laid expressway corridor that keeps the long drive smooth.
 
@@ -2926,7 +2926,7 @@ For this quick run a sedan suits a couple, while a pilgrim family is more comfor
     bestTime: "Start by 4:30-5 AM to clear the plains and climb in daylight",
     description: `A one-way cab from Delhi to Dharamshala is the comfortable way to reach the Kangra Valley hill station beneath the snow-capped Dhauladhar range, whether you are heading for a Himachal holiday, a meditation retreat, the cricket stadium, or onward to McLeodganj and the Tibetan settlements. Hill travellers especially prefer a one-way because mountain round-trip taxis add costly return and overnight charges; here you pay only for the forward 480 km.
 
-On the calcFares rates the full 480 km is billable, so a sedan comes to about ₹5,280, an Ertiga to roughly ₹7,200, and an Innova Crysta to around ₹8,640 for the door-to-door drop. A return taxi would also bill the empty homeward leg plus the driver's hill night halts, so a one-way Dharamshala booking saves a worthwhile sum.
+At the published per-km rates the full 480 km is billable, so a sedan comes to about ₹5,280, an Ertiga to roughly ₹7,200, and an Innova Crysta to around ₹8,640 for the door-to-door drop. A return taxi would also bill the empty homeward leg plus the driver's hill night halts, so a one-way Dharamshala booking saves a worthwhile sum.
 
 The drive runs NH-44 from Delhi through Sonipat, Panipat, Karnal and Ambala on fast plains highway, then turns toward Himachal via the Una-Kangra corridor on NH-503/NH-154, climbing gradually through Kangra town with its ancient fort before the final winding ascent into Dharamshala. The last hour rewards you with terraced tea gardens and the Dhauladhar wall rising sharply ahead.
 
@@ -2955,7 +2955,7 @@ For a 480 km hill journey an Innova Crysta is the best choice for its pull on th
     bestTime: "Depart 4:30-5 AM; tackle the final hairpins above Dharamshala in daylight",
     description: `A one-way cab from Delhi to McLeodganj is ideal for travellers heading to upper Dharamshala's "Little Lhasa," home of the Dalai Lama, the Tsuglagkhang Complex, Bhagsu and Dharamkot, and the trail-heads for Triund. Backpackers, yoga and meditation retreaters, and families on a Himachal break overwhelmingly book one-way because hill round-trips carry steep return and overnight charges; here you pay only for the forward 490 km.
 
-On the calcFares rates the full 490 km is billable, so a sedan is about ₹5,390, an Ertiga roughly ₹7,350, and an Innova Crysta around ₹8,820 for the door-to-door drop. A return taxi would bill the empty homeward leg plus the driver's mountain night halt, so a one-way McLeodganj booking saves a solid sum on the trip up.
+At the published per-km rates the full 490 km is billable, so a sedan is about ₹5,390, an Ertiga roughly ₹7,350, and an Innova Crysta around ₹8,820 for the door-to-door drop. A return taxi would bill the empty homeward leg plus the driver's mountain night halt, so a one-way McLeodganj booking saves a solid sum on the trip up.
 
 The route follows NH-44 from Delhi through Panipat, Karnal and Ambala across the plains, then climbs into Himachal via Una and Kangra on NH-503/NH-154, passing through Dharamshala before the final steep, switchback-laden climb up to McLeodganj perched above it. That last stretch is narrow and winding, which is exactly why an experienced hill driver matters on this route.
 
@@ -2984,7 +2984,7 @@ For a 490 km hill journey an Innova Crysta is the best pick for the steep gradie
     bestTime: "Overnight departure (9-10 PM) is popular to reach Kasol by morning",
     description: `A one-way cab from Delhi to Kasol is the go-to for travellers heading into the Parvati Valley, whether for the riverside cafes of Kasol itself or as a base for Tosh, Kheerganga, Malana and Manikaran's hot springs and gurudwara. Backpackers, friends-groups and trekkers prefer one-way because mountain round-trips load on heavy return and waiting charges; here you pay only for the forward 520 km into the hills.
 
-On the calcFares rates the full 520 km is billable, so a sedan is about ₹5,720, an Ertiga roughly ₹7,800, and an Innova Crysta around ₹9,360 for the door-to-door drop. A return taxi would bill the empty homeward leg plus the driver's overnight valley halt, so a one-way Kasol booking is the economical choice for the trip up.
+At the published per-km rates the full 520 km is billable, so a sedan is about ₹5,720, an Ertiga roughly ₹7,800, and an Innova Crysta around ₹9,360 for the door-to-door drop. A return taxi would bill the empty homeward leg plus the driver's overnight valley halt, so a one-way Kasol booking is the economical choice for the trip up.
 
 The route runs NH-44 from Delhi through Panipat, Karnal and Ambala to Chandigarh, then climbs into Himachal on NH-205/NH-3 through Bilaspur, Sundernagar and Mandi, following the Beas to Bhuntar, where it turns up the Parvati Valley alongside the rushing Parvati river to Kasol. The Mandi-to-Bhuntar gorge stretch is scenic but winding, so an experienced hill driver is important.
 

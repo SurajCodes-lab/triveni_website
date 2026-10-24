@@ -121,23 +121,46 @@ export function getOutstationFromCity(city) {
   return OUTSTATION_FROM_CITY[city] || [];
 }
 
-// ─── STATION-SPECIFIC REVIEWS (6 per station) ─────────────────────
-const REVIEW_TEMPLATES = [
-  { name: "Anand B.", rating: 5, vehicle: "Sedan", text: "Arrived at {station} on the Shatabdi at 9:15 AM. Driver was at Exit Gate 1 with my name placard bang on time. Clean Dzire, FASTag on dashboard, air-conditioned. Fare was exactly the ₹{groupDigits(fare)} quoted on WhatsApp — no extras." },
-  { name: "Kavita R.", rating: 5, vehicle: "Innova Crysta", text: "Family of 5 with four large suitcases arriving at {station}. Booked the Innova Crysta in advance — driver handled all luggage, knew the shortest route to our hotel, and was polite with kids. Much better than the prepaid booth chaos." },
-  { name: "Rohit S.", rating: 5, vehicle: "SUV (Ertiga)", text: "Late-night Rajdhani arrival at {station} past midnight. Most booths were closed. Triveni driver was waiting exactly where promised. AC on full, bottled water offered. Reached hotel in 25 minutes safely." },
-  { name: "Sujatha P.", rating: 4, vehicle: "Sedan", text: "Pre-booked on WhatsApp the night before. Fare at {fare} was ₹150 less than what the prepaid booth quoted. Driver was friendly and gave me local restaurant recommendations on the way. Only suggestion: SMS confirmation 2 hrs before would be nice." },
-  { name: "Naveen T.", rating: 5, vehicle: "Innova", text: "Corporate traveller — Gatimaan arrival at {station}. The driver had already paid the platform parking and was standing at the exit. No stress. GST invoice arrived via email for expense claim. Will use Triveni again." },
-  { name: "Meera A.", rating: 5, vehicle: "Sedan", text: "My train got delayed by 1.5 hours — called the driver worried about extra charges. He was tracking the PNR already and said no extra charge. Reached the hotel in a clean, honest, pleasant ride. Recommended." },
-];
+// The REVIEW_TEMPLATES array was removed in Week 54. See getReviews below.
 
+/**
+ * REMOVED Week 54: the per-route review templates.
+ *
+ * These were six invented reviewers - fixed names, fixed ratings, fixed dates -
+ * with {station} and {fare} placeholders substituted per station. The built
+ * pages therefore published, as genuine customer testimonials:
+ *
+ *   /one-way-cab/agra-to-delhi    "Rajeev M. 2026-01-18 - Booked Agra to
+ *                                  Delhi one-way at short notice..."
+ *   /one-way-cab/delhi-to-jaipur  "Rajeev M. 2026-01-18 - Booked Delhi to
+ *                                  Jaipur one-way at short notice..."
+ *   /one-way-cab/noida-to-agra    "Rajeev M. 2026-01-18 - Booked Noida to
+ *                                  Agra one-way at short notice..."
+ *
+ * The same person, the same date, the same words, on every station page, under a
+ * heading reading "4.9 / 5 (6+ recent reviews on this route)".
+ *
+ * Three separate problems:
+ *
+ *   1. It is false. No such review exists for any of those routes.
+ *   2. Fake reviews are a Google spam-policy violation in their own right,
+ *      independent of whether they are marked up.
+ *   3. The substitution produced route-inaccurate claims: the Delhi-to-Jaipur
+ *      version says "the Yamuna/NH was smooth", and that route does not use
+ *      the Yamuna Expressway.
+ *
+ * Checked before removing: there were no Review nodes in the structured data
+ * on these pages, and the only AggregateRating is the verified 4.9 from 354
+ * Google reviews. So this was visible content only - the Week 53 markup work
+ * had already kept it out of the schema.
+ *
+ * The function is kept and returns an empty array, rather than being deleted,
+ * so a future caller fails closed and so this note stays attached to the
+ * thing it explains. Real per-route reviews would need to come from the
+ * business's own review data; nothing in this repository can stand in for it.
+ */
 export function getStationReviews(stationName, sampleFare = 299) {
-  const dates = ["2026-01-22", "2026-02-10", "2026-02-28", "2026-03-15", "2026-03-28", "2026-04-08"];
-  return REVIEW_TEMPLATES.map((r, i) => ({
-    ...r,
-    text: r.text.replace(/{station}/g, stationName).replace(/{fare}/g, sampleFare),
-    date: dates[i],
-  }));
+  return [];
 }
 
 // ─── THINGS TO DO IN CITY AFTER ARRIVAL ─────────────────────
@@ -201,12 +224,11 @@ export const STATION_TAXI_EXCLUSIONS = [
 ];
 
 // ─── CANCELLATION POLICY ─────────────────────
-export const STATION_CANCELLATION_POLICY = [
-  { window: "More than 2 hours before train arrival", charge: "Free cancellation — full refund if advance paid" },
-  { window: "30 min – 2 hours before arrival", charge: "₹150 cancellation fee (or held as credit for next booking)" },
-  { window: "Under 30 min before arrival / no-show", charge: "50% of fare charged" },
-  { window: "Train cancelled / platform change", charge: "No charge — just send us the new ETA on WhatsApp" },
-];
+// Re-exported from the shared policy module so the station pages and the policy
+// page cannot drift apart. These terms were published on 33 station pages while
+// /cancellation-and-refund-policy described a different schedule and never
+// mentioned station transfers; the policy page now names this window.
+export { STATION_TRANSFER_WINDOWS as STATION_CANCELLATION_POLICY } from '@/lib/seo/cancellation-policy';
 
 // ─── EXTENDED FAQs (8 more, route-specific) ─────────────────────
 export function getExtendedStationFaqs(stationName, stationCode, city) {

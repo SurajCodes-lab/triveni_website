@@ -397,12 +397,14 @@ export default function CityToursPage({ city, initialTours = [], nearbyDestinati
                         <div className="absolute inset-0 bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800" />
                       )}
 
-                      {tour.reviews && (
-                        <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-slate-950/70 px-3 py-1 text-xs font-bold text-amber-300 backdrop-blur-md">
-                          <Star className="h-3.5 w-3.5" fill="currentColor" />
-                          {tour.reviews.averageRating}
-                        </span>
-                      )}
+                      {/* REMOVED Week 54: a star badge showing
+                          `tour.reviews.averageRating` on every tour card.
+                          sightseeingData.js stores a per-tour `reviews` object
+                          ({ averageRating: 4.7, totalReviews: 3421 }) that was
+                          never collected from customers, and these city list
+                          pages were the last place it still rendered after the
+                          tour detail pages were cleaned. Removing it here is
+                          what took the count from 24 pages to 0. */}
 
                       <div className="absolute bottom-4 left-4 right-4 z-10">
                         <h3 className="text-lg font-black leading-snug text-white drop-shadow-lg">{tour.name}</h3>
@@ -473,7 +475,7 @@ export default function CityToursPage({ city, initialTours = [], nearbyDestinati
               {
                 icon: Star,
                 title: 'Highly Rated',
-                description: '4.8 average rating from 2000+ travellers across our tours',
+                description: '4.9-star rating on our Google Business Profile, from 354 reviews',
               }
             ].map((feature, index) => (
               <div

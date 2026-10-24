@@ -1,6 +1,6 @@
 import { placesToVisitPages } from '@/utilis/placesToVisitData';
 import PlacesToVisitClient from '@/components/places/PlacesToVisitClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53, wave 3. One of seven near-city destination lists for cities that had
 // a local-taxi page but neither a day-trip list nor a weekend list.
@@ -23,7 +23,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('7 Places to Visit Near Ranthambore by Car | Triveni Cabs'),
-  description: `Best places to visit near Ranthambore by car. Ranthambore Fort (13 km), Surwal Lake (25 km), Chauth Ka Barwara (35 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`,
+  description: tightenDescription(`Best places to visit near Ranthambore by car. Ranthambore Fort (13 km), Surwal Lake (25 km), Chauth Ka Barwara (35 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`),
   keywords: 'places to visit near ranthambore, places near ranthambore, day trips from ranthambore, tourist places near ranthambore, ranthambore nearby places, places to visit near ranthambore by car',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

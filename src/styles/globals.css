@@ -820,3 +820,39 @@ dd {
     backdrop-filter: none;
   }
 }
+
+/* Week 54 — LongTailFAQ moved from a useState accordion to <details>, so every
+   answer is in the served HTML and the collapse works without JavaScript.
+   Safari draws its own disclosure triangle on a <summary> regardless of
+   list-style, and -webkit-details-marker is the only way to remove it. */
+.long-tail-faq-item > summary {
+  list-style: none;
+}
+.long-tail-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.long-tail-faq-item > summary::marker {
+  content: '';
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Call buttons, kept to the places where somebody genuinely wants to ring.
+
+   A tel: tap leaves no trace the CRM can read: no name, no number, no page.
+   Four hundred of them scattered through the page body meant most enquiries
+   arrived as a phone ringing with no record of what the person had been
+   reading. The WhatsApp path captures all of that, so the call buttons are
+   kept to where a caller actually looks for them — the header, the mobile
+   sticky bar, the contact page, and anything explicitly marked urgent — and
+   the duplicated mid-page ones are not shown.
+
+   Done here rather than by deleting four hundred buttons from two hundred and
+   fifty files: one rule, reversible in one line, and no risk of breaking a
+   layout on a page nobody opens for a month. Mark anything that must keep its
+   call button with data-keep-call.
+
+   Switched by NEXT_PUBLIC_CALL_CTAS=all, which removes the body class.
+   ────────────────────────────────────────────────────────────────────────── */
+body.calls-limited a[href^="tel:"]:not([data-keep-call] a):not([data-keep-call]) {
+  display: none !important;
+}

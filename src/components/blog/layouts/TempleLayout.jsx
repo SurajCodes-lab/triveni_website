@@ -12,6 +12,7 @@ import {
 import DynamicSidebar from '../DynamicSidebar';
 import WhatsAppCTA from '../WhatsAppCTA';
 import { rupeeText } from '@/utilis/pricing';
+import { waHref } from '@/utilis/whatsapp';
 
 export default function TempleLayout({ post, relatedLinks }) {
   const formattedDate = new Date(post.date || Date.now()).toLocaleDateString('en-US', {
@@ -89,10 +90,12 @@ export default function TempleLayout({ post, relatedLinks }) {
       {post.attractionData && (
         <section className="bg-slate-50 border-b">
           <div className="max-w-7xl mx-auto px-4 py-6">
-            <h3 className="font-display-serif text-center font-bold text-slate-900 mb-4 flex items-center justify-center gap-2">
+            {/* Week 54: a callout label, not a document section. As an <h3>
+                directly after the <h1> it skipped a heading level. */}
+            <p className="font-display-serif text-center font-bold text-slate-900 mb-4 flex items-center justify-center gap-2">
               <Bell className="w-5 h-5 text-amber-600" />
               Darshan Timings & Information
-            </h3>
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="text-center p-4 bg-[#FACF2D]/10 rounded-xl">
                 <Sun className="w-6 h-6 mx-auto mb-2 text-amber-600" />
@@ -185,7 +188,7 @@ export default function TempleLayout({ post, relatedLinks }) {
                     View All Tours →
                   </Link>
                   <a
-                    href="https://wa.me/917668570551"
+                    href={waHref(`Hi Triveni Cabs, I read your article "${post?.title}" and would like a quote for a trip.`)}
                     className="bg-green-500 text-white px-6 py-3.5 rounded-xl font-bold hover:bg-green-600 transition-colors flex items-center gap-2"
                   >
                     WhatsApp Booking

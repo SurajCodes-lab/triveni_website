@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import CityWeddingPageClient from "@/components/wedding/CityWeddingPageClient";
-import { getDeterministicReviewCount } from "@/lib/seo/review-helpers";
 import { getWeddingCityData, getAllWeddingCitySlugs } from "@/utilis/weddingCityData";
 import { generateWeddingMetadata } from "@/lib/seo/metadata-factory";
 import AEOHead from '@/components/seo/AEOHead';

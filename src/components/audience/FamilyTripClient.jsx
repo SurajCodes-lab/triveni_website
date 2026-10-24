@@ -6,6 +6,7 @@ import { Phone, MapPin, Shield, Users, Star, ChevronRight, Car, CheckCircle2, Ca
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
+import { waHref } from '@/utilis/whatsapp';
 
 /* Verified destination hero photos (public/images/sightseeing/<City>/) */
 const HERO_IMAGES = {
@@ -29,7 +30,7 @@ const GHOST_CTA_DARK =
 
 export default function FamilyTripClient({ data }) {
   const phoneNumber = '7668570551';
-  const whatsappLink = 'https://wa.me/917668570551';
+  const whatsappLink = waHref('Hi Triveni Cabs, I am planning a family trip and would like a quote.');
   const [openFaq, setOpenFaq] = useState(null);
 
   const toggleFaq = (index) => {

@@ -30,6 +30,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import SocialProofStrip from '@/components/shared/SocialProofStrip';
 import InclusionBadges from '@/components/shared/InclusionBadges';
+import { waHref } from '@/utilis/whatsapp';
 
 export default function VehicleHireClient({ vehicle }) {
   const [openFaq, setOpenFaq] = useState(null);
@@ -180,7 +181,8 @@ export default function VehicleHireClient({ vehicle }) {
               Call: +91 76685 70551
             </a>
             <a
-              onClick={() => trackWhatsAppClick('vehicle_hire')} href="https://wa.me/917668570551"
+              onClick={() => trackWhatsAppClick('vehicle_hire')}
+              href={waHref(`Hi Triveni Cabs, I would like to hire a ${vehicle?.name || 'vehicle'}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-500 hover:to-emerald-400 text-white px-8 py-4 rounded-2xl font-bold transition-all duration-300 shadow-xl shadow-green-600/25 hover:shadow-green-500/40 hover:scale-105"
@@ -654,7 +656,7 @@ export default function VehicleHireClient({ vehicle }) {
               Call: +91 76685 70551
             </a>
             <a
-              onClick={() => trackWhatsAppClick('vehicle_hire')} href="https://wa.me/917668570551"
+              onClick={() => trackWhatsAppClick('vehicle_hire')} href={waHref(`Hi Triveni Cabs, I would like to hire a ${vehicle?.name || 'vehicle'}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-500 hover:to-emerald-400 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 shadow-2xl shadow-green-600/30 hover:shadow-green-500/50 hover:scale-105"

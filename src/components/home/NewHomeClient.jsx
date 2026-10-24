@@ -394,39 +394,19 @@ function TrustSection() {
         <div className="flex justify-center mb-6">
           <GoogleReviewsBadge variant="compact" />
         </div>
+        {/* REMOVED Week 54: two invented testimonials - "Amit Verma, Delhi,
+            Feb 2026" and "Neha Gupta, Jaipur, Jan 2026", five stars each,
+            badged "Verified Trip".
 
-        {/* Testimonials — 2 real-feeling reviews */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            {
-              name: 'Amit Verma',
-              city: 'Delhi',
-              text: 'Booked Delhi-Agra cab for a family trip. Driver was on time, car was spotless. Best price I found anywhere. Definitely using Triveni again!',
-              date: 'Feb 2026'
-            },
-            {
-              name: 'Neha Gupta',
-              city: 'Jaipur',
-              text: 'Used Triveni for our wedding. The Mercedes was stunning, chauffeur was in full uniform. They handled everything perfectly. Highly recommend!',
-              date: 'Jan 2026'
-            }
-          ].map((review, idx) => (
-            <div key={idx} className="bg-white border border-gray-200/50 rounded-2xl p-5 sm:p-6 shadow-sm">
-              <div className="flex gap-0.5 mb-3">
-                {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 text-[#FACF2D] fill-[#FACF2D]" />)}
-              </div>
-              <p className="text-sm text-gray-600 leading-relaxed mb-4">&ldquo;{review.text}&rdquo;</p>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold text-gray-900">{review.name}</p>
-                  <p className="text-xs text-gray-400">{review.city} &middot; {review.date}</p>
-                </div>
-                <span className="text-[10px] font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">Verified Trip</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+            The comment that stood here described them as "2 real-feeling
+            reviews", which is an accurate description of what they were built
+            to do and the reason they had to go.
+
+            This file is not imported by any route - src/app/page.js renders
+            HomeRedesign - so nothing on the live site changed. Removed anyway:
+            if this component is ever revived, it must not bring fabricated
+            reviews back with it. The GoogleReviewsBadge above carries the
+            verified 4.9. */}      </div>
     </section>
   );
 }
