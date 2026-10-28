@@ -273,6 +273,58 @@ export default function RoundTripClient({ route, relatedRoutes, corridorLinks = 
         </div>
       </section>
 
+      {/* ━━━ WHEN TO GO, AND WHAT TO KNOW ━━━
+          Week 55. Both fields have been on the record for every one of the 79
+          routes and reached no page. They are the only two blocks on this page
+          written about the destination rather than about the fare, which is why
+          this family measured 15.4% unique against its closest sibling at
+          position 35.2 — nearly everything else here is the same sentence with
+          two place names changed.
+
+          Each is guarded on its own field. */}
+      {(route.bestTime || route.localTip) && (
+        <section id="round-trip-when-to-go" className="py-12 sm:py-16 px-4 sm:px-6">
+          <div className="max-w-5xl mx-auto">
+            <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1">Before you book</p>
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-8">
+              When to go to {route.destination}, and what to know when you get there
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {route.bestTime && (
+                <div className="bg-white/5 rounded-2xl border border-amber-100 p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+                      <Calendar className="w-5 h-5 text-amber-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-black text-amber-300">Best time to go</h3>
+                      <p className="text-xs text-slate-300">{route.destination}</p>
+                    </div>
+                  </div>
+                  <p className="text-sm leading-relaxed text-slate-200">{route.bestTime}</p>
+                </div>
+              )}
+
+              {route.localTip && (
+                <div className="bg-white/5 rounded-2xl border border-amber-100 p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+                      <MapPin className="w-5 h-5 text-amber-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-black text-amber-300">Worth knowing</h3>
+                      <p className="text-xs text-slate-300">From our drivers</p>
+                    </div>
+                  </div>
+                  <p className="text-sm leading-relaxed text-slate-200">{route.localTip}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ━━━ INCLUSIONS / EXCLUSIONS: Two-column visual ━━━ */}
       <section id="round-trip-inclusions" className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
