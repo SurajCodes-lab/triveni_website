@@ -1,6 +1,6 @@
 // src/app/bus-routes/[route]/page.js
 
-import { busFleet, busRoutes, localSightseeing, delhiToAgraRoute, busRouteDescriptions } from '@/utilis/busRoutesData';
+import { busFleet, busRoutes, localSightseeing, busRouteDescriptions, getDetailedBusRoute } from '@/utilis/busRoutesData';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -196,13 +196,17 @@ export default async function BusRoutePage({ params }) {
     };
   };
 
-  // Get detailed route info for Delhi to Agra
-  const getDetailedRouteInfo = () => {
-    if (route === 'delhi-to-agra') {
-      return delhiToAgraRoute;
-    }
-    return null;
-  };
+  // Week 55: the detailed record for whichever route this is.
+  //
+  // This used to be `if (route === 'delhi-to-agra') return delhiToAgraRoute;`
+  // and null for everything else, so seventy-nine of the eighty detailed
+  // records in busRoutesData were unreachable. Each one holds four attractions
+  // with opening hours and entry fees, the route's highlights and its travel
+  // tips — all written per route, all previously invisible.
+  //
+  // See the note on detailedBusRoutes for why the lookup keys on each record's
+  // own `route` field rather than on a slug derived from its constant name.
+  const getDetailedRouteInfo = () => getDetailedBusRoute(route);
 
   const routeDataBase = findRouteData(originFormatted, destinationFormatted);
   // When the busRoutes entry has no distance/drive time, borrow the real figures

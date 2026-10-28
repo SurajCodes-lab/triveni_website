@@ -72,7 +72,7 @@ const realValue = (v) => {
 };
 
 export default function DynamicBusRoutesClient({ data }) {
-  const { routeSlug, origin, destination, routeData, localSightseeing, fleet, routeDescription, relatedRoutes, corridorLinks = [] } = data;
+  const { routeSlug, origin, destination, routeData, localSightseeing, fleet, routeDescription, relatedRoutes, corridorLinks = [], detailedRouteInfo } = data;
 
   // Week 48: the "tempo traveller" and "one-way cab" cross-links further down
   // were synthesised from the corridor name for every bus route, but 35 of the
@@ -110,6 +110,18 @@ export default function DynamicBusRoutesClient({ data }) {
     vehicleType: 'AC bus or mini-bus',
     slug: routeSlug,
   });
+
+  // Week 55: the route's own written detail, previously unreachable for 79 of
+  // the 80 routes. Each is guarded so a route missing one renders without it.
+  const routeAttractions = Array.isArray(detailedRouteInfo?.attractions)
+    ? detailedRouteInfo.attractions.filter((a) => a && a.name)
+    : [];
+  const routeHighlights = Array.isArray(detailedRouteInfo?.highlights)
+    ? detailedRouteInfo.highlights.filter(Boolean)
+    : [];
+  const routeTravelTips = Array.isArray(detailedRouteInfo?.travelTips)
+    ? detailedRouteInfo.travelTips.filter(Boolean)
+    : [];
 
   // Signature bus-size selector — defaults to the size most groups pick.
   const defaultIdx = Math.max(0, fleetList.findIndex((b) => b?.popular));
@@ -843,7 +855,82 @@ export default function DynamicBusRoutesClient({ data }) {
       {/* ============================================ */}
       {/* LOCAL SIGHTSEEING                             */}
       {/* ============================================ */}
-      {localSightseeing.length > 0 && (
+      {/* ============================================ */}
+      {/* WHAT TO SEE — the route's own attractions,    */}
+      {/* with opening hours and entry fees             */}
+      {/* ============================================ */}
+      {routeAttractions.length > 0 ? (
+        <Section tone="light">
+          <AuroraHeading
+            eyebrow="What to see"
+            title={`Opening hours and entry fees in ${destination}`}
+            subtitle={`Tickets are bought at the gate in your own name. Check the closed day before fixing the order of a visit — it is the commonest reason a day in ${destination} goes wrong.`}
+          />
+
+          <div className="mt-12 overflow-x-auto">
+            <table className="w-full min-w-[40rem] border-collapse text-left">
+              <caption className="sr-only">
+                {destination} attractions: opening hours and entry fees for Indian and foreign visitors
+              </caption>
+              <thead>
+                <tr className="border-b border-slate-300">
+                  <th scope="col" className="py-3 pr-4 text-sm font-semibold text-slate-900">Attraction</th>
+                  <th scope="col" className="py-3 pr-4 text-sm font-semibold text-slate-900">Open</th>
+                  <th scope="col" className="py-3 text-sm font-semibold text-slate-900">Entry</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routeAttractions.map((a, i) => (
+                  <tr key={i} className="border-b border-slate-100 align-top">
+                    <th scope="row" className="py-4 pr-4 font-semibold text-slate-900">
+                      {a.name}
+                      {a.description && (
+                        <span className="mt-1 block text-sm font-normal text-slate-500">{a.description}</span>
+                      )}
+                    </th>
+                    <td className="py-4 pr-4 text-slate-700">{a.timings || '—'}</td>
+                    <td className="py-4 text-slate-700">{a.entryFee || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {routeHighlights.length > 0 && (
+            <div className="mt-10 rounded-2xl border border-amber-200 bg-amber-50/50 p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
+                What this route is like
+              </h3>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {routeHighlights.map((h, i) => (
+                  <li key={i} className="flex gap-3 leading-relaxed text-slate-700">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {routeTravelTips.length > 0 && (
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-600">
+                Worth knowing before you book
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {routeTravelTips.map((t, i) => (
+                  <li key={i} className="flex gap-3 leading-relaxed text-slate-700">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Section>
+      ) : localSightseeing.length > 0 ? (
+        /* Fallback: a route whose destination has no detailed attractions still
+           shows the names localSightseeing holds, rather than nothing. */
         <Section tone="light">
           <AuroraHeading
             eyebrow="Tourist attractions"
@@ -864,7 +951,7 @@ export default function DynamicBusRoutesClient({ data }) {
             ))}
           </div>
         </Section>
-      )}
+      ) : null}
 
       {/* ============================================ */}
       {/* WHY CHOOSE US — glass grid                    */}

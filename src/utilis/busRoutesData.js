@@ -34189,3 +34189,122 @@ export const busRouteDescriptions = {
     roadConditions: 'NH48 from Ahmedabad to Udaipur is a well-maintained 2-4 lane highway with gentle Aravalli terrain in the second half. Road quality is consistently good with smooth surfaces. All bus sizes from 22 to 56 seater travel very comfortably on this route. Rest facilities are available at regular intervals.',
   },
 };
+
+/* ====================================================================== *
+ * The detailed route records, reachable.
+ *
+ * WHY THIS EXISTS (Week 55)
+ * -------------------------
+ * There are eighty detailed route records in this file, one per bus route
+ * page, and each carries what makes its page worth reading: four attractions
+ * with opening hours and entry fees split between Indian and foreign
+ * visitors, the road conditions on that corridor, the best season, the real
+ * travel time, travel tips and the bus types that suit the journey.
+ *
+ * Seventy-nine of them were unreachable. The route file resolved a detailed
+ * record like this:
+ *
+ *     const getDetailedRouteInfo = () => {
+ *       if (route === 'delhi-to-agra') return delhiToAgraRoute;
+ *       return null;
+ *     };
+ *
+ * A hardcoded check for one slug. Every other route got null and rendered
+ * from `busRoutes`, which carries a name, a type, a distance and a duration
+ * and nothing else - which is a large part of why this family measures 12.3
+ * per cent unique against its closest sibling.
+ *
+ * Keyed on each record's own `route` field rather than on a slug derived from
+ * the constant name, because turning chandigarhToMcLeodGanjRoute into
+ * chandigarh-to-mcleod-ganj is the kind of transformation that works for
+ * seventy-eight of eighty and fails silently on the rest. The records
+ * identify themselves; this only indexes them.
+ * ====================================================================== */
+export const detailedBusRoutes = {
+  [delhiToAgraRoute.route]: delhiToAgraRoute,
+  [delhiToJaipurRoute.route]: delhiToJaipurRoute,
+  [delhiToUdaipurRoute.route]: delhiToUdaipurRoute,
+  [delhiToJaisalmerRoute.route]: delhiToJaisalmerRoute,
+  [delhiToJodhpurRoute.route]: delhiToJodhpurRoute,
+  [delhiToMountAbuRoute.route]: delhiToMountAbuRoute,
+  [delhiToHaridwarRoute.route]: delhiToHaridwarRoute,
+  [delhiToRishikeshRoute.route]: delhiToRishikeshRoute,
+  [delhiToDehradunRoute.route]: delhiToDehradunRoute,
+  [delhiToMussoorieRoute.route]: delhiToMussoorieRoute,
+  [delhiToNainitalRoute.route]: delhiToNainitalRoute,
+  [delhiToJimCorbettRoute.route]: delhiToJimCorbettRoute,
+  [delhiToLansdowneRoute.route]: delhiToLansdowneRoute,
+  [delhiToManaliRoute.route]: delhiToManaliRoute,
+  [delhiToShimlaRoute.route]: delhiToShimlaRoute,
+  [delhiToKasolRoute.route]: delhiToKasolRoute,
+  [delhiToDharamshalaRoute.route]: delhiToDharamshalaRoute,
+  [delhiToDalhousieRoute.route]: delhiToDalhousieRoute,
+  [delhiToLehLadakhRoute.route]: delhiToLehLadakhRoute,
+  [delhiToAyodhyaRoute.route]: delhiToAyodhyaRoute,
+  [jaipurToDelhiRoute.route]: jaipurToDelhiRoute,
+  [jaipurToAgraRoute.route]: jaipurToAgraRoute,
+  [jaipurToUdaipurRoute.route]: jaipurToUdaipurRoute,
+  [jaipurToJaisalmerRoute.route]: jaipurToJaisalmerRoute,
+  [jaipurToJodhpurRoute.route]: jaipurToJodhpurRoute,
+  [jaipurToMountAbuRoute.route]: jaipurToMountAbuRoute,
+  [jaipurToPushkarRoute.route]: jaipurToPushkarRoute,
+  [jaipurToRanthamboreRoute.route]: jaipurToRanthamboreRoute,
+  [jaipurToAjmerRoute.route]: jaipurToAjmerRoute,
+  [jaipurToBharatpurRoute.route]: jaipurToBharatpurRoute,
+  [agraToDelhiRoute.route]: agraToDelhiRoute,
+  [agraToJaipurRoute.route]: agraToJaipurRoute,
+  [agraToMathuraVrindavanRoute.route]: agraToMathuraVrindavanRoute,
+  [agraToLucknowRoute.route]: agraToLucknowRoute,
+  [agraToAyodhyaRoute.route]: agraToAyodhyaRoute,
+  [agraToVaranasiRoute.route]: agraToVaranasiRoute,
+  [agraToPrayagrajRoute.route]: agraToPrayagrajRoute,
+  [agraToGayaRoute.route]: agraToGayaRoute,
+  [agraToBharatpurRoute.route]: agraToBharatpurRoute,
+  [agraToFatehpurSikriRoute.route]: agraToFatehpurSikriRoute,
+  [haridwarToRishikeshRoute.route]: haridwarToRishikeshRoute,
+  [haridwarToKedarnathRoute.route]: haridwarToKedarnathRoute,
+  [haridwarToBadrinathRoute.route]: haridwarToBadrinathRoute,
+  [haridwarToGangotriRoute.route]: haridwarToGangotriRoute,
+  [haridwarToYamunotriRoute.route]: haridwarToYamunotriRoute,
+  [haridwarToMussoorieRoute.route]: haridwarToMussoorieRoute,
+  [haridwarToAuliRoute.route]: haridwarToAuliRoute,
+  [haridwarToChoptaRoute.route]: haridwarToChoptaRoute,
+  [haridwarToDelhiRoute.route]: haridwarToDelhiRoute,
+  [haridwarToDehradunRoute.route]: haridwarToDehradunRoute,
+  [chandigarhToManaliRoute.route]: chandigarhToManaliRoute,
+  [chandigarhToShimlaRoute.route]: chandigarhToShimlaRoute,
+  [chandigarhToKulluManaliRoute.route]: chandigarhToKulluManaliRoute,
+  [chandigarhToKasolRoute.route]: chandigarhToKasolRoute,
+  [chandigarhToDharamshalaRoute.route]: chandigarhToDharamshalaRoute,
+  [chandigarhToDalhousieRoute.route]: chandigarhToDalhousieRoute,
+  [chandigarhToMcLeodGanjRoute.route]: chandigarhToMcLeodGanjRoute,
+  [chandigarhToSpitiValleyRoute.route]: chandigarhToSpitiValleyRoute,
+  [chandigarhToLehLadakhRoute.route]: chandigarhToLehLadakhRoute,
+  [chandigarhToAmritsarRoute.route]: chandigarhToAmritsarRoute,
+  [udaipurToJodhpurRoute.route]: udaipurToJodhpurRoute,
+  [udaipurToJaisalmerRoute.route]: udaipurToJaisalmerRoute,
+  [udaipurToMountAbuRoute.route]: udaipurToMountAbuRoute,
+  [jodhpurToJaisalmerRoute.route]: jodhpurToJaisalmerRoute,
+  [jodhpurToUdaipurRoute.route]: jodhpurToUdaipurRoute,
+  [jodhpurToMountAbuRoute.route]: jodhpurToMountAbuRoute,
+  [jaisalmerToBikanerRoute.route]: jaisalmerToBikanerRoute,
+  [jaisalmerToUdaipurRoute.route]: jaisalmerToUdaipurRoute,
+  [jaisalmerToJodhpurRoute.route]: jaisalmerToJodhpurRoute,
+  [jaisalmerToDelhiRoute.route]: jaisalmerToDelhiRoute,
+  [delhiToKulluManaliRoute.route]: delhiToKulluManaliRoute,
+  [delhiToBirBillingRoute.route]: delhiToBirBillingRoute,
+  [delhiToSolangValleyRoute.route]: delhiToSolangValleyRoute,
+  [delhiToSpitiValleyRoute.route]: delhiToSpitiValleyRoute,
+  [chandigarhToKazaRoute.route]: chandigarhToKazaRoute,
+  [haridwarToRanikhetRoute.route]: haridwarToRanikhetRoute,
+  [haridwarToNainitalRoute.route]: haridwarToNainitalRoute,
+  [delhiToRanikhetRoute.route]: delhiToRanikhetRoute,
+  [delhiToAmritsarRoute.route]: delhiToAmritsarRoute,
+  [ahmedabadToUdaipurRoute.route]: ahmedabadToUdaipurRoute,
+};
+
+/** The detailed record for a route slug, or null if there is not one. */
+export function getDetailedBusRoute(routeSlug) {
+  if (!routeSlug) return null;
+  return detailedBusRoutes[String(routeSlug)] || null;
+}
