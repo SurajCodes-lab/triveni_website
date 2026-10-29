@@ -62,9 +62,10 @@ const realValue = (v) => {
 };
 
 import OtherVehicleStrip from '@/components/tempo/OtherVehicleStrip';
+import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 
 export default function DynamicTempoRoutesClient({ data, destinationAttractions = [] }) {
-  const { routeSlug, origin, destination, routeData, hasTouristSpots, localSightseeing, fleet, relatedRoutes, corridorLinks = [] } = data;
+  const { routeSlug, origin, destination, routeData, hasTouristSpots, localSightseeing, fleet, relatedRoutes, vehicleProfile, corridorLinks = [] } = data;
 
   const fleetList = useMemo(() => (Array.isArray(fleet) ? fleet : []), [fleet]);
 
@@ -901,6 +902,11 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
       {/* DIRECT ANSWER BOX (AEO/Featured Snippet Target) */}
       {/* ============================================ */}
       {/* Week 49: the Force Urbania and Maharaja pages for the same route, where they exist. */}
+      {/* What a tempo traveller is, and which of the three to book. Placed
+          directly above the strip that links to the Urbania and Maharaja pages
+          for this place, so the comparison and the links it refers to sit
+          together. Renders nothing if the record is missing. */}
+      <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" />
       <OtherVehicleStrip slug={routeSlug} current="tempo-traveller" place="route" />
       <section className="border-b border-slate-100 bg-white py-8 text-slate-900 md:py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

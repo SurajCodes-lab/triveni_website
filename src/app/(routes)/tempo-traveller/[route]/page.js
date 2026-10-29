@@ -22,6 +22,7 @@ import TempoCityClient from '@/components/TempoCityClient';
 // vehicle-page factory and renders its own client, which is why it needed
 // wiring separately from force-urbania and maharaja.
 import { getGroupVehicleCityLocal } from '@/utilis/groupVehicleCityLocal';
+import { getGroupVehicleProfile } from '@/utilis/groupVehicleProfile';
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
 import AdventureActivities from '@/components/content/AdventureActivities';
 import ChardhamTempoClient from '@/components/ChardhamTempoClient';
@@ -554,6 +555,7 @@ export default async function TempoTravellerRoutePage({ params }) {
         <AEOHead pageType="tour" data={{ url: `/tempo-traveller/${route}`, title: `${chardhamData.title} Tempo Traveller` }} />
         <ChardhamTempoClient
           data={chardhamData}
+          vehicleProfile={getGroupVehicleProfile('tempo-traveller')}
           reviews={getYatraReviews(route)}
           reviewCount={VERIFIED.reviewCount}
         />
@@ -733,6 +735,7 @@ export default async function TempoTravellerRoutePage({ params }) {
       ...pageData,
       // Null for cities with no record yet; the client renders nothing then.
       cityLocal: getGroupVehicleCityLocal(cityData.slug),
+      vehicleProfile: getGroupVehicleProfile('tempo-traveller'),
       cityFaqs,
       topDestinations: cityRoutes.slice(0, 8).map(r => ({
         name: r.name,
@@ -1114,7 +1117,11 @@ export default async function TempoTravellerRoutePage({ params }) {
       {/* routeDescription is looked up here rather than in the client, so the
           265 KB tempoTravellerData module stays out of the browser bundle. */}
       <DynamicTempoRoutesClient
-        data={{ ...pageData, routeDescription: routeDescriptions[route] || null }}
+        data={{
+          ...pageData,
+          routeDescription: routeDescriptions[route] || null,
+          vehicleProfile: getGroupVehicleProfile('tempo-traveller'),
+        }}
         destinationAttractions={getAttractionsForCity(pageData.destination)}
       />
 

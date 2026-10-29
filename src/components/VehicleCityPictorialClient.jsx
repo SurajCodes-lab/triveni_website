@@ -21,6 +21,7 @@ import {
   PictorialHero, QuickAnswer, SectionHead, FareTable, PhotoCards, StatBand,
   TrustStrip, FaqAccordion, CtaBand, VehicleSwitch, Eyebrow, Icon, accentFor,
 } from '@/components/pictorial/PictorialKit';
+import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 import { groupDigits } from '@/utilis/pricing';
 
 export default function VehicleCityPictorialClient({ data }) {
@@ -30,6 +31,7 @@ export default function VehicleCityPictorialClient({ data }) {
     vehicle: v,
     cityData,
     cityLocal,
+    vehicleProfile,
     routes = [],
     fleet = [],
     cityFaqs = [],
@@ -130,6 +132,18 @@ export default function VehicleCityPictorialClient({ data }) {
           </div>
         </div>
       </section>
+
+      {/* -- What the vehicle is --
+          The per-vehicle dimension. Everything else on this page is the same as
+          on the sibling page for the other two vehicles, give or take a name, a
+          seat range and a rate; this block, and the comparison inside it, are
+          what make the three pages answer different questions. The component
+          renders nothing when the record is missing. */}
+      <GroupVehicleProfileSection
+        profile={vehicleProfile}
+        label={v.heroLabel}
+        accent={accent}
+      />
 
       {/* ── What hiring a group vehicle here is actually like ──
           Week 55. The four blocks below are the only per-city content on this

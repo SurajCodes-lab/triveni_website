@@ -19,6 +19,7 @@ import { getVehicleTypeConfig, getAllVehicleTypeSlugs } from '@/utilis/vehicleTy
 // of any kind — every city name appeared exactly once in vehicleTypeData, in
 // the city list. See the header of the data file.
 import { getGroupVehicleCityLocal } from '@/utilis/groupVehicleCityLocal';
+import { getGroupVehicleProfile } from '@/utilis/groupVehicleProfile';
 import {
   isNcrLocalitySlug, getNcrLocality, getNcrSlugsForVehicle, getNearbyLocalities,
 } from '@/utilis/ncrLocalityData';
@@ -292,6 +293,10 @@ export function makeVehicleRoutePage(vehicleSlug) {
         // Null for the nine cities that have no record yet, in which case the
         // client renders nothing rather than an empty heading.
         cityLocal: getGroupVehicleCityLocal(cityData.slug),
+        // What the vehicle is, as opposed to what the city is. This is the
+        // only content that differs between this page and the same city's
+        // page for either of the other two vehicles.
+        vehicleProfile: getGroupVehicleProfile(vehicleSlug),
         routes: cityRoutes,
         fleet: vehicle.fleet,
         allCities: allCitiesData,
@@ -400,6 +405,7 @@ export function makeVehicleRoutePage(vehicleSlug) {
 
     const pageData = {
       vehicle: clientVehicle, routeSlug: route, origin, destination, routeData,
+      vehicleProfile: getGroupVehicleProfile(vehicleSlug),
       fleet: vehicle.fleet,
       // Photography for the pictorial template, all resolved here rather than
       // in the client so destinationImage's 265 KB dependency stays server-side.
@@ -665,6 +671,7 @@ export function renderNcrLocalityPage(vehicleSlug, route) {
   const pageData = {
     vehicle: clientVehicle,
     place,
+    vehicleProfile: getGroupVehicleProfile(vehicleSlug),
     fleet: vehicle.fleet,
     faqs,
     nearby: getNearbyLocalities(route, vehicleSlug),

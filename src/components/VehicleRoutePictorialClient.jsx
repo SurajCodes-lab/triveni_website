@@ -20,6 +20,7 @@ import {
   PictorialHero, QuickAnswer, SectionHead, FareTable, PhotoCards, StatBand,
   TrustStrip, FaqAccordion, CtaBand, VehicleSwitch, Eyebrow, Icon, accentFor, TripFareTable, RouteStepper,
 } from '@/components/pictorial/PictorialKit';
+import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 import { groupDigits } from '@/utilis/pricing';
 
 export default function VehicleRoutePictorialClient({ data }) {
@@ -32,6 +33,7 @@ export default function VehicleRoutePictorialClient({ data }) {
     destination,
     routeData = {},
     routeDescription = null,
+    vehicleProfile,
     heroImage,
     fleet = [],
     relatedRoutes = [],
@@ -135,6 +137,18 @@ export default function VehicleRoutePictorialClient({ data }) {
           )}
         </section>
       )}
+
+      {/* -- What the vehicle is --
+          The per-vehicle dimension. Everything else on this page is the same as
+          on the sibling page for the other two vehicles, give or take a name, a
+          seat range and a rate; this block, and the comparison inside it, are
+          what make the three pages answer different questions. The component
+          renders nothing when the record is missing. */}
+      <GroupVehicleProfileSection
+        profile={vehicleProfile}
+        label={v.heroLabel}
+        accent={accent}
+      />
 
       {/* ── The fleet, in photographs ── */}
       {fleet.length > 0 && (

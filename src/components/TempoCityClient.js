@@ -24,6 +24,7 @@ import { getFounderQuoteForContext } from '@/utilis/expertQuotes';
 import { generateLongTailFaqs } from '@/utilis/longTailFaqGenerator';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
+import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 
 import OtherVehicleStrip from '@/components/tempo/OtherVehicleStrip';
 
@@ -32,7 +33,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
   const [hoveredRoute, setHoveredRoute] = useState(null);
   const [showAllVehicles, setShowAllVehicles] = useState(false);
 
-  const { cityData, cityLocal, routes, fleet, cityFaqs = [], topDestinations = [] } = data;
+  const { cityData, cityLocal, routes, fleet, vehicleProfile, cityFaqs = [], topDestinations = [] } = data;
   const shouldReduceMotion = useShouldReduceMotion();
   const [openFaq, setOpenFaq] = useState(0);
 
@@ -318,6 +319,11 @@ export default function TempoCityClient({ data, planningGuide = null }) {
       {/* DIRECT ANSWER + SEATER TABLE (AEO / Featured Snippet target) */}
       {/* ============================================ */}
       {/* Week 49: the Force Urbania and Maharaja pages for this city, where they exist. */}
+      {/* What a tempo traveller is, and which of the three to book. Placed
+          directly above the strip that links to the Urbania and Maharaja pages
+          for this place, so the comparison and the links it refers to sit
+          together. Renders nothing if the record is missing. */}
+      <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" />
       <OtherVehicleStrip slug={cityData.slug} current="tempo-traveller" place="city" />
       <section className="py-12 md:py-16 bg-white border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

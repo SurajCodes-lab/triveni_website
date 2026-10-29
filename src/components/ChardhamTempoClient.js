@@ -20,6 +20,7 @@ import LongTailFAQ from '@/components/seo/LongTailFAQ';
 import { getCitationsForRoute } from '@/utilis/outboundCitations';
 import { getFounderQuoteForContext } from '@/utilis/expertQuotes';
 import { generateLongTailFaqs } from '@/utilis/longTailFaqGenerator';
+import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 import {
     DHAM_FACTS, OPENING_DATES_2026, SEATER_COMPARISON, CHARTER_INCLUSIONS,
     CHARTER_EXCLUSIONS, ROAD_ALTITUDE_TIPS, GROUP_SEATING_GUIDANCE, WHY_TEMPO_ROWS,
@@ -27,7 +28,7 @@ import {
     getSiblingChardhamLinks,
 } from '@/utilis/chardhamData';
 
-export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 0 }) {
+export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 0, vehicleProfile = null }) {
     const { title, origin, destination, duration, intro, whyChoose, packages, itinerary, features, faqs, images, slug } = data;
 
     // ---- Derived AEO/GEO content (computed once per render, no extra fetch) ----
@@ -150,6 +151,13 @@ export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 
                     </div>
                 </div>
             </section>
+
+            {/* What a tempo traveller is, and which of the three to book.
+                A yatra group is choosing a vehicle for eight to eleven days
+                on hill roads, so which of the three it is matters more here
+                than on a city page, not less. Renders nothing if the record
+                is missing. */}
+            <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" />
 
             {/* ============================================ */}
             {/* DIRECT-ANSWER LEAD (AEO / voice / snippet) */}
