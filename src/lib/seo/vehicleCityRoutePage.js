@@ -14,6 +14,11 @@
 import { tempoCities, tempoRoutes, tempoFleet, localSightseeing, routeDescriptions } from '@/utilis/tempoTravellerData';
 import { NOINDEX_ROBOTS, isNoindexPath } from '@/lib/seo/noindex-families.mjs';
 import { getVehicleTypeConfig, getAllVehicleTypeSlugs } from '@/utilis/vehicleTypeConfig';
+// Week 55: what hiring a group vehicle is actually like in each city. The
+// three vehicle families build 24 city pages each and had no per-city content
+// of any kind — every city name appeared exactly once in vehicleTypeData, in
+// the city list. See the header of the data file.
+import { getGroupVehicleCityLocal } from '@/utilis/groupVehicleCityLocal';
 import {
   isNcrLocalitySlug, getNcrLocality, getNcrSlugsForVehicle, getNearbyLocalities,
 } from '@/utilis/ncrLocalityData';
@@ -284,6 +289,9 @@ export function makeVehicleRoutePage(vehicleSlug) {
       const pageData = {
         vehicle: clientVehicle,
         cityData,
+        // Null for the nine cities that have no record yet, in which case the
+        // client renders nothing rather than an empty heading.
+        cityLocal: getGroupVehicleCityLocal(cityData.slug),
         routes: cityRoutes,
         fleet: vehicle.fleet,
         allCities: allCitiesData,

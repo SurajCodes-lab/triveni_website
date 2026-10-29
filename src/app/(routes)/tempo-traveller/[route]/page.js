@@ -18,6 +18,10 @@ import DynamicTempoRoutesClient from '@/components/DynamicTempoRoutes';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
 import { resolveRouteMetrics } from '@/utilis/routeMetrics';
 import TempoCityClient from '@/components/TempoCityClient';
+// Week 55: per-city group-hire detail. This route predates the shared
+// vehicle-page factory and renders its own client, which is why it needed
+// wiring separately from force-urbania and maharaja.
+import { getGroupVehicleCityLocal } from '@/utilis/groupVehicleCityLocal';
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
 import AdventureActivities from '@/components/content/AdventureActivities';
 import ChardhamTempoClient from '@/components/ChardhamTempoClient';
@@ -727,6 +731,8 @@ export default async function TempoTravellerRoutePage({ params }) {
     // DOM (required for the FAQPage/Speakable schema to be valid + for content depth).
     const cityPageData = {
       ...pageData,
+      // Null for cities with no record yet; the client renders nothing then.
+      cityLocal: getGroupVehicleCityLocal(cityData.slug),
       cityFaqs,
       topDestinations: cityRoutes.slice(0, 8).map(r => ({
         name: r.name,

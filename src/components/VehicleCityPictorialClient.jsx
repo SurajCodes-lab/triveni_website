@@ -29,6 +29,7 @@ export default function VehicleCityPictorialClient({ data }) {
   const {
     vehicle: v,
     cityData,
+    cityLocal,
     routes = [],
     fleet = [],
     cityFaqs = [],
@@ -129,6 +130,62 @@ export default function VehicleCityPictorialClient({ data }) {
           </div>
         </div>
       </section>
+
+      {/* ── What hiring a group vehicle here is actually like ──
+          Week 55. The four blocks below are the only per-city content on this
+          page; everything else is the vehicle record with a place name in it.
+          They come before the fares deliberately: where a seventeen-seater can
+          collect, and whether the road takes the length, decide the booking
+          before the rate does. */}
+      {cityLocal && (
+        <section className="border-y border-slate-200 bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+            <SectionHead
+              eyebrow="On the ground"
+              title={`Hiring a group vehicle in ${cityData.name}`}
+              accent={accent}
+            />
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {cityLocal.boarding && (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    Where the group gets on
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.boarding}</p>
+                </div>
+              )}
+
+              {cityLocal.terrain && (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    What the roads out allow
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.terrain}</p>
+                </div>
+              )}
+
+              {cityLocal.groupMix && (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    What groups here travel for
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.groupMix}</p>
+                </div>
+              )}
+
+              {cityLocal.localNote && (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
+                    Worth knowing before you book
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.localNote}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <FareTable
         fleet={fleet}

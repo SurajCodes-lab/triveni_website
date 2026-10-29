@@ -32,7 +32,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
   const [hoveredRoute, setHoveredRoute] = useState(null);
   const [showAllVehicles, setShowAllVehicles] = useState(false);
 
-  const { cityData, routes, fleet, cityFaqs = [], topDestinations = [] } = data;
+  const { cityData, cityLocal, routes, fleet, cityFaqs = [], topDestinations = [] } = data;
   const shouldReduceMotion = useShouldReduceMotion();
   const [openFaq, setOpenFaq] = useState(0);
 
@@ -260,6 +260,59 @@ export default function TempoCityClient({ data, planningGuide = null }) {
         </motion.div>
       </section>
       {planningGuide}
+
+      {/* ============================================ */}
+      {/* WHAT HIRING A GROUP VEHICLE HERE IS LIKE
+          Week 55. The only per-city content on this page — every city name
+          appeared exactly once across the vehicle data, in the city list. Each
+          block is conditional on its own field, and the section on the record,
+          so a city without one renders as before. */}
+      {/* ============================================ */}
+      {cityLocal && (
+        <section className="py-14 md:py-20 bg-white border-b border-gray-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-600">On the ground</p>
+            <h2 className="mt-2 text-2xl md:text-3xl font-black text-slate-900">
+              Hiring a group vehicle in {cityData.name}
+            </h2>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {cityLocal.boarding && (
+                <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    Where the group gets on
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.boarding}</p>
+                </div>
+              )}
+              {cityLocal.terrain && (
+                <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    What the roads out allow
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.terrain}</p>
+                </div>
+              )}
+              {cityLocal.groupMix && (
+                <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    What groups here travel for
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.groupMix}</p>
+                </div>
+              )}
+              {cityLocal.localNote && (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
+                    Worth knowing before you book
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.localNote}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ============================================ */}
       {/* DIRECT ANSWER + SEATER TABLE (AEO / Featured Snippet target) */}
