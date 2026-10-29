@@ -353,6 +353,197 @@ export const groupVehicleCityLocal = {
       'the tunnel should treat it as conditional, and should ask on the day rather than relying ' +
       'on what was true last year.',
   },
+
+  // ── The remaining nine cities, added once the per-vehicle measurement showed
+  //    that within-family differentiation is where this family actually loses.
+  //    Same four fields, same rule about what is not in them.
+
+  ajmer: {
+    groupMix:
+      'Pilgrimage above everything else — groups arriving for the Dargah Sharif, very often on a ' +
+      'route that takes in Pushkar on the same day — together with Rajasthan circuit parties ' +
+      'breaking the Jaipur to Jodhpur run here.',
+    boarding:
+      'The Dargah sits inside the dense old quarter and the lanes approaching it will not take a ' +
+      'long-wheelbase vehicle through. Groups are set down at a distance and walk the last stretch ' +
+      'in through the bazaar. That walk is the part of the day to plan around if anyone in the ' +
+      'party cannot manage distance on foot, and it is what most itineraries leave out.',
+    terrain:
+      'Flat and fast on every approach: 135 km of good highway from Jaipur, 390 km from Delhi. The ' +
+      'only hill is local — the 14 km across to Pushkar crosses a pass, and while the road is ' +
+      'well made it is slow, so a plan that treats Ajmer and Pushkar as the same stop ' +
+      'underestimates the gap between them.',
+    localNote:
+      'Ajmer and Pushkar are usually booked as one trip and they are two stops with two different ' +
+      'vehicle problems. Which of the two the group sleeps in decides where the vehicle can wait ' +
+      'overnight and how early the morning has to start.',
+  },
+
+  pushkar: {
+    groupMix:
+      'Small-group tourism and pilgrimage, almost always combined with Ajmer, and a noticeably ' +
+      'higher share of foreign and independent groups than the rest of Rajasthan sees.',
+    boarding:
+      'The town is built tight around the lake and its ghats, and the bazaar lane through the ' +
+      'middle of it is not a road a group vehicle uses. Vehicles stop at the edge of town and ' +
+      'everything past that point is on foot. For a hotel near the ghats the walk with luggage is ' +
+      'the thing to ask about before booking rather than after.',
+    terrain:
+      'Good highway from Jaipur as far as Ajmer — 150 km in total to Pushkar — and then the pass. ' +
+      'Nothing here punishes a long vehicle, but the last stretch is slow, and it is why an ' +
+      'arrival time worked out from the highway distance alone comes out early.',
+    localNote:
+      'For the week around Kartik Purnima the town holds the camel fair and becomes a different ' +
+      'place: full, with movement around the lake and the fairground managed rather than free. A ' +
+      'group arriving then needs its vehicle and its set-down point settled well in advance. A ' +
+      'group that came for a quiet Pushkar should avoid that week.',
+  },
+
+  mathura: {
+    groupMix:
+      'Pilgrimage, in large numbers, and a high proportion of it arriving and leaving on the same ' +
+      'day. Groups come for Mathura and Vrindavan together, most often from Delhi on the ' +
+      'expressway or up from Agra.',
+    boarding:
+      'Vrindavan is the constraint rather than Mathura. The lanes around the principal temples ' +
+      'take nothing larger than an auto or an e-rickshaw, so the group vehicle stops well short ' +
+      'and the party transfers or walks. Mathura town is manageable, though the older streets are ' +
+      'not, and the two towns sit close enough together that an itinerary treats them as one stop ' +
+      'while the vehicle has to treat them as two.',
+    terrain:
+      'Flat throughout, and fast: 180 km from Delhi on the Yamuna Expressway, 58 km from Agra. ' +
+      'Seating size here is a question of cost and comfort, not of what the road will allow.',
+    localNote:
+      'Holi and Janmashtami fill this whole area, and those are the dates most groups want. On ' +
+      'them the question is not whether a vehicle can be booked but where it can stand and how ' +
+      'far the group will walk, and the honest answer is further than usual.',
+  },
+
+  ayodhya: {
+    groupMix:
+      'Almost entirely pilgrimage, and much of it in large parties — temple groups, extended ' +
+      'families travelling together, and organised tours running Lucknow to Ayodhya to Varanasi.',
+    boarding:
+      'The temple precinct has a vehicle perimeter and the parking sits away from it, so no group ' +
+      'is set down at the entrance. The walk in is part of the visit and it is longer than most ' +
+      'groups expect. Given how much of the traffic here is elderly pilgrims, that walk is the ' +
+      'one thing worth planning the day around.',
+    terrain:
+      'Good national highway on every approach — 135 km from Lucknow, 200 km from Varanasi, 630 km ' +
+      'from Delhi — and recently upgraded. There is no terrain constraint on vehicle size at all.',
+    localNote:
+      'This is a destination whose visitor numbers changed very recently and whose arrangements are ' +
+      'still settling. Where a vehicle may wait, and for how long, is more variable here than in a ' +
+      'long-established pilgrimage town, so a group with a fixed onward departure should leave ' +
+      'more slack than the distances suggest.',
+  },
+
+  dharamshala: {
+    groupMix:
+      'Unusually mixed. Monastery and Tibetan-community visitors, trekking and yoga groups heading ' +
+      'for McLeod Ganj and the villages above it, school and college parties, and cricket crowds ' +
+      'when there is a match at the stadium.',
+    boarding:
+      'Dharamshala itself is straightforward. McLeod Ganj above it is not: the road up is narrow ' +
+      'and climbing, and the village at the top has little room for a large vehicle to turn or ' +
+      'wait. Bhagsu and Dharamkot above that are narrower again. A group staying in the upper ' +
+      'village frequently makes the last stretch in something smaller, and that is better arranged ' +
+      'in advance than discovered on the bends.',
+    terrain:
+      '240 km from Chandigarh and 475 km from Delhi, good highway for most of it and well-made ' +
+      'mountain road after Una, so the difficult driving here is local rather than on the ' +
+      'approach. The run across to Manali is a different matter — 235 km of continuous mountain ' +
+      'road, narrow and slow through the Baijnath and Mandi stretch, which makes it a full day ' +
+      'rather than the half-day the distance implies.',
+    localNote:
+      'The distinction that matters is between Dharamshala and McLeod Ganj, which are spoken of as ' +
+      'one place and are not. A few kilometres and a steep climb separate them, and very nearly ' +
+      'every vehicle-size question in this area turns on which of the two the group is staying in.',
+  },
+
+  mussoorie: {
+    groupMix:
+      'Family and friend groups out of Delhi, school trips in volume, and short-break parties ' +
+      'coming up from Dehradun. Weekends dominate, and they dominate heavily.',
+    boarding:
+      'The Mall is closed to through traffic, so vehicles use the parking at either end and the ' +
+      'group walks in. That is simply how the town works rather than an inconvenience, but it does ' +
+      'mean a hotel\'s distance from a parking area matters more than its address suggests — and ' +
+      'on a weekend those parking areas fill.',
+    terrain:
+      '35 km up from Dehradun on a well-maintained road with sharp hairpin bends, 290 km from ' +
+      'Delhi in total. The climb is short and the bends are tight, and a 26-seater will take it ' +
+      'slowly. For a large group staying above the Mall, two smaller vehicles are often the ' +
+      'better answer.',
+    localNote:
+      'Mussoorie is close enough to Dehradun that groups treat the pair as one trip, and the 35 km ' +
+      'between them is an hour of mountain road rather than a transfer. Planning a late arrival ' +
+      'into Dehradun and a same-evening run up the hill is the commonest way a first day here ' +
+      'goes wrong.',
+  },
+
+  nainital: {
+    groupMix:
+      'Family groups and school parties out of Delhi and the western plains, plus Kumaon circuit ' +
+      'tours using the town as a base for Bhimtal, Mukteshwar or Ranikhet.',
+    boarding:
+      'The Mall along the lake is restricted and large vehicles park away from the centre rather ' +
+      'than at the hotel door. A group with luggage should expect a walk or a short local transfer ' +
+      'at the end of the drive, and on a peak weekend the parking is the real constraint on the ' +
+      'whole arrival.',
+    terrain:
+      '300 km from Delhi, good highway as far as Haldwani, then 30 km of winding hill road with ' +
+      'hairpin bends up to the lake. That last half-hour is the entire terrain question here: ' +
+      'comfortable in a 12- or 17-seater, slow in anything longer.',
+    localNote:
+      'The approach is easy and the arrival is not, which catches groups out in a particular way. ' +
+      'The drive gets planned from the highway distance, and then the last 30 km, the parking and ' +
+      'the walk together take far more time than the map allowed for.',
+  },
+
+  jaisalmer: {
+    groupMix:
+      'Desert tourism, and sharply seasonal. Camp groups, wedding parties through the winter, ' +
+      'photography and heritage tours, and Rajasthan circuits arriving across from Jodhpur.',
+    boarding:
+      'The fort is a living fort and its lanes take nothing larger than a two-wheeler or a small ' +
+      'auto. A group staying inside it is set down at the parking below and walks up with whatever ' +
+      'it is carrying, which is a real consideration rather than a detail. Desert camps outside ' +
+      'town are reached by narrower approach roads with sand at the edges, where a long vehicle ' +
+      'needs a driver who knows where it can be turned.',
+    terrain:
+      '285 km from Jodhpur straight across the Thar on flat highway, which makes it one of the ' +
+      'easier long drives in Rajasthan for a large vehicle. From Delhi it is 780 km and not a ' +
+      'single day with a group aboard. Nothing in the terrain limits seating size here; the ' +
+      'distances are what limit the plan.',
+    localNote:
+      'Everything here is organised around the heat. The usable season is winter, and within a day ' +
+      'the desert programme happens early and late rather than in the middle. A vehicle schedule ' +
+      'copied from a Delhi or Jaipur itinerary will put the group out in the open at the wrong ' +
+      'hours.',
+  },
+
+  'mount-abu': {
+    groupMix:
+      'Family and pilgrimage groups — the Dilwara temples and the Brahma Kumaris campus both draw ' +
+      'organised parties — together with Gujarat and Rajasthan holiday traffic, this being the ' +
+      'only hill station either state has.',
+    boarding:
+      'The town is small and built around Nakki Lake, and the central stretch is congested in the ' +
+      'evenings when everyone is out. A large vehicle sets the group down and then parks away from ' +
+      'the lake rather than waiting beside it. Dilwara is a short drive out and presents no ' +
+      'difficulty.',
+    terrain:
+      'This is the defining fact about Mount Abu: the last 27 km up from Abu Road is a continuous ' +
+      'climb of hairpin bends. The ghat is well maintained and it is slow, and it decides the ' +
+      'arrival time rather than the 225 km from Ahmedabad or the 165 km from Udaipur that come ' +
+      'before it. A 26-seater will make the climb and will take noticeably longer over it than a ' +
+      '17-seater.',
+    localNote:
+      'Arrival time is the thing to get right. Groups budget for the highway and not for the ghat, ' +
+      'and then climb it after dark on their first day. Timing that climb for daylight is worth an ' +
+      'hour of rearranging elsewhere in the plan.',
+  },
 };
 
 /** The local record for a city, matched case-insensitively, or null. */
