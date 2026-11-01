@@ -40,6 +40,7 @@
  */
 import { distanceRoutes } from './distanceData';
 import { routeDescriptions } from './tempoTravellerData';
+import { getCorridorNotesSupplement } from './corridorNotesSupplement';
 
 export function getCorridorNotes(slug) {
   if (!slug) return null;
@@ -47,7 +48,12 @@ export function getCorridorNotes(slug) {
 
   if (!record) {
     const route = routeDescriptions?.[String(slug)];
-    if (!route) return null;
+    if (!route) {
+      // Week 56. Neither source covers 63 journeys out of the nine cities added
+      // to these families later, and those 169 pages measured 6.8% unique --
+      // the weakest on the site. The supplement carries written notes for them.
+      return getCorridorNotesSupplement(slug);
+    }
 
     const routeNotes = {};
     if (route.roadConditions) routeNotes.roadCondition = route.roadConditions;

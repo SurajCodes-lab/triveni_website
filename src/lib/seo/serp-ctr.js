@@ -548,18 +548,57 @@ export function buildDistanceMeta(route, slug) {
   );
 
   // Sentence 1 answers the question asked: how far, by which road, how long.
-  // Sentence 2 carries the measured toll where the site has one, or the fare.
-  // Sentence 3 is the booking line. tightenDescription drops whole trailing
-  // sentences on the longest pairs, so the distance answer always survives.
-  const plural = toll && toll.plazaCount === 1 ? '' : 's';
-  const answer = `${pair} distance is ${km} km by road via ${highway}, ${hours} by car.`;
-  const description = tightenDescription(
-    toll
-      ? `${answer} Toll ${formatINR(toll.car)} for a car across ${toll.plazaCount} plaza${plural}; ` +
-        `AC sedan cab ${fare} ${unitLower}, SUV ${suv}. Call 7668570551 to book.`
-      : `${answer} AC sedan cab ${fare} ${unitLower}, SUV ${suv}, Tempo ${tempo}; toll extra. ` +
-        `Call 7668570551 to book.`,
-    DESC_BUDGET);
+  // Sentence 2 carries the measured toll where the site has one, and the fare.
+  //
+  // Both sentences have to FIT. Week 52 established that the fare is the only
+  // part of a distance listing Google's own answer panel does not already
+  // show, and took this family from 65% of pages carrying a fare to 100%. When
+  // DESC_BUDGET came down from 200 to 155 in Week 56 the pair stopped fitting
+  // on the toll variant by about three characters, tightenDescription dropped
+  // the whole second sentence as designed, and fare coverage here fell to 25%
+  // — undoing the best-evidenced click-rate change in the programme.
+  //
+  // So sentence 1 is compact ("distance:" rather than "distance is ... by
+  // road"), the plaza count moved off the description, and the booking line is
+  // gone: a phone number in a snippet is worth far less than the fare, and the
+  // page carries the number in several other places.
+  // The highway field carries the road number AND its via-towns, e.g.
+  // "NH-9 via Hapur, Moradabad & Kashipur", which ran sentence 1 to 115
+  // characters on the longest pairs and pushed the fare back out. The road
+  // number alone is what belongs in a 155-character snippet; the via-towns are
+  // on the page, where there is room for them.
+  const road = String(highway || '').split(/\s+via\s+/i)[0].trim() || highway;
+  const answer = `${pair} distance: ${km} km via ${road}, ${hours} by car.`;
+  // The fare has to survive on EVERY pair, and a fixed sentence cannot manage
+  // that: the longest road names run sentence 1 to 103 characters, and a local
+  // package route spells its unit as "on the 4 hr/40 km local package", which
+  // alone is 31. A fixed pair of sentences therefore fits on some pages and
+  // drops the fare on the rest — which is how fare coverage here went to 25%
+  // and then 81% on two earlier attempts at this.
+  //
+  // So the fare line is chosen the same way the title is: longest variant that
+  // fits the room left over. The last variant is short enough to fit beside
+  // any sentence 1 this family produces, so the fare is never dropped.
+  const room = DESC_BUDGET - answer.length - 1;
+  const fareVariants = toll
+    ? [
+        `Toll ${formatINR(toll.car)} for a car; AC sedan cab ${fare} ${unitLower}, SUV ${suv}.`,
+        `Toll ${formatINR(toll.car)} for a car; sedan cab ${fare}, SUV ${suv}.`,
+        `Toll ${formatINR(toll.car)}; sedan ${fare}, SUV ${suv}.`,
+        `Toll ${formatINR(toll.car)}; sedan ${fare}.`,
+        `Sedan cab ${fare}.`,
+      ]
+    : [
+        `AC sedan cab ${fare} ${unitLower}, SUV ${suv}, Tempo ${tempo}; toll extra.`,
+        `AC sedan cab ${fare} ${unitLower}, SUV ${suv}; toll extra.`,
+        `Sedan cab ${fare}, SUV ${suv}, Tempo ${tempo}; toll extra.`,
+        `Sedan cab ${fare}, SUV ${suv}; toll extra.`,
+        `Sedan ${fare}, SUV ${suv}.`,
+        `Sedan cab ${fare}.`,
+      ];
+  const fareLine =
+    fareVariants.find((v) => v.length <= room) || fareVariants[fareVariants.length - 1];
+  const description = tightenDescription(`${answer} ${fareLine}`, DESC_BUDGET);
 
   const ogTitle = clamp(
     toll
