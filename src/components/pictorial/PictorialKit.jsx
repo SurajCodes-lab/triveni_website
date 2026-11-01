@@ -191,7 +191,15 @@ export function QuickAnswer({ accent, children }) {
       <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <Eyebrow accent={accent}>In short</Eyebrow>
-          <p className="mt-2 text-[15px] leading-relaxed text-slate-700 sm:text-base">{children}</p>
+          {/* Week 56: this paragraph is the page's answer and carried no class,
+              so the speakable specification every page emits resolved to
+              nothing on the 800+ pages built from the pictorial templates. */}
+          <p
+            className="direct-answer mt-2 text-[15px] leading-relaxed text-slate-700 sm:text-base"
+            data-snippet-type="direct-answer"
+          >
+            {children}
+          </p>
         </div>
       </div>
     </section>

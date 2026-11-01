@@ -18,6 +18,7 @@ import {
   getTodayDate,
 } from "@/lib/seo/speakable-helpers";
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { tightenDescription } from '@/lib/seo/serp-ctr';
 
 const SITE_URL = "https://www.trivenicabs.in";
 export const revalidate = 3600;
@@ -84,7 +85,7 @@ export async function generateMetadata({ params }) {
   const url = `${SITE_URL}/event-transportation-service/${slug}/${citySlug}`;
   const startPrice = type.packages?.[0]?.price?.replace("Starting ", "") || "";
   const title = `${type.name} in ${city.name}${startPrice ? ` from ${startPrice}` : ""}`;
-  const description = `${type.title} in ${city.name}. Guest shuttles, coordinated fleet & coordinator for ${city.name} events. 500+ vehicles, GST invoice, 24/7 support. Call 7668570551.`;
+  const description = tightenDescription(`${type.title} in ${city.name}. Guest shuttles, coordinated fleet & coordinator for ${city.name} events. 500+ vehicles, GST invoice, 24/7 support. Call 7668570551.`);
   const ogTitle = `${type.title} in ${city.name} — Coordinated Fleet & Coordinator | Triveni Cabs™`;
 
   return {

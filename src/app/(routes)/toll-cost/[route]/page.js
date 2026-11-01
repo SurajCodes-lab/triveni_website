@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: planningEstimate ? reviewedTitle : title,
-    description: planningEstimate ? reviewedDescription : description,
+    description: tightenDescription(planningEstimate ? reviewedDescription : description),
     keywords: [
       `${o} to ${d} toll cost`,
       `${o} to ${d} toll tax`,
@@ -80,7 +80,7 @@ export async function generateMetadata({ params }) {
     alternates: { canonical: `/toll-cost/${slug}` },
     openGraph: {
       title: planningEstimate ? reviewedTitle : ogTitle,
-      description: planningEstimate ? reviewedDescription : description,
+      description: tightenDescription(planningEstimate ? reviewedDescription : description),
       type: 'website',
       locale: 'en_IN',
       url: `https://www.trivenicabs.in/toll-cost/${slug}`,
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
       title: planningEstimate ? reviewedTitle : ogTitle,
-      description: planningEstimate ? reviewedDescription : description,
+      description: tightenDescription(planningEstimate ? reviewedDescription : description),
       creator: '@trivenicabs',
       site: '@trivenicabs',
       images: [getOgImageForSlug(slug)],

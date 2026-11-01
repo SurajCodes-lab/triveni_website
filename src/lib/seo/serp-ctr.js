@@ -69,8 +69,21 @@ function dropStubClause(str) {
   return isStub && head.length >= 20 ? head : s;
 }
 
-/** Google renders roughly 155-160 characters; 200 is the hard ceiling we allow. */
-export const DESC_BUDGET = 200;
+/**
+ * Google renders roughly 155-160 characters of a description.
+ *
+ * This was 200 — described as a hard ceiling, and treated by the generators as
+ * a target. Measured across the built output in Week 56: the median description
+ * was 157 characters, 2,262 pages exceeded 155 and 1,967 exceeded 165. So
+ * nearly half the site was writing a closing clause that the result discarded
+ * before anyone read it, and the generators were respecting a budget rather
+ * than exceeding one.
+ *
+ * 155 is what the result actually shows. tightenDescription drops whole
+ * trailing sentences to reach it, so the text stays readable rather than being
+ * cut mid-clause.
+ */
+export const DESC_BUDGET = 155;
 
 /**
  * Trim a description to a budget without cutting through a sentence.

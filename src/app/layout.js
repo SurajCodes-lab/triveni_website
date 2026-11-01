@@ -262,7 +262,6 @@ const structuredData = {
         ".direct-answer",
         ".key-stats",
         ".faq-answer",
-        ".summary-box",
         "[data-speakable]"
       ]
     }

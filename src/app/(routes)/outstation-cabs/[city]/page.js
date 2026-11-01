@@ -30,8 +30,7 @@ export async function generateMetadata({ params }) {
   const routeCount = cityData.popularRoutes.length;
 
   const title = tightenTitle(`Outstation Cabs from ${cityData.city} | ${routeCount}0+ Routes from \u20B9${lowestFare.toLocaleString('en-IN')} \u2014 4.9\u2605`);
-  const description = `Book outstation cabs from ${cityData.city} starting \u20B9${groupDigits(cityData.vehicleOptions[0].perKm)}/km. ${routeCount}0+ routes with one-way & round trip options. Sedan, SUV, Tempo Traveller. Verified drivers, AC vehicles. Call 7668570551 for instant booking.`;
-
+  const description = tightenDescription(`Book outstation cabs from ${cityData.city} starting \u20B9${groupDigits(cityData.vehicleOptions[0].perKm)}/km. ${routeCount}0+ routes with one-way & round trip options. Sedan, SUV, Tempo Traveller. Verified drivers, AC vehicles. Call 7668570551 for instant booking.`);
   return {
     title,
     description,

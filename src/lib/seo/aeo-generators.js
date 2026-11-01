@@ -19,7 +19,6 @@ export function generateSpeakableSchema(page) {
     '.faq-answer',
     '.key-info',
     'article > p:first-of-type',
-    '.summary-box'
   ];
 
   return {
@@ -432,7 +431,6 @@ export function generateCompleteAEOSchema(pageType, data = {}) {
         '.faq-answer',
         '.key-stats',
         '.key-info',
-        '.summary-box',
         '[data-snippet-type]',
         '[data-citation-source]'
       ]

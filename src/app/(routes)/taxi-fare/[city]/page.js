@@ -3,7 +3,7 @@ import { getTaxiFareCity, getAllTaxiFareSlugs, getRelatedTaxiFareCities } from '
 import CityTaxiFareClient from '@/components/taxi-fare/CityTaxiFareClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 import { BASE_URL } from '@/lib/seo/constants';
 export const revalidate = 3600;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   }
 
   const title = tightenTitle(`Taxi Fare in ${cityData.city} | ₹${groupDigits(cityData.baseFare.sedan)}/km | Fare Calculator 2026`);
-  const description = `${cityData.city} taxi fare starts at ₹${groupDigits(cityData.baseFare.sedan)}/km for Sedan, ₹${groupDigits(cityData.baseFare.suv)}/km for SUV. Compare with Ola/Uber — save ${cityData.comparisonWithOla.savings}. No surge pricing. Popular route fares, surcharges & fare calculator. Call 7668570551.`;
+  const description = tightenDescription(`${cityData.city} taxi fare starts at ₹${groupDigits(cityData.baseFare.sedan)}/km for Sedan, ₹${groupDigits(cityData.baseFare.suv)}/km for SUV. Compare with Ola/Uber — save ${cityData.comparisonWithOla.savings}. No surge pricing. Popular route fares, surcharges & fare calculator. Call 7668570551.`);
   const ogTitle = `${cityData.city} Taxi Fare Guide 2026 — ₹${groupDigits(cityData.baseFare.sedan)}/km Sedan | Save ${cityData.comparisonWithOla.savings} vs Ola/Uber | Triveni Cabs™`;
 
   return {

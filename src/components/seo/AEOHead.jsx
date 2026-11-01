@@ -30,10 +30,17 @@ function buildSpeakableSchema(url, title, updatedOn) {
       '@type': 'SpeakableSpecification',
       cssSelector: [
         '.direct-answer',
+        // Week 56. Both of these are answer paragraphs the page templates
+        // already render, and neither was listed — so 1,879 pages declared a
+        // speakable section whose selectors matched no element on the page.
+        // `speakable-answer` is the answer line in the SEO quick-answer card;
+        // `speakable-lead` is the one-line answer under the heading on the
+        // route, distance, toll and round-trip templates.
+        '.speakable-answer',
+        '.speakable-lead',
         '.faq-answer',
         '.key-info',
         '.key-stats',
-        '.summary-box',
         '[data-snippet-type]',
         '[data-citation-source]'
       ]
