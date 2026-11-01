@@ -59,6 +59,24 @@ function getHighlights(record) {
   return chips.slice(0, 5);
 }
 
+function getTourFit(record) {
+  const stops = (record.monuments || []).filter(Boolean);
+  const stopSummary = stops.slice(0, 3).join(', ');
+  const remainingStops = stops.length - 3;
+  const itinerarySummary = remainingStops > 0
+    ? `${stopSummary} and ${remainingStops} more stop${remainingStops === 1 ? '' : 's'}`
+    : stopSummary;
+
+  return {
+    bestFor: itinerarySummary
+      ? `Travellers who want ${itinerarySummary} on a ${record.duration} itinerary, with hotel pickup in ${record.vehicle}.`
+      : `Travellers who want a guided ${record.duration} itinerary with hotel pickup in ${record.vehicle}.`,
+    considerInstead: record.vehicleSeats
+      ? `Choose a larger vehicle or a separate group booking if more than ${record.vehicleSeats} people will travel together.`
+      : 'Choose a different booking if your group needs a larger vehicle or a different travel pace.',
+  };
+}
+
 // Money-route cross-links per tour cityKey. Every href below is a slug that
 // exists in its own data file: sightseeingTours (sightseeingData.js),
 // oneWayRoutes (oneWayCabData.js), roundTripRoutes (roundTripData.js) and
@@ -135,6 +153,7 @@ export default function ToursWithGuideClient({
   const savings = Math.max(0, separateTotal - record.bundledFare);
 
   const highlights = getHighlights(record);
+  const tourFit = getTourFit(record);
   const pulse = getBookingPulse(record.slug);
 
   const galleryImages = record.gallery || [];
@@ -309,6 +328,23 @@ export default function ToursWithGuideClient({
           source="Triveni Cabs™ licensed-guide partnership data"
           className="shadow-[0_30px_80px_-30px_rgba(251,191,36,0.3)]"
         />
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div className="rounded-2xl border border-amber-400/20 bg-[#12111a] p-6 sm:p-7">
+          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300">Choose the right plan</p>
+          <h2 className="mt-2 text-2xl font-black text-white">Is this tour the right fit?</h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-emerald-300/20 bg-emerald-400/5 p-4">
+              <p className="text-sm font-bold text-emerald-200">Choose this when</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{tourFit.bestFor}</p>
+            </div>
+            <div className="rounded-xl border border-amber-300/20 bg-amber-400/5 p-4">
+              <p className="text-sm font-bold text-amber-200">Consider another plan when</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{tourFit.considerInstead}</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ============= PRICE CARD + MONUMENT GRID ============= */}

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getCorridorTripCost, getAllCorridorTripCostSlugs } from '@/utilis/corridorTripCostData';
 import TripCostClient from '@/components/trip-cost/TripCostClient';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveTripCostAnswer } from '@/utilis/directAnswers';
 import { servedHref } from '@/lib/seo/route-exists';
@@ -266,6 +267,7 @@ export default async function TripCostPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <TripCostClient
         data={t}
+        corridorNotes={getCorridorNotes(route)}
         links={links}
         shortAnswer={answer ? (
           <DirectAnswer heading={answer.heading} lead={answer.lead} facts={answer.facts} note={answer.note} />

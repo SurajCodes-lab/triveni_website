@@ -162,11 +162,6 @@ export default async function RailwayStationPage({ params }) {
       "postalCode": "282006",
       "addressCountry": "IN",
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "27.1767",
-      "longitude": "78.0081",
-    },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],

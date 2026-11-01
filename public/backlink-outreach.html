@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triveni Cabs — Backlink Outreach</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; background: #f5f7fb; color: #172033; }
+    body { margin: 0; }
+    main { max-width: 980px; margin: 0 auto; padding: 32px 18px 56px; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 42px); }
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    p { line-height: 1.55; }
+    .lead { color: #526079; max-width: 720px; }
+    .notice { border-left: 4px solid #f0a500; background: #fff7e7; padding: 12px 16px; border-radius: 8px; }
+    .panel, .card { background: #fff; border: 1px solid #dbe2ef; border-radius: 14px; box-shadow: 0 8px 22px rgba(31, 47, 80, .06); }
+    .panel { padding: 20px; margin: 24px 0; }
+    .form-grid, .cards { display: grid; gap: 16px; }
+    .form-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    label { display: grid; gap: 7px; font-weight: 700; font-size: 14px; }
+    input { box-sizing: border-box; width: 100%; padding: 11px; border: 1px solid #b9c5d8; border-radius: 8px; font: inherit; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .meta { color: #526079; font-size: 14px; margin: 0; }
+    .email { color: #155eef; font-weight: 700; word-break: break-word; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 8px; }
+    a.button, button { cursor: pointer; border: 0; border-radius: 8px; padding: 10px 13px; font: inherit; font-weight: 700; text-decoration: none; }
+    a.primary { background: #155eef; color: #fff; }
+    a.secondary { background: #e9eef8; color: #172033; }
+    button.copy { background: #e8f7ee; color: #176b39; }
+    .small { color: #6b778c; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Backlink Outreach</h1>
+    <p class="lead">Enter your signature once, then click a recipient to open a prefilled draft. Personalise the article reference before sending.</p>
+    <p class="notice"><strong>Important:</strong> These buttons open a draft only. Your mail provider requires you to review and press Send. Do not pay for placements or request dofollow links.</p>
+
+    <section class="panel" aria-labelledby="sender-heading">
+      <h2 id="sender-heading">Your signature</h2>
+      <div class="form-grid">
+        <label>Name <input id="senderName" placeholder="Your name"></label>
+        <label>Role <input id="senderRole" placeholder="e.g. Outreach Manager"></label>
+        <label>Phone <input id="senderPhone" placeholder="Your phone number"></label>
+        <label>Email <input id="senderEmail" type="email" placeholder="Your email address"></label>
+      </div>
+    </section>
+
+    <section class="cards" id="recipients" aria-label="Outreach recipients"></section>
+  </main>
+
+  <script>
+    const recipients = [
+      {
+        name: 'eUttaranchal',
+        email: 'team@euttaranchal.com',
+        angle: 'Delhi–Rishikesh road-planning resource',
+        subject: 'Optional Delhi–Rishikesh road-planning resource for your readers',
+        body: `Hello eUttaranchal team,
+
+I was reading your Uttarakhand trip-planning coverage. We maintain a practical Delhi–Rishikesh driving reference that brings together the route's recorded distance, typical travel duration, road notes and named stops:
+https://www.trivenicabs.in/travel-by-car/delhi-to-rishikesh
+
+If it is useful for readers planning their approach to Rishikesh, please feel free to review it as an optional resource. We are not seeking a paid placement; we will follow your editorial and link policy. If the page is not a fit, no action is needed.
+
+Regards,
+{{signature}}`
+      },
+      {
+        name: 'IndiTales',
+        email: 'inditales@gmail.com',
+        angle: 'Original Delhi–Agra road-trip planning contribution',
+        subject: 'Original road-trip planning contribution for IndiTales readers',
+        body: `Hello Anuradha,
+
+I enjoyed IndiTales' heritage and road-trip coverage. We can offer a concise, original planning note for travellers driving from Delhi to Agra: how to structure the journey, what to verify before leaving, and where a traveller may need to allow time for stops. The underlying route reference is:
+https://www.trivenicabs.in/travel-by-car/delhi-to-agra
+
+The contribution would be written for your readers, fact-checked against the published route data, and free of promotional or ranking claims. If this fits your editorial scope, may I send a 150-word outline for review?
+
+Regards,
+{{signature}}`
+      },
+      {
+        name: 'The Better India',
+        email: 'editorial@thebetterindia.com',
+        angle: 'Original North India road-trip planning story',
+        subject: 'Story idea: a practical North India road-trip planning resource',
+        body: `Hello editorial team,
+
+I am writing with an original travel-planning story idea for readers preparing for a long North India road trip. The proposed piece would focus on the decisions travellers can make before departure: realistic journey pacing, break planning, and the difference between a route plan and live road advice.
+
+We can supply a concise, original outline and the supporting route reference:
+https://www.trivenicabs.in/travel-by-car/delhi-to-manali
+
+The story would be written for your editorial standards and would not ask for paid placement or a guaranteed link. If this is relevant to your travel desk, may I send the outline?
+
+Regards,
+{{signature}}`
+      },
+      {
+        name: 'Voyager (IMVoyager)',
+        email: 'imvoyager18@gmail.com',
+        angle: 'Data-led Delhi–Manali road-trip contribution',
+        subject: 'Data-led road-trip planning idea for Voyager readers',
+        body: `Hello Sandy and Vyjay,
+
+I have been reading Voyager's destination and road-trip content. We would like to propose a small reader-first contribution: the practical planning questions to settle before a Delhi–Manali drive, such as journey pacing and stop planning, with clear separation between recorded route notes and live conditions.
+
+The supporting route page is:
+https://www.trivenicabs.in/travel-by-car/delhi-to-manali
+
+We can provide an original outline rather than republish existing copy. This is not a paid-post request; we will follow your editorial policy and disclosure requirements. Would an outline be useful for review?
+
+Regards,
+{{signature}}`
+      },
+      {
+        name: 'Travel And Tour World',
+        email: 'tuhin@travelandtourworld.com',
+        angle: 'B2B group ground-transport operations contribution',
+        subject: 'Source offer: group ground-transport planning for North India',
+        body: `Hello Tuhin,
+
+I would like to offer a short, source-based contribution on a practical group-travel question: when a coach, tempo traveller, or cab is operationally suitable for a North India itinerary with a final-mile transfer.
+
+As an example of the underlying reader resource, this Delhi–Rishikesh guide sets out the recorded trip scenarios without presenting a universal answer:
+https://www.trivenicabs.in/bus-vs-cab/delhi-to-rishikesh
+
+If this is relevant to your B2B travel coverage, I can send a concise outline with all operational claims tied to a published source. This is an editorial contribution offer, not a paid-placement request.
+
+Regards,
+{{signature}}`
+      }
+    ];
+
+    const getSignature = () => {
+      const name = document.querySelector('#senderName').value.trim() || '[Your name]';
+      const role = document.querySelector('#senderRole').value.trim() || '[Your role]';
+      const phone = document.querySelector('#senderPhone').value.trim() || '[Your phone]';
+      const email = document.querySelector('#senderEmail').value.trim() || '[Your email]';
+      return `${name}\nTriveni Cabs\n${role} | ${phone} | ${email}`;
+    };
+
+    const getBody = (recipient) => recipient.body.replace('{{signature}}', getSignature());
+    const mailtoUrl = (recipient) => `mailto:${recipient.email}?subject=${encodeURIComponent(recipient.subject)}&body=${encodeURIComponent(getBody(recipient))}`;
+    const gmailUrl = (recipient) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient.email)}&su=${encodeURIComponent(recipient.subject)}&body=${encodeURIComponent(getBody(recipient))}`;
+
+    const render = () => {
+      const container = document.querySelector('#recipients');
+      container.innerHTML = recipients.map((recipient, index) => `
+        <article class="card">
+          <h2>${recipient.name}</h2>
+          <p class="email">${recipient.email}</p>
+          <p class="meta">${recipient.angle}</p>
+          <p class="small">Review the draft, add one recent article reference, then send once.</p>
+          <div class="actions">
+            <a class="button primary" href="${mailtoUrl(recipient)}">Open email draft</a>
+            <a class="button secondary" href="${gmailUrl(recipient)}" target="_blank" rel="noopener">Open in Gmail</a>
+            <button class="copy" type="button" data-copy="${index}">Copy draft</button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-copy]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const recipient = recipients[Number(button.dataset.copy)];
+          await navigator.clipboard.writeText(`To: ${recipient.email}\nSubject: ${recipient.subject}\n\n${getBody(recipient)}`);
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = 'Copy draft'; }, 1600);
+        });
+      });
+    };
+
+    document.querySelectorAll('input').forEach((input) => input.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

@@ -248,6 +248,40 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
 
       <SocialProofStrip theme="dark" />
 
+      {Array.isArray(tour.itinerary) && tour.itinerary.length > 0 && (
+        <section className="bg-slate-950 px-4 py-12 text-white md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-4xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
+                Route at a glance
+              </p>
+              <h2 className="mt-2 text-2xl font-bold md:text-3xl">
+                How this {tour.duration} pilgrimage unfolds
+              </h2>
+              {tour.route && (
+                <p className="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">
+                  {tour.route}
+                </p>
+              )}
+            </div>
+            <ol className="mt-7 grid gap-4 md:grid-cols-3">
+              {tour.itinerary.slice(0, 3).map((day) => (
+                <li key={day.day} className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-300">Day {day.day}</p>
+                  <h3 className="mt-2 font-bold text-white">{day.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{day.description}</p>
+                </li>
+              ))}
+            </ol>
+            {tour.itinerary.length > 3 && (
+              <p className="mt-5 text-sm text-slate-400">
+                The full itinerary continues through day {tour.itinerary[tour.itinerary.length - 1].day} below.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* ABOUT THIS JOURNEY SECTION */}
       <section className="py-16 md:py-20 bg-gradient-to-b from-white via-orange-50/30 to-amber-50/30 relative overflow-hidden">
 

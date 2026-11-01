@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getVehicleHireRoute, getAllVehicleHireRoutes, getVehicleSpec } from '@/utilis/vehicleRouteHireData';
 import VehicleHireClient from '@/components/vehicle-hire/VehicleHireClient';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
@@ -176,7 +177,11 @@ export default async function VehicleHirePage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <AEOHead pageType="route" data={{ url: `/${VEHICLE_SLUG}/${slug}`, title: `${vehicleSpec.name} Hire: ${routeData.origin} to ${routeData.destination}`, origin: routeData.origin, destination: routeData.destination, city: routeData.origin }} />
-      <VehicleHireClient vehicleSpec={vehicleSpec} routeData={routeData} />
+      <VehicleHireClient
+        vehicleSpec={vehicleSpec}
+        routeData={routeData}
+        corridorNotes={getCorridorNotes(slug)}
+      />
     </>
   );
 }

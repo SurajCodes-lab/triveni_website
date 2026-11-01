@@ -8,6 +8,15 @@ import {
   getAllTourSlugs,
   getTourBySlug,
 } from '@/utilis/toursWithGuideData';
+// Week 55: seven pages were added to this family — four consolidated single-day
+// tours at the slug a person actually searches for (there was a
+// taj-mahal-tour-with-guide-sedan but no taj-mahal-tour-with-guide) and three
+// multi-day Golden Triangle itineraries. They are a separate data module with a
+// separate view, so this route serves two designs: the pre-existing 80 records
+// render as before, and the seven new slugs render the Week 55 design. Nothing
+// about the original 80 changes.
+import { GUIDE_TOUR_SLUGS } from '@/utilis/tourGuide/tours';
+import { guideTourPage } from '@/lib/seo/tourGuidePage';
 
 /**
  * Generate a short, deterministic SKU under Google Merchant Listing's
@@ -77,11 +86,14 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getAllTourSlugs().map((slug) => ({ slug }));
+  return [...getAllTourSlugs(), ...GUIDE_TOUR_SLUGS].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  if (GUIDE_TOUR_SLUGS.includes(slug)) {
+    return guideTourPage(slug).generateMetadata();
+  }
   const record = getTourBySlug(slug);
   if (!record) return {};
   const md = generateTourWithGuideMetadata({
@@ -105,6 +117,10 @@ export async function generateMetadata({ params }) {
 
 export default async function ToursWithGuideSlugPage({ params }) {
   const { slug } = await params;
+  if (GUIDE_TOUR_SLUGS.includes(slug)) {
+    const NewTourPage = guideTourPage(slug).default;
+    return <NewTourPage />;
+  }
   const record = getTourBySlug(slug);
   if (!record) return notFound();
 

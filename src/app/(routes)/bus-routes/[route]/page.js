@@ -7,6 +7,7 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 import DynamicBusRoutesClient from '@/components/DynamicBusRoutesClient';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import { resolveRouteMetrics } from '@/utilis/routeMetrics';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { getMoneyPageLinks, getSiloHubLinks } from '@/lib/seo/linkingHelper';
@@ -576,7 +577,9 @@ export default async function BusRoutePage({ params }) {
       )}
       <AEOHead pageType="route" data={{ url: `/bus-routes/${route}`, title: `${originFormatted} to ${destinationFormatted} Bus Service` }} />
 
-      <DynamicBusRoutesClient data={pageData} />
+      <DynamicBusRoutesClient
+        data={{ ...pageData, corridorNotes: getCorridorNotes(route) }}
+      />
 
       <div className="container mx-auto px-4 pb-12">
         <RelatedLinks

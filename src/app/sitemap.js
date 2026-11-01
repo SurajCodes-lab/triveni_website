@@ -62,6 +62,17 @@ import { getAllTravelOptionsSlugs } from "@/utilis/travelOptionsData";
 import { getAllTrainTaxiSlugs } from "@/utilis/trainTaxiData";
 import { getAllMonthSlugs } from "@/utilis/monthlyCalendarData";
 import { getAllTourSlugs as getAllToursWithGuideSlugs, getToursByGroup as getToursWithGuideByGroup } from "@/utilis/toursWithGuideData";
+// Week 55: the guide-hire family, enumerated from its own data for the same
+// reason as the five families above it — a hardcoded list here is a list that
+// goes stale the next time the family grows, and the 0.6 catch-all sweep is a
+// safety net rather than a substitute for listing a family properly.
+import {
+  CITY_GUIDE_SLUGS,
+  CITY_LANGUAGE_SLUGS,
+  MONUMENT_GUIDE_SLUGS,
+  GUIDE_STATIC_PAGES,
+} from "@/utilis/tourGuide";
+import { GUIDE_TOUR_PATHS } from "@/utilis/tourGuide/tours";
 
 // Corporate and Event slugs for sitemap
 const corporateIndustrySlugs = [
@@ -1100,6 +1111,68 @@ export default function sitemap() {
       lastModified: lastContentUpdate,
       changeFrequency: 'monthly',
       priority: 0.85,
+    });
+  });
+
+  // ---- the guide-hire family (Week 55) ----
+  //
+  // Ten city guide-hire pages. Written per city rather than generated, which is
+  // why they carry their own monuments, fees, itineraries and FAQs, and why they
+  // sit at the same priority as the other hand-written families rather than
+  // being swept in at 0.6.
+  CITY_GUIDE_SLUGS.forEach((slug) => {
+    urls.push({
+      url: `${baseUrl}/${slug}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    });
+  });
+
+  // Thirteen monument guide-fee pages. Each answers a figure ("{monument} guide
+  // fee") and a judgement ("do you need a guide at X") — and four of the
+  // thirteen answer the second one with no, which is why they are worth
+  // indexing rather than being thirteen more pages that say yes.
+  MONUMENT_GUIDE_SLUGS.forEach((slug) => {
+    urls.push({
+      url: `${baseUrl}/${slug}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    });
+  });
+
+  // The hundred city-and-language pages. Listed at 0.75 rather than the city
+  // pages' 0.85: they are the deeper, more specific layer, and the city page is
+  // the one that should win when both could rank for the same query.
+  CITY_LANGUAGE_SLUGS.forEach((slug) => {
+    urls.push({
+      url: `${baseUrl}/${slug}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    });
+  });
+
+  // The seven guided-tour pages added under /tours-with-guide/ — four
+  // consolidated single-day tours at the slug a person actually searches for,
+  // and three multi-day itineraries.
+  GUIDE_TOUR_PATHS.forEach((path) => {
+    urls.push({
+      url: `${baseUrl}${path}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    });
+  });
+
+  // The hub, the rate card and the trust pages.
+  GUIDE_STATIC_PAGES.forEach((pg) => {
+    urls.push({
+      url: `${baseUrl}${pg.path}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'monthly',
+      priority: pg.layer === 'Service hub' ? 0.9 : 0.8,
     });
   });
 

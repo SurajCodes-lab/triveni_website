@@ -1,0 +1,778 @@
+/* src/components/tourguide/tourguide.module.css
+ *
+ * The three-dimensional and motion layer for the guide-hire family.
+ *
+ * WHY CSS RATHER THAN WEBGL
+ * -------------------------
+ * These are 88 programmatic landing pages whose entire job is to be found and
+ * then read. A WebGL scene on each one would cost a 150KB+ parse on the
+ * critical path, push the largest contentful paint behind a canvas that renders
+ * nothing a crawler can read, and make the interaction-to-next-paint worse on
+ * exactly the mid-range Android phones most of this traffic arrives on. The
+ * repository already refuses a web font for the same reason.
+ *
+ * So the depth here is real and it is done with the compositor: perspective and
+ * translate3d on layered planes, pointer-tracked rotateX/rotateY on cards,
+ * genuine 3D flips, specular sweeps, scroll-drawn rails and depth-stacked
+ * photography. All of it runs on transform and opacity, which the browser
+ * handles off the main thread, and all of it decorates markup that is already
+ * complete and server-rendered. Turn JavaScript off and every page is intact.
+ *
+ * MOTION IS OPT-IN BY THE READER
+ * ------------------------------
+ * Every animated rule is gated on the element carrying a data attribute that
+ * the motion island sets only after it has checked prefers-reduced-motion. The
+ * final block switches the whole system off for anyone who has asked their
+ * operating system for less movement, which includes a measurable share of
+ * visitors and all of the ones for whom parallax causes actual nausea.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Stage: the shared perspective context
+ * ------------------------------------------------------------------ */
+
+.stage {
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+.page {
+  background: var(--tg-tint);
+  color: #1A1512;
+  overflow-x: clip;
+}
+
+/* ------------------------------------------------------------------ *
+ * Hero: layered photographic planes with pointer and scroll parallax
+ * ------------------------------------------------------------------ */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--tg-ink);
+  transform-style: preserve-3d;
+}
+
+.heroTall { min-height: clamp(560px, 86vh, 860px); }
+.heroMid  { min-height: clamp(480px, 72vh, 720px); }
+
+/* The photograph itself. Scaled slightly beyond the frame so that parallax
+ * translation never exposes an edge. */
+.heroPhoto {
+  position: absolute;
+  inset: -6% -4%;
+  z-index: 0;
+  will-change: transform;
+  transition: transform 900ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.heroPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+/* Two scrims rather than one: a vertical gradient that guarantees text
+ * contrast at the bottom, and a coloured wash in the city's own palette so the
+ * photograph is tinted into the page instead of sitting on top of it. */
+.scrimBottom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to top, var(--tg-ink) 4%, rgba(0, 0, 0, 0.72) 32%, rgba(0, 0, 0, 0.28) 62%, rgba(0, 0, 0, 0.42) 100%),
+    radial-gradient(130% 90% at 18% 92%, var(--tg-glow-b) 0%, transparent 62%);
+}
+
+.scrimSide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, var(--tg-ink) 2%, rgba(0, 0, 0, 0.82) 34%, rgba(0, 0, 0, 0.34) 64%, rgba(0, 0, 0, 0.12) 100%),
+    radial-gradient(110% 120% at 6% 50%, var(--tg-glow-b) 0%, transparent 58%);
+}
+
+/* A soft lamp in the accent colour, drifting on pointer movement. Purely
+ * atmospheric, and the first thing reduced-motion removes. */
+.heroGlow {
+  position: absolute;
+  z-index: 2;
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  right: -8%;
+  top: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--tg-glow-a) 0%, transparent 68%);
+  filter: blur(14px);
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 1200ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.heroBody {
+  position: relative;
+  z-index: 3;
+  transform-style: preserve-3d;
+}
+
+/* The display heading. A real serif stack — the site ships no web font, so this
+ * borrows whatever Georgia-class face the device already has, which is the one
+ * typographic move available at zero network cost. */
+.display {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  letter-spacing: -0.018em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.displayAccent { color: var(--tg-accent-warm); }
+
+/* Eyebrow rule that draws itself in from the left. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 2px;
+  background: var(--tg-accent);
+  transform-origin: left center;
+}
+
+/* ------------------------------------------------------------------ *
+ * Fact chips: the key numbers, lifted on their own plane
+ * ------------------------------------------------------------------ */
+
+.chipRow {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .chipRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.chip {
+  position: relative;
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform 420ms cubic-bezier(.16, 1, .3, 1), background 420ms ease, border-color 420ms ease;
+}
+
+.chip:hover {
+  transform: translate3d(0, -4px, 28px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--tg-accent);
+}
+
+.chipLabel {
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.chipValue {
+  margin-top: 0.2rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tilt: pointer-tracked rotation on a card
+ * ------------------------------------------------------------------ */
+
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 520ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.tilt[data-tilting='1'] {
+  transition: transform 90ms linear;
+}
+
+.tiltInner { transform-style: preserve-3d; }
+
+.lift { transform: translateZ(40px); }
+
+/* The specular sweep that sells a tilt as a physical surface. Its position is
+ * written by the motion island from the same pointer coordinates as the
+ * rotation, so highlight and angle agree. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    38% 56% at var(--tg-sheen-x, 50%) var(--tg-sheen-y, 0%),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.06) 42%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.tilt:hover .sheen { opacity: 1; }
+
+/* ------------------------------------------------------------------ *
+ * Licence card: the credential motif, as an object you can turn over
+ * ------------------------------------------------------------------ */
+
+.licence {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  color: #fff;
+  background:
+    linear-gradient(135deg, var(--tg-ink) 0%, var(--tg-ink-soft) 58%, var(--tg-ink) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.07) inset,
+    0 42px 80px -44px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+/* A guilloche-style engine-turned pattern, the way a real licence or banknote
+ * is printed. Two overlapping conic repeats, no image request. */
+.licence::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  opacity: 0.1;
+  background:
+    repeating-conic-gradient(from 0deg at 30% 40%, var(--tg-accent) 0deg 1deg, transparent 1deg 7deg),
+    repeating-conic-gradient(from 20deg at 72% 64%, var(--tg-accent-warm) 0deg 1deg, transparent 1deg 9deg);
+  pointer-events: none;
+}
+
+.licenceScript {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  line-height: 1;
+  color: var(--tg-accent-warm);
+  text-shadow: 0 2px 24px var(--tg-glow-a);
+}
+
+.licenceHole {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 2px dashed var(--tg-accent);
+  display: grid;
+  place-items: center;
+  color: var(--tg-accent);
+  font-size: 0.5625rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Flip: monument fact cards that turn over
+ * ------------------------------------------------------------------ */
+
+.flip {
+  position: relative;
+  transform-style: preserve-3d;
+  min-height: 15.5rem;
+}
+
+/* height: auto in the stacked (no-JS) state so two faces in normal flow grow
+ * the card instead of overflowing a fixed 15.5rem box. The absolute, fixed-
+ * height version applies only once the flip itself does. */
+.flipInner {
+  position: relative;
+  width: 100%;
+  height: auto;
+  transform-style: preserve-3d;
+  transition: transform 720ms cubic-bezier(.22, 1, .28, 1);
+}
+
+:global([data-tg-motion='1']) .flipInner {
+  height: 100%;
+  min-height: inherit;
+}
+
+.flip[data-flipped='1'] .flipInner { transform: rotateY(180deg); }
+
+/* Same principle as the reveal above: the 3D flip is applied only once the
+ * motion island has stamped the root. Without it both faces are laid out in
+ * normal flow, stacked, so the back of a monument card — its hours, its fee,
+ * what the guide covers — is readable without JavaScript instead of being
+ * rotated permanently out of view. The flip is an enhancement, never the only
+ * route to the content. */
+.flipFace {
+  position: relative;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+:global([data-tg-motion='1']) .flipFace {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flipBack { margin-top: 0.75rem; }
+
+:global([data-tg-motion='1']) .flipBack {
+  margin-top: 0;
+  transform: rotateY(180deg);
+}
+
+/* ------------------------------------------------------------------ *
+ * Scroll reveal
+ * ------------------------------------------------------------------ */
+
+/* Content is visible by DEFAULT. The hidden-then-revealed state applies only
+ * once the motion island has mounted and stamped data-tg-motion on the root.
+ *
+ * WHY IT IS THE WRONG WAY ROUND OTHERWISE (and was, until this was found on
+ * production): the server ships ~60 data-reveal blocks per page with no
+ * data-in attribute. With the hidden state unconditional, every one of those
+ * blocks paints at opacity 0 and stays there until an IntersectionObserver
+ * gets to it — so the page renders "half", with the hero and a few stray
+ * elements showing and most of the body blank. Worse, it is permanent rather
+ * than transient if anything prevents the island from running: a JS error
+ * earlier on the page, a blocked bundle, a client that does not execute
+ * JavaScript at all. The reveal is decoration; the text is the product. The
+ * text cannot be contingent on the decoration working.
+ *
+ * Flash is avoided by ordering inside GuideMotion: it marks everything already
+ * inside the viewport as data-in="1" FIRST, and only then sets the root flag,
+ * so nothing visible is ever hidden after paint. Blocks below the fold are
+ * hidden while off-screen, which no one sees.
+ */
+.reveal[data-reveal] {
+  transition: opacity 760ms cubic-bezier(.16, 1, .3, 1), transform 760ms cubic-bezier(.16, 1, .3, 1);
+}
+
+:global([data-tg-motion='1']) .reveal[data-reveal]:not([data-in='1']) {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+.reveal[data-reveal][data-in='1'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ------------------------------------------------------------------ *
+ * Itinerary rail: a line that draws itself as you scroll past it
+ * ------------------------------------------------------------------ */
+
+.rail { position: relative; }
+
+.railTrack {
+  position: absolute;
+  left: 1.3125rem;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background: var(--tg-line);
+  overflow: hidden;
+}
+
+.railFill {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--tg-rail, 0%);
+  background: linear-gradient(to bottom, var(--tg-accent), var(--tg-accent-warm));
+  transition: height 260ms linear;
+}
+
+.railStop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.625rem 1fr;
+  gap: 1rem;
+  padding-block: 0.6rem;
+}
+
+.railDot {
+  position: relative;
+  z-index: 1;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 0.7rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--tg-accent-ink);
+  background: var(--tg-accent);
+  box-shadow: 0 10px 24px -12px var(--tg-glow-a);
+  transform: translateZ(0);
+  transition: transform 420ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.railStop:hover .railDot { transform: translate3d(0, -2px, 22px) scale(1.06); }
+
+/* ------------------------------------------------------------------ *
+ * Photo mosaic: depth-stacked photography
+ * ------------------------------------------------------------------ */
+
+.mosaic {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 880px) {
+  .mosaic {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 10.5rem;
+  }
+  /* A deliberate rhythm rather than a uniform grid: the first photograph takes
+   * four columns and two rows, the rest fill around it. */
+  .mosaic > *:nth-child(1) { grid-column: span 4; grid-row: span 2; }
+  .mosaic > *:nth-child(2) { grid-column: span 2; }
+  .mosaic > *:nth-child(3) { grid-column: span 2; }
+  .mosaic > *:nth-child(4) { grid-column: span 2; }
+  .mosaic > *:nth-child(5) { grid-column: span 2; }
+  .mosaic > *:nth-child(6) { grid-column: span 2; }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  min-height: 9.5rem;
+  background: var(--tg-ink);
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(.16, 1, .3, 1), box-shadow 560ms ease;
+  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.5);
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(.16, 1, .3, 1), filter 560ms ease;
+}
+
+.tile:hover {
+  transform: translate3d(0, -6px, 48px);
+  box-shadow: 0 44px 70px -34px rgba(0, 0, 0, 0.62);
+  z-index: 2;
+}
+
+.tile:hover img { transform: scale(1.07); }
+
+.tileCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem 1rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+  transform: translateY(0.4rem);
+  opacity: 0;
+  transition: transform 460ms cubic-bezier(.16, 1, .3, 1), opacity 460ms ease;
+}
+
+.tile:hover .tileCaption { transform: translateY(0); opacity: 1; }
+
+/* Keep captions legible for keyboard users and on touch, where :hover is a lie. */
+.tile:focus-within .tileCaption { transform: translateY(0); opacity: 1; }
+
+@media (hover: none) {
+  .tileCaption { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------------ *
+ * Rate card: stacked planes with a counting figure
+ * ------------------------------------------------------------------ */
+
+.rateCard {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--tg-line);
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(.16, 1, .3, 1), box-shadow 520ms ease, border-color 520ms ease;
+  box-shadow: 0 16px 36px -28px rgba(0, 0, 0, 0.3);
+}
+
+.rateCard:hover {
+  transform: translate3d(0, -6px, 40px);
+  border-color: var(--tg-accent);
+  box-shadow: 0 48px 76px -40px var(--tg-glow-b);
+}
+
+.rateCardFeature {
+  background: linear-gradient(150deg, var(--tg-ink) 0%, var(--tg-ink-soft) 100%);
+  color: #fff;
+  border-color: transparent;
+}
+
+.figure {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* A hairline ticket notch, so the rate card reads as a priced thing. */
+.notch {
+  position: relative;
+}
+
+.notch::before,
+.notch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--tg-tint-alt);
+  transform: translateY(-50%);
+}
+
+.notch::before { left: -0.5625rem; }
+.notch::after { right: -0.5625rem; }
+
+/* ------------------------------------------------------------------ *
+ * Language marquee: the ten scripts, moving
+ * ------------------------------------------------------------------ */
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  align-items: center;
+  animation: tgSlide 42s linear infinite;
+}
+
+.marquee:hover .marqueeTrack { animation-play-state: paused; }
+
+@keyframes tgSlide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+
+.marqueeItem {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  white-space: nowrap;
+  color: var(--tg-ink);
+  opacity: 0.26;
+  transition: opacity 320ms ease, color 320ms ease;
+}
+
+.marqueeItem:hover { opacity: 1; color: var(--tg-accent); }
+
+/* ------------------------------------------------------------------ *
+ * Verdict: the monument pages' answer, carried as an object
+ * ------------------------------------------------------------------ */
+
+.verdict {
+  position: relative;
+  border-radius: 1.4rem;
+  padding: 1.75rem;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(140deg, var(--tg-ink) 0%, var(--tg-ink-soft) 72%, var(--tg-ink) 100%);
+  transform-style: preserve-3d;
+}
+
+.verdictMark {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-size: clamp(3.5rem, 11vw, 7rem);
+  line-height: 0.82;
+  color: var(--tg-accent);
+  text-shadow: 0 6px 40px var(--tg-glow-a);
+}
+
+.verdictNo .verdictMark { color: #9FB3C8; text-shadow: 0 6px 40px rgba(159, 179, 200, 0.3); }
+
+/* ------------------------------------------------------------------ *
+ * Table: a data table that survives a 360px screen
+ * ------------------------------------------------------------------ */
+
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--tg-line);
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: 34rem;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--tg-ink);
+  color: #fff;
+  text-align: left;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--tg-line);
+  vertical-align: top;
+}
+
+.table tbody tr {
+  transition: background 260ms ease;
+}
+
+.table tbody tr:hover { background: var(--tg-tint-alt); }
+
+.table tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--tg-accent);
+}
+
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ *
+ * Chip links: the cross-link matrix
+ * ------------------------------------------------------------------ */
+
+.linkChip {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--tg-line);
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #241C16;
+  transform: translateZ(0);
+  transition: transform 340ms cubic-bezier(.16, 1, .3, 1), border-color 340ms ease, box-shadow 340ms ease;
+}
+
+.linkChip:hover {
+  transform: translate3d(0, -3px, 24px);
+  border-color: var(--tg-accent);
+  box-shadow: 0 22px 36px -24px var(--tg-glow-b);
+}
+
+.linkChip span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--tg-ink);
+  opacity: 0.6;
+}
+
+/* ------------------------------------------------------------------ *
+ * Section furniture
+ * ------------------------------------------------------------------ */
+
+.sectionNum {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  line-height: 0.8;
+  color: var(--tg-ink);
+  opacity: 0.07;
+  user-select: none;
+}
+
+.pullQuote {
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1), box-shadow 300ms ease;
+}
+
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-18deg);
+  transition: left 620ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.cta:hover { transform: translateY(-2px); }
+.cta:hover::after { left: 110%; }
+
+/* ------------------------------------------------------------------ *
+ * The reader's own preference wins over all of the above
+ * ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .heroPhoto,
+  .heroGlow,
+  .chip,
+  .tilt,
+  .tile,
+  .tile img,
+  .tileCaption,
+  .rateCard,
+  .railDot,
+  .linkChip,
+  .flipInner,
+  .cta,
+  .cta::after,
+  .reveal[data-reveal] {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .marqueeTrack { animation: none !important; }
+  .reveal[data-reveal] { opacity: 1 !important; }
+  .tileCaption { opacity: 1 !important; }
+  .sheen { display: none; }
+}

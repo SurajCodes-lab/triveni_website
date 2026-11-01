@@ -48,6 +48,7 @@ import RouteLine from '@/components/ui/RouteLine';
 // client slice is only used for the origin-hub fallback.
 import clientSlugs from '@/generated/client-slugs.json';
 import { groupDigits } from '@/utilis/pricing';
+import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 
 const TRUST_ROW = '4.9★ · Since 2015 · No hidden charges · Pay after trip';
 
@@ -72,7 +73,7 @@ const realValue = (v) => {
 };
 
 export default function DynamicBusRoutesClient({ data }) {
-  const { routeSlug, origin, destination, routeData, localSightseeing, fleet, routeDescription, relatedRoutes, corridorLinks = [], detailedRouteInfo } = data;
+  const { routeSlug, origin, destination, routeData, localSightseeing, fleet, routeDescription, relatedRoutes, corridorLinks = [], detailedRouteInfo, corridorNotes } = data;
 
   // Week 48: the "tempo traveller" and "one-way cab" cross-links further down
   // were synthesised from the corridor name for every bus route, but 35 of the
@@ -1165,6 +1166,12 @@ export default function DynamicBusRoutesClient({ data }) {
           </div>
         </div>
       </section>
+
+      <CorridorNotesSection
+        notes={corridorNotes}
+        origin={origin}
+        destination={destination}
+      />
 
       {/* RICH-UI + RANKING BLOCK — May 23 sprint (Bus route variant) */}
       <BusRouteRichBlock origin={origin} destination={destination} routeData={routeData} routeDescription={routeDescription} />

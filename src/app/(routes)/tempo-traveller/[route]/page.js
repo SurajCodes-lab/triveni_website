@@ -23,6 +23,7 @@ import TempoCityClient from '@/components/TempoCityClient';
 // wiring separately from force-urbania and maharaja.
 import { getGroupVehicleCityLocal } from '@/utilis/groupVehicleCityLocal';
 import { getGroupVehicleProfile } from '@/utilis/groupVehicleProfile';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
 import AdventureActivities from '@/components/content/AdventureActivities';
 import ChardhamTempoClient from '@/components/ChardhamTempoClient';
@@ -1121,6 +1122,7 @@ export default async function TempoTravellerRoutePage({ params }) {
           ...pageData,
           routeDescription: routeDescriptions[route] || null,
           vehicleProfile: getGroupVehicleProfile('tempo-traveller'),
+          corridorNotes: getCorridorNotes(route),
         }}
         destinationAttractions={getAttractionsForCity(pageData.destination)}
       />

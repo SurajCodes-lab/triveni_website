@@ -16,6 +16,7 @@ import FleetShowcase from '@/components/shared/FleetShowcase';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import DataTable from '@/components/seo/DataTable';
 import { groupDigits } from '@/utilis/pricing';
+import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 
 const WA = <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>;
 
@@ -28,7 +29,7 @@ function ScoreBar({ value, max = 5, color = 'bg-indigo-500' }) {
   );
 }
 
-export default function BusVsCabClient({ route, relatedRoutes }) {
+export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = null, decisionGuide = null }) {
   const [selectedPassengers, setSelectedPassengers] = useState(2);
 
   const whatsappMsg = `Hi, I want to book a cab from ${route.origin} to ${route.destination} (${route.distanceKm} km). Please share the best fare.`;
@@ -167,6 +168,48 @@ export default function BusVsCabClient({ route, relatedRoutes }) {
         className="bg-slate-900"
       />
 
+      <section className="bg-slate-900 pb-12 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-[10px] font-bold text-[#FACF2D] uppercase tracking-widest mb-2">Choose for your trip</p>
+          <h2 className="text-2xl sm:text-3xl font-black text-white mb-6">The practical choice on this route</h2>
+          {decisionGuide ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {[
+                ['What changes this journey', Route, 'text-[#FACF2D]', decisionGuide.constraint],
+                ['Choose bus when', Bus, 'text-blue-300', decisionGuide.busFit],
+                ['Choose cab when', Car, 'text-indigo-300', decisionGuide.cabFit],
+              ].map(([heading, Icon, accent, body]) => (
+                <div key={heading} className="rounded-xl border border-white/10 bg-white/5 p-5">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className={`w-5 h-5 ${accent}`} />
+                    <h3 className="font-bold text-white text-sm">{heading}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{body}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {route.scenarios.slice(0, 3).map((scenario) => {
+                const cabWins = scenario.winner === 'Cab' || scenario.winner.includes('Cab');
+                return (
+                  <div key={scenario.scenario} className="rounded-xl border border-white/10 bg-white/5 p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-bold text-white text-sm">{scenario.scenario}</h3>
+                      {cabWins ? <Car className="w-5 h-5 text-indigo-300" /> : <Bus className="w-5 h-5 text-blue-300" />}
+                    </div>
+                    <p className={`mt-3 text-xs font-black uppercase tracking-wider ${cabWins ? 'text-indigo-300' : 'text-blue-300'}`}>
+                      Best fit: {scenario.winner}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{scenario.reason}</p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* ━━━ SCORE BARS: Visual metric comparison ━━━ */}
       <section className="bg-slate-900 py-8 sm:py-10 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
@@ -302,6 +345,16 @@ export default function BusVsCabClient({ route, relatedRoutes }) {
       </section>
 
       {/* ━━━ INTERACTIVE PASSENGER COST CALCULATOR ━━━ */}
+      {/* What the drive is actually like. Read from distanceData.js, which
+          carries a road condition, a best-time note and a local tip for every
+          one of its 126 corridors and had been reaching only the distance
+          family. Renders nothing when this corridor has no record. */}
+      <CorridorNotesSection
+        notes={corridorNotes}
+        origin={route.origin}
+        destination={route.destination}
+      />
+
       <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-900">
         <div className="max-w-4xl mx-auto">
           <ScrollReveal>
@@ -374,10 +427,10 @@ export default function BusVsCabClient({ route, relatedRoutes }) {
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">Travel Scenarios</p>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-8">Who Should Choose What?</h2>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-8">Other Trip Situations</h2>
           </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {route.scenarios.map((s, i) => (
+            {route.scenarios.slice(3).map((s, i) => (
               <ScrollReveal key={i} delay={i * 60}>
                 <div className="bg-white rounded-xl p-5 border border-slate-100 hover:border-indigo-200 hover:shadow-md transition-all">
                   <div className="flex items-center justify-between mb-3">

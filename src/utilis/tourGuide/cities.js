@@ -36,6 +36,11 @@
 
 export const GUIDE_CITY_ORDER = [
   'delhi', 'agra', 'jaipur', 'udaipur', 'varanasi', 'amritsar', 'jodhpur', 'rishikesh',
+  // Added when the twenty-five translated pages were dropped. Both are North
+  // India, both already had a hub, a travel guide, a sightseeing page and real
+  // photography on this site, and both reach an inbound audience the original
+  // eight do not: Haridwar the pilgrimage traffic, Jaisalmer the desert circuit.
+  'haridwar', 'jaisalmer',
 ];
 
 export const GUIDE_CITIES = {
@@ -977,7 +982,325 @@ export const GUIDE_CITIES = {
       { href: '/local-taxi/rishikesh', label: 'Rishikesh local taxi by the hour' },
     ],
   },
+
+  // =====================================================================
+  haridwar: {
+    key: 'haridwar',
+    name: 'Haridwar',
+    slug: 'haridwar-tour-guide',
+    state: 'Uttarakhand',
+    region: 'north',
+    licenceRegion: 'Northern Region',
+    lat: 29.9457,
+    lng: 78.1642,
+    hero: '/images/sightseeing/Haridwar/Haridwar_hero_section.jpg',
+    heroAlt: 'Har Ki Pauri and the Ganges at Haridwar',
+    gallery: [
+      { src: '/images/sightseeing/Haridwar/Har_Ki_Pauri.jpg', alt: 'Har Ki Pauri, the ghat where the Ganges is received onto the plain' },
+      { src: '/images/sightseeing/Haridwar/Ganga_Aarti.jpg', alt: 'The evening Ganga aarti at Har Ki Pauri' },
+      { src: '/images/sightseeing/Haridwar/Chandi_Devi_Temple.jpg', alt: 'Chandi Devi temple on Neel Parvat above Haridwar' },
+      { src: '/images/sightseeing/Haridwar/Mansa_Devi_Temple.jpg', alt: 'Mansa Devi temple on Bilwa Parvat, reached by cable car' },
+    ],
+    guidingNote:
+      'Haridwar is a working pilgrimage town rather than a monument city, and a guide here does almost none of the things a guide does in Agra. There are no ticket tiers to navigate and nothing to queue for. What there is: a riverfront organised around one ghat and one ceremony, three hill temples reached by cable car, and a set of customs — where to bathe, what to do with the leaf-boat of flowers, which of the men offering to perform a ritual for you is actually a priest — that a visitor cannot read unaided.',
+    orientation:
+      'Har Ki Pauri is the centre of everything, in the old town on the Ganges canal. Mansa Devi sits on Bilwa Parvat directly above it and Chandi Devi on Neel Parvat across the river, both reached by cable car. Daksha Mahadev is four kilometres south at Kankhal. Rishikesh is twenty-five kilometres upstream.',
+    monuments: [
+      {
+        name: 'Har Ki Pauri and the Ganga aarti',
+        entry: { indian: 'Free', foreign: 'Free' },
+        open: 'Open all day; aarti at sunset', close: 'Aarti runs about an hour', closedOn: null,
+        extra: 'The ghat where the Ganges is formally received onto the plain. The evening aarti is the larger of the two on this stretch of river and the one most pilgrims come for.',
+        timeNeeded: '1.5–2 hours including the aarti',
+        lat: 29.9558, lng: 78.1707,
+      },
+      {
+        name: 'Mansa Devi Temple',
+        entry: { indian: 'Free; cable car charged separately', foreign: 'Free; cable car charged separately' },
+        open: '8:00 AM', close: '5:00 PM', closedOn: null,
+        extra: 'On Bilwa Parvat above the town, reached by the Udan Khatola cable car or a steep walk of about 1.5 km',
+        timeNeeded: '1.5 hours with the cable car queue',
+        lat: 29.9447, lng: 78.1631,
+      },
+      {
+        name: 'Chandi Devi Temple',
+        entry: { indian: 'Free; cable car charged separately', foreign: 'Free; cable car charged separately' },
+        open: '6:00 AM', close: '8:00 PM', closedOn: null,
+        extra: 'On Neel Parvat across the river, also reached by cable car. The walk up is about 3 km and takes an hour.',
+        timeNeeded: '2 hours',
+        lat: 29.9276, lng: 78.1736,
+      },
+      {
+        name: 'Daksha Mahadev Temple',
+        entry: { indian: 'Free', foreign: 'Free' },
+        open: '6:00 AM', close: '7:30 PM', closedOn: null,
+        extra: 'At Kankhal, four kilometres south. Quieter than the ghat, and the Shiva temple with the oldest claim in the town.',
+        timeNeeded: '45 minutes',
+        lat: 29.9183, lng: 78.1480,
+      },
+    ],
+    halfDay: {
+      title: 'The ghat and the aarti',
+      note: 'Haridwar belongs at the end of the afternoon. The aarti is at sunset and everything else here is a short walk or a cable car.',
+      stops: [
+        { time: '15:30', place: 'Hotel pickup', detail: 'The car gets you to the edge of the old town; the last stretch to the ghat is on foot and the guide walks it with you.' },
+        { time: '16:00', place: 'Mansa Devi by cable car', detail: 'Up Bilwa Parvat for the view over the town and the canal. The queue is the slow part, and the guide will tell you whether it is worth it on the day.' },
+        { time: '17:15', place: 'The old-town bazaar on foot', detail: 'Brass, rudraksha, ayurvedic shops and the sweet stalls, between the cable car and the ghat.' },
+        { time: '18:00', place: 'Ganga aarti at Har Ki Pauri', detail: 'On the steps, an hour. Your guide finds you a place to sit, explains the sequence, and tells you what the leaf-boat of flowers is for before someone sells you one.' },
+        { time: '19:15', place: 'Drop', detail: 'The 4 hr / 40 km package covers the afternoon.' },
+      ],
+    },
+    fullDay: {
+      title: 'Haridwar and Rishikesh — the river from both ends',
+      note: 'The better full day here takes both towns: Rishikesh is where the Ganges leaves the mountains and Haridwar is where it reaches the plain, twenty-five kilometres apart and completely different places.',
+      stops: [
+        { time: '08:30', place: 'Hotel pickup', detail: 'Start in Haridwar while the ghat is quiet and the morning bathers are still there.' },
+        { time: '09:00', place: 'Har Ki Pauri in the morning', detail: 'A different place from the evening — working, unceremonial, and far easier to understand before the crowd arrives.' },
+        { time: '10:00', place: 'Daksha Mahadev at Kankhal', detail: 'Four kilometres south, quiet, and the temple with the oldest claim in the town.' },
+        { time: '11:15', place: 'Chandi Devi by cable car', detail: 'Across the river and up Neel Parvat. Two hours including the queue.' },
+        { time: '13:30', place: 'Lunch', detail: 'Vegetarian, and no alcohol anywhere in town — both are rules here rather than preferences. Paid separately.' },
+        { time: '14:30', place: 'Drive to Rishikesh', detail: 'Twenty-five kilometres, about forty-five minutes.' },
+        { time: '15:30', place: 'Lakshman Jhula and Ram Jhula', detail: 'The two footbridges and the ashram bank between them — ashram, temple, ghat and akhara are four different things and this walk passes all four.' },
+        { time: '18:00', place: 'Back for the Haridwar aarti, or stay for Rishikesh', detail: 'Both are at sunset, so you are choosing. Har Ki Pauri is the larger; Parmarth Niketan in Rishikesh is easier to follow.' },
+        { time: '19:30', place: 'Drop at hotel', detail: 'The 8 hr / 80 km package covers both towns within the included distance.' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Is there anything to pay for in Haridwar?',
+        answer:
+          'Almost nothing. Har Ki Pauri, the aarti, the temples and the ghats are all free. The two cable cars to Mansa Devi and Chandi Devi are charged separately by their operator, and that is the only ticket most visitors buy. Like Rishikesh, this is a city where the guide fee is most of what a guided day costs, because there are no entry tickets to add to it.',
+      },
+      {
+        question: 'Which aarti is better, Haridwar or Rishikesh?',
+        answer:
+          'They are different. Har Ki Pauri is much the larger and much the busier, with thousands of pilgrims on the steps and a scale that is the point of it. Parmarth Niketan in Rishikesh is smaller, more orderly, led from the front and considerably easier to follow if you want to understand what is happening. Both are at sunset, so on any single evening you are choosing between them.',
+      },
+      {
+        question: 'Do I need a guide in Haridwar?',
+        answer:
+          'Not for navigation — the old town is small. What a guide is for here is conduct and meaning: where it is appropriate to bathe and where it is not, what the aarti sequence is doing, what the leaf-boat of flowers is and what it should cost, and which of the men offering to perform a ritual at the ghat is a priest and which is running a donation scam. That last one catches a great many first-time visitors.',
+      },
+      {
+        question: 'Can one guide cover Haridwar and Rishikesh?',
+        answer:
+          'Yes, and they are better taken together. Both are in Uttarakhand and inside the Northern Region licence, so one guide covers the pair — and the same licence also covers Delhi and Agra, so a guide can travel up with you from the Golden Triangle if you would rather keep the same person for the week.',
+      },
+    ],
+    links: [
+      { href: '/haridwar', label: 'Haridwar cab service and city hub' },
+      { href: '/sightseeing/haridwar', label: 'Haridwar sightseeing tours' },
+      { href: '/haridwar-travel-guide', label: 'Haridwar travel guide' },
+      { href: '/haridwar-in-2-days-itinerary', label: 'Haridwar in 2 days — itinerary' },
+      { href: '/rishikesh-travel-guide', label: 'Rishikesh travel guide' },
+      { href: '/local-taxi/haridwar', label: 'Haridwar local taxi by the hour' },
+    ],
+  },
+
+  // =====================================================================
+  jaisalmer: {
+    key: 'jaisalmer',
+    name: 'Jaisalmer',
+    slug: 'jaisalmer-tour-guide',
+    state: 'Rajasthan',
+    region: 'rajasthan',
+    licenceRegion: 'Rajasthan',
+    lat: 26.9157,
+    lng: 70.9083,
+    hero: '/images/sightseeing/Jaisalmer/Jaisalmer_hero_section.jpg',
+    heroAlt: 'Jaisalmer Fort rising from the Thar desert in yellow sandstone',
+    gallery: [
+      { src: '/images/sightseeing/Jaisalmer/Jaisalmer_Fort.jpg', alt: 'Jaisalmer Fort, a living fort with a town inside its walls' },
+      { src: '/images/sightseeing/Jaisalmer/Patwon_Ki_Haveli.jpg', alt: 'Patwon ki Haveli and its carved sandstone facades' },
+      { src: '/images/sightseeing/Jaisalmer/Gadisar_Lake.jpg', alt: 'Gadisar Lake, the old reservoir below the fort' },
+      { src: '/images/sightseeing/Jaisalmer/Sam_Sand_Dunes.jpg', alt: 'The Sam sand dunes, 40 km west of Jaisalmer' },
+      { src: '/images/sightseeing/Jaisalmer/Desert_Safari.jpg', alt: 'A camel safari in the Thar desert' },
+    ],
+    guidingNote:
+      'Jaisalmer Fort is one of very few living forts anywhere — about a quarter of the town still lives inside the walls, in houses their families have held for generations, alongside shops, hotels and seven Jain temples. That changes what a guide does here completely. There is no ticket gate and no circuit: you walk into a working neighbourhood, and the job is to explain whose house you are standing next to, and why the drainage of the fort is a live political argument rather than a piece of heritage trivia.',
+    orientation:
+      'The fort sits on Trikuta hill in the middle of the town, and the lanes below it hold the havelis — Patwon ki, Salim Singh ki, Nathmal ki — within a few hundred metres. Gadisar Lake is a kilometre south-east. The Sam dunes are forty kilometres west, about an hour, and are an evening trip rather than an afternoon one.',
+    monuments: [
+      {
+        name: 'Jaisalmer Fort',
+        entry: { indian: 'Free to enter the fort complex', foreign: 'Free to enter the fort complex' },
+        open: '24 hours — it is a living fort', close: 'Palace museum 9:00 AM to 6:00 PM', closedOn: null,
+        extra: 'The fort itself is a working town and free to walk into. The Jain temples and the palace museum inside it charge separately.',
+        timeNeeded: '3 hours',
+        lat: 26.9124, lng: 70.9124, unesco: true,
+        guide: '/blog/jaisalmer-fort-complete-guide-2026',
+      },
+      {
+        name: 'Patwon ki Haveli',
+        open: '9:00 AM', close: '6:00 PM', closedOn: null,
+        extra: 'Five adjoining merchant mansions built over fifty years, with the most elaborate carved sandstone facades in Rajasthan',
+        timeNeeded: '1 hour',
+        lat: 26.9169, lng: 70.9140,
+      },
+      {
+        name: 'Gadisar Lake',
+        entry: { indian: 'Free; boat hire charged separately', foreign: 'Free; boat hire charged separately' },
+        open: 'Daylight hours', close: '—', closedOn: null,
+        extra: 'A fourteenth-century rainwater reservoir that was the town’s only water supply, ringed with small shrines and ghats',
+        timeNeeded: '45 minutes',
+        lat: 26.9052, lng: 70.9222,
+      },
+      {
+        name: 'Sam Sand Dunes',
+        open: 'Afternoon and sunset', close: '—', closedOn: null,
+        extra: 'Forty kilometres west, about an hour each way. Camel and jeep rides are run by operators at the dunes and priced by them.',
+        timeNeeded: '4 hours including the drive',
+        lat: 26.8966, lng: 70.5021,
+      },
+    ],
+    halfDay: {
+      title: 'The fort and the havelis',
+      note: 'Jaisalmer’s half day is a walking morning. The fort has no vehicle access beyond the first gate, and the havelis are in lanes a car cannot enter.',
+      stops: [
+        { time: '08:30', place: 'Hotel pickup', detail: 'The car takes you to the first fort gate; everything after that is on foot and uphill.' },
+        { time: '09:00', place: 'Jaisalmer Fort', detail: 'Three hours inside a living fort — the four gates, the palace museum, the Jain temples, and the lanes where people actually live. Free to walk into, which surprises most visitors.' },
+        { time: '11:30', place: 'Patwon ki Haveli', detail: 'Down into the lanes below the fort. Five merchant mansions and the finest carved sandstone in the state.' },
+        { time: '12:30', place: 'Drop', detail: 'The 4 hr / 40 km package covers the morning. The dunes are a separate evening trip.' },
+      ],
+    },
+    fullDay: {
+      title: 'Fort, havelis and the dunes at sunset',
+      note: 'The full day here is built backwards from sunset at the dunes, which is the thing people come to Jaisalmer for and the one part that cannot be moved.',
+      stops: [
+        { time: '08:30', place: 'Hotel pickup', detail: 'Early, because the fort is pleasant before eleven and hard work after it.' },
+        { time: '09:00', place: 'Jaisalmer Fort', detail: 'Three hours — the gates, the palace museum, the seven Jain temples and the inhabited lanes.' },
+        { time: '12:00', place: 'The havelis', detail: 'Patwon ki, and Salim Singh ki or Nathmal ki depending on the time. All within a few hundred metres.' },
+        { time: '13:30', place: 'Lunch and a break', detail: 'The middle of a desert afternoon has nothing to offer and the dunes are better taken rested. Paid separately.' },
+        { time: '16:00', place: 'Gadisar Lake', detail: 'The old reservoir, the ghats and the shrines, on the way out of town.' },
+        { time: '17:00', place: 'Drive to the Sam dunes', detail: 'Forty kilometres, about an hour. Camel and jeep rides are arranged at the dunes by the operators there and priced by them, not by us.' },
+        { time: '18:15', place: 'Sunset on the dunes', detail: 'The reason for the day. Your guide will tell you which stretch is quieter than the main arena.' },
+        { time: '20:00', place: 'Back to Jaisalmer', detail: 'The dunes run is eighty kilometres return, so a dune day goes beyond the package distance and the extra bills at the published per-km rate — stated before you set off, not after.' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Is Jaisalmer Fort free to enter?',
+        answer:
+          'The fort itself is, and that catches most visitors out. It is a living fort with about a quarter of the town inside the walls, so you walk in through the gate like any resident and there is no ticket. What charges separately is the palace museum inside it and the seven Jain temples. Anyone selling you a fort entry ticket at the gate is selling you something that does not exist.',
+      },
+      {
+        question: 'What does a living fort actually mean?',
+        answer:
+          'That people live in it — not caretakers, residents, in houses their families have held for generations, alongside shops, guesthouses and working temples. It is one of very few such forts anywhere. It also means the fort has a problem: the drainage was built for a few hundred people and now carries a town with modern plumbing, and the seepage is undermining the foundations. That is a live argument in Jaisalmer, not a piece of heritage trivia, and a guide who tells you about it is giving you the place rather than a postcard.',
+      },
+      {
+        question: 'Are the camel rides at the dunes included?',
+        answer:
+          'No. The camel and jeep rides at the Sam dunes are run by operators at the dunes and priced by them, and we do not publish a rate for something we do not set. What we provide is the vehicle, the driver and the licensed guide. Your guide will tell you what the going rate is on the day and which stretch of dune is quieter than the main arena, which is worth more than a booking.',
+      },
+      {
+        question: 'How far ahead should I book a guide in Jaisalmer?',
+        answer:
+          'Further than anywhere else on this list. Jaisalmer is a Rajasthan-licensed city and a small market a long way from Jaipur, so English wants 48 hours and the foreign languages 72 or more — and in the October-to-February season, longer still. If your dates are fixed, book before you fly. We would rather tell you we cannot field your language than confirm and substitute on the morning.',
+      },
+    ],
+    links: [
+      { href: '/jaisalmer', label: 'Jaisalmer cab service and city hub' },
+      { href: '/sightseeing/jaisalmer', label: 'Jaisalmer sightseeing tours' },
+      { href: '/jaisalmer-travel-guide', label: 'Jaisalmer travel guide' },
+      { href: '/jaisalmer-in-2-days-itinerary', label: 'Jaisalmer in 2 days — itinerary' },
+      { href: '/jaisalmer-shopping-guide', label: 'Jaisalmer shopping guide' },
+      { href: '/local-taxi/jaisalmer', label: 'Jaisalmer local taxi by the hour' },
+    ],
+  },
 };
+
+// ---------------------------------------------------------------------------
+// MONUMENT PHOTOGRAPHY
+// ---------------------------------------------------------------------------
+// Kept as a lookup rather than a field on each monument so that the monument
+// records stay purely factual — fees, hours, coordinates — and the presentation
+// layer is separate. Every path is checked against public/images/sightseeing;
+// a monument with no photograph of its own falls back to its city's hero, which
+// is always present, rather than rendering a broken image or an empty card.
+
+const MONUMENT_IMAGES = {
+  // Delhi
+  'Red Fort': ['/images/sightseeing/Delhi/red_fort.jpg', 'The Lahori Gate and curtain wall of the Red Fort, Delhi'],
+  'Qutub Minar': ['/images/sightseeing/Delhi/Outub_Minar.jpg', 'Qutub Minar rising above the Mehrauli ruins'],
+  "Humayun's Tomb": ["/images/sightseeing/Delhi/Humayun's_Tomb.jpg", "Humayun's Tomb and its charbagh garden"],
+  'India Gate': ['/images/sightseeing/Delhi/India_Gate.jpg', 'India Gate war memorial, New Delhi'],
+  'Lotus Temple': ['/images/sightseeing/Delhi/Lotus Temple.jpg', 'The marble petals of the Lotus Temple'],
+  Akshardham: ['/images/sightseeing/Delhi/Akshardham_Temple.jpg', 'Akshardham temple complex beside the Yamuna'],
+
+  // Agra
+  'Taj Mahal': ['/images/sightseeing/Agra/Taj_mahal.jpg', 'The Taj Mahal and its reflecting pool'],
+  'Agra Fort': ['/images/sightseeing/Agra/agra_fort.jpg', 'The red sandstone walls of Agra Fort'],
+  'Fatehpur Sikri': ['/images/sightseeing/Agra/Fathepur_shikiri.jpg', "Fatehpur Sikri, Akbar's abandoned capital"],
+  "Itimad-ud-Daulah's Tomb (the Baby Taj)": ['/images/sightseeing/Agra/Baby_Taj.jpg', "Itimad-ud-Daulah's tomb, the Baby Taj"],
+  'Mehtab Bagh': ['/images/sightseeing/Agra/Mehtab_Bagh.jpg', 'Mehtab Bagh across the Yamuna, with the Taj Mahal behind'],
+
+  // Jaipur
+  'Amber Fort': ['/images/sightseeing/Jaipur/amber_fort.jpg', 'Amber Fort above Maota Lake'],
+  'City Palace': ['/images/sightseeing/Jaipur/city_palace.jpg', 'The Pritam Niwas Chowk gates at City Palace, Jaipur'],
+  'Hawa Mahal': ['/images/sightseeing/Jaipur/Hawa_Mahal.jpg', 'The 953-window screen of Hawa Mahal'],
+  'Nahargarh Fort': ['/images/sightseeing/Jaipur/Nahargarh_Fort.jpg', 'Nahargarh Fort on the ridge above Jaipur'],
+  'Jaigarh Fort': ['/images/sightseeing/Jaipur/jaipur_hero_section.jpg', 'The Aravalli ridge above Amber, where Jaigarh stands'],
+  'Jantar Mantar': ['/images/sightseeing/Jaipur/jantar_mantar.jpg', 'The masonry instruments of Jantar Mantar'],
+
+  // Udaipur
+  'City Palace Udaipur': ['/images/sightseeing/Udaipur/City_Palace.jpg', 'City Palace Udaipur above Lake Pichola'],
+  'Lake Pichola and Jag Mandir': ['/images/sightseeing/Udaipur/Jag_Mandir.jpg', 'Jag Mandir island palace on Lake Pichola'],
+  'Jagdish Temple': ['/images/sightseeing/Udaipur/Jagdish_Temple.jpg', 'Jagdish Temple, Udaipur'],
+  'Saheliyon ki Bari': ['/images/sightseeing/Udaipur/Fateh_Sagar_Lake.jpg', 'Fateh Sagar Lake, which feeds the garden fountains'],
+
+  // Varanasi
+  'Kashi Vishwanath Temple': ['/images/sightseeing/Varanasi/Kashi_Vishwanath_Temple.jpg', 'Kashi Vishwanath temple, Varanasi'],
+  'The ghats and the Ganga aarti': ['/images/sightseeing/Varanasi/Dashashwamedh_Ghat_Aarti.jpg', 'Ganga aarti at Dashashwamedh Ghat'],
+  'Sunrise boat ride on the Ganges': ['/images/sightseeing/Varanasi/Boat_Ride_Ganges.jpg', 'A rowing boat on the Ganges at sunrise'],
+  Sarnath: ['/images/sightseeing/Varanasi/Sarnath.jpg', 'The Dhamek Stupa at Sarnath'],
+
+  // Amritsar
+  'Golden Temple (Harmandir Sahib)': ['/images/sightseeing/Amritsar/Golden_Temple.jpg', 'The Harmandir Sahib reflected in the sarovar'],
+  'Jallianwala Bagh': ['/images/sightseeing/Amritsar/Jallianwala_Bagh.jpg', 'Jallianwala Bagh memorial garden, Amritsar'],
+  'Partition Museum': ['/images/sightseeing/Amritsar/Partition_Museum.jpg', 'The Partition Museum in the old Town Hall, Amritsar'],
+  'Wagah border retreat ceremony': ['/images/sightseeing/Amritsar/Wagah_Border.jpg', 'The retreat ceremony at the Wagah border'],
+
+  // Jodhpur
+  'Mehrangarh Fort': ['/images/sightseeing/Jodhpur/Mehrangarh Fort.jpg', 'Mehrangarh Fort rising from the rock above Jodhpur'],
+  'Jaswant Thada': ['/images/sightseeing/Jodhpur/Jaswant Thada.jpg', 'Jaswant Thada, the translucent marble cenotaph'],
+  'The blue city and Sardar Market': ['/images/sightseeing/Jodhpur/Blue City_Iconic blue-painted houses in jodhpur.jpg', 'The blue-painted houses of old Jodhpur'],
+  'Umaid Bhawan Palace museum': ['/images/sightseeing/Jodhpur/Umaid Bhawan Palace.jpg', 'Umaid Bhawan Palace, Jodhpur'],
+
+  // Haridwar
+  'Har Ki Pauri and the Ganga aarti': ['/images/sightseeing/Haridwar/Har_Ki_Pauri.jpg', 'Har Ki Pauri, where the Ganges is received onto the plain'],
+  'Mansa Devi Temple': ['/images/sightseeing/Haridwar/Mansa_Devi_Temple.jpg', 'Mansa Devi temple on Bilwa Parvat, Haridwar'],
+  'Chandi Devi Temple': ['/images/sightseeing/Haridwar/Chandi_Devi_Temple.jpg', 'Chandi Devi temple on Neel Parvat, Haridwar'],
+  'Daksha Mahadev Temple': ['/images/sightseeing/Haridwar/Ganga_Aarti.jpg', 'The Ganges at Haridwar, near Kankhal'],
+
+  // Jaisalmer
+  'Jaisalmer Fort': ['/images/sightseeing/Jaisalmer/Jaisalmer_Fort.jpg', 'Jaisalmer Fort, a living fort in yellow sandstone'],
+  'Patwon ki Haveli': ['/images/sightseeing/Jaisalmer/Patwon_Ki_Haveli.jpg', 'The carved facades of Patwon ki Haveli'],
+  'Gadisar Lake': ['/images/sightseeing/Jaisalmer/Gadisar_Lake.jpg', 'Gadisar Lake and its ghats, Jaisalmer'],
+  'Sam Sand Dunes': ['/images/sightseeing/Jaisalmer/Sam_Sand_Dunes.jpg', 'The Sam sand dunes west of Jaisalmer'],
+
+  // Rishikesh
+  'Triveni Ghat and the evening aarti': ['/images/sightseeing/Rishikesh/Triveni_Ghat.jpg', 'Evening aarti at Triveni Ghat, Rishikesh'],
+  'Parmarth Niketan Ganga aarti': ['/images/sightseeing/Rishikesh/Ram_Jhula.jpg', 'Ram Jhula and the Swarg Ashram bank'],
+  'Lakshman Jhula and Ram Jhula': ['/images/sightseeing/Rishikesh/Laxman_Jhula.jpg', 'Lakshman Jhula suspension bridge over the Ganges'],
+  'Beatles Ashram (Chaurasi Kutia)': ['/images/sightseeing/Rishikesh/Beatles_Ashram.jpg', 'The painted domes of Chaurasi Kutia'],
+  'Neelkanth Mahadev': ['/images/sightseeing/Rishikesh/Rishikesh_hero_section.jpg', 'The hill road above Rishikesh toward Neelkanth'],
+};
+
+/** A monument's photograph and alt text, falling back to the city hero. */
+export function monumentImage(cityKey, monumentName) {
+  const hit = MONUMENT_IMAGES[monumentName];
+  if (hit) return { image: hit[0], imageAlt: hit[1] };
+  const city = GUIDE_CITIES[cityKey];
+  return city ? { image: city.hero, imageAlt: city.heroAlt } : { image: null, imageAlt: null };
+}
+
+/** A city's monuments with their photography attached, ready for the components. */
+export function cityMonuments(cityKey) {
+  const city = GUIDE_CITIES[cityKey];
+  if (!city) return [];
+  return city.monuments.map((m) => ({ ...m, ...monumentImage(cityKey, m.name) }));
+}
 
 export function getCity(key) {
   return GUIDE_CITIES[key] || null;

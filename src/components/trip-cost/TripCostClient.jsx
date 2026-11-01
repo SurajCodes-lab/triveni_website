@@ -18,11 +18,12 @@ import {
   CheckCircle, AlertCircle, Building2,
 } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
+import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 
 const PHONE = '7668570551';
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
-export default function TripCostClient({ data, shortAnswer = null, links = [] }) {
+export default function TripCostClient({ data, shortAnswer = null, links = [], corridorNotes = null }) {
   const { origin, destination, km, duration, highway, vehicles, toll, fuel, crossing } = data;
   const msg = `Hi, I'd like the all-in cost for a ${origin} to ${destination} trip.`;
 
@@ -276,6 +277,14 @@ export default function TripCostClient({ data, shortAnswer = null, links = [] })
       )}
 
       {/* ─── LINKS ────────────────────────────────────────────────────── */}
+      {/* What the drive is actually like. Read from distanceData.js, which
+          carries a road condition, a best-time note and a local tip for every
+          one of its 126 corridors and had been reaching only the distance
+          family. Renders nothing when this corridor has no record. */}
+      <CorridorNotesSection
+        notes={corridorNotes}
+      />
+
       {links.length > 0 && (
         <section className="border-t border-slate-200 px-4 py-12 sm:px-6">
           <div className="mx-auto max-w-4xl">

@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getTravelByCarRoute, getAllTravelByCarSlugs, getRelatedTravelByCarRoutes, cityNameToGeoSlug, canonicalTravelByCarSlug } from '@/utilis/travelByCarData';
 import TravelByCarClient from '@/components/travel-by-car/TravelByCarClient';
 import { servedHref } from '@/lib/seo/route-exists';
@@ -93,6 +93,12 @@ export async function generateMetadata({ params }) {
 export default async function TravelByCarPage({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
+  const canonicalSlug = canonicalTravelByCarSlug(slug);
+
+  if (canonicalSlug !== slug) {
+    permanentRedirect(`/travel-by-car/${canonicalSlug}`);
+  }
+
   const route = getTravelByCarRoute(slug);
 
   if (!route) {

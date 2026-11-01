@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getBusVsCabRoute, getAllBusVsCabSlugs, getRelatedBusVsCabRoutes } from '@/utilis/busVsCabData';
+import { getBusVsCabDecisionGuide } from '@/utilis/busVsCabDecisionGuides';
 import BusVsCabClient from '@/components/bus-vs-cab/BusVsCabClient';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
@@ -146,7 +148,12 @@ export default async function BusVsCabPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <AEOHead pageType="route" data={{ url: `/bus-vs-cab/${slug}`, title: `Bus vs Cab: ${route.origin} to ${route.destination}`, origin: route.origin, destination: route.destination, city: route.origin }} />
-      <BusVsCabClient route={route} relatedRoutes={relatedRoutes} />
+      <BusVsCabClient
+        route={route}
+        relatedRoutes={relatedRoutes}
+        corridorNotes={getCorridorNotes(slug)}
+        decisionGuide={getBusVsCabDecisionGuide(slug)}
+      />
     </>
   );
 }

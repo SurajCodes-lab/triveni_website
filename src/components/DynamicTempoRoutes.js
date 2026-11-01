@@ -63,9 +63,10 @@ const realValue = (v) => {
 
 import OtherVehicleStrip from '@/components/tempo/OtherVehicleStrip';
 import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
+import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 
 export default function DynamicTempoRoutesClient({ data, destinationAttractions = [] }) {
-  const { routeSlug, origin, destination, routeData, hasTouristSpots, localSightseeing, fleet, relatedRoutes, vehicleProfile, corridorLinks = [] } = data;
+  const { routeSlug, origin, destination, routeData, hasTouristSpots, localSightseeing, fleet, relatedRoutes, vehicleProfile, corridorNotes, corridorLinks = [] } = data;
 
   const fleetList = useMemo(() => (Array.isArray(fleet) ? fleet : []), [fleet]);
 
@@ -907,6 +908,11 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
           for this place, so the comparison and the links it refers to sit
           together. Renders nothing if the record is missing. */}
       <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" />
+      <CorridorNotesSection
+        notes={corridorNotes}
+        origin={origin}
+        destination={destination}
+      />
       <OtherVehicleStrip slug={routeSlug} current="tempo-traveller" place="route" />
       <section className="border-b border-slate-100 bg-white py-8 text-slate-900 md:py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

@@ -66,12 +66,17 @@ const files = walk(ROOT);
 const pages = [];
 for (const file of files) {
   const html = fs.readFileSync(file, 'utf8');
+  // `permanentRedirect()` in an App Router page is emitted as an HTML refresh
+  // plus a NEXT_REDIRECT flight payload. It is no more indexable content than
+  // a redirect declared in next.config, so do not compare its inherited title
+  // with the canonical page's title.
+  const frameworkRedirect = /<meta\b[^>]*http-equiv="refresh"[^>]*content="[^"]*url=/i.test(html);
   const t = /<title>(.*?)<\/title>/s.exec(html);
   const d = /<meta name="description" content="(.*?)"/s.exec(html);
   const c = /<link rel="canonical" href="(.*?)"/s.exec(html);
   const url =
     '/' + path.relative(ROOT, file).split(path.sep).join('/').replace('(routes)/', '').slice(0, -5);
-  if (REDIRECTED.has(url)) continue; // consolidated away; never served
+  if (REDIRECTED.has(url) || frameworkRedirect) continue; // consolidated away; never served
   pages.push({
     url,
     title: t ? unescape(t[1]) : null,

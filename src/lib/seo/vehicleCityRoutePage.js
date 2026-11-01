@@ -20,6 +20,7 @@ import { getVehicleTypeConfig, getAllVehicleTypeSlugs } from '@/utilis/vehicleTy
 // the city list. See the header of the data file.
 import { getGroupVehicleCityLocal } from '@/utilis/groupVehicleCityLocal';
 import { getGroupVehicleProfile } from '@/utilis/groupVehicleProfile';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import {
   isNcrLocalitySlug, getNcrLocality, getNcrSlugsForVehicle, getNearbyLocalities,
 } from '@/utilis/ncrLocalityData';
@@ -406,6 +407,10 @@ export function makeVehicleRoutePage(vehicleSlug) {
     const pageData = {
       vehicle: clientVehicle, routeSlug: route, origin, destination, routeData,
       vehicleProfile: getGroupVehicleProfile(vehicleSlug),
+      // What this particular drive is like. Covers the 60 corridors per
+      // vehicle that distanceData carries; null for the rest, which still
+      // need per-corridor writing.
+      corridorNotes: getCorridorNotes(route),
       fleet: vehicle.fleet,
       // Photography for the pictorial template, all resolved here rather than
       // in the client so destinationImage's 265 KB dependency stays server-side.

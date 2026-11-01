@@ -43,8 +43,9 @@ import { getFounderQuoteForContext } from '@/utilis/expertQuotes';
 import { canonicalLink } from '@/lib/seo/canonical-link';
 import { clientRouteExists } from '@/lib/seo/client-route-exists';
 import { PER_KM } from '@/utilis/pricing';
+import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 
-export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLinks = [], seasonalCallout = null, roadParagraph = null, planningGuide = null }) {
+export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLinks = [], seasonalCallout = null, roadParagraph = null, planningGuide = null, corridorNotes = null }) {
   const region = getRegionTheme(route.to);
   // Week 48: the "Plan Your Trip" cards below were synthesised from route.to for
   // every route — including the 190-odd destinations (Chitkul, Sarnath, Patiala,
@@ -549,6 +550,16 @@ export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLin
       {/* ═══════════════════════════════════════════════════════════════
           ROUTE OVERVIEW: Visual route map with animated path
          ═══════════════════════════════════════════════════════════════ */}
+      {/* What the drive is actually like. Read from distanceData.js, which
+          carries a road condition, a best-time note and a local tip for every
+          one of its 126 corridors and had been reaching only the distance
+          family. Renders nothing when this corridor has no record. */}
+      <CorridorNotesSection
+        notes={corridorNotes}
+        origin={route.from}
+        destination={route.to}
+      />
+
       <section className="py-16 md:py-24 lg:py-32 px-4 sm:px-6 relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10 sm:mb-16">

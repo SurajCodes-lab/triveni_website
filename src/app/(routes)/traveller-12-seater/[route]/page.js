@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getVehicleHireRoute, getAllVehicleHireRoutes, getVehicleSpec } from '@/utilis/vehicleRouteHireData';
 import VehicleHireClient from '@/components/vehicle-hire/VehicleHireClient';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 const VEHICLE_TYPE = 'traveller-12-seater';
@@ -124,7 +125,11 @@ export default async function VehicleHirePage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <AEOHead pageType="route" data={{ url: `/${VEHICLE_SLUG}/${slug}`, title: `${vehicleSpec.name} Hire: ${routeData.origin} to ${routeData.destination}`, origin: routeData.origin, destination: routeData.destination, city: routeData.origin }} />
-      <VehicleHireClient vehicleSpec={vehicleSpec} routeData={routeData} />
+      <VehicleHireClient
+        vehicleSpec={vehicleSpec}
+        routeData={routeData}
+        corridorNotes={getCorridorNotes(slug)}
+      />
     </>
   );
 }

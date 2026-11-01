@@ -16,7 +16,7 @@
 // language serves, which is a statement about the world, not a claim about this
 // business's booking volume. No invented counts appear anywhere in this file.
 
-import { GUIDE_DAY_RATE } from './rates';
+import { GUIDE_DAY_RATE, guideHalfDayRate } from './rates';
 
 export const GUIDE_LANGUAGE_ORDER = [
   'english', 'hindi', 'french', 'german', 'spanish',
@@ -229,11 +229,21 @@ export function allLanguages() {
   return GUIDE_LANGUAGE_ORDER.map((k) => GUIDE_LANGUAGES[k]);
 }
 
-/** The ten languages with their day rate attached, cheapest first. */
+/**
+ * The ten languages with both published rates attached, cheapest first.
+ *
+ * The rates live in rates.js and are read here rather than restated, so a page
+ * that renders this list and a page that renders the rate card cannot disagree.
+ */
 export function languagesByRate() {
   return allLanguages()
     .slice()
-    .sort((a, b) => GUIDE_DAY_RATE[a.key] - GUIDE_DAY_RATE[b.key] || a.name.localeCompare(b.name));
+    .sort((a, b) => GUIDE_DAY_RATE[a.key] - GUIDE_DAY_RATE[b.key] || a.name.localeCompare(b.name))
+    .map((l) => ({
+      ...l,
+      dayRate: GUIDE_DAY_RATE[l.key],
+      halfDayRate: guideHalfDayRate(l.key),
+    }));
 }
 
 export default GUIDE_LANGUAGES;

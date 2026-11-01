@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getTravelOptionsRoute, getAllTravelOptionsSlugs, getRelatedTravelRoutes } from '@/utilis/travelOptionsData';
 import TravelOptionsClient from '@/components/travel-options/TravelOptionsClient';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
@@ -126,7 +127,11 @@ export default async function TravelOptionsPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <AEOHead pageType="route" data={{ url: `/travel-options/${slug}`, title: `${route.origin} to ${route.destination} Travel Options`, origin: route.origin, destination: route.destination, city: route.origin }} />
-      <TravelOptionsClient route={route} relatedRoutes={relatedRoutes} />
+      <TravelOptionsClient
+        route={route}
+        relatedRoutes={relatedRoutes}
+        corridorNotes={getCorridorNotes(slug)}
+      />
     </>
   );
 }

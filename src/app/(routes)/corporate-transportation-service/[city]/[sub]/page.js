@@ -40,12 +40,21 @@ function subName(slug) {
   return u ? u.name : slug;
 }
 
-function buildIntro(city, item) {
+function buildIntro(city, item, kind, local) {
   const areas = (Array.isArray(city.businessAreas) ? city.businessAreas : [])
     .slice(0, 3)
     .map((a) => a.name || a)
     .join(", ");
-  return `Triveni Cabs™ runs ${item.name} corporate transport in ${city.name} — employee pick-up & drop, shift shuttles, executive travel and airport transfers, billed from ₹11/km. ${areas ? `We cover ${city.name} hubs like ${areas}, ` : ""}with a dedicated account manager, GST invoicing, MIS reports, GPS-tracked vehicles, verified drivers and a 30-minute backup guarantee on 24/7 operations.`;
+  const corridor = Array.isArray(local?.commuteCorridors) ? local.commuteCorridors[0] : "";
+  const localContext = kind === "usecase"
+    ? (item.slug === "airport-transfer-corporate" ? local?.airportAccess?.note : local?.shiftPattern)
+    : (local?.industryMix || local?.shiftPattern);
+  const planningCue = [corridor, localContext]
+    .filter(Boolean)
+    .map((sentence) => String(sentence).replace(/[.\s]+$/, ""))
+    .join(". ");
+
+  return `Triveni Cabs™ runs ${item.name} corporate transport in ${city.name} — employee pick-up & drop, shift shuttles, executive travel and airport transfers, billed from ₹11/km. ${areas ? `We cover ${city.name} hubs like ${areas}. ` : ""}${planningCue ? `Local planning begins with ${planningCue}. ` : ""}A dedicated account manager coordinates GST invoicing, MIS reports, GPS-tracked vehicles, verified drivers and a 30-minute backup guarantee on 24/7 operations.`;
 }
 
 /**
@@ -129,8 +138,9 @@ export default async function CorporateComboPage({ params }) {
   const url = `${SITE_URL}/corporate-transportation-service/${citySlug}/${subSlug}`;
   const today = (getContentUpdatedOn(`/corporate-transportation-service/${citySlug}/${subSlug}`) || getTodayDate());
 
-  const intro = buildIntro(city, item);
-  const faqs = buildComboFaqs(city, item, kind, getCorporateCityLocal(citySlug));
+  const local = getCorporateCityLocal(citySlug);
+  const intro = buildIntro(city, item, kind, local);
+  const faqs = buildComboFaqs(city, item, kind, local);
   const { aggregateRating, review } = getRatingAndReviews(`corp-${citySlug}-${subSlug}`, "corporate");
 
   const otherSubs = getCorporateSubSlugs()
@@ -243,8 +253,6 @@ export default async function CorporateComboPage({ params }) {
   // This puts the same five facts in the page body, high up, where the city
   // half of a "BPO transport in Gurgaon" query is answered before the subject
   // half. The data was always here; it was reaching the schema and not the page.
-  const local = getCorporateCityLocal(citySlug);
-
   return (
     <>
       <CorporateComboClient

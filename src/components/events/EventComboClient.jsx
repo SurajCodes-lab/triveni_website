@@ -266,6 +266,24 @@ export default function EventComboClient({ data, jsonLd }) {
         </section>
       )}
 
+      {city.description && (
+        <section className="border-y border-white/10 bg-slate-950">
+          <div className="max-w-7xl mx-auto px-4 py-16 md:py-24">
+            <div className="max-w-4xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+                Local event context
+              </p>
+              <h2 className="font-display-serif mt-2 text-2xl md:text-3xl font-bold text-white">
+                Planning {type.name.toLowerCase()} in {city.name}
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-slate-300">
+                {city.description}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* FEATURES — dark */}
       <section className="border-y border-white/10 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 py-16 md:py-24">

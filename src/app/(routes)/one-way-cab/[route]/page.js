@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { getOneWayRoute, getAllOneWayRouteSlugs, getRelatedRoutes, cityToGeoSlug } from '@/utilis/oneWayCabData';
 import { getReviews, getExtendedFaqs } from '@/utilis/oneWayCabEnrichment';
 import OneWayCabRouteClient from '@/components/oneway/OneWayCabRouteClient';
+import { getCorridorNotes } from '@/utilis/corridorNotes';
 import { getRoadParagraph } from '@/utilis/roadParagraphs';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
 import { getSeasonalCorridorCallout } from '@/utilis/seasonalCorridors';
@@ -361,6 +362,7 @@ export default async function OneWayCabRoutePage({ params }) {
       <AEOHead pageType="route" data={{ url: `/one-way-cab/${slug}`, title: `One Way Cab ${route.from} to ${route.to}`, origin: route.from, destination: route.to, city: route.from }} />
 
       <OneWayCabRouteClient
+        corridorNotes={getCorridorNotes(slug)}
         planningGuide={<PriorityPageGuide path={`/one-way-cab/${slug}`} />}
         route={route}
         relatedRoutes={relatedRoutes}

@@ -6,6 +6,7 @@ import { travelByCarReverse } from './travelByCarReverse';
 import { travelByCarWave2 } from './travelByCarWave2';
 import { travelByCarFaqs } from './travelByCarFaqs';
 import { travelByCarWave3 } from './travelByCarWave3';
+import { getCorridorNotes } from './corridorNotes';
 
 function calcFares(distanceKm) {
   const billableKm = Math.max(distanceKm, 300);
@@ -126,6 +127,10 @@ function createTravelRoute({
   routeNotes, routeLine, namedStops, canonicalSlug,
 }) {
   const fares = calcFares(totalDistance);
+  // Resolved once per record rather than per field. Null for a corridor
+  // distanceData does not carry, so every read below still needs its own
+  // guard.
+  const corridor = getCorridorNotes(slug) || {};
   const record = {
     slug,
     origin,
@@ -147,10 +152,16 @@ function createTravelRoute({
     foodStops: Array.isArray(foodStops) ? foodStops : [],
     seasonalWarnings: seasonalWarnings || null,
     bestCarType: bestCarType || '',
-    highway: highway || '',
-    roadCondition: roadCondition || '',
-    bestTime: bestTime || '',
-    localTip: localTip || '',
+    // Week 55. These three were empty on the 87 hand-written guides,
+    // which supply a roadMap instead. distanceData carries a road
+    // condition, a best-time note and a local tip for this same corridor,
+    // and the wave-3 generator was already copying them from there — 61
+    // of the 122 pages render that text today. This finishes the job for
+    // the other 61 rather than leaving half a family with empty fields.
+    highway: highway || corridor.highway || '',
+    roadCondition: roadCondition || corridor.roadCondition || '',
+    bestTime: bestTime || corridor.bestTime || '',
+    localTip: localTip || corridor.localTip || '',
     description: description || '',
     routeNotes: Array.isArray(routeNotes) ? routeNotes : [],
     routeLine: Array.isArray(routeLine) ? routeLine : [],

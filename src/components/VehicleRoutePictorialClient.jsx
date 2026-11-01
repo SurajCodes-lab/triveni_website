@@ -22,6 +22,7 @@ import {
 } from '@/components/pictorial/PictorialKit';
 import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 import { groupDigits } from '@/utilis/pricing';
+import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 
 export default function VehicleRoutePictorialClient({ data }) {
   const [openFaq, setOpenFaq] = useState(0);
@@ -34,6 +35,7 @@ export default function VehicleRoutePictorialClient({ data }) {
     routeData = {},
     routeDescription = null,
     vehicleProfile,
+    corridorNotes,
     heroImage,
     fleet = [],
     relatedRoutes = [],
@@ -147,6 +149,13 @@ export default function VehicleRoutePictorialClient({ data }) {
       <GroupVehicleProfileSection
         profile={vehicleProfile}
         label={v.heroLabel}
+        accent={accent}
+      />
+
+      <CorridorNotesSection
+        notes={corridorNotes}
+        origin={origin}
+        destination={destination}
         accent={accent}
       />
 
