@@ -136,10 +136,50 @@ the specific stops covered.
 `;
 
   // A reproducible editorial selection, not a claim about measured search value.
-  const priorityPaths = [...directoryPaths].sort((a,b) => {
-    const score = p => /^\/(delhi|agra|jaipur|chandigarh|amritsar)$/.test(p) ? 0 : /airport-to-|^\/one-way-cab\//.test(p) ? 1 : /guide|weekend|^\/sightseeing\//.test(p) ? 2 : 3;
-    return score(a)-score(b) || a.localeCompare(b);
-  }).slice(0,200);
+  // Week 56. This selection used to score every path into four buckets and
+  // take the first 200. One bucket held both the one-way-cab family and the
+  // airport transfers, so after the five city hubs it filled with one family:
+  // 131 of the 225 links in this file pointed at /one-way-cab/, and most other
+  // families got one.
+  //
+  // An assistant reading this file needs breadth — one or two citable examples
+  // from every family — rather than a deep sample of one. So the city hubs go
+  // first, then families take turns: every family contributes its first page
+  // before any family contributes a second.
+  const priorityPaths = (() => {
+    const HUBS = /^\/(delhi|agra|jaipur|chandigarh|amritsar)$/;
+    const hubs = directoryPaths.filter(p => HUBS.test(p)).sort();
+
+    const byFamily = new Map();
+    for (const p of [...directoryPaths].sort()) {
+      if (HUBS.test(p)) continue;
+      const [name] = directoryFamily(p);
+      if (!byFamily.has(name)) byFamily.set(name, []);
+      byFamily.get(name).push(p);
+    }
+
+    // Shortest path first within a family: a family's hub and its plainest
+    // corridors are the most useful things to cite.
+    for (const list of byFamily.values()) {
+      list.sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
+    }
+
+    const out = [...hubs];
+    const queues = [...byFamily.values()];
+    let round = 0;
+    while (out.length < 200) {
+      let added = false;
+      for (const q of queues) {
+        if (round >= q.length) continue;
+        out.push(q[round]);
+        added = true;
+        if (out.length >= 200) break;
+      }
+      if (!added) break;
+      round += 1;
+    }
+    return out;
+  })();
   const familySummaries = [...new Map(directoryPaths.map(p => {const [name,description]=directoryFamily(p); return [name,description];}))]
     .map(([name,description])=>`- ${name}: ${description}`).join('\n');
   const appendix = `\n## Page families\n\n${familySummaries}\n\n## Selected booking and planning pages\n\nEditorial selection of 200 published pages; this is not a traffic ranking. The complete directory is at ${SITE}/llms-full.txt.\n\n${priorityPaths.map(p=>`- [${pathLabel(p)}](${SITE}${p})`).join('\n')}\n`;
