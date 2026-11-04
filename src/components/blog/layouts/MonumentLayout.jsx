@@ -1,9 +1,10 @@
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 // Server component. The 'use client' directive was removed because this file
 // has no state, effects, event handlers or browser APIs — it was being
 // serialised into the hydration payload and re-executed in the browser for
 // no reason. Re-add the directive if interactivity is introduced here.
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import {
   Calendar, Clock, MapPin, Landmark, Globe, BookOpen,
@@ -53,13 +54,14 @@ export default function MonumentLayout({ post, relatedLinks }) {
           {/* UNESCO Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-[#FACF2D]/40 bg-black/40 px-4 py-2 text-sm font-bold text-[#FACF2D] backdrop-blur-sm mb-6">
             <Globe className="w-4 h-4" />
-            UNESCO World Heritage Site
+              {post.category || 'Monument guide'}
           </div>
 
           {/* Title */}
           <h1 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight max-w-4xl">
             {post.title}
           </h1>
+          {post.openingAnswer && !post.quickAnswer && <BlogOpeningAnswer post={post} className="mt-4 max-w-3xl text-base leading-relaxed text-white/90" />}
           <span aria-hidden="true" className="mt-5 block h-[4px] w-28 opacity-80 bg-[repeating-linear-gradient(90deg,#FACF2D_0_18px,transparent_18px_34px)]" />
 
           {/* Meta */}
@@ -120,7 +122,7 @@ export default function MonumentLayout({ post, relatedLinks }) {
                 <BookOpen className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
                 <div>
                   <p className="font-display-serif font-bold text-slate-900 mb-1">Historical Significance</p>
-                  <p className="text-slate-700 text-sm">{post.excerpt}</p>
+                    <p className="text-slate-700 text-sm">{post.excerpt}</p>
                 </div>
               </div>
             </div>

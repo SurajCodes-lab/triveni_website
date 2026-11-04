@@ -2,7 +2,7 @@
 // has no state, effects, event handlers or browser APIs — it was being
 // serialised into the hydration payload and re-executed in the browser for
 // no reason. Re-add the directive if interactivity is introduced here.
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import { ArrowRight, Phone, Shield, CheckCircle, Headphones } from "@/components/ui/icons";
 
 export default function CTASection({

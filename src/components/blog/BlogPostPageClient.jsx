@@ -241,13 +241,18 @@ export default function BlogPostPageClient({ post, tripCTA = null, relatedLinks 
 
   // Determine which layout to use - 12 unique designs
   const layoutName = useMemo(() => {
+    const category = post.category?.toLowerCase() || '';
+    // Operational articles sometimes inherited a generic "monument" type.
+    // Fare and booking guidance must not acquire a heritage-site presentation.
+    if (!post.attractionData && /cost|fare|pricing|corporate|rental|transport|wedding|safety|planning/.test(category)) {
+      return 'MinimalLayout';
+    }
     // First check if post has explicit attractionType
     if (post.attractionType) {
       return getLayoutComponent(post.attractionType);
     }
 
     // Check category for layout selection
-    const category = post.category?.toLowerCase() || '';
 
     // Category-based layout mapping
     if (category.includes('pilgrimage') || category.includes('religious')) {
@@ -390,7 +395,7 @@ export default function BlogPostPageClient({ post, tripCTA = null, relatedLinks 
               </span>
               <h2 className="font-display-serif text-lg sm:text-xl font-bold text-amber-900 m-0">Quick Answer</h2>
             </div>
-            <p className="blog-summary text-[15px] sm:text-base leading-relaxed text-gray-800 m-0">
+            <p data-snippet-type="direct-answer" className="direct-answer blog-summary text-[15px] sm:text-base leading-relaxed text-gray-800 m-0">
               {post.quickAnswer}
             </p>
           </div>

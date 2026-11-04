@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   Phone, ArrowRight, ChevronDown, Clock, Car, CheckCircle2,

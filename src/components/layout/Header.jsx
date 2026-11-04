@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 // Centralized icon imports for better bundle optimization
 import { Phone, ChevronDown, Menu, X } from "@/components/ui/icons";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { vehiclesServices } from '@/utilis/vehiclesServices';
 import { trackNavigation, trackButtonClick, trackPhoneCall, trackModal } from "@/utilis/analytics";

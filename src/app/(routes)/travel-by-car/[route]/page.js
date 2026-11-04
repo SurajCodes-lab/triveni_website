@@ -2,6 +2,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getTravelByCarRoute, getAllTravelByCarSlugs, getRelatedTravelByCarRoutes, cityNameToGeoSlug, canonicalTravelByCarSlug } from '@/utilis/travelByCarData';
 import TravelByCarClient from '@/components/travel-by-car/TravelByCarClient';
 import { servedHref } from '@/lib/seo/route-exists';
+import { getCorridorCityLinks } from '@/utilis/corridorLinks';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }) {
     // fits DISPLAY_BUDGET (58 chars of content), so the fare is always inside
     // Google's ~60-char cut and only "& Stops" or the brand can be trimmed.
     title: title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${originLower} to ${destLower} by car`,
       `${originLower} to ${destLower} road trip`,
@@ -273,6 +274,7 @@ export default async function TravelByCarPage({ params }) {
         distanceHref={servedHref(`/distance/${route.slug}`)}
         oneWayHref={servedHref(`/one-way-cab/${route.slug}`)}
         tollHref={servedHref(`/toll-cost/${route.slug}`)}
+        cityLinks={getCorridorCityLinks(route.slug)}
       />
     </>
   );

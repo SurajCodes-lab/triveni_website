@@ -17,6 +17,8 @@
 // simply returns true (the lists those components render were built on the
 // server and already filtered).
 
+import { internalLinkDestination } from './internal-link-destination';
+
 let KNOWN = null;
 let REDIRECTS = null;
 let REDIRECT_MAP = null;
@@ -103,7 +105,7 @@ export function servedHref(href) {
   let p = normalizePath(href);
   if (!p.startsWith('/')) return href;
   const seen = new Set();
-  while (!KNOWN.has(p)) {
+  while (ALL_REDIRECTS.has(p) || !KNOWN.has(p)) {
     if (!ALL_REDIRECTS.has(p) || seen.has(p)) return null;
     seen.add(p);
     p = normalizePath(ALL_REDIRECTS.get(p));
@@ -127,12 +129,7 @@ function linkOf(o) { for (const k of LINK_KEYS) if (typeof o[k] === 'string') re
  */
 export function canonicalHref(href) {
   if (typeof window !== 'undefined' || !href || typeof href !== 'string') return href;
-  load();
-  const p = normalizePath(href);
-  const target = REDIRECT_MAP.get(p);
-  if (!target) return href;
-  const suffix = href.slice(href.indexOf(p) + p.length);
-  return `${target}${suffix}`;
+  return internalLinkDestination(href);
 }
 
 function canonicalizeLinkObject(o) {

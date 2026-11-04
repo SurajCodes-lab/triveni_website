@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 
 /**
  * SeasonalCorridorCallout — a single, prominent band that sends a reader of an

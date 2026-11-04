@@ -10,7 +10,7 @@ import {
   Timer, Snowflake, Search, Filter, X, Play,
   Calendar, Sun, Thermometer, CloudSun
 } from "@/components/ui/icons";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
 import { phoneNumber } from '@/utilis/contact';

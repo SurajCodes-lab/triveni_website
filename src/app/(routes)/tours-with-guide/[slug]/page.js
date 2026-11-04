@@ -75,6 +75,7 @@ import ToursWithGuideClient from './ToursWithGuideClient';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
 import TourGuideLogistics from '@/components/seo/TourGuideLogistics';
+import GuidedTourPlanning from '@/components/content/GuidedTourPlanning';
 // Week 53: this family is the least distinguishable on the site -- 82 pages,
 // 3,045 median words, 4.5% unique share -- because it is a city x vehicle grid
 // where only the vehicle name and the fare differ. These are the facts that
@@ -386,20 +387,6 @@ export default async function ToursWithGuideSlugPage({ params }) {
           price: record.bundledFare,
         },
       },
-      {
-        '@type': 'Person',
-        '@id': `${url}#leadguide`,
-        name: 'Triveni Licensed Lead Guide',
-        jobTitle: 'Ministry of Tourism Approved Tourist Guide',
-        worksFor: { '@id': `${baseUrl}#localbusiness` },
-        knowsLanguage: record.guideLanguage ? [record.guideLanguage, 'English', 'Hindi'] : ['English', 'Hindi'],
-        hasCredential: {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Regional Level Tourist Guide License',
-          credentialCategory: 'Government License',
-          recognizedBy: { '@type': 'GovernmentOrganization', name: 'Ministry of Tourism, Government of India' },
-        },
-      },
       // ===== Article (E-E-A-T + Speakable for voice/AI answers) =====
       {
         ...articleSchema,
@@ -427,6 +414,7 @@ export default async function ToursWithGuideSlugPage({ params }) {
       />
       <ToursWithGuideClient
         record={record}
+        planningNotes={<GuidedTourPlanning tour={record} />}
         things={things}
         pickups={pickups}
         guideCred={guideCred}

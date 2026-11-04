@@ -5,7 +5,7 @@ import CabServiceCityClient from '@/components/cab-service/CabServiceCityClient'
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { getSpeakableSchema, getArticleSchema, getHowToSchema, getCityPlaceSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
 export const revalidate = 3600;
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${data.city.toLowerCase()} cab service`,
       `${data.city.toLowerCase()} taxi service`,

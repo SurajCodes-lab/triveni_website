@@ -3,7 +3,7 @@
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone, ArrowRight, ChevronDown, Shield, Clock, Car, CheckCircle2,
   IndianRupee, Route, MapPin, Navigation, Star, Users,
@@ -59,13 +59,15 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
                 <Route className="w-3.5 h-3.5 text-[#FACF2D]" />
                 <span className="text-[11px] font-bold text-[#FACF2D] uppercase tracking-widest">City Hub</span>
               </div>
-              <p className="text-white/40 text-sm font-medium uppercase tracking-widest mb-2">Outstation Cabs from</p>
+              {/* Week 56: "Outstation Cabs from" moved inside the h1; the heading
+                  used to be the bare city name. */}
               <h1 className="speakable-headline text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
+                <span className="block text-white/40 text-sm font-medium uppercase tracking-widest leading-normal mb-2">Outstation Cabs from</span>{' '}
                 {cityData.city}
               </h1>
               <FamilyFacts family="outstation" data={cityData} />
               <p className="speakable-lead text-white/55 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">
-                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}0+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}24/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
+                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}0+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}23/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
               </p>
 
               <div className="flex flex-wrap gap-3 mt-6">

@@ -1,5 +1,5 @@
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -9,7 +9,7 @@ const pageDesc = 'Book Christmas & New Year 2026 cab packages across India. AC s
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['christmas cab packages 2026', 'new year cab booking', 'christmas holiday cab india', 'new year eve cab service', 'christmas travel packages north india', 'holiday season cab booking', 'new year trip cab delhi', 'christmas shimla cab package', 'new year manali cab', 'festive season taxi service'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

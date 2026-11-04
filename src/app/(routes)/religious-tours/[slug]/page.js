@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTourBySlug, getAllTourSlugs } from '@/utilis/religiousTourData';
 import ReligiousTourClient from '@/components/religious/ReligiousTourClient';
 import AEOHead from '@/components/seo/AEOHead';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import DataTable from '@/components/seo/DataTable';
 import ArrivalGuide from '@/components/content/ArrivalGuide';
 import DirectAnswer from '@/components/content/DirectAnswer';
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
   // DISPLAY_BUDGET (58). openGraph and twitter keep the untrimmed string -
   // a social card is not length-capped the way a search result is.
     title: tightenTitle(pageTitle),
-    description: pageDescription,
+    description: tightenDescription(pageDescription),
     authors: [{ name: 'Triveni Cabs™' }],
     alternates: {
       canonical: `https://www.trivenicabs.in/religious-tours/${resolvedParams.slug}`

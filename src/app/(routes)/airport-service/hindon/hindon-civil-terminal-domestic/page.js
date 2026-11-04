@@ -1,13 +1,13 @@
 import TerminalStructuredData from '@/components/airport/TerminalStructuredData';
 import { airportTerminalData } from '@/utilis/airportTerminalData';
 import TerminalPageClient from '@/components/airport/TerminalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Hindon Airport Taxi ₹500 | Ghaziabad HDO Terminal'),
-  description: 'Hindon Airport (Ghaziabad) civil terminal taxi — nameboard pickup, 60 min free wait. Ghaziabad ₹500, Noida ₹900, Delhi ₹1,000, Meerut ₹1,600. Call 7668570551.',
+  description: tightenDescription('Hindon Airport (Ghaziabad) civil terminal taxi — nameboard pickup, 60 min free wait. Ghaziabad ₹500, Noida ₹900, Delhi ₹1,000, Meerut ₹1,600. Call 7668570551.'),
   alternates: { canonical: 'https://www.trivenicabs.in/airport-service/hindon/hindon-civil-terminal-domestic' },
   openGraph: {
     title: 'Hindon Airport (HDO) Taxi ₹500 | Delhi NCR’s Third Airport, No Surge',

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { Plane, MapPin, Clock, Navigation, Globe, Car } from '@/components/ui/icons';
 import {
@@ -16,7 +16,7 @@ const CANONICAL = 'https://www.trivenicabs.in/delhi-ncr-airports-guide';
 
 export const metadata = {
   title: tightenTitle('Delhi Airports: IGI vs Jewar vs Hindon | Which to Use'),
-  description: 'Delhi NCR has 3 airports — IGI, Jewar (Noida) and Hindon (Ghaziabad). Distances to Noida, Gurgaon, Ghaziabad, Meerut & Agra, plus fixed taxi fares. Call 7668570551.',
+  description: tightenDescription('Delhi NCR has 3 airports — IGI, Jewar (Noida) and Hindon (Ghaziabad). Distances to Noida, Gurgaon, Ghaziabad, Meerut & Agra, plus fixed taxi fares. Call 7668570551.'),
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: 'Delhi NCR Airports Compared — IGI vs Jewar vs Hindon',

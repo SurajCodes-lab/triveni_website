@@ -5,7 +5,7 @@
 // airport row. Gives the city hub the pickup-point facts the plan asked for
 // without inventing a single address.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { routeExists } from '@/lib/seo/route-exists';
 import { LOCAL_PACKAGE, PER_KM, rupees, groupDigits } from '@/utilis/pricing';
 

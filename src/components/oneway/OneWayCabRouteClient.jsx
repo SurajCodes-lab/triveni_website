@@ -2,7 +2,7 @@ import SeasonalCorridorCallout from '@/components/seasonal/SeasonalCorridorCallo
 import { getRegionTheme } from '@/utilis/regionThemes';
 import RegionNotesStrip from '@/components/seo/RegionNotesStrip';
 import RoadParagraph from '@/components/seo/RoadParagraph';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { Phone, ArrowRight, Shield, Clock, Car, CheckCircle2, IndianRupee, Route, Zap, MapPin, Navigation, Star, Users } from '@/components/ui/icons';
 import { getCityImage, getVehicleImage } from '@/utilis/imageUtils';
@@ -177,7 +177,7 @@ export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLin
               Visually the route name remains the largest element on the page; semantically it is now the H1. */}
           <h1 className="speakable-headline mb-4 text-balance text-4xl font-black leading-[1.02] tracking-tight text-white sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl">
             {route.from} to{' '}
-            <span className="text-gradient-gold">{route.to}</span>
+            <span className="text-gradient-gold">{route.to}</span>{' '}
             <span className="mt-2 block text-xl font-extrabold leading-tight text-slate-100 sm:text-3xl">
               One-Way Cab from <span className="text-amber-300">{route.oneWayFares.sedan}</span>
             </span>

@@ -1,13 +1,13 @@
 import TerminalStructuredData from '@/components/airport/TerminalStructuredData';
 import { airportTerminalData } from '@/utilis/airportTerminalData';
 import TerminalPageClient from '@/components/airport/TerminalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Chandigarh Airport Taxi ₹600 | IXC Terminal · Shimla'),
-  description: 'Chandigarh IXC integrated terminal taxi — nameboard pickup, 60 min free wait. Sector 17 ₹600, Kasauli ₹2,200, Shimla ₹3,000, Manali ₹5,500. Call 7668570551.',
+  description: tightenDescription('Chandigarh IXC integrated terminal taxi — nameboard pickup, 60 min free wait. Sector 17 ₹600, Kasauli ₹2,200, Shimla ₹3,000, Manali ₹5,500. Call 7668570551.'),
   alternates: { canonical: 'https://www.trivenicabs.in/airport-service/chandigarh/ixc-integrated-terminal' },
   openGraph: {
     title: 'Chandigarh IXC Airport Taxi ₹600 | Hill Drivers to Shimla & Manali',

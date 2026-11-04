@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Mini Bus Rental Delhi — 30 to 45 Seater Mini Coach Hire'),
-  description: 'Mini bus rental in Delhi from ₹35/km — 32, 40 and 45 seater mini coaches, AC, chauffeur-driven. Fuel & driver included. Group tours, corporate, weddings, school trips. Call 7668570551.',
+  description: tightenDescription('Mini bus rental in Delhi from ₹35/km — 32, 40 and 45 seater mini coaches, AC, chauffeur-driven. Fuel & driver included. Group tours, corporate, weddings, school trips. Call 7668570551.'),
   keywords: ['mini bus rental delhi', 'mini bus on rent', '32 seater mini bus hire delhi', '40 seater mini coach rental', 'mini bus booking delhi', 'group travel bus hire delhi', 'mini bus rent per km', 'mini coach hire delhi with driver'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

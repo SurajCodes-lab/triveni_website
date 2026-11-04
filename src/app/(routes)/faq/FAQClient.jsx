@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { ChevronDown, Phone, MessageCircle, Wallet, Car, Map, Shield, Star } from 'lucide-react';
 
 const iconMap = {

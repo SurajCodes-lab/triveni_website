@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import HomeRedesign from "@/components/home/HomeRedesign";
 // Resolved here rather than in the client components that use them: both read
@@ -7,7 +7,7 @@ import { getAllCities, getPopularRoutes } from "@/lib/searchUtils";
 import { phoneNumber } from '@/utilis/contact';
 import { getSeasonalNavItems } from '@/utilis/seasonalNav';
 import { generateEntityDefinitionSchema, generateServiceAreaBusinessSchema } from '@/lib/seo/aeo-generators';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 
 // Company info - consistent NAP across all pages
@@ -21,7 +21,7 @@ const companyZip = "282006";
 // Server-side metadata for SEO
 export const metadata = {
   title: tightenTitle("Triveni Cabs™ — Cab ₹11/km | Delhi Agra Jaipur Shimla | 4.9★"),
-  description: "Triveni Cabs™ — cab service from ₹11/km across 50+ cities. Delhi, Agra, Jaipur, Shimla airport pickup, wedding cars, tempo traveller. 4.9★ rated, 10K+ trips. Call 7668570551",
+  description: tightenDescription("Triveni Cabs™ — cab service from ₹11/km across 50+ cities. Delhi, Agra, Jaipur, Shimla airport pickup, wedding cars, tempo traveller. 4.9★ rated, 10K+ trips. Call 7668570551"),
   keywords: [
     "taxi service india",
     "cab booking",

@@ -1,12 +1,12 @@
 import ComparisonPage from '@/components/seo/ComparisonPage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Maharaja Tempo Traveller vs Force Urbania — Which to Rent?'),
-  description: 'Maharaja tempo traveller vs Force Urbania: compare seating comfort, ride quality, AC, price per km and best use cases. Pick the right group vehicle with Triveni Cabs™. Call 7668570551.',
+  description: tightenDescription('Maharaja tempo traveller vs Force Urbania: compare seating comfort, ride quality, AC, price per km and best use cases. Pick the right group vehicle with Triveni Cabs™. Call 7668570551.'),
   keywords: ['maharaja tempo traveller vs urbania', 'urbania vs tempo traveller', 'force urbania vs maharaja tempo', 'which is better urbania or tempo traveller', 'tempo traveller vs urbania price', 'urbania vs maharaja comfort'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

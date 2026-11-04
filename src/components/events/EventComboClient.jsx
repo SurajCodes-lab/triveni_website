@@ -2,7 +2,7 @@
 
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import React, { useState } from "react";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import {
   Phone,
@@ -126,7 +126,7 @@ export default function EventComboClient({ data, jsonLd }) {
               <Sparkles className="w-4 h-4" /> {type.name} · {city.name}
             </div>
             <h1 className="speakable-headline font-display-serif text-4xl md:text-6xl font-bold text-white leading-[1.05] tracking-tight">
-              {type.title}
+              {type.title}{' '}
               <span className="block mt-2 text-gold-foil">in {city.name}</span>
             </h1>
               <FamilyFacts family="event" data={data} />

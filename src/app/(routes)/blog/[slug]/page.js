@@ -43,10 +43,11 @@ function blogSeasonalCallout(post) {
 }
 import AEOHead from '@/components/seo/AEOHead';
 import { getSpeakableSchema, getTodayDate, getCityPlaceSchema, getHowToSchema } from '@/lib/seo/speakable-helpers';
-import { buildAttractionBlogMeta, attractionGuideEntity, tightenTitle } from '@/lib/seo/serp-ctr';
+import { buildAttractionBlogMeta, attractionGuideEntity, tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getAttractionSchema, getAttractionId } from '@/lib/seo/attraction-schema';
 import { getMonumentGlance, getDestinationGlance } from '@/lib/seo/monument-glance';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { getBlogOpeningAnswer } from '@/lib/content/blog-opening-answer';
 // ISR - Revalidate every hour (3600 seconds)
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -548,8 +549,8 @@ export async function generateMetadata({ params }) {
     // '%s | Triveni Cabs'. serp-ctr budgets the content half at 45 chars
     // (TITLE_BUDGET) so the rendered title lands inside Google's ~60-char
     // truncation instead of being cut mid-phrase.
-    title: visitorMeta?.metaTitle || seoTitle || socialTitle,
-    description: visitorMeta?.metaDescription || seoDescription || socialDescription,
+    title: tightenTitle(visitorMeta?.metaTitle || seoTitle || socialTitle),
+    description: tightenDescription(visitorMeta?.metaDescription || seoDescription || socialDescription),
     keywords: post.tags?.join(', ') || '',
     openGraph: {
       title: socialTitle,
@@ -636,7 +637,7 @@ export default async function BlogPostPage({ params }) {
       <BlogPostPageClient
         planningGuide={<PriorityPageGuide path={`/blog/${post.slug}`} />}
         glance={glance}
-        post={post}
+        post={{ ...post, openingAnswer: getBlogOpeningAnswer(post) }}
         tripCTA={tripCTA}
         relatedPosts={pickRelatedPosts(post)}
         relatedLinks={getRelatedLinks(post)}

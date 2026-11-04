@@ -1,6 +1,7 @@
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const metadata = {
-  title: 'Get Corporate Transportation Quote | Free Consultation | Triveni Cabs™',
-  description: 'Request a customized corporate transportation quote for your business. Employee pick-up/drop, executive travel, airport transfers, fleet management. Free consultation, transparent pricing, GST invoicing. Call 7668570551.',
+  title: tightenTitle('Get Corporate Transportation Quote | Free Consultation | Triveni Cabs™'),
+  description: tightenDescription('Request a customized corporate transportation quote for your business. Employee pick-up/drop, executive travel, airport transfers, fleet management. Free consultation, transparent pricing, GST invoicing. Call 7668570551.'),
   keywords: [
     // Primary keywords
     'corporate transport quote',

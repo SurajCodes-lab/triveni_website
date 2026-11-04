@@ -3,6 +3,7 @@
 // demo pages (Tempo Traveller, Force Urbania, Maharaja Tempo Traveller).
 // Conventions mirror src/components/tempo/seaterPageBuilder.js.
 import { vehicleTypeData } from "@/utilis/vehicleTypeData";
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import {
   getSpeakableSchema,
   getHowToSchema,
@@ -18,8 +19,8 @@ export function buildVehicleTypeMetadata(slug) {
   const d = vehicleTypeData[slug];
   // Real top-level routes — one page per vehicle type.
   const url = `${SITE_URL}/${d.slug}`;
-  const title = d.meta.title;
-  const description = d.meta.description;
+  const title = tightenTitle(d.meta.title);
+  const description = tightenDescription(d.meta.description);
   const ogTitle = `${d.name} — Triveni Cabs™`;
 
   return {

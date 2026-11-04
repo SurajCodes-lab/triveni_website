@@ -1,7 +1,7 @@
 import CompetitorCompareClient from '@/components/competitor/CompetitorCompareClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const pageDesc = 'Triveni Cabs™ vs Uber comparison 2026. Compare pricing, surg
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['triveni cabs vs uber', 'uber alternative india', 'better than uber cabs', 'uber vs triveni pricing', 'uber surge pricing alternative', 'no surge cab service india', 'uber outstation alternative', 'cab booking without app', 'uber competitor north india', 'reliable cab vs uber'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

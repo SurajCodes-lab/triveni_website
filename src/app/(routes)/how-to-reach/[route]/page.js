@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   const description = tightenDescription(`Compare 4 ways to reach ${route.destination} from ${route.origin}: Car/Cab (${cabMode?.duration || ''}), Bus, Train, Flight. Best route, cost, duration & tips. Book cab from ${cabMode?.costRange || ''}. Call 7668570551.`);
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `how to reach ${route.destination} from ${route.origin}`,
       `${route.origin} to ${route.destination} by car`,

@@ -7,7 +7,7 @@
 // shape, the same Article + FAQ + Breadcrumb graph, fares computed from the
 // site's single fare policy (src/utilis/pricing.js) rather than typed in.
 
-import { tightenTitle } from './serp-ctr';
+import { tightenTitle, tightenDescription } from './serp-ctr';
 import { BASE_URL } from './constants';
 import { getArticleSchema, getHowToSchema, getCityPlaceSchema } from './speakable-helpers';
 import { fareFor, PER_KM } from '@/utilis/pricing';
@@ -20,7 +20,7 @@ export function buildGuideMetadata(guide) {
   const image = guide.heroImage || OG_FALLBACK;
   return {
     title: tightenTitle(guide.metaTitle || guide.title),
-    description: guide.metaDescription,
+    description: tightenDescription(guide.metaDescription),
     keywords: Array.isArray(guide.keywords) ? guide.keywords.join(', ') : guide.keywords,
     authors: [{ name: 'Triveni Cabs™' }],
     metadataBase: new URL(BASE_URL),

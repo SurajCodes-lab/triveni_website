@@ -132,7 +132,7 @@ export default function DirectAnswer({
 
         {/* The lifted passage. Kept as one paragraph deliberately: an engine
             retrieving half an answer is worse than retrieving none. */}
-        <p className={`mt-3 max-w-[72ch] leading-relaxed ${t.lead}`}>{lead}</p>
+        <p data-snippet-type="direct-answer" className={`direct-answer mt-3 max-w-[72ch] leading-relaxed ${t.lead}`}>{lead}</p>
 
         <dl className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {usable.map((f) => (

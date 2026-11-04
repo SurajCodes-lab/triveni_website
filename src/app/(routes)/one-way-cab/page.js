@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { getCityImage } from '@/utilis/imageUtils';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, IndianRupee, Route, Zap, Navigation } from '@/components/ui/icons';

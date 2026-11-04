@@ -1,7 +1,7 @@
 // src/app/(routes)/tours-with-guide/by-guide-language/page.js
 // H2 — Sub-hub: 10 spoken-language landings + per-language deep pages.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   getToursByGroup,

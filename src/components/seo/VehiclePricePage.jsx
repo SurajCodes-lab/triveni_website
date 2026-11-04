@@ -11,7 +11,7 @@
 // Server component (SSR) — content is in the initial HTML for SEO + LCP. The
 // only client island is <FAQSection/>.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import FAQSection from '@/components/seo/FAQSection';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { COMPANY_INFO, BASE_URL } from '@/lib/seo/constants';

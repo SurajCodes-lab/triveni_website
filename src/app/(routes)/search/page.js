@@ -3,7 +3,7 @@ import SearchResultsClient from './SearchResultsClient';
 // The route lookup and the city list are resolved here so that
 // cityRoutesData.js (470 KiB) never reaches the browser.
 import { searchRoute, getAllCities } from '@/lib/searchUtils';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
 export async function generateMetadata({ searchParams }) {
@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }) {
 
     return {
       title: tightenTitle(`${fromDisplay} to ${toDisplay} Cab — ${tripLabel} from ₹11/km`),
-      description: `Book ${fromDisplay} to ${toDisplay} ${tripLabel.toLowerCase()} cab at lowest prices. Sedan, SUV, Tempo Traveller & Bus options available. 24/7 service, no hidden charges. Call 7668570551.`,
+      description: tightenDescription(`Book ${fromDisplay} to ${toDisplay} ${tripLabel.toLowerCase()} cab at lowest prices. Sedan, SUV, Tempo Traveller & Bus options available. 24/7 service, no hidden charges. Call 7668570551.`),
       alternates: {
         canonical: `https://www.trivenicabs.in/search?from=${from}&to=${to}&type=${type}`,
       },

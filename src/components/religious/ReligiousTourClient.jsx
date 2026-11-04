@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/icons';
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
 import { phoneNumber } from '@/utilis/contact';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Week 54: the name and the strapline were taken with `tour.title.split('–')`
 // in nine places in this file, which splits on the bare en dash. One of the
 // thirteen titles uses that character unspaced inside the name, so the <h1>

@@ -32,7 +32,7 @@ import {
   BadgeCheck,
   Headphones
 } from "@/components/ui/icons";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { phoneNumber } from '@/utilis/contact';
 

@@ -464,8 +464,8 @@ export const attractionBlogPosts = [
         <h3 class="text-xl font-bold mb-4">Related Articles</h3>
         <ul class="space-y-2">
           <li>📖 <a href="/blog/agra-fort-complete-guide-2026" class="text-blue-600 hover:underline">Agra Fort Complete Guide 2026</a></li>
-          <li>📖 <a href="/blog/golden-triangle-complete-guide-2026" class="text-blue-600 hover:underline">Golden Triangle Complete Guide</a></li>
-          <li>📖 <a href="/blog/how-to-visit-taj-mahal-from-delhi" class="text-blue-600 hover:underline">How to Visit Taj Mahal from Delhi</a></li>
+          <li>📖 <a href="/blog" class="text-blue-600 hover:underline">Golden Triangle Complete Guide</a></li>
+          <li>📖 <a href="/blog" class="text-blue-600 hover:underline">How to Visit Taj Mahal from Delhi</a></li>
         </ul>
       </div>
 
@@ -1583,9 +1583,9 @@ export const attractionBlogPosts = [
       <div class="mt-8">
         <h3 class="text-xl font-bold mb-4">Related Articles</h3>
         <ul class="space-y-2">
-          <li>📖 <a href="/blog/best-time-to-visit-amritsar" class="text-blue-600 hover:underline">Best Time to Visit Amritsar Complete Guide</a></li>
-          <li>📖 <a href="/blog/wagah-border-ceremony-complete-guide" class="text-blue-600 hover:underline">Wagah Border Ceremony Complete Guide</a></li>
-          <li>📖 <a href="/blog/amritsar-travel-guide-2026" class="text-blue-600 hover:underline">Complete Amritsar Travel Guide 2026</a></li>
+          <li>📖 <a href="/blog" class="text-blue-600 hover:underline">Best Time to Visit Amritsar Complete Guide</a></li>
+          <li>📖 <a href="/blog" class="text-blue-600 hover:underline">Wagah Border Ceremony Complete Guide</a></li>
+          <li>📖 <a href="/blog" class="text-blue-600 hover:underline">Complete Amritsar Travel Guide 2026</a></li>
         </ul>
       </div>
 
@@ -2207,7 +2207,7 @@ export const attractionBlogPosts = [
 
       <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 my-6">
         <p class="font-semibold mb-2">🚗 Traveling from Delhi or Agra?</p>
-        <p>Combine your <a href="/sightseeing/jaipur" class="text-blue-600 hover:underline">Jaipur visit</a> with our <a href="/blog/golden-triangle-complete-guide-2026" class="text-blue-600 hover:underline">Golden Triangle tour</a> covering Delhi, Agra, and Jaipur. Perfect 3-4 day itinerary!</p>
+        <p>Combine your <a href="/sightseeing/jaipur" class="text-blue-600 hover:underline">Jaipur visit</a> with our <a href="/blog" class="text-blue-600 hover:underline">Golden Triangle tour</a> covering Delhi, Agra, and Jaipur. Perfect 3-4 day itinerary!</p>
       </div>
 
       <h2>Things to See Inside Hawa Mahal</h2>
@@ -2414,7 +2414,7 @@ export const attractionBlogPosts = [
         <ul class="space-y-2">
           <li>🏰 <a href="/blog/amber-fort-jaipur-complete-guide-2026" class="text-blue-600 hover:underline">Amber Fort Jaipur Complete Guide 2026</a></li>
           <li>🏛️ <a href="/blog/city-palace-jaipur-complete-guide-2026" class="text-blue-600 hover:underline">City Palace Jaipur Complete Guide 2026</a></li>
-          <li>🔭 <a href="/blog/jantar-mantar-jaipur-complete-guide-2026" class="text-blue-600 hover:underline">Jantar Mantar Observatory Guide</a></li>
+          <li>🔭 <a href="/blog" class="text-blue-600 hover:underline">Jantar Mantar Observatory Guide</a></li>
           <li>🌅 <a href="/blog/nahargarh-fort-jaipur-complete-guide-2026" class="text-blue-600 hover:underline">Nahargarh Fort Sunset Guide 2026</a></li>
           <li>🗺️ <a href="/sightseeing/jaipur" class="text-blue-600 hover:underline">All Jaipur Sightseeing Tours</a></li>
         </ul>
@@ -2673,7 +2673,7 @@ export const attractionBlogPosts = [
         <ul class="space-y-2">
           <li>📖 <a href="/blog/taj-mahal-complete-guide-2026" class="text-blue-600 hover:underline">Taj Mahal Complete Guide 2026</a></li>
           <li>📖 <a href="/blog/fatehpur-sikri-complete-guide-2026" class="text-blue-600 hover:underline">Fatehpur Sikri Complete Guide</a></li>
-          <li>📖 <a href="/blog/golden-triangle-complete-guide-2026" class="text-blue-600 hover:underline">Golden Triangle Tour Guide</a></li>
+          <li>📖 <a href="/blog" class="text-blue-600 hover:underline">Golden Triangle Tour Guide</a></li>
         </ul>
       </div>
     `
@@ -3685,7 +3685,7 @@ export const attractionBlogPosts = [
         <ul class="space-y-2">
           <li>📖 <a href="/blog/india-gate-delhi-complete-guide-2026" class="text-blue-600 hover:underline">India Gate Delhi Complete Guide</a></li>
           <li>📖 <a href="/blog/taj-mahal-complete-guide-2026" class="text-blue-600 hover:underline">Taj Mahal Complete Guide</a></li>
-          <li>📖 <a href="/blog/golden-triangle-complete-guide-2026" class="text-blue-600 hover:underline">Golden Triangle Tour Guide</a></li>
+          <li>📖 <a href="/blog" class="text-blue-600 hover:underline">Golden Triangle Tour Guide</a></li>
         </ul>
       </div>
     `
@@ -6813,7 +6813,7 @@ export const attractionBlogPosts = [
       <h3 class="text-xl font-bold mt-8 mb-4">Explore More Delhi Monuments:</h3>
       <ul class="space-y-2">
         <li>→ <a href="/blog/red-fort-delhi-complete-guide-2026" class="text-blue-600 hover:underline font-semibold">Red Fort Delhi - Mughal Power Center</a></li>
-        <li>→ <a href="/blog/qutub-minar-complete-guide-2026" class="text-blue-600 hover:underline font-semibold">Qutub Minar - World's Tallest Brick Minaret</a></li>
+        <li>→ <a href="/blog" class="text-blue-600 hover:underline font-semibold">Qutub Minar - World's Tallest Brick Minaret</a></li>
         <li>→ <a href="/sightseeing/delhi-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">All Delhi Heritage Tours & Packages</a></li>
       </ul>
     `
@@ -8512,7 +8512,7 @@ export const attractionBlogPosts = [
 
       <h2>Nearby Attractions</h2>
       <ul>
-        <li><strong>City Palace (500m):</strong> Massive royal complex - <a href="/blog/city-palace-udaipur-complete-guide-2026" class="text-blue-600 hover:underline">Complete Guide</a></li>
+        <li><strong>City Palace (500m):</strong> Massive royal complex - <a href="/blog" class="text-blue-600 hover:underline">Complete Guide</a></li>
         <li><strong>Jag Mandir (1 km):</strong> Another island palace, accessible by boat</li>
         <li><strong>Bagore Ki Haveli (300m):</strong> 18th-century mansion with cultural shows</li>
         <li><strong>Jagdish Temple (400m):</strong> 17th-century temple dedicated to Lord Vishnu</li>
@@ -8571,8 +8571,8 @@ export const attractionBlogPosts = [
       <div class="bg-gray-100 p-6 rounded-xl my-8">
         <h3 class="font-bold mb-4">Related Guides:</h3>
         <ul class="space-y-2">
-          <li>🏰 <a href="/blog/city-palace-udaipur-complete-guide-2026" class="text-blue-600 hover:underline">City Palace Udaipur Complete Guide 2026</a></li>
-          <li>🏝️ <a href="/blog/jag-mandir-udaipur-complete-guide-2026" class="text-blue-600 hover:underline">Jag Mandir Island Palace Guide 2026</a></li>
+          <li>🏰 <a href="/blog" class="text-blue-600 hover:underline">City Palace Udaipur Complete Guide 2026</a></li>
+          <li>🏝️ <a href="/blog" class="text-blue-600 hover:underline">Jag Mandir Island Palace Guide 2026</a></li>
           <li>🗺️ <a href="/sightseeing/udaipur" class="text-blue-600 hover:underline">All Udaipur Sightseeing Tours</a></li>
         </ul>
       </div>
@@ -9054,8 +9054,8 @@ export const attractionBlogPosts = [
 
       <h3 class="mt-6">Related Pilgrimage Guides:</h3>
       <ul>
-        <li><a href="/blog/badrinath-temple-complete-guide-2026" class="text-blue-600 hover:underline">Badrinath Temple Complete Guide 2026</a></li>
-        <li><a href="/blog/char-dham-yatra-complete-guide-2026" class="text-blue-600 hover:underline">Char Dham Yatra Complete Guide 2026</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Badrinath Temple Complete Guide 2026</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Char Dham Yatra Complete Guide 2026</a></li>
         <li><a href="/sightseeing" class="text-blue-600 hover:underline">View All Pilgrimage Tour Packages</a></li>
       </ul>
     `,

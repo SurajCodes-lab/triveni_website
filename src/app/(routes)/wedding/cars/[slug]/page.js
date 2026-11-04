@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { tightenDescription } from '@/lib/seo/serp-ctr';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import DataTable from '@/components/seo/DataTable';
@@ -73,7 +74,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: carMetaTitle(carModel),
-    description: carModel.metaDescription,
+    description: tightenDescription(carModel.metaDescription),
     alternates: {
       canonical: `https://www.trivenicabs.in/wedding/cars/${slug}`,
     },

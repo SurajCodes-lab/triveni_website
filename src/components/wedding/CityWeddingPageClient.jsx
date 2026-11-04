@@ -8,7 +8,7 @@ import {
   ChevronRight, Sparkles, Music, Camera, Gift, CheckCircle,
   Crown, Award, CreditCard, UserCheck, Zap, Calendar, Navigation
 } from "@/components/ui/icons";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
 import { phoneNumber } from '@/utilis/contact';

@@ -1217,7 +1217,11 @@ export function generateTourWithGuideMetadata({
   const description = truncateDescription(
     group === 'B'
       ? `Book a Ministry-licensed ${guideLanguage}-speaking tour guide for the Taj Mahal, Delhi, Jaipur or Golden Triangle. ₹${groupDigits(guideFee)}/day. License proof shared at confirmation.`
-      : `${monumentSegment} bundled tour ₹${bundledFare?.toLocaleString('en-IN')}: ${vehicle} + ${langTag.trim()} guide. ${duration}. Hotel pickup, no surprise fees. 4.9★, book in 2 min.`
+      : (() => {
+          const offer = `${vehicle} + ${guideLanguage || 'English'} guide ₹${bundledFare?.toLocaleString('en-IN')}.`;
+          const identity = clamp(headline || `${monumentSegment} guided tour`, DESC_BUDGET - offer.length - 2).replace(/[.!?]+$/, '');
+          return `${identity}. ${offer} Entry tickets extra.`;
+        })()
   );
   const ogDescription = truncateDescription(
     group === 'B'

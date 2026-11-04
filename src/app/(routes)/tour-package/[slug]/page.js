@@ -1,7 +1,7 @@
 import React from "react";
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import Image from "next/image";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import AEOHead from '@/components/seo/AEOHead';
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import SocialProofStrip from '@/components/shared/SocialProofStrip';
@@ -317,7 +317,7 @@ export async function generateMetadata({ params }) {
     // Was unbounded: the Amritsar-Dharamshala-Dalhousie package ran to 71
     // characters of content before the brand suffix was even appended.
     title: tightenTitle(`${content.title} | ${packageInfo.price} | ${packageInfo.duration}`, 58),
-    description: metaDescription,
+    description: tightenDescription(metaDescription),
     openGraph: {
       title: `${content.title} - Book Now at ${packageInfo.price}`,
       description: metaDescription,

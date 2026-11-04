@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, Calendar, ArrowRight, IndianRupee, Sunrise, Camera } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 

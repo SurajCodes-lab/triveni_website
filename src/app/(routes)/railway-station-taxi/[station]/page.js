@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: `${station.name.toLowerCase()} taxi, ${station.city.toLowerCase()} station cab, ${station.stationCode} station taxi, ${station.city.toLowerCase()} railway station cab service, taxi from ${station.city.toLowerCase()} station, ${station.city.toLowerCase()} station to city taxi, cab booking ${station.name.toLowerCase()}, prepaid taxi ${station.city.toLowerCase()} station, ${station.city.toLowerCase()} station taxi fare, railway station taxi ${station.city.toLowerCase()}, ${station.city.toLowerCase()} station pickup, ${station.city.toLowerCase()} station drop taxi`,
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',

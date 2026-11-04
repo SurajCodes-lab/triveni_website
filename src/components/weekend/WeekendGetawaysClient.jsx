@@ -17,7 +17,7 @@
 // The existing six pages are deliberately left untouched. They rank, and
 // rewriting a live page to match a new internal shape is risk without return.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { useState } from 'react';
 import {

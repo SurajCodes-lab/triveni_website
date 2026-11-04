@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { motion } from 'framer-motion';
 import {
   Plane, TrainFront, Car, Bus, MapPin, Clock, Phone,

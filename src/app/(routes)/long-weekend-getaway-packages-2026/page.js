@@ -1,5 +1,5 @@
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -9,7 +9,7 @@ const pageDesc = 'Book long weekend 2026 cab packages. 2-3 day getaways to Agra,
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['long weekend cab packages 2026', 'weekend getaway cab booking', 'short trip cab india', '2 day trip cab service', 'weekend road trip cab', 'long weekend travel 2026', 'quick getaway cab delhi', 'saturday sunday cab trip', 'weekend holiday cab packages', 'mini vacation cab booking'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

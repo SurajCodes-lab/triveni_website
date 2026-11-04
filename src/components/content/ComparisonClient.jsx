@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { Phone, Check, X, ArrowRight, Star, Users, Shield, ChevronRight, Car, Fuel } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';

@@ -1,9 +1,8 @@
 // src/components/seo/QuickAnswer.jsx
 //
 // AEO/GEO "Quick Answer" block — a fact-first, self-contained answer to the page's
-// core question, placed high on the page. AI answer engines (ChatGPT, Perplexity,
-// Google AI Overviews, Gemini) lift these near-verbatim, and the `.speakable-answer`
-// class ties into the site's Speakable schema for voice assistants.
+// core question, placed high on the page. Semantic markers make the actual
+// answer addressable; they do not guarantee search features or AI citations.
 //
 // Keep the `answer` to 1–3 plain sentences that stand on their own (no "as shown
 // above"). Optional `facts` render as a compact key/value strip (also very
@@ -32,7 +31,7 @@ export default function QuickAnswer({ question, answer, facts = [], tone = 'ligh
           {question}
         </h2>
       )}
-      <p className={`speakable-answer text-sm sm:text-[0.95rem] leading-relaxed ${dark ? 'text-slate-200' : 'text-slate-700'}`}>
+      <p data-snippet-type="direct-answer" className={`direct-answer speakable-answer text-sm sm:text-[0.95rem] leading-relaxed ${dark ? 'text-slate-200' : 'text-slate-700'}`}>
         {answer}
       </p>
       {facts.length > 0 && (

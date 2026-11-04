@@ -13,7 +13,7 @@ import {
 import { phoneNumber, vehiclesServices } from "../../utilis/data";
 import HowToBook from "./HowToBook";
 import WhyBook from "./WhyBook";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { openWhatsApp, enquiryMessage } from '@/utilis/whatsapp';

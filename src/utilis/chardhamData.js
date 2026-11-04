@@ -15,13 +15,13 @@ export const DHAM_FACTS = [
   { name: 'Badrinath', altitude: '3,300 m', deity: 'Lord Vishnu', river: 'Alaknanda', district: 'Chamoli', trek: 'Roadhead (motorable)', note: 'Abode of Vishnu; Tapt Kund hot spring and Mana, the last Indian village, are nearby.' },
 ];
 
-// 2026 kapat (temple gate) opening dates — announced for the season. Used for
-// "best time / opening dates" fact block + FAQ. (Akshaya Tritiya / Badri muhurat.)
+// Published 2026 openings, checked against Tourist Care Uttarakhand on
+// 4 November 2026. Opening history is not a promise of access on a later date.
 export const OPENING_DATES_2026 = [
-  { dham: 'Yamunotri', opens: '21 April 2026 (Akshaya Tritiya)' },
-  { dham: 'Gangotri', opens: '21 April 2026 (Akshaya Tritiya)' },
-  { dham: 'Kedarnath', opens: '24 April 2026 (approx.)' },
-  { dham: 'Badrinath', opens: '26 April 2026 (approx.)' },
+  { dham: 'Yamunotri', opens: '19 April 2026', source: 'https://registrationandtouristcare.uk.gov.in/dham_detail.php?dham=MQ%3D%3D' },
+  { dham: 'Gangotri', opens: '19 April 2026', source: 'https://registrationandtouristcare.uk.gov.in/dham_detail.php?dham=Mg%3D%3D' },
+  { dham: 'Kedarnath', opens: '22 April 2026', source: 'https://registrationandtouristcare.uk.gov.in/dham_detail.php?dham=Mw%3D%3D' },
+  { dham: 'Badrinath', opens: '23 April 2026', source: 'https://registrationandtouristcare.uk.gov.in/dham_detail.php?dham=NA%3D%3D' },
 ];
 
 // Tempo seater comparison — the core decision table for group pilgrims.
@@ -114,7 +114,7 @@ export function getChardhamExtendedFaqs(route) {
     { question: `How much does a ${origin} to Char Dham tempo traveller cost in 2026?`, answer: `A ${route.title} tempo charter starts from ${startPrice} for a 12 seater and goes up to the 26 seater Maharaja for the full ${route.duration} circuit. The popular 17 seater is around ${seventeen}. Price covers the vehicle, hill driver, fuel, all tolls, parking and permits; hotels, meals and the Kedarnath pony/helicopter are extra. Call 7668570551 for an exact group quote.` },
     { question: `Which tempo traveller seater is best for Char Dham Yatra?`, answer: `For 8-10 pilgrims choose a 12 seater, for 14-15 the 17 seater gives the best value per seat, and for 22-24 a 26 seater keeps a large mandal together at the lowest per-head cost. All are AC with pushback seats, a roof carrier for luggage and an experienced Pahari driver.` },
     { question: `Is a tempo traveller safe on Char Dham hill roads?`, answer: `Yes. Our tempo travellers are hill-spec, GPS-tracked and driven by experienced Pahari drivers who know every hairpin from Rishikesh to Badrinath. We avoid night driving above the foothills, carry a first-aid kit and oxygen cylinder, and provide 24x7 on-trip support.` },
-    { question: `What is the 2026 opening date for the Char Dham temples?`, answer: `Yamunotri and Gangotri open on 21 April 2026 (Akshaya Tritiya), Kedarnath around 24 April and Badrinath around 26 April 2026. The best travel windows are May-June and September-October; July-August see heavy monsoon and landslide risk.` },
+    { question: `What were the 2026 opening dates for the Char Dham temples?`, answer: `The Uttarakhand government portal lists Yamunotri and Gangotri opening on 19 April 2026, Kedarnath on 22 April and Badrinath on 23 April 2026. These are the season's opening dates, not confirmation of access on your travel date. Check the official temple calendar and current road conditions before booking.` },
     { question: `How many days does the ${route.title} take?`, answer: `This package runs ${route.duration}, covering ${route.destination === 'Chardham Yatra' ? 'all four dhams — Yamunotri, Gangotri, Kedarnath and Badrinath' : route.destination} with comfortable acclimatisation halts so seniors and children travel without strain.` },
     { question: `What is included in the tempo traveller package and what is extra?`, answer: `Included: AC tempo with driver, fuel, tolls, parking, permits, driver allowance, roof carrier, GPS and helpline. Extra: accommodation, meals, temple/pooja charges, Kedarnath pony-palki-helicopter, and biometric registration (we assist free of cost).` },
     { question: `Is Char Dham registration mandatory in 2026?`, answer: `Yes, biometric registration is compulsory for every pilgrim, done at Haridwar, Rishikesh or Sonprayag, or online beforehand. Carry your Aadhaar card. Our team guides you through the process at no extra charge.` },

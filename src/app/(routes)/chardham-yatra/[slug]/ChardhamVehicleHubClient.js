@@ -1,13 +1,13 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MessageCircle, MapPin, Users, Star, Shield, ChevronRight, ChevronDown, Mountain, Calendar, IndianRupee, Navigation, Sparkles, ArrowRight, CheckCircle, XCircle, Clock, Sun, Award } from '@/components/ui/icons';
 import { inclusions, exclusions, openingDates2026, registrationSteps } from '@/utilis/chardhamYatraData';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { groupDigits } from '@/utilis/pricing';
 
-export default function ChardhamVehicleHubClient({ data }) {
+export default function ChardhamVehicleHubClient({ data, planningGuide = null }) {
   const [expandedFaq, setExpandedFaq] = useState(null);
   const [activeDay, setActiveDay] = useState(0);
 
@@ -123,6 +123,8 @@ export default function ChardhamVehicleHubClient({ data }) {
           </div>
         </div>
       </section>
+
+      {planningGuide}
 
       {/* ===== Quick Enquiry Form ===== */}
       <section className="py-16 md:py-24 px-4 bg-slate-950">

@@ -12,7 +12,7 @@
 // ============================================================================
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone, ArrowRight, ChevronDown, Shield, Clock, Car, CheckCircle2,
   Route, MapPin, Navigation, Star, Coffee, Info,

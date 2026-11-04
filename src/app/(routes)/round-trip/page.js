@@ -1,6 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
 import { getAllRoundTripSlugs } from '@/utilis/roundTripData';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
@@ -23,7 +23,7 @@ export async function generateMetadata() {
   const description = "Round-trip cab routes across North India — same car both ways, transparent two-way fares, driver waiting included. Triveni Cabs™ 7668570551.";
   return {
     title,
-    description,
+    description: tightenDescription(description),
     alternates: { canonical: `${BASE}/${DIR}` },
     openGraph: {
       title: `${title} | Triveni Cabs™`,

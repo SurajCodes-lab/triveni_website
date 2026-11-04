@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import { Car, Users, Truck, Bus, Shield, Clock, MapPin, Phone, CheckCircle, Star } from '@/components/ui/icons';
 import FareCalculator from '@/components/calculator/FareCalculator';

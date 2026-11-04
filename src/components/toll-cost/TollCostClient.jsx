@@ -9,7 +9,7 @@
 // No framer-motion, no infinite animations — CSS-only transitions.
 // ============================================================================
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   Phone, ArrowRight, Clock, Car, CheckCircle2, Route, MapPin,
@@ -59,7 +59,7 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
   const heroImage = getCityImage(route.destination);
   const plazaCount = route.tollPlazas.length;
   const allFastag = route.tollPlazas.every((t) => t.acceptsFASTag);
-  const planningEstimate = ['delhi-to-dehradun', 'delhi-to-haridwar'].includes(route.slug);
+  const planningEstimate = route.planningEstimateOnly === true;
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -150,7 +150,7 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
             <div className="w-full max-w-sm flex-shrink-0 rounded-3xl border border-amber-400/20 bg-white/[0.07] p-5 backdrop-blur-xl sm:p-6 lg:w-80">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300/90">{planningEstimate ? 'Estimated toll · listed route' : 'Total toll · one-way'}</p>
               <p className={`mt-1 text-5xl font-black leading-none tabular-nums ${FOIL}`}>₹{groupDigits(fmt(route.totalTollCost.car))}</p>
-              <p className="mt-1.5 text-xs text-white/50">Car / Sedan · SUV pays ₹{groupDigits(fmt(route.totalTollCost.suv))}</p>
+              <p className="mt-1.5 text-xs text-white/50">Car / Sedan · {planningEstimate ? 'SUV planning estimate' : 'Listed SUV toll'} ₹{groupDigits(fmt(route.totalTollCost.suv))}</p>
               <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35">Plazas</p>
@@ -202,7 +202,7 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
             eyebrow="The toll ledger"
             title={`Every plaza between ${route.origin} and`}
             highlight={route.destination}
-            subtitle={`Plaza-by-plaza rates for 2026 — car and SUV, with the km mark where each barrier stands. Rates are approximate; FASTag users may get 2–5% cashback at some plazas.`}
+            subtitle={`Listed plaza charges for car and SUV planning, with the kilometre mark for each barrier. Check the current notified tariff and vehicle class before travel.`}
           />
 
           <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-8">
@@ -335,7 +335,7 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
               <div className="relative overflow-hidden rounded-3xl border border-amber-400/30 bg-slate-950 p-6 text-white shadow-[0_24px_70px_-28px_rgba(15,23,42,0.8)] sm:p-8">
                 <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true" />
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-amber-300/90">
-                  All-inclusive · {plazaCount} plaza{plazaCount === 1 ? '' : 's'}
+                  Listed toll total · {plazaCount} plaza{plazaCount === 1 ? '' : 's'}
                 </p>
                 <p className={`mt-2 text-6xl font-black leading-none tabular-nums ${FOIL}`}>₹{groupDigits(fmt(route.totalTollCost.car))}</p>
                 <p className="mt-2 text-xs text-white/45">Car / Sedan, one-way ex-{route.origin}</p>
@@ -531,7 +531,7 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
             <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {[
                 { t: 'Faster lanes', d: 'Skip the cash queues' },
-                { t: 'Cashback', d: '2–5% at some plazas' },
+                { t: 'Check tariff', d: 'Use the current plaza schedule' },
                 { t: 'Digital records', d: 'Every debit on SMS' },
               ].map((item, i) => (
                 <div key={i} className="rounded-xl border border-white/10 bg-white/5 p-4">

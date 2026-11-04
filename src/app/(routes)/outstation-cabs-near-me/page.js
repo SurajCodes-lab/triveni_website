@@ -1,12 +1,12 @@
 import NearMePage from '@/components/seo/NearMePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Outstation Cabs Near Me — One-Way & Round-Trip'),
-  description: 'Book outstation cabs near you with Triveni Cabs™. One-way drops, round-trip tours and multi-city packages across North India. Upfront all-inclusive fare, verified driver. Call 7668570551.',
+  description: tightenDescription('Book outstation cabs near you with Triveni Cabs™. One-way drops, round-trip tours and multi-city packages across North India. Upfront all-inclusive fare, verified driver. Call 7668570551.'),
   keywords: ['outstation cabs near me', 'outstation taxi near me', 'outstation cab booking', 'intercity cab service', 'outstation car rental', 'one-way outstation cab', 'round trip cab service'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

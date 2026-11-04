@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MessageCircle, MapPin, Users, Star, Shield, ChevronRight, ChevronDown, Mountain, Calendar, IndianRupee, Navigation, Sparkles, ArrowRight, CheckCircle, XCircle, Clock, Sun, Award, Route, Fuel, Compass, Bus } from '@/components/ui/icons';
 import { registrationSteps, packingTips, seasonGuide, inclusions, exclusions } from '@/utilis/chardhamYatraData';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
@@ -13,7 +13,7 @@ import { groupDigits } from '@/utilis/pricing';
 // Used by 20 route-specific pages (Delhi/Haridwar/Dehradun/Rishikesh → Dhams)
 // ============================================================================
 
-export default function ChardhamRouteClient({ data }) {
+export default function ChardhamRouteClient({ data, planningGuide = null }) {
   const [expandedFaq, setExpandedFaq] = useState(null);
   const [activeItineraryDay, setActiveItineraryDay] = useState(0);
   const [showAllVehicles, setShowAllVehicles] = useState(false);
@@ -116,6 +116,8 @@ export default function ChardhamRouteClient({ data }) {
           </div>
         </div>
       </section>
+
+      {planningGuide}
 
       {/* ===== Quick Enquiry Form ===== */}
       <section className="py-16 md:py-24">

@@ -1,6 +1,6 @@
 import { placesToVisitPages } from '@/utilis/placesToVisitData';
 import PlacesToVisitClient from '@/components/places/PlacesToVisitClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53. One of ten new near-city destination lists — the best-converting
 // page shape on the site at 3.42% against a 0.60% site average, because a list
@@ -16,7 +16,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('8 Places to Visit Near Nainital by Car | Triveni Cabs'),
-  description: `Best places to visit near Nainital by car. Kainchi Dham (17 km), Bhimtal (22 km), Sattal (23 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`,
+  description: tightenDescription(`Best places to visit near Nainital by car. Kainchi Dham (17 km), Bhimtal (22 km), Sattal (23 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`),
   keywords: 'places to visit near nainital, places near nainital, day trips from nainital, tourist places near nainital, nainital nearby places, places to visit near nainital by car',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

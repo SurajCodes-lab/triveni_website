@@ -1,5 +1,5 @@
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -9,7 +9,7 @@ const pageDesc = 'Book Republic Day 2026 cab in Delhi for Kartavya Path parade, 
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['republic day delhi cab 2026', 'republic day parade cab booking', 'kartavya path cab service', '26 january delhi cab', 'republic day sightseeing delhi', 'india gate cab 26 jan', 'republic day airport transfer delhi', 'delhi local cab republic day', 'republic day travel delhi', '26 january taxi service'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

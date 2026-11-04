@@ -1,6 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
 import { getAllHowToReachSlugs } from '@/utilis/howToReachRouteData';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
@@ -23,7 +23,7 @@ export async function generateMetadata() {
   const description = "How to reach North India destinations by car, train, bus and air, with the best cab option. Triveni Cabs™ 7668570551.";
   return {
     title,
-    description,
+    description: tightenDescription(description),
     alternates: { canonical: `${BASE}/${DIR}` },
     openGraph: {
       title: `${title} | Triveni Cabs™`,

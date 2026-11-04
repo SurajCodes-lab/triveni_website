@@ -12,7 +12,7 @@
  *  - ariaLabel: optional override; defaults to `heading`.
  *  - tone: 'slate' | 'amber' | 'transparent'.
  */
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 
 const TONES = {
   slate: 'bg-slate-50 border-slate-200',

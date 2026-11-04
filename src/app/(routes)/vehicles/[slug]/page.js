@@ -6,7 +6,7 @@ import DataTable from "@/components/seo/DataTable";
 import DirectAnswer from "@/components/content/DirectAnswer";
 import { vehicleDetails } from "@/utilis/data";
 import { vehicleHirePages, getAllVehicleHireSlugs } from "@/utilis/vehicleHireData";
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
 
     return {
       title,
-      description,
+      description: tightenDescription(description),
       keywords: `${vehicleHire.name} rental, ${vehicleHire.name} on rent, ${vehicleHire.name} hire, ${vehicleHire.name} booking, ${vehicleHire.name} taxi, ${vehicleHire.category} rental india, ${vehicleHire.name} outstation, ${vehicleHire.name} airport transfer, triveni cabs ${vehicleHire.name}`,
       alternates: { canonical },
       openGraph: {
@@ -89,7 +89,7 @@ export async function generateMetadata({ params }) {
   if (seo) {
     return {
       title: tightenTitle(seo.title),
-      description: seo.description,
+      description: tightenDescription(seo.description),
       alternates: { canonical: `https://www.trivenicabs.in/vehicles/${slug}` },
       openGraph: {
         title: seo.title,

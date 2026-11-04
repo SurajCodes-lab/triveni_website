@@ -1,5 +1,5 @@
-import { tightenTitle } from '@/lib/seo/serp-ctr';
-import Link from 'next/link';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import Link from '@/components/ui/CanonicalLink';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
     // The openGraph/twitter titles below keep the untrimmed string, because a
     // social card is not length-capped the way a search result is.
     title: tightenTitle(eventType.metaTitle),
-    description: eventType.metaDescription,
+    description: tightenDescription(eventType.metaDescription),
     keywords: eventType.keywords.join(', '),
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',

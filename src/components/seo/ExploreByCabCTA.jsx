@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MessageCircle, Car, ArrowRight, MapPin, IndianRupee, ShieldCheck } from '@/components/ui/icons';
 
 /**

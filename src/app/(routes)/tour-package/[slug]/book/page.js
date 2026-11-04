@@ -163,7 +163,7 @@ export async function generateMetadata({ params }) {
     // as the layout title.template removed in Week 53. tightenTitle drops the
     // price when it would sit past Google's cut, where it protects nothing.
     title: tightenTitle(`${content.title} | ${packageInfo.price}`),
-    description: metaDescription,
+    description: tightenDescription(metaDescription),
     openGraph: {
       title: `${content.title} - Instant Confirmation`,
       description: metaDescription,

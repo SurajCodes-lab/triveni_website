@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
+import ContextualResources, { safetyResources } from '@/components/content/ContextualResources';
 import { Phone, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, ArrowRight, ShieldCheck, UserCheck, MapPin, Car, Fingerprint, Lock } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 
@@ -642,6 +643,7 @@ export default function SafetyPage() {
             </div>
           </div>
         </section>
+        <ContextualResources title="Practical journey safety planning" links={safetyResources} />
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, ChevronRight, ArrowRight, Camera, Trees, Calendar, Users, Star } from '@/components/ui/icons';
 import { getArticleSchema, withSpeakableFAQ, getHowToSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';

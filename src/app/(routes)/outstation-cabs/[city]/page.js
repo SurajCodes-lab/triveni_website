@@ -33,7 +33,7 @@ export async function generateMetadata({ params }) {
   const description = tightenDescription(`Book outstation cabs from ${cityData.city} starting \u20B9${groupDigits(cityData.vehicleOptions[0].perKm)}/km. ${routeCount}0+ routes with one-way & round trip options. Sedan, SUV, Tempo Traveller. Verified drivers, AC vehicles. Call 7668570551 for instant booking.`);
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `outstation cab from ${cityData.city.toLowerCase()}`,
       `${cityData.city.toLowerCase()} outstation taxi`,

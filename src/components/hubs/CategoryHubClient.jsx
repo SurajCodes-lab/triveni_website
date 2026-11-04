@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MessageCircle, ArrowRight, MapPin, ShieldCheck, Clock, Star } from '@/components/ui/icons';
 import { canonicalClientHref } from '@/lib/seo/client-route-exists';
 

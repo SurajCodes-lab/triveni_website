@@ -14,7 +14,7 @@
 // ============================================================================
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   MapPin, Clock, Sparkles, Star, Users, Calendar, CheckCircle, XCircle,
@@ -300,10 +300,13 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
 
               <h1 className="speakable-headline max-w-4xl text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
                 {tour.name}
-                <span className="mt-2 block font-serif italic text-xl font-medium bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-600 bg-clip-text text-transparent sm:text-2xl md:text-3xl">
-                  a private car, a patient driver, your pace.
-                </span>
               </h1>
+              {/* Week 56: the strapline used to sit inside the h1, so every tour's
+                  heading read "<tour name>a private car, a patient driver, your
+                  pace." Same look, outside the heading. */}
+              <p className="mt-2 max-w-4xl font-serif italic text-xl font-medium bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-600 bg-clip-text text-transparent sm:text-2xl md:text-3xl">
+                a private car, a patient driver, your pace.
+              </p>
 
               <p className="speakable-lead mt-4 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg">
                 {tour.shortDescription}

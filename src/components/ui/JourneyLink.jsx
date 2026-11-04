@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { getJourneyLinkResolution } from '@/lib/seo/journey-link-repairs';
 import { trackWhatsAppClick } from '@/utilis/analytics';
 

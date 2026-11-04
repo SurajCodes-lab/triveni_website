@@ -1,6 +1,6 @@
 import { placesToVisitPages } from '@/utilis/placesToVisitData';
 import PlacesToVisitClient from '@/components/places/PlacesToVisitClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53. One of ten new near-city destination lists — the best-converting
 // page shape on the site at 3.42% against a 0.60% site average, because a list
@@ -16,7 +16,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('9 Places to Visit Near Ayodhya by Car | Triveni Cabs'),
-  description: `Best places to visit near Ayodhya by car. Faizabad (7 km), Gonda (50 km), Sultanpur (90 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`,
+  description: tightenDescription(`Best places to visit near Ayodhya by car. Faizabad (7 km), Gonda (50 km), Sultanpur (90 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`),
   keywords: 'places to visit near ayodhya, places near ayodhya, day trips from ayodhya, tourist places near ayodhya, ayodhya nearby places, places to visit near ayodhya by car',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

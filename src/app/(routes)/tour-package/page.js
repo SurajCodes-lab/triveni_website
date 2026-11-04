@@ -1,6 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
 import { tourDetails } from '@/utilis/data';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
@@ -31,7 +31,7 @@ export async function generateMetadata() {
     'Browse curated multi-day tour packages across North India — Golden Triangle, Rajasthan, Himachal, Kashmir, Char Dham and more — with chauffeur-driven cabs. Triveni Cabs™ 7668570551.';
   return {
     title,
-    description,
+    description: tightenDescription(description),
     alternates: { canonical: `${BASE}/${DIR}` },
     openGraph: {
       title: `${title} | Triveni Cabs™`,

@@ -1,6 +1,6 @@
 import { getTripCostBySlug } from '@/utilis/tripCostData';
 import TripCostClient from '@/components/tripcost/TripCostClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 const data = getTripCostBySlug('golden-triangle-tour-cost');
 
@@ -20,7 +20,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle(data.title),
-  description: data.metaDescription,
+  description: tightenDescription(data.metaDescription),
   keywords: data.keywords,
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

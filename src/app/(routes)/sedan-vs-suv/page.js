@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 // Centralized icon imports for better bundle optimization
 import { Users, Fuel, Car, Star, Check, X, ArrowRight, Phone } from "@/components/ui/icons";

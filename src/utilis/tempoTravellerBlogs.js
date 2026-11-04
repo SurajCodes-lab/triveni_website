@@ -1244,7 +1244,7 @@ export const tempoTravellerBlogs = [
       <div class="my-8 p-6 bg-gradient-to-r from-red-50 to-orange-50 border-l-4 border-red-600 rounded-r-lg">
         <h3 class="text-2xl font-bold mb-3 text-gray-800">Jai Mata Di!</h3>
         <p class="mb-4 text-gray-700">Book your Vaishno Devi pilgrimage tempo traveller for a blessed journey!</p>
-        <a href="/religious-tours/vaishno-devi" class="inline-block bg-red-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-red-700 transition-colors shadow-md">Book Now</a>
+        <a href="/religious-tours" class="inline-block bg-red-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-red-700 transition-colors shadow-md">Book Now</a>
       </div>
 
       <p>Plan your pilgrimage! <a href="/contact" class="text-blue-600 hover:underline font-semibold">Contact us</a> or call <strong>7668570551</strong>!</p>

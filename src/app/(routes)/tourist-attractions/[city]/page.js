@@ -4,7 +4,7 @@ import TouristAttractionsClient from '@/components/TouristAttractionsClient';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { touristAttractions, getCitiesWithAttractions } from '@/utilis/touristAttractionsData';
 import AEOHead from '@/components/seo/AEOHead';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: tightenTitle(`Tourist Attractions in ${cityName} | Must-Visit Places & Monuments`),
-    description: `Discover ${attractions.length} amazing tourist attractions in ${cityName}. From historical monuments to spiritual sites, explore the best places to visit with detailed guides.`,
+    description: tightenDescription(`Discover ${attractions.length} amazing tourist attractions in ${cityName}. From historical monuments to spiritual sites, explore the best places to visit with detailed guides.`),
     keywords: [
       `${cityName.toLowerCase()} tourist places`,
       `places to visit in ${cityName.toLowerCase()}`,

@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
     ? `${route.origin} to ${route.destination} on the ${route.corridorRoad}: toll ₹${groupDigits(route.totalTollCost.car)} for a car and ₹${groupDigits(route.totalTollCost.suv)} for an SUV across ${plazaCount} ${plazaWord} on ${route.totalDistance} km. Plaza-wise rates, FASTag, and the cab fare of ₹${route.cabFare.toLocaleString('en-IN')}. Call 7668570551.`
     : `${route.origin} to ${route.destination} toll cost is ₹${groupDigits(route.totalTollCost.car)} for car & ₹${groupDigits(route.totalTollCost.suv)} for SUV. ${plazaCount} toll ${plazaWord} on ${route.totalDistance} km route. FASTag info, plaza-wise rates, cab fare ₹${route.cabFare.toLocaleString('en-IN')}. Call 7668570551.`;
   const ogTitle = `${route.origin} to ${route.destination} Toll Cost ₹${groupDigits(route.totalTollCost.car)} — ${route.tollPlazas.length} Toll Plazas | Book Cab from ₹${route.cabFare.toLocaleString('en-IN')} | Triveni Cabs™`;
-  const planningEstimate = ['delhi-to-dehradun', 'delhi-to-haridwar'].includes(slug);
+  const planningEstimate = route.planningEstimateOnly === true;
   const reviewedTitle = `${route.origin} to ${route.destination} Toll & Route Guide`;
   const reviewedDescription = `Plan ${route.origin} to ${route.destination} toll expenses with the listed route estimates. Check current plaza rates, vehicle class, return conditions and cab inclusions.`;
 

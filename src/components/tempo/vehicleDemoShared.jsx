@@ -11,7 +11,7 @@
 // Premium dark editorial-luxe styling: glass panels, gradient accents,
 // ring + shadow depth, hover glow. Shared so both clients stay in sync.
 
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight as FaArrowRight, Star as FaStar, Quote as FaQuote } from "@/components/ui/icons";

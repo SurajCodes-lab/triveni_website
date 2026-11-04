@@ -11,7 +11,7 @@
 // worth reading is the second half: who rents monthly in this city, what the
 // local distances are, and whether 2,500 km is generous or tight against them.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   Phone, MapPin, Clock, Car, CheckCircle, Calendar, IndianRupee,

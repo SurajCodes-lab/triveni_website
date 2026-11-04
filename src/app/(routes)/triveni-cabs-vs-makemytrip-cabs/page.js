@@ -1,7 +1,7 @@
 import CompetitorCompareClient from '@/components/competitor/CompetitorCompareClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const pageDesc = 'Triveni Cabs™ vs MakeMyTrip Cabs comparison 2026. Compare pr
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['triveni cabs vs makemytrip cabs', 'makemytrip cab alternative', 'better than makemytrip cabs', 'mmt cab comparison', 'makemytrip outstation cab alternative', 'direct cab booking vs ota', 'makemytrip cab service review', 'cab booking without makemytrip', 'mmt cab competitor', 'best cab service north india'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

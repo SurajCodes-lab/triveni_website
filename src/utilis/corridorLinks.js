@@ -72,7 +72,7 @@ const CATEGORY_META = {
   'tempo-traveller': { label: 'Tempo Traveller', sub: '9–26 seater group', kind: 'book' },
   'bus-routes': { label: 'Bus Hire', sub: '27–50 seater coach', kind: 'book' },
   'distance': { label: 'Distance & Route', sub: 'Km, time & stops', kind: 'info' },
-  'toll-cost': { label: 'Toll & FASTag Cost', sub: 'Exact toll charges', kind: 'info' },
+  'toll-cost': { label: 'Toll & FASTag Cost', sub: 'Plaza breakdown & estimates', kind: 'info' },
 };
 
 // 'round-trip' was removed from the cluster while the family was noindexed
@@ -122,6 +122,42 @@ function labelFor(cat, slug, meta) {
  * @param {string} currentCategory one of the keys in CATEGORY_META (the page we're on) — excluded from output
  * @returns {Array<{category,label,sub,kind,href}>} existing sibling-format links, ordered
  */
+// Week 56: the pages at either end of the corridor. A distance or toll page is
+// where the search traffic lands; the bookable pages for that city — day tours,
+// hourly local hire, the airport pickup, the outstation hub — are the ones that
+// convert, and until now nothing on the corridor page pointed at them except the
+// sitewide footer. Every href is existence-checked like the corridor links.
+const CITY_LINKS = [
+  { category: 'sightseeing', side: 'to', path: (c) => `/sightseeing/${c}`, label: (n) => `Sightseeing tours in ${n}`, sub: 'Day tours with a driver' },
+  { category: 'local-taxi', side: 'to', path: (c) => `/local-taxi/${c}`, label: (n) => `Local taxi in ${n}`, sub: 'Hourly packages' },
+  { category: 'airport-service', side: 'from', path: (c) => `/airport-service/${c}`, label: (n) => `${n} airport taxi`, sub: 'Terminal pickup' },
+  { category: 'outstation-cabs', side: 'from', path: (c) => `/outstation-cabs/${c}`, label: (n) => `Outstation cabs from ${n}`, sub: 'Every route from this city' },
+];
+
+export function getCorridorCityLinks(slug) {
+  const m = /^(.+)-to-(.+)$/.exec(String(slug || ''));
+  if (!m) return [];
+  const names = pairFromSlug(slug);
+  const links = [];
+  for (const entry of CITY_LINKS) {
+    const citySlug = entry.side === 'to' ? m[2] : m[1];
+    const path = entry.path(citySlug);
+    if (!routeExists(path)) continue;
+    const href = canonicalLink(path);
+    if (links.some((l) => l.href === href)) continue;
+    const name = entry.side === 'to' ? names.to : names.from;
+    links.push({
+      category: entry.category,
+      label: entry.label(name),
+      shortLabel: entry.label(name),
+      sub: entry.sub,
+      kind: 'city',
+      href,
+    });
+  }
+  return links;
+}
+
 export function getCorridorLinks(slug, currentCategory) {
   if (!slug) return [];
   const s = sets();
@@ -146,6 +182,9 @@ export function getCorridorLinks(slug, currentCategory) {
       kind: meta.kind,
       href,
     });
+  }
+  for (const link of getCorridorCityLinks(slug)) {
+    if (!links.some((l) => l.href === link.href)) links.push(link);
   }
   return links;
 }

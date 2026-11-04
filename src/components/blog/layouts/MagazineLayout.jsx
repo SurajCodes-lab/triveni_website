@@ -1,3 +1,4 @@
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 // Server component. The 'use client' directive was removed because this file
 // has no state, effects, event handlers or browser APIs — it was being
 // serialised into the hydration payload and re-executed in the browser for
@@ -57,9 +58,7 @@ export default function MagazineLayout({ post, relatedLinks }) {
           />
 
           {/* Excerpt as Subtitle */}
-          <p className="mt-8 text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed font-light">
-            {post.excerpt}
-          </p>
+          <BlogOpeningAnswer post={post} className="mt-8 text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed font-light" />
 
           {/* Meta Info Line */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8 text-sm">

@@ -1,7 +1,7 @@
 // src/app/(routes)/tours-with-guide/page.js
 // H1 — Main hub. Lists all 40 Group A vehicle/itinerary children + links to sub-hubs.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   toursWithGuideData,

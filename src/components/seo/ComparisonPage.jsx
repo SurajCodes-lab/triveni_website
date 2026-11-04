@@ -9,7 +9,7 @@
 //
 // Server component (SSR) — content is in the initial HTML for SEO + LCP.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import FAQSection from '@/components/seo/FAQSection';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';

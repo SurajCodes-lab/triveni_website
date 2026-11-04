@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { motion } from 'framer-motion';
 import {
   Phone, MapPin, Clock, Star, ArrowRight, Users, Shield, CheckCircle,

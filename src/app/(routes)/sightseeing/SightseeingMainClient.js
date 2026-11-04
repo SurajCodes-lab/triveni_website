@@ -10,7 +10,7 @@
 // ============================================================================
 
 import { useState, memo, useCallback } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   MapPin, Clock, Sparkles, Star, Users, Calendar, ChevronRight, ChevronDown,

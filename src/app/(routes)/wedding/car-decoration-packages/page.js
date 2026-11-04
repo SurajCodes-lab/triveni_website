@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { getWeddingSpecialService } from '@/utilis/weddingCarModels';
 import DataTable from '@/components/seo/DataTable';
@@ -10,7 +10,7 @@ import {
   Phone, ChevronRight, CheckCircle2, ArrowRight,
   Heart, Star, Sparkles, Crown, Car, Leaf, Gift
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -18,7 +18,7 @@ const service = getWeddingSpecialService('car-decoration-packages');
 
 export const metadata = {
   title: tightenTitle(service?.metaTitle || 'Wedding Car Decoration Packages | Triveni Cabs™'),
-  description: service?.metaDescription || 'Wedding car decoration packages with fresh flowers.',
+  description: tightenDescription(service?.metaDescription || 'Wedding car decoration packages with fresh flowers.'),
   alternates: { canonical: 'https://www.trivenicabs.in/wedding/car-decoration-packages' },
   openGraph: {
     title: 'Wedding Car Decoration Packages | Triveni Cabs™',

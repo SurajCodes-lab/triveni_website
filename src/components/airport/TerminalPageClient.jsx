@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   Phone, Plane, Shield, Clock, Car, MapPin, Star, Navigation, Globe, Crown,
@@ -81,7 +81,7 @@ export default function TerminalPageClient({ t }) {
               </div>
 
               <h1 className="mt-7 font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">
-                <span className={`block ${FOIL}`}>{t.headlineTop}</span>
+                <span className={`block ${FOIL}`}>{t.headlineTop}</span>{' '}
                 <span className="block text-white">{t.headlineSub}</span>
               </h1>
               <p className="mt-2 font-mono text-sm tracking-wide text-slate-400">{t.airportName} · {t.terminalType}</p>

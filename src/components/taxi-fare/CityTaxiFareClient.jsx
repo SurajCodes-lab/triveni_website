@@ -3,7 +3,7 @@
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone, ArrowRight, Shield, Clock, Car, CheckCircle2,
   IndianRupee, MapPin, Star, Users, Route, ChevronRight,

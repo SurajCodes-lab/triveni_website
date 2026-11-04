@@ -22,14 +22,14 @@ export async function generateMetadata({ params }) {
   }
 
   const lowestSedan = Math.min(...city.packages.map((p) => p.sedan));
-  const title = tightenTitle(`Local Taxi in ${city.city} | Hourly from Rs ${lowestSedan.toLocaleString('en-IN')} — 4.9★ Rated`);
+  const title = tightenTitle(`Local Taxi in ${city.city} | Hourly from ₹${lowestSedan.toLocaleString('en-IN')} — 4.9★ Rated`);
   const localTail = `4.9★ rated, GPS-tracked cabs. Call 7668570551.`;
-  const localHead = `Book local taxi in ${city.city} starting Rs ${lowestSedan.toLocaleString('en-IN')} for 4 hrs. AC sedan & SUV hourly packages. ${city.coverageAreas.slice(0, 3).join(', ')} coverage.`;
+  const localHead = `Book local taxi in ${city.city} starting ₹${lowestSedan.toLocaleString('en-IN')} for 4 hrs. AC sedan & SUV hourly packages. ${city.coverageAreas.slice(0, 3).join(', ')} coverage.`;
   const description = `${tightenDescription(localHead, DESC_BUDGET - localTail.length - 1)} ${localTail}`;
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `local taxi in ${city.city.toLowerCase()}`,
       `${city.city.toLowerCase()} local cab`,
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL('https://www.trivenicabs.in'),
     alternates: { canonical: `/local-taxi/${slug}` },
     openGraph: {
-      title: `Local Taxi in ${city.city} — Hourly Cab from Rs ${lowestSedan.toLocaleString('en-IN')} | Triveni Cabs™`,
+      title: `Local Taxi in ${city.city} — Hourly Cab from ₹${lowestSedan.toLocaleString('en-IN')} | Triveni Cabs™`,
       description,
       type: 'website',
       locale: 'en_IN',
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Local Taxi in ${city.city} | Hourly from Rs ${lowestSedan.toLocaleString('en-IN')} — 4.9★`,
+      title: `Local Taxi in ${city.city} | Hourly from ₹${lowestSedan.toLocaleString('en-IN')} — 4.9★`,
       description,
       creator: '@trivenicabs',
       site: '@trivenicabs',
@@ -90,8 +90,8 @@ export default async function LocalTaxiCityPage({ params }) {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": `Local Taxi Service in ${city.city}`,
-    "name": `Local Taxi in ${city.city} — Hourly from Rs ${lowestSedan}`,
-    "description": `Book local taxi in ${city.city}. Hourly sedan & SUV packages starting Rs ${lowestSedan}. AC cabs, GPS-tracked, verified drivers. 24/7 availability. Call 7668570551.`,
+    "name": `Local Taxi in ${city.city} — Hourly from ₹${lowestSedan}`,
+    "description": `Book local taxi in ${city.city}. Hourly sedan & SUV packages starting ₹${lowestSedan}. AC cabs, GPS-tracked, verified drivers. 24/7 availability. Call 7668570551.`,
     "provider": {
       "@type": "LocalBusiness",
       "name": "Triveni Cabs",
@@ -151,7 +151,7 @@ export default async function LocalTaxiCityPage({ params }) {
 
     "image": `${BASE_URL}/images/car/swift_dzire.jpg`,
     "name": `Local Taxi in ${city.city}`,
-    "description": `Hourly local taxi service in ${city.city}. Sedan from Rs ${lowestSedan}, SUV from Rs ${Math.min(...city.packages.map((p) => p.suv))}. Covers ${city.coverageAreas.join(', ')}.`,
+    "description": `Hourly local taxi service in ${city.city}. Sedan from ₹${lowestSedan}, SUV from ₹${Math.min(...city.packages.map((p) => p.suv))}. Covers ${city.coverageAreas.join(', ')}.`,
     "brand": { "@type": "Brand", "name": "Triveni Cabs" },
     "offers": city.packages.map((pkg) => ({
       "@type": "Offer",

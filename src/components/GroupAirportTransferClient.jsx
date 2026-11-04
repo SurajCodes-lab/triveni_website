@@ -10,7 +10,7 @@
 // wants the list narrowed, not scrolled.
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   Phone, Plane, Users, Luggage, Clock, Shield, CheckCircle2, ArrowRight,

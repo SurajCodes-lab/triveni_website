@@ -3,7 +3,7 @@
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone, ArrowRight, Route, Clock, Car, MapPin, Navigation, Star,
   Fuel, Coffee, Shield, CheckCircle2, Calendar, ChevronRight,
@@ -56,6 +56,7 @@ export default function TravelByCarClient({
   distanceHref = null,
   oneWayHref = null,
   tollHref = null,
+  cityLinks = [],
 }) {
   const [expandedSeg, setExpandedSeg] = useState(0);
   const [activeSeason, setActiveSeason] = useState('winter');
@@ -234,6 +235,14 @@ export default function TravelByCarClient({
                 <MapPin className="w-3.5 h-3.5" /> {route.origin} to {route.destination} toll cost
               </Link>
             )}
+            {/* Week 56: the bookable pages at either end of the drive — day tours,
+                hourly hire, the airport pickup, the outstation hub — computed on the
+                server with the same existence check as the corridor pills. */}
+            {cityLinks.map((l) => (
+              <Link key={l.href} href={l.href} className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-full transition-colors">
+                <Car className="w-3.5 h-3.5" /> {l.label}
+              </Link>
+            ))}
           </div>
         </div>
       </section>

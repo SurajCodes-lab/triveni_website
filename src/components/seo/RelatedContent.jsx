@@ -4,7 +4,7 @@
 // no reason. Re-add the directive if interactivity is introduced here.
 import React from 'react';
 import clientSlugs from '@/generated/client-slugs.json';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 // Centralized icon imports for better bundle optimization
 import {

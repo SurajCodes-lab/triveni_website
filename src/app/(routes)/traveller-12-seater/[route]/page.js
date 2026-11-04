@@ -3,7 +3,7 @@ import { getVehicleHireRoute, getAllVehicleHireRoutes, getVehicleSpec } from '@/
 import VehicleHireClient from '@/components/vehicle-hire/VehicleHireClient';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 const VEHICLE_TYPE = 'traveller-12-seater';
 const VEHICLE_SLUG = 'traveller-12-seater';
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${vehicleSpec.name.toLowerCase()} hire ${routeData.origin.toLowerCase()} to ${routeData.destination.toLowerCase()}`,
       `12 seater tempo traveller ${routeData.origin.toLowerCase()} to ${routeData.destination.toLowerCase()}`,

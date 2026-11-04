@@ -1,15 +1,15 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import FAQSection from '@/components/seo/FAQSection';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, ArrowRight, Star, Shield, Clock } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Pilgrimage Cabs & Darshan Taxi Service — Yatra by Car'),
-  description: 'Book pilgrimage cabs and darshan taxi service for Char Dham, Vaishno Devi, Mathura-Vrindavan, Ayodhya, Amritsar and more. Verified driver, upfront fare. Call 7668570551.',
+  description: tightenDescription('Book pilgrimage cabs and darshan taxi service for Char Dham, Vaishno Devi, Mathura-Vrindavan, Ayodhya, Amritsar and more. Verified driver, upfront fare. Call 7668570551.'),
   keywords: ['pilgrimage cabs', 'darshan cabs', 'yatra taxi service', 'pilgrimage car rental', 'char dham cab', 'vaishno devi taxi', 'mathura vrindavan cab', 'religious tour taxi'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

@@ -7,7 +7,7 @@
 // city pages, links the twin pages that exist for the same slug, checked
 // against the list of built pages, so the tempo family's standing reaches the
 // 697 Urbania and Maharaja pages without a single invented link.
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { clientRouteExists } from '@/lib/seo/client-route-exists';
 
 const FAMILIES = [

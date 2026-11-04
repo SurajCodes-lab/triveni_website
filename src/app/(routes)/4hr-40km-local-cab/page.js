@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('4hr/40km Local Cab Package — Half-Day Rental with Driver'),
-  description: 'Book a 4-hour/40-km local cab package — half-day chauffeur-driven rental from ₹2,200 (Ertiga ₹2,200, Innova ₹2,800). AC, driver and fuel included. Extra km at per-km rate. Call 7668570551.',
+  description: tightenDescription('Book a 4-hour/40-km local cab package — half-day chauffeur-driven rental from ₹2,200 (Ertiga ₹2,200, Innova ₹2,800). AC, driver and fuel included. Extra km at per-km rate. Call 7668570551.'),
   keywords: ['4hr 40km local cab', '4 hour 40 km cab package', 'half day cab rental', 'local cab package', '4hr 40km taxi', 'half day cab hire', 'local cab on hourly basis', '4 hour car rental'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

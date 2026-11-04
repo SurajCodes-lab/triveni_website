@@ -1,7 +1,7 @@
 import TrustPageClient from '@/components/competitor/TrustPageClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const pageDesc = 'Triveni Cabs™ safety: real-time GPS tracking, verified drive
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['triveni cabs safety features', 'safe cab service india', 'gps tracked cab india', 'cab safety features', 'safe travel for women', 'verified driver cab service', 'sos emergency cab support', 'family safe cab service', 'live trip sharing cab', 'sanitized cab service'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

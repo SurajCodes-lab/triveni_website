@@ -1,7 +1,7 @@
 // src/app/(routes)/tours-with-guide/by-vehicle/page.js
 // H3 — Sub-hub: vehicle-grouping landing.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   getToursByGroup,

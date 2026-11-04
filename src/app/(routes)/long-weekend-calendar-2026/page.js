@@ -1,8 +1,8 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Calendar, ChevronRight, Hourglass } from '@/components/ui/icons';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import QuickAnswer from '@/components/seo/QuickAnswer';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -120,7 +120,7 @@ const WA_LINK = `https://wa.me/917668570551?text=${encodeURIComponent(
 export const metadata = {
   title: tightenTitle('Long Weekend Calendar 2026 India — Dates + Where To Go'),
   description:
-    '2026 long weekends: 15-16 Aug, 28-30 Aug, 4-6 Sep, 12-14 Sep, 2-4 Oct, Diwali 7-9 Nov, 25-27 Dec. Every date with the best road trip from Delhi and a cab to get you there.',
+    tightenDescription('2026 long weekends: 15-16 Aug, 28-30 Aug, 4-6 Sep, 12-14 Sep, 2-4 Oct, Diwali 7-9 Nov, 25-27 Dec. Every date with the best road trip from Delhi and a cab to get you there.'),
   keywords:
     'long weekends 2026, long weekend calendar 2026 india, 2026 holiday weekends, long weekend trips from delhi, august long weekend 2026, october long weekend 2026',
   alternates: { canonical: `${BASE}/long-weekend-calendar-2026` },

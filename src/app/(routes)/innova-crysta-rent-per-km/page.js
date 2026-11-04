@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Innova Crysta Rent per KM — All-Inclusive Fare with Driver'),
-  description: 'Innova Crysta rent per km starting ₹18/km — fuel, driver and AC included. Chauffeur-driven 6+1 SUV for family, outstation and airport trips. Get an exact fare. Call 7668570551.',
+  description: tightenDescription('Innova Crysta rent per km starting ₹18/km — fuel, driver and AC included. Chauffeur-driven 6+1 SUV for family, outstation and airport trips. Get an exact fare. Call 7668570551.'),
   keywords: ['innova crysta rent per km', 'innova crysta price per km', 'innova rent per km', 'innova crysta fare', 'innova crysta on rent', 'toyota innova crysta rent', 'innova crysta cab booking'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

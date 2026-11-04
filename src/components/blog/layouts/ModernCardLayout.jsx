@@ -1,8 +1,9 @@
 'use client';
 
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import {
   Calendar, Clock, MapPin, ChevronRight, Phone, Sparkles,
@@ -103,9 +104,7 @@ export default function ModernCardLayout({ post, relatedLinks }) {
                 className="mb-6 block h-[4px] w-24 opacity-80 bg-[repeating-linear-gradient(90deg,#FACF2D_0_18px,transparent_18px_34px)]"
               />
 
-              <p className="text-slate-600 leading-relaxed mb-6">
-                {post.excerpt}
-              </p>
+              <BlogOpeningAnswer post={post} className="text-slate-600 leading-relaxed mb-6" />
 
               {/* Meta Info */}
               <div className="flex flex-wrap gap-3 text-sm">

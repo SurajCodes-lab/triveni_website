@@ -1,6 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
 import { getAllTollCostSlugs } from '@/utilis/tollCostData';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
@@ -23,7 +23,7 @@ export async function generateMetadata() {
   const description = "Plaza-wise toll charges and total toll cost for North India car routes, plus toll-inclusive cab fares. Triveni Cabs™ — call 7668570551.";
   return {
     title,
-    description,
+    description: tightenDescription(description),
     alternates: { canonical: `${BASE}/${DIR}` },
     openGraph: {
       title: `${title} | Triveni Cabs™`,

@@ -1,15 +1,15 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Sunrise, Camera, Coffee, ShoppingBag, Thermometer, Hotel, Landmark, Compass, BookOpen, Scroll } from '@/components/ui/icons';
 
 import { getArticleSchema, withSpeakableFAQ, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import QuickAnswer from '@/components/seo/QuickAnswer';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import HowToReachTable from '@/components/seo/HowToReachTable';
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Manali Travel Guide 2026: Best Time, Cost & Top Sights'),
-  description: 'Best time to visit Manali: Apr-Jun for adventure, Dec-Feb for snow. Plan 3-4 days, budget ₹4,000-9,000/day. Solang Valley, Rohtang Pass, Hidimba Temple + Delhi cab tips. Call 7668570551.',
+  description: tightenDescription('Best time to visit Manali: Apr-Jun for adventure, Dec-Feb for snow. Plan 3-4 days, budget ₹4,000-9,000/day. Solang Valley, Rohtang Pass, Hidimba Temple + Delhi cab tips. Call 7668570551.'),
   keywords: 'manali travel guide, manali tourist guide, solang valley, rohtang pass, manali sightseeing, manali tourism, things to do in manali',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

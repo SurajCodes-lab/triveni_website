@@ -18,7 +18,7 @@ import { getArticleSchema, getSpeakableSchema, getTodayDate, getCityPlaceSchema 
 import AEOHead from '@/components/seo/AEOHead';
 // Server-only: pulls in the large blog dataset, never import from a client component.
 import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { BASE_URL } from '@/lib/seo/constants';
 
@@ -119,14 +119,14 @@ export async function generateMetadata({ params }) {
 
   return {
     ...baseMeta,
-    description: buildFareFirstDescription([
+    description: tightenDescription(buildFareFirstDescription([
       '22-56 seater bus from ₹30/km',
       `${originFormatted} to ${destinationFormatted}${compactKm(routeEntry?.distance) ? ` ${compactKm(routeEntry.distance)}` : ''}`,
       compactDuration(routeEntry?.duration),
       'driver + fuel included',
       '4.9★',
       'call 7668570551'
-    ])
+    ]))
   };
 }
 

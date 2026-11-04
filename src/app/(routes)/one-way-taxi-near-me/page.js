@@ -1,12 +1,12 @@
 import NearMePage from '@/components/seo/NearMePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('One-Way Taxi Near Me — Pay Only for Onward Journey'),
-  description: 'Book a one-way taxi near you and pay only for the onward distance, not the return. Sedan, SUV and tempo traveller options across North India. Upfront drop fare. Call 7668570551.',
+  description: tightenDescription('Book a one-way taxi near you and pay only for the onward distance, not the return. Sedan, SUV and tempo traveller options across North India. Upfront drop fare. Call 7668570551.'),
   keywords: ['one way taxi near me', 'one way cab near me', 'one way drop taxi', 'one way cab service', 'drop cab near me', 'one way outstation taxi', 'pay one side cab'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

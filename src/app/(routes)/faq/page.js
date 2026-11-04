@@ -1,7 +1,7 @@
 import FAQClient from "./FAQClient";
 import { AGGREGATE_RATING, COMPANY_INFO, BASE_URL } from "@/lib/seo/constants";
 import { getSpeakableSchema, getArticleSchema } from "@/lib/seo/speakable-helpers";
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -131,7 +131,7 @@ const allFaqs = faqCategories.flatMap(cat => cat.faqs);
 
 export const metadata = {
   title: tightenTitle("FAQ — Cab Booking Questions Answered"),
-  description: "Find answers to common questions about taxi booking, pricing (₹11/km sedan), vehicles, routes, safety, and more. 24/7 cab service across 50+ cities in India.",
+  description: tightenDescription("Find answers to common questions about taxi booking, pricing (₹11/km sedan), vehicles, routes, safety, and more. 24/7 cab service across 50+ cities in India."),
   keywords: "cab booking FAQ, taxi service questions, Triveni Cabs FAQ, cab pricing India, outstation cab questions, airport taxi FAQ, tempo traveller FAQ, wedding car FAQ",
   alternates: {
     canonical: "https://www.trivenicabs.in/faq",

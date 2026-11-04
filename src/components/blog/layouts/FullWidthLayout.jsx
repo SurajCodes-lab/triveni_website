@@ -1,5 +1,6 @@
 'use client';
 
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 import Image from 'next/image';
 import Link from '@/components/ui/JourneyLink';
 // Centralized icon imports for better bundle optimization
@@ -106,9 +107,7 @@ export default function FullWidthLayout({ post, relatedLinks }) {
       {/* Excerpt/Lead Section */}
       <section className="py-12 sm:py-20 px-4 bg-white">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-2xl md:text-3xl font-light text-slate-700 leading-relaxed">
-            {post.excerpt}
-          </p>
+          <BlogOpeningAnswer post={post} className="text-2xl md:text-3xl font-light text-slate-700 leading-relaxed" />
         </div>
       </section>
 

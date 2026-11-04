@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { getWeddingSpecialService } from '@/utilis/weddingCarModels';
 import DataTable from '@/components/seo/DataTable';
@@ -10,7 +10,7 @@ import {
   Phone, ChevronRight, CheckCircle2, ArrowRight,
   Heart, Star, Sparkles, Crown, Car, Shield, Clock
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -18,7 +18,7 @@ const service = getWeddingSpecialService('doli-car-rental');
 
 export const metadata = {
   title: tightenTitle(service?.metaTitle || 'Doli Car Rental | Triveni Cabs™'),
-  description: service?.metaDescription || 'Book doli car for bride vidai ceremony.',
+  description: tightenDescription(service?.metaDescription || 'Book doli car for bride vidai ceremony.'),
   alternates: { canonical: 'https://www.trivenicabs.in/wedding/doli-car-rental' },
   openGraph: {
     title: 'Doli Car Rental for Wedding | Bride Vidai Car | Triveni Cabs™',

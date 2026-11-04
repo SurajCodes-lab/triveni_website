@@ -1,12 +1,12 @@
 import NearMePage from '@/components/seo/NearMePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Cab Service Near Me — Book Verified AC Cabs 24/7'),
-  description: 'Searching "cab service near me"? Triveni Cabs™ offers verified, air-conditioned cabs with doorstep pickup in 18+ cities. Upfront fare, no surge pricing. Call 7668570551 to book now.',
+  description: tightenDescription('Searching "cab service near me"? Triveni Cabs™ offers verified, air-conditioned cabs with doorstep pickup in 18+ cities. Upfront fare, no surge pricing. Call 7668570551 to book now.'),
   keywords: ['cab service near me', 'taxi service near me', 'cab near me', 'book cab near me', 'local cab service', 'nearby taxi service', 'cheapest cab near me'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

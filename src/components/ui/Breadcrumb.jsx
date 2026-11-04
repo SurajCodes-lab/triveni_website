@@ -3,7 +3,7 @@
 // serialised into the hydration payload and re-executed in the browser for
 // no reason. Re-add the directive if interactivity is introduced here.
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import { ChevronRight, Home } from '@/components/ui/icons';
 import { cn } from '@/utilis/cn';

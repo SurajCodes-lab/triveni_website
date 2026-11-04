@@ -1,8 +1,8 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { getServicePages, getWeddingPages } from '@/utilis/linkingHelper';
 import { buildStaticService, buildPlaceSchemas, getArticleSchema, getHowToSchema, getComparisonSchema } from '@/utilis/tripSchemaHelper';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 // servedHref: two destination slugs here are redirect sources, so the ItemList
 // markup was publishing a URL that 301s instead of the page actually served.
 import { servedHref } from '@/lib/seo/route-exists';
@@ -13,7 +13,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Top 18 Weekend Getaways from Noida by Car 2026'),
-  description: 'Best weekend trips from Noida by car in 2026. Udaipur, Pushkar, Ranthambore, Mount Abu & more. Distance, drive time, costs. AC cab from ₹11/km. Call 7668570551.',
+  description: tightenDescription('Best weekend trips from Noida by car in 2026. Udaipur, Pushkar, Ranthambore, Mount Abu & more. Distance, drive time, costs. AC cab from ₹11/km. Call 7668570551.'),
   keywords: 'weekend trips from noida by car, weekend getaways from noida, short trips from noida, road trips from noida, places to visit near noida by car',
   authors: [{ name: 'Triveni Cabs™' }],
   metadataBase: new URL('https://www.trivenicabs.in'),

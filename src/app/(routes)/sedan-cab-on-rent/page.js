@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Sedan Cab on Rent — Dzire, Etios per KM Fare with Driver'),
-  description: 'Sedan cab on rent starting ₹11/km — Dzire, Etios, Amaze chauffeur-driven. Fuel, driver and AC included. Ideal for 4-pax outstation, airport and local trips. Get an exact fare. Call 7668570551.',
+  description: tightenDescription('Sedan cab on rent starting ₹11/km — Dzire, Etios, Amaze chauffeur-driven. Fuel, driver and AC included. Ideal for 4-pax outstation, airport and local trips. Get an exact fare. Call 7668570551.'),
   keywords: ['sedan cab on rent', 'dzire on rent per km', 'etios cab booking', 'sedan car rental with driver', 'swift dzire rent per km', 'sedan taxi fare', '4 seater cab booking', 'sedan cab on rent near me'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

@@ -17,7 +17,7 @@
 // group vehicles return to base). CSS-only transitions (INP-friendly).
 
 import { useState, useMemo } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   MapPin, Users, Clock, Star, Shield, Phone, MessageCircle, Car,

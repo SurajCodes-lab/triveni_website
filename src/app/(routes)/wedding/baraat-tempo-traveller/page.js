@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { getWeddingSpecialService } from '@/utilis/weddingCarModels';
 import DataTable from '@/components/seo/DataTable';
@@ -10,7 +10,7 @@ import {
   Phone, ChevronRight, CheckCircle2, ArrowRight, Shield, Clock,
   Car, Heart, Star, Sparkles, Music, Crown, Users, Zap, PartyPopper
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -18,7 +18,7 @@ const service = getWeddingSpecialService('baraat-tempo-traveller');
 
 export const metadata = {
   title: tightenTitle(service?.metaTitle || 'Baraat Tempo Traveller | Triveni Cabs™'),
-  description: service?.metaDescription || 'Book baraat tempo traveller with DJ for your wedding.',
+  description: tightenDescription(service?.metaDescription || 'Book baraat tempo traveller with DJ for your wedding.'),
   alternates: { canonical: 'https://www.trivenicabs.in/wedding/baraat-tempo-traveller' },
   openGraph: {
     title: 'Baraat Tempo Traveller with DJ | Triveni Cabs™',

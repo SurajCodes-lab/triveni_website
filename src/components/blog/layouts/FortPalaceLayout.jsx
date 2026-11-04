@@ -1,8 +1,9 @@
 'use client';
 
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import {
   Calendar, Clock, MapPin, Ticket, Camera, Crown,
@@ -73,6 +74,7 @@ export default function FortPalaceLayout({ post, relatedLinks }) {
           >
             {post.title}
           </h1>
+          {post.openingAnswer && !post.quickAnswer && <BlogOpeningAnswer post={post} className="mt-4 max-w-3xl text-base leading-relaxed text-white/90" />}
           <span aria-hidden="true" className="mt-5 block h-[4px] w-28 opacity-80 bg-[repeating-linear-gradient(90deg,#FACF2D_0_18px,transparent_18px_34px)]" />
 
           {/* Meta Info */}

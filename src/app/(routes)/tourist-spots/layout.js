@@ -1,6 +1,7 @@
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const metadata = {
-  title: "Discover India's Hidden Treasures! Top Tourist Spots & Attractions | Complete Travel Guide",
-  description: "Explore breathtaking destinations across India! Comprehensive guides to tourist spots in Jaipur, Udaipur, Jodhpur, Delhi, Agra & more. Forts, palaces, temples, lakes & cultural sites. Complete travel info, timings, entry fees & best routes. 100+ attractions covered. Plan your perfect sightseeing tour with expert tips!",
+  title: tightenTitle("Discover India's Hidden Treasures! Top Tourist Spots & Attractions | Complete Travel Guide"),
+  description: tightenDescription("Explore breathtaking destinations across India! Comprehensive guides to tourist spots in Jaipur, Udaipur, Jodhpur, Delhi, Agra & more. Forts, palaces, temples, lakes & cultural sites. Complete travel info, timings, entry fees & best routes. 100+ attractions covered. Plan your perfect sightseeing tour with expert tips!"),
   keywords: "tourist spots India, tourist attractions India, places to visit India, sightseeing India, Jaipur tourist spots, Amber Fort, Hawa Mahal, City Palace Jaipur, Udaipur tourist spots, Lake Pichola, City Palace Udaipur, Jodhpur tourist spots, Mehrangarh Fort, Umaid Bhawan Palace, Delhi tourist spots, Agra tourist spots, Taj Mahal, Red Fort, India Gate, Qutub Minar, tourist places near me, historical places India, heritage sites India, monuments India, famous tourist spots, best tourist places India, top attractions India, must visit places India, sightseeing tour, tourist destinations India, travel guide India, tourist information, visitor attractions, tourist spots with photos, popular tourist places",
   alternates: {
     canonical: "https://www.trivenicabs.in/tourist-spots"

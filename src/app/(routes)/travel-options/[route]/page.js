@@ -4,7 +4,7 @@ import { getTravelOptionsRoute, getAllTravelOptionsSlugs, getRelatedTravelRoutes
 import TravelOptionsClient from '@/components/travel-options/TravelOptionsClient';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${route.origin.toLowerCase()} to ${route.destination.toLowerCase()} best way`,
       `${route.origin.toLowerCase()} to ${route.destination.toLowerCase()} by car`,

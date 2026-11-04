@@ -34,7 +34,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${trip.name.toLowerCase()} road trip`,
       `${trip.name.toLowerCase()} by car`,

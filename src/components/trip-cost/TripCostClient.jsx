@@ -2,17 +2,10 @@
 
 // src/components/trip-cost/TripCostClient.jsx
 //
-// The end-to-end cost page. Two exact figures at the top — the cab fare and the
-// toll — then the three charges that are named rather than costed, then the
-// self-drive comparison.
-//
-// The design decision worth recording: the "all in" headline is deliberately
-// fare + toll only, and it says so. Adding a made-up allowance for parking and
-// state entry would produce a bigger, rounder, more satisfying number that
-// nobody could check. A smaller honest number with the remainder named is more
-// useful to somebody actually budgeting.
+// The published fare plus the listed toll, with extra charges named separately.
+// A subtotal must never be described as an all-inclusive quote.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone, MapPin, Clock, Car, IndianRupee, Route, Fuel, ArrowRight,
   CheckCircle, AlertCircle, Building2,
@@ -90,9 +83,9 @@ export default function TripCostClient({ data, shortAnswer = null, links = [], c
             The cab fare and the toll
           </h2>
           <p className="mt-2 max-w-3xl text-slate-600">
-            These two are exact. The fare is the published rate card applied to {km} km; the toll is
-            the {toll.plazas.length} plaza{toll.plazas.length === 1 ? '' : 's'} on this corridor
-            {toll.estimate ? ', as a planning estimate' : ''}.
+            The fare uses the published rate card for {km} km. The listed toll covers
+            {' '}{toll.plazas.length} plaza{toll.plazas.length === 1 ? '' : 's'} on this corridor
+            {toll.estimate ? ' and is a planning estimate, not a confirmed tariff' : '; current plaza rates should be checked before travel'}.
           </p>
 
           <div className="mt-8 overflow-x-auto">

@@ -631,7 +631,7 @@ export const corporateTransportBlogs = [
         <h2>Social Events Transportation</h2>
         <p>Social events like weddings, parties, and celebrations require different sensibilities. Festive occasions might include decorated vehicles. Wedding transportation involves complex coordination across multiple events and venues – mehendi, sangeet, wedding, and reception often at different locations. Family groups need vehicles that accommodate traditional attire and comfort.</p>
 
-        <p>For <a href="/event-transportation-service/wedding">wedding transportation</a> specifically, flexibility is crucial. Wedding schedules often run late – transport plans must accommodate delays without additional stress. Backup vehicles ensure celebrations continue even if primary vehicles face issues.</p>
+        <p>For <a href="/event-transportation-service">wedding transportation</a> specifically, flexibility is crucial. Wedding schedules often run late – transport plans must accommodate delays without additional stress. Backup vehicles ensure celebrations continue even if primary vehicles face issues.</p>
 
         <h2>Large-Scale Event Transportation</h2>
         <p>Concerts, festivals, and sporting events involve transporting thousands of people efficiently. Shuttle routes from parking areas, metro stations, or designated pickup points feed attendees into venues. Multiple coaches operate continuous loops during arrival and departure windows.</p>
@@ -993,7 +993,7 @@ export const corporateTransportBlogs = [
         <h2>Fleet Management for Different Industries</h2>
 
         <h3>IT and Technology Companies</h3>
-        <p>Tech companies need employee transport across sprawling IT parks with multiple shift timings. Fleet management focuses on route efficiency and scaling for growth. See our specialized <a href="/corporate-transportation-service/industry/it-technology">IT industry transport</a> solutions.</p>
+        <p>Tech companies need employee transport across sprawling IT parks with multiple shift timings. Fleet management focuses on route efficiency and scaling for growth. See our specialized <a href="/corporate-transportation-service">IT industry transport</a> solutions.</p>
 
         <h3>Manufacturing and Logistics</h3>
         <p>Manufacturing fleets serve worker transport and require punctuality – production lines can't wait. Coverage often extends to smaller towns where workers live.</p>
@@ -1211,7 +1211,7 @@ export const corporateTransportBlogs = [
         <p>Request references from similar clients – same industry, similar scale. Speak with references about actual experience. How long have they worked together? What problems have they encountered?</p>
 
         <h3>Industry Experience</h3>
-        <p>Experience in your industry matters. IT/BPO transport differs from manufacturing. Providers experienced in your sector understand specific needs. See our <a href="/corporate-transportation-service/industry/it-technology">IT industry solutions</a> and other industry pages.</p>
+        <p>Experience in your industry matters. IT/BPO transport differs from manufacturing. Providers experienced in your sector understand specific needs. See our <a href="/corporate-transportation-service">IT industry solutions</a> and other industry pages.</p>
 
         <h2>Making the Decision</h2>
 

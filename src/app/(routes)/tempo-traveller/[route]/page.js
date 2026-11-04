@@ -32,7 +32,7 @@ import RelatedLinks from '@/components/seo/RelatedLinks';
 import { getMoneyPageLinks, getSiloHubLinks } from '@/lib/seo/linkingHelper';
 // Server-only: pulls in the large blog dataset, never import from a client component.
 import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 // Shared keyword-cluster builder — the same one the force-urbania and maharaja
 // city pages use, so all three vehicle types target the proposal cluster from
 // one definition instead of three drifting copies.
@@ -205,7 +205,7 @@ export async function generateMetadata({ params }) {
 
     return {
       title: pageTitle,
-      description: pageDescription,
+      description: tightenDescription(pageDescription),
       keywords: chardhamKeywords,
       applicationName: 'Triveni Cabs™',
       authors: [{ name: 'Triveni Cabs™' }],
@@ -254,14 +254,14 @@ export async function generateMetadata({ params }) {
       // question with the rate card's day price for a 12-seater (₹23/km on the
       // 300 km minimum, ₹6,900) instead of the per-kilometre range the page
       // showed before, which did not match the rate card. Title under 60 chars.
-      title: `Tempo Traveller in ${cityData.name} ₹6,900 a Day, 12-Seater | Hire`,
-      description: buildFareFirstDescription([
+      title: tightenTitle(`Tempo Traveller in ${cityData.name} ₹6,900 a Day, 12-Seater | Hire`),
+      description: tightenDescription(buildFareFirstDescription([
         `12-seater tempo traveller in ${cityData.name} ₹6,900 a day (300 km at ₹23/km)`,
         '17 and 26 seater on request',
         `${routeCount}+ routes from ${cityData.name}`,
         'driver + fuel included, tolls extra',
         'call 7668570551'
-      ]),
+      ])),
       // The full SEO-proposal keyword cluster for this city (on rent / in /
       // rental / hire / booking / book / luxury / price / per km / cheap / AC /
       // outstation / near me + seater-specific + wedding, corporate and family

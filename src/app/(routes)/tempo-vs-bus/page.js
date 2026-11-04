@@ -1,10 +1,10 @@
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 // Centralized icon imports for better bundle optimization
 import { Users, Fuel, Car, Check, X, ArrowRight, Phone, MapPin } from "@/components/ui/icons";
 import { getRatingAndReviews } from "@/lib/seo/review-helpers";
 import { getComparisonSchema, getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate } from "@/lib/seo/speakable-helpers";
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 const SLUG = "tempo-vs-bus";
@@ -17,7 +17,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: tightenTitle("Tempo vs Bus for Group Travel (2026)"),
   description:
-    "Tempo traveller vs bus for group travel: capacity, price per km, comfort & best-for. Verdict: tempo for 12-26, bus for 30-55. Tempo ₹25/km. Call 7668570551.",
+    tightenDescription("Tempo traveller vs bus for group travel: capacity, price per km, comfort & best-for. Verdict: tempo for 12-26, bus for 30-55. Tempo ₹25/km. Call 7668570551."),
   keywords:
     "tempo vs bus, tempo traveller vs bus, tempo or bus for group travel, which is better tempo or bus, tempo traveller vs bus rental, tempo vs bus price comparison, tempo vs bus for trip, group travel comparison india, tempo traveller bus difference, best vehicle for large group, tempo vs bus cost per person, bus vs tempo for tour, 17 seater tempo vs 35 seater bus, tempo or bus for pilgrimage, tempo or bus for hill station",
   authors: [{ name: "Triveni Cabs™" }],

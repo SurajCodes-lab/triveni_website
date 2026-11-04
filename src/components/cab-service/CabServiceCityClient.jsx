@@ -4,7 +4,7 @@
 // payload at all.
 import Image from 'next/image';
 import FamilyFacts from '@/components/seo/FamilyFacts';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone, ArrowRight, Shield, Clock, Car, CheckCircle2,
   Route, MapPin, Star, Users, Navigation, ChevronRight, Award

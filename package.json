@@ -14,7 +14,7 @@
     "lh:vehicle": "lighthouse https://www.trivenicabs.in/12-seater-tempo-traveller --only-categories=performance,seo --budget-path=./lighthouse-budget.json --output=html --output=json --output-path=./reports/vehicle --quiet --chrome-flags=\"--headless=new --no-sandbox --disable-gpu\"",
     "lh:local": "lighthouse http://localhost:3000 --only-categories=performance,seo --budget-path=./lighthouse-budget.json --output=html --output=json --output-path=./reports/local-home --quiet --chrome-flags=\"--headless=new --no-sandbox --disable-gpu\"",
     "lh:all": "npm run lh:home && npm run lh:city && npm run lh:vehicle",
-    "postbuild": "node scripts/gen-route-manifest.mjs"
+    "postbuild": "node scripts/gen-route-manifest.mjs && node scripts/gen-link-destinations.mjs --check"
   },
   "dependencies": {
     "framer-motion": "^12.9.4",

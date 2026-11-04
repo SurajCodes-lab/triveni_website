@@ -1236,7 +1236,7 @@ const newBlogs2026 = [
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist India</a> - essential items for every journey</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - first-timer checklist for safe cab booking</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-delhi-by-car" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top routes for all types of travelers</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top routes for all types of travelers</li>
 <li class="ml-4"><a href="/blog/summer-hill-station-trips-from-delhi" class="text-blue-600 hover:underline font-semibold">Summer Hill Station Trips</a> - safe and scenic hill station destinations</li>
 <li class="ml-4"><a href="/blog/best-time-to-visit-taj-mahal-2026" class="text-blue-600 hover:underline font-semibold">Best Time to Visit Taj Mahal</a> - plan your Agra visit right</li>
 <li class="ml-4"><a href="/safety" class="text-blue-600 hover:underline font-semibold">Our Safety Standards</a> - GPS tracking, verified drivers, 24/7 support</li>
@@ -1392,7 +1392,7 @@ const newBlogs2026 = [
 <p class="text-gray-700 leading-relaxed mb-4">Planning your Holi trip? These guides will help:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
 <li class="ml-4"><a href="/blog/best-time-to-visit-taj-mahal-2026" class="text-blue-600 hover:underline font-semibold">Best Time to Visit Taj Mahal</a> - combine Holi with a Taj Mahal sunrise visit from Mathura</li>
-<li class="ml-4"><a href="/blog/agra-one-day-itinerary-by-car" class="text-blue-600 hover:underline font-semibold">Agra One Day Itinerary</a> - add a day in Agra to your Mathura trip</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Agra One Day Itinerary</a> - add a day in Agra to your Mathura trip</li>
 <li class="ml-4"><a href="/blog/toll-charges-delhi-agra-jaipur-2026" class="text-blue-600 hover:underline font-semibold">Toll Charges Delhi-Agra</a> - know the exact toll costs on the Yamuna Expressway</li>
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist</a> - what to carry for your festival road trip</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - first-time booking guide</li>
@@ -1549,7 +1549,7 @@ const newBlogs2026 = [
 <p class="text-gray-700 leading-relaxed mb-4">More guides to help plan your festive trip:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
 <li class="ml-4"><a href="/blog/holi-in-mathura-vrindavan-travel-guide" class="text-blue-600 hover:underline font-semibold">Holi in Mathura Travel Guide</a> - another spectacular festival experience</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-jaipur" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - explore Rajasthan during the Diwali break</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - explore Rajasthan during the Diwali break</li>
 <li class="ml-4"><a href="/blog/pushkar-mela-travel-guide" class="text-blue-600 hover:underline font-semibold">Pushkar Camel Fair Guide</a> - another November festival near Jaipur</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - book your festival trip confidently</li>
 <li class="ml-4"><a href="/blog/toll-charges-delhi-agra-jaipur-2026" class="text-blue-600 hover:underline font-semibold">Toll Charges Guide</a> - budget your Diwali road trip costs accurately</li>
@@ -1889,13 +1889,13 @@ const newBlogs2026 = [
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Related Reading</h2>
 <p class="text-gray-700 leading-relaxed mb-4">Plan your hill station escape with these helpful guides:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
-<li class="ml-4"><a href="/blog/best-road-trips-from-delhi-by-car" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - more destinations including plains and desert routes</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - more destinations including plains and desert routes</li>
 <li class="ml-4"><a href="/blog/monsoon-road-trips-north-india" class="text-blue-600 hover:underline font-semibold">Monsoon Road Trips</a> - continue the adventure into rainy season</li>
 <li class="ml-4"><a href="/blog/new-year-trip-from-delhi-2027" class="text-blue-600 hover:underline font-semibold">New Year Trip from Delhi</a> - winter hill station escapes for NYE celebrations</li>
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist</a> - what to pack for hill station trips</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - first-timer guide to booking long-distance cabs</li>
 <li class="ml-4"><a href="/blog/how-to-book-tempo-traveller-guide" class="text-blue-600 hover:underline font-semibold">How to Book Tempo Traveller</a> - group travel to hill stations saves money</li>
-<li class="ml-4"><a href="/blog/family-trip-jaipur-with-kids" class="text-blue-600 hover:underline font-semibold">Family Trip to Jaipur</a> - alternative family-friendly destination guide</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Family Trip to Jaipur</a> - alternative family-friendly destination guide</li>
 </ul>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Summer Hill Station Travel Tips</h2>
@@ -2046,8 +2046,8 @@ const newBlogs2026 = [
 <p class="text-gray-700 leading-relaxed mb-4">More road trip guides for every season:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
 <li class="ml-4"><a href="/blog/summer-hill-station-trips-from-delhi" class="text-blue-600 hover:underline font-semibold">Summer Hill Station Trips</a> - escape the heat before monsoon arrives</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-delhi-by-car" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - year-round road trip destinations</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-jaipur" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - Rajasthan monsoon road trips including Mount Abu and Bundi</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - year-round road trip destinations</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - Rajasthan monsoon road trips including Mount Abu and Bundi</li>
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist</a> - complete packing list with monsoon essentials</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - how to book a reliable monsoon-ready cab</li>
 <li class="ml-4"><a href="/blog/solo-female-travel-north-india-safety-guide" class="text-blue-600 hover:underline font-semibold">Solo Female Travel Safety Guide</a> - safe monsoon destinations for solo women</li>
@@ -2205,9 +2205,9 @@ const newBlogs2026 = [
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Related Reading</h2>
 <p class="text-gray-700 leading-relaxed mb-4">Planning a Rajasthan trip? Check out these guides:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
-<li class="ml-4"><a href="/blog/best-road-trips-from-jaipur" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - more Rajasthan destinations near Pushkar</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - more Rajasthan destinations near Pushkar</li>
 <li class="ml-4"><a href="/blog/diwali-trip-ideas-north-india-2026" class="text-blue-600 hover:underline font-semibold">Diwali Trip Ideas</a> - combine Pushkar Fair with Diwali in Jaipur</li>
-<li class="ml-4"><a href="/blog/family-trip-jaipur-with-kids" class="text-blue-600 hover:underline font-semibold">Family Trip to Jaipur</a> - add Jaipur sightseeing to your Pushkar trip</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Family Trip to Jaipur</a> - add Jaipur sightseeing to your Pushkar trip</li>
 <li class="ml-4"><a href="/blog/solo-female-travel-north-india-safety-guide" class="text-blue-600 hover:underline font-semibold">Solo Female Travel Safety</a> - tips for women visiting Pushkar alone</li>
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist</a> - what to carry for the desert fair</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - first-time cab booking guide</li>
@@ -2228,7 +2228,7 @@ const newBlogs2026 = [
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Combining Pushkar with Other Rajasthan Destinations</h2>
 <p class="text-gray-700 leading-relaxed mb-4">Since you are already in Rajasthan for the Pushkar Fair, it makes sense to extend your trip. Here are three popular itinerary combinations:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
-<li class="ml-4"><strong>Pushkar + Jaipur (3-4 days):</strong> The most practical combination. Spend 2 days at the fair, then 1-2 days exploring Jaipur's forts and palaces. Our <a href="/blog/best-road-trips-from-jaipur" class="text-blue-600 hover:underline">road trips from Jaipur guide</a> has detailed Jaipur sightseeing tips</li>
+<li class="ml-4"><strong>Pushkar + Jaipur (3-4 days):</strong> The most practical combination. Spend 2 days at the fair, then 1-2 days exploring Jaipur's forts and palaces. Our <a href="/blog" class="text-blue-600 hover:underline">road trips from Jaipur guide</a> has detailed Jaipur sightseeing tips</li>
 <li class="ml-4"><strong>Pushkar + Ajmer + Jaipur (4-5 days):</strong> Add Ajmer's famous Dargah Sharif (one of India's most revered Sufi shrines) to the itinerary. The Dargah is just 14 km from Pushkar</li>
 <li class="ml-4"><strong>Golden Triangle + Pushkar (6-7 days):</strong> The full circuit: Delhi-Agra-Jaipur-Pushkar-Delhi. Perfect for international visitors who want to combine India's top monuments with a unique cultural festival. See our <a href="/golden-triangle-english-speaking-driver" class="text-blue-600 hover:underline">Golden Triangle tour</a></li>
 </ul>
@@ -2396,7 +2396,7 @@ const newBlogs2026 = [
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist</a> - what to pack for a group trip</li>
 <li class="ml-4"><a href="/blog/summer-hill-station-trips-from-delhi" class="text-blue-600 hover:underline font-semibold">Summer Hill Station Trips</a> - popular group destinations from Delhi</li>
 <li class="ml-4"><a href="/blog/new-year-trip-from-delhi-2027" class="text-blue-600 hover:underline font-semibold">New Year Trip from Delhi</a> - group tempo traveller for NYE trips</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-delhi-by-car" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top destinations for your tempo traveller trip</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top destinations for your tempo traveller trip</li>
 <li class="ml-4"><a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Browse Tempo Traveller Options</a> - see all sizes and pricing</li>
 </ul>
 
@@ -2586,7 +2586,7 @@ const newBlogs2026 = [
 <li class="ml-4"><a href="/blog/how-to-book-tempo-traveller-guide" class="text-blue-600 hover:underline font-semibold">How to Book Tempo Traveller</a> - step-by-step guide for group vehicle booking</li>
 <li class="ml-4"><a href="/blog/toll-charges-delhi-agra-jaipur-2026" class="text-blue-600 hover:underline font-semibold">Toll Charges Delhi-Agra-Jaipur</a> - budget tolls for the most popular routes</li>
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist</a> - everything you need for outstation travel</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-delhi-by-car" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top outstation destinations to explore</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top outstation destinations to explore</li>
 <li class="ml-4"><a href="/blog/best-time-to-visit-taj-mahal-2026" class="text-blue-600 hover:underline font-semibold">Best Time to Visit Taj Mahal</a> - plan the most popular outstation trip</li>
 <li class="ml-4"><a href="/blog/solo-female-travel-north-india-safety-guide" class="text-blue-600 hover:underline font-semibold">Solo Female Travel Safety</a> - safe travel tips including cab booking</li>
 <li class="ml-4"><a href="/outstation-cabs" class="text-blue-600 hover:underline font-semibold">Outstation Cab Service</a> - transparent pricing, no hidden charges</li>
@@ -2771,8 +2771,8 @@ const newBlogs2026 = [
 <li class="ml-4"><a href="/wedding" class="text-blue-600 hover:underline font-semibold">Wedding Car Collection</a> - browse our luxury and decorated wedding cars</li>
 <li class="ml-4"><a href="/blog/how-to-book-tempo-traveller-guide" class="text-blue-600 hover:underline font-semibold">How to Book Tempo Traveller</a> - transport your wedding guests in style</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - arrange destination wedding transport</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-jaipur" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - destination wedding options in Rajasthan</li>
-<li class="ml-4"><a href="/blog/family-trip-jaipur-with-kids" class="text-blue-600 hover:underline font-semibold">Family Trip to Jaipur</a> - combine wedding with family sightseeing</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - destination wedding options in Rajasthan</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Family Trip to Jaipur</a> - combine wedding with family sightseeing</li>
 <li class="ml-4"><a href="/reviews" class="text-blue-600 hover:underline font-semibold">Customer Reviews</a> - what couples say about our wedding car service</li>
 <li class="ml-4"><a href="/corporate-transportation-service" class="text-blue-600 hover:underline font-semibold">Corporate Transport</a> - fleet booking for corporate weddings and large events</li>
 </ul>
@@ -2947,8 +2947,8 @@ const newBlogs2026 = [
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Related Reading</h2>
 <p class="text-gray-700 leading-relaxed mb-4">Now that you are packed, plan your destination:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
-<li class="ml-4"><a href="/blog/best-road-trips-from-delhi-by-car" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top 15 road trip destinations</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-jaipur" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - explore Rajasthan by road</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Best Road Trips from Delhi</a> - top 15 road trip destinations</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - explore Rajasthan by road</li>
 <li class="ml-4"><a href="/blog/summer-hill-station-trips-from-delhi" class="text-blue-600 hover:underline font-semibold">Summer Hill Station Trips</a> - pack for the mountains with our temperature guide</li>
 <li class="ml-4"><a href="/blog/monsoon-road-trips-north-india" class="text-blue-600 hover:underline font-semibold">Monsoon Road Trips</a> - special monsoon packing essentials and destinations</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - book the right vehicle for your trip</li>
@@ -3168,9 +3168,9 @@ const newBlogs2026 = [
 <p class="text-gray-700 leading-relaxed mb-4">Plan the rest of your Golden Triangle trip:</p>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
 <li class="ml-4"><a href="/blog/best-time-to-visit-taj-mahal-2026" class="text-blue-600 hover:underline font-semibold">Best Time to Visit Taj Mahal</a> - plan your Agra visit around the seasons</li>
-<li class="ml-4"><a href="/blog/agra-one-day-itinerary-by-car" class="text-blue-600 hover:underline font-semibold">Agra One Day Itinerary</a> - make the most of your day trip to Agra</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-delhi-by-car" class="text-blue-600 hover:underline font-semibold">Road Trips from Delhi</a> - more routes with toll cost context</li>
-<li class="ml-4"><a href="/blog/best-road-trips-from-jaipur" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - extend your Golden Triangle into Rajasthan</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Agra One Day Itinerary</a> - make the most of your day trip to Agra</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Road Trips from Delhi</a> - more routes with toll cost context</li>
+<li class="ml-4"><a href="/blog" class="text-blue-600 hover:underline font-semibold">Road Trips from Jaipur</a> - extend your Golden Triangle into Rajasthan</li>
 <li class="ml-4"><a href="/blog/outstation-cab-booking-tips-2026" class="text-blue-600 hover:underline font-semibold">Outstation Cab Booking Tips</a> - understand total trip costs including tolls</li>
 <li class="ml-4"><a href="/blog/road-trip-packing-checklist-india" class="text-blue-600 hover:underline font-semibold">Road Trip Packing Checklist</a> - what to carry for the Golden Triangle circuit</li>
 <li class="ml-4"><a href="/blog/holi-in-mathura-vrindavan-travel-guide" class="text-blue-600 hover:underline font-semibold">Holi in Mathura Guide</a> - Mathura is on the Delhi-Agra route</li>

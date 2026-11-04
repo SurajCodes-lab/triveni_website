@@ -1,14 +1,14 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, ArrowRight, ShoppingBag, Gem, Tag, Landmark, Crown, Percent, IndianRupee } from '@/components/ui/icons';
 
 import { getArticleSchema, withSpeakableFAQ, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import HowToReachTable from '@/components/seo/HowToReachTable';
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Amritsar Shopping Guide 2026 | Phulkari, Juttis & Dry Fruits'),
-  description: 'Amritsar shopping guide. Phulkari dupattas, Juttis, Amritsari papad, dry fruits, Pashmina shawls. Hall Bazaar, Katra Jaimal Singh, Guru Bazaar. Call 7668570551.',
+  description: tightenDescription('Amritsar shopping guide. Phulkari dupattas, Juttis, Amritsari papad, dry fruits, Pashmina shawls. Hall Bazaar, Katra Jaimal Singh, Guru Bazaar. Call 7668570551.'),
   keywords: 'amritsar shopping guide, shopping in amritsar, phulkari amritsar, amritsar juttis, hall bazaar amritsar, katra jaimal singh, amritsar dry fruits, pashmina shawls',
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

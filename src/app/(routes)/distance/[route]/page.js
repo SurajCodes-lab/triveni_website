@@ -10,7 +10,7 @@ import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getHowToSchema, getComparisonSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
-import { buildDistanceMeta, enrichRouteWithToll } from '@/lib/seo/serp-ctr';
+import { buildDistanceMeta, enrichRouteWithToll, tightenDescription } from '@/lib/seo/serp-ctr';
 import { aliasFaq, aliasKeywords } from '@/lib/seo/place-aliases';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }) {
     // (58 chars) via tightenTitle, so the rendered title lands inside Google's
     // ~60-char truncation instead of being cut mid-phrase.
     title: title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${route.origin.toLowerCase()} to ${route.destination.toLowerCase()} distance`,
       `${route.origin.toLowerCase()} to ${route.destination.toLowerCase()} distance by road`,

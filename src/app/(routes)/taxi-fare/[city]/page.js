@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `taxi fare in ${cityData.city.toLowerCase()}`,
       `${cityData.city.toLowerCase()} cab fare per km`,

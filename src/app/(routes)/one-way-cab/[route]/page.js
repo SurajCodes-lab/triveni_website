@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
 import { NOINDEX_ROBOTS, isNoindexPath } from '@/lib/seo/noindex-families.mjs';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { getOneWayRoute, getAllOneWayRouteSlugs, getRelatedRoutes, cityToGeoSlug } from '@/utilis/oneWayCabData';
 import { getReviews, getExtendedFaqs } from '@/utilis/oneWayCabEnrichment';
 import OneWayCabRouteClient from '@/components/oneway/OneWayCabRouteClient';
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords,
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',

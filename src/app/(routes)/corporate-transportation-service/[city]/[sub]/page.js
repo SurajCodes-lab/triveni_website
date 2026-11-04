@@ -96,15 +96,24 @@ export async function generateMetadata({ params }) {
   const { city: citySlug, sub: subSlug } = await params;
   const combo = getCorporateCombo(citySlug, subSlug);
   if (!combo) return { title: "Corporate Transportation | Triveni Cabs™" };
-  const { city, item } = combo;
+  const { city, item, kind } = combo;
   const url = `${SITE_URL}/corporate-transportation-service/${citySlug}/${subSlug}`;
-  const title = tightenTitle(`${item.name} Transport in ${city.name} — Corporate Cabs ₹11/km`);
-  const description = tightenDescription(`${item.name} corporate transportation in ${city.name}: employee pick-up & drop, shuttles, executive travel from ₹11/km. Account manager, GST invoice, MIS, GPS, 24/7. Call 7668570551.`);
+  // Week 56: the commercial search is "corporate cabs <city>" and the industry
+  // is the qualifier, not the other way round. The old formula was 60-70
+  // characters, so the helper cut it to "<industry> Transport in <city> —
+  // Corporate" on all 140 pages and the ₹11/km never rendered.
+  const useCaseTitle = `${item.name} in ${city.name} | Corporate Cabs ₹11/km`;
+  const title = tightenTitle(kind === 'industry'
+    ? `${item.name} Corporate Cabs in ${city.name} | ₹11/km`
+    : (useCaseTitle.length <= 58 ? useCaseTitle : `${item.name} in ${city.name} | ₹11/km`));
+  const description = tightenDescription(kind === 'industry'
+    ? `${item.name} corporate cabs in ${city.name} from ₹11/km: employee pick-up & drop, shift shuttles, executive travel. GST invoice, MIS reports, 24/7 desk. Call 7668570551.`
+    : `${item.name} in ${city.name} from ₹11/km: corporate cabs with verified drivers, GPS tracking, GST invoice and MIS reports, 24/7. Call 7668570551.`);
   const ogTitle = `${item.name} Corporate Transport in ${city.name} — Triveni Cabs™`;
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${item.name} transport ${city.name.toLowerCase()}`,
       `${item.name} cab service ${city.name.toLowerCase()}`,

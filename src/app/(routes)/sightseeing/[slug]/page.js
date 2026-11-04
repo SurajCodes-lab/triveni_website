@@ -15,7 +15,7 @@ export const dynamicParams = false;
 import SightseeingDetailClient from './SightseeingDetailClient';
 import CityToursPage from './CityToursPage';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { generateTourMetadata, generateSightseeingCityMetadata } from '@/lib/seo/metadata-factory';
 import { generateTourFAQs } from '@/lib/seo/faq-generator';
 import { COMPANY_INFO, AGGREGATE_RATING, BASE_URL } from '@/lib/seo/constants';
@@ -39,7 +39,7 @@ import {
   getCityPlaceSchema,
   getTodayDate
 } from '@/lib/seo/speakable-helpers';
-import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription, clamp } from '@/lib/seo/serp-ctr';
 import { canonicalHref } from '@/lib/seo/route-exists';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import SightseeingPlanningGuide from '@/components/sightseeing/SightseeingPlanningGuide';
@@ -366,10 +366,22 @@ export async function generateMetadata({ params }) {
   const lowestPrice = tour.price.sedan || tour.price.carRental || tour.price.suv;
 
   const baseDesc = tour.shortDescription || tour.fullDescription?.substring(0, 155) || null;
+  // Week 56: the fare clause was appended as the last sentence, so whenever the
+  // description ran past 155 characters the budget cut removed exactly that
+  // sentence — 103 of 169 tour descriptions rendered with no price. When the
+  // two together do not fit, the fare now leads and the description is what
+  // gets shortened.
+  const fareClause = `${tour.duration} private tour from ₹${lowestPrice?.toLocaleString() || '1,499'}, hotel pickup included.`;
+  const trimmedBase = baseDesc ? baseDesc.replace(/[.\s]+$/, '') : '';
+  // Fare-first keeps as much of the description as fits on a word boundary.
+  // Dropping it as a whole sentence left two full-day hill tours with the
+  // identical "Full Day (10-12 hours) private tour from ₹4,500" and nothing else.
+  const fareFirst = `${fareClause} ${clamp(trimmedBase, 155 - fareClause.length - 2)}`.replace(/[.\s]+$/, '') + '.';
   const composedDescription = baseDesc
     ? tightenDescription(
-        baseDesc.replace(/[.\s]+$/, '') +
-          `. ${tour.duration} private tour with an experienced driver, from ₹${lowestPrice?.toLocaleString() || '1,499'}. Hotel pickup included.`
+        `${trimmedBase}. ${fareClause}`.length <= 155
+          ? `${trimmedBase}. ${fareClause}`
+          : fareFirst
       )
     : null;
 

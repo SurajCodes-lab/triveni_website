@@ -1,9 +1,10 @@
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 // Server component. The 'use client' directive was removed because this file
 // has no state, effects, event handlers or browser APIs — it was being
 // serialised into the hydration payload and re-executed in the browser for
 // no reason. Re-add the directive if interactivity is introduced here.
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import {
   Calendar, Clock, MapPin, ChevronRight, Phone, ArrowRight
@@ -49,9 +50,7 @@ export default function MinimalLayout({ post, relatedLinks }) {
             className="mx-auto mb-6 block h-[4px] w-28 opacity-80 bg-[repeating-linear-gradient(90deg,#FACF2D_0_18px,transparent_18px_34px)]"
           />
 
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
-            {post.excerpt}
-          </p>
+          <BlogOpeningAnswer post={post} className="text-lg text-slate-600 max-w-2xl mx-auto mb-8" />
 
           <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700">

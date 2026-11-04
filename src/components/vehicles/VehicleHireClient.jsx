@@ -2,7 +2,7 @@
 
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import { useState } from "react";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone,
   Users,

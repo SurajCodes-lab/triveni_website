@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Star, ArrowRight, Phone, Shield, Clock, CheckCircle, Car, Bus, Users, MapPin, Search, Plane, Heart, Zap, ShieldCheck, Headphones, Sparkles, MessageCircle } from '@/components/ui/icons';

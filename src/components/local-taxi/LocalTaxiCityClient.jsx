@@ -3,7 +3,7 @@
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   Phone, ArrowRight, Shield, Clock, Car, CheckCircle2,
   IndianRupee, MapPin, Star, Users, Zap, Navigation,
@@ -67,8 +67,10 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
                 <Navigation className="w-3.5 h-3.5 text-[#FACF2D]" />
                 <span className="text-[11px] font-bold text-[#FACF2D] uppercase tracking-widest">City Navigator</span>
               </div>
-              <p className="text-white/40 text-sm font-medium uppercase tracking-widest mb-2">Local Taxi in</p>
+              {/* Week 56: the service name is part of the heading. The eyebrow sat
+                  outside the h1, so the page's only primary heading read "Agra". */}
               <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-black text-white leading-[0.9] tracking-tight">
+                <span className="block text-white/40 text-sm font-medium uppercase tracking-widest leading-normal mb-2">Local Taxi in</span>{' '}
                 {city.city}
               </h1>
               <FamilyFacts family="local-taxi" data={city} />
@@ -98,7 +100,7 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Starting</p>
-                  <p className="text-2xl font-black text-[#FACF2D] leading-tight">Rs {lowestSedan.toLocaleString('en-IN')}</p>
+                  <p className="text-2xl font-black text-[#FACF2D] leading-tight">₹{lowestSedan.toLocaleString('en-IN')}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Vehicles</p>
@@ -195,14 +197,14 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
                             <Car className="w-4 h-4 text-slate-500" />
                             <div><p className="text-sm font-semibold text-slate-900">Sedan</p><p className="text-[11px] text-slate-400">Dzire / Etios</p></div>
                           </div>
-                          <span className="text-xl font-black text-slate-900">Rs {pkg.sedan.toLocaleString('en-IN')}</span>
+                          <span className="text-xl font-black text-slate-900">₹{pkg.sedan.toLocaleString('en-IN')}</span>
                         </div>
                         <div className={`flex items-center justify-between ${accent.bg} rounded-xl px-4 py-3 border ${accent.border}`}>
                           <div className="flex items-center gap-2">
                             <Users className="w-4 h-4 text-slate-500" />
                             <div><p className="text-sm font-semibold text-slate-900">SUV</p><p className="text-[11px] text-slate-400">Innova / Ertiga</p></div>
                           </div>
-                          <span className="text-xl font-black text-slate-900">Rs {pkg.suv.toLocaleString('en-IN')}</span>
+                          <span className="text-xl font-black text-slate-900">₹{pkg.suv.toLocaleString('en-IN')}</span>
                         </div>
                       </div>
 
@@ -216,7 +218,7 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
               );
             })}
           </div>
-          <p className="mt-5 text-center text-sm text-slate-400">Extra km: Rs 14/km (Sedan) | Rs 18/km (SUV) · Extra hours: Rs 200/hr (Sedan) | Rs 280/hr (SUV) · Toll and parking at actual</p>
+          <p className="mt-5 text-center text-sm text-slate-400">Extra km: ₹14/km (Sedan) | ₹18/km (SUV) · Extra hours: ₹200/hr (Sedan) | ₹280/hr (SUV) · Toll and parking at actual</p>
         </div>
       </section>
 
@@ -354,7 +356,7 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
                       <div className="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-100 transition-colors"><MapPin className="w-4 h-4 text-amber-600" /></div>
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-slate-900 text-sm">{rc.city}</p>
-                        <p className="text-xs text-slate-500">From Rs {rcLowest.toLocaleString('en-IN')}</p>
+                        <p className="text-xs text-slate-500">From ₹{rcLowest.toLocaleString('en-IN')}</p>
                       </div>
                       <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-amber-500 flex-shrink-0" />
                     </Link>

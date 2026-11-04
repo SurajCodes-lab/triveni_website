@@ -1,15 +1,15 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Sunrise, Camera, Coffee, ShoppingBag, Thermometer, Hotel, Landmark, Compass, BookOpen, Scroll } from '@/components/ui/icons';
 
 import { getArticleSchema, withSpeakableFAQ, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import QuickAnswer from '@/components/seo/QuickAnswer';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import HowToReachTable from '@/components/seo/HowToReachTable';
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Shimla Travel Guide 2026: Best Time, Cost & Top Sights'),
-  description: 'Best time to visit Shimla: Apr-Jun for pleasant weather, Dec-Feb for snow. Plan 2-3 days, budget ₹4,000-8,000/day. Mall Road, Kufri, Jakhu, toy train + Delhi cab tips. Call 7668570551.',
+  description: tightenDescription('Best time to visit Shimla: Apr-Jun for pleasant weather, Dec-Feb for snow. Plan 2-3 days, budget ₹4,000-8,000/day. Mall Road, Kufri, Jakhu, toy train + Delhi cab tips. Call 7668570551.'),
   keywords: 'shimla travel guide, shimla tourist guide, queen of hills, shimla sightseeing, shimla tourism, things to do in shimla, shimla snow',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

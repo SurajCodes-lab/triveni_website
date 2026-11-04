@@ -59,7 +59,7 @@ const PHONE = '+91-7668570551';
 const compactKm = (d) => { const m = /(\d[\d,]*)\s*km/i.exec(d || ''); return m ? `${m[1]} km` : null; };
 const compactTravelTime = (t) => { const s = String(t || '').split('(')[0].trim(); return s && s.length <= 20 ? s : null; };
 
-function buildFareFirstDescription(segments, limit = 160) {
+function buildFareFirstDescription(segments, limit = 155) {
   const parts = segments.filter(Boolean);
   let out = parts.join(' · ');
   while (out.length > limit && parts.length > 1) { parts.pop(); out = parts.join(' · '); }
@@ -85,6 +85,18 @@ const shortenDestination = (dest) => {
 };
 
 const formatCityName = (city) => city.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+export function groupRouteTitle(vehicleSlug, origin, destination, rate) {
+  const label = vehicleSlug === 'maharaja-tempo-traveller' ? 'Maharaja Tempo' : 'Force Urbania';
+  const pair = `${origin} to ${destination}`;
+  const variants = [
+    `${pair} | ${label} ₹${groupDigits(rate)}/km`,
+    `${pair} | ${label}`,
+    `${pair} | ${vehicleSlug === 'maharaja-tempo-traveller' ? 'Maharaja' : 'Urbania'}`,
+    pair,
+  ];
+  return tightenTitle(variants.find(text => text.length <= 60) || pair, 60);
+}
 
 // Cities where we have tourist-spot data for the destination.
 const SPOT_CITIES = ['Delhi', 'Agra', 'Jaipur', 'Udaipur', 'Haridwar', 'Rishikesh', 'Shimla', 'Manali', 'Amritsar', 'Lucknow', 'Varanasi', 'Jodhpur', 'Ayodhya'];
@@ -206,10 +218,9 @@ export function makeVehicleRoutePage(vehicleSlug) {
       ...baseMeta,
       // Week 47: non-Delhi route permutations are de-indexed by rule (see noindex-families.mjs).
       robots: isNoindexPath(`/${vehicleSlug}/${route}`) ? NOINDEX_ROBOTS : baseMeta.robots,
-      // 65, not the default 45: "Maharaja Tempo Traveller" spends 24 characters
-      // before the route even starts, and cutting the destination made two
-      // different routes share one title.
-      title: tightenTitle(`${vehicle.type} ${origin} to ${shortDest} — ₹${groupDigits(vehicle.lowPrice)}/km`, 65),
+      // Keep the complete route before the vehicle label so a long circuit
+      // cannot lose its distinguishing destination to the title budget.
+      title: groupRouteTitle(vehicleSlug, origin, shortDest, vehicle.lowPrice),
       alternates: { canonical: `${SITE_URL}/${vehicleSlug}/${route}` },
       openGraph: { ...baseMeta.openGraph, url: `${SITE_URL}/${vehicleSlug}/${route}`, title: `${vehicle.type} ${origin} to ${shortDest} — AC ${vehicle.capacity} from ₹${groupDigits(vehicle.lowPrice)}/km` },
       description: buildFareFirstDescription([

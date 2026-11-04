@@ -9,7 +9,7 @@
 // asymmetric bento, hover glow/lift. Distinct from the rest of the site.
 
 import React, { useState } from "react";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {

@@ -10,7 +10,7 @@
 // without a single conditional class name.
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import styles from './tourguide.module.css';
 import { paletteVars } from './guideTheme';
 import GuideMotion from './GuideMotion';

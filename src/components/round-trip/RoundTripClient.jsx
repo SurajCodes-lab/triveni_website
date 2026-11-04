@@ -1,6 +1,6 @@
 import SeasonalCorridorCallout from '@/components/seasonal/SeasonalCorridorCallout';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { getCityImage, heroBlurDataURL } from '@/utilis/imageUtils';
 import LeadQuoteSection from '@/components/shared/LeadQuoteSection';
 import FaqAccordion from '@/components/shared/FaqAccordion';

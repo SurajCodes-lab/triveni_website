@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { captureLead } from '@/utilis/captureLead';
 // Centralized icon imports for better bundle optimization
 import {

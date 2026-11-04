@@ -59,7 +59,7 @@
 // and points at no distance page, which is the same rule HomeRedesign follows.
 
 import React from "react";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "@/components/ui/icons";
 import { blurDataURL } from "@/utilis/imageUtils";
@@ -156,6 +156,7 @@ const EVENT_CITIES = [
 
 const COMPANY = [
   { name: "About us", href: "/about" },
+  { name: "Trust and credentials", href: "/trust" },
   { name: "Contact", href: "/contact" },
   { name: "Reviews", href: "/reviews" },
   { name: "FAQ", href: "/faq" },

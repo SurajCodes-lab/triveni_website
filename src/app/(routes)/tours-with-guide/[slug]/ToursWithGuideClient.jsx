@@ -6,7 +6,7 @@
 // timeline itinerary with image rail, avatar-style reviews.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import AnswerBox from '@/components/seo/AnswerBox';
 import InlineCTA from '@/components/seo/InlineCTA';
@@ -51,7 +51,7 @@ function getHighlights(record) {
 
   const chips = [];
   if (hasUnesco) chips.push({ icon: 'unesco', label: 'UNESCO sites' });
-  chips.push({ icon: 'ticket', label: 'Skip-the-line help' });
+  chips.push({ icon: 'ticket', label: 'Admission guidance' });
   chips.push({ icon: 'camera', label: 'Photo stops' });
   if (isFullDay) chips.push({ icon: 'meal', label: 'Lunch break' });
   if (record.pickupCity || record.city) chips.push({ icon: 'pickup', label: 'Hotel pickup' });
@@ -144,6 +144,7 @@ export default function ToursWithGuideClient({
   vehicleComparison = [],
   languageAvailability = [],
   bookingSteps = [],
+  planningNotes = null,
 }) {
   const waText = `Hi Triveni Cabs™, I want to book the "${record.headline}". Bundled fare: ${fmt(record.bundledFare)}. Please share availability.`;
   const waMsg = encodeURIComponent(waText);
@@ -329,6 +330,8 @@ export default function ToursWithGuideClient({
           className="shadow-[0_30px_80px_-30px_rgba(251,191,36,0.3)]"
         />
       </section>
+
+      {planningNotes}
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
         <div className="rounded-2xl border border-amber-400/20 bg-[#12111a] p-6 sm:p-7">

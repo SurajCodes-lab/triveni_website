@@ -13,7 +13,7 @@
 // it is on. It is resolved from the list of pages the site produces, so a new
 // sibling appears without anyone remembering to add it.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import knownRoutes from '@/generated/known-routes.json';
 
 const ROUTES = Array.isArray(knownRoutes) ? knownRoutes : (knownRoutes.routes || []);

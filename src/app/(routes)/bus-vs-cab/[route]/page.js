@@ -6,7 +6,7 @@ import BusVsCabClient from '@/components/bus-vs-cab/BusVsCabClient';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${route.origin.toLowerCase()} to ${route.destination.toLowerCase()} bus vs cab`,
       `${route.origin.toLowerCase()} to ${route.destination.toLowerCase()} bus or taxi`,

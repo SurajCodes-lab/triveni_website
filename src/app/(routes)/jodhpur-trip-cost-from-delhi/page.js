@@ -2,7 +2,7 @@ import { getTripCostBySlug } from '@/utilis/tripCostData';
 import TripCostClient from '@/components/tripcost/TripCostClient';
 import { getArticleSchema, getHowToSchema, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import { buildTripCostService } from '@/utilis/tripSchemaHelper';
-import { buildTripCostMeta } from '@/lib/seo/serp-ctr';
+import { buildTripCostMeta, tightenDescription } from '@/lib/seo/serp-ctr';
 
 const data = getTripCostBySlug('jodhpur-trip-cost-from-delhi');
 const meta = buildTripCostMeta(data);
@@ -11,7 +11,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: meta.title,
-  description: meta.description,
+  description: tightenDescription(meta.description),
   keywords: data.keywords,
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

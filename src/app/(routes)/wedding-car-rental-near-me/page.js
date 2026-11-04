@@ -1,12 +1,12 @@
 import NearMePage from '@/components/seo/NearMePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Wedding Car Rental Near Me — Decorated Luxury Cars'),
-  description: 'Rent decorated wedding cars near you — Mercedes, BMW, Audi, vintage cars and bridal tempo travellers for baraat. Chauffeur-driven, fully decorated. Call 7668570551 to book.',
+  description: tightenDescription('Rent decorated wedding cars near you — Mercedes, BMW, Audi, vintage cars and bridal tempo travellers for baraat. Chauffeur-driven, fully decorated. Call 7668570551 to book.'),
   keywords: ['wedding car rental near me', 'bridal car rental near me', 'shaadi car on rent', 'decorated wedding car', 'baraat car hire', 'vintage wedding car', 'luxury wedding car rental'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

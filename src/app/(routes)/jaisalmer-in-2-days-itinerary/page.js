@@ -1,7 +1,7 @@
 import { getItinerary, getRelatedItineraries } from '@/utilis/cityItineraryData';
 import CityItineraryClient from '@/components/itinerary/CityItineraryClient';
 import { notFound } from 'next/navigation';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 const data = getItinerary('jaisalmer-in-2-days-itinerary');
 
@@ -11,7 +11,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle(data.metaTitle),
-  description: data.metaDescription,
+  description: tightenDescription(data.metaDescription),
   keywords: data.metaKeywords,
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

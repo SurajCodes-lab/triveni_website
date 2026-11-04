@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MessageCircle, MapPin, Users, Star, Shield, ChevronRight, ChevronDown, Mountain, Calendar, IndianRupee, Navigation, Sparkles, ArrowRight, CheckCircle, XCircle, Clock, Sun, Award, Compass, Route, Bus, Fuel } from '@/components/ui/icons';
 import { registrationSteps, packingTips, seasonGuide, inclusions, exclusions, distanceMatrix } from '@/utilis/chardhamYatraData';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
@@ -79,7 +79,7 @@ const dhamColorMap = {
   },
 };
 
-export default function ChardhamDhamClient({ data }) {
+export default function ChardhamDhamClient({ data, planningGuide = null }) {
   const [expandedFaq, setExpandedFaq] = useState(null);
   const [activeVehicleTab, setActiveVehicleTab] = useState('cars');
 
@@ -189,6 +189,8 @@ export default function ChardhamDhamClient({ data }) {
           </div>
         </div>
       </section>
+
+      {planningGuide}
 
       {/* ===== Quick Enquiry Form ===== */}
       <section className="py-16 md:py-24">

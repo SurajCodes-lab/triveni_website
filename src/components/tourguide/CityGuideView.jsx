@@ -11,7 +11,7 @@
 // language grid rather than on a single cross-link.
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   GuideShell, GuideHero, Section, SectionHead, PullQuote,
   RateGrid, MonumentFlipCards, MonumentTable, MonumentCarousel,

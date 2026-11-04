@@ -461,7 +461,7 @@ export function deriveTripCostAnswer(t) {
   const est = t.toll.estimate === true;
 
   const lead =
-    `A ${t.origin} to ${t.destination} trip is ${money(total)} all in for a sedan: ` +
+    `The sedan fare plus listed toll for ${t.origin} to ${t.destination} is ${money(total)}: ` +
     `${money(sedan.amount)} cab fare for the ${t.km} km plus ${money(tollCar)} in toll across ` +
     `${plural(t.toll.plazas.length, 'plaza', 'plazas')}` +
     (est ? ' as a planning estimate' : '') +
@@ -482,7 +482,7 @@ export function deriveTripCostAnswer(t) {
   ].filter(Boolean);
 
   return {
-    heading: `What does a ${t.origin} to ${t.destination} trip cost, all in?`,
+    heading: `What is the cab fare plus toll from ${t.origin} to ${t.destination}?`,
     lead,
     facts,
     note:

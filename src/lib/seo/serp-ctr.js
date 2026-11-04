@@ -111,7 +111,7 @@ export function tightenDescription(text, max = DESC_BUDGET) {
     if (out.length >= 70) return out;
   }
 
-  const cut = dropOrphanTail(clamp(s, max));
+  const cut = dropOrphanTail(clamp(s, Math.max(1, max - 1)));
   return /[.!?]$/.test(cut) ? cut : cut + '.';
 }
 
@@ -242,6 +242,13 @@ function dropTruncatedSegment(result, original) {
   const wasCut = originals.some((o) => o.length > last.length && o.startsWith(last));
   if (!wasCut) return result;
   const kept = parts.slice(0, -1).join(' | ').trim();
+  // Week 56: a cut segment that carries the page's only visible fare stays. The
+  // guard above was written for a half-named vehicle; applied blindly it turned
+  // "Agra to Jaipur Round Trip Cab | ₹5,940 — Driver Stays" into "Agra to Jaipur
+  // Round Trip Cab" on all 69 round-trip pages and dropped the "from ₹3,300"
+  // clause on 21 of 22 outstation hubs. tightenCore had already protected the
+  // fare; this step was undoing it.
+  if (/\u20B9/.test(last) && !/\u20B9/.test(kept)) return result;
   return kept.length >= 12 ? kept : result;
 }
 

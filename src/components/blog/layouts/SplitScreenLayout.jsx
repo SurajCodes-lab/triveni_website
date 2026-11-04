@@ -1,3 +1,4 @@
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 // Server component. The 'use client' directive was removed because this file
 // has no state, effects, event handlers or browser APIs — it was being
 // serialised into the hydration payload and re-executed in the browser for
@@ -60,9 +61,7 @@ export default function SplitScreenLayout({ post, relatedLinks }) {
                     aria-hidden="true"
                     className="my-6 block h-[4px] w-28 opacity-80 bg-[repeating-linear-gradient(90deg,#FACF2D_0_18px,transparent_18px_34px)]"
                   />
-                  <p className="text-lg text-white/70 leading-relaxed max-w-lg">
-                    {post.excerpt}
-                  </p>
+                  <BlogOpeningAnswer post={post} className="text-lg text-white/70 leading-relaxed max-w-lg" />
                 </div>
               </div>
 

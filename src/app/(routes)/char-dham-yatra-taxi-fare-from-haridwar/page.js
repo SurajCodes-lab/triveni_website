@@ -1,15 +1,15 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import FAQSection from '@/components/seo/FAQSection';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, CheckCircle2, ArrowRight } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Char Dham Yatra Taxi Fare From Haridwar — 2026 Cost'),
-  description: 'Char Dham yatra taxi fare from Haridwar: sedan, SUV and tempo traveller per-km rates plus full package cost for Yamunotri-Gangotri-Kedarnath-Badrinath. Upfront fare. Call 7668570551.',
+  description: tightenDescription('Char Dham yatra taxi fare from Haridwar: sedan, SUV and tempo traveller per-km rates plus full package cost for Yamunotri-Gangotri-Kedarnath-Badrinath. Upfront fare. Call 7668570551.'),
   keywords: ['char dham yatra taxi fare from haridwar', 'char dham cab fare from haridwar', 'char dham taxi price', 'char dham yatra cost from haridwar', 'haridwar to char dham cab fare', 'char dham taxi package', 'char dham yatra by car cost'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

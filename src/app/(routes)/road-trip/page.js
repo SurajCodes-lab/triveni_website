@@ -1,6 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
 import { getAllRoadTripSlugs } from '@/utilis/roadTripData';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
@@ -23,7 +23,7 @@ export async function generateMetadata() {
   const description = "Multi-day road trip circuits by car across North India — itineraries, distances, chauffeur. Triveni Cabs™ 7668570551.";
   return {
     title,
-    description,
+    description: tightenDescription(description),
     alternates: { canonical: `${BASE}/${DIR}` },
     openGraph: {
       title: `${title} | Triveni Cabs™`,

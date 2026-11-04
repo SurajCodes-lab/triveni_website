@@ -1,5 +1,5 @@
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -9,7 +9,7 @@ const pageDesc = 'Book Guru Purab 2026 cab to Amritsar & Golden Temple. Delhi to
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['guru purab amritsar cab 2026', 'guru nanak jayanti cab service', 'golden temple cab booking', 'delhi to amritsar cab guru purab', 'amritsar darshan cab', 'wagah border cab', 'gurudwara visit cab service', 'guru purab travel package', 'amritsar transport service', 'sikh pilgrimage cab'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

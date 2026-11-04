@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
+import ContextualResources, { fleetResources } from '@/components/content/ContextualResources';
 import Image from "next/image";
 // Centralized icon imports for better bundle optimization
 import { Car, Users, Fuel, Star, ArrowRight, Shield, Clock, Phone } from "@/components/ui/icons";
@@ -510,6 +511,8 @@ export default function VehiclesPage() {
             </div>
           </div>
         </section>
+
+        <ContextualResources title="More vehicle choices" links={fleetResources} />
 
         {/* Internal Links Section */}
         <section className="py-12 px-4 bg-white">

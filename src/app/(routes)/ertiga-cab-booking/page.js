@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Ertiga Cab Booking — ₹15/km SUV with Driver'),
-  description: 'Book a Maruti Ertiga cab — 6+1 SUV at ₹15/km, fuel, driver and AC included. Ideal for small families and outstation trips. Upfront fare. Call 7668570551 to book.',
+  description: tightenDescription('Book a Maruti Ertiga cab — 6+1 SUV at ₹15/km, fuel, driver and AC included. Ideal for small families and outstation trips. Upfront fare. Call 7668570551 to book.'),
   keywords: ['ertiga cab booking', 'ertiga cab price', 'maruti ertiga on rent', 'ertiga rent per km', 'ertiga cab service', 'ertiga car rental', 'ertiga taxi booking'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

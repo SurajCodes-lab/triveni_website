@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { NOINDEX_ROBOTS, isNoindexPath } from '@/lib/seo/noindex-families.mjs';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -34,7 +34,7 @@ import {
   Users,
   Star
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 // Generate static params for all use cases
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: useCase.metaTitle,
-    description: useCase.metaDescription,
+    description: tightenDescription(useCase.metaDescription),
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',
     publisher: 'Triveni Cabs™',

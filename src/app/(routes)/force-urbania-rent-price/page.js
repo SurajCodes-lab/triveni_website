@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Force Urbania Rent Price — Full Fare Breakdown 2026'),
-  description: 'Force Urbania rent price per km, per day and per package: 12 & 17-seater AC vans from ₹25/km outstation or ₹6,500/day local. All-inclusive, chauffeur-driven. Call 7668570551.',
+  description: tightenDescription('Force Urbania rent price per km, per day and per package: 12 & 17-seater AC vans from ₹25/km outstation or ₹6,500/day local. All-inclusive, chauffeur-driven. Call 7668570551.'),
   keywords: ['force urbania rent price', 'force urbania cost', 'force urbania rent per day', 'urbania rental price', 'force urbania hire charges', 'force urbania 17 seater price', 'urbania van price'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

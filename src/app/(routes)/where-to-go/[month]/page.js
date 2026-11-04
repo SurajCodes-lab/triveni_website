@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getMonthData, getAllMonthSlugs, getAdjacentMonths } from '@/utilis/monthlyCalendarData';
 import MonthlyCalendarClient from '@/components/monthly-calendar/MonthlyCalendarClient';
+import ContextualResources, { resourcesByMonth } from '@/components/content/ContextualResources';
 import AEOHead from '@/components/seo/AEOHead';
 import { tightenTitle, tightenDescription, DESC_BUDGET } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `where to go in ${data.month.toLowerCase()}`,
       `best places to visit in ${data.month.toLowerCase()}`,
@@ -91,6 +92,7 @@ export default async function WhereToGoPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <AEOHead pageType="tour" data={{ url: `/where-to-go/${slug}`, title: `Best Places to Visit in ${data.month}` }} />
       <MonthlyCalendarClient data={data} prev={prev} next={next} />
+      <ContextualResources title={`More planning for ${data.month}`} links={resourcesByMonth[slug] || []} />
     </>
   );
 }

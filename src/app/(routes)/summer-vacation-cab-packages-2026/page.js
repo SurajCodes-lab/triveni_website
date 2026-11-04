@@ -1,5 +1,5 @@
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -9,7 +9,7 @@ const pageDesc = 'Book summer vacation 2026 cab packages to Shimla, Manali, Muss
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['summer vacation cab packages 2026', 'hill station cab booking', 'summer holiday cab india', 'shimla manali cab package', 'summer trip cab north india', 'family vacation cab 2026', 'hill station taxi service', 'summer travel cab booking', 'cool places cab package', 'nainital cab summer 2026'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

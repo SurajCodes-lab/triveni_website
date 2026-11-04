@@ -27,7 +27,7 @@
 // verified against /public/images at build time by the dataset.
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   MapPin, Users, Clock, Star, Shield, Phone, Car, CheckCircle2, ArrowRight,

@@ -1,10 +1,10 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { getServicePages, getWeddingPages } from '@/utilis/linkingHelper';
 
 import { getArticleSchema, withSpeakableFAQ } from '@/lib/seo/speakable-helpers';
 import { buildStaticService, buildPlaceSchemas, getHowToSchema, getComparisonSchema } from '@/utilis/tripSchemaHelper';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 // servedHref: two destination slugs here are redirect sources, so the ItemList
 // markup was publishing a URL that 301s instead of the page actually served.
 import { servedHref } from '@/lib/seo/route-exists';
@@ -14,7 +14,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Top 18 Weekend Getaways from Chandigarh by Car 2026'),
-  description: 'Best weekend trips from Chandigarh by car in 2026. Shimla, Kasauli, Manali, Dharamshala & more. Distance, drive time, costs. AC cab from ₹11/km. Call 7668570551.',
+  description: tightenDescription('Best weekend trips from Chandigarh by car in 2026. Shimla, Kasauli, Manali, Dharamshala & more. Distance, drive time, costs. AC cab from ₹11/km. Call 7668570551.'),
   keywords: 'weekend trips from chandigarh by car, weekend getaways from chandigarh, short trips from chandigarh, road trips from chandigarh, places near chandigarh by car',
   authors: [{ name: 'Triveni Cabs™' }],
   metadataBase: new URL('https://www.trivenicabs.in'),

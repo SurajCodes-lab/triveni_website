@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import QuickEnquiryForm from "@/components/ui/QuickEnquiryForm";
 import { SetStickyCta } from "@/components/ui/StickyCtaContext";
 import { trackPhoneCall, trackWhatsAppClick } from "@/utilis/analytics";

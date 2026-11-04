@@ -1,12 +1,12 @@
 import NearMePage from '@/components/seo/NearMePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Innova on Rent Near Me — Crysta & Hycross with Driver'),
-  description: 'Rent a Toyota Innova, Innova Crysta or Hycross near you with a verified driver. Spacious 6+1 SUV for family and airport trips. Upfront per-km fare, AC included. Call 7668570551.',
+  description: tightenDescription('Rent a Toyota Innova, Innova Crysta or Hycross near you with a verified driver. Spacious 6+1 SUV for family and airport trips. Upfront per-km fare, AC included. Call 7668570551.'),
   keywords: ['innova on rent near me', 'innova crysta rent near me', 'innova car rental near me', 'innova hycross on rent', 'toyota innova hire', 'innova rent per km', 'suv cab near me'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

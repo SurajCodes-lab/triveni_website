@@ -1,15 +1,15 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import FAQSection from '@/components/seo/FAQSection';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, Users, CheckCircle2, ArrowRight } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Char Dham Yatra by Tempo Traveller — Group Package 2026'),
-  description: 'Char Dham yatra by tempo traveller: 12–17 seater AC group package from Haridwar/Dehradun. Per-km fare, itinerary and what is included. Upfront price. Call 7668570551.',
+  description: tightenDescription('Char Dham yatra by tempo traveller: 12–17 seater AC group package from Haridwar/Dehradun. Per-km fare, itinerary and what is included. Upfront price. Call 7668570551.'),
   keywords: ['char dham yatra by tempo traveller', 'char dham tempo traveller package', 'char dham group yatra', 'char dham tempo traveller fare', 'char dham 17 seater tempo', 'char dham yatra bus', 'char dham group tour by tempo'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

@@ -6,7 +6,7 @@
 // Dressed by one of three moods from guideThemes.js (road-trip board,
 // festival night, highway log). See GuidePage.jsx for how they are composed.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   Phone, MapPin, Clock, ArrowRight, Calendar, ChevronRight, Sparkles, Route, Users,

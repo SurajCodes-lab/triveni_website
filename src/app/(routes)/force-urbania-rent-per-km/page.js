@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Force Urbania Rent per KM — Group Van Fare with Driver'),
-  description: 'Force Urbania rent per km from ₹25/km — modern 12–17 seater van with AC, fuel and driver included. Perfect for group tours and corporate trips. Get an exact fare. Call 7668570551.',
+  description: tightenDescription('Force Urbania rent per km from ₹25/km — modern 12–17 seater van with AC, fuel and driver included. Perfect for group tours and corporate trips. Get an exact fare. Call 7668570551.'),
   keywords: ['force urbania rent per km', 'force urbania price per km', 'urbania rent', 'force urbania on rent', 'urbania van hire', 'force urbania fare', 'force urbania 17 seater rent'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

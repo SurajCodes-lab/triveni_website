@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { railwayStations, getAllStationSlugs } from '@/utilis/railwayStationData';
 import AEOHead from '@/components/seo/AEOHead';

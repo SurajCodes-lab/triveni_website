@@ -1,9 +1,10 @@
+import BlogOpeningAnswer from '../BlogOpeningAnswer';
 // Server component. The 'use client' directive was removed because this file
 // has no state, effects, event handlers or browser APIs — it was being
 // serialised into the hydration payload and re-executed in the browser for
 // no reason. Re-add the directive if interactivity is introduced here.
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import {
   Calendar, Clock, MapPin, Mountain, Thermometer, CloudSun,
@@ -63,6 +64,7 @@ export default function NatureLayout({ post, relatedLinks }) {
           >
             {post.title}
           </h1>
+          {post.openingAnswer && !post.quickAnswer && <BlogOpeningAnswer post={post} className="mt-4 max-w-3xl text-base leading-relaxed text-white/90" />}
           <span aria-hidden="true" className="mt-5 block h-[4px] w-28 opacity-80 bg-[repeating-linear-gradient(90deg,#FACF2D_0_18px,transparent_18px_34px)]" />
 
           {/* Meta Info */}

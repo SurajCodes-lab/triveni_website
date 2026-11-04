@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 // Centralized icon imports for better bundle optimization
 import { Phone, Mail, MapPin } from "@/components/ui/icons";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 
 // Animation variants
 const fadeInUp = {

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { priorityPageGuides } from '@/lib/content/priority-page-guides';
 import { canonicalLink } from '@/lib/seo/canonical-link';
 

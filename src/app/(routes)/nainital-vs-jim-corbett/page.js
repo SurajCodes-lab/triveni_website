@@ -1,6 +1,6 @@
 import { getCompareBySlug } from '@/utilis/destinationCompareData';
 import DestinationCompareClient from '@/components/compare/DestinationCompareClient';
-import { buildDestinationCompareMeta } from '@/lib/seo/serp-ctr';
+import { buildDestinationCompareMeta, tightenDescription } from '@/lib/seo/serp-ctr';
 
 const data = getCompareBySlug('nainital-vs-jim-corbett');
 const meta = buildDestinationCompareMeta(data);
@@ -20,7 +20,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: meta.title,
-  description: meta.description,
+  description: tightenDescription(meta.description),
   keywords: data.keywords,
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

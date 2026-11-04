@@ -5,7 +5,7 @@
 // No data imports here — it only maps a small `links` prop, so it adds nothing
 // to the client bundle beyond markup.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { ArrowRight, Car, RefreshCw, Users, Bus, MapPin, Wallet } from '@/components/ui/icons';
 
 const ICONS = {
@@ -28,6 +28,10 @@ export default function CorridorLinks({ links = [], fromLabel = '', toLabel = ''
 
   const dark = theme === 'dark';
   const routeLabel = fromLabel && toLabel ? `${fromLabel} → ${toLabel}` : 'this route';
+  // Week 56: corridor formats and the city pages at either end are two lists.
+  const corridor = links.filter((l) => l.kind !== 'city');
+  const cityLinks = links.filter((l) => l.kind === 'city');
+  const endsLabel = fromLabel && toLabel ? `${fromLabel} and ${toLabel}` : 'either end';
 
   return (
     <section
@@ -43,7 +47,7 @@ export default function CorridorLinks({ links = [], fromLabel = '', toLabel = ''
         Same corridor, different options — compare fares, vehicles, distance and tolls.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {links.map((l) => {
+        {corridor.map((l) => {
           const Icon = ICONS[l.category] || ArrowRight;
           return (
             <Link
@@ -83,6 +87,31 @@ export default function CorridorLinks({ links = [], fromLabel = '', toLabel = ''
           );
         })}
       </div>
+      {cityLinks.length > 0 && (
+        <div className="mt-6">
+          <h3 className={`text-base font-bold mb-1 ${dark ? 'text-white' : 'text-slate-900'}`}>
+            Book at {endsLabel}
+          </h3>
+          <p className={`text-sm mb-3 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+            Tours, hourly hire and airport pickups in the cities this route connects.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {cityLinks.map((l) => (
+              <Link
+                key={l.category}
+                href={l.href}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
+                  dark
+                    ? 'border-white/10 bg-white/5 text-slate-200 hover:border-amber-400/50'
+                    : 'border-slate-200 bg-white text-slate-800 hover:border-amber-400'
+                }`}
+              >
+                <MapPin className="w-3.5 h-3.5" /> {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

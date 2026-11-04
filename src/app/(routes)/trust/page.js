@@ -9,11 +9,12 @@
  * island then.
  */
 
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
+import ContextualResources, { trustResources } from '@/components/content/ContextualResources';
 import { FOUNDER_AUTHOR, EDITORIAL_TEAM, getAllEditorialPersons } from "@/lib/seo/authors";
 import { BASE_URL, COMPANY_INFO } from "@/lib/seo/constants";
 import { getSpeakableSchema, getArticleSchema } from "@/lib/seo/speakable-helpers";
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -22,7 +23,7 @@ const PAGE_URL = `${BASE_URL}/trust`;
 export const metadata = {
   title: tightenTitle("Trust & Credentials | Triveni Cabs™ — Verified Since 2015"),
   description:
-    "Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, since 2015, 50,000+ trips, verified drivers, full insurance. Read who runs Triveni Cabs™ and why North India travellers trust us.",
+    tightenDescription("Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, since 2015, 50,000+ trips, verified drivers, full insurance. Read who runs Triveni Cabs™ and why North India travellers trust us."),
   keywords: [
     "Triveni Cabs™ trust",
     "Triveni Cabs™ founder",
@@ -318,6 +319,8 @@ export default function TrustPage() {
               ))}
             </div>
           </section>
+
+          <ContextualResources title="How we operate and compare" links={trustResources} />
 
           {/* SECTION: Contact */}
           <section aria-labelledby="contact-h2" className="mt-12">

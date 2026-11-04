@@ -3,7 +3,7 @@ import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getTrainTaxiRoute, getAllTrainTaxiSlugs, getRelatedTrainTaxi } from '@/utilis/trainTaxiData';
 import TrainTaxiClient from '@/components/train-taxi/TrainTaxiClient';
 import AEOHead from '@/components/seo/AEOHead';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${route.train.name.toLowerCase()} taxi`,
       `${route.train.name.toLowerCase()} cab`,

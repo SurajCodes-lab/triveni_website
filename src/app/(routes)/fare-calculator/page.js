@@ -1,8 +1,8 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import FareCalculator from '@/components/calculator/FareCalculator';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const BASE = 'https://www.trivenicabs.in';
 export const metadata = {
   title: tightenTitle('Taxi Fare Calculator India 2026 — Cab, Tempo & Bus Rates in 10 Seconds'),
   description:
-    'Free taxi fare calculator: sedan ₹11/km, SUV ₹15–18/km, tempo traveller ₹20–28/km, bus from ₹30/km. Enter your route, get the all-inclusive fare instantly — fuel, driver and GST included.',
+    tightenDescription('Free taxi fare calculator: sedan ₹11/km, SUV ₹15–18/km, tempo traveller ₹20–28/km, bus from ₹30/km. Enter your route, get the all-inclusive fare instantly — fuel, driver and GST included.'),
   keywords:
     'taxi fare calculator, cab fare calculator india, outstation cab fare calculator, tempo traveller fare calculator, delhi taxi fare per km, cab rate calculator 2026',
   alternates: { canonical: `${BASE}/fare-calculator` },

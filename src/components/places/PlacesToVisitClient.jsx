@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { useState } from 'react';
 import {
   Phone, MapPin, Clock, Car, ArrowRight, Star, Shield, CheckCircle,

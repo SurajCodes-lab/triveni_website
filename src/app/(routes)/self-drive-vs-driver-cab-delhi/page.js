@@ -1,12 +1,12 @@
 import ComparisonPage from '@/components/seo/ComparisonPage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Self-Drive vs Driver Cab in Delhi — Which Is Better?'),
-  description: 'Self-drive car rental vs chauffeur-driven cab in Delhi: compare cost, convenience, safety, fatigue and parking. Triveni Cabs™ is driver-only — see why a chauffeur wins for most trips. Call 7668570551.',
+  description: tightenDescription('Self-drive car rental vs chauffeur-driven cab in Delhi: compare cost, convenience, safety, fatigue and parking. Triveni Cabs™ is driver-only — see why a chauffeur wins for most trips. Call 7668570551.'),
   keywords: ['self drive vs driver cab delhi', 'self drive car vs with driver', 'self drive car rental delhi', 'chauffeur driven vs self drive', 'rent car with driver delhi', 'self drive or driver cab', 'is self drive cheaper than cab'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

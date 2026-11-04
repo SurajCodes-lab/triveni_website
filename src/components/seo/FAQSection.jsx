@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import { ChevronDown, HelpCircle, MessageCircle } from '@/components/ui/icons';
 import { cn } from '@/utilis/cn';

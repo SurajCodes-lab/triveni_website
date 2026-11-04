@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import FamilyFacts from '@/components/seo/FamilyFacts';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import clientSlugs from '@/generated/client-slugs.json';
 // Centralized icon imports for better bundle optimization
 import { ArrowRight, MapPin, Clock, Camera, Star, Building, Mountain, Waves, TreePine, Coffee, Eye, Phone, MessageCircle, Car, Users, Route as RouteIcon, ExternalLink, ArrowLeft, CheckCircle, ChevronRight, Shield, WhatsAppIcon } from '@/components/ui/icons';

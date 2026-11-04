@@ -32,11 +32,7 @@
 // Deriving it from the map also means this stays correct as the map grows — a
 // corridor consolidated next month is handled without touching the templates.
 
-import { bookingCanonicalRedirects } from './booking-canonical-redirects.mjs';
-
-const REDIRECTS = new Map(
-  bookingCanonicalRedirects.map((r) => [r.source, r.destination])
-);
+import { internalLinkDestination } from './internal-link-destination';
 
 /**
  * Returns the canonical URL for a path, following the redirect map.
@@ -48,18 +44,7 @@ const REDIRECTS = new Map(
  * @returns {string}    e.g. "/delhi-to-agra"
  */
 export function canonicalLink(path) {
-  if (!path || typeof path !== 'string') return path;
-
-  // Follow chains in case a destination is itself later consolidated. Bounded
-  // rather than looped on a Set because the map is small and a cycle here should
-  // fail visibly in review, not hang a render.
-  let current = path;
-  for (let hop = 0; hop < 3; hop += 1) {
-    const next = REDIRECTS.get(current);
-    if (!next || next === current) break;
-    current = next;
-  }
-  return current;
+  return internalLinkDestination(path);
 }
 
 export default canonicalLink;

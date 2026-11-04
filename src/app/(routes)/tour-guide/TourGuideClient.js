@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 // Centralized icon imports for better bundle optimization
 import { ChevronRight, Phone, MapPin, Globe, Languages, Award, Users, Star, Sparkles, BookOpen, Compass, Camera, Heart, CheckCircle, BadgeCheck, Clock, HelpCircle, ArrowRight, Navigation } from '@/components/ui/icons';
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { motion, useInView } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import Image from 'next/image';

@@ -18,7 +18,7 @@
 //      file in this folder, which keeps these pages off the ~53KB motion bundle.
 //      No infinite keyframes either — they cost interaction latency for decoration.
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   MapPin, Users, Clock, Star, Shield, Phone, Car, CheckCircle2, ArrowRight,

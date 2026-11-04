@@ -2,7 +2,7 @@
 
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import React, { useState } from "react";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import {
   Phone,
@@ -102,7 +102,11 @@ export default function CorporateComboClient({ data, jsonLd }) {
               <span className="text-base">{item.icon || "🏢"}</span> {item.name} · {city.name}
             </div>
             <h1 className="speakable-headline font-display-serif mt-5 text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight">
-              {item.name} transport{' '}
+              {/* Week 56: "Banks & Financial Services transport in Agra" named
+                  nothing anyone searches for. An industry page now reads
+                  "<industry> corporate cabs in <city>"; a use-case page already
+                  names its product ("Employee Pick-up & Drop in Agra"). */}
+              {kind === 'industry' ? `${item.name} corporate cabs` : item.name}{' '}
               <span className="block mt-2 text-gold-foil">in {city.name}</span>
             </h1>
               <FamilyFacts family="corporate" data={data} />

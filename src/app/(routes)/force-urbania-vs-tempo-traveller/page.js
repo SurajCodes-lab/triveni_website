@@ -1,13 +1,13 @@
 import ComparisonPage from '@/components/seo/ComparisonPage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import SiblingPages from '@/components/seo/SiblingPages';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Force Urbania vs Tempo Traveller — Which to Book?'),
-  description: 'Force Urbania vs Tempo Traveller: compare seats, comfort, price per km, AC, ride quality and best use. Both chauffeur-driven. Honest verdict on which group vehicle fits your trip. Call 7668570551.',
+  description: tightenDescription('Force Urbania vs Tempo Traveller: compare seats, comfort, price per km, AC, ride quality and best use. Both chauffeur-driven. Honest verdict on which group vehicle fits your trip. Call 7668570551.'),
   keywords: ['force urbania vs tempo traveller', 'urbania or tempo traveller', 'force urbania vs force traveller', 'which is better urbania or tempo', 'group travel vehicle comparison', 'urbania vs tempo price', 'best vehicle for group trip india'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
     MapPin, Calendar, Users, Star, Shield, Phone, MessageCircle,
@@ -412,7 +412,7 @@ export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 
                                         <div className="flex justify-between gap-2"><dt className="text-stone-400">River</dt><dd className="text-stone-700 font-medium text-right">{d.river}</dd></div>
                                         <div className="flex justify-between gap-2"><dt className="text-stone-400">District</dt><dd className="text-stone-700 font-medium text-right">{d.district}</dd></div>
                                         <div className="flex justify-between gap-2"><dt className="text-stone-400">Access</dt><dd className="text-stone-700 font-medium text-right">{d.trek}</dd></div>
-                                        {opening && <div className="flex justify-between gap-2 pt-1.5 border-t border-stone-100"><dt className="text-stone-400">2026 Opens</dt><dd className="text-orange-600 font-semibold text-right">{opening.opens}</dd></div>}
+                                        {opening && <div className="flex justify-between gap-2 pt-1.5 border-t border-stone-100"><dt className="text-stone-400">2026 opening</dt><dd className="text-orange-600 font-semibold text-right"><a href={opening.source} target="_blank" rel="noopener noreferrer" className="underline">{opening.opens}</a></dd></div>}
                                     </dl>
                                     <p className="text-xs text-stone-500 leading-relaxed mt-3 pt-3 border-t border-stone-100">{d.note}</p>
                                 </div>

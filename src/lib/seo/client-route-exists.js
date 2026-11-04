@@ -28,7 +28,7 @@
 // cannot classify are left alone.
 
 import clientSlugs from '@/generated/client-slugs.json';
-import { bookingCanonicalRedirects } from './booking-canonical-redirects.mjs';
+import { internalLinkDestination } from './internal-link-destination';
 
 const ROOT_PATTERN = /-travel-guide$|-shopping-guide$|-food-tour$|^places-to-visit-near-|^how-to-reach-|^weekend-getaways-from-|^things-to-do-in-/;
 
@@ -56,13 +56,8 @@ export function clientRouteExists(href) {
 /** Drop the entries of a [{ href | url, … }] list whose target was never built. */
 // Week 48 (strategy action 10): the same rewrite as canonicalHref on the
 // server. The 22 rules are plain data, so the client bundle carries them.
-const REDIRECT_MAP = new Map(bookingCanonicalRedirects.map((r) => [r.source, r.destination]));
-
 export function canonicalClientHref(href) {
-  if (!href || typeof href !== 'string' || !href.startsWith('/')) return href;
-  const p = href.replace(/[?#].*$/, '').replace(/(.)\/+$/, '$1');
-  const target = REDIRECT_MAP.get(p);
-  return target ? `${target}${href.slice(p.length)}` : href;
+  return internalLinkDestination(href);
 }
 
 export function filterClientLinks(links) {

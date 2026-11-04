@@ -48,7 +48,7 @@
  * the link target to /distance/* or /one-way-cab/* without also swapping the fare.
  */
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   Star, ArrowRight, Phone, Shield, Clock, CheckCircle, Car, Bus, Users,

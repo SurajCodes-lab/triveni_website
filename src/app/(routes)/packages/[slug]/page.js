@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${pkg.destination.toLowerCase()} tour package`,
       `${pkg.destination.toLowerCase()} ${pkg.duration.toLowerCase()} package`,

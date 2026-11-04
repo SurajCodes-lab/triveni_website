@@ -6,7 +6,7 @@ import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getCityPlaceSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import DataTable from '@/components/seo/DataTable';
 import AEOHead from '@/components/seo/AEOHead';
-import { tightenTitle, pickTitle, DISPLAY_BUDGET, DESC_BUDGET } from '@/lib/seo/serp-ctr';
+import { tightenTitle, pickTitle, DISPLAY_BUDGET, DESC_BUDGET, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: `${stand.name} cab, ${stand.name} taxi, cab from ${stand.name.toLowerCase()}, taxi service ${stand.name.toLowerCase()}, ${stand.city.toLowerCase()} bus stand taxi, ${slug} cab service, ISBT ${stand.city.toLowerCase()} cab`,
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',

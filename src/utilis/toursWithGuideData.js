@@ -96,7 +96,7 @@ function tajItinerary() {
   return [
     { day: 'Morning', stops: [
       { time: '06:30 AM', stop: 'Hotel Pickup', detail: 'Driver + licensed guide arrive at lobby with name board.' },
-      { time: '07:00 AM', stop: 'Taj Mahal — East/West Gate', detail: 'Skip-the-line entry. 2 hours guided tour of the mausoleum, gardens, mosque & Mihman Khana.' },
+      { time: '07:00 AM', stop: 'Taj Mahal — East/West Gate', detail: 'Allow for admission and security, followed by the guided visit to the mausoleum, gardens, mosque and guest house.' },
     ]},
     { day: 'Mid-Day', stops: [
       { time: '10:00 AM', stop: 'Agra Fort', detail: 'Diwan-i-Khas, Sheesh Mahal, Musamman Burj — where Shah Jahan was imprisoned with Taj view.' },
@@ -277,7 +277,7 @@ function delhiToAgraItinerary() {
     { day: 'Pre-Dawn / Morning', stops: [
       { time: '06:00 AM', stop: 'Delhi Hotel Pickup', detail: 'Driver + guide meet at lobby. Drive Yamuna Expressway.' },
       { time: '09:30 AM', stop: 'Reach Agra', detail: 'Tea stop + freshen-up at partner hotel.' },
-      { time: '10:00 AM', stop: 'Taj Mahal', detail: 'Skip-line entry. 2-hr guided tour.' },
+      { time: '10:00 AM', stop: 'Taj Mahal', detail: 'Guided visit after normal admission and security checks.' },
     ]},
     { day: 'Mid-Day', stops: [
       { time: '12:30 PM', stop: 'Lunch — Mughal Cuisine', detail: 'Pinch of Spice / Esphahan recommendation.' },
@@ -438,9 +438,9 @@ function luxuryTajItinerary() {
   return [
     { day: 'Premium Day', stops: [
       { time: '07:00 AM', stop: 'Hotel Pickup', detail: 'BMW / Audi luxury sedan + senior guide arrives.' },
-      { time: '08:00 AM', stop: 'Taj Mahal — VIP entry', detail: 'Skip-line ticket + 2.5 hr unhurried guided tour.' },
+      { time: '08:00 AM', stop: 'Taj Mahal', detail: 'Private guided visit; normal ticket and security arrangements apply.' },
       { time: '11:30 AM', stop: 'Brunch at Oberoi Amarvilas', detail: 'Taj-view five-star brunch (paid separately).' },
-      { time: '01:30 PM', stop: 'Agra Fort — VIP', detail: 'Private guided tour skipping queue.' },
+      { time: '01:30 PM', stop: 'Agra Fort', detail: 'Private guided tour after normal admission.' },
       { time: '03:30 PM', stop: 'Marble Inlay Workshop', detail: 'Private artisan demonstration.' },
       { time: '05:00 PM', stop: 'Drop at Hotel / Station', detail: 'Tour concludes.' },
     ]},
@@ -493,7 +493,11 @@ function r(slug, opts) {
       'Personal expenses, shopping',
       'Camera / video charges at monuments',
     ],
-    itinerary: opts.itinerary,
+    itinerary: (opts.itinerary || []).map(day => ({ ...day, stops: (day.stops || []).map(stop => {
+      const numbered = /(?:monument|historical site) ([123])/.exec(stop.stop);
+      const index = numbered ? Number(numbered[1]) - 1 : /top monument/.test(stop.stop) ? 0 : /fort \/ palace/.test(stop.stop) ? 1 : /science \/ art site|bazaar \/ cafe/.test(stop.stop) ? 2 : -1;
+      return index >= 0 && opts.monuments?.[index] ? { ...stop, stop: opts.monuments[index] } : stop;
+    }) })),
     heroImage: opts.heroImage,
     gallery: opts.gallery,
     guideLanguage: opts.guideLanguage || null,
@@ -677,11 +681,11 @@ const A1 = {
   }),
   'taj-mahal-private-tour-with-guide-luxury-car': r('taj-mahal-private-tour-with-guide-luxury-car', {
     city: 'Agra', cityKey: 'agra', group: 'A', cluster: 'A1', vehicleSlug: 'luxury-car-bmw-audi',
-    monuments: ['Taj Mahal (VIP entry)', 'Agra Fort (VIP)', 'Marble Inlay Workshop'],
+    monuments: ['Taj Mahal', 'Agra Fort', 'Marble Inlay Workshop'],
     duration: 'Full Day (10 hrs)', distance: '40 km local',
     vehicleFare: 18000, guideFee: 3000,
     headline: 'Taj Mahal Private Tour Luxury Car with Guide',
-    intro: 'Premium private Taj experience in a chauffeur-driven BMW / Audi sedan with a senior Ministry-licensed guide. Skip-line VIP entries, Oberoi Amarvilas brunch (paid separately), private artisan visits.',
+    intro: 'Private Taj Mahal experience in a chauffeur-driven BMW / Audi sedan with a licensed guide. Normal monument admission and security apply. Hotel dining and artisan visits are subject to separate arrangements; meals and entry tickets are not included in the vehicle-and-guide fare.',
     itinerary: luxuryTajItinerary(),
     heroImage: TAJ_HERO, gallery: CITY_GALLERIES.agra,
   }),

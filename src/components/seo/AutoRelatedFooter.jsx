@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import clientSlugs from '@/generated/client-slugs.json';
 
 // Week 47: this footer builds links like /${city}-travel-guide, /how-to-reach-${city},

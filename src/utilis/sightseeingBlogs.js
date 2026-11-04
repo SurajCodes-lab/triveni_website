@@ -1652,7 +1652,7 @@ export const sightseeingBlogPosts = [
       <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Related Blogs</h3>
       <ul class="list-disc pl-6 mb-6 space-y-2">
         <li><a href="/blog/shimla-manali-tour-complete-guide-2026" class="text-blue-600 hover:underline">Shimla Manali Tour Package 2026: Complete Guide</a></li>
-        <li><a href="/blog/weekend-getaways-from-delhi-by-tempo-traveller-2026" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi by Tempo Traveller</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi by Tempo Traveller</a></li>
         <li><a href="/blog/amritsar-golden-temple-wagah-border-guide-2026" class="text-blue-600 hover:underline">Amritsar Golden Temple & Wagah Border Complete Guide</a></li>
       </ul>
     `,
@@ -2145,7 +2145,7 @@ export const sightseeingBlogPosts = [
 
       <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Related Blogs</h3>
       <ul class="list-disc pl-6 mb-6 space-y-2">
-        <li><a href="/blog/weekend-getaways-from-delhi-by-tempo-traveller-2026" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi by Tempo Traveller</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi by Tempo Traveller</a></li>
         <li><a href="/blog/kashmir-valley-paradise-complete-guide-2026" class="text-blue-600 hover:underline">Kashmir Valley 2026: Ultimate Paradise Guide</a></li>
         <li><a href="/blog/shimla-manali-tour-complete-guide-2026" class="text-blue-600 hover:underline">Shimla Manali Tour Package 2026: Complete Guide</a></li>
       </ul>
@@ -2606,7 +2606,7 @@ export const sightseeingBlogPosts = [
 
       <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Related Blogs</h3>
       <ul class="list-disc pl-6 mb-6 space-y-2">
-        <li><a href="/blog/weekend-getaways-from-delhi-by-tempo-traveller-2026" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi by Tempo Traveller</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi by Tempo Traveller</a></li>
         <li><a href="/blog/kashmir-valley-paradise-complete-guide-2026" class="text-blue-600 hover:underline">Kashmir Valley 2026: Ultimate Paradise Guide</a></li>
         <li><a href="/blog/haridwar-rishikesh-spiritual-tour-guide-2026" class="text-blue-600 hover:underline">Haridwar & Rishikesh Complete Spiritual Guide</a></li>
       </ul>
@@ -3072,7 +3072,7 @@ export const sightseeingBlogPosts = [
       <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Related Blogs</h3>
       <ul class="list-disc pl-6 mb-6 space-y-2">
         <li><a href="/blog/jaipur-pink-city-complete-travel-guide-2026" class="text-blue-600 hover:underline">Jaipur Pink City 2026: Complete Travel Guide</a></li>
-        <li><a href="/blog/weekend-getaways-from-delhi-by-tempo-traveller-2026" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi</a></li>
         <li><a href="/blog/haridwar-rishikesh-spiritual-tour-guide-2026" class="text-blue-600 hover:underline">Haridwar & Rishikesh Spiritual Guide</a></li>
       </ul>
     `,
@@ -3959,9 +3959,9 @@ export const sightseeingBlogPosts = [
 
       <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Related Blogs</h3>
       <ul class="list-disc pl-6 mb-6 space-y-2">
-        <li><a href="/blog/jaipur-travel-guide-2026" class="text-blue-600 hover:underline">Complete Jaipur Travel Guide 2026</a></li>
-        <li><a href="/blog/rajasthan-royal-tour-itinerary-2026" class="text-blue-600 hover:underline">Rajasthan Royal Tour Itinerary</a></li>
-        <li><a href="/blog/weekend-getaways-from-delhi-by-tempo-traveller-2026" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Complete Jaipur Travel Guide 2026</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Rajasthan Royal Tour Itinerary</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">15 Best Weekend Getaways from Delhi</a></li>
       </ul>
     `,
 
@@ -5530,8 +5530,8 @@ export const sightseeingBlogPosts = [
 
       <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Related Blogs</h3>
       <ul class="list-disc pl-6 mb-6 space-y-2">
-        <li><a href="/blog/jim-corbett-national-park-safari-guide-2026" class="text-blue-600 hover:underline">Jim Corbett National Park Safari Guide 2026</a></li>
-        <li><a href="/blog/mussoorie-queen-of-hills-complete-guide-2026" class="text-blue-600 hover:underline">Mussoorie Queen of Hills Complete Guide</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Jim Corbett National Park Safari Guide 2026</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Mussoorie Queen of Hills Complete Guide</a></li>
         <li><a href="/blog/shimla-manali-tour-complete-guide-2026" class="text-blue-600 hover:underline">Shimla Manali Tour Complete Guide</a></li>
       </ul>
 
@@ -7034,8 +7034,8 @@ export const sightseeingBlogPosts = [
 
       <h3 class="text-xl font-bold text-gray-800 mt-8 mb-4">Related Blogs</h3>
       <ul class="list-disc pl-6 mb-6 space-y-2">
-        <li><a href="/blog/amritsar-golden-temple-complete-guide-2026" class="text-blue-600 hover:underline">Amritsar Golden Temple Complete Guide</a></li>
-        <li><a href="/blog/kashmir-valley-paradise-travel-guide-2026" class="text-blue-600 hover:underline">Kashmir Valley Paradise Travel Guide</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Amritsar Golden Temple Complete Guide</a></li>
+        <li><a href="/blog" class="text-blue-600 hover:underline">Kashmir Valley Paradise Travel Guide</a></li>
         <li><a href="/blog/haridwar-rishikesh-spiritual-tour-guide-2026" class="text-blue-600 hover:underline">Haridwar & Rishikesh Spiritual Tour Guide</a></li>
       </ul>
     `,

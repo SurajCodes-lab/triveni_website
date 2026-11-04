@@ -1,7 +1,7 @@
 import CompetitorCompareClient from '@/components/competitor/CompetitorCompareClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const pageDesc = 'Triveni Cabs™ vs Ola comparison 2026. Compare pricing, surge
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['triveni cabs vs ola', 'ola alternative india', 'better than ola cabs', 'ola vs triveni pricing', 'ola surge pricing alternative', 'no surge pricing cab india', 'ola outstation alternative', 'cab service comparison india', 'reliable cab service vs ola', 'ola competitor north india'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

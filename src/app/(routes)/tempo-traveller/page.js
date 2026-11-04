@@ -8,7 +8,7 @@ import {
   getComparisonSchema,
   getTodayDate,
 } from "@/lib/seo/speakable-helpers";
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 export const revalidate = 3600;
@@ -18,7 +18,7 @@ const SITE_URL = "https://www.trivenicabs.in";
 export const metadata = {
   title: tightenTitle("Tempo Traveller ₹23/km — 12-26 Seater AC 4.9★ | Book"),
   description:
-    "Book AC tempo travellers (12, 17, 20, 26 seater) with experienced drivers across North India. Transparent ₹/km pricing, 24/7 support, clean fleet. Get instant quote.",
+    tightenDescription("Book AC tempo travellers (12, 17, 20, 26 seater) with experienced drivers across North India. Transparent ₹/km pricing, 24/7 support, clean fleet. Get instant quote."),
   keywords:
     "tempo traveller on rent, tempo traveller hire, 12 seater tempo traveller, 17 seater tempo traveller, 20 seater tempo traveller, 26 seater tempo traveller, AC tempo traveller with driver, tempo traveller for outstation, tempo traveller for wedding, tempo traveller for group tour, luxury tempo traveller, maharaja tempo traveller, tempo traveller price per km, tempo traveller booking, Delhi to Manali tempo traveller, tempo traveller for Chardham yatra, tempo traveller rental near me, mini bus on rent, 16 seater tempo traveller, tempo traveller for school trip",
   alternates: { canonical: `${SITE_URL}/tempo-traveller` },

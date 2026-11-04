@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
   const sedan = t.vehicles[0];
   const total = t.allInSedanDisplay;
   const title = tightenTitle(
-    `${t.origin} to ${t.destination} Trip Cost: ${total} All In (Fare + Toll)`,
+    `${t.origin} to ${t.destination}: Fare + Toll ${total}`,
   );
   // Wrapped, because this is assembled from place names and so its length
   // varies with them: 9 of the 44 trip-cost pages crossed the 200-character
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: `${t.origin.toLowerCase()} to ${t.destination.toLowerCase()} trip cost, ${t.origin.toLowerCase()} ${t.destination.toLowerCase()} total cost by car, cab fare plus toll ${t.origin.toLowerCase()} ${t.destination.toLowerCase()}, how much does ${t.origin.toLowerCase()} to ${t.destination.toLowerCase()} cost, ${t.origin.toLowerCase()} to ${t.destination.toLowerCase()} by road budget`,
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL('https://www.trivenicabs.in'),
     alternates: { canonical: `/trip-cost/${route}` },
     openGraph: {
-      title: `${t.origin} to ${t.destination} Trip Cost: ${total} All In`,
+      title: `${t.origin} to ${t.destination}: Fare + Toll ${total}`,
       description: `Cab fare ${sedan.display} + toll across ${t.toll.plazas.length} plazas. The whole figure, honestly.`,
       type: 'website',
       locale: 'en_IN',
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${t.origin} to ${t.destination} Trip Cost: ${total} All In`,
+      title: `${t.origin} to ${t.destination}: Fare + Toll ${total}`,
       description: `Cab fare ${sedan.display} + toll. Plus the three charges at actual.`,
     },
     robots: {

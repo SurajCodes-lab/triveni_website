@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { pilgrimageArrival } from '@/lib/content/pilgrimage-arrival';
 import { routeExists } from '@/lib/seo/route-exists';
 import { canonicalLink } from '@/lib/seo/canonical-link';

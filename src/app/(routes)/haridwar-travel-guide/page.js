@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import AdventureActivities from '@/components/content/AdventureActivities';
 import { Phone, MapPin, Shield, Clock, Users, Star, Car, ArrowRight, Sunrise, Camera, Coffee, ShoppingBag, Thermometer, Hotel, Landmark, Compass, BookOpen, Scroll, Waves } from '@/components/ui/icons';
 

@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Luxury Car Rental Delhi with Driver — Fortuner, Camry, Mercedes'),
-  description: 'Luxury car rental in Delhi with driver — Toyota Fortuner ₹35/km, Camry ₹45/km, Mercedes E-Class ₹60/km. Chauffeur-driven, AC, premium. Airport, wedding, corporate. Call 7668570551.',
+  description: tightenDescription('Luxury car rental in Delhi with driver — Toyota Fortuner ₹35/km, Camry ₹45/km, Mercedes E-Class ₹60/km. Chauffeur-driven, AC, premium. Airport, wedding, corporate. Call 7668570551.'),
   keywords: ['luxury car rental delhi with driver', 'mercedes on rent in delhi', 'fortuner on rent per km', 'camry rental delhi', 'luxury cab booking delhi', 'chauffeur driven luxury car delhi', 'bmw on rent delhi', 'premium car hire delhi with driver'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

@@ -1,11 +1,12 @@
-import { tightenTitle } from '@/lib/seo/serp-ctr';
-import Link from 'next/link';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import Link from '@/components/ui/CanonicalLink';
 import { getRouteBySlug, getAllSlugs } from '@/utilis/chardhamYatraData';
 import ChardhamVehicleHubClient from './ChardhamVehicleHubClient';
 import ChardhamRouteClient from './ChardhamRouteClient';
 import ChardhamDhamClient from './ChardhamDhamClient';
 import ChardhamPackageClient from './ChardhamPackageClient';
 import AEOHead from '@/components/seo/AEOHead';
+import YatraPlanningNotes from '@/components/content/YatraPlanningNotes';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getHowToSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { registrationSteps } from '@/utilis/chardhamYatraData';
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }) {
     // were here. openGraph and twitter keep the full string: a social card is
     // not length-capped the way a search result is.
     title: tightenTitle(route.seo.title),
-    description: route.seo.description,
+    description: tightenDescription(route.seo.description),
     keywords: mergedKeywords.join(', '),
     alternates: {
       canonical: canonicalUrl,
@@ -293,10 +294,10 @@ export default async function ChardhamYatraPage({ params }) {
       <AEOHead pageType="tour" data={{ url: `/chardham-yatra/${slug}`, title: route.title || '' }} />
 
       {/* Route to the correct unique design template */}
-      {route.pageType === 'vehicleHub' && <ChardhamVehicleHubClient data={route} />}
-      {route.pageType === 'route' && <ChardhamRouteClient data={route} />}
-      {route.pageType === 'dham' && <ChardhamDhamClient data={route} />}
-      {route.pageType === 'package' && <ChardhamPackageClient data={route} />}
+      {route.pageType === 'vehicleHub' && <ChardhamVehicleHubClient data={route} planningGuide={<YatraPlanningNotes slug={slug} />} />}
+      {route.pageType === 'route' && <ChardhamRouteClient data={route} planningGuide={<YatraPlanningNotes slug={slug} />} />}
+      {route.pageType === 'dham' && <ChardhamDhamClient data={route} planningGuide={<YatraPlanningNotes slug={slug} />} />}
+      {route.pageType === 'package' && <ChardhamPackageClient data={route} planningGuide={<YatraPlanningNotes slug={slug} />} />}
     </>
   );
 }

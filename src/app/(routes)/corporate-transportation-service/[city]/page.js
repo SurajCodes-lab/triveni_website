@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
@@ -48,7 +48,7 @@ import {
   Target,
   Zap
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 // Generate static params for all cities
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: cityData.metaTitle,
-    description: cityData.metaDescription,
+    description: tightenDescription(cityData.metaDescription),
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',
     publisher: 'Triveni Cabs™',

@@ -14,7 +14,7 @@
 // of the page rather than at the bottom, where a reader would never reach it.
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   GuideShell, GuideHero, Section, SectionHead, PullQuote,
   LicenceCard, RateGrid, MonumentTable, MonumentCarousel,

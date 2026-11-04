@@ -10,7 +10,7 @@ import {
   MapPin,
   Star,
 } from "@/components/ui/icons";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';

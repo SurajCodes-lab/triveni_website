@@ -1,6 +1,6 @@
 import { placesToVisitPages } from '@/utilis/placesToVisitData';
 import PlacesToVisitClient from '@/components/places/PlacesToVisitClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 // Week 53, wave 3. One of seven near-city destination lists for cities that had
 // a local-taxi page but neither a day-trip list nor a weekend list.
@@ -23,7 +23,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('8 Places to Visit Near Dalhousie by Car | Triveni Cabs'),
-  description: `Best places to visit near Dalhousie by car. Panchpula (3 km), Satdhara Falls (4 km), Bakrota Hills (5 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`,
+  description: tightenDescription(`Best places to visit near Dalhousie by car. Panchpula (3 km), Satdhara Falls (4 km), Bakrota Hills (5 km) and more. Sedan from Rs 2,200. Distances, drive times and cab fares for each. Call 7668570551.`),
   keywords: 'places to visit near dalhousie, places near dalhousie, day trips from dalhousie, tourist places near dalhousie, dalhousie nearby places, places to visit near dalhousie by car',
   authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
   metadataBase: new URL('https://www.trivenicabs.in'),

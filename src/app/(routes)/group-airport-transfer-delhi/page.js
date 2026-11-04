@@ -1,3 +1,4 @@
+import { tightenDescription } from '@/lib/seo/serp-ctr';
 // /group-airport-transfer-delhi
 //
 // The one page on the site that answers group airport transfer as a *capacity*
@@ -13,7 +14,7 @@
 // link here, and this links back to both.
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { getVehicleTypeConfig } from '@/utilis/vehicleTypeConfig';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
@@ -30,7 +31,7 @@ const SLUG = 'group-airport-transfer-delhi';
 export const metadata = {
   title: 'Group Airport Transfer Delhi — 12 to 56 Seats',
   description:
-    'Group airport transfers at Delhi IGI for 12–56 passengers. Tempo traveller, Force Urbania and coaches from ₹23/km. Flight tracked, 60 min free wait. Call 7668570551.',
+    tightenDescription('Group airport transfers at Delhi IGI for 12–56 passengers. Tempo traveller, Force Urbania and coaches from ₹23/km. Flight tracked, 60 min free wait. Call 7668570551.'),
   keywords: [
     'group airport transfer delhi', 'delhi airport group transfer',
     'igi airport group transport', 'airport transfer for groups delhi',

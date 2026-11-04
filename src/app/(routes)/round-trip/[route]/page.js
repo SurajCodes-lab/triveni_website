@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { getRoundTripRoute, getAllRoundTripSlugs, getRelatedRoundTripRoutes, cityToGeoSlug } from '@/utilis/roundTripData';
 import RoundTripClient from '@/components/round-trip/RoundTripClient';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
@@ -34,7 +34,10 @@ export async function generateMetadata({ params }) {
     return { title: 'Round Trip Route Not Found' };
   }
 
-  const title = tightenTitle(`${route.origin} to ${route.destination} Round Trip Cab | ₹${route.sedanRaw.toLocaleString('en-IN')} — Driver Stays With You — 4.9★`);
+  // Week 56: the fare sits in the first segment. The earlier order put it after the
+  // pipe, and once the trailing clause was cut the fare went with it on every
+  // page of the family (69 of 69 rendered titles had no ₹).
+  const title = tightenTitle(`${route.origin} to ${route.destination} Round Trip Cab ₹${route.sedanRaw.toLocaleString('en-IN')} | Same Driver Both Ways`);
   // Fare-first snippet: the concrete numbers lead so the SERP result answers
   // "how much / how far / how long" before the click. Parentheticals are
   // stripped from route.duration to keep the whole line inside ~160 characters.
@@ -57,7 +60,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${o} to ${d} round trip cab`,
       `${o} to ${d} round trip taxi`,

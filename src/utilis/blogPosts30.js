@@ -1191,7 +1191,7 @@ export const blogPosts30 = [
         <li>Is the plan built around daylight on the hill road, and what happens if a fall holds it?</li>
         <li>Is the fare the rate card on 530 km, with tolls, parking and the night halt at actual?</li>
       </ul>
-      <p>We answer all five the same way every time, and the <a href="/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">Delhi to Manali cab page</a> carries the current fares for each vehicle.</p>
+      <p>We answer all five the same way every time, and the <a href="/one-way-cab/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">Delhi to Manali cab page</a> carries the current fares for each vehicle.</p>
 
       <h2>Frequently Asked Questions</h2>
       <h3 class="speakable-headline">Is Delhi to Manali safe by cab in December?</h3>

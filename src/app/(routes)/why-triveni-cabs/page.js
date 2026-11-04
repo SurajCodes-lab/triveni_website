@@ -1,7 +1,7 @@
 import TrustPageClient from '@/components/competitor/TrustPageClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const pageDesc = 'Why choose Triveni Cabs™? 4.9-star Google rating, 10,000+ ha
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['why triveni cabs', 'triveni cabs review', 'best cab service north india', 'trusted cab service india', 'triveni cabs rating', 'reliable cab booking india', 'triveni cabs features', 'safe cab service india', 'no surge pricing cab', 'cab service with verified drivers'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   eventCategories,
@@ -56,7 +56,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Event Transportation Service — Wedding & Corporate | Triveni'),
-  description: 'Event transportation for weddings, corporate events & festivals. 500+ vehicles across 12 cities, dedicated coordinator, GST invoice, 24/7 support. Free quote.',
+  description: tightenDescription('Event transportation for weddings, corporate events & festivals. 500+ vehicles across 12 cities, dedicated coordinator, GST invoice, 24/7 support. Free quote.'),
   keywords: [
     'event transportation services',
     'wedding guest shuttle',

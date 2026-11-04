@@ -4,7 +4,7 @@
 // new pages with almost no inbound links; this is one of the three places
 // (with the places-to-visit lists and the festival booking pages) that now
 // point at them. Renders nothing for a city with no guide.
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { getWeek48GuideLinks } from '@/utilis/guides/week48/links';
 import { routeExists } from '@/lib/seo/route-exists';
 

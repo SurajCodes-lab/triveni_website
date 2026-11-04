@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import AEOHead from '@/components/seo/AEOHead';
@@ -31,7 +31,7 @@ import {
   Users,
   Star
 } from '@/components/ui/icons';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 // Generate static params for all industries
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
     // The openGraph/twitter titles below keep the untrimmed string, because a
     // social card is not length-capped the way a search result is.
     title: tightenTitle(industry.metaTitle),
-    description: industry.metaDescription,
+    description: tightenDescription(industry.metaDescription),
     authors: [{ name: 'Triveni Cabs™' }],
     creator: 'Triveni Cabs™',
     publisher: 'Triveni Cabs™',

@@ -1,5 +1,5 @@
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -9,7 +9,7 @@ const pageDesc = 'Book Durga Puja 2026 cab service for pandal hopping, airport t
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['durga puja cab service 2026', 'durga puja transport', 'pandal hopping cab booking', 'navratri cab service', 'durga puja travel package', 'navratri taxi booking', 'dussehra cab service', 'festive season cab north india', 'durga puja outstation cab', 'navratri pandal cab'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

@@ -1,4 +1,4 @@
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 // src/components/tours/goldenTrianglePageBuilder.js
 import { goldenTriangleTours } from "@/utilis/goldenTriangleData";
 import {
@@ -19,7 +19,7 @@ export function buildGTMetadata(slug) {
   // Week 54: wrapped so the rendered <title> respects DISPLAY_BUDGET (58).
   // "Golden Triangle Tour from Chandigarh ₹19,999 | Car + Driver" is 59.
   const title = tightenTitle(`Golden Triangle Tour${fromPart} ₹${d.priceFrom.toLocaleString("en-IN")} | Car + Driver`);
-  const description = `${d.tagline}. ${d.durationOptions}, private AC car with English-speaking driver, all-inclusive of fuel, tolls & driver. Taj Mahal, Amber Fort & more. Call 7668570551.`;
+  const description = tightenDescription(`${d.tagline}. ${d.durationOptions}, private AC car with English-speaking driver, all-inclusive of fuel, tolls & driver. Taj Mahal, Amber Fort & more. Call 7668570551.`);
   const ogTitle = `${d.h1} — ${d.durationOptions}, from ₹${d.priceFrom.toLocaleString("en-IN")} | Triveni Cabs™`;
   return {
     title,

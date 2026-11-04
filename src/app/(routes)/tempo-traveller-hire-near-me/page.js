@@ -1,12 +1,12 @@
 import NearMePage from '@/components/seo/NearMePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Tempo Traveller Hire Near Me — 9 to 26 Seater'),
-  description: 'Hire a tempo traveller near you for group trips, family tours and corporate outings. 9, 12, 16, 20 and 26-seater options with pushback seats and AC. Upfront per-km fare. Call 7668570551.',
+  description: tightenDescription('Hire a tempo traveller near you for group trips, family tours and corporate outings. 9, 12, 16, 20 and 26-seater options with pushback seats and AC. Upfront per-km fare. Call 7668570551.'),
   keywords: ['tempo traveller hire near me', 'tempo traveller on rent near me', 'force urbania rent near me', 'mini bus hire near me', 'group cab near me', '12 seater tempo traveller', 'tempo traveller for outstation'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

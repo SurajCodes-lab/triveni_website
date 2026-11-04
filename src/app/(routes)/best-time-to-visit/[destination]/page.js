@@ -4,7 +4,7 @@ import BestTimeClient from '@/components/best-time/BestTimeClient';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { getCityImage } from '@/utilis/imageUtils';
-import { buildBestTimeMeta } from '@/lib/seo/serp-ctr';
+import { buildBestTimeMeta, tightenDescription } from '@/lib/seo/serp-ctr';
 import DataTable from '@/components/seo/DataTable';
 // Week 48: two destinations (Kasol, Amritsar) were rebuilt as full guides on
 // their existing URLs rather than beside them, so the ranking URL keeps its
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }) {
     // (DISPLAY_BUDGET) so the peak months and the rate survive Google's
     // ~60-char truncation on every destination name in the dataset.
     title: title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `best time to visit ${data.destination.toLowerCase()}`,
       `${data.destination.toLowerCase()} weather`,

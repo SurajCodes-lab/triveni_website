@@ -14,7 +14,7 @@ import { useState } from 'react';
 // function lives in sightseeingData.js — 1.24 MB — so importing it shipped the
 // entire tour dataset for the whole site to the browser, to list one city's
 // tours. The list is resolved on the server and arrives as a prop.
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
   MapPin, Clock, Sparkles, Star, ChevronRight, ChevronDown, Users, Calendar,

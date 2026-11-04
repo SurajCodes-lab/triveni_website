@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Hourglass } from '@/components/ui/icons';
 
 /**

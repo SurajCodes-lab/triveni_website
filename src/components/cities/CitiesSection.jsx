@@ -7,7 +7,7 @@ import {
   MapIcon, Users, ChevronRight, LocateIcon, Star, ShieldCheck,
   Menu, Wifi, Coffee, Navigation
 } from "@/components/ui/icons";
-import Link from "next/link";
+import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
 import { phoneNumber } from '@/utilis/contact';

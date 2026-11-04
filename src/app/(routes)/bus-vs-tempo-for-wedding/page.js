@@ -1,11 +1,11 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { getComparisonBySlug } from '@/utilis/comparisonData';
 import ComparisonClient from '@/components/content/ComparisonClient';
 import { generateFAQSchema, generateBreadcrumbSchema, generateWebPageSchema, combineSchemas } from '@/lib/seo/schema-generators';
 import SemanticComparison from '@/components/seo/SemanticComparison';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getComparisonSchema, getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 const SLUG = 'bus-vs-tempo-for-wedding';
@@ -19,7 +19,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: tightenTitle('Bus vs Tempo for Wedding (2026)'),
   description:
-    'Bus or tempo for wedding guest transport & baraat? Compare capacity, cost per guest & venue access. Verdict: bus for 40+, tempo for baraat. Call 7668570551.',
+    tightenDescription('Bus or tempo for wedding guest transport & baraat? Compare capacity, cost per guest & venue access. Verdict: bus for 40+, tempo for baraat. Call 7668570551.'),
   keywords:
     'bus vs tempo for wedding, bus or tempo for wedding, bus or tempo for baraat, wedding guest transport, baraat vehicle rental, wedding bus booking, tempo for wedding baraat, wedding group transport comparison, bus for wedding guests, tempo traveller for baraat, wedding shuttle service, destination wedding transport, baraat tempo with DJ, wedding bus cost, tempo vs bus for wedding price',
   authors: [{ name: 'Triveni Cabs™' }],

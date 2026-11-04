@@ -1,7 +1,7 @@
 import CompetitorCompareClient from '@/components/competitor/CompetitorCompareClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const pageDesc = 'Triveni Cabs™ vs Savaari comparison 2026. Compare outstation
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['triveni cabs vs savaari', 'savaari alternative', 'better than savaari cabs', 'savaari vs triveni pricing', 'savaari cab comparison', 'outstation cab comparison india', 'savaari competitor', 'best outstation cab service', 'savaari review alternative', 'reliable outstation cab india'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

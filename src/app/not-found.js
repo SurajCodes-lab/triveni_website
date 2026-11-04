@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 // Centralized icon imports for better bundle optimization
 import { Home, Phone, Car, MapPin, ArrowRight, Search } from '@/components/ui/icons';
 

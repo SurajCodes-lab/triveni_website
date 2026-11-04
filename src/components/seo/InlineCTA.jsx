@@ -32,7 +32,7 @@
 
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { useEffect, useRef, useCallback } from 'react';
 import {
   trackPhoneCall,

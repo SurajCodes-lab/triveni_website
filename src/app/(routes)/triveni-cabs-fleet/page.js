@@ -1,7 +1,7 @@
 import TrustPageClient from '@/components/competitor/TrustPageClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
@@ -11,7 +11,7 @@ const pageDesc = 'Explore Triveni Cabs™ fleet: Swift Dzire, Toyota Etios, Inno
 
 export const metadata = {
   title: tightenTitle(pageTitle),
-  description: pageDesc,
+  description: tightenDescription(pageDesc),
   keywords: ['triveni cabs fleet', 'triveni cabs vehicles', 'innova crysta cab booking', 'swift dzire cab service', 'suv cab booking north india', 'tempo traveller booking', 'ac cab fleet india', 'sedan cab booking', 'ertiga cab service', 'premium cab fleet north india'],
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',

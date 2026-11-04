@@ -1,12 +1,12 @@
 import VehiclePricePage from '@/components/seo/VehiclePricePage';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
-import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Maharaja Tempo Traveller Price — Luxury Seater Fare 2026'),
-  description: 'Maharaja tempo traveller price from ₹26/km — 9, 12 and 17-seater luxury configs with captain seats, AC and driver included. Full fare breakdown. Call 7668570551.',
+  description: tightenDescription('Maharaja tempo traveller price from ₹26/km — 9, 12 and 17-seater luxury configs with captain seats, AC and driver included. Full fare breakdown. Call 7668570551.'),
   keywords: ['maharaja tempo traveller price', 'maharaja tempo traveller rent', 'maharaja tempo fare', 'maharaja tempo 12 seater price', 'maharaja tempo 17 seater price', 'luxury tempo traveller price', '1x1 tempo traveller rent'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,

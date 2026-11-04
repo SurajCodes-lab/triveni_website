@@ -14,7 +14,7 @@
    text-[var(--air-accent)] / bg-[var(--air-accent)] / from-[var(--air-accent)].
    ════════════════════════════════════════════════════════════════════════ */
 
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { Plane, MapPin, ChevronRight, Award } from '@/components/ui/icons';
 

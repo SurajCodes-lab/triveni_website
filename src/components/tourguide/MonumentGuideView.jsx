@@ -10,7 +10,7 @@
 // seven yeses worth believing.
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   GuideShell, GuideHero, Section, SectionHead, PullQuote,
   RateGrid, VerdictPanel, CoversList, PhotoMosaic, LinkChipGrid, CtaBand,

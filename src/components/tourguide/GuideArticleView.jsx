@@ -16,7 +16,7 @@
 // group is a data change and not another 300-line component.
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import {
   GuideShell, GuideHero, Section, SectionHead, PullQuote,
   RateGrid, LicenceCard, IncludesPanel, LinkChipGrid, LanguageMarquee,

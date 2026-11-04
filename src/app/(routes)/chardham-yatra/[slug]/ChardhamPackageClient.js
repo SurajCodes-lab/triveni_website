@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/CanonicalLink';
 import { Phone, MessageCircle, MapPin, Users, Star, Shield, ChevronRight, ChevronDown, Mountain, Calendar, IndianRupee, Navigation, Sparkles, ArrowRight, CheckCircle, XCircle, Clock, Sun, Award, Crown, Zap, Heart, Package, Bus, Fuel, Route, Compass } from '@/components/ui/icons';
 import { registrationSteps, packingTips, seasonGuide, exclusions } from '@/utilis/chardhamYatraData';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
@@ -91,7 +91,7 @@ const packageThemes = {
   },
 };
 
-export default function ChardhamPackageClient({ data }) {
+export default function ChardhamPackageClient({ data, planningGuide = null }) {
   const [expandedFaq, setExpandedFaq] = useState(null);
   const [activeDay, setActiveDay] = useState(0);
 
@@ -235,6 +235,8 @@ export default function ChardhamPackageClient({ data }) {
           </div>
         </div>
       </section>
+
+      {planningGuide}
 
       {/* ===== Vehicle comparison table (AEO/GEO) ==========================
            "Which vehicle for Char Dham" is a four-variable trade-off, and

@@ -18,7 +18,7 @@ import {
   getTodayDate,
 } from "@/lib/seo/speakable-helpers";
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
-import { tightenDescription } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
 const SITE_URL = "https://www.trivenicabs.in";
 export const revalidate = 3600;
@@ -84,13 +84,16 @@ export async function generateMetadata({ params }) {
   const { type, city } = combo;
   const url = `${SITE_URL}/event-transportation-service/${slug}/${citySlug}`;
   const startPrice = type.packages?.[0]?.price?.replace("Starting ", "") || "";
-  const title = `${type.name} in ${city.name}${startPrice ? ` from ${startPrice}` : ""}`;
-  const description = tightenDescription(`${type.title} in ${city.name}. Guest shuttles, coordinated fleet & coordinator for ${city.name} events. 500+ vehicles, GST invoice, 24/7 support. Call 7668570551.`);
+  // Week 56: "Concerts & Festivals in Agra from ₹30,000" read as a listings page.
+  // The service word is in the title now, and the description leads with the
+  // package price instead of losing it to the budget cut.
+  const title = tightenTitle(`${svcLabel(type)} Transport in ${city.name}${startPrice ? ` from ${startPrice}` : ""}`);
+  const description = tightenDescription(`${svcLabel(type)} transport in ${city.name}${startPrice ? ` from ${startPrice}` : ""}: guest shuttles, a coordinated fleet and an event coordinator for ${city.name} venues. GST invoice, 24/7 support. Call 7668570551.`);
   const ogTitle = `${type.title} in ${city.name} — Coordinated Fleet & Coordinator | Triveni Cabs™`;
 
   return {
     title,
-    description,
+    description: tightenDescription(description),
     keywords: [
       `${svcLabel(type).toLowerCase()} transport ${city.name.toLowerCase()}`,
       `${type.name.toLowerCase()} ${city.name.toLowerCase()}`,
