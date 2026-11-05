@@ -96,7 +96,7 @@ export const metadata = {
     // the homepage, and the pages that genuinely want it in the title still
     // carry it in their own string.
   },
-  description: tightenDescription('Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km. 4.9★ from 10,000+ riders. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!'),
+  description: tightenDescription('Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km. 4.9★ from 354 Google reviews. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!'),
   keywords: 'taxi service India, car rental India, outstation cab booking, airport transfer Delhi, tempo traveller hire, wedding car rental, Delhi taxi 24/7, Agra tour packages, Jaipur cab booking, Triveni Cabs, one way taxi, round trip cab, cab service near me',
   authors: [{ name: 'Triveni Cabs™ - Car Rental & Tours' }],
   creator: 'Triveni Cabs™ Travel Services',
@@ -121,7 +121,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Triveni Cabs™ — Taxi ₹11/km | 4.9★ Rated | 24/7 Booking India',
-    description: 'Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km. 4.9★ from 10,000+ riders. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!',
+    description: 'Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km. 4.9★ from 354 Google reviews. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!',
     url: 'https://www.trivenicabs.in',
     siteName: 'Triveni Cabs™ - Car Rental & Tour Services',
     images: [

@@ -76,7 +76,7 @@ export default function DataTable({
             .rt-stack in globals.css) so nothing is hidden off-screen. From sm
             upwards it is an ordinary table, scrolling in its own container if a
             very wide column set needs it — never the whole page. */}
-        <div className="-mx-2 px-2 sm:overflow-x-auto">
+        <div className="-mx-2 px-2 overflow-x-auto">
           <table
             className={`w-full border-collapse text-left text-sm rt-stack ${
               dark ? 'rt-stack-dark' : ''

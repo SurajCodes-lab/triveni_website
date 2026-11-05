@@ -50,7 +50,7 @@ const comparisonData = {
     { feature: 'Driver Verification', triveni: 'Background checked', competitor: 'Aggregator model', winner: 'triveni', note: 'Safety standards' },
     { feature: 'Customer Support', triveni: '24/7 dedicated line', competitor: 'In-app chat', winner: 'triveni', note: 'Response time' },
     { feature: 'Fleet Condition', triveni: 'Well-maintained fleet', competitor: 'Varies by driver', winner: 'triveni', note: 'Vehicle quality' },
-    { feature: 'Google Rating', triveni: '4.9★ (10,000+)', competitor: '3.8★ (mixed)', winner: 'triveni', note: 'Customer satisfaction' },
+    { feature: 'Google Rating', triveni: '4.9★ (354 reviews)', competitor: '3.8★ (mixed)', winner: 'triveni', note: 'Customer satisfaction' },
     { feature: 'Cancellation Fee', triveni: 'Free (48 hrs)', competitor: 'Charges apply', winner: 'triveni', note: 'Flexibility' },
     { feature: 'Airport Service', triveni: 'Flight tracking included', competitor: 'Basic pickup', winner: 'triveni', note: 'Premium experience' },
   ],

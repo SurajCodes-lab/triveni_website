@@ -117,18 +117,23 @@ const CityWeddingHero = ({ city }) => {
 
           <p className="mt-4 text-sm md:text-base text-rose-50/85 max-w-xl leading-relaxed">
             Luxury Wedding Cars • Premium Baraat Tempo Travellers • Professional Chauffeurs<br/>
-            BMW | Audi | Mercedes | Vintage Cars | Decorated Vehicles
+            BMW · Audi · Mercedes · Vintage cars · Decorated vehicles
           </p>
 
           {/* Quick Stats — glass chips */}
           <div className="mt-7 grid grid-cols-3 gap-3 max-w-md">
+            {/* Week 56 UX audit: this read "5000+ Vehicles" where the rest of
+                the site states a 500+ vehicle fleet, and "10000+ Happy Couples"
+                where this family's own description says 500+ weddings. Both were
+                unsupported and self-contradicting, and they were the only numbers
+                above the fold because no price appeared there at all. */}
             <div className={`${glassPanel} p-3 text-center`}>
-              <div className="text-xl sm:text-2xl font-bold text-[#FACF2D]">5000+</div>
-              <div className="text-[11px] sm:text-xs text-rose-100/70">Vehicles</div>
+              <div className="text-xl sm:text-2xl font-bold text-[#FACF2D]">500+</div>
+              <div className="text-[11px] sm:text-xs text-rose-100/70">Vehicle fleet</div>
             </div>
             <div className={`${glassPanel} p-3 text-center`}>
-              <div className="text-xl sm:text-2xl font-bold text-[#FACF2D]">10000+</div>
-              <div className="text-[11px] sm:text-xs text-rose-100/70">Happy Couples</div>
+              <div className="text-xl sm:text-2xl font-bold text-[#FACF2D]">{city.priceRange ? String(city.priceRange).split('-')[0].trim() : '4.9★'}</div>
+              <div className="text-[11px] sm:text-xs text-rose-100/70">{city.priceRange ? 'Starting from' : 'Google rating'}</div>
             </div>
             <div className={`${glassPanel} p-3 text-center`}>
               <div className="text-xl sm:text-2xl font-bold text-[#FACF2D]">24/7</div>
@@ -466,7 +471,9 @@ const WhyChooseUs = ({ city }) => {
   const features = [
     {
       icon: Car,
-      title: "5000+ Cars, SUVs & Tempo Travellers",
+      // Week 56: the same overstatement as the hero chip. The site states a
+      // 500+ vehicle fleet in 22 other places.
+      title: "500+ Cars, SUVs & Tempo Travellers",
       description: `Extensive fleet in ${city.name} covering luxury cars, premium sedans, SUVs, and tempo travellers to meet all your wedding transportation needs`,
     },
     {
@@ -807,7 +814,7 @@ export default function CityWeddingPageClient({ city, citySlug, relatedRoutes = 
                 <Star className="w-4 h-4 text-amber-500" /> 4.9★ Google Rating
               </span>
               <span className="flex items-center gap-1.5 font-medium">
-                <Users className="w-4 h-4 text-amber-600" /> 10,000+ Happy Couples
+                <Users className="w-4 h-4 text-amber-600" /> 354 Google reviews
               </span>
               <span className="flex items-center gap-1.5 font-medium">
                 <Shield className="w-4 h-4 text-amber-600" /> Since 2015

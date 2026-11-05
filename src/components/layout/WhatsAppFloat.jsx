@@ -46,13 +46,10 @@ const WhatsAppFloat = ({ phoneNumber = "1234567890" }) => {
           aria-hidden="true"
         />
 
-        {/* Notification ping dot */}
-        <div
-          className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white shadow-lg z-10"
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 rounded-full bg-red-500 animate-ping" />
-        </div>
+        {/* Week 56 UX audit: a permanent red unread badge with an infinite
+            ping animation sat here. No message is ever waiting, so it told the
+            visitor something untrue and kept the compositor busy for the life
+            of every page. Removed. */}
 
         {/* Main button */}
         <button

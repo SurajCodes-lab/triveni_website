@@ -27,13 +27,6 @@ export default function MagazineLayout({ post, relatedLinks }) {
       {/* Minimal Header Bar */}
       <div className="border-b border-gray-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 py-3">
-          <nav className="flex items-center gap-2 text-sm text-gray-500">
-            <Link href="/" className="hover:text-amber-700 transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-amber-700 transition-colors">Blog</Link>
-            <span>/</span>
-            <span className="text-amber-700 font-medium">{post.category}</span>
-          </nav>
         </div>
       </div>
 

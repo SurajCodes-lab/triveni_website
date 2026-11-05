@@ -64,13 +64,6 @@ export default function FullWidthLayout({ post, relatedLinks }) {
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center px-4 max-w-5xl">
             {/* Breadcrumb */}
-            <nav className="flex items-center justify-center gap-2 text-sm text-white/80 mb-8">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-[#FACF2D] font-medium">{post.category}</span>
-            </nav>
 
             {/* Category Badge */}
             <div>

@@ -686,7 +686,7 @@ export default function ContactClient() {
                 lead="Only the physical office keeps daytime hours. Phone and WhatsApp run through the night."
               />
 
-              <div className={`mt-6 sm:overflow-x-auto ${GLASS}`}>
+              <div className={`mt-6 overflow-x-auto ${GLASS}`}>
                 <table className="w-full min-w-[18rem] text-left text-sm rt-stack">
                   <caption className="sr-only">
                     Triveni Cabs™ contact channel availability

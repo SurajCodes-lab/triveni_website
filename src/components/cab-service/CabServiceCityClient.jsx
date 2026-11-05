@@ -36,7 +36,7 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#FACF2D] via-amber-400 to-orange-400 z-20" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pb-8 sm:pb-12">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/70">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/cab-service" className="hover:text-white/70 transition-colors">Cab Service</Link>
@@ -54,7 +54,7 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
                 {data.city}{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACF2D] to-amber-300">Cab Service</span>
               </h1>
-              <p className="text-white/40 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{data.tagline}</p>
+              <p className="text-white/70 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{data.tagline}</p>
               <p className="speakable-lead text-white/70 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">Cab service in {data.city} starts from {'₹'}{cheapest}, with Sedan from {'₹'}11/km and SUV from {'₹'}14/km. Triveni Cabs™ offers local taxi, outstation cabs, airport transfers and railway station pickup 24/7 with verified, GPS-tracked drivers and no surge pricing. Book in under 2 minutes on 7668570551.</p>
 
               <div className="flex flex-wrap gap-3 mt-6">
@@ -70,19 +70,19 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
             <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6 lg:w-72 flex-shrink-0">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Starting</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Starting</p>
                   <p className="text-3xl font-black text-[#FACF2D] leading-tight">{'\u20B9'}{cheapest}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Rating</p>
-                  <p className="text-3xl font-black text-white leading-tight">4.9<span className="text-lg text-white/40 ml-0.5">/5</span></p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Rating</p>
+                  <p className="text-3xl font-black text-white leading-tight">4.9<span className="text-lg text-white/70 ml-0.5">/5</span></p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Services</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Services</p>
                   <p className="text-sm font-bold text-white/80">{data.services.length} Types</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Available</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Available</p>
                   <p className="text-sm font-bold text-white/80">24/7</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
                 <div className="flex -space-x-1">
                   {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
                 </div>
-                <span className="text-[11px] text-white/40 font-medium">{reviewCount}+ verified reviews</span>
+                <span className="text-[11px] text-white/70 font-medium">{reviewCount}+ verified reviews</span>
               </div>
             </div>
           </div>
@@ -105,14 +105,14 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
       {/* ━━━ DARK STRIP: Service types at a glance ━━━ */}
       <section className="bg-slate-900 py-6 sm:py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold mb-4 text-center">Available Services in {data.city}</p>
+          <p className="text-[11px] text-white/60 uppercase tracking-widest font-bold mb-4 text-center">Available Services in {data.city}</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {data.services.slice(0, 4).map((service, i) => (
               <div key={i} className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-4 text-center hover:border-[#FACF2D]/30 transition-all">
                 <Car className="w-5 h-5 text-[#FACF2D] mx-auto mb-2" />
                 <p className="text-xs font-bold text-white truncate">{service.name}</p>
                 <p className="text-lg font-black text-[#FACF2D] mt-1">{'\u20B9'}{service.startingPrice.toLocaleString('en-IN')}</p>
-                <p className="text-[10px] text-white/30">starting</p>
+                <p className="text-[11px] text-white/60">starting</p>
               </div>
             ))}
           </div>
@@ -181,9 +181,9 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
                   )}
                   <div className="p-6 pt-4">
                   <h3 className="text-lg font-black text-white mb-0.5">{vehicle.type}</h3>
-                  <p className="text-sm text-white/40 mb-3">{vehicle.model}</p>
-                  <div className="text-2xl font-black text-[#FACF2D] mb-1">{'\u20B9'}{vehicle.perKm}<span className="text-sm text-white/30 font-normal">/km</span></div>
-                  <p className="text-xs text-white/30">{vehicle.seats} Seater &middot; AC</p>
+                  <p className="text-sm text-white/70 mb-3">{vehicle.model}</p>
+                  <div className="text-2xl font-black text-[#FACF2D] mb-1">{'\u20B9'}{vehicle.perKm}<span className="text-sm text-white/60 font-normal">/km</span></div>
+                  <p className="text-xs text-white/60">{vehicle.seats} Seater &middot; AC</p>
                   </div>
                 </div>
               </ScrollReveal>

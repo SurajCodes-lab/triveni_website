@@ -45,7 +45,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#FACF2D] via-amber-400 to-blue-400 z-20" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pb-8 sm:pb-12">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/70">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/outstation-cabs" className="hover:text-white/70 transition-colors">Outstation Cabs</Link>
@@ -62,14 +62,14 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
               {/* Week 56: "Outstation Cabs from" moved inside the h1; the heading
                   used to be the bare city name. */}
               <h1 className="speakable-headline text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                <span className="block text-white/40 text-sm font-medium uppercase tracking-widest leading-normal mb-2">Outstation Cabs from</span>{' '}
+                <span className="block text-white/70 text-sm font-medium uppercase tracking-widest leading-normal mb-2">Outstation Cabs from</span>{' '}
                 {cityData.city}
               </h1>
               <FamilyFacts family="outstation" data={cityData} />
-              <p className="speakable-lead text-white/55 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">
-                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}0+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}23/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
-              </p>
-
+              {/* Week 56 UX audit: the action row sat below a 60-word lead and
+                  both buttons fell past the 844px mobile fold, where the fixed
+                  bottom bar covered the quote button outright. Actions first,
+                  prose after. */}
               <div className="flex flex-wrap gap-3 mt-6">
                 <a onClick={() => trackWhatsAppClick('outstation_hero', whatsappMsg)} href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-6 py-3.5 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">
                   Get Instant Quote <ArrowRight className="w-4 h-4" />
@@ -78,24 +78,28 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
                   <Phone className="w-4 h-4" /> Call 7668570551
                 </a>
               </div>
+
+              <p className="speakable-lead text-white/55 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">
+                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}0+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}23/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
+              </p>
             </div>
 
             <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6 lg:w-72 flex-shrink-0">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Routes</p>
-                  <p className="text-3xl font-black text-white leading-tight">{cityData.popularRoutes.length}0<span className="text-lg text-white/40 ml-0.5">+</span></p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Routes</p>
+                  <p className="text-3xl font-black text-white leading-tight">{cityData.popularRoutes.length}0<span className="text-lg text-white/70 ml-0.5">+</span></p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Sedan Rate</p>
-                  <p className="text-3xl font-black text-white leading-tight">{'\u20B9'}11<span className="text-lg text-white/40 ml-0.5">/km</span></p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Sedan Rate</p>
+                  <p className="text-3xl font-black text-white leading-tight">{'\u20B9'}11<span className="text-lg text-white/70 ml-0.5">/km</span></p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Rating</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Rating</p>
                   <p className="text-sm font-bold text-[#FACF2D]">4.9/5 Stars</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Available</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Available</p>
                   <p className="text-sm font-bold text-white/80">24/7</p>
                 </div>
               </div>
@@ -103,7 +107,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
                 <div className="flex -space-x-1">
                   {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
                 </div>
-                <span className="text-[11px] text-white/40 font-medium">10,000+ happy travelers</span>
+                <span className="text-[11px] text-white/70 font-medium">10,000+ happy travelers</span>
               </div>
             </div>
           </div>
@@ -114,12 +118,12 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
       {/* ━━━ DARK STRIP: Departure board ━━━ */}
       <section className="bg-slate-900 py-6 sm:py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold mb-4 text-center">Top Departures from {cityData.city}</p>
+          <p className="text-[11px] text-white/60 uppercase tracking-widest font-bold mb-4 text-center">Top Departures from {cityData.city}</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {cityData.popularRoutes.slice(0, 6).map((route, i) => (
               <Link key={i} href={canonicalClientHref(ONE_WAY_SLUGS.has(route.slug) ? `/one-way-cab/${route.slug}` : `/distance/${route.slug}`)} className="group bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-3 hover:border-[#FACF2D]/30 transition-all text-center">
                 <p className="text-xs font-bold text-white truncate group-hover:text-[#FACF2D] transition-colors">{route.destination}</p>
-                <p className="text-[10px] text-white/30 mt-1">{route.distance} km &middot; {route.duration}</p>
+                <p className="text-[11px] text-white/60 mt-1">{route.distance} km &middot; {route.duration}</p>
                 <p className="text-sm font-black text-[#FACF2D] mt-1">{'\u20B9'}{route.fare.toLocaleString('en-IN')}</p>
               </Link>
             ))}
@@ -207,10 +211,10 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
               <div className={`rounded-2xl border p-6 transition-all ${tripType === 'oneWay' ? 'bg-white/10 border-[#FACF2D]/40 shadow-lg' : 'bg-white/5 border-white/10 opacity-60'}`}>
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-11 h-11 rounded-xl bg-blue-500/20 flex items-center justify-center"><ArrowRight className="w-5 h-5 text-blue-400" /></div>
-                  <div><h3 className="text-lg font-black text-white">One-Way Drop</h3><p className="text-sm text-white/40">Pay single direction only</p></div>
+                  <div><h3 className="text-lg font-black text-white">One-Way Drop</h3><p className="text-sm text-white/70">Pay single direction only</p></div>
                 </div>
                 {[{ l: 'Min Billing', v: '300 km' }, { l: 'Sedan Rate', v: '\u20B911/km' }, { l: 'SUV Rate', v: '\u20B915/km' }, { l: 'Innova Crysta', v: '₹18/km' }, { l: 'Toll/Tax', v: 'Extra (one side)' }, { l: 'Best For', v: 'Single direction' }, { l: 'Savings', v: 'Up to 50%' }].map((item, i) => (
-                  <div key={i} className="flex justify-between py-2 border-b border-white/10 last:border-0"><span className="text-sm text-white/40">{item.l}</span><span className="text-sm font-semibold text-white">{item.v}</span></div>
+                  <div key={i} className="flex justify-between py-2 border-b border-white/10 last:border-0"><span className="text-sm text-white/70">{item.l}</span><span className="text-sm font-semibold text-white">{item.v}</span></div>
                 ))}
               </div>
             </ScrollReveal>
@@ -218,10 +222,10 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
               <div className={`rounded-2xl border p-6 transition-all ${tripType === 'roundTrip' ? 'bg-white/10 border-[#FACF2D]/40 shadow-lg' : 'bg-white/5 border-white/10 opacity-60'}`}>
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-11 h-11 rounded-xl bg-indigo-500/20 flex items-center justify-center"><Route className="w-5 h-5 text-indigo-400" /></div>
-                  <div><h3 className="text-lg font-black text-white">Round Trip</h3><p className="text-sm text-white/40">{cityData.roundTripDiscount}</p></div>
+                  <div><h3 className="text-lg font-black text-white">Round Trip</h3><p className="text-sm text-white/70">{cityData.roundTripDiscount}</p></div>
                 </div>
                 {[{ l: 'Min Billing', v: '300 km/day' }, { l: 'Sedan Rate', v: '\u20B911/km' }, { l: 'SUV Rate', v: '\u20B915/km' }, { l: 'Innova Crysta', v: '₹18/km' }, { l: 'Toll/Tax', v: 'Extra (both sides)' }, { l: 'Best For', v: 'Multi-day trips' }, { l: 'Driver Allow.', v: '\u20B9300/night' }].map((item, i) => (
-                  <div key={i} className="flex justify-between py-2 border-b border-white/10 last:border-0"><span className="text-sm text-white/40">{item.l}</span><span className="text-sm font-semibold text-white">{item.v}</span></div>
+                  <div key={i} className="flex justify-between py-2 border-b border-white/10 last:border-0"><span className="text-sm text-white/70">{item.l}</span><span className="text-sm font-semibold text-white">{item.v}</span></div>
                 ))}
               </div>
             </ScrollReveal>

@@ -129,9 +129,9 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
                   href={heroWhatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/15 sm:px-6"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FACF2D] px-5 py-3 text-sm font-bold text-slate-900 shadow-lg shadow-amber-500/20 hover:bg-amber-300 transition-colors hover:bg-white/15 sm:px-6"
                 >
-                  {WA} Toll-Inclusive Quote
+                  {WA} Get a toll-inclusive quote
                 </TrackedLink>
               </div>
 

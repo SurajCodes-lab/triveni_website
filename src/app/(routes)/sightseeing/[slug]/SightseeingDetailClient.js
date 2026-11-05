@@ -231,7 +231,7 @@ export default function SightseeingDetailClient({ tour, cityLabel = null, relate
                   fill
                   priority
                   fetchPriority="high"
-                  quality={88}
+                  quality={75}
                   className="object-cover"
                   sizes="100vw"
                 />

@@ -63,7 +63,7 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pb-8 sm:pb-12">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/70">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/travel-options" className="hover:text-white/70 transition-colors">Travel Options</Link>
@@ -77,7 +77,7 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
                 <Navigation className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="text-[11px] font-bold text-emerald-300 uppercase tracking-widest">Multi-Modal Hub</span>
               </div>
-              <p className="text-white/40 text-sm font-medium uppercase tracking-widest mb-2">How to Reach</p>
+              <p className="text-white/70 text-sm font-medium uppercase tracking-widest mb-2">How to Reach</p>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
                 {route.origin}{' '}
                 {/* There was no separator here at all: the heading text read
@@ -86,7 +86,7 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-blue-400 to-violet-400">{route.destination}</span>
               </h1>
               <FamilyFacts family="travel-options" data={route} />
-              <p className="text-white/40 mt-4 text-sm sm:text-base max-w-lg">Compare Car, Bus, Train, and Flight -- find the best way to travel</p>
+              <p className="text-white/70 mt-4 text-sm sm:text-base max-w-lg">Compare Car, Bus, Train, and Flight -- find the best way to travel</p>
 
               <div className="flex flex-wrap gap-3 mt-6">
                 <a onClick={() => trackPhoneCall('travel_options_hero')} href="tel:+917668570551" className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-6 py-3 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">
@@ -102,25 +102,25 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
             <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6 lg:w-72 flex-shrink-0">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Modes</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Modes</p>
                   <p className="text-2xl font-black text-white leading-tight">{availableModes.length}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">By Car</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">By Car</p>
                   <p className="text-sm font-bold text-white/80">{carMode?.duration || '--'}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Cab Fare</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Cab Fare</p>
                   <p className="text-sm font-bold text-[#FACF2D]">{carMode?.cost || '--'}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Booking</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Booking</p>
                   <p className="text-sm font-bold text-white/80">24/7</p>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
                 <div className="flex -space-x-1">{[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}</div>
-                <span className="text-[11px] text-white/40">4.9 · 10,000+ trips</span>
+                <span className="text-[11px] text-white/70">4.9 · 10,000+ trips</span>
               </div>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
             return (
               <button key={mode.mode} onClick={() => isAvailable && setActiveMode(mode.mode)}
                 className={`flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-sm transition-all flex-shrink-0 ${
-                  !isAvailable ? 'opacity-30 cursor-not-allowed bg-white/5 text-white/30' :
+                  !isAvailable ? 'opacity-30 cursor-not-allowed bg-white/5 text-white/60' :
                   isActive ? `${cfg.bar} text-white shadow-lg` :
                   'bg-white/10 text-white/60 hover:bg-white/15 hover:text-white/80'
                 }`}>
@@ -179,7 +179,7 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
         <Image src={getCityImage(route.destination)} alt={`${route.destination} city`} fill className="object-cover" sizes="100vw" quality={80} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-          <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1">Your Destination</p>
+          <p className="text-[10px] font-bold text-white/70 uppercase tracking-widest mb-1">Your Destination</p>
           <h2 className="text-2xl sm:text-3xl font-black text-white">{route.destination}</h2>
         </div>
       </section>
@@ -389,7 +389,7 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
                     </div>
                     <div>
                       <p className="text-sm font-bold text-white">{item.title}</p>
-                      <p className="text-[11px] text-white/30">{item.desc}</p>
+                      <p className="text-[11px] text-white/60">{item.desc}</p>
                     </div>
                   </div>
                 ))}

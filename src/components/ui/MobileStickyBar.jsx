@@ -6,6 +6,21 @@ import { useStickyCta } from '@/components/ui/StickyCtaContext';
 import { waHref, enquiryMessage } from '@/utilis/whatsapp';
 import { usePathname } from 'next/navigation';
 
+/**
+ * The label for the one button that is on screen on every page.
+ *
+ * Week 56 UX audit: this read `Book ${page title}` into a 195px button with
+ * `truncate`, so live pages were rendering "Book Agra to Jaipur roun...",
+ * "Book Outstation cab fro..." and "Book Banks & Financial S...". The element
+ * guaranteed to be visible was cutting its own message off mid-word. A short
+ * page label still reads naturally; anything longer falls back to the generic
+ * action, because a complete short phrase beats a truncated specific one.
+ */
+function bookLabel(label) {
+  const text = String(label || '').trim();
+  return text && text.length <= 14 ? `Book ${text}` : 'BOOK NOW';
+}
+
 export default function MobileStickyBar() {
   const pathname = usePathname();
   const { config, openQuote } = useStickyCta();
@@ -48,7 +63,7 @@ export default function MobileStickyBar() {
           type="button"
           onClick={() => openQuote()}
           aria-label={hasPrice ? `Book ${config.label || 'cab'}` : 'Get a free cab quote'}
-          className="flex min-w-0 items-center justify-center gap-1.5 px-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold py-3.5 min-h-[62px] text-xs sm:text-sm shadow-[0_-2px_12px_rgba(245,158,11,0.3)]"
+          className="flex min-w-0 items-center justify-center gap-1.5 px-1 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold py-3.5 min-h-[62px] text-xs sm:text-sm shadow-[0_-2px_12px_rgba(245,158,11,0.35)]"
           style={{ flex: '0 0 50%' }}
         >
           <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -65,9 +80,9 @@ export default function MobileStickyBar() {
               second line is present but empty until the price arrives. */}
           <span className="flex min-w-0 flex-col items-center leading-tight">
             <span className="truncate max-w-full">
-              {hasPrice ? `Book ${config.label || 'Now'}` : 'FREE QUOTE'}
+              {hasPrice ? bookLabel(config.label) : 'FREE QUOTE'}
             </span>
-            <span aria-hidden={!hasPrice} className="text-[10px] font-semibold opacity-90 truncate max-w-full">
+            <span aria-hidden={!hasPrice} className="text-[11px] font-semibold text-slate-800 truncate max-w-full">
               {hasPrice ? `from ${String(config.price).replace(/^from\s+/i, '')}` : ' '}
             </span>
           </span>

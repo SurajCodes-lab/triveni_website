@@ -319,7 +319,7 @@ export default function VehicleLocalityClient({ data }) {
         </p>
 
         {/* Desktop: semantic table with thumbnails */}
-        <div className="mt-7 hidden sm:overflow-x-auto rounded-2xl border border-slate-200 shadow-sm md:block">
+        <div className="mt-7 hidden overflow-x-auto rounded-2xl border border-slate-200 shadow-sm md:block">
           <table className="w-full sm:min-w-[640px] border-collapse bg-white text-left text-sm rt-stack">
             <caption className="sr-only">
               {v.type} per-kilometre and day-package fares in {place.displayName}

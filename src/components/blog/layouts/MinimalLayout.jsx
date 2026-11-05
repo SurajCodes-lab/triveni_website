@@ -24,13 +24,6 @@ export default function MinimalLayout({ post, relatedLinks }) {
       {/* Minimal Header */}
       <header className="border-b border-slate-100">
         <div className="max-w-6xl mx-auto px-4 py-4">
-          <nav className="flex items-center gap-2 text-sm text-slate-500">
-            <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link href="/blog" className="hover:text-slate-900 transition-colors">Blog</Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-slate-900 font-medium">{post.category}</span>
-          </nav>
         </div>
       </header>
 

@@ -49,12 +49,17 @@ function buildIntro(city, item, kind, local) {
   const localContext = kind === "usecase"
     ? (item.slug === "airport-transfer-corporate" ? local?.airportAccess?.note : local?.shiftPattern)
     : (local?.industryMix || local?.shiftPattern);
-  const planningCue = [corridor, localContext]
-    .filter(Boolean)
-    .map((sentence) => String(sentence).replace(/[.\s]+$/, ""))
-    .join(". ");
+  // Week 56 UX audit: this joined the commute corridor to the whole
+  // industryMix paragraph, so the Agra page read "Local planning begins with
+  // Sanjay Place, the commercial and office centre. Tourism and hospitality
+  // above all, leather and footwear manufacturing, foundry and engineering
+  // work..." -- an industry list grafted onto a planning cue, and clipped
+  // mid-comma in the hero card. The cue takes the corridor only; the wider
+  // context becomes its own sentence.
+  const planningCue = String(corridor || "").replace(/[.\s]+$/, "");
+  const contextSentence = String(localContext || "").trim();
 
-  return `Triveni Cabs™ runs ${item.name} corporate transport in ${city.name} — employee pick-up & drop, shift shuttles, executive travel and airport transfers, billed from ₹11/km. ${areas ? `We cover ${city.name} hubs like ${areas}. ` : ""}${planningCue ? `Local planning begins with ${planningCue}. ` : ""}A dedicated account manager coordinates GST invoicing, MIS reports, GPS-tracked vehicles, verified drivers and a 30-minute backup guarantee on 24/7 operations.`;
+  return `Triveni Cabs™ runs ${item.name} corporate transport in ${city.name} — employee pick-up & drop, shift shuttles, executive travel and airport transfers, billed from ₹11/km. ${areas ? `We cover ${city.name} hubs like ${areas}. ` : ""}${planningCue ? `Local planning begins with ${planningCue}. ` : ""}${contextSentence ? `${contextSentence.replace(/[.\s]+$/, "")}. ` : ""}A dedicated account manager coordinates GST invoicing, MIS reports, GPS-tracked vehicles, verified drivers and a 30-minute backup guarantee on 24/7 operations.`;
 }
 
 /**

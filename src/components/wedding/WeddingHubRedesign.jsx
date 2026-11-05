@@ -505,7 +505,7 @@ export default function WeddingHubRedesign({ faqs = [] }) {
                   <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
                 ))}
               </span>
-              <span className="font-semibold text-sm">4.9 / 5 from 10,000+ celebrations</span>
+              <span className="font-semibold text-sm">4.9 / 5 from 354 Google reviews</span>
             </div>
           </div>
 

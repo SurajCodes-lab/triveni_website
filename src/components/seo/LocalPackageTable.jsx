@@ -40,7 +40,7 @@ export default function LocalPackageTable({
           taxes are charged at actual. Pick-up anywhere in {city}.
         </p>
 
-        <div className="-mx-2 sm:overflow-x-auto px-2">
+        <div className="-mx-2 overflow-x-auto px-2">
           <table className="w-full sm:min-w-[480px] border-collapse text-left text-sm rt-stack">
             <caption className="sr-only">
               Local taxi hourly packages in {city}, showing the price for a sedan and an SUV

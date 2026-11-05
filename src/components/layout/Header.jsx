@@ -126,7 +126,9 @@ const Header = ({ seasonalNav = [] }) => {
       <div className="sticky top-0 z-sticky w-full">
         <header className="bg-primary shadow-lg">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          {/* Week 56 UX audit: h-20 plus the banner and the bottom bar took 182px,
+              21.6% of a 390x844 screen, before any content rendered. */}
+          <div className="flex justify-between items-center h-16 sm:h-20">
             {/* Logo */}
             <div className="flex items-center flex-shrink-0">
               <Link

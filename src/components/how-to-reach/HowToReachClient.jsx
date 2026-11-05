@@ -56,7 +56,7 @@ export default function HowToReachClient({ route, relatedRoutes }) {
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500 z-20" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pb-8 sm:pb-12">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/70">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/how-to-reach" className="hover:text-white/70 transition-colors">How to Reach</Link>
@@ -70,13 +70,13 @@ export default function HowToReachClient({ route, relatedRoutes }) {
                 <Navigation className="w-3.5 h-3.5 text-cyan-400" />
                 <span className="text-[11px] font-bold text-cyan-400 uppercase tracking-widest">Transit Guide</span>
               </div>
-              <p className="text-white/40 text-sm font-medium uppercase tracking-widest mb-2">How to Reach</p>
+              <p className="text-white/70 text-sm font-medium uppercase tracking-widest mb-2">How to Reach</p>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
                 {route.destination}{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">from {route.origin}</span>
               </h1>
               <FamilyFacts family="how-to-reach" data={route} />
-              <p className="text-white/40 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">
+              <p className="text-white/70 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">
                 {route.travelModes.length} travel modes compared. Cab from {cabMode?.costRange || 'best price'}.
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
@@ -93,25 +93,25 @@ export default function HowToReachClient({ route, relatedRoutes }) {
             <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6 lg:w-72 flex-shrink-0">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Modes</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Modes</p>
                   <p className="text-3xl font-black text-white leading-tight">{route.travelModes.length}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Best Fare</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Best Fare</p>
                   <p className="text-sm font-bold text-cyan-400">{cabMode?.costRange || 'Call'}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Destination</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Destination</p>
                   <p className="text-sm font-bold text-white/80 truncate">{route.destination}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Best Mode</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Best Mode</p>
                   <p className="text-sm font-bold text-[#FACF2D]">Cab</p>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
                 <div className="flex -space-x-1">{[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}</div>
-                <span className="text-[11px] text-white/40 font-medium">4.9 · 10,000+ trips</span>
+                <span className="text-[11px] text-white/70 font-medium">4.9 · 10,000+ trips</span>
               </div>
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function HowToReachClient({ route, relatedRoutes }) {
       {/* ━━━ MODE SELECTOR STRIP: Departure board ━━━ */}
       <section className="bg-slate-900 py-6 sm:py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold mb-4 text-center">Select Travel Mode</p>
+          <p className="text-[11px] text-white/60 uppercase tracking-widest font-bold mb-4 text-center">Select Travel Mode</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
             {route.travelModes.map((tm, i) => {
               const meta = MODE_META[tm.mode] || { icon: Car, label: tm.mode, color: 'emerald', speed: 50, comfort: 50, cost: 50 };
@@ -132,9 +132,9 @@ export default function HowToReachClient({ route, relatedRoutes }) {
               return (
                 <button key={i} onClick={() => setActiveMode(i)} className={`relative p-3 sm:p-4 rounded-xl text-left transition-all duration-300 ${isActive ? 'bg-white/10 ring-2 ring-white/20' : 'bg-white/5 hover:bg-white/8'}`}>
                   {tm.recommended && <div className={`absolute -top-1.5 right-3 ${colors.badge} px-2 py-0.5 rounded-full`}><span className="text-[8px] font-black text-white uppercase tracking-wider">Best</span></div>}
-                  <Icon className={`w-5 h-5 mb-2 ${isActive ? 'text-cyan-400' : 'text-white/40'}`} />
+                  <Icon className={`w-5 h-5 mb-2 ${isActive ? 'text-cyan-400' : 'text-white/70'}`} />
                   <p className={`font-bold text-xs sm:text-sm ${isActive ? 'text-white' : 'text-white/60'}`}>{meta.label}</p>
-                  <p className="text-[10px] text-white/30 mt-0.5">{tm.duration || tm.totalDuration || 'Varies'}</p>
+                  <p className="text-[11px] text-white/60 mt-0.5">{tm.duration || tm.totalDuration || 'Varies'}</p>
                 </button>
               );
             })}
@@ -337,7 +337,7 @@ export default function HowToReachClient({ route, relatedRoutes }) {
           <ScrollReveal>
             <p className="text-[10px] font-bold text-[#FACF2D] uppercase tracking-widest mb-1">Our Recommendation</p>
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">Why Cab is the Smartest Choice</h2>
-            {route.recommendation && <p className="text-white/40 text-sm max-w-2xl mb-8">{route.recommendation}</p>}
+            {route.recommendation && <p className="text-white/70 text-sm max-w-2xl mb-8">{route.recommendation}</p>}
           </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -351,7 +351,7 @@ export default function HowToReachClient({ route, relatedRoutes }) {
                 <div className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-5 hover:border-cyan-500/30 transition-all duration-300">
                   <b.icon className="w-5 h-5 text-cyan-400 mb-3" />
                   <h3 className="font-bold text-white text-sm mb-1">{b.title}</h3>
-                  <p className="text-white/40 text-xs leading-relaxed">{b.desc}</p>
+                  <p className="text-white/70 text-xs leading-relaxed">{b.desc}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -367,7 +367,7 @@ export default function HowToReachClient({ route, relatedRoutes }) {
               <p className="text-[10px] font-bold text-[#FACF2D] uppercase tracking-widest mb-1">Book Your Ride</p>
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
                 <h2 className="text-2xl sm:text-3xl font-black text-white">{route.origin} to {route.destination} Cab Fares</h2>
-                <p className="text-white/30 text-sm">All-inclusive · No hidden charges</p>
+                <p className="text-white/60 text-sm">All-inclusive · No hidden charges</p>
               </div>
             </ScrollReveal>
 
@@ -391,10 +391,10 @@ export default function HowToReachClient({ route, relatedRoutes }) {
                     <div className="bg-slate-800 p-5">
                       <div className="flex items-end justify-between mb-4">
                         <div>
-                          <p className="text-[10px] text-white/30 uppercase tracking-wider">Starting from</p>
+                          <p className="text-[11px] text-white/60 uppercase tracking-wider">Starting from</p>
                           <p className="text-2xl sm:text-3xl font-black text-white">{v.fare}</p>
                         </div>
-                        <span className="text-xs text-white/30 font-medium">{v.perKm}</span>
+                        <span className="text-xs text-white/60 font-medium">{v.perKm}</span>
                       </div>
                       <div className="grid grid-cols-2 gap-2 mb-4">
                         {['AC Vehicle', 'GPS Tracked', 'Fuel Included', 'Verified Driver'].map((f, j) => (

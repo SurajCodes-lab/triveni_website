@@ -511,7 +511,7 @@ export default function ToursWithGuideHub() {
           <InlineCTA
             theme="guide"
             headline="Book a guide-included tour today"
-            sub="Vehicle + licensed guide bundle · Multilingual guides · Ministry-licensed · 4.9★ by 10K+ travellers · No surprise fees"
+            sub="Vehicle + licensed guide bundle · Multilingual guides · Ministry-licensed · 4.9★ from 354 Google reviews · No surprise fees"
             context="tours-with-guide-hub-final"
             waMessage="Hi Triveni Cabs™, I want help picking a Tour With Guide."
             variant="banner"

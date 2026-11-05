@@ -189,7 +189,7 @@ export default function OutstationCabsPage() {
                   <div key={i} className="bg-white/[0.04] rounded-xl p-3 border border-white/[0.06] hover:border-yellow-500/20 transition-all text-center">
                     <s.i className="w-4 h-4 text-yellow-400/70 mx-auto mb-1" />
                     <div className="font-bold text-sm">{s.v}</div>
-                    <div className="text-[10px] text-white/30 uppercase tracking-wider">{s.l}</div>
+                    <div className="text-[11px] text-white/60 uppercase tracking-wider">{s.l}</div>
                   </div>
                 ))}
               </div>
@@ -222,11 +222,11 @@ export default function OutstationCabsPage() {
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="font-bold text-lg">{v.name}</div>
-                          <div className="text-white/40 text-sm">{v.models}</div>
+                          <div className="text-white/70 text-sm">{v.models}</div>
                         </div>
                         <div className="text-right">
-                          <div className="text-3xl font-black">{v.rate}<span className="text-sm font-normal text-white/40">/km</span></div>
-                          <div className="text-white/30 text-xs">{v.cap}</div>
+                          <div className="text-3xl font-black">{v.rate}<span className="text-sm font-normal text-white/70">/km</span></div>
+                          <div className="text-white/60 text-xs">{v.cap}</div>
                         </div>
                       </div>
                     </div>
@@ -234,8 +234,8 @@ export default function OutstationCabsPage() {
                 </div>
 
                 <div className="mt-5 pt-5 border-t border-white/[0.06] space-y-2">
-                  <p className="text-white/30 text-xs flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-green-400/70" /> Min 250 km/day (round) | 300 km (one-way)</p>
-                  <p className="text-white/30 text-xs flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-green-400/70" /> Toll, parking, state tax extra at actual</p>
+                  <p className="text-white/60 text-xs flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-green-400/70" /> Min 250 km/day (round) | 300 km (one-way)</p>
+                  <p className="text-white/60 text-xs flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-green-400/70" /> Toll, parking, state tax extra at actual</p>
                 </div>
 
                 <Link href="/pricing" className="mt-5 w-full inline-flex items-center justify-center gap-2 bg-white/[0.06] text-white/70 py-3 rounded-xl text-sm font-semibold hover:bg-white/[0.1] hover:text-white transition-all border border-white/[0.06]">
@@ -403,7 +403,7 @@ export default function OutstationCabsPage() {
             {/* Visible comparison table for featured-snippet capture */}
             <div className="mt-12 bg-white/[0.03] backdrop-blur-xl rounded-3xl border border-white/[0.06] overflow-hidden">
               <h3 className="text-lg font-bold px-6 pt-6 pb-2">One-Way vs Round-Trip Outstation Cab — Quick Comparison</h3>
-              <div className="sm:overflow-x-auto">
+              <div className="overflow-x-auto">
                 <table className="w-full text-sm sm:min-w-[640px] rt-stack">
                   <thead>
                     <tr className="bg-yellow-500/[0.08] text-white/50 text-xs uppercase tracking-wider">
@@ -519,7 +519,7 @@ export default function OutstationCabsPage() {
                 {getGeneralContent().map((item, index) => (
                   <Link key={index} href={item.url} className="group block bg-white/[0.04] rounded-xl p-5 border border-white/[0.06] hover:border-yellow-500/25 hover:bg-white/[0.06] transition-all">
                     <h3 className="font-semibold text-white/80 group-hover:text-yellow-400 transition-colors">{item.title}</h3>
-                    <p className="text-white/30 text-sm mt-1">{item.description}</p>
+                    <p className="text-white/60 text-sm mt-1">{item.description}</p>
                   </Link>
                 ))}
               </div>
@@ -530,7 +530,7 @@ export default function OutstationCabsPage() {
                 {getWeddingPages().map((item, index) => (
                   <Link key={index} href={item.url} className="group block bg-white/[0.04] rounded-xl p-5 border border-white/[0.06] hover:border-yellow-500/25 hover:bg-white/[0.06] transition-all">
                     <h3 className="font-semibold text-white/80 group-hover:text-yellow-400 transition-colors">{item.title}</h3>
-                    <p className="text-white/30 text-sm mt-1">{item.description}</p>
+                    <p className="text-white/60 text-sm mt-1">{item.description}</p>
                   </Link>
                 ))}
               </div>
@@ -556,7 +556,7 @@ export default function OutstationCabsPage() {
                 ].map((s, i) => (
                   <Link key={i} href={s.h} className="block bg-white/[0.03] rounded-xl p-4 border border-white/[0.05] hover:border-yellow-500/20 hover:bg-white/[0.05] transition-all group">
                     <span className="font-semibold text-sm text-white/80 group-hover:text-yellow-400 transition-colors">{s.l}</span>
-                    <span className="block text-xs text-white/30 mt-1">{s.d}</span>
+                    <span className="block text-xs text-white/60 mt-1">{s.d}</span>
                   </Link>
                 ))}
               </div>
@@ -564,7 +564,7 @@ export default function OutstationCabsPage() {
 
             {/* Popular Routes */}
             <div>
-              <h2 className="text-sm font-bold text-white/30 mb-5 tracking-widest uppercase">Popular Routes</h2>
+              <h2 className="text-sm font-bold text-white/60 mb-5 tracking-widest uppercase">Popular Routes</h2>
               <div className="flex flex-wrap gap-2">
                 {[
                   { l: "Delhi to Agra Cab", h: "/delhi-to-agra" },
@@ -578,14 +578,14 @@ export default function OutstationCabsPage() {
                   { l: "Agra to Jaipur Cab", h: "/one-way-cab/agra-to-jaipur" },
                   { l: "Delhi to Nainital Cab", h: "/delhi-to-nainital" },
                 ].map((r, i) => (
-                  <Link key={i} href={r.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/40 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{r.l}</Link>
+                  <Link key={i} href={r.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/70 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{r.l}</Link>
                 ))}
               </div>
             </div>
 
             {/* Popular Cities */}
             <div>
-              <h2 className="text-sm font-bold text-white/30 mb-5 tracking-widest uppercase">Popular Cities</h2>
+              <h2 className="text-sm font-bold text-white/60 mb-5 tracking-widest uppercase">Popular Cities</h2>
               <div className="flex flex-wrap gap-2">
                 {[
                   { l: "Delhi Cab Service", h: "/delhi" },
@@ -599,14 +599,14 @@ export default function OutstationCabsPage() {
                   { l: "Amritsar Cab Service", h: "/amritsar" },
                   { l: "Udaipur Cab Service", h: "/udaipur" },
                 ].map((c, i) => (
-                  <Link key={i} href={c.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/40 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{c.l}</Link>
+                  <Link key={i} href={c.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/70 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{c.l}</Link>
                 ))}
               </div>
             </div>
 
             {/* Popular Tours & Sightseeing */}
             <div>
-              <h2 className="text-sm font-bold text-white/30 mb-5 tracking-widest uppercase">Popular Tours</h2>
+              <h2 className="text-sm font-bold text-white/60 mb-5 tracking-widest uppercase">Popular Tours</h2>
               <div className="flex flex-wrap gap-2">
                 {[
                   { l: "Golden Triangle Tour 3 Days", h: "/sightseeing/golden-triangle-tour-3-days" },
@@ -618,14 +618,14 @@ export default function OutstationCabsPage() {
                   { l: "Mathura Vrindavan Tour", h: "/sightseeing/mathura-vrindavan-tour-from-delhi" },
                   { l: "Delhi Sightseeing Tour", h: "/sightseeing/delhi-sightseeing-tour" },
                 ].map((t, i) => (
-                  <Link key={i} href={t.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/40 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{t.l}</Link>
+                  <Link key={i} href={t.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/70 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{t.l}</Link>
                 ))}
               </div>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h2 className="text-sm font-bold text-white/30 mb-5 tracking-widest uppercase">Quick Links</h2>
+              <h2 className="text-sm font-bold text-white/60 mb-5 tracking-widest uppercase">Quick Links</h2>
               <div className="flex flex-wrap gap-2">
                 {[
                   { l: "Pricing & Fare Chart", h: "/pricing" },
@@ -635,7 +635,7 @@ export default function OutstationCabsPage() {
                   { l: "Corporate Transportation", h: "/corporate-transportation-service" },
                   { l: "Contact Us", h: "/contact" },
                 ].map((q, i) => (
-                  <Link key={i} href={q.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/40 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{q.l}</Link>
+                  <Link key={i} href={q.h} className="bg-white/[0.03] hover:bg-yellow-500/10 border border-white/[0.05] hover:border-yellow-500/20 text-white/70 hover:text-yellow-400 px-4 py-2 rounded-full text-xs font-medium transition-all">{q.l}</Link>
                 ))}
               </div>
             </div>

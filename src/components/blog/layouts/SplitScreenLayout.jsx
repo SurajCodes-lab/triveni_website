@@ -40,13 +40,6 @@ export default function SplitScreenLayout({ post, relatedLinks }) {
             {/* Overlay Content */}
             <div className="absolute inset-0 flex flex-col justify-between p-12">
               {/* Top - Breadcrumb */}
-              <nav className="flex items-center gap-2 text-sm text-white/80">
-                <Link href="/" className="hover:text-[#FACF2D] transition-colors">Home</Link>
-                <ChevronRight className="w-4 h-4" />
-                <Link href="/blog" className="hover:text-[#FACF2D] transition-colors">Blog</Link>
-                <ChevronRight className="w-4 h-4" />
-                <span className="text-[#FACF2D]">{post.category}</span>
-              </nav>
 
               {/* Center - Title */}
               <div className="flex-1 flex items-center">
@@ -204,11 +197,6 @@ export default function SplitScreenLayout({ post, relatedLinks }) {
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
 
           <div className="absolute bottom-0 left-0 right-0 p-6">
-            <nav className="flex items-center gap-2 text-sm text-white/70 mb-4">
-              <Link href="/">Home</Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href="/blog">Blog</Link>
-            </nav>
             <span className="inline-block px-4 py-1.5 bg-[#FACF2D] text-black text-xs font-bold uppercase tracking-wider rounded-full mb-4">
               {post.category}
             </span>

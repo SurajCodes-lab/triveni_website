@@ -37,13 +37,6 @@ export default function TimelineLayout({ post, relatedLinks }) {
 
         <div className="relative max-w-6xl mx-auto px-4 py-10 sm:py-16">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-slate-400 mb-8">
-            <Link href="/" className="hover:text-[#FACF2D] transition-colors">Home</Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link href="/blog" className="hover:text-[#FACF2D] transition-colors">Blog</Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-[#FACF2D]">{post.category}</span>
-          </nav>
 
           {/* Title Section */}
           <div className="grid lg:grid-cols-2 gap-12 items-center">

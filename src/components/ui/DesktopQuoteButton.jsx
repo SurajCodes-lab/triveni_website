@@ -21,7 +21,7 @@ export default function DesktopQuoteButton() {
       type="button"
       onClick={() => openQuote()}
       aria-label="Get an instant fare quote"
-      className="hidden md:flex fixed bottom-24 right-6 z-50 items-center gap-2 rounded-full bg-[#FACF2D] text-slate-900 font-bold text-sm px-5 py-3 shadow-lg shadow-amber-500/30 hover:bg-amber-300 hover:scale-105 active:scale-95 transition-all duration-200 animate-fade-in-up"
+      className="hidden md:flex fixed bottom-8 right-6 z-40 items-center gap-2 rounded-full bg-[#FACF2D] text-slate-900 font-bold text-sm px-5 py-3 shadow-lg shadow-amber-500/30 hover:bg-amber-300 hover:scale-105 active:scale-95 transition-all duration-200 animate-fade-in-up"
     >
       <Calculator className="w-4 h-4" />
       Get Fare Quote

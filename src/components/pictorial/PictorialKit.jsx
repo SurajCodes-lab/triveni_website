@@ -214,7 +214,7 @@ export function FareTable({ fleet = [], accent, title, sub, eyebrow = 'Transpare
     <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
       <SectionHead eyebrow={eyebrow} title={title} sub={sub} accent={accent} />
 
-      <div className="mt-7 hidden sm:overflow-x-auto rounded-2xl border border-slate-200 shadow-sm md:block">
+      <div className="mt-7 hidden overflow-x-auto rounded-2xl border border-slate-200 shadow-sm md:block">
         <table className="w-full sm:min-w-[640px] border-collapse bg-white text-left text-sm rt-stack">
           <caption className="sr-only">{title}</caption>
           <thead>
@@ -496,7 +496,7 @@ export function TripFareTable({ fleet = [], distance, accent, origin, destinatio
           sub={`Worked on the ${km} km drive at each seater's outstation rate${km < 300 ? ', billed on the 300 km per day minimum' : ''}; the two-day round trip is worked on ${roundKm.toLocaleString('en-IN')} km. Fuel and the driver are included. Tolls, parking and state permits are added at actuals and itemised on the invoice.`}
           accent={accent}
         />
-        <div className="mt-7 hidden sm:overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
+        <div className="mt-7 hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
           <table className="w-full sm:min-w-[640px] border-collapse text-left text-sm rt-stack">
             <caption className="sr-only">{title}</caption>
             <thead>

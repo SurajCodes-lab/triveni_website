@@ -49,7 +49,7 @@ const comparisonData = {
     { feature: 'Vehicle Quality', triveni: 'Inspected fleet', competitor: 'Varies by vendor', winner: 'triveni', note: 'Consistency' },
     { feature: 'Hill Station Expertise', triveni: 'Mountain-trained drivers', competitor: 'Random assignment', winner: 'triveni', note: 'Driving skill' },
     { feature: 'Issue Resolution', triveni: 'Direct, one call', competitor: 'Through CabBazar + vendor', winner: 'triveni', note: 'Speed of resolution' },
-    { feature: 'Google Rating', triveni: '4.9★ (10,000+)', competitor: '3.9★', winner: 'triveni', note: 'Customer feedback' },
+    { feature: 'Google Rating', triveni: '4.9★ (354 reviews)', competitor: '3.9★', winner: 'triveni', note: 'Customer feedback' },
     { feature: 'Booking Confirmation', triveni: 'Instant', competitor: 'After vendor accepts', winner: 'triveni', note: 'Speed' },
     { feature: 'Same-Day Changes', triveni: 'One phone call', competitor: 'Complex process', winner: 'triveni', note: 'Flexibility' },
     { feature: 'Night Travel Safety', triveni: 'Verified night drivers', competitor: 'Vendor-dependent', winner: 'triveni', note: 'Late night trips' },

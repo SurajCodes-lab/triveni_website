@@ -69,7 +69,7 @@ export default function TourFareTable({ tour, tone = 'dark', className = '' }) {
 
       {/* The table scrolls inside its own container so a narrow screen never
           forces the whole page to scroll sideways. */}
-      <div className="-mx-2 sm:overflow-x-auto px-2">
+      <div className="-mx-2 overflow-x-auto px-2">
         <table className="w-full sm:min-w-[560px] border-collapse text-left text-sm rt-stack">
           <caption className="sr-only">
             {tour.name} fares by vehicle type, including seating capacity, luggage

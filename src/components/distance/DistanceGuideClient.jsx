@@ -157,7 +157,9 @@ export default function DistanceGuideClient({ route, relatedRoutes, corridorLink
                 <span className="sr-only"> </span>{' '}
                 <span className={FOIL}>{route.destination}</span>{' '}
                 <span className="mt-3 block font-sans text-base font-bold text-white/75 sm:text-xl lg:text-2xl">
-                  Road Distance: {route.distance.km} km · {route.duration} · Cab from {route.cabFares.sedan}
+                  <span className="whitespace-nowrap">Road Distance: {route.distance.km} km</span>{' · '}
+                  <span className="whitespace-nowrap">{route.duration}</span>{' · '}
+                  <span className="whitespace-nowrap">Cab from {route.cabFares.sedan}</span>
                 </span>
               </h1>
 

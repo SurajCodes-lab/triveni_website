@@ -45,7 +45,7 @@ export default function CompetitorCompareClient({ competitor, comparisonData }) 
               Triveni Cabs™{' '}{' '}<br />{' '}
               <span className="text-indigo-400">vs</span> <span className="text-white/70">{competitor}</span>
             </h1>
-            <p className="speakable-lead text-white/40 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{intro}</p>
+            <p className="speakable-lead text-white/70 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{intro}</p>
 
             <div className="flex flex-wrap gap-3 mt-6">
               <Link onClick={() => trackPhoneCall('competitor_hero')} href="tel:+917668570551" className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-6 py-3.5 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">
@@ -80,7 +80,7 @@ export default function CompetitorCompareClient({ competitor, comparisonData }) 
               <div key={i} className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-4 text-center">
                 <s.icon className="w-5 h-5 text-indigo-400 mx-auto mb-2" />
                 <p className="text-lg font-black text-white">{s.value}</p>
-                <p className="text-[10px] text-white/30 uppercase tracking-wider">{s.label}</p>
+                <p className="text-[11px] text-white/60 uppercase tracking-wider">{s.label}</p>
               </div>
             ))}
           </div>
@@ -231,7 +231,7 @@ export default function CompetitorCompareClient({ competitor, comparisonData }) 
         <Image src={getCityImage('delhi')} alt="delhi city" fill className="object-cover" sizes="100vw" quality={80} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-          <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1">Trusted Across India</p>
+          <p className="text-[10px] font-bold text-white/70 uppercase tracking-widest mb-1">Trusted Across India</p>
           <h2 className="text-2xl sm:text-3xl font-black text-white">Delhi</h2>
         </div>
       </section>

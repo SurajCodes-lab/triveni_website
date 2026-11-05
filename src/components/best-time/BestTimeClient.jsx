@@ -49,7 +49,7 @@ export default function BestTimeClient({ data, relatedDestinations }) {
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 z-20" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pb-8 sm:pb-12">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/70">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/best-time-to-visit" className="hover:text-white/70 transition-colors">Best Time to Visit</Link>
@@ -63,12 +63,12 @@ export default function BestTimeClient({ data, relatedDestinations }) {
                 <Calendar className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-widest">Travel Calendar 2026</span>
               </div>
-              <p className="text-white/40 text-sm font-medium uppercase tracking-widest mb-2">Best Time to Visit</p>
+              <p className="text-white/70 text-sm font-medium uppercase tracking-widest mb-2">Best Time to Visit</p>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
                 {data.destination}
               </h1>
               <FamilyFacts family="best-time" data={data} />
-              <p className="text-white/40 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{data.overview}</p>
+              <p className="text-white/70 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{data.overview}</p>
 
               <div className="flex flex-wrap gap-3 mt-6">
                 <a onClick={() => trackPhoneCall('best_time_hero')} href="tel:+917668570551" className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-6 py-3 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">
@@ -93,25 +93,25 @@ export default function BestTimeClient({ data, relatedDestinations }) {
             <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Peak Season</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Peak Season</p>
                   <p className="text-sm font-bold text-emerald-400">{data.peakSeason}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Seasons</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Seasons</p>
                   <p className="text-3xl font-black text-white leading-tight">{data.seasons.length}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Off Season</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Off Season</p>
                   <p className="text-sm font-bold text-white/80">{data.offSeason}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Cab From</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Cab From</p>
                   <p className="text-sm font-bold text-[#FACF2D]">Rs 11/km</p>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
                 <div className="flex -space-x-1">{[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}</div>
-                <span className="text-[11px] text-white/40 font-medium">4.9 · 10,000+ trips</span>
+                <span className="text-[11px] text-white/70 font-medium">4.9 · 10,000+ trips</span>
               </div>
             </div>
             <QuickEnquiryForm toCity={data.destination} pageType="best-time" />
@@ -275,7 +275,7 @@ export default function BestTimeClient({ data, relatedDestinations }) {
                   {['Best weather for sightseeing', 'All attractions fully open', 'Festival season experiences'].map((item, i) => (
                     <div key={i} className="flex items-center gap-2.5 text-white/70 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /> {item}</div>
                   ))}
-                  <div className="flex items-center gap-2.5 text-white/40 text-sm"><Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0" /> Higher hotel and cab demand</div>
+                  <div className="flex items-center gap-2.5 text-white/70 text-sm"><Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0" /> Higher hotel and cab demand</div>
                 </div>
               </div>
             </ScrollReveal>
@@ -291,7 +291,7 @@ export default function BestTimeClient({ data, relatedDestinations }) {
                   {['30-50% lower prices', 'Fewer crowds at attractions', 'Easier hotel availability'].map((item, i) => (
                     <div key={i} className="flex items-center gap-2.5 text-white/70 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /> {item}</div>
                   ))}
-                  <div className="flex items-center gap-2.5 text-white/40 text-sm"><Sparkles className="w-4 h-4 text-red-400 flex-shrink-0" /> Some activities may be limited</div>
+                  <div className="flex items-center gap-2.5 text-white/70 text-sm"><Sparkles className="w-4 h-4 text-red-400 flex-shrink-0" /> Some activities may be limited</div>
                 </div>
               </div>
             </ScrollReveal>
@@ -354,7 +354,7 @@ export default function BestTimeClient({ data, relatedDestinations }) {
         <Image src={getCityImage(data.destination)} alt={`${data.destination} city`} fill className="object-cover" sizes="100vw" quality={80} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-          <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1">Your Destination</p>
+          <p className="text-[10px] font-bold text-white/70 uppercase tracking-widest mb-1">Your Destination</p>
           <h2 className="text-2xl sm:text-3xl font-black text-white">{data.destination}</h2>
         </div>
       </section>

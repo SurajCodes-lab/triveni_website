@@ -282,7 +282,7 @@ export default function BlogClient({ posts }) {
         <div className="relative mx-auto w-full max-w-5xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FACF2D]/30 bg-[#FACF2D]/10 px-4 py-2 text-sm font-semibold text-[#FACF2D]">
             <Star className="h-4 w-4" />
-            4.9★ on Google | 10,000+ Happy Customers
+            4.9★ on Google from 354 reviews
           </span>
           <h2 className="font-display-serif mt-6 text-3xl font-bold text-white sm:text-4xl">
             Turn These Stories Into

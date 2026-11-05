@@ -433,7 +433,7 @@ export function FareBox({ fare, rows, theme }) {
             )}
           </div>
         </div>
-        <div className="sm:overflow-x-auto lg:col-span-3">
+        <div className="overflow-x-auto lg:col-span-3">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm rt-stack">
             <caption className="sr-only">{fare.caption || `${fare.title} — fare by vehicle`}</caption>
             <thead>

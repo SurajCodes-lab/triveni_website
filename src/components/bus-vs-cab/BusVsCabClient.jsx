@@ -65,7 +65,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pb-8 sm:pb-12">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/70">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/bus-vs-cab" className="hover:text-white/70 transition-colors">Bus vs Cab</Link>
@@ -96,10 +96,10 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
               </div>
 
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-[0.95] tracking-tight mb-3">
-                {route.origin} <span className="text-white/30">to</span>{' '}{' '}<br />{' '}
+                {route.origin} <span className="text-white/60">to</span>{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-400">{route.destination}</span>
               </h1>
-              <p className="text-white/40 text-sm sm:text-base max-w-lg">{route.distanceKm} km -- Save {route.comparison.timeSaved} by cab</p>
+              <p className="text-white/70 text-sm sm:text-base max-w-lg">{route.distanceKm} km -- Save {route.comparison.timeSaved} by cab</p>
 
               <div className="flex flex-wrap gap-3 mt-6">
                 <a onClick={() => trackPhoneCall('bus_vs_cab_hero')} href="tel:+917668570551" className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-6 py-3 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">
@@ -132,7 +132,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
                   { label: 'Family', winner: route.comparison.costFamily.winner },
                 ].map((v, i) => (
                   <div key={i} className="text-center bg-white/5 rounded-lg p-2">
-                    <p className="text-[9px] text-white/30 uppercase tracking-widest mb-1">{v.label}</p>
+                    <p className="text-[9px] text-white/60 uppercase tracking-widest mb-1">{v.label}</p>
                     <div className="flex items-center justify-center gap-1">
                       {v.winner === 'Cab' ? <Car className="w-3 h-3 text-indigo-400" /> : <Bus className="w-3 h-3 text-blue-400" />}
                       <span className={`text-xs font-black ${v.winner === 'Cab' ? 'text-indigo-300' : 'text-blue-300'}`}>{v.winner}</span>
@@ -144,7 +144,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
                 <div className="flex -space-x-1 mb-1">
                   {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
                 </div>
-                <span className="text-[11px] text-white/40">4.9 · 10,000+ cab rides on this route</span>
+                <span className="text-[11px] text-white/70">4.9 · 10,000+ cab rides on this route</span>
               </div>
             </div>
           </div>
@@ -213,12 +213,12 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
       {/* ━━━ SCORE BARS: Visual metric comparison ━━━ */}
       <section className="bg-slate-900 py-8 sm:py-10 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold mb-6 text-center">Head-to-Head Score</p>
+          <p className="text-[11px] text-white/60 uppercase tracking-widest font-bold mb-6 text-center">Head-to-Head Score</p>
           <div className="space-y-4">
             {metrics.map((m, i) => (
               <div key={i} className="flex items-center gap-3 sm:gap-4">
                 <div className="w-20 sm:w-24 text-right">
-                  <span className={`text-xs font-bold ${m.busWin ? 'text-blue-400' : 'text-white/30'}`}>Bus</span>
+                  <span className={`text-xs font-bold ${m.busWin ? 'text-blue-400' : 'text-white/60'}`}>Bus</span>
                 </div>
                 <ScoreBar value={m.bus} color="bg-blue-500" />
                 <div className="w-20 sm:w-24 text-center flex-shrink-0">
@@ -226,14 +226,14 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
                 </div>
                 <ScoreBar value={m.cab} color="bg-indigo-500" />
                 <div className="w-20 sm:w-24">
-                  <span className={`text-xs font-bold ${!m.busWin ? 'text-indigo-400' : 'text-white/30'}`}>Cab</span>
+                  <span className={`text-xs font-bold ${!m.busWin ? 'text-indigo-400' : 'text-white/60'}`}>Cab</span>
                 </div>
               </div>
             ))}
           </div>
           <div className="flex items-center justify-center gap-6 mt-6">
-            <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-blue-500" /><span className="text-[10px] text-white/40">Bus</span></div>
-            <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-indigo-500" /><span className="text-[10px] text-white/40">Cab (Triveni)</span></div>
+            <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-blue-500" /><span className="text-[10px] text-white/70">Bus</span></div>
+            <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-indigo-500" /><span className="text-[10px] text-white/70">Cab (Triveni)</span></div>
           </div>
         </div>
       </section>
@@ -243,7 +243,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
         <Image src={getCityImage(route.destination)} alt={`${route.destination} city`} fill className="object-cover" sizes="100vw" quality={80} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-          <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1">Your Destination</p>
+          <p className="text-[10px] font-bold text-white/70 uppercase tracking-widest mb-1">Your Destination</p>
           <h2 className="text-2xl sm:text-3xl font-black text-white">{route.destination}</h2>
         </div>
       </section>
@@ -381,15 +381,15 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div className="bg-white/5 rounded-xl p-5 text-center border border-blue-500/20">
                   <Bus className="w-7 h-7 text-blue-400 mx-auto mb-2" />
-                  <p className="text-white/40 text-xs uppercase tracking-wider mb-1">Bus (per person)</p>
+                  <p className="text-white/70 text-xs uppercase tracking-wider mb-1">Bus (per person)</p>
                   <p className="text-3xl font-black text-blue-400">{'\u20B9'}{busPerPerson}</p>
-                  <p className="text-white/30 text-xs mt-1">x {selectedPassengers} = {'\u20B9'}{(busPerPerson * selectedPassengers).toLocaleString('en-IN')}</p>
+                  <p className="text-white/60 text-xs mt-1">x {selectedPassengers} = {'\u20B9'}{(busPerPerson * selectedPassengers).toLocaleString('en-IN')}</p>
                 </div>
                 <div className="bg-white/5 rounded-xl p-5 text-center border border-indigo-500/20">
                   <Car className="w-7 h-7 text-indigo-400 mx-auto mb-2" />
-                  <p className="text-white/40 text-xs uppercase tracking-wider mb-1">Cab (per person)</p>
+                  <p className="text-white/70 text-xs uppercase tracking-wider mb-1">Cab (per person)</p>
                   <p className="text-3xl font-black text-indigo-400">{'\u20B9'}{cabPerPerson.toLocaleString('en-IN')}</p>
-                  <p className="text-white/30 text-xs mt-1">Total: {route.cabOptions.sedan.fare} shared by {selectedPassengers}</p>
+                  <p className="text-white/60 text-xs mt-1">Total: {route.cabOptions.sedan.fare} shared by {selectedPassengers}</p>
                 </div>
               </div>
 
@@ -410,7 +410,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
                   const win = pp <= busPerPerson;
                   return (
                     <div key={n} className={`bg-white/5 rounded-lg p-3 text-center border transition-all ${selectedPassengers === n ? 'border-[#FACF2D]/50' : 'border-white/5'}`}>
-                      <p className="text-white/30 text-[10px] mb-1">{n} pax</p>
+                      <p className="text-white/60 text-[10px] mb-1">{n} pax</p>
                       <p className={`text-sm font-black ${win ? 'text-emerald-400' : 'text-white/50'}`}>{'\u20B9'}{pp.toLocaleString('en-IN')}</p>
                       {win && <p className="text-[9px] text-emerald-400 font-bold mt-0.5">Cab wins</p>}
                     </div>

@@ -35,7 +35,6 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
   const whatsappMsg = `Hi, I want to book a local taxi in ${city.city}. Please share details.`;
   const whatsappUrl = `https://wa.me/917668570551?text=${encodeURIComponent(whatsappMsg)}`;
 
-  const handleCall = (loc) => { trackPhoneCall(loc, '7668570551'); window.location.href = 'tel:+917668570551'; };
   const handleWhatsApp = (loc) => { trackWhatsAppClick(loc, whatsappMsg, `local-taxi-${city.slug}`); window.open(whatsappUrl, '_blank'); };
 
   return (
@@ -53,7 +52,7 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#FACF2D] via-amber-400 to-orange-400 z-20" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pb-8 sm:pb-12">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
+          <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/70">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <Link href="/local-taxi" className="hover:text-white/70 transition-colors">Local Taxi</Link>
@@ -70,19 +69,23 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
               {/* Week 56: the service name is part of the heading. The eyebrow sat
                   outside the h1, so the page's only primary heading read "Agra". */}
               <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-black text-white leading-[0.9] tracking-tight">
-                <span className="block text-white/40 text-sm font-medium uppercase tracking-widest leading-normal mb-2">Local Taxi in</span>{' '}
+                <span className="block text-white/70 text-sm font-medium uppercase tracking-widest leading-normal mb-2">Local Taxi in</span>{' '}
                 {city.city}
               </h1>
               <FamilyFacts family="local-taxi" data={city} />
-              <p className="text-white/40 mt-4 text-sm sm:text-base max-w-lg">{city.tagline}</p>
+              <p className="text-white/70 mt-4 text-sm sm:text-base max-w-lg">{city.tagline}</p>
 
               <div className="flex flex-wrap gap-3 mt-6">
-                <button onClick={() => handleCall('hero')} className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-6 py-3 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">
+                {/* Week 56 UX audit: these were <button> elements driving
+                    window.location and window.open. A phone got no long-press
+                    menu, nothing before hydration, and Safari can swallow the
+                    popup. Real anchors, tracking kept on the click. */}
+                <a href="tel:+917668570551" onClick={() => trackPhoneCall('hero', '7668570551')} className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-6 py-3 rounded-full font-bold text-sm hover:bg-amber-300 transition-all active:scale-[0.97] shadow-lg shadow-amber-500/20">
                   <Phone className="w-4 h-4" /> Call 7668570551
-                </button>
-                <button onClick={() => handleWhatsApp('hero')} className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-6 py-3 rounded-full font-bold text-sm border border-white/15 hover:bg-white/15 transition-all">
+                </a>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick('hero', whatsappMsg, `local-taxi-${city.slug}`)} className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-6 py-3 rounded-full font-bold text-sm border border-white/15 hover:bg-white/15 transition-all">
                   {WA} WhatsApp Enquiry
-                </button>
+                </a>
               </div>
 
               {/* Trust row */}
@@ -99,25 +102,25 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
             <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Starting</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Starting</p>
                   <p className="text-2xl font-black text-[#FACF2D] leading-tight">₹{lowestSedan.toLocaleString('en-IN')}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Vehicles</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Vehicles</p>
                   <p className="text-sm font-bold text-white/80">Sedan + SUV</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Available</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Available</p>
                   <p className="text-sm font-bold text-white/80">24/7</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Packages</p>
+                  <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Packages</p>
                   <p className="text-sm font-bold text-white/80">{city.packages.length} options</p>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
                 <div className="flex -space-x-1">{[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}</div>
-                <span className="text-[11px] text-white/40">4.9 · 10,000+ rides</span>
+                <span className="text-[11px] text-white/70">4.9 · 10,000+ rides</span>
               </div>
             </div>
             <QuickEnquiryForm fromCity={city.city} pageType="local-taxi" />
@@ -135,16 +138,16 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
             </div>
             <div>
               <p className="text-white font-bold text-sm">Instant Booking Available</p>
-              <p className="text-white/40 text-xs">No advance payment. Pay after your trip.</p>
+              <p className="text-white/70 text-xs">No advance payment. Pay after your trip.</p>
             </div>
           </div>
           <div className="flex gap-3">
-            <button onClick={() => handleCall('strip')} className="inline-flex items-center gap-2 bg-white/10 text-white px-5 py-2.5 rounded-full font-bold text-sm border border-white/10 hover:bg-white/15 transition-all">
+            <a href="tel:+917668570551" onClick={() => trackPhoneCall('strip', '7668570551')} className="inline-flex items-center gap-2 bg-white/10 text-white px-5 py-2.5 rounded-full font-bold text-sm border border-white/10 hover:bg-white/15 transition-all">
               <Phone className="w-3.5 h-3.5" /> Call Now
-            </button>
-            <button onClick={() => handleWhatsApp('strip')} className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-5 py-2.5 rounded-full font-bold text-sm hover:bg-amber-300 transition-all">
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick('strip', whatsappMsg, `local-taxi-${city.slug}`)} className="inline-flex items-center gap-2 bg-[#FACF2D] text-slate-900 px-5 py-2.5 rounded-full font-bold text-sm hover:bg-amber-300 transition-all">
               Book Instantly <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -277,7 +280,7 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
                 <div className="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-[#FACF2D]/30 transition-all h-full">
                   <f.icon className="w-5 h-5 text-[#FACF2D] mb-3" />
                   <h3 className="font-black text-white mb-1">{f.title}</h3>
-                  <p className="text-white/40 text-sm leading-relaxed">{f.desc}</p>
+                  <p className="text-white/70 text-sm leading-relaxed">{f.desc}</p>
                 </div>
               </ScrollReveal>
             ))}

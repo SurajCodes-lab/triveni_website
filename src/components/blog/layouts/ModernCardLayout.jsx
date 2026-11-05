@@ -35,13 +35,6 @@ export default function ModernCardLayout({ post, relatedLinks }) {
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <nav className="flex items-center gap-2 text-sm text-slate-500">
-              <Link href="/" className="hover:text-amber-700 transition-colors">Home</Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href="/blog" className="hover:text-amber-700 transition-colors">Blog</Link>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-amber-700 font-medium">{post.category}</span>
-            </nav>
             <div className="flex items-center gap-3">
               <button className="p-2 hover:bg-[#FACF2D]/15 rounded-full transition-colors">
                 <Heart className="w-5 h-5 text-slate-500" />

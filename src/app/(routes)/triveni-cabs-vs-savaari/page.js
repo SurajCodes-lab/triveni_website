@@ -49,7 +49,7 @@ const comparisonData = {
     { feature: 'North India Expertise', triveni: 'Specialized', competitor: 'Pan-India general', winner: 'triveni', note: 'Regional knowledge' },
     { feature: 'Instant Confirmation', triveni: 'Yes, on call', competitor: '1-4 hour wait', winner: 'triveni', note: 'Booking speed' },
     { feature: 'WhatsApp Booking', triveni: 'Full support', competitor: 'Limited', winner: 'triveni', note: 'Channel availability' },
-    { feature: 'Google Rating', triveni: '4.9★ (10,000+)', competitor: '4.2★', winner: 'triveni', note: 'Customer satisfaction' },
+    { feature: 'Google Rating', triveni: '4.9★ (354 reviews)', competitor: '4.2★', winner: 'triveni', note: 'Customer satisfaction' },
     { feature: 'Same-Day Booking', triveni: 'Available', competitor: '6-hour advance needed', winner: 'triveni', note: 'Flexibility' },
     { feature: 'Multi-Day Packages', triveni: 'Custom, all-inclusive', competitor: 'Per-day billing', winner: 'triveni', note: 'Package structure' },
     { feature: 'Cancellation', triveni: 'Free (48 hrs)', competitor: 'Partial charges', winner: 'triveni', note: 'Flexibility' },

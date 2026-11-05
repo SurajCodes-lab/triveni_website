@@ -43,13 +43,6 @@ export default function AdventureLayout({ post, relatedLinks }) {
         {/* Hero Content */}
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 pb-10 sm:pb-16">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-white/90 mb-6 backdrop-blur-sm bg-white/10 w-fit px-4 py-2 rounded-full">
-            <Link href="/" className="hover:text-[#FACF2D] transition-colors">Home</Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link href="/blog" className="hover:text-[#FACF2D] transition-colors">Blog</Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-[#FACF2D] font-semibold">{post.category || 'Adventure'}</span>
-          </nav>
 
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-[#FACF2D]/40 bg-black/40 px-4 py-2 text-sm font-bold text-[#FACF2D] backdrop-blur-sm mb-6">
