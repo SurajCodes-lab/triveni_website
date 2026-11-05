@@ -61,6 +61,7 @@ import { waHref } from '@/utilis/whatsapp';
 // it reads the 470 KiB cityRoutesData.js. getPopularRoutes() takes no arguments,
 // so its eight cards are resolved on the server and passed down as props.
 import { phoneNumber } from '@/utilis/contact';
+import { routeExists } from '@/lib/seo/route-exists';
 import TrackedLink from '@/components/ui/TrackedLink';
 import GoogleReviewsBadge from '@/components/shared/GoogleReviewsBadge';
 import { bookingCanonicalRedirects } from '@/lib/seo/booking-canonical-redirects.mjs';
@@ -251,9 +252,9 @@ function PopularRoutes({ popularRoutes = [] }) {
 // broken image rather than a build failure, which is how two pages shipped with
 // missing imagery in Week 52.
 const SERVICES = [
-  { icon: Car, title: 'Outstation cabs', desc: 'One-way and round trip, 500+ routes', href: '/one-way-cab', accent: 'amber', image: '/images/car/swift_dzire.jpg' },
+  { icon: Car, title: 'Outstation cabs', desc: 'One-way and round trip, 500+ routes', href: '/outstation-cabs', accent: 'amber', image: '/images/car/swift_dzire.jpg' },
   { icon: Plane, title: 'Airport transfers', desc: 'Flight-tracked pickup, fixed fare', href: '/airport-service', accent: 'sky', image: '/images/airport_section.jpg' },
-  { icon: Clock, title: 'Local & hourly', desc: '4hr/40km and 8hr/80km packages', href: '/4hr-40km-local-cab', accent: 'emerald', image: '/images/citypage_hero_section_image.jpg' },
+  { icon: Clock, title: 'Local & hourly', desc: '4hr/40km and 8hr/80km packages', href: '/local-taxi', accent: 'emerald', image: '/images/citypage_hero_section_image.jpg' },
   { icon: Users, title: 'Tempo traveller', desc: '12 to 26 seater, AC, with driver', href: '/tempo-traveller', accent: 'violet', image: '/images/tempo/17_seater.jpg' },
   { icon: Heart, title: 'Wedding cars', desc: 'Luxury fleet, decoration, baraat', href: '/wedding', accent: 'rose', image: '/images/wedding/luxury_car.jpg' },
   { icon: Bus, title: 'Corporate & events', desc: 'Employee transport, MICE, staff cabs', href: '/corporate-transportation-service', accent: 'slate', image: '/images/corporate/corporate-hero.jpg' },
@@ -440,6 +441,72 @@ const REASONS = [
   { icon: Headphones, title: 'A person answers the phone', desc: 'Not a chatbot queue. Call 24×7 and speak to dispatch who can actually change your booking.' },
 ];
 
+/* ─────────────────── Every way to book ───────────────────
+ *
+ * Week 56. Measured across all 4,402 built pages, counting only links that sit
+ * between </header> and </main> so the sitewide navigation is excluded, because
+ * boilerplate links are discounted and every hub scores 4,402 on a raw count.
+ *
+ * The in-content result was lopsided: tempo traveller 1,049 inbound, one-way cab
+ * 994, outstation 476, against local taxi 79, cab service 28, taxi fare 18 and
+ * the fare calculator 0. The homepage was part of the cause. It gave a whole
+ * section to the toll guides, which already rank in the top three, and linked no
+ * other service hub at all.
+ *
+ * Those starved hubs are exactly the pages targeting the commercial head terms
+ * that return no impressions. The anchor text here is deliberately the term each
+ * page is trying to rank for rather than a generic label.
+ */
+const SERVICE_HUBS = [
+  ['/cab-service', 'Cab service by city', 'Local, outstation and airport in 28 cities'],
+  ['/local-taxi', 'Local taxi by the hour', '4hr/40km and 8hr/80km packages'],
+  ['/outstation-cabs', 'Outstation cabs', 'One-way and round trip from 22 cities'],
+  ['/one-way-cab', 'One-way cab', 'Pay one direction only'],
+  ['/round-trip', 'Round trip cab', 'Same driver both ways'],
+  ['/airport-service', 'Airport taxi', 'Terminal pickup with flight tracking'],
+  ['/railway-station-taxi', 'Railway station taxi', 'Platform-exit pickup at 27 stations'],
+  ['/tempo-traveller', 'Tempo traveller on rent', '12 to 26 seater with driver'],
+  ['/force-urbania', 'Force Urbania hire', '10 to 17 seater premium van'],
+  ['/corporate-transportation-service', 'Corporate cab service', 'Employee transport with GST invoicing'],
+  ['/wedding', 'Wedding car rental', 'Luxury cars and baraat vehicles'],
+  ['/sightseeing', 'Sightseeing tours', 'Day tours with a driver'],
+  ['/chardham-yatra', 'Char Dham yatra', 'By car, SUV and bus'],
+  ['/taxi-fare', 'Taxi fare guides', 'Per-km rates by city and route'],
+];
+
+function ServiceHubs() {
+  return (
+    <section className="bg-white py-14">
+      <div className="mx-auto max-w-6xl px-4">
+        <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">
+          Every way to book a Triveni cab
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">
+          Fourteen services across North India, each with its own rates, vehicles and cities.
+        </p>
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICE_HUBS.filter(([href]) => routeExists(href)).map(([href, label, detail]) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="block h-full rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-amber-400 hover:bg-amber-50/40"
+              >
+                <span className="block font-bold text-slate-900">{label}</span>
+                <span className="mt-1 block text-sm text-slate-600">{detail}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {routeExists('/fare-calculator') && (
+          <Link href="/fare-calculator" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 hover:text-amber-900">
+            Work out a fare with the fare calculator <ArrowRight className="h-4 w-4" />
+          </Link>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function WhyUs() {
   return (
     <section className="bg-slate-50 py-14">
@@ -511,6 +578,7 @@ export default function HomeRedesign({ cities = [], popularRoutes = [], seasonal
       <Hero cities={cities} />
       <TrustStrip />
       <PopularRoutes popularRoutes={popularRoutes} />
+      <ServiceHubs />
       <BrowseByService />
       {seasonalContent}
       <Destinations />

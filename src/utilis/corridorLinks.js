@@ -132,6 +132,16 @@ const CITY_LINKS = [
   { category: 'local-taxi', side: 'to', path: (c) => `/local-taxi/${c}`, label: (n) => `Local taxi in ${n}`, sub: 'Hourly packages' },
   { category: 'airport-service', side: 'from', path: (c) => `/airport-service/${c}`, label: (n) => `${n} airport taxi`, sub: 'Terminal pickup' },
   { category: 'outstation-cabs', side: 'from', path: (c) => `/outstation-cabs/${c}`, label: (n) => `Outstation cabs from ${n}`, sub: 'Every route from this city' },
+  // Week 56 SEO audit. Measured across all 4,402 built pages, counting only
+  // links inside page content because sitewide navigation is discounted: the
+  // cab-service family had 28 inbound links and the taxi-fare family 18, and
+  // every one of those came from its own city children. Neither is in the
+  // footer either, so neither had any backstop. Both target commercial head
+  // terms that return no impressions at all. A corridor page is the right
+  // place to name them, because somebody reading about a drive to a city is a
+  // plausible reader of that city's cab rates.
+  { category: 'cab-service', side: 'to', path: (c) => `/cab-service/${c}`, label: (n) => `Cab service in ${n}`, sub: 'Local, outstation and airport' },
+  { category: 'taxi-fare', side: 'to', path: (c) => `/taxi-fare/${c}`, label: (n) => `${n} taxi fares`, sub: 'Per-km rates by vehicle' },
 ];
 
 export function getCorridorCityLinks(slug) {

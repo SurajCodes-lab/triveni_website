@@ -58,7 +58,11 @@ export default function NearMePage({
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", serviceType || "TaxiService"],
-    "@id": `${BASE_URL}/#localbusiness`,
+    // Week 56 SEO audit: this reused the sitewide business identifier with a
+    // different url and priceRange, so eight pages contradicted the canonical
+    // entity. Page-scoped now; the sitewide node in layout.js stays the one
+    // definition of the business.
+    "@id": `${url}#service`,
     name: COMPANY_INFO.name,
     image: `${BASE_URL}${ogImage}`,
     url,

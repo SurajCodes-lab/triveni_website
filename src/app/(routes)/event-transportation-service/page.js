@@ -198,7 +198,9 @@ export default function EventTransportationPage() {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://www.trivenicabs.in/#localbusiness",
+    // Week 56 SEO audit: page-scoped, so this no longer redefines the
+    // sitewide business entity under its own identifier.
+    "@id": "https://www.trivenicabs.in/#event-service",
     "name": "Triveni Cabs",
     "image": "https://www.trivenicabs.in/images/sightseeing/Delhi/Delhi_hero_section.jpg",
     "telephone": "+91-7668570551",

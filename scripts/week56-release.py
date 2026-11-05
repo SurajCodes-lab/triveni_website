@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
-parser.add_argument('phase', choices=['phase4', 'phase5', 'phase6', 'phase7', 'phase8', 'phase9', 'phase10'])
+parser.add_argument('phase', choices=['phase4', 'phase5', 'phase6', 'phase7', 'phase8', 'phase9', 'phase10', 'phase11', 'phase12'])
 parser.add_argument('--pack-only', action='store_true')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ assert audit['buildId'] == build_id, 'Audit must match this build'
 assert not audit['summary']['distanceFareMissing'], 'Distance fares must survive'
 assert not audit['summary']['unknownSelectors'], 'Resolve unknown audit selectors before release'
 assert audit['summary']['descriptionsOver165'] == 0, 'Do not ship descriptions over the display budget'
-if args.phase in ['phase6', 'phase7', 'phase8', 'phase9', 'phase10']:
+if args.phase in ['phase6', 'phase7', 'phase8', 'phase9', 'phase10', 'phase11', 'phase12']:
     technical = json.loads((root / f'docs/week56/technical-{args.phase}.json').read_text(encoding='utf-8'))
     assert technical['buildId'] == build_id
     assert not technical['summary']['issueCounts'], 'Technical crawl issues must be resolved before release'
@@ -36,7 +36,7 @@ if args.phase in ['phase6', 'phase7', 'phase8', 'phase9', 'phase10']:
     assert technical['summary']['duplicateDescriptions'] == 0
     assert technical['summary']['pagesWithoutIncomingLinks'] == 0
     assert technical['summary']['redirectLinkTargets'] == 0
-if args.phase in ['phase5', 'phase6', 'phase7', 'phase8', 'phase9', 'phase10']:
+if args.phase in ['phase5', 'phase6', 'phase7', 'phase8', 'phase9', 'phase10', 'phase11', 'phase12']:
     mobile = json.loads((root / f'docs/week56/{args.phase}-mobile-check.json').read_text(encoding='utf-8'))
     assert mobile['buildId'] == build_id
     assert all(row['status'] == 200 and not row['errors'] and row['scrollWidth'] <= row['width'] + 1 for row in mobile['rows'])
