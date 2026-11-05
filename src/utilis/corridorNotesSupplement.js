@@ -37,6 +37,8 @@
  * monsoon — the note says a calendar governs it rather than inventing dates.
  */
 
+import { getWeek56CorridorNotes } from './week56CorridorNotes';
+
 export const corridorNotesSupplement = {
   // ─── Ayodhya ───────────────────────────────────────────────────────────
   'ayodhya-to-lucknow': {
@@ -628,7 +630,11 @@ export const corridorNotesSupplement = {
 /** The supplement record for a corridor, or null. Forward slugs only. */
 export function getCorridorNotesSupplement(slug) {
   if (!slug) return null;
-  return corridorNotesSupplement[String(slug)] || null;
+  // Week 56: a second batch covering the NCR origins and the newer hill and
+  // regional journeys, which had no note of any kind and measured under 7%
+  // distinct as a result. Same shape, same consumers, resolved here so every
+  // family that already reads this getter picks them up unchanged.
+  return corridorNotesSupplement[String(slug)] || getWeek56CorridorNotes(slug);
 }
 
 export default corridorNotesSupplement;

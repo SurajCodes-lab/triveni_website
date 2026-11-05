@@ -1,0 +1,518 @@
+{
+  "source": "trivenicabs.in-Performance-on-Search-2026-10-30.xlsx",
+  "top3Rate": 5.445,
+  "nearMiss": [
+    {
+      "query": "yamuna expressway toll price",
+      "clicks": 5.0,
+      "impressions": 1646.0,
+      "ctrPercent": 0.3,
+      "position": 8.65,
+      "page": null,
+      "potentialExtraClicks": 85
+    },
+    {
+      "query": "delhi dehradun expressway toll charges",
+      "clicks": 14.0,
+      "impressions": 1494.0,
+      "ctrPercent": 0.94,
+      "position": 8.48,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 67
+    },
+    {
+      "query": "meerut toll",
+      "clicks": 2.0,
+      "impressions": 1262.0,
+      "ctrPercent": 0.16,
+      "position": 7.16,
+      "page": null,
+      "potentialExtraClicks": 67
+    },
+    {
+      "query": "agra lucknow expressway toll",
+      "clicks": 2.0,
+      "impressions": 759.0,
+      "ctrPercent": 0.26,
+      "position": 8.77,
+      "page": null,
+      "potentialExtraClicks": 39
+    },
+    {
+      "query": "delhi to dehradun toll price",
+      "clicks": 15.0,
+      "impressions": 957.0,
+      "ctrPercent": 1.57,
+      "position": 4.4,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 37
+    },
+    {
+      "query": "delhi meerut expressway toll price",
+      "clicks": 3.0,
+      "impressions": 719.0,
+      "ctrPercent": 0.42,
+      "position": 6.25,
+      "page": "/toll-cost/delhi-to-meerut",
+      "potentialExtraClicks": 36
+    },
+    {
+      "query": "delhi dehradun expressway toll",
+      "clicks": 5.0,
+      "impressions": 685.0,
+      "ctrPercent": 0.73,
+      "position": 9.92,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 32
+    },
+    {
+      "query": "delhi dehradun expressway toll price",
+      "clicks": 6.0,
+      "impressions": 599.0,
+      "ctrPercent": 1.0,
+      "position": 9.28,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 27
+    },
+    {
+      "query": "delhi to dehradun toll charges",
+      "clicks": 14.0,
+      "impressions": 703.0,
+      "ctrPercent": 1.99,
+      "position": 5.06,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 24
+    },
+    {
+      "query": "delhi to vrindavan toll charges",
+      "clicks": 4.0,
+      "impressions": 517.0,
+      "ctrPercent": 0.77,
+      "position": 5.3,
+      "page": null,
+      "potentialExtraClicks": 24
+    },
+    {
+      "query": "meerut expressway toll price",
+      "clicks": 3.0,
+      "impressions": 487.0,
+      "ctrPercent": 0.62,
+      "position": 7.32,
+      "page": null,
+      "potentialExtraClicks": 23
+    },
+    {
+      "query": "dehradun expressway toll price",
+      "clicks": 2.0,
+      "impressions": 426.0,
+      "ctrPercent": 0.47,
+      "position": 9.38,
+      "page": null,
+      "potentialExtraClicks": 21
+    },
+    {
+      "query": "agra lucknow expressway toll charges",
+      "clicks": 3.0,
+      "impressions": 399.0,
+      "ctrPercent": 0.75,
+      "position": 7.16,
+      "page": null,
+      "potentialExtraClicks": 19
+    },
+    {
+      "query": "delhi dehradun expressway route toll charges",
+      "clicks": 2.0,
+      "impressions": 345.0,
+      "ctrPercent": 0.58,
+      "position": 8.09,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 17
+    },
+    {
+      "query": "mathura toll price",
+      "clicks": 2.0,
+      "impressions": 303.0,
+      "ctrPercent": 0.66,
+      "position": 3.76,
+      "page": null,
+      "potentialExtraClicks": 14
+    },
+    {
+      "query": "delhi to meerut toll price",
+      "clicks": 4.0,
+      "impressions": 311.0,
+      "ctrPercent": 1.29,
+      "position": 4.41,
+      "page": "/toll-cost/delhi-to-meerut",
+      "potentialExtraClicks": 13
+    },
+    {
+      "query": "delhi dehradun toll price",
+      "clicks": 7.0,
+      "impressions": 286.0,
+      "ctrPercent": 2.45,
+      "position": 5.09,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 9
+    },
+    {
+      "query": "yamuna expressway toll price 2026",
+      "clicks": 4.0,
+      "impressions": 245.0,
+      "ctrPercent": 1.63,
+      "position": 7.29,
+      "page": null,
+      "potentialExtraClicks": 9
+    },
+    {
+      "query": "amritsar toll plaza price list",
+      "clicks": 3.0,
+      "impressions": 221.0,
+      "ctrPercent": 1.36,
+      "position": 5.33,
+      "page": null,
+      "potentialExtraClicks": 9
+    },
+    {
+      "query": "toll charges from delhi to dehradun",
+      "clicks": 3.0,
+      "impressions": 207.0,
+      "ctrPercent": 1.45,
+      "position": 4.2,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 8
+    },
+    {
+      "query": "toll tax price list",
+      "clicks": 3.0,
+      "impressions": 195.0,
+      "ctrPercent": 1.54,
+      "position": 5.86,
+      "page": null,
+      "potentialExtraClicks": 8
+    },
+    {
+      "query": "toll charges from delhi to jaipur via delhi-mumbai expressway",
+      "clicks": 11.0,
+      "impressions": 336.0,
+      "ctrPercent": 3.27,
+      "position": 3.68,
+      "page": "/toll-cost/jaipur-to-delhi",
+      "potentialExtraClicks": 7
+    },
+    {
+      "query": "dehradun to delhi toll price",
+      "clicks": 8.0,
+      "impressions": 282.0,
+      "ctrPercent": 2.84,
+      "position": 4.87,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 7
+    },
+    {
+      "query": "delhi to dehradun toll tax price",
+      "clicks": 2.0,
+      "impressions": 171.0,
+      "ctrPercent": 1.17,
+      "position": 4.18,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 7
+    },
+    {
+      "query": "delhi meerut toll price",
+      "clicks": 2.0,
+      "impressions": 168.0,
+      "ctrPercent": 1.19,
+      "position": 4.97,
+      "page": "/toll-cost/delhi-to-meerut",
+      "potentialExtraClicks": 7
+    },
+    {
+      "query": "delhi to dehradun toll tax",
+      "clicks": 8.0,
+      "impressions": 264.0,
+      "ctrPercent": 3.03,
+      "position": 4.12,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 6
+    },
+    {
+      "query": "delhi dehradun expressway toll plaza name list",
+      "clicks": 4.0,
+      "impressions": 177.0,
+      "ctrPercent": 2.26,
+      "position": 7.21,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 6
+    },
+    {
+      "query": "delhi to meerut toll tax price",
+      "clicks": 6.0,
+      "impressions": 209.0,
+      "ctrPercent": 2.87,
+      "position": 4.4,
+      "page": "/toll-cost/delhi-to-meerut",
+      "potentialExtraClicks": 5
+    },
+    {
+      "query": "delhi to agra toll tax yamuna expressway price",
+      "clicks": 5.0,
+      "impressions": 189.0,
+      "ctrPercent": 2.65,
+      "position": 3.96,
+      "page": "/toll-cost/delhi-to-agra",
+      "potentialExtraClicks": 5
+    },
+    {
+      "query": "toll from delhi to dehradun",
+      "clicks": 3.0,
+      "impressions": 147.0,
+      "ctrPercent": 2.04,
+      "position": 4.22,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 5
+    },
+    {
+      "query": "delhi to lucknow via ganga expressway toll charges",
+      "clicks": 4.0,
+      "impressions": 147.0,
+      "ctrPercent": 2.72,
+      "position": 4.48,
+      "page": "/toll-cost/lucknow-to-delhi",
+      "potentialExtraClicks": 4
+    },
+    {
+      "query": "delhi dehradun expressway toll price list",
+      "clicks": 14.0,
+      "impressions": 313.0,
+      "ctrPercent": 4.47,
+      "position": 5.53,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 3
+    },
+    {
+      "query": "how much toll tax from delhi to dehradun",
+      "clicks": 3.0,
+      "impressions": 117.0,
+      "ctrPercent": 2.56,
+      "position": 3.59,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 3
+    },
+    {
+      "query": "jaipur to pushkar toll charges",
+      "clicks": 3.0,
+      "impressions": 116.0,
+      "ctrPercent": 2.59,
+      "position": 3.9,
+      "page": null,
+      "potentialExtraClicks": 3
+    },
+    {
+      "query": "toll",
+      "clicks": 3.0,
+      "impressions": 112.0,
+      "ctrPercent": 2.68,
+      "position": 5.59,
+      "page": null,
+      "potentialExtraClicks": 3
+    },
+    {
+      "query": "delhi to jaipur toll charges via mumbai expressway",
+      "clicks": 9.0,
+      "impressions": 204.0,
+      "ctrPercent": 4.41,
+      "position": 3.84,
+      "page": "/toll-cost/jaipur-to-delhi",
+      "potentialExtraClicks": 2
+    },
+    {
+      "query": "delhi-dehradun expressway toll plaza name list",
+      "clicks": 3.0,
+      "impressions": 84.0,
+      "ctrPercent": 3.57,
+      "position": 6.95,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 2
+    },
+    {
+      "query": "delhi to ayodhya toll tax",
+      "clicks": 3.0,
+      "impressions": 82.0,
+      "ctrPercent": 3.66,
+      "position": 3.93,
+      "page": null,
+      "potentialExtraClicks": 1
+    },
+    {
+      "query": "delhi to lucknow ganga expressway toll charges",
+      "clicks": 9.0,
+      "impressions": 125.0,
+      "ctrPercent": 7.2,
+      "position": 3.81,
+      "page": "/toll-cost/lucknow-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "delhi dehradun toll charges",
+      "clicks": 6.0,
+      "impressions": 97.0,
+      "ctrPercent": 6.19,
+      "position": 4.8,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "delhi to jaipur via mumbai expressway toll charges",
+      "clicks": 6.0,
+      "impressions": 96.0,
+      "ctrPercent": 6.25,
+      "position": 4.14,
+      "page": "/toll-cost/jaipur-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "toll charges from delhi to agra",
+      "clicks": 5.0,
+      "impressions": 45.0,
+      "ctrPercent": 11.11,
+      "position": 6.2,
+      "page": "/toll-cost/delhi-to-agra",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "delhi to karnal toll charges",
+      "clicks": 4.0,
+      "impressions": 61.0,
+      "ctrPercent": 6.56,
+      "position": 3.56,
+      "page": "/toll-cost/delhi-to-karnal",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "ghaziabad to haridwar toll tax price",
+      "clicks": 4.0,
+      "impressions": 50.0,
+      "ctrPercent": 8.0,
+      "position": 3.94,
+      "page": null,
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "delhi to jaipur toll via mumbai expressway",
+      "clicks": 4.0,
+      "impressions": 42.0,
+      "ctrPercent": 9.52,
+      "position": 5.21,
+      "page": "/toll-cost/jaipur-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "toll charges from delhi to lucknow via ganga expressway",
+      "clicks": 4.0,
+      "impressions": 25.0,
+      "ctrPercent": 16.0,
+      "position": 4.0,
+      "page": "/toll-cost/lucknow-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "lucknow to delhi via ganga expressway toll charges",
+      "clicks": 3.0,
+      "impressions": 64.0,
+      "ctrPercent": 4.69,
+      "position": 5.67,
+      "page": "/toll-cost/lucknow-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "toll plaza on delhi dehradun expressway",
+      "clicks": 3.0,
+      "impressions": 64.0,
+      "ctrPercent": 4.69,
+      "position": 7.2,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "delhi to meerut toll tax",
+      "clicks": 3.0,
+      "impressions": 63.0,
+      "ctrPercent": 4.76,
+      "position": 4.35,
+      "page": "/toll-cost/delhi-to-meerut",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "delhi to jaipur toll tax via mumbai expressway",
+      "clicks": 3.0,
+      "impressions": 37.0,
+      "ctrPercent": 8.11,
+      "position": 3.57,
+      "page": "/toll-cost/jaipur-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "toll price from delhi to dehradun",
+      "clicks": 3.0,
+      "impressions": 33.0,
+      "ctrPercent": 9.09,
+      "position": 3.88,
+      "page": "/toll-cost/dehradun-to-delhi",
+      "potentialExtraClicks": 0
+    },
+    {
+      "query": "how many tolls from delhi to haridwar",
+      "clicks": 3.0,
+      "impressions": 31.0,
+      "ctrPercent": 9.68,
+      "position": 4.42,
+      "page": "/toll-cost/haridwar-to-delhi",
+      "potentialExtraClicks": 0
+    }
+  ],
+  "pages": [
+    {
+      "url": "/toll-cost/dehradun-to-delhi",
+      "queries": 19,
+      "impressions": 7025.0,
+      "gain": 260
+    },
+    {
+      "url": "/toll-cost/delhi-to-meerut",
+      "queries": 5,
+      "impressions": 1470.0,
+      "gain": 61
+    },
+    {
+      "url": "/toll-cost/jaipur-to-delhi",
+      "queries": 5,
+      "impressions": 715.0,
+      "gain": 9
+    },
+    {
+      "url": "/toll-cost/delhi-to-agra",
+      "queries": 2,
+      "impressions": 234.0,
+      "gain": 5
+    },
+    {
+      "url": "/toll-cost/lucknow-to-delhi",
+      "queries": 4,
+      "impressions": 361.0,
+      "gain": 4
+    },
+    {
+      "url": "/toll-cost/delhi-to-karnal",
+      "queries": 1,
+      "impressions": 61.0,
+      "gain": 0
+    },
+    {
+      "url": "/toll-cost/haridwar-to-delhi",
+      "queries": 1,
+      "impressions": 31.0,
+      "gain": 0
+    }
+  ]
+}

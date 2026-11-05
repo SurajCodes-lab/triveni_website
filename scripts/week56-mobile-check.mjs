@@ -18,6 +18,10 @@ try {
   for (const route of routes) {
     const page = await browser.newPage();
     await page.setViewport({ width: 360, height: 800, deviceScaleFactor: 1 });
+    // An audit must measure the page the server sends, not one the browser
+    // kept. Without this a repeat run returns 304 and the status gate fails
+    // on a page that is perfectly healthy.
+    await page.setCacheEnabled(false);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setRequestInterception(true);

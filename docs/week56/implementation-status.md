@@ -103,6 +103,23 @@ string retention was corrected and the production baseline was saved to
   backup was removed first on the owner's instruction, recovering 2.8 GB.
   See `phase8-implementation-and-deployment.md`.
 
+## Phase 9 — deployed
+
+- Section 6 of the plan, the content differentiation work, taken to the three
+  group-hire families where two-thirds of the problem sat.
+- Found the real cause: a corridor page rendering written prose measures around
+  17.5% distinct and one rendering none measures under 7%. 107 journeys
+  covering 307 pages had none, and a further 41 had prose written per
+  destination and shared word for word across every origin.
+- 88 journeys written, each specific to the city the drive starts from, 59 for
+  routes with no prose and 29 for routes that were sharing it. Pages below 10%
+  distinct fell from 122 to 44 and below 15% from 395 to 269.
+- Rewriting the shared text also removed a factual error: four Amritsar pages
+  were telling groups to expect mountain roads on a route that is flat
+  throughout.
+- Build `zvFnif-P7Hp83Fjq0avlO`, deployed and verified over public HTTPS. See
+  `phase9-implementation-and-deployment.md`.
+
 ## Market-pricing request
 
 The owner additionally requested market research and price updates on

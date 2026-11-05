@@ -41,6 +41,28 @@
 import { distanceRoutes } from './distanceData';
 import { routeDescriptions } from './tempoTravellerData';
 import { getCorridorNotesSupplement } from './corridorNotesSupplement';
+import { getWeek56CorridorNotes } from './week56CorridorNotes';
+
+/**
+ * Week 56, second correction. The first attempt added written notes for the
+ * NCR and hill journeys and they never rendered, because routeDescriptions
+ * already holds an entry for every one of them and is consulted first. Those
+ * entries are the reason the pages are thin rather than a reason to leave them
+ * alone: their road note is written per DESTINATION and shared across every
+ * origin, so "NH-44 is excellent dual carriageway to Ambala" is the road
+ * condition on the Noida, Faridabad, Ghaziabad and Gurgaon pages alike, and
+ * twelve pages carry it word for word.
+ *
+ * So the specific note is merged OVER the generic one rather than behind it.
+ * It wins on the three prose fields it defines and leaves everything else the
+ * existing record supplies -- the stops, the overview, the route line -- in
+ * place, because those are already per-route and worth keeping.
+ */
+function withWeek56(notes, slug) {
+  const written = getWeek56CorridorNotes(slug);
+  if (!written) return notes;
+  return { ...(notes || {}), ...written };
+}
 
 export function getCorridorNotes(slug) {
   if (!slug) return null;
@@ -63,8 +85,9 @@ export function getCorridorNotes(slug) {
       routeNotes.majorStops = route.stops.slice(0, 6);
     }
 
-    return routeNotes.roadCondition || routeNotes.bestTime || routeNotes.overview
-      ? routeNotes
+    const merged = withWeek56(routeNotes, slug);
+    return merged.roadCondition || merged.bestTime || merged.overview || merged.localTip
+      ? merged
       : null;
   }
 
@@ -81,8 +104,9 @@ export function getCorridorNotes(slug) {
 
   // Nothing to say without at least one piece of prose. The route line alone
   // repeats what the page's own breadcrumb and heading already carry.
-  if (!notes.roadCondition && !notes.bestTime && !notes.localTip) return null;
-  return notes;
+  const merged = withWeek56(notes, slug);
+  if (!merged.roadCondition && !merged.bestTime && !merged.localTip) return null;
+  return merged;
 }
 
 export default getCorridorNotes;
