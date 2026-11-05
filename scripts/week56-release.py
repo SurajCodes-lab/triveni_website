@@ -76,6 +76,10 @@ result = subprocess.run([ssh, *options, host, 'bash', '/tmp/deploy-week56.sh', r
 record.update(status='deployed' if result.returncode == 0 else 'failed',
               output=result.stdout, error=result.stderr)
 receipt.write_text(json.dumps(record, indent=2), encoding='utf-8')
-print(result.stdout, flush=True)
-print(result.stderr, flush=True)
+# The PM2 status table contains box-drawing and tick characters the Windows
+# console cannot encode; printing it must never fail a completed release.
+def safe(text):
+    return str(text or '').encode('ascii', 'replace').decode('ascii')
+print(safe(result.stdout), flush=True)
+print(safe(result.stderr), flush=True)
 raise SystemExit(result.returncode)

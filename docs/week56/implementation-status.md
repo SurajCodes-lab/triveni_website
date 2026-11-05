@@ -1,0 +1,148 @@
+# Week 56 implementation and deployment record
+
+Updated: 5 November 2026. Source application: `D:\Desktop\triveni_website`.
+Handoff folder: `D:\Desktop\triveni_next\2.0\week56`.
+
+## Confirmed work already implemented
+
+| Phase | Implementation | Evidence |
+|---|---|---|
+| 1 | Description budget reduced to 155; speakable selectors corrected | Commit `db46a40`; `snippet-budget-and-speakable.md` |
+| 2 | Assistant directory descriptions and balanced page selection | Commit `053b07d`; `assistant-directory-described.md` |
+| 3 | 53 supplemental corridor records; distance-description fare restored | Commit `8e6e661`; `corridor-records-and-fare-regression.md` |
+
+Production and the starting local build shared build ID `-U7rEv6vAPj0Y9y1UZX2Z`.
+Production PM2 process `triveni` was online when checked on 4 November.
+
+## Phase 4: remaining metadata and pricing accuracy — deployed
+
+- Next metadata descriptions and long titles now pass through the established
+  budget helpers in 252 route/layout files. Full visible text is preserved.
+- Trip-cost pages describe fare plus toll as a subtotal rather than an
+  all-inclusive price, with parking, state entry and overnight charges separate.
+- Toll pages use the data record's estimate flag, including reverse routes,
+  instead of recognising only two hardcoded forward slugs.
+- Final production build generated 4,411 pages and completed postbuild checks.
+  Build ID: `er8VglKrFageylBEjS0cx`.
+- Full rendered snippet checks: zero descriptions over 155, zero titles over
+  60, all 206 distance fares retained. Regression gates and the existing SEO
+  check pass. **Deployed and verified over public HTTPS**: 11 endpoints and
+  16 homepage JS/CSS assets. See `phase4-implementation-and-deployment.md`.
+- Deployment tooling stages the release, checks SHA-256, preserves existing
+  public assets and old hashed JS, backs up the preceding build, and restores it
+  automatically if activation or health checks fail.
+
+The initial local baseline audit was interrupted by the build clearing `.next`.
+A separate read-only production audit initially ran out of its Node heap; its
+string retention was corrected and the production baseline was saved to
+`implementation/records/before.json`. Neither failed attempt changed production.
+
+## Phase 5 — deployed
+
+- Corrected the two shared answer components so their real answer paragraphs
+  use the selectors already declared in page schema.
+- Wrote 88 address-keyed blog answers. Promoted supported existing article
+  passages for other records. All 215 source records have an opening answer;
+  all 213 built blog pages and 44 trip-cost pages now have identifiable answers.
+- Added 35 address-keyed pilgrimage planning notes. Corrected mobile article
+  presentation after Chrome checks.
+- **Deployed and verified**. Build `b7D0r-cZAIrdqLj_ZoCd8`. See
+  `phase5-implementation-and-deployment.md` for results and release evidence.
+
+## Phase 6 — deployed
+
+- Canonical link wrapper and shared helpers resolve 1,332 exact redirects to
+  their final destinations while preserving queries, fragments and object hrefs.
+- Added relevant incoming links for the 18 pages identified by the crawl audit.
+- Wrote 40 guided-tour planning notes and surfaced existing language/city
+  commentary records on 40 other guided-tour pages.
+- Guided-tour metadata now has 80 distinct descriptions that retain a price.
+- Removed generic lead-guide Person claims, unsupported priority-entry wording,
+  placeholder itinerary stops and generic FASTag cashback promises.
+- Verified 2026 pilgrimage opening dates against the government portal.
+- Technical crawl on the final build: 0 redirect link targets, 0 pages without
+  incoming links, 0 duplicate descriptions. **Deployed and verified over public
+  HTTPS on 5 November** (11 endpoints, 17 homepage assets). Build
+  `NGQlXljSzdJiwwr9kRhFo`. See `phase6-implementation-and-deployment.md`.
+
+## Phase 7 — deployed
+
+- Rendered-census review of the ten Group 1 families found heading and title
+  defects that pass every length check: local taxi and outstation headings
+  were the bare city name (58 pages), the sightseeing strapline sat inside
+  the heading (169), stacked headings had no separator, corporate pages named
+  the industry rather than the product (140), round-trip and outstation
+  titles lost their fare to a Week 54 helper guard (90), event titles did
+  not say transport (108), and 103 sightseeing descriptions had no price.
+- All corrected at the template layer; the title helper now keeps a cut
+  segment that carries the page's only fare. The corridor block on distance,
+  toll, one-way and round-trip pages and the driving-guide pills now link to
+  the destination's tours and local taxi and the origin's airport taxi and
+  outstation hub, existence-checked. Outstation hero tempo rate aligned to
+  the ₹23/km rate card.
+- **Deployed and verified over public HTTPS.** Build `yr_JGLuvZX8fevGDDExH9`;
+  11 endpoints and 17 homepage assets. Carried into phase 8: twelve
+  exhibition-transport titles that overflow and lose the price, and 208
+  further stacked headings without a separator found by the site-wide scan.
+  See `phase7-implementation-and-deployment.md`.
+
+## Phase 8 — deployed
+
+- Classified the 102 pages that still had no identifiable answer: 9 are
+  policies, hubs and the quote form and need none; 56 are individually
+  written route files; 37 render one of six shared templates.
+- Wrote 56 page-specific answers and derived 37 more from the records those
+  templates already render. A gate checks all 63 figures in the written
+  answers against their own page source; all are supported.
+- Pages with no identifiable answer fell from 102 to 9, unmatched answer
+  selectors from 109 to 8, and run-together headings from 208 to 0. The 12
+  exhibition titles carried over from phase 7 now keep their package price.
+- Build `XdcvdKsqxVTECMqUMKuJs`. All audits, gates, the SEO check and 27
+  mobile routes pass. **Deployed and verified over public HTTPS** on
+  5 November: 11 endpoints and 17 homepage assets. The superseded phase 4
+  backup was removed first on the owner's instruction, recovering 2.8 GB.
+  See `phase8-implementation-and-deployment.md`.
+
+## Market-pricing request
+
+The owner additionally requested market research and price updates on
+4 November. Comparable operator rate cards are being checked by vehicle,
+capacity, minimum billing and inclusions. Existing standard-car rates are within
+the observed competitive listings. Premium-model inconsistencies and local
+package consistency are being reviewed for a separate pricing release.
+
+## In-depth SEO findings so far
+
+The technical crawl audit found no broken internal links, redirect loops,
+invalid JSON-LD or duplicate titles in its checked corpus. It found 18 pages
+without incoming links, four duplicate description groups on guided tours, and
+796 distinct internal link targets going through redirects. The reported
+homepage canonical slash difference is equivalent and has been removed from
+the audit's defect classification.
+
+The original answer-gap counts include booking forms. Do not report every
+unmatched selector as a page needing editorial copy; classify the actual URL
+and visible content first.
+
+## Remaining plan work
+
+| Workstream | Status / next action |
+|---|---|
+| Remaining individual snippets | Validate phase 4 output; correct any remaining overflow before release |
+| Answer passages | 102 root pages without a marker classified: 96 individually authored pages need a written answer (phase 8); 6 are policies/hubs |
+| Commercial family SEO | Phase 7 deployed; phase 8 carries the 12 exhibition titles and 208 stacked headings |
+| Content differentiation | Char Dham, guided tours, trip cost, best-time pages and individual guides remain to assess and implement |
+| Assistant fact summaries | Check rate, seating and inclusion consistency against source records |
+| Toll accuracy | Validate estimate labels in visible content, metadata and structured data |
+| Search measurement | Find available exports/access, report per-family coverage and translated-result limits |
+| Outreach | Draft only; send only after the owner reviews and explicitly authorises each email |
+| Owner inputs | Fortuner rate, Lonely Planet confirmation and adventure pricing must be supported by supplied evidence; do not invent confirmations |
+
+The original plan's claim of 1,753 unmarked answers was superseded by the
+correction in `snippet-budget-and-speakable.md`. Its 307 unmatched pages are a
+historical baseline and must be remeasured, not reported as current without a
+rendered audit.
+
+Every later phase must have its own build, checks, deployment receipt and live
+verification before being marked complete. Implementation does not establish
+traffic gains; traffic outcomes need subsequent Search Console data.

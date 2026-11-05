@@ -1,0 +1,3227 @@
+{
+  "chardham": {
+    "vehicleHub": {
+      "count": 7,
+      "example": {
+        "slug": "by-car",
+        "title": "Char Dham Yatra by Car — Sedan, SUV, Innova, Fortuner",
+        "pageType": "vehicleHub",
+        "vehicleType": "innova",
+        "vehicle": {
+          "name": "Toyota Innova Crysta",
+          "type": "innova",
+          "category": "Premium SUV",
+          "seats": 7,
+          "luggage": "3 Large + 2 Small",
+          "perKm": 18,
+          "localPerKm": 20,
+          "fuelType": "Diesel",
+          "transmission": "Manual/Automatic",
+          "ac": true,
+          "image": "/images/car/innova_crysta.jpg",
+          "sideImage": "/images/car/innova_crysta.jpg",
+          "interiorImage": "/images/car/innova_crysta.jpg",
+          "backImage": "/images/car/innova_crysta.jpg",
+          "features": [
+            "AC",
+            "Music System",
+            "USB Charging",
+            "Spacious Boot",
+            "Reclining Seats",
+            "Power Windows",
+            "Hill Assist"
+          ],
+          "bestFor": "Family of 5-7 Members",
+          "tagline": "India's Most Trusted Yatra Vehicle",
+          "description": "The Toyota Innova Crysta is India's undisputed king of pilgrimage travel. Its powerful diesel engine conquers Himalayan roads effortlessly, while the spacious cabin with reclining seats ensures your family arrives at each Dham refreshed and comfortable."
+        },
+        "origin": "Delhi",
+        "originKey": "delhi",
+        "destination": "Char Dham Yatra",
+        "destinationKey": "chardham",
+        "destinationData": {
+          "name": "Char Dham Yatra",
+          "fullName": "Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath)",
+          "type": "Char",
+          "dhams": [
+            "Yamunotri",
+            "Gangotri",
+            "Kedarnath",
+            "Badrinath"
+          ],
+          "heroImage": "/images/sightseeing/Char_Dham/Chardham_hero_section.jpg",
+          "significance": "The Char Dham Yatra is the most sacred Hindu pilgrimage circuit in India, encompassing four divine temples nestled in the Garhwal Himalayas of Uttarakhand. Established by Adi Shankaracharya in the 8th century, this circuit is believed to wash away all sins and grant moksha (liberation from the cycle of birth and death).",
+          "bestSeason": "May to June & September to October",
+          "altitude": "3,133m to 3,293m"
+        },
+        "duration": "11N/12D",
+        "distance": "3200 km (round trip)",
+        "distanceKm": 3200,
+        "estimatedPrice": "₹63,100",
+        "priceNum": 63100,
+        "allCarPrices": [
+          {
+            "name": "Swift Dzire",
+            "type": "sedan",
+            "category": "Sedan",
+            "seats": 4,
+            "luggage": "2 Large + 1 Small",
+            "perKm": 12,
+            "localPerKm": 14,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/swift_dzire.jpg",
+            "sideImage": "/images/car/swift_dzire.jpg",
+            "interiorImage": "/images/car/swift_dzire.jpg",
+            "backImage": "/images/car/swift_dzire.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Fuel Efficient",
+              "Comfortable Seats",
+              "Power Windows"
+            ],
+            "bestFor": "Couple or Solo Pilgrim",
+            "tagline": "Budget-Friendly Pilgrimage",
+            "description": "The Swift Dzire offers the most economical way to complete your Char Dham Yatra. With excellent fuel efficiency (22-28 km/l) and comfortable seating for up to 4 passengers, it is the top choice for couples and solo pilgrims seeking a budget-friendly spiritual journey.",
+            "estimatedPrice": "₹43,900",
+            "priceNum": 43900
+          },
+          {
+            "name": "Maruti Ertiga",
+            "type": "ertiga",
+            "category": "MPV",
+            "seats": 6,
+            "luggage": "2 Large + 2 Small",
+            "perKm": 15,
+            "localPerKm": 17,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/ertiga.jpg",
+            "sideImage": "/images/car/ertiga.jpg",
+            "interiorImage": "/images/car/ertiga.jpg",
+            "backImage": "/images/car/ertiga.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Compact Size",
+              "Fuel Efficient",
+              "Power Steering",
+              "3-Row Seating"
+            ],
+            "bestFor": "Small Family (4-6 Members)",
+            "tagline": "Perfect Family Yatra Companion",
+            "description": "The Maruti Ertiga is the ideal choice for families of 4-6 members planning Char Dham Yatra. Its compact yet spacious 3-row seating, excellent fuel efficiency, and smooth ride make it the most popular family vehicle for Uttarakhand mountain roads.",
+            "estimatedPrice": "₹53,500",
+            "priceNum": 53500
+          },
+          {
+            "name": "Toyota Innova Crysta",
+            "type": "innova",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "3 Large + 2 Small",
+            "perKm": 18,
+            "localPerKm": 20,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/innova_crysta.jpg",
+            "sideImage": "/images/car/innova_crysta.jpg",
+            "interiorImage": "/images/car/innova_crysta.jpg",
+            "backImage": "/images/car/innova_crysta.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Spacious Boot",
+              "Reclining Seats",
+              "Power Windows",
+              "Hill Assist"
+            ],
+            "bestFor": "Family of 5-7 Members",
+            "tagline": "India's Most Trusted Yatra Vehicle",
+            "description": "The Toyota Innova Crysta is India's undisputed king of pilgrimage travel. Its powerful diesel engine conquers Himalayan roads effortlessly, while the spacious cabin with reclining seats ensures your family arrives at each Dham refreshed and comfortable.",
+            "estimatedPrice": "₹63,100",
+            "priceNum": 63100
+          },
+          {
+            "name": "Toyota Fortuner",
+            "type": "fortuner",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "4 Large + 2 Small",
+            "perKm": 25,
+            "localPerKm": 28,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/premium_suv.jpg",
+            "sideImage": "/images/car/premium_suv.jpg",
+            "interiorImage": "/images/car/premium_suv.jpg",
+            "backImage": "/images/car/premium_suv.jpg",
+            "features": [
+              "AC",
+              "4x4 Available",
+              "Leather Seats",
+              "Cruise Control",
+              "Power Boot",
+              "Sunroof",
+              "ADAS Safety",
+              "Hill Descent Control"
+            ],
+            "bestFor": "VIP / Premium Travellers",
+            "tagline": "Luxury Pilgrimage Experience",
+            "description": "The Toyota Fortuner elevates your Char Dham Yatra to a premium experience. With 4x4 capability for treacherous mountain roads, leather seats, sunroof, and advanced safety features, it is the vehicle of choice for those who seek comfort without compromise on their spiritual journey.",
+            "estimatedPrice": "₹85,500",
+            "priceNum": 85500
+          }
+        ],
+        "allBusPrices": [
+          {
+            "name": "22-Seater Mini Bus",
+            "type": "bus",
+            "category": "Mini Bus",
+            "seats": 22,
+            "luggage": "22+ Bags",
+            "perKm": 32,
+            "localPerKm": 35,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/22_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/25_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/22_SEATER_BUS.jpg",
+            "backImage": "/images/bus/27_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Pushback Seats",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Luggage Hold",
+              "First Aid Kit"
+            ],
+            "bestFor": "Medium Groups (15-22 People)",
+            "tagline": "Group Pilgrimage Made Easy",
+            "description": "Our 22-Seater Mini Bus is the most popular choice for group Char Dham Yatra. Perfect for extended families, community groups, and office pilgrimages, it offers comfortable pushback seats, AC, and ample luggage space for long mountain journeys.",
+            "estimatedPrice": "₹1,13,400",
+            "priceNum": 113400
+          },
+          {
+            "name": "35-Seater Luxury Coach",
+            "type": "bus",
+            "category": "Luxury Coach",
+            "seats": 35,
+            "luggage": "35+ Bags",
+            "perKm": 38,
+            "localPerKm": 40,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/35_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/41_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/35_SEATER_BUS.jpg",
+            "backImage": "/images/bus/45_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Luxury Recliners",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Under-floor Luggage",
+              "First Aid Kit",
+              "Wi-Fi Optional"
+            ],
+            "bestFor": "Large Groups (25-35 People)",
+            "tagline": "Premium Group Pilgrimage",
+            "description": "The 35-Seater Luxury Coach offers premium group pilgrimage travel with comfortable recliner seats, powerful AC, and massive under-floor luggage hold. Ideal for large families, temple trusts, corporate groups, and community yatras.",
+            "estimatedPrice": "₹1,32,600",
+            "priceNum": 132600
+          },
+          {
+            "name": "45-Seater Volvo Coach",
+            "type": "bus",
+            "category": "Volvo Coach",
+            "seats": 45,
+            "luggage": "45+ Bags",
+            "perKm": 48,
+            "localPerKm": 50,
+            "fuelType": "Diesel",
+            "transmission": "Automatic",
+            "ac": true,
+            "image": "/images/bus/45_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/49_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/45_SEATER_BUS.jpg",
+            "backImage": "/images/bus/56_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Volvo Recliner Seats",
+              "LED TV",
+              "PA System",
+              "Washroom",
+              "Wi-Fi",
+              "Charging Points",
+              "Curtains",
+              "Reading Lights"
+            ],
+            "bestFor": "Large Groups (35-45 People)",
+            "tagline": "Volvo Luxury Group Yatra",
+            "description": "The 45-Seater Volvo Coach is the ultimate luxury for large group Char Dham Yatra. Featuring Volvo recliner seats, onboard washroom, Wi-Fi, LED entertainment, and climate control — it turns the long Himalayan journey into a comfortable experience.",
+            "estimatedPrice": "₹1,64,600",
+            "priceNum": 164600
+          }
+        ],
+        "allBusOptions": [
+          {
+            "name": "22-Seater Mini Bus",
+            "seats": 22,
+            "perKm": 32,
+            "minCharge": "₹6,000/day",
+            "image": "/images/bus/22_SEATER_BUS.jpg"
+          },
+          {
+            "name": "25-Seater Mini Bus",
+            "seats": 25,
+            "perKm": 34,
+            "minCharge": "₹6,500/day",
+            "image": "/images/bus/25_SEATER_BUS.jpg"
+          },
+          {
+            "name": "27-Seater Coach",
+            "seats": 27,
+            "perKm": 36,
+            "minCharge": "₹6,800/day",
+            "image": "/images/bus/27_SEATER_BUS.jpg"
+          },
+          {
+            "name": "35-Seater Luxury",
+            "seats": 35,
+            "perKm": 38,
+            "minCharge": "₹7,500/day",
+            "image": "/images/bus/35_SEATER_BUS.jpg"
+          },
+          {
+            "name": "41-Seater Coach",
+            "seats": 41,
+            "perKm": 42,
+            "minCharge": "₹8,000/day",
+            "image": "/images/bus/41_SEATER_BUS.jpg"
+          },
+          {
+            "name": "45-Seater Volvo",
+            "seats": 45,
+            "perKm": 48,
+            "minCharge": "₹9,000/day",
+            "image": "/images/bus/45_SEATER_BUS.jpg"
+          },
+          {
+            "name": "49-Seater Volvo",
+            "seats": 49,
+            "perKm": 52,
+            "minCharge": "₹9,500/day",
+            "image": "/images/bus/49_SEATER_BUS.jpg"
+          },
+          {
+            "name": "56-Seater Luxury",
+            "seats": 56,
+            "perKm": 60,
+            "minCharge": "₹10,000/day",
+            "image": "/images/bus/56_SEATER_BUS.jpg"
+          }
+        ],
+        "allCarOptions": [
+          {
+            "name": "Swift Dzire (Sedan)",
+            "seats": 4,
+            "perKm": 12,
+            "type": "sedan",
+            "image": "/images/car/swift_dzire.jpg"
+          },
+          {
+            "name": "Maruti Ertiga",
+            "seats": 6,
+            "perKm": 15,
+            "type": "ertiga",
+            "image": "/images/car/ertiga.jpg"
+          },
+          {
+            "name": "Innova Crysta",
+            "seats": 7,
+            "perKm": 18,
+            "type": "innova",
+            "image": "/images/car/innova_crysta.jpg"
+          },
+          {
+            "name": "Toyota Fortuner",
+            "seats": 7,
+            "perKm": 25,
+            "type": "fortuner",
+            "image": "/images/car/premium_suv.jpg"
+          },
+          {
+            "name": "Mahindra XUV700",
+            "seats": 7,
+            "perKm": 22,
+            "type": "suv",
+            "image": "/images/car/premium_suv.jpg"
+          }
+        ],
+        "tempoOptions": [
+          {
+            "name": "12-Seater Tempo",
+            "seats": 12,
+            "perKm": 20,
+            "image": "/images/tempo/12_seater.jpg"
+          },
+          {
+            "name": "16-Seater Tempo",
+            "seats": 16,
+            "perKm": 22,
+            "image": "/images/tempo/16_seater.jpg"
+          },
+          {
+            "name": "17-Seater Tempo",
+            "seats": 17,
+            "perKm": 24,
+            "image": "/images/tempo/17_seater.jpg"
+          },
+          {
+            "name": "20-Seater Tempo",
+            "seats": 20,
+            "perKm": 26,
+            "image": "/images/tempo/20_seater.jpg"
+          },
+          {
+            "name": "26-Seater Maharaja",
+            "seats": 26,
+            "perKm": 28,
+            "image": "/images/tempo/26_seater.jpg"
+          }
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Delhi to Haridwar",
+            "desc": "Depart from Delhi early morning. Drive through scenic NH-58 to Haridwar (230 km, 5-6 hrs). Evening Ganga Aarti at Har Ki Pauri. Overnight stay in Haridwar."
+          },
+          {
+            "day": "Day 2",
+            "title": "Haridwar to Barkot (via Mussoorie)",
+            "desc": "Drive to Barkot (210 km, 7-8 hrs) via Dehradun and Mussoorie. Beautiful valley views throughout. Barkot is the base for Yamunotri. Overnight at Barkot."
+          },
+          {
+            "day": "Day 3",
+            "title": "Barkot to Yamunotri to Barkot",
+            "desc": "Drive to Janki Chatti (40 km, 2 hrs). Trek 5 km to Yamunotri Temple (or pony/palki). Visit Surya Kund hot spring, cook rice in holy water. Return trek and drive to Barkot. Overnight at Barkot."
+          },
+          {
+            "day": "Day 4",
+            "title": "Barkot to Uttarkashi",
+            "desc": "Drive to Uttarkashi (100 km, 4-5 hrs). Visit Vishwanath Temple and Shakti Temple. Uttarkashi is the base for Gangotri. Explore the town. Overnight at Uttarkashi."
+          },
+          {
+            "day": "Day 5",
+            "title": "Uttarkashi to Gangotri to Uttarkashi",
+            "desc": "Early morning drive to Gangotri (100 km, 3-4 hrs). Darshan at Gangotri Temple. Holy dip in Bhagirathi River. Visit Submerged Shivling (visible in winters). Return to Uttarkashi. Overnight stay."
+          },
+          {
+            "day": "Day 6",
+            "title": "Uttarkashi to Guptkashi",
+            "desc": "Drive to Guptkashi (220 km, 8-9 hrs) via Tehri Dam and Srinagar. Scenic Himalayan drive. Guptkashi is the base camp for Kedarnath. Overnight at Guptkashi."
+          },
+          {
+            "day": "Day 7",
+            "title": "Guptkashi to Kedarnath",
+            "desc": "Drive to Sonprayag (30 km, 1 hr). Local transport to Gaurikund. Trek 16 km to Kedarnath Temple (or helicopter). Evening darshan at the ancient Jyotirlinga. Overnight at Kedarnath."
+          },
+          {
+            "day": "Day 8",
+            "title": "Kedarnath to Guptkashi",
+            "desc": "Early morning darshan at Kedarnath Temple. Trek down 16 km to Gaurikund (5-6 hrs). Drive back to Guptkashi. Rest and relax. Overnight at Guptkashi."
+          },
+          {
+            "day": "Day 9",
+            "title": "Guptkashi to Badrinath",
+            "desc": "Drive to Badrinath (200 km, 7-8 hrs) via Joshimath. Stop at Chopta for views of Tungnath peak. Cross Joshimath, the winter seat of Badrinath. Evening darshan at Badrinath Temple. Overnight at Badrinath."
+          },
+          {
+            "day": "Day 10",
+            "title": "Badrinath to Rudraprayag",
+            "desc": "Morning darshan at Badrinath Temple. Visit Mana Village (last Indian village), Vyas Gufa, Bhim Pul. Drive to Rudraprayag (160 km, 5-6 hrs). Overnight at Rudraprayag."
+          },
+          {
+            "day": "Day 11",
+            "title": "Rudraprayag to Haridwar/Rishikesh",
+            "desc": "Drive to Haridwar/Rishikesh (165 km, 5-6 hrs). Stop at Devprayag — the Sangam of Alaknanda and Bhagirathi forming River Ganga. Evening at leisure. Overnight stay."
+          },
+          {
+            "day": "Day 12",
+            "title": "Haridwar to Delhi",
+            "desc": "After breakfast, depart for Delhi (230 km, 5-6 hrs). Arrive by evening with memories of a lifetime. Char Dham Yatra complete."
+          }
+        ],
+        "whyChoose": [
+          {
+            "title": "Experienced Hill Drivers",
+            "desc": "Our drivers have 10+ years of experience on Char Dham mountain roads. They know every turn, every halt point, and every safe stop along the route."
+          },
+          {
+            "title": "24/7 On-Trip Support",
+            "desc": "Dedicated trip coordinator available round the clock during your yatra. Any issue — mechanical, medical, or logistical — we handle it immediately."
+          },
+          {
+            "title": "Flexible Itinerary",
+            "desc": "Your Char Dham Yatra, your way. Add extra days, skip a stop, explore side attractions — our packages are fully customizable to your spiritual journey."
+          },
+          {
+            "title": "Transparent Pricing",
+            "desc": "No hidden charges, no surprise costs. Fuel, tolls, and driver charges are included. You only pay for accommodation, meals, and parking."
+          },
+          {
+            "title": "India's #1 Pilgrimage Vehicle",
+            "desc": "The Innova Crysta has completed more Char Dham Yatras than any other vehicle in India. Its legendary reliability on mountain roads is unmatched."
+          },
+          {
+            "title": "Maximum Comfort for Long Journeys",
+            "desc": "Reclining captain seats, powerful AC, and smooth suspension make 8-10 hour mountain drives bearable. Your family arrives refreshed at each Dham."
+          }
+        ],
+        "features": [
+          "AC",
+          "Music System",
+          "USB Charging",
+          "Spacious Boot",
+          "Reclining Seats",
+          "Power Windows",
+          "Hill Assist"
+        ],
+        "faqs": [
+          {
+            "question": "What is the cost of Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) by Toyota Innova Crysta from Delhi?",
+            "answer": "The estimated cost of Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) by Toyota Innova Crysta from Delhi starts at approximately ₹63,100. This includes vehicle rental, fuel, driver charges, and all toll taxes. GST (5%) is additional. Exact fare depends on the number of days and actual kilometers traveled."
+          },
+          {
+            "question": "Is Toyota Innova Crysta suitable for Char Dham mountain roads?",
+            "answer": "Yes, the Toyota Innova Crysta is ideal for Char Dham roads. The powerful diesel engine handles steep climbs effortlessly, while the spacious cabin keeps passengers comfortable during long mountain drives."
+          },
+          {
+            "question": "How many passengers can travel in the Toyota Innova Crysta for Char Dham Yatra?",
+            "answer": "The Toyota Innova Crysta can comfortably accommodate 7 passengers with luggage space for 3 Large + 2 Small. For Char Dham Yatra, we recommend 6-7 passengers for a comfortable long journey."
+          },
+          {
+            "question": "What is included in the Toyota Innova Crysta Char Dham package?",
+            "answer": "Our Toyota Innova Crysta Char Dham package includes: the vehicle with AC, an experienced hill-route driver, fuel for the entire journey, all toll taxes, and driver allowance. You only need to arrange accommodation, meals, and parking charges. We can also arrange hotel bookings at discounted rates."
+          },
+          {
+            "question": "Can we customize the Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) itinerary?",
+            "answer": "Absolutely! Our Char Dham Yatra itineraries are fully customizable. You can add or remove stops, extend days at particular Dhams, include nearby attractions like Auli, Chopta, or Valley of Flowers, or modify the route as per your preferences. Call us at 7668570551 to discuss your custom itinerary."
+          },
+          {
+            "question": "Why is Innova Crysta the most recommended car for Char Dham?",
+            "answer": "The Innova Crysta has earned its reputation as India's best pilgrimage vehicle because: (1) Powerful 2.7L diesel engine handles all mountain gradients, (2) Spacious cabin with 7 reclining seats, (3) Large boot for 10+ days of luggage, (4) Proven reliability on Himalayan roads, (5) Best-in-class ride comfort, and (6) Excellent ground clearance."
+          },
+          {
+            "question": "What is the difference between Innova and Innova Crysta for Char Dham?",
+            "answer": "All our Innova fleet is the Crysta model, which is the current-generation Toyota Innova. The Crysta offers better suspension, more powerful engine, and significantly improved comfort over the older Innova models. Every vehicle is regularly serviced and specifically prepared for mountain trips."
+          },
+          {
+            "question": "Is night driving allowed on Char Dham routes?",
+            "answer": "No, the BRO (Border Roads Organisation) and state authorities do not allow night driving on most Char Dham mountain roads for safety reasons. All our itineraries are planned for daytime driving only. This is why adequate number of days is important for a comfortable Char Dham Yatra."
+          },
+          {
+            "question": "What documents do I need for Char Dham Yatra 2026?",
+            "answer": "For Char Dham Yatra 2026, you need: (1) Valid Government ID (Aadhaar/Voter ID/Passport), (2) Char Dham Yatra registration (biometric at Haridwar/Rishikesh), (3) Medical fitness certificate for senior citizens (above 75 years), (4) 2 passport-size photos. We assist with the registration process at no extra cost."
+          }
+        ],
+        "images": {
+          "hero": "/images/sightseeing/Char_Dham/Chardham_hero_section.jpg",
+          "vehicle": "/images/car/innova_crysta.jpg",
+          "gallery": [
+            "/images/car/innova_crysta.jpg",
+            "/images/car/innova_crysta.jpg",
+            "/images/car/innova_crysta.jpg",
+            "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+            "/images/sightseeing/Char_Dham/Badrinath_Temple.jpg",
+            "/images/sightseeing/Haridwar/Ganga_Aarti.jpg"
+          ]
+        },
+        "seo": {
+          "title": "Char Dham Yatra by Car 2026 | Sedan, SUV, Innova from ₹38,400",
+          "description": "Book Char Dham Yatra by car — Swift Dzire, Ertiga, Innova Crysta, Fortuner. Starting ₹12/km. AC car with driver. 24/7 support. Call 7668570551.",
+          "keywords": [
+            "chardham yatra by car",
+            "char dham by car",
+            "car rental for chardham",
+            "chardham yatra car booking",
+            "chardham by private car"
+          ]
+        },
+        "originData": {
+          "name": "Delhi",
+          "distances": {
+            "chardham": {
+              "km": 1600,
+              "totalKm": 3200,
+              "days": "11N/12D"
+            },
+            "kedarnath": {
+              "km": 460,
+              "totalKm": 920,
+              "days": "5N/6D"
+            },
+            "badrinath": {
+              "km": 530,
+              "totalKm": 1060,
+              "days": "5N/6D"
+            },
+            "doDham": {
+              "km": 530,
+              "totalKm": 1400,
+              "days": "7N/8D"
+            }
+          },
+          "heroImage": "/images/chardham/chardham-yatra-delhi-hero.webp",
+          "galleryImages": [
+            "/images/sightseeing/Haridwar/Ganga_Aarti.jpg",
+            "/images/sightseeing/Rishikesh/Laxman_Jhula.jpg",
+            "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+            "/images/sightseeing/Char_Dham/Badrinath_Temple.jpg"
+          ],
+          "description": "Starting from Delhi, the national capital, your Char Dham Yatra passes through the scenic corridors of Uttarakhand via Haridwar and Rishikesh before ascending into the Himalayan heights.",
+          "highlights": [
+            "Haridwar Ganga Aarti",
+            "Rishikesh Laxman Jhula",
+            "Devprayag Sangam",
+            "Himalayan Valleys"
+          ]
+        },
+        "relatedRoutes": [
+          "delhi-to-chardham-yatra-by-car",
+          "delhi-to-chardham-yatra-by-innova",
+          "delhi-to-kedarnath-by-car",
+          "delhi-to-do-dham-yatra-by-car"
+        ]
+      }
+    },
+    "route": {
+      "count": 20,
+      "example": {
+        "slug": "delhi-to-chardham-yatra-by-car",
+        "title": "Delhi to Char Dham Yatra by Car — All Vehicle Options",
+        "pageType": "route",
+        "vehicleType": "innova",
+        "vehicle": {
+          "name": "Toyota Innova Crysta",
+          "type": "innova",
+          "category": "Premium SUV",
+          "seats": 7,
+          "luggage": "3 Large + 2 Small",
+          "perKm": 18,
+          "localPerKm": 20,
+          "fuelType": "Diesel",
+          "transmission": "Manual/Automatic",
+          "ac": true,
+          "image": "/images/car/innova_crysta.jpg",
+          "sideImage": "/images/car/innova_crysta.jpg",
+          "interiorImage": "/images/car/innova_crysta.jpg",
+          "backImage": "/images/car/innova_crysta.jpg",
+          "features": [
+            "AC",
+            "Music System",
+            "USB Charging",
+            "Spacious Boot",
+            "Reclining Seats",
+            "Power Windows",
+            "Hill Assist"
+          ],
+          "bestFor": "Family of 5-7 Members",
+          "tagline": "India's Most Trusted Yatra Vehicle",
+          "description": "The Toyota Innova Crysta is India's undisputed king of pilgrimage travel. Its powerful diesel engine conquers Himalayan roads effortlessly, while the spacious cabin with reclining seats ensures your family arrives at each Dham refreshed and comfortable."
+        },
+        "origin": "Delhi",
+        "originKey": "delhi",
+        "destination": "Char Dham Yatra",
+        "destinationKey": "chardham",
+        "destinationData": {
+          "name": "Char Dham Yatra",
+          "fullName": "Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath)",
+          "type": "Char",
+          "dhams": [
+            "Yamunotri",
+            "Gangotri",
+            "Kedarnath",
+            "Badrinath"
+          ],
+          "heroImage": "/images/sightseeing/Char_Dham/Chardham_hero_section.jpg",
+          "significance": "The Char Dham Yatra is the most sacred Hindu pilgrimage circuit in India, encompassing four divine temples nestled in the Garhwal Himalayas of Uttarakhand. Established by Adi Shankaracharya in the 8th century, this circuit is believed to wash away all sins and grant moksha (liberation from the cycle of birth and death).",
+          "bestSeason": "May to June & September to October",
+          "altitude": "3,133m to 3,293m"
+        },
+        "duration": "11N/12D",
+        "distance": "3200 km (round trip)",
+        "distanceKm": 3200,
+        "estimatedPrice": "₹63,100",
+        "priceNum": 63100,
+        "allCarPrices": [
+          {
+            "name": "Swift Dzire",
+            "type": "sedan",
+            "category": "Sedan",
+            "seats": 4,
+            "luggage": "2 Large + 1 Small",
+            "perKm": 12,
+            "localPerKm": 14,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/swift_dzire.jpg",
+            "sideImage": "/images/car/swift_dzire.jpg",
+            "interiorImage": "/images/car/swift_dzire.jpg",
+            "backImage": "/images/car/swift_dzire.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Fuel Efficient",
+              "Comfortable Seats",
+              "Power Windows"
+            ],
+            "bestFor": "Couple or Solo Pilgrim",
+            "tagline": "Budget-Friendly Pilgrimage",
+            "description": "The Swift Dzire offers the most economical way to complete your Char Dham Yatra. With excellent fuel efficiency (22-28 km/l) and comfortable seating for up to 4 passengers, it is the top choice for couples and solo pilgrims seeking a budget-friendly spiritual journey.",
+            "estimatedPrice": "₹43,900",
+            "priceNum": 43900
+          },
+          {
+            "name": "Maruti Ertiga",
+            "type": "ertiga",
+            "category": "MPV",
+            "seats": 6,
+            "luggage": "2 Large + 2 Small",
+            "perKm": 15,
+            "localPerKm": 17,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/ertiga.jpg",
+            "sideImage": "/images/car/ertiga.jpg",
+            "interiorImage": "/images/car/ertiga.jpg",
+            "backImage": "/images/car/ertiga.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Compact Size",
+              "Fuel Efficient",
+              "Power Steering",
+              "3-Row Seating"
+            ],
+            "bestFor": "Small Family (4-6 Members)",
+            "tagline": "Perfect Family Yatra Companion",
+            "description": "The Maruti Ertiga is the ideal choice for families of 4-6 members planning Char Dham Yatra. Its compact yet spacious 3-row seating, excellent fuel efficiency, and smooth ride make it the most popular family vehicle for Uttarakhand mountain roads.",
+            "estimatedPrice": "₹53,500",
+            "priceNum": 53500
+          },
+          {
+            "name": "Toyota Innova Crysta",
+            "type": "innova",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "3 Large + 2 Small",
+            "perKm": 18,
+            "localPerKm": 20,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/innova_crysta.jpg",
+            "sideImage": "/images/car/innova_crysta.jpg",
+            "interiorImage": "/images/car/innova_crysta.jpg",
+            "backImage": "/images/car/innova_crysta.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Spacious Boot",
+              "Reclining Seats",
+              "Power Windows",
+              "Hill Assist"
+            ],
+            "bestFor": "Family of 5-7 Members",
+            "tagline": "India's Most Trusted Yatra Vehicle",
+            "description": "The Toyota Innova Crysta is India's undisputed king of pilgrimage travel. Its powerful diesel engine conquers Himalayan roads effortlessly, while the spacious cabin with reclining seats ensures your family arrives at each Dham refreshed and comfortable.",
+            "estimatedPrice": "₹63,100",
+            "priceNum": 63100
+          },
+          {
+            "name": "Toyota Fortuner",
+            "type": "fortuner",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "4 Large + 2 Small",
+            "perKm": 25,
+            "localPerKm": 28,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/premium_suv.jpg",
+            "sideImage": "/images/car/premium_suv.jpg",
+            "interiorImage": "/images/car/premium_suv.jpg",
+            "backImage": "/images/car/premium_suv.jpg",
+            "features": [
+              "AC",
+              "4x4 Available",
+              "Leather Seats",
+              "Cruise Control",
+              "Power Boot",
+              "Sunroof",
+              "ADAS Safety",
+              "Hill Descent Control"
+            ],
+            "bestFor": "VIP / Premium Travellers",
+            "tagline": "Luxury Pilgrimage Experience",
+            "description": "The Toyota Fortuner elevates your Char Dham Yatra to a premium experience. With 4x4 capability for treacherous mountain roads, leather seats, sunroof, and advanced safety features, it is the vehicle of choice for those who seek comfort without compromise on their spiritual journey.",
+            "estimatedPrice": "₹85,500",
+            "priceNum": 85500
+          }
+        ],
+        "allBusPrices": [
+          {
+            "name": "22-Seater Mini Bus",
+            "type": "bus",
+            "category": "Mini Bus",
+            "seats": 22,
+            "luggage": "22+ Bags",
+            "perKm": 32,
+            "localPerKm": 35,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/22_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/25_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/22_SEATER_BUS.jpg",
+            "backImage": "/images/bus/27_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Pushback Seats",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Luggage Hold",
+              "First Aid Kit"
+            ],
+            "bestFor": "Medium Groups (15-22 People)",
+            "tagline": "Group Pilgrimage Made Easy",
+            "description": "Our 22-Seater Mini Bus is the most popular choice for group Char Dham Yatra. Perfect for extended families, community groups, and office pilgrimages, it offers comfortable pushback seats, AC, and ample luggage space for long mountain journeys.",
+            "estimatedPrice": "₹1,13,400",
+            "priceNum": 113400
+          },
+          {
+            "name": "35-Seater Luxury Coach",
+            "type": "bus",
+            "category": "Luxury Coach",
+            "seats": 35,
+            "luggage": "35+ Bags",
+            "perKm": 38,
+            "localPerKm": 40,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/35_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/41_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/35_SEATER_BUS.jpg",
+            "backImage": "/images/bus/45_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Luxury Recliners",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Under-floor Luggage",
+              "First Aid Kit",
+              "Wi-Fi Optional"
+            ],
+            "bestFor": "Large Groups (25-35 People)",
+            "tagline": "Premium Group Pilgrimage",
+            "description": "The 35-Seater Luxury Coach offers premium group pilgrimage travel with comfortable recliner seats, powerful AC, and massive under-floor luggage hold. Ideal for large families, temple trusts, corporate groups, and community yatras.",
+            "estimatedPrice": "₹1,32,600",
+            "priceNum": 132600
+          },
+          {
+            "name": "45-Seater Volvo Coach",
+            "type": "bus",
+            "category": "Volvo Coach",
+            "seats": 45,
+            "luggage": "45+ Bags",
+            "perKm": 48,
+            "localPerKm": 50,
+            "fuelType": "Diesel",
+            "transmission": "Automatic",
+            "ac": true,
+            "image": "/images/bus/45_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/49_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/45_SEATER_BUS.jpg",
+            "backImage": "/images/bus/56_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Volvo Recliner Seats",
+              "LED TV",
+              "PA System",
+              "Washroom",
+              "Wi-Fi",
+              "Charging Points",
+              "Curtains",
+              "Reading Lights"
+            ],
+            "bestFor": "Large Groups (35-45 People)",
+            "tagline": "Volvo Luxury Group Yatra",
+            "description": "The 45-Seater Volvo Coach is the ultimate luxury for large group Char Dham Yatra. Featuring Volvo recliner seats, onboard washroom, Wi-Fi, LED entertainment, and climate control — it turns the long Himalayan journey into a comfortable experience.",
+            "estimatedPrice": "₹1,64,600",
+            "priceNum": 164600
+          }
+        ],
+        "allBusOptions": [
+          {
+            "name": "22-Seater Mini Bus",
+            "seats": 22,
+            "perKm": 32,
+            "minCharge": "₹6,000/day",
+            "image": "/images/bus/22_SEATER_BUS.jpg"
+          },
+          {
+            "name": "25-Seater Mini Bus",
+            "seats": 25,
+            "perKm": 34,
+            "minCharge": "₹6,500/day",
+            "image": "/images/bus/25_SEATER_BUS.jpg"
+          },
+          {
+            "name": "27-Seater Coach",
+            "seats": 27,
+            "perKm": 36,
+            "minCharge": "₹6,800/day",
+            "image": "/images/bus/27_SEATER_BUS.jpg"
+          },
+          {
+            "name": "35-Seater Luxury",
+            "seats": 35,
+            "perKm": 38,
+            "minCharge": "₹7,500/day",
+            "image": "/images/bus/35_SEATER_BUS.jpg"
+          },
+          {
+            "name": "41-Seater Coach",
+            "seats": 41,
+            "perKm": 42,
+            "minCharge": "₹8,000/day",
+            "image": "/images/bus/41_SEATER_BUS.jpg"
+          },
+          {
+            "name": "45-Seater Volvo",
+            "seats": 45,
+            "perKm": 48,
+            "minCharge": "₹9,000/day",
+            "image": "/images/bus/45_SEATER_BUS.jpg"
+          },
+          {
+            "name": "49-Seater Volvo",
+            "seats": 49,
+            "perKm": 52,
+            "minCharge": "₹9,500/day",
+            "image": "/images/bus/49_SEATER_BUS.jpg"
+          },
+          {
+            "name": "56-Seater Luxury",
+            "seats": 56,
+            "perKm": 60,
+            "minCharge": "₹10,000/day",
+            "image": "/images/bus/56_SEATER_BUS.jpg"
+          }
+        ],
+        "allCarOptions": [
+          {
+            "name": "Swift Dzire (Sedan)",
+            "seats": 4,
+            "perKm": 12,
+            "type": "sedan",
+            "image": "/images/car/swift_dzire.jpg"
+          },
+          {
+            "name": "Maruti Ertiga",
+            "seats": 6,
+            "perKm": 15,
+            "type": "ertiga",
+            "image": "/images/car/ertiga.jpg"
+          },
+          {
+            "name": "Innova Crysta",
+            "seats": 7,
+            "perKm": 18,
+            "type": "innova",
+            "image": "/images/car/innova_crysta.jpg"
+          },
+          {
+            "name": "Toyota Fortuner",
+            "seats": 7,
+            "perKm": 25,
+            "type": "fortuner",
+            "image": "/images/car/premium_suv.jpg"
+          },
+          {
+            "name": "Mahindra XUV700",
+            "seats": 7,
+            "perKm": 22,
+            "type": "suv",
+            "image": "/images/car/premium_suv.jpg"
+          }
+        ],
+        "tempoOptions": [
+          {
+            "name": "12-Seater Tempo",
+            "seats": 12,
+            "perKm": 20,
+            "image": "/images/tempo/12_seater.jpg"
+          },
+          {
+            "name": "16-Seater Tempo",
+            "seats": 16,
+            "perKm": 22,
+            "image": "/images/tempo/16_seater.jpg"
+          },
+          {
+            "name": "17-Seater Tempo",
+            "seats": 17,
+            "perKm": 24,
+            "image": "/images/tempo/17_seater.jpg"
+          },
+          {
+            "name": "20-Seater Tempo",
+            "seats": 20,
+            "perKm": 26,
+            "image": "/images/tempo/20_seater.jpg"
+          },
+          {
+            "name": "26-Seater Maharaja",
+            "seats": 26,
+            "perKm": 28,
+            "image": "/images/tempo/26_seater.jpg"
+          }
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Delhi to Haridwar",
+            "desc": "Depart from Delhi early morning. Drive through scenic NH-58 to Haridwar (230 km, 5-6 hrs). Evening Ganga Aarti at Har Ki Pauri. Overnight stay in Haridwar."
+          },
+          {
+            "day": "Day 2",
+            "title": "Haridwar to Barkot (via Mussoorie)",
+            "desc": "Drive to Barkot (210 km, 7-8 hrs) via Dehradun and Mussoorie. Beautiful valley views throughout. Barkot is the base for Yamunotri. Overnight at Barkot."
+          },
+          {
+            "day": "Day 3",
+            "title": "Barkot to Yamunotri to Barkot",
+            "desc": "Drive to Janki Chatti (40 km, 2 hrs). Trek 5 km to Yamunotri Temple (or pony/palki). Visit Surya Kund hot spring, cook rice in holy water. Return trek and drive to Barkot. Overnight at Barkot."
+          },
+          {
+            "day": "Day 4",
+            "title": "Barkot to Uttarkashi",
+            "desc": "Drive to Uttarkashi (100 km, 4-5 hrs). Visit Vishwanath Temple and Shakti Temple. Uttarkashi is the base for Gangotri. Explore the town. Overnight at Uttarkashi."
+          },
+          {
+            "day": "Day 5",
+            "title": "Uttarkashi to Gangotri to Uttarkashi",
+            "desc": "Early morning drive to Gangotri (100 km, 3-4 hrs). Darshan at Gangotri Temple. Holy dip in Bhagirathi River. Visit Submerged Shivling (visible in winters). Return to Uttarkashi. Overnight stay."
+          },
+          {
+            "day": "Day 6",
+            "title": "Uttarkashi to Guptkashi",
+            "desc": "Drive to Guptkashi (220 km, 8-9 hrs) via Tehri Dam and Srinagar. Scenic Himalayan drive. Guptkashi is the base camp for Kedarnath. Overnight at Guptkashi."
+          },
+          {
+            "day": "Day 7",
+            "title": "Guptkashi to Kedarnath",
+            "desc": "Drive to Sonprayag (30 km, 1 hr). Local transport to Gaurikund. Trek 16 km to Kedarnath Temple (or helicopter). Evening darshan at the ancient Jyotirlinga. Overnight at Kedarnath."
+          },
+          {
+            "day": "Day 8",
+            "title": "Kedarnath to Guptkashi",
+            "desc": "Early morning darshan at Kedarnath Temple. Trek down 16 km to Gaurikund (5-6 hrs). Drive back to Guptkashi. Rest and relax. Overnight at Guptkashi."
+          },
+          {
+            "day": "Day 9",
+            "title": "Guptkashi to Badrinath",
+            "desc": "Drive to Badrinath (200 km, 7-8 hrs) via Joshimath. Stop at Chopta for views of Tungnath peak. Cross Joshimath, the winter seat of Badrinath. Evening darshan at Badrinath Temple. Overnight at Badrinath."
+          },
+          {
+            "day": "Day 10",
+            "title": "Badrinath to Rudraprayag",
+            "desc": "Morning darshan at Badrinath Temple. Visit Mana Village (last Indian village), Vyas Gufa, Bhim Pul. Drive to Rudraprayag (160 km, 5-6 hrs). Overnight at Rudraprayag."
+          },
+          {
+            "day": "Day 11",
+            "title": "Rudraprayag to Haridwar/Rishikesh",
+            "desc": "Drive to Haridwar/Rishikesh (165 km, 5-6 hrs). Stop at Devprayag — the Sangam of Alaknanda and Bhagirathi forming River Ganga. Evening at leisure. Overnight stay."
+          },
+          {
+            "day": "Day 12",
+            "title": "Haridwar to Delhi",
+            "desc": "After breakfast, depart for Delhi (230 km, 5-6 hrs). Arrive by evening with memories of a lifetime. Char Dham Yatra complete."
+          }
+        ],
+        "whyChoose": [
+          {
+            "title": "Experienced Hill Drivers",
+            "desc": "Our drivers have 10+ years of experience on Char Dham mountain roads. They know every turn, every halt point, and every safe stop along the route."
+          },
+          {
+            "title": "24/7 On-Trip Support",
+            "desc": "Dedicated trip coordinator available round the clock during your yatra. Any issue — mechanical, medical, or logistical — we handle it immediately."
+          },
+          {
+            "title": "Flexible Itinerary",
+            "desc": "Your Char Dham Yatra, your way. Add extra days, skip a stop, explore side attractions — our packages are fully customizable to your spiritual journey."
+          },
+          {
+            "title": "Transparent Pricing",
+            "desc": "No hidden charges, no surprise costs. Fuel, tolls, and driver charges are included. You only pay for accommodation, meals, and parking."
+          },
+          {
+            "title": "India's #1 Pilgrimage Vehicle",
+            "desc": "The Innova Crysta has completed more Char Dham Yatras than any other vehicle in India. Its legendary reliability on mountain roads is unmatched."
+          },
+          {
+            "title": "Maximum Comfort for Long Journeys",
+            "desc": "Reclining captain seats, powerful AC, and smooth suspension make 8-10 hour mountain drives bearable. Your family arrives refreshed at each Dham."
+          }
+        ],
+        "features": [
+          "AC",
+          "Music System",
+          "USB Charging",
+          "Spacious Boot",
+          "Reclining Seats",
+          "Power Windows",
+          "Hill Assist"
+        ],
+        "faqs": [
+          {
+            "question": "What is the cost of Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) by Toyota Innova Crysta from Delhi?",
+            "answer": "The estimated cost of Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) by Toyota Innova Crysta from Delhi starts at approximately ₹63,100. This includes vehicle rental, fuel, driver charges, and all toll taxes. GST (5%) is additional. Exact fare depends on the number of days and actual kilometers traveled."
+          },
+          {
+            "question": "Is Toyota Innova Crysta suitable for Char Dham mountain roads?",
+            "answer": "Yes, the Toyota Innova Crysta is ideal for Char Dham roads. The powerful diesel engine handles steep climbs effortlessly, while the spacious cabin keeps passengers comfortable during long mountain drives."
+          },
+          {
+            "question": "How many passengers can travel in the Toyota Innova Crysta for Char Dham Yatra?",
+            "answer": "The Toyota Innova Crysta can comfortably accommodate 7 passengers with luggage space for 3 Large + 2 Small. For Char Dham Yatra, we recommend 6-7 passengers for a comfortable long journey."
+          },
+          {
+            "question": "What is included in the Toyota Innova Crysta Char Dham package?",
+            "answer": "Our Toyota Innova Crysta Char Dham package includes: the vehicle with AC, an experienced hill-route driver, fuel for the entire journey, all toll taxes, and driver allowance. You only need to arrange accommodation, meals, and parking charges. We can also arrange hotel bookings at discounted rates."
+          },
+          {
+            "question": "Can we customize the Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) itinerary?",
+            "answer": "Absolutely! Our Char Dham Yatra itineraries are fully customizable. You can add or remove stops, extend days at particular Dhams, include nearby attractions like Auli, Chopta, or Valley of Flowers, or modify the route as per your preferences. Call us at 7668570551 to discuss your custom itinerary."
+          },
+          {
+            "question": "Why is Innova Crysta the most recommended car for Char Dham?",
+            "answer": "The Innova Crysta has earned its reputation as India's best pilgrimage vehicle because: (1) Powerful 2.7L diesel engine handles all mountain gradients, (2) Spacious cabin with 7 reclining seats, (3) Large boot for 10+ days of luggage, (4) Proven reliability on Himalayan roads, (5) Best-in-class ride comfort, and (6) Excellent ground clearance."
+          },
+          {
+            "question": "What is the difference between Innova and Innova Crysta for Char Dham?",
+            "answer": "All our Innova fleet is the Crysta model, which is the current-generation Toyota Innova. The Crysta offers better suspension, more powerful engine, and significantly improved comfort over the older Innova models. Every vehicle is regularly serviced and specifically prepared for mountain trips."
+          },
+          {
+            "question": "Is night driving allowed on Char Dham routes?",
+            "answer": "No, the BRO (Border Roads Organisation) and state authorities do not allow night driving on most Char Dham mountain roads for safety reasons. All our itineraries are planned for daytime driving only. This is why adequate number of days is important for a comfortable Char Dham Yatra."
+          },
+          {
+            "question": "What documents do I need for Char Dham Yatra 2026?",
+            "answer": "For Char Dham Yatra 2026, you need: (1) Valid Government ID (Aadhaar/Voter ID/Passport), (2) Char Dham Yatra registration (biometric at Haridwar/Rishikesh), (3) Medical fitness certificate for senior citizens (above 75 years), (4) 2 passport-size photos. We assist with the registration process at no extra cost."
+          }
+        ],
+        "images": {
+          "hero": "/images/chardham/chardham-yatra-delhi-hero.webp",
+          "vehicle": "/images/car/innova_crysta.jpg",
+          "gallery": [
+            "/images/sightseeing/Haridwar/Ganga_Aarti.jpg",
+            "/images/sightseeing/Rishikesh/Laxman_Jhula.jpg",
+            "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+            "/images/sightseeing/Char_Dham/Badrinath_Temple.jpg"
+          ]
+        },
+        "seo": {
+          "title": "Delhi to Char Dham Yatra by Car 2026 | 12 Days | From ₹38,400",
+          "description": "Book car from Delhi to Char Dham Yatra. Sedan ₹11/km, Ertiga ₹15/km, Innova ₹18/km, Fortuner ₹25/km. 12-day package with driver. Call 7668570551.",
+          "keywords": [
+            "delhi to chardham by car",
+            "delhi to chardham yatra car",
+            "car from delhi to chardham",
+            "delhi chardham car package"
+          ]
+        },
+        "originData": {
+          "name": "Delhi",
+          "distances": {
+            "chardham": {
+              "km": 1600,
+              "totalKm": 3200,
+              "days": "11N/12D"
+            },
+            "kedarnath": {
+              "km": 460,
+              "totalKm": 920,
+              "days": "5N/6D"
+            },
+            "badrinath": {
+              "km": 530,
+              "totalKm": 1060,
+              "days": "5N/6D"
+            },
+            "doDham": {
+              "km": 530,
+              "totalKm": 1400,
+              "days": "7N/8D"
+            }
+          },
+          "heroImage": "/images/chardham/chardham-yatra-delhi-hero.webp",
+          "galleryImages": [
+            "/images/sightseeing/Haridwar/Ganga_Aarti.jpg",
+            "/images/sightseeing/Rishikesh/Laxman_Jhula.jpg",
+            "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+            "/images/sightseeing/Char_Dham/Badrinath_Temple.jpg"
+          ],
+          "description": "Starting from Delhi, the national capital, your Char Dham Yatra passes through the scenic corridors of Uttarakhand via Haridwar and Rishikesh before ascending into the Himalayan heights.",
+          "highlights": [
+            "Haridwar Ganga Aarti",
+            "Rishikesh Laxman Jhula",
+            "Devprayag Sangam",
+            "Himalayan Valleys"
+          ]
+        },
+        "relatedRoutes": [
+          "by-car",
+          "by-innova-crysta",
+          "delhi-to-chardham-yatra-by-innova",
+          "delhi-to-chardham-yatra-by-ertiga",
+          "delhi-to-chardham-yatra-by-bus"
+        ]
+      }
+    },
+    "dham": {
+      "count": 4,
+      "example": {
+        "slug": "kedarnath-yatra-by-car",
+        "title": "Kedarnath Yatra by Car — Complete Travel Guide 2026",
+        "pageType": "dham",
+        "vehicleType": "innova",
+        "vehicle": {
+          "name": "Toyota Innova Crysta",
+          "type": "innova",
+          "category": "Premium SUV",
+          "seats": 7,
+          "luggage": "3 Large + 2 Small",
+          "perKm": 18,
+          "localPerKm": 20,
+          "fuelType": "Diesel",
+          "transmission": "Manual/Automatic",
+          "ac": true,
+          "image": "/images/car/innova_crysta.jpg",
+          "sideImage": "/images/car/innova_crysta.jpg",
+          "interiorImage": "/images/car/innova_crysta.jpg",
+          "backImage": "/images/car/innova_crysta.jpg",
+          "features": [
+            "AC",
+            "Music System",
+            "USB Charging",
+            "Spacious Boot",
+            "Reclining Seats",
+            "Power Windows",
+            "Hill Assist"
+          ],
+          "bestFor": "Family of 5-7 Members",
+          "tagline": "India's Most Trusted Yatra Vehicle",
+          "description": "The Toyota Innova Crysta is India's undisputed king of pilgrimage travel. Its powerful diesel engine conquers Himalayan roads effortlessly, while the spacious cabin with reclining seats ensures your family arrives at each Dham refreshed and comfortable."
+        },
+        "origin": "Haridwar",
+        "originKey": "haridwar",
+        "destination": "Kedarnath",
+        "destinationKey": "kedarnath",
+        "destinationData": {
+          "name": "Kedarnath",
+          "fullName": "Kedarnath Yatra (Ek Dham)",
+          "type": "Ek",
+          "dhams": [
+            "Kedarnath"
+          ],
+          "heroImage": "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+          "significance": "Kedarnath Temple, dedicated to Lord Shiva, stands at 3,583 meters in the Garhwal Himalayas. One of the twelve Jyotirlingas, it is the most revered among the Char Dhams. The temple requires a 16 km trek from Gaurikund (or helicopter ride), making the vehicle journey to the base camp crucial for comfort.",
+          "bestSeason": "May to June & September to November",
+          "altitude": "3,583m (Temple) / 1,982m (Gaurikund Base)"
+        },
+        "duration": "3N/4D",
+        "distance": "500 km (round trip)",
+        "distanceKm": 500,
+        "estimatedPrice": "₹10,500",
+        "priceNum": 10500,
+        "allCarPrices": [
+          {
+            "name": "Swift Dzire",
+            "type": "sedan",
+            "category": "Sedan",
+            "seats": 4,
+            "luggage": "2 Large + 1 Small",
+            "perKm": 12,
+            "localPerKm": 14,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/swift_dzire.jpg",
+            "sideImage": "/images/car/swift_dzire.jpg",
+            "interiorImage": "/images/car/swift_dzire.jpg",
+            "backImage": "/images/car/swift_dzire.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Fuel Efficient",
+              "Comfortable Seats",
+              "Power Windows"
+            ],
+            "bestFor": "Couple or Solo Pilgrim",
+            "tagline": "Budget-Friendly Pilgrimage",
+            "description": "The Swift Dzire offers the most economical way to complete your Char Dham Yatra. With excellent fuel efficiency (22-28 km/l) and comfortable seating for up to 4 passengers, it is the top choice for couples and solo pilgrims seeking a budget-friendly spiritual journey.",
+            "estimatedPrice": "₹7,500",
+            "priceNum": 7500
+          },
+          {
+            "name": "Maruti Ertiga",
+            "type": "ertiga",
+            "category": "MPV",
+            "seats": 6,
+            "luggage": "2 Large + 2 Small",
+            "perKm": 15,
+            "localPerKm": 17,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/ertiga.jpg",
+            "sideImage": "/images/car/ertiga.jpg",
+            "interiorImage": "/images/car/ertiga.jpg",
+            "backImage": "/images/car/ertiga.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Compact Size",
+              "Fuel Efficient",
+              "Power Steering",
+              "3-Row Seating"
+            ],
+            "bestFor": "Small Family (4-6 Members)",
+            "tagline": "Perfect Family Yatra Companion",
+            "description": "The Maruti Ertiga is the ideal choice for families of 4-6 members planning Char Dham Yatra. Its compact yet spacious 3-row seating, excellent fuel efficiency, and smooth ride make it the most popular family vehicle for Uttarakhand mountain roads.",
+            "estimatedPrice": "₹9,000",
+            "priceNum": 9000
+          },
+          {
+            "name": "Toyota Innova Crysta",
+            "type": "innova",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "3 Large + 2 Small",
+            "perKm": 18,
+            "localPerKm": 20,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/innova_crysta.jpg",
+            "sideImage": "/images/car/innova_crysta.jpg",
+            "interiorImage": "/images/car/innova_crysta.jpg",
+            "backImage": "/images/car/innova_crysta.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Spacious Boot",
+              "Reclining Seats",
+              "Power Windows",
+              "Hill Assist"
+            ],
+            "bestFor": "Family of 5-7 Members",
+            "tagline": "India's Most Trusted Yatra Vehicle",
+            "description": "The Toyota Innova Crysta is India's undisputed king of pilgrimage travel. Its powerful diesel engine conquers Himalayan roads effortlessly, while the spacious cabin with reclining seats ensures your family arrives at each Dham refreshed and comfortable.",
+            "estimatedPrice": "₹10,500",
+            "priceNum": 10500
+          },
+          {
+            "name": "Toyota Fortuner",
+            "type": "fortuner",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "4 Large + 2 Small",
+            "perKm": 25,
+            "localPerKm": 28,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/premium_suv.jpg",
+            "sideImage": "/images/car/premium_suv.jpg",
+            "interiorImage": "/images/car/premium_suv.jpg",
+            "backImage": "/images/car/premium_suv.jpg",
+            "features": [
+              "AC",
+              "4x4 Available",
+              "Leather Seats",
+              "Cruise Control",
+              "Power Boot",
+              "Sunroof",
+              "ADAS Safety",
+              "Hill Descent Control"
+            ],
+            "bestFor": "VIP / Premium Travellers",
+            "tagline": "Luxury Pilgrimage Experience",
+            "description": "The Toyota Fortuner elevates your Char Dham Yatra to a premium experience. With 4x4 capability for treacherous mountain roads, leather seats, sunroof, and advanced safety features, it is the vehicle of choice for those who seek comfort without compromise on their spiritual journey.",
+            "estimatedPrice": "₹14,000",
+            "priceNum": 14000
+          }
+        ],
+        "allBusPrices": [
+          {
+            "name": "22-Seater Mini Bus",
+            "type": "bus",
+            "category": "Mini Bus",
+            "seats": 22,
+            "luggage": "22+ Bags",
+            "perKm": 32,
+            "localPerKm": 35,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/22_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/25_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/22_SEATER_BUS.jpg",
+            "backImage": "/images/bus/27_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Pushback Seats",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Luggage Hold",
+              "First Aid Kit"
+            ],
+            "bestFor": "Medium Groups (15-22 People)",
+            "tagline": "Group Pilgrimage Made Easy",
+            "description": "Our 22-Seater Mini Bus is the most popular choice for group Char Dham Yatra. Perfect for extended families, community groups, and office pilgrimages, it offers comfortable pushback seats, AC, and ample luggage space for long mountain journeys.",
+            "estimatedPrice": "₹19,000",
+            "priceNum": 19000
+          },
+          {
+            "name": "35-Seater Luxury Coach",
+            "type": "bus",
+            "category": "Luxury Coach",
+            "seats": 35,
+            "luggage": "35+ Bags",
+            "perKm": 38,
+            "localPerKm": 40,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/35_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/41_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/35_SEATER_BUS.jpg",
+            "backImage": "/images/bus/45_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Luxury Recliners",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Under-floor Luggage",
+              "First Aid Kit",
+              "Wi-Fi Optional"
+            ],
+            "bestFor": "Large Groups (25-35 People)",
+            "tagline": "Premium Group Pilgrimage",
+            "description": "The 35-Seater Luxury Coach offers premium group pilgrimage travel with comfortable recliner seats, powerful AC, and massive under-floor luggage hold. Ideal for large families, temple trusts, corporate groups, and community yatras.",
+            "estimatedPrice": "₹22,000",
+            "priceNum": 22000
+          },
+          {
+            "name": "45-Seater Volvo Coach",
+            "type": "bus",
+            "category": "Volvo Coach",
+            "seats": 45,
+            "luggage": "45+ Bags",
+            "perKm": 48,
+            "localPerKm": 50,
+            "fuelType": "Diesel",
+            "transmission": "Automatic",
+            "ac": true,
+            "image": "/images/bus/45_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/49_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/45_SEATER_BUS.jpg",
+            "backImage": "/images/bus/56_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Volvo Recliner Seats",
+              "LED TV",
+              "PA System",
+              "Washroom",
+              "Wi-Fi",
+              "Charging Points",
+              "Curtains",
+              "Reading Lights"
+            ],
+            "bestFor": "Large Groups (35-45 People)",
+            "tagline": "Volvo Luxury Group Yatra",
+            "description": "The 45-Seater Volvo Coach is the ultimate luxury for large group Char Dham Yatra. Featuring Volvo recliner seats, onboard washroom, Wi-Fi, LED entertainment, and climate control — it turns the long Himalayan journey into a comfortable experience.",
+            "estimatedPrice": "₹27,000",
+            "priceNum": 27000
+          }
+        ],
+        "allBusOptions": [
+          {
+            "name": "22-Seater Mini Bus",
+            "seats": 22,
+            "perKm": 32,
+            "minCharge": "₹6,000/day",
+            "image": "/images/bus/22_SEATER_BUS.jpg"
+          },
+          {
+            "name": "25-Seater Mini Bus",
+            "seats": 25,
+            "perKm": 34,
+            "minCharge": "₹6,500/day",
+            "image": "/images/bus/25_SEATER_BUS.jpg"
+          },
+          {
+            "name": "27-Seater Coach",
+            "seats": 27,
+            "perKm": 36,
+            "minCharge": "₹6,800/day",
+            "image": "/images/bus/27_SEATER_BUS.jpg"
+          },
+          {
+            "name": "35-Seater Luxury",
+            "seats": 35,
+            "perKm": 38,
+            "minCharge": "₹7,500/day",
+            "image": "/images/bus/35_SEATER_BUS.jpg"
+          },
+          {
+            "name": "41-Seater Coach",
+            "seats": 41,
+            "perKm": 42,
+            "minCharge": "₹8,000/day",
+            "image": "/images/bus/41_SEATER_BUS.jpg"
+          },
+          {
+            "name": "45-Seater Volvo",
+            "seats": 45,
+            "perKm": 48,
+            "minCharge": "₹9,000/day",
+            "image": "/images/bus/45_SEATER_BUS.jpg"
+          },
+          {
+            "name": "49-Seater Volvo",
+            "seats": 49,
+            "perKm": 52,
+            "minCharge": "₹9,500/day",
+            "image": "/images/bus/49_SEATER_BUS.jpg"
+          },
+          {
+            "name": "56-Seater Luxury",
+            "seats": 56,
+            "perKm": 60,
+            "minCharge": "₹10,000/day",
+            "image": "/images/bus/56_SEATER_BUS.jpg"
+          }
+        ],
+        "allCarOptions": [
+          {
+            "name": "Swift Dzire (Sedan)",
+            "seats": 4,
+            "perKm": 12,
+            "type": "sedan",
+            "image": "/images/car/swift_dzire.jpg"
+          },
+          {
+            "name": "Maruti Ertiga",
+            "seats": 6,
+            "perKm": 15,
+            "type": "ertiga",
+            "image": "/images/car/ertiga.jpg"
+          },
+          {
+            "name": "Innova Crysta",
+            "seats": 7,
+            "perKm": 18,
+            "type": "innova",
+            "image": "/images/car/innova_crysta.jpg"
+          },
+          {
+            "name": "Toyota Fortuner",
+            "seats": 7,
+            "perKm": 25,
+            "type": "fortuner",
+            "image": "/images/car/premium_suv.jpg"
+          },
+          {
+            "name": "Mahindra XUV700",
+            "seats": 7,
+            "perKm": 22,
+            "type": "suv",
+            "image": "/images/car/premium_suv.jpg"
+          }
+        ],
+        "tempoOptions": [
+          {
+            "name": "12-Seater Tempo",
+            "seats": 12,
+            "perKm": 20,
+            "image": "/images/tempo/12_seater.jpg"
+          },
+          {
+            "name": "16-Seater Tempo",
+            "seats": 16,
+            "perKm": 22,
+            "image": "/images/tempo/16_seater.jpg"
+          },
+          {
+            "name": "17-Seater Tempo",
+            "seats": 17,
+            "perKm": 24,
+            "image": "/images/tempo/17_seater.jpg"
+          },
+          {
+            "name": "20-Seater Tempo",
+            "seats": 20,
+            "perKm": 26,
+            "image": "/images/tempo/20_seater.jpg"
+          },
+          {
+            "name": "26-Seater Maharaja",
+            "seats": 26,
+            "perKm": 28,
+            "image": "/images/tempo/26_seater.jpg"
+          }
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Haridwar to Guptkashi",
+            "desc": "Depart from Haridwar early morning. Drive to Guptkashi (210 km, 7-8 hrs) via Rishikesh and Devprayag. Overnight at Guptkashi."
+          },
+          {
+            "day": "Day 2",
+            "title": "Guptkashi to Kedarnath",
+            "desc": "Drive to Sonprayag. Trek 16 km to Kedarnath Temple. Evening darshan. Overnight at Kedarnath."
+          },
+          {
+            "day": "Day 3",
+            "title": "Kedarnath to Guptkashi",
+            "desc": "Morning darshan. Trek down. Drive to Guptkashi. Rest. Overnight."
+          },
+          {
+            "day": "Day 4",
+            "title": "Guptkashi to Haridwar",
+            "desc": "Drive to Haridwar (210 km, 7-8 hrs). Evening Ganga Aarti. Kedarnath Yatra complete."
+          }
+        ],
+        "whyChoose": [
+          {
+            "title": "Experienced Hill Drivers",
+            "desc": "Our drivers have 10+ years of experience on Char Dham mountain roads. They know every turn, every halt point, and every safe stop along the route."
+          },
+          {
+            "title": "24/7 On-Trip Support",
+            "desc": "Dedicated trip coordinator available round the clock during your yatra. Any issue — mechanical, medical, or logistical — we handle it immediately."
+          },
+          {
+            "title": "Flexible Itinerary",
+            "desc": "Your Char Dham Yatra, your way. Add extra days, skip a stop, explore side attractions — our packages are fully customizable to your spiritual journey."
+          },
+          {
+            "title": "Transparent Pricing",
+            "desc": "No hidden charges, no surprise costs. Fuel, tolls, and driver charges are included. You only pay for accommodation, meals, and parking."
+          },
+          {
+            "title": "India's #1 Pilgrimage Vehicle",
+            "desc": "The Innova Crysta has completed more Char Dham Yatras than any other vehicle in India. Its legendary reliability on mountain roads is unmatched."
+          },
+          {
+            "title": "Maximum Comfort for Long Journeys",
+            "desc": "Reclining captain seats, powerful AC, and smooth suspension make 8-10 hour mountain drives bearable. Your family arrives refreshed at each Dham."
+          }
+        ],
+        "features": [
+          "AC",
+          "Music System",
+          "USB Charging",
+          "Spacious Boot",
+          "Reclining Seats",
+          "Power Windows",
+          "Hill Assist"
+        ],
+        "faqs": [
+          {
+            "question": "What is the cost of Kedarnath Yatra (Ek Dham) by Toyota Innova Crysta from Haridwar?",
+            "answer": "The estimated cost of Kedarnath Yatra (Ek Dham) by Toyota Innova Crysta from Haridwar starts at approximately ₹10,500. This includes vehicle rental, fuel, driver charges, and all toll taxes. GST (5%) is additional. Exact fare depends on the number of days and actual kilometers traveled."
+          },
+          {
+            "question": "Is Toyota Innova Crysta suitable for Char Dham mountain roads?",
+            "answer": "Yes, the Toyota Innova Crysta is ideal for Char Dham roads. The powerful diesel engine handles steep climbs effortlessly, while the spacious cabin keeps passengers comfortable during long mountain drives."
+          },
+          {
+            "question": "How many passengers can travel in the Toyota Innova Crysta for Char Dham Yatra?",
+            "answer": "The Toyota Innova Crysta can comfortably accommodate 7 passengers with luggage space for 3 Large + 2 Small. For Char Dham Yatra, we recommend 6-7 passengers for a comfortable long journey."
+          },
+          {
+            "question": "What is included in the Toyota Innova Crysta Char Dham package?",
+            "answer": "Our Toyota Innova Crysta Char Dham package includes: the vehicle with AC, an experienced hill-route driver, fuel for the entire journey, all toll taxes, and driver allowance. You only need to arrange accommodation, meals, and parking charges. We can also arrange hotel bookings at discounted rates."
+          },
+          {
+            "question": "Can we customize the Kedarnath Yatra (Ek Dham) itinerary?",
+            "answer": "Absolutely! Our Char Dham Yatra itineraries are fully customizable. You can add or remove stops, extend days at particular Dhams, include nearby attractions like Auli, Chopta, or Valley of Flowers, or modify the route as per your preferences. Call us at 7668570551 to discuss your custom itinerary."
+          },
+          {
+            "question": "Why is Innova Crysta the most recommended car for Char Dham?",
+            "answer": "The Innova Crysta has earned its reputation as India's best pilgrimage vehicle because: (1) Powerful 2.7L diesel engine handles all mountain gradients, (2) Spacious cabin with 7 reclining seats, (3) Large boot for 10+ days of luggage, (4) Proven reliability on Himalayan roads, (5) Best-in-class ride comfort, and (6) Excellent ground clearance."
+          },
+          {
+            "question": "What is the difference between Innova and Innova Crysta for Char Dham?",
+            "answer": "All our Innova fleet is the Crysta model, which is the current-generation Toyota Innova. The Crysta offers better suspension, more powerful engine, and significantly improved comfort over the older Innova models. Every vehicle is regularly serviced and specifically prepared for mountain trips."
+          },
+          {
+            "question": "Is night driving allowed on Char Dham routes?",
+            "answer": "No, the BRO (Border Roads Organisation) and state authorities do not allow night driving on most Char Dham mountain roads for safety reasons. All our itineraries are planned for daytime driving only. This is why adequate number of days is important for a comfortable Char Dham Yatra."
+          },
+          {
+            "question": "What documents do I need for Char Dham Yatra 2026?",
+            "answer": "For Char Dham Yatra 2026, you need: (1) Valid Government ID (Aadhaar/Voter ID/Passport), (2) Char Dham Yatra registration (biometric at Haridwar/Rishikesh), (3) Medical fitness certificate for senior citizens (above 75 years), (4) 2 passport-size photos. We assist with the registration process at no extra cost."
+          }
+        ],
+        "images": {
+          "hero": "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+          "vehicle": "/images/car/premium_suv.jpg",
+          "gallery": [
+            "/images/sightseeing/Haridwar/Haridwar_hero_section.jpg",
+            "/images/sightseeing/Rishikesh/Rishikesh_hero_section.jpg",
+            "/images/sightseeing/Prayagraj/Triveni_Sangam.jpg",
+            "/images/sightseeing/Vaishno_Devi/Vaishno_Devi_Temple.jpg"
+          ]
+        },
+        "seo": {
+          "title": "Kedarnath Yatra by Car 2026 | Sedan, Innova, Bus | From ₹6,000",
+          "description": "Plan Kedarnath Yatra by car — complete guide with vehicle options, pricing, route, itinerary. Sedan, Ertiga, Innova, Fortuner, Bus. Call 7668570551.",
+          "keywords": [
+            "kedarnath by car",
+            "kedarnath yatra car",
+            "car to kedarnath",
+            "kedarnath car rental",
+            "how to reach kedarnath by car"
+          ]
+        },
+        "originData": {
+          "name": "Haridwar",
+          "distances": {
+            "chardham": {
+              "km": 1350,
+              "totalKm": 2700,
+              "days": "9N/10D"
+            },
+            "kedarnath": {
+              "km": 250,
+              "totalKm": 500,
+              "days": "3N/4D"
+            },
+            "badrinath": {
+              "km": 320,
+              "totalKm": 640,
+              "days": "3N/4D"
+            },
+            "doDham": {
+              "km": 320,
+              "totalKm": 1100,
+              "days": "5N/6D"
+            }
+          },
+          "heroImage": "/images/chardham/chardham-haridwar-hero.webp",
+          "galleryImages": [
+            "/images/sightseeing/Haridwar/Har_Ki_Pauri.jpg",
+            "/images/sightseeing/Haridwar/Mansa_Devi_Temple.jpg",
+            "/images/sightseeing/Haridwar/Chandi_Devi_Temple.jpg",
+            "/images/sightseeing/Char_Dham/Gangotri_Temple.jpg"
+          ],
+          "description": "Haridwar, the Gateway to Gods, is the most popular starting point for Char Dham Yatra. Begin your sacred journey from the banks of the holy Ganga with minimal travel time to all four Dhams.",
+          "highlights": [
+            "Har Ki Pauri Aarti",
+            "Mansa Devi Temple",
+            "Shortest Route to Kedarnath",
+            "Gateway to Uttarakhand"
+          ]
+        },
+        "relatedRoutes": [
+          "badrinath-yatra-by-car",
+          "gangotri-yatra-by-car",
+          "yamunotri-yatra-by-car"
+        ]
+      }
+    },
+    "package": {
+      "count": 4,
+      "example": {
+        "slug": "luxury-suv-package",
+        "title": "Luxury SUV Char Dham Yatra Package — Fortuner & Premium Cars",
+        "pageType": "package",
+        "vehicleType": "fortuner",
+        "vehicle": {
+          "name": "Toyota Fortuner",
+          "type": "fortuner",
+          "category": "Premium SUV",
+          "seats": 7,
+          "luggage": "4 Large + 2 Small",
+          "perKm": 25,
+          "localPerKm": 28,
+          "fuelType": "Diesel",
+          "transmission": "Manual/Automatic",
+          "ac": true,
+          "image": "/images/car/premium_suv.jpg",
+          "sideImage": "/images/car/premium_suv.jpg",
+          "interiorImage": "/images/car/premium_suv.jpg",
+          "backImage": "/images/car/premium_suv.jpg",
+          "features": [
+            "AC",
+            "4x4 Available",
+            "Leather Seats",
+            "Cruise Control",
+            "Power Boot",
+            "Sunroof",
+            "ADAS Safety",
+            "Hill Descent Control"
+          ],
+          "bestFor": "VIP / Premium Travellers",
+          "tagline": "Luxury Pilgrimage Experience",
+          "description": "The Toyota Fortuner elevates your Char Dham Yatra to a premium experience. With 4x4 capability for treacherous mountain roads, leather seats, sunroof, and advanced safety features, it is the vehicle of choice for those who seek comfort without compromise on their spiritual journey."
+        },
+        "origin": "Delhi",
+        "originKey": "delhi",
+        "destination": "Char Dham Yatra",
+        "destinationKey": "chardham",
+        "destinationData": {
+          "name": "Char Dham Yatra",
+          "fullName": "Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath)",
+          "type": "Char",
+          "dhams": [
+            "Yamunotri",
+            "Gangotri",
+            "Kedarnath",
+            "Badrinath"
+          ],
+          "heroImage": "/images/sightseeing/Char_Dham/Chardham_hero_section.jpg",
+          "significance": "The Char Dham Yatra is the most sacred Hindu pilgrimage circuit in India, encompassing four divine temples nestled in the Garhwal Himalayas of Uttarakhand. Established by Adi Shankaracharya in the 8th century, this circuit is believed to wash away all sins and grant moksha (liberation from the cycle of birth and death).",
+          "bestSeason": "May to June & September to October",
+          "altitude": "3,133m to 3,293m"
+        },
+        "duration": "11N/12D",
+        "distance": "3200 km (round trip)",
+        "distanceKm": 3200,
+        "estimatedPrice": "₹85,500",
+        "priceNum": 85500,
+        "allCarPrices": [
+          {
+            "name": "Swift Dzire",
+            "type": "sedan",
+            "category": "Sedan",
+            "seats": 4,
+            "luggage": "2 Large + 1 Small",
+            "perKm": 12,
+            "localPerKm": 14,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/swift_dzire.jpg",
+            "sideImage": "/images/car/swift_dzire.jpg",
+            "interiorImage": "/images/car/swift_dzire.jpg",
+            "backImage": "/images/car/swift_dzire.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Fuel Efficient",
+              "Comfortable Seats",
+              "Power Windows"
+            ],
+            "bestFor": "Couple or Solo Pilgrim",
+            "tagline": "Budget-Friendly Pilgrimage",
+            "description": "The Swift Dzire offers the most economical way to complete your Char Dham Yatra. With excellent fuel efficiency (22-28 km/l) and comfortable seating for up to 4 passengers, it is the top choice for couples and solo pilgrims seeking a budget-friendly spiritual journey.",
+            "estimatedPrice": "₹43,900",
+            "priceNum": 43900
+          },
+          {
+            "name": "Maruti Ertiga",
+            "type": "ertiga",
+            "category": "MPV",
+            "seats": 6,
+            "luggage": "2 Large + 2 Small",
+            "perKm": 15,
+            "localPerKm": 17,
+            "fuelType": "Petrol/CNG",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/ertiga.jpg",
+            "sideImage": "/images/car/ertiga.jpg",
+            "interiorImage": "/images/car/ertiga.jpg",
+            "backImage": "/images/car/ertiga.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Compact Size",
+              "Fuel Efficient",
+              "Power Steering",
+              "3-Row Seating"
+            ],
+            "bestFor": "Small Family (4-6 Members)",
+            "tagline": "Perfect Family Yatra Companion",
+            "description": "The Maruti Ertiga is the ideal choice for families of 4-6 members planning Char Dham Yatra. Its compact yet spacious 3-row seating, excellent fuel efficiency, and smooth ride make it the most popular family vehicle for Uttarakhand mountain roads.",
+            "estimatedPrice": "₹53,500",
+            "priceNum": 53500
+          },
+          {
+            "name": "Toyota Innova Crysta",
+            "type": "innova",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "3 Large + 2 Small",
+            "perKm": 18,
+            "localPerKm": 20,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/innova_crysta.jpg",
+            "sideImage": "/images/car/innova_crysta.jpg",
+            "interiorImage": "/images/car/innova_crysta.jpg",
+            "backImage": "/images/car/innova_crysta.jpg",
+            "features": [
+              "AC",
+              "Music System",
+              "USB Charging",
+              "Spacious Boot",
+              "Reclining Seats",
+              "Power Windows",
+              "Hill Assist"
+            ],
+            "bestFor": "Family of 5-7 Members",
+            "tagline": "India's Most Trusted Yatra Vehicle",
+            "description": "The Toyota Innova Crysta is India's undisputed king of pilgrimage travel. Its powerful diesel engine conquers Himalayan roads effortlessly, while the spacious cabin with reclining seats ensures your family arrives at each Dham refreshed and comfortable.",
+            "estimatedPrice": "₹63,100",
+            "priceNum": 63100
+          },
+          {
+            "name": "Toyota Fortuner",
+            "type": "fortuner",
+            "category": "Premium SUV",
+            "seats": 7,
+            "luggage": "4 Large + 2 Small",
+            "perKm": 25,
+            "localPerKm": 28,
+            "fuelType": "Diesel",
+            "transmission": "Manual/Automatic",
+            "ac": true,
+            "image": "/images/car/premium_suv.jpg",
+            "sideImage": "/images/car/premium_suv.jpg",
+            "interiorImage": "/images/car/premium_suv.jpg",
+            "backImage": "/images/car/premium_suv.jpg",
+            "features": [
+              "AC",
+              "4x4 Available",
+              "Leather Seats",
+              "Cruise Control",
+              "Power Boot",
+              "Sunroof",
+              "ADAS Safety",
+              "Hill Descent Control"
+            ],
+            "bestFor": "VIP / Premium Travellers",
+            "tagline": "Luxury Pilgrimage Experience",
+            "description": "The Toyota Fortuner elevates your Char Dham Yatra to a premium experience. With 4x4 capability for treacherous mountain roads, leather seats, sunroof, and advanced safety features, it is the vehicle of choice for those who seek comfort without compromise on their spiritual journey.",
+            "estimatedPrice": "₹85,500",
+            "priceNum": 85500
+          }
+        ],
+        "allBusPrices": [
+          {
+            "name": "22-Seater Mini Bus",
+            "type": "bus",
+            "category": "Mini Bus",
+            "seats": 22,
+            "luggage": "22+ Bags",
+            "perKm": 32,
+            "localPerKm": 35,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/22_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/25_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/22_SEATER_BUS.jpg",
+            "backImage": "/images/bus/27_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Pushback Seats",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Luggage Hold",
+              "First Aid Kit"
+            ],
+            "bestFor": "Medium Groups (15-22 People)",
+            "tagline": "Group Pilgrimage Made Easy",
+            "description": "Our 22-Seater Mini Bus is the most popular choice for group Char Dham Yatra. Perfect for extended families, community groups, and office pilgrimages, it offers comfortable pushback seats, AC, and ample luggage space for long mountain journeys.",
+            "estimatedPrice": "₹1,13,400",
+            "priceNum": 113400
+          },
+          {
+            "name": "35-Seater Luxury Coach",
+            "type": "bus",
+            "category": "Luxury Coach",
+            "seats": 35,
+            "luggage": "35+ Bags",
+            "perKm": 38,
+            "localPerKm": 40,
+            "fuelType": "Diesel",
+            "transmission": "Manual",
+            "ac": true,
+            "image": "/images/bus/35_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/41_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/35_SEATER_BUS.jpg",
+            "backImage": "/images/bus/45_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Luxury Recliners",
+              "Music System",
+              "PA System",
+              "Curtains",
+              "Under-floor Luggage",
+              "First Aid Kit",
+              "Wi-Fi Optional"
+            ],
+            "bestFor": "Large Groups (25-35 People)",
+            "tagline": "Premium Group Pilgrimage",
+            "description": "The 35-Seater Luxury Coach offers premium group pilgrimage travel with comfortable recliner seats, powerful AC, and massive under-floor luggage hold. Ideal for large families, temple trusts, corporate groups, and community yatras.",
+            "estimatedPrice": "₹1,32,600",
+            "priceNum": 132600
+          },
+          {
+            "name": "45-Seater Volvo Coach",
+            "type": "bus",
+            "category": "Volvo Coach",
+            "seats": 45,
+            "luggage": "45+ Bags",
+            "perKm": 48,
+            "localPerKm": 50,
+            "fuelType": "Diesel",
+            "transmission": "Automatic",
+            "ac": true,
+            "image": "/images/bus/45_SEATER_BUS.jpg",
+            "sideImage": "/images/bus/49_SEATER_BUS.jpg",
+            "interiorImage": "/images/bus/45_SEATER_BUS.jpg",
+            "backImage": "/images/bus/56_SEATER_BUS.jpg",
+            "features": [
+              "AC",
+              "Volvo Recliner Seats",
+              "LED TV",
+              "PA System",
+              "Washroom",
+              "Wi-Fi",
+              "Charging Points",
+              "Curtains",
+              "Reading Lights"
+            ],
+            "bestFor": "Large Groups (35-45 People)",
+            "tagline": "Volvo Luxury Group Yatra",
+            "description": "The 45-Seater Volvo Coach is the ultimate luxury for large group Char Dham Yatra. Featuring Volvo recliner seats, onboard washroom, Wi-Fi, LED entertainment, and climate control — it turns the long Himalayan journey into a comfortable experience.",
+            "estimatedPrice": "₹1,64,600",
+            "priceNum": 164600
+          }
+        ],
+        "allBusOptions": [
+          {
+            "name": "22-Seater Mini Bus",
+            "seats": 22,
+            "perKm": 32,
+            "minCharge": "₹6,000/day",
+            "image": "/images/bus/22_SEATER_BUS.jpg"
+          },
+          {
+            "name": "25-Seater Mini Bus",
+            "seats": 25,
+            "perKm": 34,
+            "minCharge": "₹6,500/day",
+            "image": "/images/bus/25_SEATER_BUS.jpg"
+          },
+          {
+            "name": "27-Seater Coach",
+            "seats": 27,
+            "perKm": 36,
+            "minCharge": "₹6,800/day",
+            "image": "/images/bus/27_SEATER_BUS.jpg"
+          },
+          {
+            "name": "35-Seater Luxury",
+            "seats": 35,
+            "perKm": 38,
+            "minCharge": "₹7,500/day",
+            "image": "/images/bus/35_SEATER_BUS.jpg"
+          },
+          {
+            "name": "41-Seater Coach",
+            "seats": 41,
+            "perKm": 42,
+            "minCharge": "₹8,000/day",
+            "image": "/images/bus/41_SEATER_BUS.jpg"
+          },
+          {
+            "name": "45-Seater Volvo",
+            "seats": 45,
+            "perKm": 48,
+            "minCharge": "₹9,000/day",
+            "image": "/images/bus/45_SEATER_BUS.jpg"
+          },
+          {
+            "name": "49-Seater Volvo",
+            "seats": 49,
+            "perKm": 52,
+            "minCharge": "₹9,500/day",
+            "image": "/images/bus/49_SEATER_BUS.jpg"
+          },
+          {
+            "name": "56-Seater Luxury",
+            "seats": 56,
+            "perKm": 60,
+            "minCharge": "₹10,000/day",
+            "image": "/images/bus/56_SEATER_BUS.jpg"
+          }
+        ],
+        "allCarOptions": [
+          {
+            "name": "Swift Dzire (Sedan)",
+            "seats": 4,
+            "perKm": 12,
+            "type": "sedan",
+            "image": "/images/car/swift_dzire.jpg"
+          },
+          {
+            "name": "Maruti Ertiga",
+            "seats": 6,
+            "perKm": 15,
+            "type": "ertiga",
+            "image": "/images/car/ertiga.jpg"
+          },
+          {
+            "name": "Innova Crysta",
+            "seats": 7,
+            "perKm": 18,
+            "type": "innova",
+            "image": "/images/car/innova_crysta.jpg"
+          },
+          {
+            "name": "Toyota Fortuner",
+            "seats": 7,
+            "perKm": 25,
+            "type": "fortuner",
+            "image": "/images/car/premium_suv.jpg"
+          },
+          {
+            "name": "Mahindra XUV700",
+            "seats": 7,
+            "perKm": 22,
+            "type": "suv",
+            "image": "/images/car/premium_suv.jpg"
+          }
+        ],
+        "tempoOptions": [
+          {
+            "name": "12-Seater Tempo",
+            "seats": 12,
+            "perKm": 20,
+            "image": "/images/tempo/12_seater.jpg"
+          },
+          {
+            "name": "16-Seater Tempo",
+            "seats": 16,
+            "perKm": 22,
+            "image": "/images/tempo/16_seater.jpg"
+          },
+          {
+            "name": "17-Seater Tempo",
+            "seats": 17,
+            "perKm": 24,
+            "image": "/images/tempo/17_seater.jpg"
+          },
+          {
+            "name": "20-Seater Tempo",
+            "seats": 20,
+            "perKm": 26,
+            "image": "/images/tempo/20_seater.jpg"
+          },
+          {
+            "name": "26-Seater Maharaja",
+            "seats": 26,
+            "perKm": 28,
+            "image": "/images/tempo/26_seater.jpg"
+          }
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Delhi to Haridwar",
+            "desc": "Depart from Delhi early morning. Drive through scenic NH-58 to Haridwar (230 km, 5-6 hrs). Evening Ganga Aarti at Har Ki Pauri. Overnight stay in Haridwar."
+          },
+          {
+            "day": "Day 2",
+            "title": "Haridwar to Barkot (via Mussoorie)",
+            "desc": "Drive to Barkot (210 km, 7-8 hrs) via Dehradun and Mussoorie. Beautiful valley views throughout. Barkot is the base for Yamunotri. Overnight at Barkot."
+          },
+          {
+            "day": "Day 3",
+            "title": "Barkot to Yamunotri to Barkot",
+            "desc": "Drive to Janki Chatti (40 km, 2 hrs). Trek 5 km to Yamunotri Temple (or pony/palki). Visit Surya Kund hot spring, cook rice in holy water. Return trek and drive to Barkot. Overnight at Barkot."
+          },
+          {
+            "day": "Day 4",
+            "title": "Barkot to Uttarkashi",
+            "desc": "Drive to Uttarkashi (100 km, 4-5 hrs). Visit Vishwanath Temple and Shakti Temple. Uttarkashi is the base for Gangotri. Explore the town. Overnight at Uttarkashi."
+          },
+          {
+            "day": "Day 5",
+            "title": "Uttarkashi to Gangotri to Uttarkashi",
+            "desc": "Early morning drive to Gangotri (100 km, 3-4 hrs). Darshan at Gangotri Temple. Holy dip in Bhagirathi River. Visit Submerged Shivling (visible in winters). Return to Uttarkashi. Overnight stay."
+          },
+          {
+            "day": "Day 6",
+            "title": "Uttarkashi to Guptkashi",
+            "desc": "Drive to Guptkashi (220 km, 8-9 hrs) via Tehri Dam and Srinagar. Scenic Himalayan drive. Guptkashi is the base camp for Kedarnath. Overnight at Guptkashi."
+          },
+          {
+            "day": "Day 7",
+            "title": "Guptkashi to Kedarnath",
+            "desc": "Drive to Sonprayag (30 km, 1 hr). Local transport to Gaurikund. Trek 16 km to Kedarnath Temple (or helicopter). Evening darshan at the ancient Jyotirlinga. Overnight at Kedarnath."
+          },
+          {
+            "day": "Day 8",
+            "title": "Kedarnath to Guptkashi",
+            "desc": "Early morning darshan at Kedarnath Temple. Trek down 16 km to Gaurikund (5-6 hrs). Drive back to Guptkashi. Rest and relax. Overnight at Guptkashi."
+          },
+          {
+            "day": "Day 9",
+            "title": "Guptkashi to Badrinath",
+            "desc": "Drive to Badrinath (200 km, 7-8 hrs) via Joshimath. Stop at Chopta for views of Tungnath peak. Cross Joshimath, the winter seat of Badrinath. Evening darshan at Badrinath Temple. Overnight at Badrinath."
+          },
+          {
+            "day": "Day 10",
+            "title": "Badrinath to Rudraprayag",
+            "desc": "Morning darshan at Badrinath Temple. Visit Mana Village (last Indian village), Vyas Gufa, Bhim Pul. Drive to Rudraprayag (160 km, 5-6 hrs). Overnight at Rudraprayag."
+          },
+          {
+            "day": "Day 11",
+            "title": "Rudraprayag to Haridwar/Rishikesh",
+            "desc": "Drive to Haridwar/Rishikesh (165 km, 5-6 hrs). Stop at Devprayag — the Sangam of Alaknanda and Bhagirathi forming River Ganga. Evening at leisure. Overnight stay."
+          },
+          {
+            "day": "Day 12",
+            "title": "Haridwar to Delhi",
+            "desc": "After breakfast, depart for Delhi (230 km, 5-6 hrs). Arrive by evening with memories of a lifetime. Char Dham Yatra complete."
+          }
+        ],
+        "whyChoose": [
+          {
+            "title": "Experienced Hill Drivers",
+            "desc": "Our drivers have 10+ years of experience on Char Dham mountain roads. They know every turn, every halt point, and every safe stop along the route."
+          },
+          {
+            "title": "24/7 On-Trip Support",
+            "desc": "Dedicated trip coordinator available round the clock during your yatra. Any issue — mechanical, medical, or logistical — we handle it immediately."
+          },
+          {
+            "title": "Flexible Itinerary",
+            "desc": "Your Char Dham Yatra, your way. Add extra days, skip a stop, explore side attractions — our packages are fully customizable to your spiritual journey."
+          },
+          {
+            "title": "Transparent Pricing",
+            "desc": "No hidden charges, no surprise costs. Fuel, tolls, and driver charges are included. You only pay for accommodation, meals, and parking."
+          },
+          {
+            "title": "4x4 Mountain Capability",
+            "desc": "The Fortuner's 4WD system provides unmatched traction on wet, unpaved, and steep mountain roads. The safest vehicle choice for Char Dham Yatra, especially during rains."
+          },
+          {
+            "title": "Premium Luxury Experience",
+            "desc": "Leather seats, sunroof, cruise control, and advanced safety features make the Fortuner a VIP experience. Your pilgrimage deserves the best vehicle."
+          }
+        ],
+        "features": [
+          "AC",
+          "4x4 Available",
+          "Leather Seats",
+          "Cruise Control",
+          "Power Boot",
+          "Sunroof",
+          "ADAS Safety",
+          "Hill Descent Control"
+        ],
+        "faqs": [
+          {
+            "question": "What is the cost of Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) by Toyota Fortuner from Delhi?",
+            "answer": "The estimated cost of Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) by Toyota Fortuner from Delhi starts at approximately ₹85,500. This includes vehicle rental, fuel, driver charges, and all toll taxes. GST (5%) is additional. Exact fare depends on the number of days and actual kilometers traveled."
+          },
+          {
+            "question": "Is Toyota Fortuner suitable for Char Dham mountain roads?",
+            "answer": "Yes, the Toyota Fortuner is one of the best vehicles for Himalayan roads. With 4x4 capability, high ground clearance, and powerful diesel engine, the Fortuner can handle even the roughest mountain terrain with ease."
+          },
+          {
+            "question": "How many passengers can travel in the Toyota Fortuner for Char Dham Yatra?",
+            "answer": "The Toyota Fortuner can comfortably accommodate 7 passengers with luggage space for 4 Large + 2 Small. For Char Dham Yatra, we recommend 6-7 passengers for a comfortable long journey."
+          },
+          {
+            "question": "What is included in the Toyota Fortuner Char Dham package?",
+            "answer": "Our Toyota Fortuner Char Dham package includes: the vehicle with AC, an experienced hill-route driver, fuel for the entire journey, all toll taxes, and driver allowance. You only need to arrange accommodation, meals, and parking charges. We can also arrange hotel bookings at discounted rates."
+          },
+          {
+            "question": "Can we customize the Char Dham Yatra (Yamunotri, Gangotri, Kedarnath, Badrinath) itinerary?",
+            "answer": "Absolutely! Our Char Dham Yatra itineraries are fully customizable. You can add or remove stops, extend days at particular Dhams, include nearby attractions like Auli, Chopta, or Valley of Flowers, or modify the route as per your preferences. Call us at 7668570551 to discuss your custom itinerary."
+          },
+          {
+            "question": "Is the Fortuner worth the extra cost for Char Dham Yatra?",
+            "answer": "If comfort and safety are your priority, absolutely. The Fortuner offers: 4x4 capability for unpaved mountain stretches, leather seats, cruise control for highway sections, hill descent control, advanced safety features, and a commanding driving position. For VIP travelers and those who want the best experience, the Fortuner is unmatched."
+          },
+          {
+            "question": "Does the Fortuner have 4x4 for mountain roads?",
+            "answer": "Yes, our Fortuner fleet includes 4x4 variants specifically for mountain routes. The 4WD system with low-range gearing provides exceptional traction on steep, unpaved, and wet mountain roads. This makes the Fortuner the safest choice for Char Dham Yatra, especially during monsoon season."
+          },
+          {
+            "question": "Is night driving allowed on Char Dham routes?",
+            "answer": "No, the BRO (Border Roads Organisation) and state authorities do not allow night driving on most Char Dham mountain roads for safety reasons. All our itineraries are planned for daytime driving only. This is why adequate number of days is important for a comfortable Char Dham Yatra."
+          },
+          {
+            "question": "What documents do I need for Char Dham Yatra 2026?",
+            "answer": "For Char Dham Yatra 2026, you need: (1) Valid Government ID (Aadhaar/Voter ID/Passport), (2) Char Dham Yatra registration (biometric at Haridwar/Rishikesh), (3) Medical fitness certificate for senior citizens (above 75 years), (4) 2 passport-size photos. We assist with the registration process at no extra cost."
+          }
+        ],
+        "images": {
+          "hero": "/images/car/premium_suv.jpg",
+          "vehicle": "/images/car/premium_suv.jpg",
+          "gallery": [
+            "/images/wedding/luxury_car.jpg",
+            "/images/car/innova_crysta.jpg",
+            "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+            "/images/sightseeing/Char_Dham/Badrinath_Temple.jpg",
+            "/images/sightseeing/Haridwar/Ganga_Aarti.jpg",
+            "/images/sightseeing/Rishikesh/River_Rafting.jpg"
+          ]
+        },
+        "seo": {
+          "title": "Luxury Char Dham Yatra Package 2026 | Fortuner, Premium SUV | VIP",
+          "description": "Premium luxury Char Dham Yatra package by Fortuner/XUV700. 4x4 SUV, leather seats, VIP experience. 12-day all-inclusive. Call 7668570551.",
+          "keywords": [
+            "luxury chardham yatra",
+            "premium chardham package",
+            "fortuner chardham package",
+            "vip chardham yatra",
+            "luxury car chardham"
+          ]
+        },
+        "originData": {
+          "name": "Delhi",
+          "distances": {
+            "chardham": {
+              "km": 1600,
+              "totalKm": 3200,
+              "days": "11N/12D"
+            },
+            "kedarnath": {
+              "km": 460,
+              "totalKm": 920,
+              "days": "5N/6D"
+            },
+            "badrinath": {
+              "km": 530,
+              "totalKm": 1060,
+              "days": "5N/6D"
+            },
+            "doDham": {
+              "km": 530,
+              "totalKm": 1400,
+              "days": "7N/8D"
+            }
+          },
+          "heroImage": "/images/chardham/chardham-yatra-delhi-hero.webp",
+          "galleryImages": [
+            "/images/sightseeing/Haridwar/Ganga_Aarti.jpg",
+            "/images/sightseeing/Rishikesh/Laxman_Jhula.jpg",
+            "/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg",
+            "/images/sightseeing/Char_Dham/Badrinath_Temple.jpg"
+          ],
+          "description": "Starting from Delhi, the national capital, your Char Dham Yatra passes through the scenic corridors of Uttarakhand via Haridwar and Rishikesh before ascending into the Himalayan heights.",
+          "highlights": [
+            "Haridwar Ganga Aarti",
+            "Rishikesh Laxman Jhula",
+            "Devprayag Sangam",
+            "Himalayan Valleys"
+          ]
+        },
+        "relatedRoutes": [
+          "budget-sedan-package",
+          "family-ertiga-package",
+          "group-bus-package"
+        ]
+      }
+    }
+  },
+  "tours": {
+    "Agra": {
+      "count": 30,
+      "example": {
+        "slug": "taj-mahal-tour-with-guide-sedan",
+        "city": "Agra",
+        "cityKey": "agra",
+        "group": "A",
+        "cluster": "A1",
+        "vehicleSlug": "swift-dzire",
+        "vehicle": "Swift Dzire",
+        "vehicleCategory": "Sedan",
+        "vehicleSeats": 4,
+        "vehicleImage": "/images/car/swift_dzire.jpg",
+        "vehicleBagSpace": "2 large + 1 small",
+        "monuments": [
+          "Taj Mahal",
+          "Agra Fort",
+          "Itimad-ud-Daulah",
+          "Mehtab Bagh"
+        ],
+        "duration": "Full Day (10 hrs)",
+        "distance": "50 km local",
+        "vehicleFare": 2500,
+        "guideFee": 1500,
+        "bundledFare": 4000,
+        "headline": "Taj Mahal Tour with Licensed Guide — Sedan",
+        "intro": "A full-day private Taj Mahal tour in a 4-seater Swift Dzire sedan with a Ministry-of-Tourism licensed English-speaking guide. Covers Taj Mahal, Agra Fort, Itimad-ud-Daulah and Mehtab Bagh — bundled price, no surprise fees, hotel pickup included.",
+        "includes": [
+          "Swift Dzire (Sedan) for the duration of the tour",
+          "Licensed Ministry-of-Tourism tour guide",
+          "Fuel + driver allowance + parking",
+          "Bottled water (1 L per person, per day)",
+          "Tolls on the agreed route",
+          "Pickup & drop at hotel / station / airport in the city"
+        ],
+        "excludes": [
+          "Monument entry tickets (Taj ₹1,300 / Agra Fort ₹650 etc.)",
+          "Meals & beverages",
+          "Tips for guide & driver (discretionary)",
+          "Personal expenses, shopping",
+          "Camera / video charges at monuments"
+        ],
+        "itinerary": [
+          {
+            "day": "Morning",
+            "stops": [
+              {
+                "time": "06:30 AM",
+                "stop": "Hotel Pickup",
+                "detail": "Driver + licensed guide arrive at lobby with name board."
+              },
+              {
+                "time": "07:00 AM",
+                "stop": "Taj Mahal — East/West Gate",
+                "detail": "Skip-the-line entry. 2 hours guided tour of the mausoleum, gardens, mosque & Mihman Khana."
+              }
+            ]
+          },
+          {
+            "day": "Mid-Day",
+            "stops": [
+              {
+                "time": "10:00 AM",
+                "stop": "Agra Fort",
+                "detail": "Diwan-i-Khas, Sheesh Mahal, Musamman Burj — where Shah Jahan was imprisoned with Taj view."
+              },
+              {
+                "time": "12:30 PM",
+                "stop": "Lunch — Mughal Cuisine",
+                "detail": "Recommended restaurant on Fatehabad Road (paid separately)."
+              }
+            ]
+          },
+          {
+            "day": "Afternoon",
+            "stops": [
+              {
+                "time": "02:00 PM",
+                "stop": "Itimad-ud-Daulah (Baby Taj)",
+                "detail": "Marble inlay precursor to the Taj Mahal — quieter & photogenic."
+              },
+              {
+                "time": "03:30 PM",
+                "stop": "Mehtab Bagh",
+                "detail": "Garden across the Yamuna with the iconic Taj Mahal back-view at sunset."
+              },
+              {
+                "time": "05:30 PM",
+                "stop": "Drop at Hotel / Station",
+                "detail": "Pickup driver returns; guide signs off."
+              }
+            ]
+          }
+        ],
+        "heroImage": "/images/sightseeing/Agra/Taj_mahal.jpg",
+        "gallery": [
+          "/images/sightseeing/Agra/Taj_mahal.jpg",
+          "/images/sightseeing/Agra/agra_fort.jpg",
+          "/images/sightseeing/Agra/Fathepur_shikiri.jpg",
+          "/images/sightseeing/Agra/Mehtab_Bagh.jpg",
+          "/images/sightseeing/Agra/Baby_Taj.jpg",
+          "/images/sightseeing/Agra/Diwan_i_kHAS.jpg",
+          "/images/sightseeing/Agra/Jama_Masjid.jpg"
+        ],
+        "guideLanguage": null,
+        "languageNative": null,
+        "lastReviewed": "2026-04-29",
+        "pickupCity": "Agra"
+      }
+    },
+    "Delhi → Agra": {
+      "count": 16,
+      "example": {
+        "slug": "taj-mahal-tour-from-delhi-with-guide-sedan",
+        "city": "Delhi → Agra",
+        "cityKey": "delhi",
+        "group": "A",
+        "cluster": "A2",
+        "vehicleSlug": "swift-dzire",
+        "vehicle": "Swift Dzire",
+        "vehicleCategory": "Sedan",
+        "vehicleSeats": 4,
+        "vehicleImage": "/images/car/swift_dzire.jpg",
+        "vehicleBagSpace": "2 large + 1 small",
+        "monuments": [
+          "Taj Mahal",
+          "Agra Fort",
+          "Itimad-ud-Daulah / Mehtab Bagh"
+        ],
+        "duration": "Full Day (15 hrs)",
+        "distance": "460 km round trip",
+        "vehicleFare": 5500,
+        "guideFee": 1500,
+        "bundledFare": 7000,
+        "headline": "Taj Mahal Tour from Delhi with Guide — Sedan",
+        "intro": "Same-day Taj Mahal tour from Delhi in a Swift Dzire sedan. Yamuna Expressway both ways, English-speaking Ministry-licensed guide joins in Agra. Pickup at Delhi hotel/airport at 06:00 AM, drop by 10:00 PM.",
+        "includes": [
+          "Swift Dzire (Sedan) for the duration of the tour",
+          "Licensed Ministry-of-Tourism tour guide",
+          "Fuel + driver allowance + parking",
+          "Bottled water (1 L per person, per day)",
+          "Tolls on the agreed route",
+          "Pickup & drop at hotel / station / airport in the city"
+        ],
+        "excludes": [
+          "Monument entry tickets (Taj ₹1,300 / Agra Fort ₹650 etc.)",
+          "Meals & beverages",
+          "Tips for guide & driver (discretionary)",
+          "Personal expenses, shopping",
+          "Camera / video charges at monuments"
+        ],
+        "itinerary": [
+          {
+            "day": "Pre-Dawn / Morning",
+            "stops": [
+              {
+                "time": "06:00 AM",
+                "stop": "Delhi Hotel Pickup",
+                "detail": "Driver + guide meet at lobby. Drive Yamuna Expressway."
+              },
+              {
+                "time": "09:30 AM",
+                "stop": "Reach Agra",
+                "detail": "Tea stop + freshen-up at partner hotel."
+              },
+              {
+                "time": "10:00 AM",
+                "stop": "Taj Mahal",
+                "detail": "Skip-line entry. 2-hr guided tour."
+              }
+            ]
+          },
+          {
+            "day": "Mid-Day",
+            "stops": [
+              {
+                "time": "12:30 PM",
+                "stop": "Lunch — Mughal Cuisine",
+                "detail": "Pinch of Spice / Esphahan recommendation."
+              },
+              {
+                "time": "02:00 PM",
+                "stop": "Agra Fort",
+                "detail": "Diwan-i-Khas, Sheesh Mahal, Musamman Burj."
+              }
+            ]
+          },
+          {
+            "day": "Evening",
+            "stops": [
+              {
+                "time": "04:00 PM",
+                "stop": "Itimad-ud-Daulah / Mehtab Bagh",
+                "detail": "Choose one based on time."
+              },
+              {
+                "time": "05:30 PM",
+                "stop": "Drive back to Delhi",
+                "detail": "Reach Delhi 09:00–10:00 PM."
+              }
+            ]
+          }
+        ],
+        "heroImage": "/images/sightseeing/Agra/Taj_mahal.jpg",
+        "gallery": [
+          "/images/sightseeing/Agra/Taj_mahal.jpg",
+          "/images/sightseeing/Agra/agra_fort.jpg",
+          "/images/sightseeing/Agra/Fathepur_shikiri.jpg",
+          "/images/sightseeing/Agra/Mehtab_Bagh.jpg",
+          "/images/sightseeing/Agra/Baby_Taj.jpg",
+          "/images/sightseeing/Agra/Diwan_i_kHAS.jpg",
+          "/images/sightseeing/Agra/Jama_Masjid.jpg"
+        ],
+        "guideLanguage": null,
+        "languageNative": null,
+        "lastReviewed": "2026-04-29",
+        "pickupCity": "Delhi"
+      }
+    },
+    "Delhi": {
+      "count": 7,
+      "example": {
+        "slug": "delhi-full-day-tour-with-guide-sedan",
+        "city": "Delhi",
+        "cityKey": "delhi",
+        "group": "A",
+        "cluster": "A3",
+        "vehicleSlug": "swift-dzire",
+        "vehicle": "Swift Dzire",
+        "vehicleCategory": "Sedan",
+        "vehicleSeats": 4,
+        "vehicleImage": "/images/car/swift_dzire.jpg",
+        "vehicleBagSpace": "2 large + 1 small",
+        "monuments": [
+          "Red Fort",
+          "Jama Masjid",
+          "India Gate",
+          "Qutub Minar",
+          "Lotus Temple",
+          "Humayun's Tomb"
+        ],
+        "duration": "Full Day (10 hrs)",
+        "distance": "70 km local",
+        "vehicleFare": 2800,
+        "guideFee": 1500,
+        "bundledFare": 4300,
+        "headline": "Delhi City Tour with Guide — Sedan",
+        "intro": "A full-day Old + New Delhi private tour in a Swift Dzire sedan with a Ministry-licensed guide. Six headline monuments, three UNESCO sites, one efficient day. Hotel pickup included.",
+        "includes": [
+          "Swift Dzire (Sedan) for the duration of the tour",
+          "Licensed Ministry-of-Tourism tour guide",
+          "Fuel + driver allowance + parking",
+          "Bottled water (1 L per person, per day)",
+          "Tolls on the agreed route",
+          "Pickup & drop at hotel / station / airport in the city"
+        ],
+        "excludes": [
+          "Monument entry tickets (Taj ₹1,300 / Agra Fort ₹650 etc.)",
+          "Meals & beverages",
+          "Tips for guide & driver (discretionary)",
+          "Personal expenses, shopping",
+          "Camera / video charges at monuments"
+        ],
+        "itinerary": [
+          {
+            "day": "Morning",
+            "stops": [
+              {
+                "time": "09:00 AM",
+                "stop": "Hotel Pickup",
+                "detail": "Driver + guide meet at lobby."
+              },
+              {
+                "time": "09:30 AM",
+                "stop": "Red Fort (Lal Qila)",
+                "detail": "UNESCO Mughal residence. Guide narrates 1857 to 1947 transition."
+              },
+              {
+                "time": "11:00 AM",
+                "stop": "Jama Masjid",
+                "detail": "India's largest mosque — climb the minaret (optional, ₹100)."
+              }
+            ]
+          },
+          {
+            "day": "Mid-Day",
+            "stops": [
+              {
+                "time": "12:00 PM",
+                "stop": "Chandni Chowk Walk",
+                "detail": "Spice market, Paranthe Wali Gali, silver bazaar — guided narration."
+              },
+              {
+                "time": "01:30 PM",
+                "stop": "Lunch break",
+                "detail": "Karim's or Paranthe Wali Gali (paid separately)."
+              },
+              {
+                "time": "02:30 PM",
+                "stop": "Raj Ghat",
+                "detail": "Mahatma Gandhi memorial."
+              }
+            ]
+          },
+          {
+            "day": "Afternoon",
+            "stops": [
+              {
+                "time": "03:30 PM",
+                "stop": "India Gate + Rajpath drive",
+                "detail": "Photo stop at the war memorial."
+              },
+              {
+                "time": "04:30 PM",
+                "stop": "Qutub Minar",
+                "detail": "UNESCO 12th-century minaret — Iron Pillar in the same complex."
+              },
+              {
+                "time": "06:00 PM",
+                "stop": "Lotus Temple (exterior)",
+                "detail": "Bahai house of worship — exterior view if time permits."
+              },
+              {
+                "time": "07:00 PM",
+                "stop": "Drop at Hotel",
+                "detail": "Tour concludes."
+              }
+            ]
+          }
+        ],
+        "heroImage": "/images/sightseeing/Delhi/Delhi_hero_section.jpg",
+        "gallery": [
+          "/images/sightseeing/Delhi/red_fort.jpg",
+          "/images/sightseeing/Delhi/India_Gate.jpg",
+          "/images/sightseeing/Delhi/Lotus Temple.jpg",
+          "/images/sightseeing/Delhi/Outub_Minar.jpg",
+          "/images/sightseeing/Delhi/Akshardham_Temple.jpg",
+          "/images/sightseeing/Delhi/Humayun's_Tomb.jpg",
+          "/images/sightseeing/Delhi/Raj_Ghat.jpg"
+        ],
+        "guideLanguage": null,
+        "languageNative": null,
+        "lastReviewed": "2026-04-29",
+        "pickupCity": "Delhi"
+      }
+    },
+    "Jaipur": {
+      "count": 6,
+      "example": {
+        "slug": "jaipur-full-day-tour-with-guide-sedan",
+        "city": "Jaipur",
+        "cityKey": "jaipur",
+        "group": "A",
+        "cluster": "A4",
+        "vehicleSlug": "swift-dzire",
+        "vehicle": "Swift Dzire",
+        "vehicleCategory": "Sedan",
+        "vehicleSeats": 4,
+        "vehicleImage": "/images/car/swift_dzire.jpg",
+        "vehicleBagSpace": "2 large + 1 small",
+        "monuments": [
+          "Amber Fort",
+          "City Palace",
+          "Hawa Mahal",
+          "Jantar Mantar",
+          "Jal Mahal"
+        ],
+        "duration": "Full Day (10 hrs)",
+        "distance": "60 km local",
+        "vehicleFare": 2800,
+        "guideFee": 1500,
+        "bundledFare": 4300,
+        "headline": "Jaipur City Tour with Guide — Sedan",
+        "intro": "A full-day Pink City private tour in a Swift Dzire sedan with a Ministry-licensed Jaipur guide. UNESCO Amber Fort, City Palace, Jantar Mantar, the iconic Hawa Mahal facade. Hotel pickup included.",
+        "includes": [
+          "Swift Dzire (Sedan) for the duration of the tour",
+          "Licensed Ministry-of-Tourism tour guide",
+          "Fuel + driver allowance + parking",
+          "Bottled water (1 L per person, per day)",
+          "Tolls on the agreed route",
+          "Pickup & drop at hotel / station / airport in the city"
+        ],
+        "excludes": [
+          "Monument entry tickets (Taj ₹1,300 / Agra Fort ₹650 etc.)",
+          "Meals & beverages",
+          "Tips for guide & driver (discretionary)",
+          "Personal expenses, shopping",
+          "Camera / video charges at monuments"
+        ],
+        "itinerary": [
+          {
+            "day": "Morning",
+            "stops": [
+              {
+                "time": "08:30 AM",
+                "stop": "Hotel Pickup",
+                "detail": "Driver + guide head to Amber Fort."
+              },
+              {
+                "time": "09:00 AM",
+                "stop": "Amber Fort",
+                "detail": "UNESCO hilltop fort — Sheesh Mahal, Diwan-e-Aam, optional jeep ride up."
+              },
+              {
+                "time": "11:30 AM",
+                "stop": "Jal Mahal",
+                "detail": "Photo stop at the floating palace."
+              }
+            ]
+          },
+          {
+            "day": "Mid-Day",
+            "stops": [
+              {
+                "time": "12:00 PM",
+                "stop": "Lunch break",
+                "detail": "Rajasthani thali on MI Road."
+              },
+              {
+                "time": "01:30 PM",
+                "stop": "City Palace + Jantar Mantar",
+                "detail": "Royal residence + 18th-century astronomical observatory (UNESCO)."
+              }
+            ]
+          },
+          {
+            "day": "Afternoon",
+            "stops": [
+              {
+                "time": "04:00 PM",
+                "stop": "Hawa Mahal",
+                "detail": "The 953-window pink-sandstone facade — best photographed from across the road."
+              },
+              {
+                "time": "05:00 PM",
+                "stop": "Johari & Bapu Bazaar",
+                "detail": "Block-print textiles, gemstones, mojaris."
+              },
+              {
+                "time": "06:30 PM",
+                "stop": "Drop at Hotel",
+                "detail": "Tour concludes."
+              }
+            ]
+          }
+        ],
+        "heroImage": "/images/sightseeing/Jaipur/jaipur_hero_section_image.jpg",
+        "gallery": [
+          "/images/sightseeing/Jaipur/amber_fort.jpg",
+          "/images/sightseeing/Jaipur/city_palace.jpg",
+          "/images/sightseeing/Jaipur/Hawa_Mahal.jpg",
+          "/images/sightseeing/Jaipur/Jal_Mahal.jpg",
+          "/images/sightseeing/Jaipur/jantar_mantar.jpg",
+          "/images/sightseeing/Jaipur/Albert_Hall_Museum.jpg",
+          "/images/sightseeing/Jaipur/Johari_bazar.jpg",
+          "/images/sightseeing/Jaipur/Nahargarh_Fort.jpg"
+        ],
+        "guideLanguage": null,
+        "languageNative": null,
+        "lastReviewed": "2026-04-29",
+        "pickupCity": "Jaipur"
+      }
+    },
+    "Delhi → Agra → Jaipur": {
+      "count": 11,
+      "example": {
+        "slug": "golden-triangle-tour-with-guide",
+        "city": "Delhi → Agra → Jaipur",
+        "cityKey": "goldentriangle",
+        "group": "A",
+        "cluster": "A5",
+        "vehicleSlug": "maharaja-tempo",
+        "vehicle": "Maharaja Tempo Traveller",
+        "vehicleCategory": "Premium Tempo",
+        "vehicleSeats": 17,
+        "vehicleImage": "/images/tempo/17_seater.jpg",
+        "vehicleBagSpace": "17 mid bags",
+        "monuments": [
+          "Delhi (Red Fort, Qutub, India Gate)",
+          "Agra (Taj, Fort)",
+          "Fatehpur Sikri",
+          "Jaipur (Amber, City Palace, Hawa Mahal)"
+        ],
+        "duration": "5 Days / 4 Nights",
+        "distance": "740 km",
+        "vehicleFare": 28000,
+        "guideFee": 7500,
+        "bundledFare": 35500,
+        "headline": "Golden Triangle Tour with Guide",
+        "intro": "India's most-loved 5-day itinerary — Delhi, Agra, Fatehpur Sikri, Jaipur — with a Ministry-licensed multilingual guide and a Maharaja Tempo Traveller. Hotels not included; we book or you book.",
+        "includes": [
+          "Maharaja Tempo Traveller (Premium Tempo) for the duration of the tour",
+          "Licensed Ministry-of-Tourism tour guide",
+          "Fuel + driver allowance + parking",
+          "Bottled water (1 L per person, per day)",
+          "Tolls on the agreed route",
+          "Pickup & drop at hotel / station / airport in the city"
+        ],
+        "excludes": [
+          "Monument entry tickets (Taj ₹1,300 / Agra Fort ₹650 etc.)",
+          "Meals & beverages",
+          "Tips for guide & driver (discretionary)",
+          "Personal expenses, shopping",
+          "Camera / video charges at monuments"
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1 — Delhi Arrival + City Tour",
+            "stops": [
+              {
+                "time": "AM",
+                "stop": "Airport / Station Pickup",
+                "detail": "Driver + English guide meet you with name board."
+              },
+              {
+                "time": "Day",
+                "stop": "Old & New Delhi",
+                "detail": "Red Fort, Jama Masjid, Chandni Chowk, Raj Ghat, India Gate, Qutub Minar, Lotus Temple."
+              },
+              {
+                "time": "PM",
+                "stop": "Hotel Check-in",
+                "detail": "Recommended 4-star hotels in Connaught Place / Karol Bagh."
+              }
+            ]
+          },
+          {
+            "day": "Day 2 — Delhi → Agra (230 km, 3.5 hrs)",
+            "stops": [
+              {
+                "time": "AM",
+                "stop": "Drive to Agra via Yamuna Expressway",
+                "detail": "Tea/snack stop midway."
+              },
+              {
+                "time": "Day",
+                "stop": "Taj Mahal + Agra Fort",
+                "detail": "Full guided tour of both UNESCO sites."
+              },
+              {
+                "time": "PM",
+                "stop": "Hotel Check-in (Agra)",
+                "detail": "Mehtab Bagh sunset add-on optional."
+              }
+            ]
+          },
+          {
+            "day": "Day 3 — Agra → Fatehpur Sikri → Jaipur (240 km, 5 hrs)",
+            "stops": [
+              {
+                "time": "AM",
+                "stop": "Fatehpur Sikri",
+                "detail": "Akbar's ghost capital — Buland Darwaza, Salim Chishti."
+              },
+              {
+                "time": "Day",
+                "stop": "Drive to Jaipur",
+                "detail": "Lunch en route — reach Jaipur by 5 PM."
+              },
+              {
+                "time": "PM",
+                "stop": "Hotel Check-in (Jaipur)",
+                "detail": "Optional Chokhi Dhani Rajasthani village dinner."
+              }
+            ]
+          },
+          {
+            "day": "Day 4 — Jaipur Sightseeing",
+            "stops": [
+              {
+                "time": "AM",
+                "stop": "Amber Fort",
+                "detail": "Sheesh Mahal, Diwan-e-Aam."
+              },
+              {
+                "time": "Day",
+                "stop": "City Palace + Jantar Mantar",
+                "detail": "UNESCO observatory."
+              },
+              {
+                "time": "PM",
+                "stop": "Hawa Mahal + Bazaars",
+                "detail": "Photo stop + shopping."
+              }
+            ]
+          },
+          {
+            "day": "Day 5 — Jaipur → Delhi Drop (270 km, 5 hrs)",
+            "stops": [
+              {
+                "time": "AM",
+                "stop": "Drive back to Delhi",
+                "detail": "Optional stop at Neemrana Fort for lunch."
+              },
+              {
+                "time": "PM",
+                "stop": "Drop at Airport / Hotel",
+                "detail": "Tour concludes."
+              }
+            ]
+          }
+        ],
+        "heroImage": "/images/sightseeing/Golden_Triangle/Golden_triangle_hero_section.jpg",
+        "gallery": [
+          "/images/sightseeing/Agra/Taj_mahal.jpg",
+          "/images/sightseeing/Jaipur/amber_fort.jpg",
+          "/images/sightseeing/Delhi/red_fort.jpg",
+          "/images/sightseeing/Agra/agra_fort.jpg",
+          "/images/sightseeing/Delhi/India_Gate.jpg",
+          "/images/sightseeing/Jaipur/Hawa_Mahal.jpg"
+        ],
+        "guideLanguage": null,
+        "languageNative": null,
+        "lastReviewed": "2026-04-29",
+        "pickupCity": "Delhi → Agra → Jaipur"
+      }
+    },
+    "India": {
+      "count": 10,
+      "example": {
+        "slug": "english-speaking-tour-guide",
+        "city": "India",
+        "cityKey": "goldentriangle",
+        "group": "B",
+        "cluster": "B",
+        "vehicleSlug": "innova-crysta",
+        "vehicle": "Toyota Innova Crysta",
+        "vehicleCategory": "Premium SUV",
+        "vehicleSeats": 7,
+        "vehicleImage": "/images/car/innova_crysta.jpg",
+        "vehicleBagSpace": "3 large + 2 small",
+        "monuments": [
+          "Taj Mahal",
+          "Red Fort",
+          "Amber Fort",
+          "Hawa Mahal",
+          "Qutub Minar"
+        ],
+        "duration": "Per-tour booking",
+        "distance": "India-wide service",
+        "vehicleFare": 0,
+        "guideFee": 1500,
+        "bundledFare": 1500,
+        "headline": "English-Speaking Tour Guide in India",
+        "intro": "Hire a Ministry-of-Tourism licensed English-speaking tour guide (English) anywhere in North India — Delhi, Agra, Jaipur, Golden Triangle. Day rate ₹1,500. Most widely available, daily rate ₹1,500.",
+        "includes": [
+          "Ministry-of-Tourism licensed English-speaking tour guide",
+          "Photo of guide license sent to you on confirmation",
+          "Per-day rate is fixed; no per-language surcharge after booking",
+          "Cancellation up to 48 hrs before tour — full refund"
+        ],
+        "excludes": [
+          "Vehicle (book separately or as a bundle)",
+          "Monument entries, meals, tips"
+        ],
+        "itinerary": [
+          {
+            "day": "Morning",
+            "stops": [
+              {
+                "time": "06:30 AM",
+                "stop": "Hotel Pickup",
+                "detail": "Driver + licensed guide arrive at lobby with name board."
+              },
+              {
+                "time": "07:00 AM",
+                "stop": "Taj Mahal — East/West Gate",
+                "detail": "Skip-the-line entry. 2 hours guided tour of the mausoleum, gardens, mosque & Mihman Khana."
+              }
+            ]
+          },
+          {
+            "day": "Mid-Day",
+            "stops": [
+              {
+                "time": "10:00 AM",
+                "stop": "Agra Fort",
+                "detail": "Diwan-i-Khas, Sheesh Mahal, Musamman Burj — where Shah Jahan was imprisoned with Taj view."
+              },
+              {
+                "time": "12:30 PM",
+                "stop": "Lunch — Mughal Cuisine",
+                "detail": "Recommended restaurant on Fatehabad Road (paid separately)."
+              }
+            ]
+          },
+          {
+            "day": "Afternoon",
+            "stops": [
+              {
+                "time": "02:00 PM",
+                "stop": "Itimad-ud-Daulah (Baby Taj)",
+                "detail": "Marble inlay precursor to the Taj Mahal — quieter & photogenic."
+              },
+              {
+                "time": "03:30 PM",
+                "stop": "Mehtab Bagh",
+                "detail": "Garden across the Yamuna with the iconic Taj Mahal back-view at sunset."
+              },
+              {
+                "time": "05:30 PM",
+                "stop": "Drop at Hotel / Station",
+                "detail": "Pickup driver returns; guide signs off."
+              }
+            ]
+          }
+        ],
+        "heroImage": "/images/sightseeing/Agra/Taj_mahal.jpg",
+        "gallery": [
+          "/images/sightseeing/Agra/Taj_mahal.jpg",
+          "/images/sightseeing/Jaipur/amber_fort.jpg",
+          "/images/sightseeing/Delhi/red_fort.jpg",
+          "/images/sightseeing/Agra/agra_fort.jpg",
+          "/images/sightseeing/Delhi/India_Gate.jpg",
+          "/images/sightseeing/Jaipur/Hawa_Mahal.jpg"
+        ],
+        "guideLanguage": "English",
+        "languageNative": "English",
+        "lastReviewed": "2026-04-29",
+        "pickupCity": "India"
+      }
+    }
+  },
+  "bestTimeExample": {
+    "slug": "manali",
+    "destination": "Manali",
+    "overview": "Manali is a year-round destination. Summer (March-June) is perfect for adventure, while winter (December-February) brings snowfall. Monsoon has landslide risks.",
+    "recommendedMonths": [
+      "March",
+      "April",
+      "May",
+      "June",
+      "October",
+      "November",
+      "December",
+      "January"
+    ],
+    "peakSeason": "April to June and December to January",
+    "offSeason": "July to September (monsoon)",
+    "idealDuration": "3-5 days",
+    "seasons": [
+      {
+        "name": "Summer",
+        "months": "Mar-Jun",
+        "temp": "10-25°C",
+        "crowd": "Very High",
+        "pricing": "Peak",
+        "description": "Ideal for Rohtang Pass, Solang Valley, and river rafting. Book accommodation well in advance."
+      },
+      {
+        "name": "Monsoon",
+        "months": "Jul-Sep",
+        "temp": "15-22°C",
+        "crowd": "Low",
+        "pricing": "Budget",
+        "description": "Heavy rainfall with landslide risk. Rohtang Pass closed. Roads can be treacherous."
+      },
+      {
+        "name": "Winter",
+        "months": "Oct-Feb",
+        "temp": "-5-15°C",
+        "crowd": "High",
+        "pricing": "Peak",
+        "description": "Snowfall from December. Skiing at Solang Valley. Old Manali cafes are cozy. Carry heavy winter gear."
+      }
+    ],
+    "festivals": [
+      {
+        "name": "Winter Carnival",
+        "month": "January",
+        "description": "Cultural performances, folk dances, and adventure sports competitions in the snow."
+      },
+      {
+        "name": "Kullu Dussehra",
+        "month": "October",
+        "description": "Week-long festival in Kullu Valley with deity processions and folk performances."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the best time to visit Manali?",
+        "answer": "The best time to visit Manali is during April to June and December to January (March, April, May). Weather is pleasant, all attractions are fully accessible, and it's the most comfortable season for sightseeing. Avoid July to September (monsoon) unless you prefer fewer crowds and budget pricing."
+      },
+      {
+        "question": "Is Manali good to visit in monsoon (July-September)?",
+        "answer": "Monsoon in Manali (15-22°C): Heavy rainfall with landslide risk. Rohtang Pass closed. Roads can be treacherous. Crowds are low, pricing is budget. Carry rain gear and expect some slippery conditions at outdoor sites."
+      },
+      {
+        "question": "What is the cheapest time to visit Manali?",
+        "answer": "The cheapest time to visit Manali is July to September (monsoon). You'll save 30-50% on hotels and 15-20% on cab rates compared to April to June and December to January. Triveni Cabs™ rates stay transparent year-round — no surge pricing. Call 7668570551 for the current rate on your dates."
+      },
+      {
+        "question": "How many days are enough for Manali?",
+        "answer": "3-5 days is ideal for Manali. This covers the major attractions at a relaxed pace with time for local food and shopping. Add 1-2 extra days if you want to include nearby day trips. Book a multi-day cab with Triveni for flexible itineraries and the same driver throughout."
+      },
+      {
+        "question": "Is it too hot to visit Manali in summer (April-June)?",
+        "answer": "Summer in Manali (10-25°C): Ideal for Rohtang Pass, Solang Valley, and river rafting. Book accommodation well in advance. If you must travel, plan outdoor activities for early morning and evening. All Triveni cabs are fully AC and fuel is included — no summer surge."
+      },
+      {
+        "question": "How cold does Manali get in winter (December-February)?",
+        "answer": "Winter in Manali (-5-15°C): Snowfall from December. Skiing at Solang Valley. Old Manali cafes are cozy. Carry heavy winter gear. Pack layers, a warm jacket, and expect chilly mornings. Most travelers consider this the most atmospheric time to visit."
+      },
+      {
+        "question": "Should I plan my Manali trip around Winter Carnival?",
+        "answer": "Winter Carnival (January) is one of Manali's biggest festivals and a powerful reason to visit — but hotels book out 2-3 months in advance and rates rise 30-60%. Book your Triveni cab early to lock in the standard rate. Some routes see heavy traffic; allow an extra hour buffer."
+      },
+      {
+        "question": "What should I pack when visiting Manali?",
+        "answer": "Pack for April to June and December to January: comfortable walking shoes, sun hat, sunscreen, a refillable water bottle, and a light jacket for mornings/evenings. Check the weather guide above for the specific month. Cabs have ample luggage space — no need to over-pack."
+      },
+      {
+        "question": "Can I book a cab from Delhi, Agra, or Jaipur to Manali?",
+        "answer": "Yes — Triveni Cabs™ operates one-way and round-trip cabs from Delhi, Agra, Jaipur, Chandigarh, and other major North India hubs to Manali. Sedan ₹11/km, SUV ₹15/km, Tempo Traveller from ₹23/km. Toll, fuel, and driver allowance included. Book at 7668570551 or WhatsApp for instant quote."
+      },
+      {
+        "question": "Is Manali good for a weekend trip?",
+        "answer": "Manali works for a 2-day weekend trip if you start early Friday or Saturday morning. Triveni's one-way cabs let you book the outbound leg only — save 50% versus a traditional round trip. For a weekend that feels relaxed, consider starting Thursday night or leaving Monday morning."
+      },
+      {
+        "question": "Is Manali safe for solo travelers and women?",
+        "answer": "Manali is generally safe for solo and women travelers during daytime, especially in tourist areas. For cab travel, Triveni provides driver photo + live GPS share with family, verified drivers, and 24/7 support. Preferred for women solo travelers — driver details and car number are shared in advance via WhatsApp."
+      },
+      {
+        "question": "How reliable is the weather in Manali during April to June and December to January?",
+        "answer": "Weather during April to June and December to January in Manali is historically stable — clear skies, predictable temperatures, minimal rain disruption. This is exactly why March, April, May are recommended. Check a 10-day forecast 2 weeks before travel for final confirmation."
+      },
+      {
+        "question": "Which is better for Manali — self-drive, train, or cab?",
+        "answer": "Cab wins on flexibility (any stop, any time), comfort (AC, luggage), and group economics (3-6 people share one fare). Self-drive adds fuel, toll, parking, and driver fatigue on long routes. Train is good for fixed point-to-point but no sightseeing flexibility. Triveni's transparent per-km pricing is typically 25-40% cheaper than a traditional package tour."
+      },
+      {
+        "question": "How far in advance should I book a cab for Manali?",
+        "answer": "For April to June and December to January, book 2-3 weeks in advance to guarantee your preferred vehicle type. For off-season, 3-5 days is enough. Festival weeks (like Winter Carnival) — book 30+ days ahead. Triveni Cabs™ allows free cancellation up to 2 hours before pickup, so early booking carries no risk."
+      }
+    ]
+  }
+}
