@@ -18,6 +18,10 @@ export default function CategoryHubClient({
   breadcrumbLabel,
   items = [],
   waText,
+  // Week 56: the detail sections were rendering as a sibling after </main>,
+  // so the page's own fare table and questions sat outside its primary
+  // content. They belong inside, ahead of the closing call to action.
+  children,
 }) {
   const count = items.length;
   const wa = `${WA}?text=${encodeURIComponent(waText || `Hi, I want to book a cab. (${breadcrumbLabel || title})`)}`;
@@ -89,6 +93,11 @@ export default function CategoryHubClient({
           ))}
         </ul>
       </section>
+
+      {/* Page detail: fare table, what you can book, questions. Supplied by the
+          hub's own page file from its family data, so a hub with nothing to add
+          renders nothing here. */}
+      {children}
 
       {/* Bottom CTA */}
       <section className="bg-slate-900 text-white">

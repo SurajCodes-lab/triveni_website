@@ -120,6 +120,41 @@ string retention was corrected and the production baseline was saved to
 - Build `zvFnif-P7Hp83Fjq0avlO`, deployed and verified over public HTTPS. See
   `phase9-implementation-and-deployment.md`.
 
+## Phases 10 and 11 — deployed
+
+- Phase 10, the interface audit: 13 fixes across 14 templates, including the
+  booking button that failed contrast on all 4,400 pages, call and WhatsApp on
+  36 city pages that were script handlers rather than links, duplicate
+  breadcrumbs on every blog post, and 112 pieces of hero text at 30 to 40%
+  white. It also found nine false review-count claims, including one in the
+  sitewide meta description and three in competitor comparison tables; all now
+  carry the verified 354. Build `dVtmCzzfeEqQ4fLzM1Z-A`.
+- Phase 11, internal linking and entity schema. Counting only links inside page
+  content, the commercial hubs were starved: cab service 28, taxi fare 18, fare
+  calculator 0, against tempo traveller 1,049 and one-way cab 994. The homepage
+  linked none of the starved hubs and two of its cards pointed at the wrong
+  page. Pages carrying a contextual link into the cab service family went from
+  28 to 1,093 and into taxi fare from 18 to 855. Four files redeclaring the
+  business entity under the sitewide identifier were page-scoped. Build
+  `4Skrx_DQ4GFsP8AzSh1dq`.
+- Both deployed and verified over public HTTPS. See
+  `phase10-ui-ux-audit-and-fixes.md` and
+  `phase11-internal-linking-and-entity.md`.
+
+## Phase 12 — deployed
+
+- The two thinnest head-term hubs, cab service and taxi fare, rebuilt on the
+  shape their siblings already use. Both were 130 words with no service, offer
+  or fare markup, targeting terms that return no impressions.
+- Content inside the main element went from 130 words to 765 and 898, with 20
+  and 36 table rows, every figure read from the family's own records. Both now
+  emit Service and AggregateOffer with a real price range, plus FAQPage.
+- A placement fault was caught by measurement rather than by inspection: the
+  first build rendered the sections outside the main element, where a text
+  search found them but a structural one did not.
+- Build `5onaNK_2B1YDUWYURcnZY`, deployed and verified. See
+  `phase12-head-term-hubs.md`.
+
 ## Market-pricing request
 
 The owner additionally requested market research and price updates on

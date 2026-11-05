@@ -1,0 +1,16 @@
+
+> triveni@0.1.0 seo:check
+> node scripts/seo-check.mjs
+
+seo-check — 4370 prerendered pages
+
+warn   city-intent-competition (62)
+         agra — generic city cab  5 pages answering one question: /agra, /cab-service/agra, /local-taxi/agra, /outstation-cabs/agra, /taxi-fare/agra
+         agra — event transport  10 pages answering one question: /event-transportation-service/city/agra, /event-transportation-service/concert-festival-transport/agra, /event-transportation-service/corporate-event-transport/agra, /event-transportation-service/destination-wedding-transport/agra, /event-transportation-service/exhibition-transport/agra, /event-transportation-service/political-rally-transport/agra … +4
+         agra — tempo / vehicle hire  3 pages answering one question: /force-urbania/agra, /maharaja-tempo-traveller/agra, /tempo-traveller/agra
+         ajmer — generic city cab  3 pages answering one question: /ajmer, /cab-service/ajmer, /local-taxi/ajmer
+         ajmer — tempo / vehicle hire  3 pages answering one question: /force-urbania/ajmer, /maharaja-tempo-traveller/ajmer, /tempo-traveller/ajmer
+         ... and 57 more
+
+0 error(s), 62 warning(s)
+seo-check passed.

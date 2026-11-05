@@ -15,7 +15,7 @@ if (/^phase(6|7|8|9|10)$/.test(phase)) routes.push('/tours-with-guide/agra-schoo
 // The homepage, the two category hubs and the fare calculator are navigation
 // pages and carry no answer block by design, so they are not checked here:
 // this check requires one on every route it visits.
-if (/^phase11$/.test(phase)) routes.push('/cab-service/agra', '/cab-service-near-me');
+if (/^phase1[12]$/.test(phase)) routes.push('/cab-service/agra', '/cab-service-near-me');
 if (/^phase1[01]$/.test(phase)) routes.push('/wedding/agra', '/toll-cost/delhi-to-haridwar', '/contact', '/corporate-transportation-service/agra/banks-financial');
 if (/^phase(8|9|10)$/.test(phase)) routes.push('/agra-food-tour', '/shimla-vs-manali', '/sedan-cab-on-rent', '/school-trip-bus-rental', '/christmas-new-year-cab-packages', '/force-urbania-vs-tempo-traveller', '/char-dham-yatra-by-tempo-traveller', '/places-to-visit-near-agra', '/same-day-jaipur-tour-from-delhi');
 if (/^phase(7|8|9|10)$/.test(phase)) routes.push('/local-taxi/agra', '/outstation-cabs/ahmedabad', '/sightseeing/agra-etmad-mehtab-bagh-tour', '/corporate-transportation-service/agra/banks-financial', '/event-transportation-service/concert-festival-transport/agra', '/distance/delhi-to-agra', '/travel-by-car/delhi-to-agra', '/round-trip/agra-to-jaipur', '/one-way-cab/agra-to-delhi');
