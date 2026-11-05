@@ -133,7 +133,7 @@ export default function LocalTaxiPage() {
               </div>
 
               <h1 className="speakable-headline text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-[1.1]">
-                Local Taxi<br />
+                Local Taxi{' '}{' '}<br />{' '}
                 <span className="text-stone-900/80">By the Hour</span>
               </h1>
 

@@ -89,8 +89,8 @@ export default function FriendsTripClient({ data }) {
 
           <h1 className="speakable-headline font-display-serif mb-6 max-w-3xl text-3xl font-bold leading-[1.08] sm:text-4xl md:text-5xl lg:text-6xl">
             {isBachelor
-              ? <><span className="text-gold-foil">Bachelor Trip</span><span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl lg:text-3xl">North India Adventures</span></>
-              : <>Friends Trip to <span className="text-gold-foil">{data.destination}</span><span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl lg:text-3xl">by Tempo Traveller from Delhi</span></>
+              ? <><span className="text-gold-foil">Bachelor Trip</span>{' '}<span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl lg:text-3xl">North India Adventures</span></>
+              : <>Friends Trip to <span className="text-gold-foil">{data.destination}</span>{' '}<span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl lg:text-3xl">by Tempo Traveller from Delhi</span></>
             }
           </h1>
 

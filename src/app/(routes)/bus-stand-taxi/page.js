@@ -215,7 +215,7 @@ export default function BusStandTaxiHubPage() {
               </div>
 
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                <span className={FOIL}>Bus Stand &amp; ISBT</span>
+                <span className={FOIL}>Bus Stand &amp; ISBT</span>{' '}
                 <span className="block text-white">Taxi Service Across India</span>
               </h1>
 

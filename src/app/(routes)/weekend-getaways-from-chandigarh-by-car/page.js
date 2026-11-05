@@ -174,10 +174,10 @@ export default function WeekendGetawaysFromChandigarhPage() {
                   <span className="text-cyan-300 text-sm font-medium tracking-wide uppercase">Gateway to the Himalayas</span>
                 </div>
                 <h1 className="speakable-headline text-5xl md:text-7xl font-black mb-6 leading-[0.9]">
-                  <span className="text-white">Weekend</span>
-                  <br />
-                  <span className="text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-teal-300 bg-clip-text">Getaways</span>
-                  <br />
+                  <span className="text-white">Weekend</span>{' '}
+                  <br />{' '}
+                  <span className="text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-teal-300 bg-clip-text">Getaways</span>{' '}
+                  <br />{' '}
                   <span className="text-slate-500 text-3xl md:text-4xl font-light">from The City Beautiful</span>
                 </h1>
                 <p className="speakable-lead text-slate-400 text-lg mb-10 max-w-xl leading-relaxed">

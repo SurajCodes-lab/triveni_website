@@ -17,6 +17,9 @@ import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveSpecialTransportAnswer } from '@/utilis/week56TemplateAnswers';
+
 const SpecialTransportClient = ({ service, heroImage, fleetImages }) => {
   const [showAllFeatures, setShowAllFeatures] = useState(false);
 
@@ -86,8 +89,8 @@ const SpecialTransportClient = ({ service, heroImage, fleetImages }) => {
 
           {/* Title */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-6 leading-tight tracking-tight">
-            <span className="text-white drop-shadow-lg">{service.serviceType}</span>
-            <br />
+            <span className="text-white drop-shadow-lg">{service.serviceType}</span>{' '}
+            <br />{' '}
             <span className="shimmer-amber">Safe &amp; Reliable</span>
           </h1>
 
@@ -136,6 +139,9 @@ const SpecialTransportClient = ({ service, heroImage, fleetImages }) => {
           </div>
         </div>
       </section>
+
+      {/* Week 56: the page's short answer, derived from the facts this template already renders. */}
+      {(() => { const a = deriveSpecialTransportAnswer(service); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} /> : null; })()}
 
       {/* SERVICE FEATURES - Badge/certificate style cards */}
       <section className="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white">

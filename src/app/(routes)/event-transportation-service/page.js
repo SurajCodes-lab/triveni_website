@@ -487,7 +487,7 @@ export default function EventTransportationPage() {
                 </div>
 
                 <h1 className="speakable-headline font-display-serif text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05]">
-                  Event Transportation
+                  Event Transportation{' '}
                   <span className="block mt-2 text-gold-foil">
                     Service
                   </span>

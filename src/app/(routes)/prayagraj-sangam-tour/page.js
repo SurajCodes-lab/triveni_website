@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Navigation } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -129,8 +130,8 @@ export default function PrayagrajSangamTour() {
                 </div>
 
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.08]">
-                  Prayagraj<br />
-                  <span className="text-transparent bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-300 bg-clip-text">Triveni Sangam</span>
+                  Prayagraj{' '}{' '}<br />{' '}
+                  <span className="text-transparent bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-300 bg-clip-text">Triveni Sangam</span>{' '}
                   <br />Tour
                 </h1>
 
@@ -235,6 +236,8 @@ export default function PrayagrajSangamTour() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="prayagraj-sangam-tour" tone="light" />
 
         {/* SVG Triple-wave divider — three rivers flowing */}
         <div className="relative -mt-1">

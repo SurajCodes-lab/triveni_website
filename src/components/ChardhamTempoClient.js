@@ -80,7 +80,7 @@ export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 
                     <div
                     >
                         <h1 className="speakable-headline font-display-serif text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 drop-shadow-2xl leading-[1.05] tracking-tight">
-                            {title}
+                            {title}{' '}
                             <span className="mt-2 block text-gold-foil text-3xl md:text-5xl lg:text-6xl">by Tempo Traveller</span>
                         </h1>
 

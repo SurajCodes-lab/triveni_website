@@ -322,7 +322,7 @@ export default function CityRoutesMainClient({ data }) {
 
                 {/* Main Title */}
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-white mb-4 leading-[1.1]">
-                  Outstation Taxi to
+                  Outstation Taxi to{' '}
                   <span className="block text-[#FACF2D]">500+ Destinations</span>
                 </h1>
 

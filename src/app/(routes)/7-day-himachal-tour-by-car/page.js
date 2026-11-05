@@ -179,10 +179,10 @@ export default function HimachalTourPage() {
               </div>
 
               <h1 className="speakable-headline text-5xl md:text-7xl font-black mb-6 leading-[0.85]">
-                <span className="text-white">Himachal</span>
-                <br />
-                <span className="text-transparent bg-gradient-to-r from-emerald-300 via-green-200 to-teal-300 bg-clip-text">Pradesh</span>
-                <br />
+                <span className="text-white">Himachal</span>{' '}
+                <br />{' '}
+                <span className="text-transparent bg-gradient-to-r from-emerald-300 via-green-200 to-teal-300 bg-clip-text">Pradesh</span>{' '}
+                <br />{' '}
                 <span className="text-green-600/50 text-3xl md:text-4xl font-light">7-Day Tour by Car</span>
               </h1>
 

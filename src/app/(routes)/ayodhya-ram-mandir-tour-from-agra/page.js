@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Award, Route } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -137,6 +138,8 @@ export default function AyodhyaRamMandirTourFromAgra() {
             </svg>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="ayodhya-ram-mandir-tour-from-agra" tone="light" />
 
         {/* === WHY FROM AGRA: Ornamental Grid === */}
         <section className="py-12 sm:py-20 px-4 relative">

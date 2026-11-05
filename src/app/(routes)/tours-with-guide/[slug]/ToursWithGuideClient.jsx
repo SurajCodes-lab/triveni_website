@@ -230,7 +230,7 @@ export default function ToursWithGuideClient({
               <h1 className="speakable-headline mt-7 font-black leading-[0.98] tracking-tight tg-hero-enter" style={{ animationDelay: '80ms' }}>
                 <span className="block text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.5rem] bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
                   {record.headline}
-                </span>
+                </span>{' '}
                 {record.subheadline && (
                   <span className="block mt-3 font-serif italic font-medium text-amber-100/80 text-xl md:text-2xl tracking-tight">
                     {record.subheadline}

@@ -175,7 +175,7 @@ export default function OutstationCabsPage() {
               </div>
 
               <h1 className="speakable-headline text-5xl md:text-6xl xl:text-7xl font-black mb-6 leading-[1.08] tracking-tight">
-                Outstation<br />
+                Outstation{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400 bg-clip-text">Cab Booking</span>
               </h1>
 

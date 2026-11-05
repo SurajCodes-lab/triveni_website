@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar, Heart } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -65,7 +66,7 @@ export default function UttarakhandSpiritualCircuitPage() {
             <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-4 py-2 rounded-full mb-6">
               <Heart className="w-4 h-4" /><span className="text-sm font-medium">8 Days | 5 Sacred Stops | Spiritual Awakening</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">Uttarakhand Spiritual<br />Circuit Tour by Car</h1>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">Uttarakhand Spiritual{' '}{' '}<br />Circuit Tour by Car</h1>
             <p className="text-xl text-orange-100 mb-4 max-w-3xl mx-auto">Haridwar &rarr; Rishikesh &rarr; Devprayag &rarr; Chopta &rarr; Badrinath — from the Ganga Aarti to the world&apos;s highest Shiva temple.</p>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               <span className="bg-white/10 px-4 py-2 rounded-full text-sm">Sedan ₹38,000</span>
@@ -77,6 +78,8 @@ export default function UttarakhandSpiritualCircuitPage() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="uttarakhand-spiritual-circuit-tour" tone="light" />
 
         <section className="py-10 sm:py-16 px-4">
           <div className="max-w-4xl mx-auto">

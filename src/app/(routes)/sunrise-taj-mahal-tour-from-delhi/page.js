@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, Calendar, ArrowRight, IndianRupee, Sunrise, Camera } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -136,7 +137,7 @@ export default function SunriseTajMahalTourPage() {
             </div>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-[0.9]">
-              Sunrise at the
+              Sunrise at the{' '}
               <span className="block text-transparent bg-gradient-to-r from-amber-300 via-orange-200 to-rose-300 bg-clip-text">Taj Mahal</span>
             </h1>
 
@@ -191,6 +192,8 @@ export default function SunriseTajMahalTourPage() {
             </svg>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="sunrise-taj-mahal-tour-from-delhi" tone="light" />
 
         {/* === TRUST BAR === */}
         <section className="py-6 px-4">

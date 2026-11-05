@@ -196,7 +196,7 @@ ${formData.additionalInfo || 'None'}`;
               </div>
 
               <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
-                Get Your
+                Get Your{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text">Corporate Quote</span>
               </h1>
 

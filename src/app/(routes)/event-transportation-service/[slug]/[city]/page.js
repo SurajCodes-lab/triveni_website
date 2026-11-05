@@ -87,7 +87,11 @@ export async function generateMetadata({ params }) {
   // Week 56: "Concerts & Festivals in Agra from ₹30,000" read as a listings page.
   // The service word is in the title now, and the description leads with the
   // package price instead of losing it to the budget cut.
-  const title = tightenTitle(`${svcLabel(type)} Transport in ${city.name}${startPrice ? ` from ${startPrice}` : ""}`);
+  // "Exhibitions & Trade Shows Transport in <city> from ₹20,000/day" runs to 60
+  // characters and the helper cuts the price off; the title uses the shorter
+  // label for that one type and the heading keeps the full name.
+  const titleLabel = slug === 'exhibition-transport' ? 'Exhibition' : svcLabel(type);
+  const title = tightenTitle(`${titleLabel} Transport in ${city.name}${startPrice ? ` from ${startPrice}` : ""}`);
   const description = tightenDescription(`${svcLabel(type)} transport in ${city.name}${startPrice ? ` from ${startPrice}` : ""}: guest shuttles, a coordinated fleet and an event coordinator for ${city.name} venues. GST invoice, 24/7 support. Call 7668570551.`);
   const ogTitle = `${type.title} in ${city.name} — Coordinated Fleet & Coordinator | Triveni Cabs™`;
 

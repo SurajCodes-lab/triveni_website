@@ -216,7 +216,7 @@ export default function TermsClient() {
             className="mb-6"
           >
             <h1 className="font-display-serif text-4xl md:text-6xl lg:text-7xl font-black mb-4 leading-tight tracking-tight">
-              <span className="block text-white drop-shadow-lg">Terms &</span>
+              <span className="block text-white drop-shadow-lg">Terms &</span>{' '}
               <motion.span
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

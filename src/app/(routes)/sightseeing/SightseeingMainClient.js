@@ -126,7 +126,7 @@ export default function SightseeingMainClient({ data, faqData }) {
             </span>
 
             <h1 className="speakable-headline mt-5 max-w-4xl text-4xl font-black leading-[1.02] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              Sightseeing tours
+              Sightseeing tours{' '}
               <span className="mt-2 block font-serif italic font-medium bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-600 bg-clip-text text-transparent">
                 across North India.
               </span>

@@ -108,7 +108,7 @@ export default function BlogClient({ posts }) {
           </span>
 
           <h1 className="font-display-serif mt-6 max-w-3xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-            Discover India’s
+            Discover India’s{' '}
             <span className="text-gold-foil block">Hidden Treasures</span>
           </h1>
 

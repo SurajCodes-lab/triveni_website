@@ -128,8 +128,8 @@ export default function TripCostClient({ data, media }) {
             </div>
             <div>
               <h1 className="speakable-headline text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] mb-4">
-                <span className="shimmer-text">{data.destination}</span>
-                <br />
+                <span className="shimmer-text">{data.destination}</span>{' '}
+                <br />{' '}
                 <span className="text-white/90">Trip Cost Guide</span>
               </h1>
               <p className="speakable-lead text-lg md:text-xl text-amber-200/80 max-w-2xl">

@@ -385,15 +385,15 @@ export default function RouteClientContent({
 
               {/* serif display headline with gold-foil destination */}
               <h1 className="speakable-headline font-serif text-balance text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {formattedCityName}
+                {formattedCityName}{' '}
                 {/* sr-only carries the word "to" so the heading text reads "Agra to
                     Ahmedabad" for a crawler. The arrow is decorative: it is drawn by a
                     CSS ::before pseudo-element so it is NOT part of the DOM text —
                     aria-hidden hides it from screen readers but not from Googlebot,
                     which was reading the heading as "Delhi to → Agra" (Week 47). */}
-                <span className="sr-only"> to </span>
-                <span className="mx-2 font-sans text-white/40 before:content-['→'] sm:mx-3" aria-hidden="true" />
-                <span className="sr-only"> </span>
+                <span className="sr-only"> to </span>{' '}
+                <span className="mx-2 font-sans text-white/40 before:content-['→'] sm:mx-3" aria-hidden="true" />{' '}
+                <span className="sr-only"> </span>{' '}
                 <span className="text-gradient-gold">{formattedDestination}</span>{' '}
                 <span className="mt-2 block font-sans text-lg font-bold text-white/75 sm:text-2xl">Taxi &amp; Cab Service</span>
               </h1>

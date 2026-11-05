@@ -16,6 +16,9 @@ import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, Check, X, ArrowRight, Scale } from '@/components/ui/icons';
 import { waHref } from '@/utilis/whatsapp';
 
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveComparisonAnswer } from '@/utilis/week56TemplateAnswers';
+
 export default function ComparisonPage({
   slug,
   title,          // short label for hero badge, e.g. "Maharaja Tempo vs Force Urbania"
@@ -79,6 +82,9 @@ export default function ComparisonPage({
           </p>
         </div>
       </section>
+
+      {/* Week 56: the page's short answer, derived from the facts this template already renders. */}
+      {(() => { const a = deriveComparisonAnswer({ leftName, rightName, verdict, intro, rows }); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} /> : null; })()}
 
       {/* COMPARE TABLE */}
       <section className="py-10 sm:py-16 px-4">

@@ -18,6 +18,9 @@ import { COMPANY_INFO, BASE_URL } from '@/lib/seo/constants';
 import { Phone, MessageCircle, CheckCircle2, Users, Fuel, Gauge, ArrowRight, Star, Shield } from '@/components/ui/icons';
 import { waHref } from '@/utilis/whatsapp';
 
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveVehiclePriceAnswer } from '@/utilis/week56TemplateAnswers';
+
 export default function VehiclePricePage({
   slug,
   vehicleName,    // e.g. "Innova Crysta"
@@ -118,6 +121,9 @@ export default function VehiclePricePage({
           </div>
         </div>
       </section>
+
+      {/* Week 56: the page's short answer, derived from the facts this template already renders. */}
+      {(() => { const a = deriveVehiclePriceAnswer({ vehicleName, intro, fareRows, seating }); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} /> : null; })()}
 
       {/* FARE TABLE */}
       {fareRows.length > 0 && (

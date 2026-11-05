@@ -130,7 +130,7 @@ export default function TravelByCarClient({
               </div>
               <p className="tbc-serif text-emerald-200/70 text-base sm:text-lg italic mb-2">Drive</p>
               <h1 className="speakable-headline text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                {route.origin} to {route.destination}{' '}<br />
+                {route.origin} to {route.destination}{' '}{' '}<br />{' '}
                 <span className="tbc-serif italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FACF2D] via-amber-300 to-emerald-400">
                   by Car
                 </span>

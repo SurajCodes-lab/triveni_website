@@ -3,6 +3,7 @@ import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, 
 
 import { getArticleSchema, withSpeakableFAQ } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 export const revalidate = 3600;
 
 export const metadata = {
@@ -263,6 +264,8 @@ export default function DelhiBeyondRedFortPage() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="delhi-beyond-red-fort" tone="light" />
 
         {/* INTRO */}
         <section className="py-12 sm:py-20 px-4">

@@ -87,10 +87,10 @@ export default function HoneymoonTripClient({ data }) {
           </div>
 
           <h1 className="speakable-headline font-display-serif mb-6 max-w-3xl text-3xl font-bold leading-[1.08] sm:text-4xl md:text-5xl lg:text-6xl">
-            <span className="text-gold-foil">{data.destination}</span>
+            <span className="text-gold-foil">{data.destination}</span>{' '}
             <span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl md:text-3xl lg:text-4xl">Honeymoon by Car</span>
           </h1>
-          <p className="speakable-lead mb-4 max-w-3xl text-lg leading-relaxed text-rose-50/85 sm:text-xl">
+          <p data-speakable className="speakable-lead mb-4 max-w-3xl text-lg leading-relaxed text-rose-50/85 sm:text-xl">
             A {data.destination} honeymoon by car from Delhi starts at Rs {data.price.sedan.toLocaleString()} for a private sedan, all-inclusive of toll, parking and driver allowance. Triveni Cabs™ offers a complimentary decorated car option, experienced couple-friendly drivers and scenic romantic stops for an intimate getaway.
           </p>
           <p className="mb-10 max-w-3xl text-base leading-relaxed text-rose-50/65">
@@ -519,7 +519,7 @@ function HoneymoonHubPage({ data, phoneNumber, whatsappLink }) {
               its main headline, so it is the h1. It was an h2, which left that
               page with no h1 at all — the per-destination branch above has one. */}
           <h1 className="speakable-headline font-display-serif mb-6 max-w-3xl text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
-            <span className="text-gold-foil">Honeymoon Trip by Car</span>
+            <span className="text-gold-foil">Honeymoon Trip by Car</span>{' '}
             <span className="mt-2 block text-2xl font-semibold text-white/85 sm:text-3xl">from Delhi</span>
           </h1>
           <p className="speakable-lead mb-10 max-w-3xl text-lg leading-relaxed text-rose-50/85 sm:text-xl">

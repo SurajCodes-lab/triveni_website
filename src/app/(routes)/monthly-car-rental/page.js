@@ -1,5 +1,7 @@
 import { getRentalBySlug } from '@/utilis/rentalPackageData';
 import RentalPackageClient from '@/components/rental/RentalPackageClient';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveRentalPackageAnswer } from '@/utilis/week56TemplateAnswers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 
 const rental = getRentalBySlug('monthly-car-rental');
@@ -37,7 +39,8 @@ export default function MonthlyCarRentalPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <RentalPackageClient rental={rental} heroImage={heroImage} fleetImages={fleetImages} />
+      <RentalPackageClient rental={rental} heroImage={heroImage} fleetImages={fleetImages}
+        shortAnswer={(() => { const a = deriveRentalPackageAnswer(rental); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} /> : null; })()} />
     </>
   );
 }

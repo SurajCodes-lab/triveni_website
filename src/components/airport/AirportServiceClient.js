@@ -85,7 +85,7 @@ export default function AirportServiceClient({ faqData, shortAnswer = null }) {
             <div className="lg:col-span-3">
               <FlightStatusPill label="24/7 · Arrivals Live" />
               <h1 className="mt-6 font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">
-                <span className="block text-white">Airport Taxi,</span>
+                <span className="block text-white">Airport Taxi,</span>{' '}
                 <span className={`block ${FOIL}`}>arrivals hall to anywhere</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">

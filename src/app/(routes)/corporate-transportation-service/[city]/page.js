@@ -245,7 +245,7 @@ export default async function CorporateCityPage({ params }) {
                   Corporate{' '}
                   <span className="block mt-2 text-gold-foil">
                     Transportation{' '}
-                  </span>
+                  </span>{' '}
                   <span className="block mt-2 text-4xl md:text-5xl lg:text-6xl font-light text-white/80">in {cityData.name}</span>
                 </h1>
 

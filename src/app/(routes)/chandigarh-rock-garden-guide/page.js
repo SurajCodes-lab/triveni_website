@@ -136,7 +136,7 @@ export default function ChandigarhRockGardenGuidePage() {
               <span className="text-amber-300">Rock Garden</span>
             </nav>
             <h1 className="speakable-headline text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
-              Rock Garden of Chandigarh<br />
+              Rock Garden of Chandigarh{' '}{' '}<br />{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-rose-300">Nek Chand&#39;s Masterpiece</span>
             </h1>
             <p className="speakable-lead text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-8">

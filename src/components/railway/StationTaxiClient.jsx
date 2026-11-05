@@ -139,7 +139,7 @@ export default function StationTaxiClient({ data }) {
               </div>
 
               <h1 className="font-display-serif text-balance text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                {stationName}
+                {stationName}{' '}
                 <span className={`block ${FOIL}`}>Taxi Service</span>
               </h1>
 

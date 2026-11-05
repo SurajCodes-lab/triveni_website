@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, IndianRupee, Sparkles, Navigation } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -126,8 +127,8 @@ export default function AyodhyaRamMandirTourFromDelhi() {
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-[1.1] tracking-tight">
-                  Ayodhya<br />
-                  <span className="text-transparent bg-gradient-to-r from-amber-300 via-orange-300 to-yellow-300 bg-clip-text">Ram Mandir</span><br />
+                  Ayodhya{' '}{' '}<br />{' '}
+                  <span className="text-transparent bg-gradient-to-r from-amber-300 via-orange-300 to-yellow-300 bg-clip-text">Ram Mandir</span>{' '}<br />{' '}
                   <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-orange-200/80">Tour from Delhi</span>
                 </h1>
 
@@ -202,6 +203,8 @@ export default function AyodhyaRamMandirTourFromDelhi() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="ayodhya-ram-mandir-tour-from-delhi" tone="light" />
 
         {/* === MANDALA DIVIDER === */}
         <div className="relative h-16 bg-gradient-to-b from-orange-950 to-amber-50/30 overflow-hidden">

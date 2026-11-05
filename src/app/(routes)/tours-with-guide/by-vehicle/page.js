@@ -210,7 +210,7 @@ export default function ByVehicleHub() {
                 <h1 className="mt-7 font-black leading-[0.95] tracking-tight">
                   <span className="block text-[2.2rem] sm:text-[2.75rem] md:text-[3.5rem] bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
                     Pick the right vehicle.
-                  </span>
+                  </span>{' '}
                   <span className="block mt-2 font-serif italic font-medium text-[2rem] md:text-[3.25rem] tracking-tight text-white/95">
                     Guide is always bundled.
                   </span>

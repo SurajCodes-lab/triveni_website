@@ -17,6 +17,7 @@ import {
   Headphones
 } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -305,7 +306,7 @@ export default function ComparisonPage() {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
-              Corporate Cab Service
+              Corporate Cab Service{' '}
               <span className="block text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text">vs Ola/Uber</span>
             </h1>
 
@@ -331,6 +332,8 @@ export default function ComparisonPage() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="corporate-cab-vs-aggregators" tone="light" />
 
         {/* Quick Stats */}
         <section className="py-8 bg-slate-800 border-y border-slate-700">

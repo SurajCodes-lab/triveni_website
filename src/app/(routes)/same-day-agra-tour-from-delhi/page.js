@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, Calendar, ArrowRight, IndianRupee, Sunrise, Camera, Route, Coffee } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -151,8 +152,8 @@ export default function SameDayAgraTourFromDelhiPage() {
             </div>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-[0.95] tracking-tight">
-              Same Day
-              <span className="block text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 bg-clip-text">Agra Tour</span>
+              Same Day{' '}
+              <span className="block text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 bg-clip-text">Agra Tour</span>{' '}
               <span className="block text-3xl md:text-4xl lg:text-5xl font-light text-amber-200/60 mt-2">from Delhi</span>
             </h1>
 
@@ -193,6 +194,8 @@ export default function SameDayAgraTourFromDelhiPage() {
             </svg>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="same-day-agra-tour-from-delhi" tone="light" />
 
         {/* === TRUST BAR: Floating Glassmorphism Cards === */}
         <section className="relative -mt-6 z-20 px-4">

@@ -202,7 +202,7 @@ export default async function WeddingCarModelPage({ params }) {
                 </div>
 
                 <h1 className="font-display-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.98] tracking-tight">
-                  {carModel.brand}
+                  {carModel.brand}{' '}
                   <span className="block text-gold-foil">
                     Wedding Car
                   </span>

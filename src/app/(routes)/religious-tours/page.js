@@ -5,6 +5,7 @@ import { tourShortName } from '@/utilis/directAnswers';
 // Centralized icon imports for better bundle optimization
 import { Calendar, MapPin, Star, ChevronRight, Phone, Shield, Clock, Users, Heart } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -211,6 +212,8 @@ export default function ReligiousToursPage() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="religious-tours" tone="light" />
 
         {/* Section Header */}
         <section className="py-10 sm:py-16 px-4">

@@ -125,7 +125,7 @@ export function GuideHero({
         )}
 
         <h1 className={`${styles.display} mt-3 max-w-3xl text-[2rem] font-bold text-white sm:text-5xl lg:text-[3.4rem]`}>
-          {title}
+          {title}{' '}
           {titleAccent && (
             <>
               {' '}

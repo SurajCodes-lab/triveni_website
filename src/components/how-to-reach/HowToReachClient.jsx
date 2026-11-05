@@ -72,7 +72,7 @@ export default function HowToReachClient({ route, relatedRoutes }) {
               </div>
               <p className="text-white/40 text-sm font-medium uppercase tracking-widest mb-2">How to Reach</p>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                {route.destination}{' '}<br />
+                {route.destination}{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">from {route.origin}</span>
               </h1>
               <FamilyFacts family="how-to-reach" data={route} />

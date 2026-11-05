@@ -254,7 +254,7 @@ export default function CityToursPage({ city, initialTours = [], nearbyDestinati
             </span>
 
             <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              {cityName} sightseeing,
+              {cityName} sightseeing,{' '}
               <span className="mt-2 block font-serif italic font-medium bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-600 bg-clip-text text-transparent">
                 done the unhurried way.
               </span>

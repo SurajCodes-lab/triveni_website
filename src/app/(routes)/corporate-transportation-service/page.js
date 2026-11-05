@@ -436,10 +436,10 @@ export default function CorporateTransportationPage() {
                 </div>
 
                 <h1 className="speakable-headline font-display-serif text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05]">
-                  Corporate
+                  Corporate{' '}
                   <span className="block mt-2 text-gold-foil">
                     Transportation Service
-                  </span>
+                  </span>{' '}
                   <span className="block mt-2 text-4xl md:text-5xl lg:text-6xl font-light text-white/80">From ₹11/km</span>
                 </h1>
 

@@ -79,8 +79,8 @@ const RentalPackageClient = ({ rental, heroImage, fleetImages, shortAnswer = nul
                 which the slug and title already carried. The duration keeps the
                 second line it always occupied. Falls back to the old pattern
                 for any package that has not been given a heading. */}
-            <span className="text-white drop-shadow-lg">{rental.headingLead || rental.duration}</span>
-            <br />
+            <span className="text-white drop-shadow-lg">{rental.headingLead || rental.duration}</span>{' '}
+            <br />{' '}
             <span className="text-gold-foil">{rental.headingTail || 'Cab Rental Package'}</span>
           </h1>
 

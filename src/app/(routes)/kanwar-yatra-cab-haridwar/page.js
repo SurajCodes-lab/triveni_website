@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Droplets } from '@/components/ui/icons';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -115,7 +116,7 @@ export default function KanwarYatraCabHaridwar() {
               </div>
 
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-[1.05]">
-                Kanwar Yatra<br />
+                Kanwar Yatra{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-gradient-to-r from-orange-400 via-amber-300 to-orange-400 bg-clip-text">Cab to Haridwar</span>
               </h1>
 
@@ -172,6 +173,8 @@ export default function KanwarYatraCabHaridwar() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="kanwar-yatra-cab-haridwar" tone="light" />
 
         {/* SVG Wave divider — Water theme */}
         <div className="relative -mt-1">

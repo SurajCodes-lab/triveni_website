@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, IndianRupee, Route, Camera } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -140,8 +141,8 @@ export default function TajMahalTourFromDelhiPage() {
             </div>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-[0.9]">
-              Delhi to
-              <span className="block text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text">Taj Mahal</span>
+              Delhi to{' '}
+              <span className="block text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text">Taj Mahal</span>{' '}
               <span className="block text-3xl md:text-4xl font-light text-stone-400 mt-3">by Private Car</span>
             </h1>
 
@@ -181,6 +182,8 @@ export default function TajMahalTourFromDelhiPage() {
             </svg>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="taj-mahal-tour-from-delhi" tone="light" />
 
         {/* === TRUST STRIP === */}
         <section className="py-6 px-4">

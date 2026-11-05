@@ -170,8 +170,8 @@ export default function ChardhamHubRedesign({
           <h1
             className="speakable-headline font-display-serif font-bold leading-[1.05] text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] text-white drop-shadow-2xl mb-6"
           >
-            The Sacred Char Dham
-            <br />
+            The Sacred Char Dham{' '}
+            <br />{' '}
             <span className="text-gold-foil">
               by Car, SUV &amp; Bus
             </span>

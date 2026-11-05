@@ -99,7 +99,7 @@ export default function SameDayTourClient({ tour, related = [] }) {
 
           {/* Main title with shimmer effect */}
           <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-white mb-4 leading-[0.95] tracking-tight">
-            <span className="block">Same Day</span>
+            <span className="block">Same Day</span>{' '}
             <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-300" style={{ backgroundSize: '200% auto', animation: 'shimmer 3s linear infinite' }}>{tour.destination} Tour</span>
           </h1>
               <FamilyFacts family="same-day" data={tour} />

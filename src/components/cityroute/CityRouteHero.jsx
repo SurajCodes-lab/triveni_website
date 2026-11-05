@@ -45,7 +45,7 @@ export default function CityRouteHero({
 
             {/* headline */}
             <h1 className="text-balance text-3xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              <span className="text-gradient-gold">{from}</span> to <span className="text-gradient-gold">{to}</span>
+              <span className="text-gradient-gold">{from}</span> to <span className="text-gradient-gold">{to}</span>{' '}
               <span className="mt-1 block text-lg font-bold text-white/70 sm:text-2xl">Taxi &amp; Cab Service</span>
             </h1>
 

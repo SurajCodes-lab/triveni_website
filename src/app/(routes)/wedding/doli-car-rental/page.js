@@ -123,8 +123,8 @@ export default function DoliCarPage() {
               </div>
 
               <h1 className="font-display-serif text-5xl md:text-6xl lg:text-8xl font-bold text-white leading-[0.95] mb-8">
-                <span className="block text-gold-foil italic">Doli</span>
-                <span className="block text-white/90 mt-2">Car Rental</span>
+                <span className="block text-gold-foil italic">Doli</span>{' '}
+                <span className="block text-white/90 mt-2">Car Rental</span>{' '}
                 <span className="block text-2xl md:text-3xl font-medium text-slate-300 mt-4 not-italic">For the Most Emotional Moment of the Wedding</span>
               </h1>
 

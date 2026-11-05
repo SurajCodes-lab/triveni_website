@@ -91,7 +91,7 @@ export default function GoldenTriangleClient({ data, others = [] }) {
               <Sparkles className="w-3.5 h-3.5" /> {data.cities.join(" · ")}
             </div>
             <h1 className="speakable-headline mt-5 text-4xl md:text-6xl font-black leading-[1.03] tracking-tight">
-              {data.h1.split(" by ")[0]}
+              {data.h1.split(" by ")[0]}{' '}
               <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">
                 by car with driver
               </span>

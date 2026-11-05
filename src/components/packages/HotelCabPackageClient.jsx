@@ -54,7 +54,7 @@ export default function HotelCabPackageClient({ pkg, relatedPackages }) {
                 <span className="text-[11px] font-bold text-rose-300 uppercase tracking-widest">Hotel + Cab Package</span>
               </div>
               <h1 className="font-display-serif text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.98] tracking-tight">
-                {pkg.destination}<br />
+                {pkg.destination}{' '}<br />{' '}
                 <span className="text-gold-foil">{pkg.duration}</span>
               </h1>
               <FamilyFacts family="packages" data={pkg} />

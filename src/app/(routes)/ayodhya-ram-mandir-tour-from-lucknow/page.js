@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Navigation, Zap } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -116,7 +117,7 @@ export default function AyodhyaRamMandirTourFromLucknow() {
                 </div>
 
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.1]">
-                  Lucknow to Ayodhya<br />
+                  Lucknow to Ayodhya{' '}{' '}<br />{' '}
                   <span className="text-transparent bg-gradient-to-r from-emerald-300 via-teal-300 to-amber-300 bg-clip-text">Ram Mandir Express</span>
                 </h1>
 
@@ -179,6 +180,8 @@ export default function AyodhyaRamMandirTourFromLucknow() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="ayodhya-ram-mandir-tour-from-lucknow" tone="light" />
 
         {/* SVG Chevron divider (speed arrow) */}
         <div className="relative -mt-1">

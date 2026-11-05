@@ -44,8 +44,8 @@ export default function ComparisonClient({ data, media }) {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-            {v1.name}
-            <span className="inline-block mx-4 px-4 py-1 bg-gradient-to-r from-amber-500 to-orange-500 text-black rounded-xl text-2xl md:text-3xl font-black align-middle">VS</span>
+            {v1.name}{' '}
+            <span className="inline-block mx-4 px-4 py-1 bg-gradient-to-r from-amber-500 to-orange-500 text-black rounded-xl text-2xl md:text-3xl font-black align-middle">VS</span>{' '}
             <span className="block mt-2 md:inline md:mt-0">{v2.name}</span>
           </h1>
 

@@ -125,7 +125,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black mb-3 md:mb-4 leading-tight tracking-tight drop-shadow-2xl px-2">
               <span className="block text-white drop-shadow-lg">
                 {tourShortName(tour.title)}
-              </span>
+              </span>{' '}
               {tourStrapline(tour.title) && (
                 <span className="block bg-gradient-to-r from-orange-300 via-amber-300 to-yellow-300 bg-clip-text text-transparent drop-shadow-2xl text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-2">
                   {tourStrapline(tour.title)}

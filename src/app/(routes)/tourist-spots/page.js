@@ -4,6 +4,7 @@ import { MapPin, ChevronRight, Phone, Shield, Clock, Users, Star, Car, Compass, 
 import { WhatsAppIcon } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -260,6 +261,8 @@ export default function TouristSpotsPage() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="tourist-spots" tone="light" />
 
         {/* ======= CITY SECTIONS ======= */}
         {Object.entries(touristSpotsData).map(([cityName, cityData], cityIdx) => (

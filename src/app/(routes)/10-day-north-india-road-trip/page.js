@@ -147,10 +147,10 @@ export default function NorthIndiaRoadTripPage() {
                 </div>
 
                 <h1 className="speakable-headline text-5xl md:text-7xl font-black mb-6 leading-[0.85]">
-                  <span className="text-transparent bg-gradient-to-r from-orange-300 via-amber-200 to-red-300 bg-clip-text">North India</span>
-                  <br />
-                  <span className="text-white">Road Trip</span>
-                  <br />
+                  <span className="text-transparent bg-gradient-to-r from-orange-300 via-amber-200 to-red-300 bg-clip-text">North India</span>{' '}
+                  <br />{' '}
+                  <span className="text-white">Road Trip</span>{' '}
+                  <br />{' '}
                   <span className="text-neutral-600 text-3xl md:text-4xl font-light">The Epic 10-Day Circuit</span>
                 </h1>
 

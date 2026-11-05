@@ -240,7 +240,7 @@ export default function ToursWithGuideHub() {
                 <h1 className="mt-7 font-black leading-[0.95] tracking-tight tg-hero-enter" style={{ animationDelay: '80ms' }}>
                   <span className="block text-[2.4rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.25rem] bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
                     Vehicle &amp; licensed guide,
-                  </span>
+                  </span>{' '}
                   <span className="block mt-2 font-serif italic font-medium tracking-tight text-[2rem] sm:text-[2.5rem] md:text-[3.25rem] lg:text-[3.75rem] text-white/95">
                     bundled in one fare.
                   </span>

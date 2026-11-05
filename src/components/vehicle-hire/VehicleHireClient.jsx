@@ -68,7 +68,7 @@ export default function VehicleHireClient({ vehicleSpec, routeData, corridorNote
               </div>
               <p className="vh-serif text-rose-300/80 text-base sm:text-lg italic mb-2">Hire</p>
               <h1 className="speakable-headline text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                <span className="vh-serif italic font-bold bg-clip-text text-transparent bg-gradient-to-r from-rose-300 via-orange-200 to-amber-200">{vehicleSpec.name}</span>
+                <span className="vh-serif italic font-bold bg-clip-text text-transparent bg-gradient-to-r from-rose-300 via-orange-200 to-amber-200">{vehicleSpec.name}</span>{' '}
                 <span className="block text-2xl sm:text-3xl md:text-4xl font-bold text-white/90 mt-2">on Rent: {routeData.origin} to {routeData.destination}</span>
               </h1>
 

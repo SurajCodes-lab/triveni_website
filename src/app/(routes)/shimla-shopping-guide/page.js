@@ -4,6 +4,7 @@ import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, 
 import { getArticleSchema, withSpeakableFAQ, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import HowToReachTable from '@/components/seo/HowToReachTable';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 export const revalidate = 3600;
 
 export const metadata = {
@@ -243,6 +244,8 @@ export default function ShimlaShoppingGuidePage() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="shimla-shopping-guide" tone="light" />
 
         {/* QUICK ANSWER */}
         <section className="pt-14 px-4">

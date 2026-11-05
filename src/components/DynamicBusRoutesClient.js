@@ -249,12 +249,12 @@ export default function DynamicBusRoutesClient({ data }) {
             <div className="min-w-0">
               {/* Giant route title */}
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                <span className="text-gradient-gold">{origin}</span>
+                <span className="text-gradient-gold">{origin}</span>{' '}
                 {/* sr-only restores the word "to" — the arrow is decorative, so the
                     heading text previously read "AgraDelhi" with no separator. */}
-                <span className="sr-only"> to </span>
-                <span className="mx-2 text-white/40 sm:mx-3" aria-hidden="true">→</span>
-                <span className="sr-only"> </span>
+                <span className="sr-only"> to </span>{' '}
+                <span className="mx-2 text-white/40 sm:mx-3" aria-hidden="true">→</span>{' '}
+                <span className="sr-only"> </span>{' '}
                 <span className="text-gradient-gold">{destination}</span>{' '}
                 <span className="mt-2 block text-lg font-bold text-white/75 sm:text-2xl">
                   Bus on Hire · {minSeats}–{maxSeats} Seater AC Coaches

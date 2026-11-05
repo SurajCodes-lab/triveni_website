@@ -194,7 +194,7 @@ export default function OneWayCabPage() {
                 <span className="text-[#FACF2D] font-semibold text-sm">Save Up to 50% vs Round Trip</span>
               </div>
               <h1 className="speakable-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-[1.1] max-w-3xl">
-                One Way Cab<br /><span className="text-transparent bg-gradient-to-r from-[#FACF2D] to-amber-400 bg-clip-text">Pay Single Direction</span>
+                One Way Cab{' '}{' '}<br /><span className="text-transparent bg-gradient-to-r from-[#FACF2D] to-amber-400 bg-clip-text">Pay Single Direction</span>
               </h1>
               <p className="text-lg sm:text-xl text-white/70 mb-10 max-w-2xl">Why pay for both ways? Book one-way cabs from <strong className="text-[#FACF2D]">₹11/km</strong> on 200+ routes.</p>
               <div className="flex flex-col sm:flex-row gap-3">

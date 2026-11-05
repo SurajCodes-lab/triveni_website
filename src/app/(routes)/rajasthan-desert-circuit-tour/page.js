@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -82,10 +83,10 @@ export default function RajasthanDesertCircuitPage() {
               </div>
 
               <h1 className="text-5xl md:text-7xl font-black mb-6 leading-[0.85]">
-                <span className="text-transparent bg-gradient-to-r from-yellow-300 via-amber-200 to-orange-300 bg-clip-text">Desert</span>
-                <br />
-                <span className="text-white">Circuit</span>
-                <br />
+                <span className="text-transparent bg-gradient-to-r from-yellow-300 via-amber-200 to-orange-300 bg-clip-text">Desert</span>{' '}
+                <br />{' '}
+                <span className="text-white">Circuit</span>{' '}
+                <br />{' '}
                 <span className="text-yellow-600/40 text-3xl md:text-4xl font-light">Jaisalmer | Jodhpur | Bikaner</span>
               </h1>
 
@@ -113,6 +114,8 @@ export default function RajasthanDesertCircuitPage() {
             </div>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="rajasthan-desert-circuit-tour" tone="light" />
 
         {/* Itinerary - Cards with warm gradient accents */}
         <section className="py-12 sm:py-20 px-4 relative">

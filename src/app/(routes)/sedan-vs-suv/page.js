@@ -3,6 +3,7 @@ import Image from "next/image";
 // Centralized icon imports for better bundle optimization
 import { Users, Fuel, Car, Star, Check, X, ArrowRight, Phone } from "@/components/ui/icons";
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -139,6 +140,8 @@ export default function SedanVsSuvPage() {
             </p>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="sedan-vs-suv" tone="light" />
 
         {/* Quick Comparison Table */}
         <section className="py-12 px-4 -mt-8">

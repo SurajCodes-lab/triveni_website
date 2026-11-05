@@ -115,7 +115,7 @@ export default function ChandigarhShoppingGuidePage() {
               <span className="text-emerald-300">Shopping Guide</span>
             </nav>
             <h1 className="speakable-headline text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
-              Chandigarh Shopping Guide<br />
+              Chandigarh Shopping Guide{' '}{' '}<br />{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-cyan-300">Markets · Crafts · Brands</span>
             </h1>
             <p className="speakable-lead text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-8">

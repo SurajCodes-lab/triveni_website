@@ -162,7 +162,7 @@ export default function SafeTravelIndiaPage() {
             </div>
 
             <h1 className="speakable-headline text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] mb-6">
-              Safe Travel India
+              Safe Travel India{' '}
               <span className="block mt-2 text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 bg-clip-text">
                 for Foreign Tourists
               </span>

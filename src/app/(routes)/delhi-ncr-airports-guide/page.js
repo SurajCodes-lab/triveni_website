@@ -156,7 +156,7 @@ export default function DelhiNcrAirportsGuidePage() {
             ]} />
             <FlightStatusPill label="3 Airports · 24/7 Pickup" />
             <h1 className="mt-6 font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              <span className={`block ${FOIL}`}>Delhi NCR has three airports.</span>
+              <span className={`block ${FOIL}`}>Delhi NCR has three airports.</span>{' '}
               <span className="block text-white">Which one should you fly into?</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">

@@ -41,7 +41,7 @@ export default function CategoryHubClient({
             <p className="mt-3 text-base sm:text-lg text-[#FACF2D] font-semibold">{subtitle}</p>
           )}
           {intro && (
-            <p className="speakable-lead mt-4 max-w-3xl text-sm sm:text-base text-white/75 leading-relaxed">
+            <p data-speakable className="speakable-lead mt-4 max-w-3xl text-sm sm:text-base text-white/75 leading-relaxed">
               {intro}
             </p>
           )}

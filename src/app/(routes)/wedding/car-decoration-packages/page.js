@@ -129,8 +129,8 @@ export default function CarDecorationPage() {
                 </div>
 
                 <h1 className="font-display-serif text-5xl md:text-6xl lg:text-7xl font-bold text-[#3a1220] leading-[0.98] mb-6">
-                  Wedding Car
-                  <span className="block text-gold-foil">Decoration</span>
+                  Wedding Car{' '}
+                  <span className="block text-gold-foil">Decoration</span>{' '}
                   <span className="block text-3xl md:text-4xl font-bold text-[#8a2140] mt-2 italic">Packages</span>
                 </h1>
 

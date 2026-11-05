@@ -99,10 +99,10 @@ export default function KashmirRoadTripPage() {
               </div>
 
               <h1 className="speakable-headline text-5xl md:text-8xl font-black mb-8 leading-[0.85]">
-                <span className="text-white">Delhi to</span>
-                <br />
-                <span className="text-transparent bg-gradient-to-r from-blue-300 via-sky-200 to-indigo-300 bg-clip-text">Kashmir</span>
-                <br />
+                <span className="text-white">Delhi to</span>{' '}
+                <br />{' '}
+                <span className="text-transparent bg-gradient-to-r from-blue-300 via-sky-200 to-indigo-300 bg-clip-text">Kashmir</span>{' '}
+                <br />{' '}
                 <span className="text-blue-500/40 text-3xl md:text-4xl font-light">Road Trip Plan 2026</span>
               </h1>
 

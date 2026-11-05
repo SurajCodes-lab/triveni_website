@@ -71,7 +71,7 @@ export function GuideHero({ guide, theme }) {
             <h1 className="speakable-headline font-display-serif mt-4 text-balance text-[clamp(1.75rem,5vw,3.75rem)] font-black leading-[1.05] tracking-tight text-white">
               {guide.titleLead ? (
                 <>
-                  <span className="block">{guide.titleLead}</span>
+                  <span className="block">{guide.titleLead}</span>{' '}
                   <span className={`block ${theme.heroAccent}`}>{guide.titleAccent}</span>
                 </>
               ) : (

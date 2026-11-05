@@ -165,10 +165,10 @@ export default function WeekendGetawaysFromUdaipurPage() {
               </div>
 
               <h1 className="speakable-headline text-5xl md:text-8xl font-black mb-8 leading-[0.85] tracking-tight">
-                <span className="text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-300 bg-clip-text">Weekend</span>
-                <br />
-                <span className="text-transparent bg-gradient-to-r from-orange-300 via-amber-200 to-yellow-300 bg-clip-text">Getaways</span>
-                <br />
+                <span className="text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-300 bg-clip-text">Weekend</span>{' '}
+                <br />{' '}
+                <span className="text-transparent bg-gradient-to-r from-orange-300 via-amber-200 to-yellow-300 bg-clip-text">Getaways</span>{' '}
+                <br />{' '}
                 <span className="text-amber-600/60 text-3xl md:text-5xl font-light tracking-wide">from the City of Lakes</span>
               </h1>
 

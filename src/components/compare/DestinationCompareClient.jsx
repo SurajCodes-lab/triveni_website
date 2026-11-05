@@ -10,7 +10,12 @@ import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import { waHref } from '@/utilis/whatsapp';
 
+import { deriveDestinationCompareLead } from '@/utilis/week56TemplateAnswers';
+
 export default function DestinationCompareClient({ data, images }) {
+  // Week 56: five of the ten records carry no written quick answer; for those
+  // the passage is built from the two destination records on the page.
+  const quickAnswer = data.quickAnswer || deriveDestinationCompareLead(data);
   // Optional per-page photography. Shape:
   //   { dest1: { hero: {src, alt}, card: {src, alt} }, dest2: { ... } }
   // Every field is optional — the letter-tile fallback still renders without it.
@@ -225,14 +230,15 @@ export default function DestinationCompareClient({ data, images }) {
       </section>
 
       {/* Quick Answer - featured snippet */}
-      {data.quickAnswer && (
+      {quickAnswer && (
         <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-10 mb-4 relative z-20">
           <div className="bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl border border-blue-100 p-6 md:p-7 shadow-sm">
             <div className="flex items-center gap-2 mb-2">
               <Target className="w-5 h-5 text-orange-500" />
               <h2 className="text-sm font-black uppercase tracking-widest text-gray-500">Quick Answer</h2>
             </div>
-            <p className="text-base md:text-lg text-gray-800 leading-relaxed font-medium">{data.quickAnswer}</p>
+            {/* Week 56: the direct-answer marker, so the passage is addressable by the selector the page schema declares. */}
+            <p data-snippet-type="direct-answer" className="direct-answer text-base md:text-lg text-gray-800 leading-relaxed font-medium">{quickAnswer}</p>
           </div>
         </section>
       )}

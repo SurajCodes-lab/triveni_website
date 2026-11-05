@@ -59,7 +59,7 @@ export default function AirportToCityClient({ airport, city, distance, duration,
             <div className="lg:col-span-3">
               <FlightStatusPill label="Airport Transfer" />
               <h1 className="mt-6 text-3xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-7xl">
-                <span className="block bg-gradient-to-r from-[var(--air-accent)] via-[var(--air-accent2)] to-[var(--air-accent)] bg-clip-text text-transparent">{airport}</span>
+                <span className="block bg-gradient-to-r from-[var(--air-accent)] via-[var(--air-accent2)] to-[var(--air-accent)] bg-clip-text text-transparent">{airport}</span>{' '}
                 <span className="block text-white">to {city} Cab</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">

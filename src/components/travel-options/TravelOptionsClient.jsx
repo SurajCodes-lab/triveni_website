@@ -79,10 +79,10 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
               </div>
               <p className="text-white/40 text-sm font-medium uppercase tracking-widest mb-2">How to Reach</p>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                {route.origin}
+                {route.origin}{' '}
                 {/* There was no separator here at all: the heading text read
                     "DelhiAgra". sr-only supplies the word at zero layout cost. */}
-                <span className="sr-only"> to </span><br />
+                <span className="sr-only"> to </span>{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-blue-400 to-violet-400">{route.destination}</span>
               </h1>
               <FamilyFacts family="travel-options" data={route} />

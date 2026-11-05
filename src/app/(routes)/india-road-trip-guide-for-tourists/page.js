@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar, Heart } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -118,7 +119,7 @@ export default function IndiaRoadTripGuidePage() {
             </div>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] mb-6">
-              India Road Trip Guide
+              India Road Trip Guide{' '}
               <span className="block mt-2 text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 bg-clip-text">
                 for International Tourists
               </span>
@@ -129,6 +130,8 @@ export default function IndiaRoadTripGuidePage() {
             </p>
           </div>
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="india-road-trip-guide-for-tourists" tone="dark" />
 
         {/* Table of Contents */}
         <section className="py-8 bg-stone-900/50 border-y border-white/5">

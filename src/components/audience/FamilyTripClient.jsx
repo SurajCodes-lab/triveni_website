@@ -84,7 +84,7 @@ export default function FamilyTripClient({ data }) {
           </div>
 
           <h1 className="speakable-headline font-display-serif mb-6 max-w-3xl text-3xl font-bold leading-[1.08] sm:text-4xl md:text-5xl lg:text-6xl">
-            Family Trip to <span className="text-gold-foil">{data.destination}</span>
+            Family Trip to <span className="text-gold-foil">{data.destination}</span>{' '}
             <span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl lg:text-3xl">from Delhi by Car</span>
           </h1>
           <p className="speakable-lead mb-5 max-w-3xl text-lg leading-relaxed text-amber-50/85 sm:text-xl">

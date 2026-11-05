@@ -226,7 +226,7 @@ export default async function IndustryPage({ params }) {
                 </div>
 
                 <h1 className="speakable-headline font-display-serif text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05]">
-                  {industry.title.split(' ').slice(0, 2).join(' ')}
+                  {industry.title.split(' ').slice(0, 2).join(' ')}{' '}
                   <span className="block mt-2 text-gold-foil">
                     {industry.title.split(' ').slice(2).join(' ') || 'Solutions'}
                   </span>

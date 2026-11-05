@@ -4,6 +4,7 @@ import RelatedLinks from '@/components/seo/RelatedLinks';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, CheckCircle2, ArrowRight } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -93,6 +94,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+      {/* Week 56: the page's short answer, written from its own facts. */}
+      <RootPageAnswer slug="char-dham-yatra-taxi-fare-from-haridwar" tone="dark" />
 
       <section className="py-10 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto">

@@ -138,10 +138,10 @@ export default function PlacesToVisitClient({ data, allCities }) {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-white mb-6 leading-[1.05] max-w-4xl tracking-tight">
-            <span className="block text-white/90">Places to Visit</span>
+            <span className="block text-white/90">Places to Visit</span>{' '}
             <span className="block">Near{' '}
               <span className="relative inline-block">
-                <span className="relative z-10 text-transparent bg-gradient-to-r from-emerald-300 via-teal-300 to-green-300 bg-clip-text places-shimmer-text">{data.city}</span>
+                <span className="relative z-10 text-transparent bg-gradient-to-r from-emerald-300 via-teal-300 to-green-300 bg-clip-text places-shimmer-text">{data.city}</span>{' '}
                 <span className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full opacity-60" />
               </span>
             </span>

@@ -147,14 +147,14 @@ export default function DistanceGuideClient({ route, relatedRoutes, corridorLink
               </div>
 
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                {route.origin}
+                {route.origin}{' '}
                 {/* The word "to" is visible here, but JSX stripped the whitespace on
                     both sides of it, so the heading text read "DelhitoAgra". These
                     sr-only spaces restore real spaces without touching the margins
                     that already do the visual spacing. */}
-                <span className="sr-only"> </span>
-                <span className="mx-2 font-sans text-2xl font-bold text-slate-300 sm:mx-3 sm:text-4xl lg:text-5xl">to</span>
-                <span className="sr-only"> </span>
+                <span className="sr-only"> </span>{' '}
+                <span className="mx-2 font-sans text-2xl font-bold text-slate-300 sm:mx-3 sm:text-4xl lg:text-5xl">to</span>{' '}
+                <span className="sr-only"> </span>{' '}
                 <span className={FOIL}>{route.destination}</span>{' '}
                 <span className="mt-3 block font-sans text-base font-bold text-white/75 sm:text-xl lg:text-2xl">
                   Road Distance: {route.distance.km} km · {route.duration} · Cab from {route.cabFares.sedan}

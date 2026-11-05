@@ -56,7 +56,7 @@ export default function TrainTaxiClient({ route, relatedRoutes }) {
                 <span className="text-[11px] font-bold text-cyan-300 uppercase tracking-widest">Connected Journey</span>
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-300">{route.train.name}</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-300">{route.train.name}</span>{' '}
                 <br /><span className="text-white/90">+ {route.city} Taxi</span>
               </h1>
               <FamilyFacts family="train-taxi" data={route} />

@@ -96,7 +96,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
               </div>
 
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-[0.95] tracking-tight mb-3">
-                {route.origin} <span className="text-white/30">to</span>{' '}<br />
+                {route.origin} <span className="text-white/30">to</span>{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-400">{route.destination}</span>
               </h1>
               <p className="text-white/40 text-sm sm:text-base max-w-lg">{route.distanceKm} km -- Save {route.comparison.timeSaved} by cab</p>

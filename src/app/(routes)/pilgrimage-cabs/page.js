@@ -4,6 +4,7 @@ import RelatedLinks from '@/components/seo/RelatedLinks';
 import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, ArrowRight, Star, Shield, Clock } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -88,6 +89,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+      {/* Week 56: the page's short answer, written from its own facts. */}
+      <RootPageAnswer slug="pilgrimage-cabs" tone="dark" />
 
       <section className="border-b border-slate-100 bg-slate-50">
         <div className="max-w-6xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">

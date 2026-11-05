@@ -103,7 +103,7 @@ export default function BusStandClient({ stand, slug, allStands, faqs }) {
               </div>
 
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                {stand.name}
+                {stand.name}{' '}
                 <span className={`block ${FOIL}`}>Cab &amp; Taxi Service</span>
               </h1>
 

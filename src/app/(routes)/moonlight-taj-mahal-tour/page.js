@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, ArrowRight, IndianRupee, Moon, Camera, Calendar, Ticket } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import RootPageAnswer from '@/components/content/RootPageAnswer';
 
 export const revalidate = 3600;
 
@@ -141,7 +142,7 @@ export default function MoonlightTajMahalTourPage() {
             </div>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-[0.9]">
-              Moonlight
+              Moonlight{' '}
               <span className="block text-transparent bg-gradient-to-r from-blue-200 via-indigo-200 to-purple-200 bg-clip-text">Taj Mahal Tour</span>
             </h1>
 
@@ -166,6 +167,8 @@ export default function MoonlightTajMahalTourPage() {
           {/* Bottom Fade */}
           <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-950 to-transparent" />
         </section>
+        {/* Week 56: the page's short answer, written from its own facts. */}
+        <RootPageAnswer slug="moonlight-taj-mahal-tour" tone="dark" />
 
         {/* === TRUST BAR: Luminous Cards === */}
         <section className="py-10 px-4">

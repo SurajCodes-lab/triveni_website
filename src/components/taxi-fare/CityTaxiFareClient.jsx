@@ -87,7 +87,7 @@ export default function CityTaxiFareClient({ city, relatedCities }) {
                 <span className="text-[11px] font-bold text-[#FACF2D] uppercase tracking-widest">Fare Calculator 2026</span>
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                {city.city}{' '}<br />
+                {city.city}{' '}{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACF2D] to-emerald-400">Taxi Fare</span>
               </h1>
               <FamilyFacts family="taxi-fare" data={city} />

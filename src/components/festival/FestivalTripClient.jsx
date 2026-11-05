@@ -83,11 +83,12 @@ const FestivalTripClient = ({ festival }) => {
               </div>
 
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {festival.festival} Special
+                {festival.festival} Special{' '}
                 <span className="mt-1.5 block text-gold-foil">{festival.location} Cab Service</span>
               </h1>
 
-              <p className="speakable-lead mt-4 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
+              {/* Week 56: data-speakable so the selector the page schema declares resolves to this lead. */}
+              <p data-speakable className="speakable-lead mt-4 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
                 Doorstep pickup across Delhi NCR, festival-season routing by drivers
                 who know the crowds — {festival.distanceFromDelhi} from Delhi,
                 planned for {festival.duration.toLowerCase()}.

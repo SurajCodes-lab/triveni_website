@@ -67,7 +67,7 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
               </div>
 
               <h1 className="mt-7 text-3xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-7xl">
-                <span className="block bg-gradient-to-r from-[var(--air-accent)] via-[var(--air-accent2)] to-[var(--air-accent)] bg-clip-text text-transparent">{data.airportCity} Airport</span>
+                <span className="block bg-gradient-to-r from-[var(--air-accent)] via-[var(--air-accent2)] to-[var(--air-accent)] bg-clip-text text-transparent">{data.airportCity} Airport</span>{' '}
                 <span className="block text-white">to {data.destination} {data.serviceWord || 'Taxi'}</span>
               </h1>
               <p className="mt-2 font-mono text-sm tracking-wide text-slate-400">{data.airport} · {data.destinationState}</p>

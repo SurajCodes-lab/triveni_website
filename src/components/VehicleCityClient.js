@@ -537,7 +537,7 @@ function RoyalHero({ theme, look, v, cityData, routes, otherVehicleTypes, mounte
         </div>
 
         <h1 className="speakable-headline font-display-serif text-4xl sm:text-6xl md:text-7xl font-black mb-5" style={{ textShadow: '0 4px 24px rgba(0,0,0,0.5)' }}>
-          <span className="text-amber-50">{v.heroLabel} in</span>{' '}<br />
+          <span className="text-amber-50">{v.heroLabel} in</span>{' '}{' '}<br />{' '}
           <span className="text-gold-foil">{cityData.name}</span>
         </h1>
         <p className="text-lg text-amber-100/80 max-w-2xl mx-auto mb-8">{v.heroSubtitle}</p>

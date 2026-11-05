@@ -124,8 +124,8 @@ export default function BaraatTempoPage() {
                 </div>
 
                 <h1 className="font-display-serif text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.98] mb-6">
-                  Baraat
-                  <span className="block text-gold-foil">Tempo Traveller</span>
+                  Baraat{' '}
+                  <span className="block text-gold-foil">Tempo Traveller</span>{' '}
                   <span className="block text-3xl md:text-4xl lg:text-5xl font-bold text-slate-300 mt-2">with DJ &amp; Lights</span>
                 </h1>
 
