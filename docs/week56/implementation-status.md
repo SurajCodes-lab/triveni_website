@@ -203,6 +203,26 @@ and now are. Seat counts across all 712 group vehicle pages were checked against
 each page's own capacity claims with no mismatches. Two further findings were
 rejected as extraction artefacts.
 
+## The week's client report
+
+A 64-page report covering the whole week is at
+`D:\Desktop	riveni_next.0\week56\Week-56-Report.pdf`, with the editable
+source alongside it as `Week-56-Report.docx` and `week56_report.md`. Built with
+the established weekly report design via
+`plan-builder/render-week56-report.py`, then converted with
+`plan-builder/docx-to-pdf.py`.
+
+Twenty-seven chapters, organised by the kind of problem solved rather than by
+the order the work happened in, each implementation described through the same
+six questions: what was missing, what changed, where it appears, why it is
+useful, how far it reaches, and what the change does not claim.
+
+The report carries no release identifiers, no deployment numbering, no working
+dates and no forecasts, and a check script verifies all four against the
+rendered document rather than the source. It states the withdrawn distinctness
+conclusion at full length, lists all five findings that were investigated and
+rejected, and names the two faults in the verification pipeline itself.
+
 ## Market-pricing request
 
 The owner additionally requested market research and price updates on
