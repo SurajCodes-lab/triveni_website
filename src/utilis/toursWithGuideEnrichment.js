@@ -284,8 +284,13 @@ export function getFaqs(record) {
     monuments.length >= 1,
     `What is the best time of day for ${monuments[0]}?`,
     () =>
-      `Right at opening. The light is softer, the crowds are smallest, and between April and September it is the only comfortable part of the day. ` +
-      `We can start before dawn for a sunrise slot - say so at booking, because it changes both the driver's start and the guide's.`
+      // Week 56: the answer never named the monument the question asks about,
+      // so all 80 pages in this family shipped the same 49 words.
+      `Opening time. At ${monuments[0]} that means softer light, the smallest crowds of the day, and between April and September the only comfortable hours to be walking it. ` +
+      (first
+        ? `This tour is already built that way - the first stop is ${first.time} at ${String(first.stop).toLowerCase()}. `
+        : '') +
+      `We can go earlier still for a sunrise slot; say so at booking, because it moves the driver's start and the guide's together.`
   );
 
   /* -- genuinely universal, and kept short ------------------------------ */
@@ -293,7 +298,9 @@ export function getFaqs(record) {
   add(
     true,
     'Is the guide licensed?',
-    "Yes, an active Ministry of Tourism licence. The guide's photo and licence proof come on WhatsApp at confirmation."
+    () =>
+      `Yes - an active Ministry of Tourism licence. That is the difference that matters at the gate: a licensed guide is admitted inside ${monuments[0] || city} with you, and an unlicensed one is stopped at the ticket barrier, which is why that pitch is always made in the car park. ` +
+      `The photo and licence proof come on WhatsApp at confirmation.`
   );
 
   add(
@@ -307,7 +314,9 @@ export function getFaqs(record) {
   add(
     true,
     'Does the car wait while we are inside?',
-    'Yes, in the parking at each stop, reachable by phone. No hourly waiting charge: the day is the hire.'
+    () =>
+      `Yes. The ${record.vehicle || 'vehicle'} stays in the parking at ${stops.length >= 3 ? `each of the ${stops.length} stops` : 'each stop'}, reachable by phone, and the driver does not leave to take another job. ` +
+      `There is no hourly waiting charge, because what you have hired is the day and not the hour.`
   );
 
   add(
@@ -319,13 +328,38 @@ export function getFaqs(record) {
   add(
     true,
     'Can I change the itinerary?',
-    'Yes - add a monument, skip one, move the lunch stop, extend the finish. Tell us at booking so the guide and driver are briefed.'
+    () =>
+      `Yes - add a monument, skip one, move the lunch stop or extend the finish. ` +
+      (first && last
+        ? `The default on this tour runs ${first.time} to ${last.time}; tell us at booking so the guide and the driver are briefed to your version rather than to that one.`
+        : 'Tell us at booking so the guide and the driver are briefed to your version.')
   );
 
   add(
     true,
     'What if a monument is closed on our date?',
-    'The Taj Mahal closes every Friday and most monuments close on some national holidays. A closure on your date gets a comparable substitute at no extra charge, told to you beforehand.'
+    () => {
+      // Week 56: this asserted the Taj Mahal's Friday closure on all 80 pages in
+      // the family, including tours in cities that are nowhere near it. The Taj
+      // sentence is true and now appears only where the Taj is actually a stop;
+      // every other tour names its own stops instead. No closing day is stated
+      // for a monument whose closing day is not recorded.
+      const hasTaj = monuments.some((m) => /taj mahal/i.test(String(m)));
+      if (hasTaj) {
+        const others = monuments.filter((m) => !/taj mahal/i.test(String(m)));
+        return (
+          `The Taj Mahal is closed all day every Friday for congregational prayer at the mosque inside the complex, and tickets are not sold at all. ` +
+          (others.length
+            ? `${andList(others)} stay open, so a Friday becomes that day instead and the Taj moves to Thursday or Saturday. `
+            : '') +
+          `If Friday is your only day here, say so when you book and it gets planned that way rather than discovered at the gate.`
+        );
+      }
+      return (
+        `We check your date against every stop on this tour - ${andList(monuments)} - before the booking is confirmed, because closing days differ from one monument to the next and some shut for national holidays. ` +
+        `If one of them is closed you get a comparable substitute at no extra charge, told to you beforehand rather than found at the gate.`
+      );
+    }
   );
 
   add(

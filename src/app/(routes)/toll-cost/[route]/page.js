@@ -120,7 +120,7 @@ export default async function TollCostPage({ params }) {
     "@type": "Service",
     "serviceType": `Cab Service ${route.origin} to ${route.destination}`,
     "name": `${route.origin} to ${route.destination} Cab — Toll Cost ₹${groupDigits(route.totalTollCost.car)}`,
-    "description": `Book AC cab from ${route.origin} to ${route.destination}. ${route.totalDistance} km route with ${route.tollPlazas.length} toll plaza(s). Total toll: ₹${groupDigits(route.totalTollCost.car)} (car). Cab fare from ₹${route.cabFare.toLocaleString('en-IN')}.`,
+    "description": `Book AC cab from ${route.origin} to ${route.destination}. ${route.totalDistance} km route with ${route.tollPlazas.length} toll plaza(s). Total toll approximately ₹${groupDigits(route.totalTollCost.car)} (car). Cab fare from ₹${route.cabFare.toLocaleString('en-IN')}.`,
     "brand": { "@type": "Brand", "name": "Triveni Cabs" },
     "provider": {
       "@type": "LocalBusiness",
@@ -178,7 +178,7 @@ export default async function TollCostPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `toll-cost/${slug}`,
     headline: `${route.origin} to ${route.destination} Toll Cost & Plaza List 2026`,
-    description: tightenDescription(`Plaza-by-plaza toll breakdown for the ${route.totalDistance} km ${route.origin}–${route.destination} highway: ₹${groupDigits(route.totalTollCost.car)} car, ₹${groupDigits(route.totalTollCost.suv)} SUV across ${route.tollPlazas.length} plaza(s), with FASTag tips and toll-inclusive cab fares.`),
+    description: tightenDescription(`Plaza-by-plaza toll breakdown for the ${route.totalDistance} km ${route.origin}–${route.destination} highway: approx ₹${groupDigits(route.totalTollCost.car)} car and ₹${groupDigits(route.totalTollCost.suv)} SUV across ${route.tollPlazas.length} plaza(s), with FASTag tips and toll-inclusive cab fares.`),
     image: ogImage,
     speakableSelectors: ['.speakable-headline', '.speakable-lead'],
   });

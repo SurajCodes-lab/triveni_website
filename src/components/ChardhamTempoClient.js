@@ -157,7 +157,7 @@ export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 
                 on hill roads, so which of the three it is matters more here
                 than on a city page, not less. Renders nothing if the record
                 is missing. */}
-            <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" />
+            <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" place="the Chardham Yatra" />
 
             {/* ============================================ */}
             {/* DIRECT-ANSWER LEAD (AEO / voice / snippet) */}

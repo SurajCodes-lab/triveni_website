@@ -143,6 +143,7 @@ export default function VehicleCityPictorialClient({ data }) {
         profile={vehicleProfile}
         label={v.heroLabel}
         accent={accent}
+        place={cityData.name}
       />
 
       {/* ── What hiring a group vehicle here is actually like ──

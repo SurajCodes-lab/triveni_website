@@ -15,7 +15,10 @@ if (/^phase(6|7|8|9|10)$/.test(phase)) routes.push('/tours-with-guide/agra-schoo
 // The homepage, the two category hubs and the fare calculator are navigation
 // pages and carry no answer block by design, so they are not checked here:
 // this check requires one on every route it visits.
-if (/^phase1[123]$/.test(phase)) routes.push('/cab-service/agra', '/cab-service-near-me');
+if (/^phase1[1234]$/.test(phase)) routes.push('/cab-service/agra', '/cab-service-near-me');
+// Phase 14 touched the corridor pages, the guided tours and the three
+// group-hire families, plus the toll structured data.
+if (/^phase14$/.test(phase)) routes.push('/delhi-to-agra', '/tours-with-guide/agra-2-day-tour-with-guide-tempo', '/tempo-traveller/agra', '/maharaja-tempo-traveller/agra', '/force-urbania/agra', '/toll-cost/agra-to-delhi');
 // Phase 13 touched these seven templates: corridor, how-to-reach, best-time,
 // packages, religious tours, bus routes and the station pages.
 if (/^phase13$/.test(phase)) routes.push('/delhi-to-agra', '/how-to-reach-agra', '/best-time-to-visit/agra', '/bus-routes/delhi-to-agra', '/agra-cantt-station-taxi', '/agra-in-2-days-itinerary');

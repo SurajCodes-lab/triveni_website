@@ -907,7 +907,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
           directly above the strip that links to the Urbania and Maharaja pages
           for this place, so the comparison and the links it refers to sit
           together. Renders nothing if the record is missing. */}
-      <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" />
+      <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" place={`${origin} to ${destination}`} />
       <CorridorNotesSection
         notes={corridorNotes}
         origin={origin}

@@ -155,6 +155,54 @@ string retention was corrected and the production baseline was saved to
 - Build `5onaNK_2B1YDUWYURcnZY`, deployed and verified. See
   `phase12-head-term-hubs.md`.
 
+## Phase 13 — deployed
+
+Build `QrGHm32r7AsLovwg6SlEP`. The deep on-page audit and its fixes: the four
+corridor passages carried verbatim by 322-368 pages, head terms restored to the
+H1 on eight templates (182 pages), 270 pages rendering one subheading twice, 176
+pages opening with a table above the heading, the decorative arrow in 80 bus
+headings, photo alts on 151 pages, and the language guide pages' article and
+shared subheadings. Three audit findings were rejected after checking them
+against the built markup. Full record in
+`phase13-on-page-audit-and-fixes.md`.
+
+## Phase 14 — deployed
+
+Build `W_1pAnfon-NSGyanKDFn7`. The content-differentiation workstream, plus the
+assistant fact-consistency and toll-labelling verification items.
+
+The phase opened by disproving the measurement phase 13 had used to prioritise
+it. Ranking families by the share of five-word sequences no sibling carries is
+confounded by family size, because a sequence counts as shared if any sibling
+has it. Held at 85 pages per family, the corridor family measures 22.2% rather
+than 6.2% and is not the least distinct family on the site. That conclusion in
+phase 13 was wrong and is corrected in `phase14-differentiation-and-the-measure-that-misled-it.md`.
+
+Measured instead by block-level duplication, which names the paragraph to
+rewrite: the corridor family's last two shared paragraphs and five guided-tour
+answers were rewritten from each page's own record, one of which was also
+factually wrong (the Taj Mahal's Friday closure was asserted on all 80
+guided-tour pages, including cities nowhere near Agra; it now appears on the 50
+tours that actually include it). The group-hire profile headings across 1,069
+pages now name the city or route. A duplicated word was removed from the
+Maharaja fare table on 347 pages. Shared-block share fell from 31.7% to 23.0%
+on the guided tours and 16.2% to 12.8% on the corridors, with both families
+gaining words rather than losing them.
+
+Char Dham (47.4%), trip cost (38.5%), the language guides (22.6%) and tempo
+traveller (34.8%) were measured and deliberately left alone: their shared text
+is mandatory pilgrimage information, fare-component definitions, guide-licensing
+facts and one vehicle description, all correct to be identical. Event transport
+is thin (495 median words) but shares almost nothing; the depth it needs is
+per-venue operational detail that is not in the records, so it is recorded as a
+data request rather than padded.
+
+Toll estimate labelling: the visible text and every structured-data answer on
+all 58 toll pages were already hedged; two schema description strings were not,
+and now are. Seat counts across all 712 group vehicle pages were checked against
+each page's own capacity claims with no mismatches. Two further findings were
+rejected as extraction artefacts.
+
 ## Market-pricing request
 
 The owner additionally requested market research and price updates on
@@ -180,12 +228,12 @@ and visible content first.
 
 | Workstream | Status / next action |
 |---|---|
-| Remaining individual snippets | Validate phase 4 output; correct any remaining overflow before release |
+| Remaining individual snippets | Clear: 0 titles over 60 and 0 descriptions over 155 across 4,369 pages on the phase 14 build |
 | Answer passages | 102 root pages without a marker classified: 96 individually authored pages need a written answer (phase 8); 6 are policies/hubs |
 | Commercial family SEO | Phase 7 deployed; phase 8 carries the 12 exhibition titles and 208 stacked headings |
-| Content differentiation | Char Dham, guided tours, trip cost, best-time pages and individual guides remain to assess and implement |
-| Assistant fact summaries | Check rate, seating and inclusion consistency against source records |
-| Toll accuracy | Validate estimate labels in visible content, metadata and structured data |
+| Content differentiation | Assessed and closed in phase 14. Guided tours and corridors fixed; Char Dham, trip cost, language guides and tempo traveller measured and deliberately left as-is (shared text is mandatory or definitional); best-time measured clean at 8.5% |
+| Assistant fact summaries | Done in phase 14: 712 group vehicle pages checked, no seat-count mismatches |
+| Toll accuracy | Done in phase 14: visible text and schema answers were already hedged on all 58 pages; two schema description strings corrected |
 | Search measurement | Find available exports/access, report per-family coverage and translated-result limits |
 | Outreach | Draft only; send only after the owner reviews and explicitly authorises each email |
 | Owner inputs | Fortuner rate, Lonely Planet confirmation and adventure pricing must be supported by supplied evidence; do not invent confirmations |

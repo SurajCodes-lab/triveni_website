@@ -84,7 +84,13 @@ function buildFleet(typeSlug) {
     const high = Math.round(s.perKm * 380);
     return {
       id: i + 1,
-      name: `${s.name} ${t.type}`,
+      // Week 56: the seater name and the type name overlap on the Maharaja
+      // records, whose seaters are already called "Maharaja 12 Seater". Joining
+      // them blindly gave "Maharaja 12 Seater Maharaja Tempo Traveller" in the
+      // fare table row and its image alt on all 347 pages of that family.
+      name: s.name.toLowerCase().startsWith(t.type.split(' ')[0].toLowerCase())
+        ? `${s.name} ${t.type.split(' ').slice(1).join(' ')}`.replace(/\s+/g, ' ').trim()
+        : `${s.name} ${t.type}`,
       capacity: s.capacity,
       luggage: s.luggage,
       outstationRate: `₹${groupDigits(s.perKm)}/km`,

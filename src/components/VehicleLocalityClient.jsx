@@ -230,6 +230,7 @@ export default function VehicleLocalityClient({ data }) {
         profile={vehicleProfile}
         label={v.heroLabel}
         accent={accent}
+        place={place.displayName}
       />
 
       {/* ═══════════════════════════════════════════════════════════

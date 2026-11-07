@@ -232,6 +232,24 @@ export default function RouteClientContent({
     return route.prices.filter(p => p.vehicle && isLargeVehicle(p.vehicle) && !isCarVehicle(p.vehicle));
   }, [route?.prices]);
 
+  // Week 56: the group-travel notice and the fare-table footnote were each one
+  // fixed sentence, carried word for word by 322 of the 402 corridor pages. Both
+  // are now written from this corridor's own record: the group vehicles it
+  // actually prices, its distance and drive time, and its own fares.
+  const groupVehicleSentence = useMemo(() => {
+    const names = tempoAndBusVehicles.map((v) => v.vehicle).filter(Boolean);
+    if (!names.length) return '';
+    const list = names.length === 1
+      ? names[0]
+      : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+    const leg = (route && route.distance) || estimatedDistance;
+    const hours = (route && route.time) || estimatedTime;
+    const where = `${formattedCityName || cityName} to ${formattedDestination || destination}`;
+    const run = leg && hours ? `${where} is ${leg} each way, about ${hours} on the road. ` : `${where}. `;
+    return `${run}For a group that means ${list} — one vehicle, one driver, and everyone arriving together instead of the party splitting across three cars.`;
+  }, [tempoAndBusVehicles, route, estimatedDistance, estimatedTime, formattedCityName, cityName, formattedDestination, destination]);
+
+
   // Shape the priced vehicle list for the redesigned VehicleCard grid.
   // Product images render object-contain there, so nothing gets cropped.
   const displayVehicles = useMemo(() => {
@@ -273,6 +291,23 @@ export default function RouteClientContent({
       tempoFare: tempo?.roundTrip || tempo?.price || null,
     };
   }, [route?.prices]);
+
+  const fareNoteSentence = useMemo(() => {
+    const where = `${formattedCityName || cityName} to ${formattedDestination || destination}`;
+    const origin = formattedCityName || cityName;
+    const parts = [];
+    if (answerFares.sedanOneWay && answerFares.sedanRoundTrip) {
+      parts.push(`A sedan on ${where} is ${answerFares.sedanOneWay} one way and ${answerFares.sedanRoundTrip} for the return journey.`);
+    } else if (answerFares.sedanOneWay) {
+      parts.push(`A sedan on ${where} is ${answerFares.sedanOneWay} one way.`);
+    }
+    if (answerFares.tempoName && answerFares.tempoFare) {
+      parts.push(`The ${answerFares.tempoName} is ${answerFares.tempoFare} whichever way you book it, because a vehicle that size drives back to ${origin} empty if you do not travel back in it.`);
+    } else {
+      parts.push('Group vehicles cost the same one way as return, because the vehicle returns to base either way.');
+    }
+    return parts.join(' ');
+  }, [answerFares, formattedCityName, cityName, formattedDestination, destination]);
 
   // Quick Answer facts — omit anything missing or placeholder so the fact strip
   // never shows "Contact Us" style values.
@@ -679,7 +714,7 @@ export default function RouteClientContent({
                     <h3 className="font-black text-slate-900">Travelling in a group?</h3>
                   </div>
                   <p className="text-sm leading-relaxed text-slate-600">
-                    Tempo Travellers (12&ndash;26 seater) and Buses (22&ndash;56 seater) are available on this route &mdash; ideal for family tours, corporate outings and group pilgrimages.
+                    {groupVehicleSentence}
                   </p>
                 </div>
                 <button
@@ -795,7 +830,7 @@ export default function RouteClientContent({
               </table>
             </div>
             <p className="mt-3 text-xs text-slate-500">
-              Sedan and SUV fares include a one-way rate. Tempo travellers and buses cost the same one way as round trip, because the vehicle returns to base either way.
+              {fareNoteSentence}
             </p>
           </div>
         </section>

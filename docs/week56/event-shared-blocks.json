@@ -1,0 +1,43 @@
+{
+  "pages": 129,
+  "totalWords": 63907,
+  "sharedWords": 7020,
+  "blocks": [
+    {
+      "b": "Share your venue, date and guest count — our coordinator replies in ~2 minutes with a transparent, GST-invoiced quote. No spam, no obligation.",
+      "n": 108,
+      "w": 23,
+      "cost": 2484
+    },
+    {
+      "b": "Dedicated coordinator · 500+ vehicles · fixed pricing · GST invoice · 24/7 support",
+      "n": 108,
+      "w": 14,
+      "cost": 1512
+    },
+    {
+      "b": "4.9★ Rated · 10,000+ Trips · Instant Confirmation",
+      "n": 108,
+      "w": 8,
+      "cost": 864
+    },
+    {
+      "b": "We'll only contact you about this enquiry",
+      "n": 108,
+      "w": 7,
+      "cost": 756
+    },
+    {
+      "b": "Add trip details for a faster quote",
+      "n": 108,
+      "w": 7,
+      "cost": 756
+    },
+    {
+      "b": "No spamReplies in ~2 minFree quotes",
+      "n": 108,
+      "w": 6,
+      "cost": 648
+    }
+  ]
+}

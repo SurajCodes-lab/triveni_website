@@ -150,6 +150,7 @@ export default function VehicleRoutePictorialClient({ data }) {
         profile={vehicleProfile}
         label={v.heroLabel}
         accent={accent}
+        place={`${origin} to ${destination}`}
       />
 
       <CorridorNotesSection

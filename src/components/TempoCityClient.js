@@ -323,7 +323,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
           directly above the strip that links to the Urbania and Maharaja pages
           for this place, so the comparison and the links it refers to sit
           together. Renders nothing if the record is missing. */}
-      <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" />
+      <GroupVehicleProfileSection profile={vehicleProfile} label="Tempo Traveller" place={cityData.name} />
       <OtherVehicleStrip slug={cityData.slug} current="tempo-traveller" place="city" />
       <section className="py-12 md:py-16 bg-white border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

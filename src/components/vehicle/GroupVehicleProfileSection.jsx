@@ -26,10 +26,18 @@ export default function GroupVehicleProfileSection({
   profile,
   label,
   accent = '#f97316',
+  // Week 56: without this the two headings below varied only by vehicle name,
+  // and there are three vehicle names across 1,069 pages - so 372 pages shipped
+  // "What a Tempo Traveller is, and who books one" word for word, and 1,069
+  // shipped "Booked most often for". `place` is the city, locality or corridor
+  // the calling page is about; every caller already has it to hand. Optional,
+  // so a caller that genuinely has no place still renders.
+  place = null,
 }) {
   if (!profile) return null;
 
   const name = label || 'this vehicle';
+  const where = String(place || '').trim();
 
   // Three specs, each dropped if the record does not carry it. These are the
   // figures that differ between the three vehicles — the platform underneath,
@@ -51,7 +59,9 @@ export default function GroupVehicleProfileSection({
           The vehicle
         </p>
         <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          {`What a ${name} is, and who books one`}
+          {where
+            ? `What a ${name} is, and who hires one ${/ to /i.test(where) ? 'on the' : 'in'} ${where}${/ to /i.test(where) ? ' route' : ''}`
+            : `What a ${name} is, and who books one`}
         </h2>
 
         {profile.intro && (
@@ -81,7 +91,7 @@ export default function GroupVehicleProfileSection({
           {Array.isArray(profile.idealFor) && profile.idealFor.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
               <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
-                Booked most often for
+                {where ? `Booked most often in ${where} for` : 'Booked most often for'}
               </h3>
               <ul className="mt-4 space-y-2">
                 {profile.idealFor.map((use) => (

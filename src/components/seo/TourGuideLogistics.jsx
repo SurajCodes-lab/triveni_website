@@ -57,13 +57,20 @@ export default function TourGuideLogistics({ tour, logistics }) {
             <ShieldCheck className="w-3.5 h-3.5" />
             Before you book
           </span>
+          {/* Week 56: the heading and this paragraph were identical on all 80
+              pages in the family - 43 words plus a five-word H2, carried
+              wholesale. Both now name the vehicle and the city, which is the
+              intersection of the grid this page actually sits at. */}
           <h2 className="mt-4 text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-            How this tour actually runs
+            How a {vehicleName} day in {cityName} actually runs
           </h2>
           <p className="mt-3 text-slate-600 max-w-[72ch]">
-            The difference between a small-group and a large-group tour of the same monuments is
-            not the price. It is where the vehicle can stop, how far you walk from there, and how
-            the day has to be paced. Both are set out below.
+            {seats
+              ? `Taking up to ${seats} people round ${monuments.length ? monuments[0] : cityName} in a ${vehicleName} is not the same day as taking four, and the difference is not the fare. `
+              : `A ${vehicleName} day in ${cityName} is shaped less by the fare than by the vehicle. `}
+            It is where this size of vehicle is allowed to stop, how far you walk from there, how
+            long the group takes to gather at each site, and what a guide can do with a party that
+            size. Those four things are set out below.
           </p>
         </div>
 
