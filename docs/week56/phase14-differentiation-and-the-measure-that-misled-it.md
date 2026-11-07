@@ -250,3 +250,20 @@ several dozen local operators build a Delhi–Agra cab page. That is a competiti
 difference rather than an on-page defect, and no amount of rewriting the same
 pages addresses it. It is recorded here as the open question rather than left
 implied, because it governs what next week's work should be.
+
+## Server housekeeping, and a correction to how it was being done
+
+Build `W_1pAnfon-NSGyanKDFn7`, backup
+`/home/ubuntu/triveni-week56-phase14-20261107T161613Z`, three rollback points
+retained, uploaded archive cleared after activation.
+
+One correction to the practice recorded in phase 12. Every release this week
+removed "the oldest stale backup", selected with `ls -d ... | head -1`. That
+sorts alphabetically, not chronologically, and the directory names embed a phase
+number: `phase9` sorts after `phase12`, `phase13` and `phase14`. So the command
+was not reliably selecting the oldest backup. It never removed the live build or
+either of the two most recent — that was checked by reading the stored build
+identifier each time, which is what the practice actually relies on — but the
+phase 9 backup survived four releases while newer ones were removed ahead of it.
+Selection now sorts on the timestamp in the directory name, and the check against
+the running build identifier is unchanged.
