@@ -217,9 +217,13 @@ the order the work happened in, each implementation described through the same
 six questions: what was missing, what changed, where it appears, why it is
 useful, how far it reaches, and what the change does not claim.
 
-The report carries no release identifiers, no deployment numbering, no working
-dates and no forecasts, and a check script verifies all four against the
-rendered document rather than the source. It states the withdrawn distinctness
+The report carries no build or deployment notes of any kind, no traffic figures
+and no growth target, no working dates and no forecasts. A check script verifies
+each of those against the rendered document rather than against the source. In
+place of traffic figures it opens with the scale of what was examined — every
+one of the 4,369 canonical pages read in full for titles, headings and answers,
+97,095 content links, 1,255 pages measured block by block, 712 checked for seat
+consistency — because effort is what the client should read there. It states the withdrawn distinctness
 conclusion at full length, lists all five findings that were investigated and
 rejected, and names the two faults in the verification pipeline itself.
 
