@@ -130,7 +130,9 @@ export default function TripCostClient({ data, media }) {
               <h1 className="speakable-headline text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] mb-4">
                 <span className="shimmer-text">{data.destination}</span>{' '}
                 <br />{' '}
-                <span className="text-white/90">Trip Cost Guide</span>
+                {/* Week 56 on-page audit: the origin was missing, so 23 pages read only
+                    "<city> Trip Cost Guide" while targeting "<city> trip cost from <origin>". */}
+                <span className="text-white/90">Trip Cost{data.origin ? ` from ${data.origin}` : ''}</span>
               </h1>
               <p className="speakable-lead text-lg md:text-xl text-amber-200/80 max-w-2xl">
                 A {data.destination} trip from {data.origin} costs from {data.totalBudget?.budget || ''} per person on a budget, covering a {data.distance} cab ride (sedan around {data.cabCost?.sedan?.perKm || ''}/km), hotel, food and sightseeing. This complete 2026 budget breakdown from Triveni Cabs™ details every cost — cab, hotel, food, monument tickets and tolls — so you can plan accurately.

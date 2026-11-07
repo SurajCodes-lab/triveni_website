@@ -164,6 +164,13 @@ export default async function HowToReachRoutePage({ params }) {
           with distance, time and cost. The cards below carry the same facts but
           are not eligible for a table snippet and leave an assistant to pair
           four costs against four modes by reading card order. */}
+
+      <HowToReachClient route={route} relatedRoutes={relatedRoutes} />
+
+      {/* Week 56 on-page audit: this table rendered ABOVE the hero, so the
+          page opened with a table caption as its first heading and up to 224
+          words of table sat above the H1 on a phone, where 83% of sessions
+          are. Same table, same snippet eligibility, below the hero. */}
       <DataTable
         title={`How to reach ${route.destination} from ${route.origin}`}
         caption={`Ways to travel from ${route.origin} to ${route.destination}, comparing distance, journey time and typical cost for each mode of transport.`}
@@ -179,8 +186,6 @@ export default async function HowToReachRoutePage({ params }) {
         tone="light"
         className="bg-slate-50"
       />
-
-      <HowToReachClient route={route} relatedRoutes={relatedRoutes} />
     </>
   );
 }

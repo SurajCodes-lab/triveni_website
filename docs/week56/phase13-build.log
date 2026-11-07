@@ -1,0 +1,1045 @@
+
+> triveni@0.1.0 build
+> next build
+
+Warning: total number of custom routes exceeds 1000, this can reduce performance. Route counts:
+headers: 13
+rewrites: 0
+redirects: 1340
+See more info: https://nextjs.org/docs/messages/max-custom-routes-reached
+   ▲ Next.js 15.3.6
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully in 56s
+   Linting and checking validity of types ...
+   Collecting page data ...
+ ⚠ "next" should not be imported directly, imported in D:\Desktop\triveni_website\.next\server\app\(routes)\airport-service\page.js
+See more info here: https://nextjs.org/docs/messages/import-next
+Generated 368 static params
+ ⚠ "next" should not be imported directly, imported in D:\Desktop\triveni_website\.next\server\app\(routes)\wedding\page.js
+See more info here: https://nextjs.org/docs/messages/import-next
+   Generating static pages (0/4411) ...
+ ⚠ "next" should not be imported directly, imported in D:\Desktop\triveni_website\.next\server\app\(routes)\wedding\page.js
+See more info here: https://nextjs.org/docs/messages/import-next
+ ⚠ "next" should not be imported directly, imported in D:\Desktop\triveni_website\.next\server\app\(routes)\airport-service\page.js
+See more info here: https://nextjs.org/docs/messages/import-next
+   Generating static pages (1102/4411) 
+   Generating static pages (2205/4411) 
+   Generating static pages (3308/4411) 
+ ✓ Generating static pages (4411/4411)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                                     Size  First Load JS  Revalidate  Expire
+┌ ○ /                                                                          423 B         139 kB          1h      1y
+├ ○ /_not-found                                                                269 B         102 kB
+├ ● /[cityName]                                                              42.7 kB         239 kB          1h      1y
+├   ├ /delhi                                                                                                 1h      1y
+├   ├ /delhi-to-agra                                                                                         1h      1y
+├   ├ /delhi-to-jaipur                                                                                       1h      1y
+├   └ [+365 more paths]
+├ ○ /10-day-north-india-road-trip                                              484 B         115 kB          1h      1y
+├ ○ /10-seater-force-urbania                                                   169 B         194 kB          1h      1y
+├ ○ /12-seater-force-urbania                                                   168 B         194 kB          1h      1y
+├ ○ /12-seater-maharaja-tempo-traveller                                        168 B         194 kB          1h      1y
+├ ○ /12-seater-tempo-traveller                                                 168 B         194 kB          1h      1y
+├ ○ /12-seater-vs-17-seater-tempo                                              217 B         143 kB          1h      1y
+├ ○ /13-seater-force-urbania                                                   168 B         194 kB          1h      1y
+├ ○ /16-seater-tempo-traveller                                                 168 B         194 kB          1h      1y
+├ ○ /17-seater-force-urbania                                                   168 B         194 kB          1h      1y
+├ ○ /17-seater-maharaja-tempo-traveller                                        168 B         194 kB          1h      1y
+├ ○ /17-seater-tempo-traveller                                                 169 B         194 kB          1h      1y
+├ ○ /20-seater-tempo-traveller                                                 169 B         194 kB          1h      1y
+├ ○ /26-seater-tempo-traveller                                                 168 B         194 kB          1h      1y
+├ ○ /4hr-40km-local-cab                                                      2.56 kB         134 kB          1h      1y
+├ ○ /5-day-rajasthan-road-trip-jaipur-udaipur-jodhpur                          484 B         115 kB          1h      1y
+├ ○ /7-day-himachal-tour-by-car                                                484 B         115 kB          1h      1y
+├ ○ /about                                                                   9.65 kB         177 kB          1h      1y
+├ ○ /agra-beyond-taj-mahal                                                     484 B         115 kB          1h      1y
+├ ○ /agra-cantt-station-taxi                                                   165 B         169 kB          1h      1y
+├ ○ /agra-day-trip-from-delhi                                                  484 B         115 kB          1h      1y
+├ ○ /agra-food-tour                                                            484 B         115 kB          1h      1y
+├ ○ /agra-fort-guide                                                           624 B         151 kB          1h      1y
+├ ○ /agra-fort-station-taxi                                                    165 B         169 kB          1h      1y
+├ ○ /agra-in-1-day-itinerary                                                   168 B         163 kB          1h      1y
+├ ○ /agra-in-2-days-itinerary                                                  169 B         163 kB          1h      1y
+├ ○ /agra-shopping-guide                                                       484 B         115 kB          1h      1y
+├ ○ /agra-to-jaipur-by-road                                                    161 B         141 kB          1h      1y
+├ ○ /agra-tour-guide                                                           624 B         151 kB          1h      1y
+├ ○ /agra-travel-guide                                                         484 B         115 kB          1h      1y
+├ ○ /agra-trip-cost-from-delhi                                                 169 B         156 kB          1h      1y
+├ ○ /airport-city-tour-combo                                                   161 B         144 kB          1h      1y
+├ ○ /airport-pickup-vs-prepaid-taxi                                            161 B         141 kB          1h      1y
+├ ○ /airport-service                                                         8.25 kB         152 kB          1h      1y
+├ ● /airport-service/[city]                                                  8.85 kB         161 kB          1h      1y
+├   ├ /airport-service/delhi                                                                                 1h      1y
+├   ├ /airport-service/jaipur                                                                                1h      1y
+├   ├ /airport-service/chandigarh                                                                            1h      1y
+├   └ [+20 more paths]
+├ ○ /airport-service/agra/kheria-civil-terminal-domestic                       166 B         150 kB          1h      1y
+├ ○ /airport-service/chandigarh/ixc-integrated-terminal                        166 B         150 kB          1h      1y
+├ ○ /airport-service/delhi/igi-terminal-1-domestic                             166 B         150 kB          1h      1y
+├ ○ /airport-service/delhi/igi-terminal-2-domestic                             166 B         150 kB          1h      1y
+├ ○ /airport-service/delhi/igi-terminal-3-international                        166 B         150 kB          1h      1y
+├ ○ /airport-service/hindon/hindon-civil-terminal-domestic                     166 B         150 kB          1h      1y
+├ ○ /airport-service/jaipur/jai-terminal-1-international                       166 B         150 kB          1h      1y
+├ ○ /airport-service/jaipur/jai-terminal-2-domestic                            166 B         150 kB          1h      1y
+├ ○ /airport-service/jewar/jewar-terminal-1-international                      166 B         150 kB          1h      1y
+├ ○ /ajmer-junction-station-taxi                                               165 B         169 kB          1h      1y
+├ ○ /ajmer-travel-guide                                                        484 B         115 kB          1h      1y
+├ ○ /akshardham-guide                                                          624 B         151 kB          1h      1y
+├ ○ /amber-fort-guide                                                          624 B         151 kB          1h      1y
+├ ○ /amritsar-airport-to-city-taxi                                             169 B         157 kB          1h      1y
+├ ○ /amritsar-airport-to-dharamshala-taxi                                      169 B         157 kB          1h      1y
+├ ○ /amritsar-beyond-golden-temple                                             484 B         115 kB          1h      1y
+├ ○ /amritsar-food-tour                                                        484 B         115 kB          1h      1y
+├ ○ /amritsar-in-2-days-itinerary                                              170 B         163 kB          1h      1y
+├ ○ /amritsar-shopping-guide                                                   484 B         115 kB          1h      1y
+├ ○ /amritsar-tour-guide                                                       624 B         151 kB          1h      1y
+├ ○ /amritsar-travel-guide                                                     484 B         115 kB          1h      1y
+├ ○ /amritsar-trip-cost-from-delhi                                             169 B         156 kB          1h      1y
+├ ƒ /api/lead                                                                  269 B         102 kB
+├ ○ /august-long-weekend-getaways-delhi                                        164 B         157 kB          1h      1y
+├ ○ /ayodhya-1-day-package                                                     169 B         163 kB          1h      1y
+├ ○ /ayodhya-ram-mandir-tour-from-agra                                         484 B         115 kB          1h      1y
+├ ○ /ayodhya-ram-mandir-tour-from-delhi                                        484 B         115 kB          1h      1y
+├ ○ /ayodhya-ram-mandir-tour-from-lucknow                                      484 B         115 kB          1h      1y
+├ ○ /ayodhya-travel-guide                                                      484 B         115 kB          1h      1y
+├ ○ /ayodhya-trip-cost-from-delhi                                              169 B         156 kB          1h      1y
+├ ○ /bachelor-trip-north-india                                                 161 B         151 kB          1h      1y
+├ ○ /baisakhi-amritsar-cab                                                     165 B         157 kB          1h      1y
+├ ○ /best-car-for-wedding-2026                                                 162 B         141 kB          1h      1y
+├ ○ /best-time-for-char-dham-by-road                                           162 B         141 kB          1h      1y
+├ ○ /best-time-for-rajasthan-by-road                                           161 B         141 kB          1h      1y
+├ ○ /best-time-to-visit                                                        484 B         115 kB          1h      1y
+├ ● /best-time-to-visit/[destination]                                        12.3 kB         164 kB          1h      1y
+├   ├ /best-time-to-visit/manali                                                                             1h      1y
+├   ├ /best-time-to-visit/shimla                                                                             1h      1y
+├   ├ /best-time-to-visit/jaipur                                                                             1h      1y
+├   └ [+22 more paths]
+├ ○ /blog                                                                    7.73 kB         141 kB          1h      1y
+├ ● /blog/[slug]                                                             9.68 kB         166 kB          1h      1y
+├   ├ /blog/lucknow-airport-charbagh-cab-pickup-checklist                                                    1h      1y
+├   ├ /blog/lucknow-ayodhya-darshan-cab-day-plan                                                             1h      1y
+├   ├ /blog/lucknow-varanasi-one-way-or-return-cab                                                           1h      1y
+├   └ [+210 more paths]
+├ ○ /bus-routes                                                              11.6 kB         151 kB          1h      1y
+├ ● /bus-routes/[route]                                                       157 kB         325 kB          1h      1y
+├   ├ /bus-routes/delhi-to-agra                                                                              1h      1y
+├   ├ /bus-routes/delhi-to-jaipur                                                                            1h      1y
+├   ├ /bus-routes/delhi-to-udaipur                                                                           1h      1y
+├   └ [+77 more paths]
+├ ○ /bus-stand-taxi                                                            249 B         120 kB          1h      1y
+├ ● /bus-stand-taxi/[stand]                                                  8.29 kB         149 kB          1h      1y
+├   ├ /bus-stand-taxi/isbt-kashmere-gate                                                                     1h      1y
+├   ├ /bus-stand-taxi/isbt-anand-vihar                                                                       1h      1y
+├   ├ /bus-stand-taxi/isbt-sarai-kale-khan                                                                   1h      1y
+├   └ [+10 more paths]
+├ ○ /bus-vs-cab                                                                484 B         115 kB          1h      1y
+├ ● /bus-vs-cab/[route]                                                      14.3 kB         151 kB          1h      1y
+├   ├ /bus-vs-cab/delhi-to-manali                                                                            1h      1y
+├   ├ /bus-vs-cab/delhi-to-shimla                                                                            1h      1y
+├   ├ /bus-vs-cab/delhi-to-jaipur                                                                            1h      1y
+├   └ [+17 more paths]
+├ ○ /bus-vs-tempo-for-wedding                                                  217 B         143 kB          1h      1y
+├ ○ /cab-service                                                               197 B         114 kB          1h      1y
+├ ○ /cab-service-near-me                                                     2.56 kB         134 kB          1h      1y
+├ ● /cab-service/[city]                                                      6.17 kB         139 kB          1h      1y
+├   ├ /cab-service/delhi                                                                                     1h      1y
+├   ├ /cab-service/agra                                                                                      1h      1y
+├   ├ /cab-service/jaipur                                                                                    1h      1y
+├   └ [+25 more paths]
+├ ○ /cab-waiting-charges-explained                                             162 B         141 kB          1h      1y
+├ ○ /cancellation-and-refund-policy                                          8.97 kB         176 kB          1h      1y
+├ ○ /chandigarh-airport-to-amritsar-taxi                                       169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-dalhousie-taxi                                      169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-dharamshala-taxi                                    169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-kasauli-taxi                                        169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-kasol-taxi                                          169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-ludhiana-taxi                                       169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-manali-taxi                                         169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-patiala-taxi                                        169 B         157 kB          1h      1y
+├ ○ /chandigarh-airport-to-shimla-taxi                                         169 B         157 kB          1h      1y
+├ ○ /chandigarh-food-tour                                                      484 B         115 kB          1h      1y
+├ ○ /chandigarh-rock-garden-guide                                              484 B         115 kB          1h      1y
+├ ○ /chandigarh-shopping-guide                                                 484 B         115 kB          1h      1y
+├ ○ /chandigarh-to-kasol-by-road                                               161 B         141 kB          1h      1y
+├ ○ /chandigarh-travel-guide                                                   484 B         115 kB          1h      1y
+├ ○ /chandigarh-trip-cost-from-delhi                                           169 B         156 kB          1h      1y
+├ ○ /chandigarh-vs-mohali                                                      484 B         115 kB          1h      1y
+├ ○ /char-dham-circuit-by-car                                                  161 B         141 kB          1h      1y
+├ ○ /char-dham-yatra-by-tempo-traveller                                      2.56 kB         134 kB          1h      1y
+├ ○ /char-dham-yatra-cost-by-car                                               162 B         141 kB          1h      1y
+├ ○ /char-dham-yatra-taxi-fare-from-haridwar                                 2.56 kB         134 kB          1h      1y
+├ ○ /chardham-yatra                                                          11.3 kB         170 kB          1h      1y
+├ ○ /chardham-yatra-cost-by-car                                                169 B         156 kB          1h      1y
+├ ○ /chardham-yatra-september-2026                                             165 B         157 kB          1h      1y
+├ ● /chardham-yatra/[slug]                                                   20.3 kB         179 kB          1h      1y
+├   ├ /chardham-yatra/by-car                                                                                 1h      1y
+├   ├ /chardham-yatra/by-innova-crysta                                                                       1h      1y
+├   ├ /chardham-yatra/by-fortuner                                                                            1h      1y
+├   └ [+32 more paths]
+├ ○ /chhath-puja-varanasi-ghat-guide                                           161 B         141 kB          1h      1y
+├ ○ /chhath-puja-varanasi-transport                                            165 B         157 kB          1h      1y
+├ ○ /child-safety-seats-outstation-cab                                         162 B         141 kB          1h      1y
+├ ○ /christmas-new-year-cab-packages                                           166 B         151 kB          1h      1y
+├ ○ /christmas-shimla-manali-package                                           166 B         157 kB          1h      1y
+├ ○ /city-palace-jaipur-guide                                                  624 B         151 kB          1h      1y
+├ ○ /college-excursion-bus-hire                                                171 B         153 kB          1h      1y
+├ ○ /commercial-vehicle-state-permits                                          162 B         141 kB          1h      1y
+├ ○ /contact                                                                   13 kB         149 kB          1h      1y
+├ ○ /corporate-cab-vs-aggregators                                              484 B         115 kB          1h      1y
+├ ○ /corporate-transportation-service                                        2.59 kB         139 kB          1h      1y
+├ ● /corporate-transportation-service/[city]                                   249 B         120 kB          1h      1y
+├   ├ /corporate-transportation-service/delhi                                                                1h      1y
+├   ├ /corporate-transportation-service/agra                                                                 1h      1y
+├   ├ /corporate-transportation-service/jaipur                                                               1h      1y
+├   └ [+6 more paths]
+├ ● /corporate-transportation-service/[city]/[sub]                           9.63 kB         158 kB          1h      1y
+├   ├ /corporate-transportation-service/delhi/it-companies                                                   1h      1y
+├   ├ /corporate-transportation-service/delhi/bpo-call-centers                                               1h      1y
+├   ├ /corporate-transportation-service/delhi/pharma-companies                                               1h      1y
+├   └ [+123 more paths]
+├ ● /corporate-transportation-service/industry/[slug]                          249 B         120 kB          1h      1y
+├   ├ /corporate-transportation-service/industry/it-companies                                                1h      1y
+├   ├ /corporate-transportation-service/industry/bpo-call-centers                                            1h      1y
+├   ├ /corporate-transportation-service/industry/pharma-companies                                            1h      1y
+├   └ [+6 more paths]
+├ ● /corporate-transportation-service/use-case/[slug]                          249 B         120 kB          1h      1y
+├   ├ /corporate-transportation-service/use-case/employee-pick-drop                                          1h      1y
+├   ├ /corporate-transportation-service/use-case/airport-transfer-corporate                                  1h      1y
+├   ├ /corporate-transportation-service/use-case/executive-car-rental                                        1h      1y
+├   └ [+2 more paths]
+├ ○ /dalhousie-dharamshala-circuit-by-car                                      161 B         141 kB          1h      1y
+├ ○ /dalhousie-travel-guide                                                    484 B         115 kB          1h      1y
+├ ○ /deepotsav-ayodhya-2026-guide                                              161 B         141 kB          1h      1y
+├ ○ /dehradun-airport-to-auli-taxi                                             169 B         157 kB          1h      1y
+├ ○ /dehradun-airport-to-chopta-taxi                                           169 B         157 kB          1h      1y
+├ ○ /dehradun-airport-to-haridwar-taxi                                         169 B         157 kB          1h      1y
+├ ○ /dehradun-airport-to-mussoorie-taxi                                        169 B         157 kB          1h      1y
+├ ○ /dehradun-airport-to-rishikesh-taxi                                        169 B         157 kB          1h      1y
+├ ○ /dehradun-travel-guide                                                     484 B         115 kB          1h      1y
+├ ○ /dehradun-trip-cost-from-delhi                                             169 B         156 kB          1h      1y
+├ ○ /delhi-airport-to-agra-taxi                                                169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-ajmer-taxi                                               169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-aligarh-taxi                                             169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-alwar-taxi                                               169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-amritsar-taxi                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-bareilly-taxi                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-chandigarh-taxi                                          169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-dehradun-taxi                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-dharamshala-taxi                                         169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-faridabad-cab                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-ghaziabad-cab                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-gurgaon-cab                                              169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-haridwar-taxi                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-jaipur-taxi                                              169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-jim-corbett-taxi                                         169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-karnal-taxi                                              169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-lucknow-taxi                                             169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-manali-taxi                                              170 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-mathura-taxi                                             169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-meerut-taxi                                              169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-mussoorie-taxi                                           169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-nainital-taxi                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-neemrana-taxi                                            169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-noida-cab                                                169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-panipat-taxi                                             169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-rishikesh-taxi                                           169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-shimla-taxi                                              169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-sonipat-taxi                                             169 B         157 kB          1h      1y
+├ ○ /delhi-airport-to-vrindavan-taxi                                           169 B         157 kB          1h      1y
+├ ○ /delhi-beyond-red-fort                                                     484 B         115 kB          1h      1y
+├ ○ /delhi-food-tour                                                           484 B         115 kB          1h      1y
+├ ○ /delhi-in-2-days-itinerary                                                 168 B         163 kB          1h      1y
+├ ○ /delhi-junction-old-delhi-taxi                                             165 B         169 kB          1h      1y
+├ ○ /delhi-ncr-airports-guide                                                  202 B         120 kB          1h      1y
+├ ○ /delhi-shopping-guide                                                      484 B         115 kB          1h      1y
+├ ○ /delhi-to-amritsar-by-road                                                 161 B         141 kB          1h      1y
+├ ○ /delhi-to-lansdowne-by-road                                                160 B         141 kB          1h      1y
+├ ○ /delhi-to-nainital-by-car                                                  162 B         141 kB          1h      1y
+├ ○ /delhi-to-rishikesh-shortest-route                                         161 B         141 kB          1h      1y
+├ ○ /delhi-to-srinagar-by-road                                                 161 B         141 kB          1h      1y
+├ ○ /delhi-to-varanasi-best-route-by-car                                       161 B         141 kB          1h      1y
+├ ○ /delhi-to-vrindavan-by-car                                                 161 B         141 kB          1h      1y
+├ ○ /delhi-tour-guide                                                          624 B         151 kB          1h      1y
+├ ○ /dev-deepawali-varanasi-2026                                               161 B         141 kB          1h      1y
+├ ○ /dharamshala-in-2-days-itinerary                                           169 B         163 kB          1h      1y
+├ ○ /dharamshala-travel-guide                                                  484 B         115 kB          1h      1y
+├ ○ /dharamshala-trip-cost-from-delhi                                          169 B         156 kB          1h      1y
+├ ○ /dharamshala-vs-dalhousie                                                  165 B         153 kB          1h      1y
+├ ○ /distance                                                                  484 B         115 kB          1h      1y
+├ ● /distance/[route]                                                        5.28 kB         141 kB          1h      1y
+├   ├ /distance/ahmedabad-to-udaipur                                                                         1h      1y
+├   ├ /distance/ahmedabad-to-mount-abu                                                                       1h      1y
+├   ├ /distance/ahmedabad-to-jaipur                                                                          1h      1y
+├   └ [+203 more paths]
+├ ○ /diwali-ayodhya-transport                                                  165 B         157 kB          1h      1y
+├ ○ /diwali-tour-packages-2026-from-delhi                                      161 B         141 kB          1h      1y
+├ ○ /driver-night-charges-explained                                            162 B         141 kB          1h      1y
+├ ○ /driver-rest-and-long-drives                                               161 B         141 kB          1h      1y
+├ ○ /durga-puja-travel-transport                                               165 B         151 kB          1h      1y
+├ ● /dzire-hire/[route]                                                        166 B         160 kB          1h      1y
+├   ├ /dzire-hire/delhi-to-agra                                                                              1h      1y
+├   ├ /dzire-hire/delhi-to-jaipur                                                                            1h      1y
+├   ├ /dzire-hire/delhi-to-chandigarh                                                                        1h      1y
+├   └ [+17 more paths]
+├ ○ /english-speaking-tour-guide-agra                                          624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-amritsar                                      624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-delhi                                         624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-haridwar                                      624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-jaipur                                        624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-jaisalmer                                     624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-jodhpur                                       624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-rishikesh                                     624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-udaipur                                       624 B         151 kB          1h      1y
+├ ○ /english-speaking-tour-guide-varanasi                                      624 B         151 kB          1h      1y
+├ ○ /ertiga-cab-booking                                                      2.56 kB         134 kB          1h      1y
+├ ● /ertiga-hire/[route]                                                       166 B         160 kB          1h      1y
+├   ├ /ertiga-hire/delhi-to-manali                                                                           1h      1y
+├   ├ /ertiga-hire/delhi-to-jaipur                                                                           1h      1y
+├   ├ /ertiga-hire/delhi-to-agra                                                                             1h      1y
+├   └ [+17 more paths]
+├ ○ /event-transportation-service                                            2.59 kB         139 kB          1h      1y
+├ ● /event-transportation-service/[slug]                                       249 B         120 kB          1h      1y
+├   ├ /event-transportation-service/wedding-transportation                                                   1h      1y
+├   ├ /event-transportation-service/corporate-event-transport                                                1h      1y
+├   ├ /event-transportation-service/concert-festival-transport                                               1h      1y
+├   └ [+6 more paths]
+├ ● /event-transportation-service/[slug]/[city]                              8.85 kB         157 kB          1h      1y
+├   ├ /event-transportation-service/wedding-transportation/delhi                                             1h      1y
+├   ├ /event-transportation-service/wedding-transportation/agra                                              1h      1y
+├   ├ /event-transportation-service/wedding-transportation/jaipur                                            1h      1y
+├   └ [+105 more paths]
+├ ● /event-transportation-service/city/[slug]                                  249 B         120 kB          1h      1y
+├   ├ /event-transportation-service/city/delhi                                                               1h      1y
+├   ├ /event-transportation-service/city/agra                                                                1h      1y
+├   ├ /event-transportation-service/city/jaipur                                                              1h      1y
+├   └ [+9 more paths]
+├ ○ /family-trip-agra-from-delhi                                               159 B         143 kB          1h      1y
+├ ○ /family-trip-auli-from-delhi                                               159 B         143 kB          1h      1y
+├ ○ /family-trip-chopta-from-delhi                                             159 B         143 kB          1h      1y
+├ ○ /family-trip-jaipur-from-delhi                                             158 B         143 kB          1h      1y
+├ ○ /family-trip-jim-corbett-from-delhi                                        159 B         143 kB          1h      1y
+├ ○ /family-trip-kashmir-from-delhi                                            158 B         143 kB          1h      1y
+├ ○ /family-trip-manali-from-delhi                                             158 B         143 kB          1h      1y
+├ ○ /family-trip-mussoorie-from-delhi                                          158 B         143 kB          1h      1y
+├ ○ /family-trip-nainital-from-delhi                                           158 B         143 kB          1h      1y
+├ ○ /family-trip-rishikesh-from-delhi                                          159 B         143 kB          1h      1y
+├ ○ /family-trip-shimla-from-delhi                                             158 B         143 kB          1h      1y
+├ ○ /family-trip-udaipur-from-delhi                                            158 B         143 kB          1h      1y
+├ ○ /faq                                                                     4.54 kB         119 kB          1h      1y
+├ ○ /fare-calculator                                                         2.97 kB         172 kB          1h      1y
+├ ○ /fastag-and-tolls-on-highway-trips                                         162 B         141 kB          1h      1y
+├ ○ /fatehpur-sikri-guide                                                      624 B         151 kB          1h      1y
+├ ○ /fog-season-on-north-india-highways                                        161 B         141 kB          1h      1y
+├ ○ /force-urbania                                                             168 B         194 kB          1h      1y
+├ ○ /force-urbania-rent-per-km                                               2.56 kB         134 kB          1h      1y
+├ ○ /force-urbania-rent-price                                                2.56 kB         134 kB          1h      1y
+├ ○ /force-urbania-vs-tempo-traveller                                        2.56 kB         134 kB          1h      1y
+├ ● /force-urbania/[route]                                                     168 B         158 kB          1h      1y
+├   ├ /force-urbania/delhi                                                                                   1h      1y
+├   ├ /force-urbania/chandigarh                                                                              1h      1y
+├   ├ /force-urbania/jaipur                                                                                  1h      1y
+├   └ [+347 more paths]
+├ ● /fortuner-hire/[route]                                                     166 B         160 kB          1h      1y
+├   ├ /fortuner-hire/delhi-to-manali                                                                         1h      1y
+├   ├ /fortuner-hire/delhi-to-shimla                                                                         1h      1y
+├   ├ /fortuner-hire/delhi-to-leh                                                                            1h      1y
+├   └ [+17 more paths]
+├ ○ /fortuner-vs-innova-crysta                                                 217 B         143 kB          1h      1y
+├ ○ /french-speaking-tour-guide-agra                                           624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-amritsar                                       624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-delhi                                          624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-haridwar                                       624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-jaipur                                         624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-jaisalmer                                      624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-jodhpur                                        624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-rishikesh                                      624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-udaipur                                        624 B         151 kB          1h      1y
+├ ○ /french-speaking-tour-guide-varanasi                                       624 B         151 kB          1h      1y
+├ ○ /friends-trip-goa-from-delhi                                               162 B         151 kB          1h      1y
+├ ○ /friends-trip-jaisalmer                                                    162 B         151 kB          1h      1y
+├ ○ /friends-trip-jibhi                                                        161 B         151 kB          1h      1y
+├ ○ /friends-trip-kasol                                                        162 B         151 kB          1h      1y
+├ ○ /friends-trip-manali                                                       161 B         151 kB          1h      1y
+├ ○ /friends-trip-rishikesh                                                    162 B         151 kB          1h      1y
+├ ○ /friends-trip-spiti                                                        161 B         151 kB          1h      1y
+├ ○ /friends-trip-tirthan-valley                                               162 B         151 kB          1h      1y
+├ ○ /full-day-cab-rental                                                       161 B         144 kB          1h      1y
+├ ○ /ganesh-chaturthi-transport                                                164 B         157 kB          1h      1y
+├ ○ /german-speaking-tour-guide-agra                                           624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-amritsar                                       624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-delhi                                          624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-haridwar                                       624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-jaipur                                         624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-jaisalmer                                      624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-jodhpur                                        624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-rishikesh                                      624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-udaipur                                        624 B         151 kB          1h      1y
+├ ○ /german-speaking-tour-guide-varanasi                                       624 B         151 kB          1h      1y
+├ ○ /get-corporate-quote                                                     6.36 kB         132 kB          1h      1y
+├ ○ /ghaziabad-greater-noida-weekend-drives                                    161 B         141 kB          1h      1y
+├ ○ /golden-temple-guide                                                       624 B         151 kB          1h      1y
+├ ○ /golden-triangle-english-speaking-driver                                   484 B         115 kB          1h      1y
+├ ○ /golden-triangle-tour-cost                                                 169 B         156 kB          1h      1y
+├ ○ /golden-triangle-tour-from-chandigarh                                    8.54 kB         181 kB          1h      1y
+├ ○ /golden-triangle-with-ranthambore-by-car                                   161 B         141 kB          1h      1y
+├ ○ /group-airport-transfer-delhi                                            9.92 kB         147 kB          1h      1y
+├ ○ /gulmarg-vs-manali                                                         165 B         153 kB          1h      1y
+├ ○ /guru-purab-amritsar-transport                                             165 B         151 kB          1h      1y
+├ ○ /half-day-cab-rental                                                       161 B         144 kB          1h      1y
+├ ○ /haridwar-dehradun-mussoorie-by-road                                       162 B         141 kB          1h      1y
+├ ○ /haridwar-food-tour                                                        484 B         115 kB          1h      1y
+├ ○ /haridwar-in-2-days-itinerary                                              168 B         163 kB          1h      1y
+├ ○ /haridwar-tour-guide                                                       624 B         151 kB          1h      1y
+├ ○ /haridwar-travel-guide                                                     484 B         115 kB          1h      1y
+├ ○ /haridwar-trip-cost-from-delhi                                             169 B         156 kB          1h      1y
+├ ○ /hariyali-teej-jaipur-cab                                                  165 B         157 kB          1h      1y
+├ ○ /hawa-mahal-guide                                                          624 B         151 kB          1h      1y
+├ ○ /hazrat-nizamuddin-station-taxi                                            165 B         169 kB          1h      1y
+├ ○ /hill-stations-near-amritsar                                               162 B         141 kB          1h      1y
+├ ○ /hill-stations-near-gurgaon-noida                                          161 B         141 kB          1h      1y
+├ ○ /hill-stations-near-haridwar-rishikesh                                     161 B         141 kB          1h      1y
+├ ○ /himachal-grand-circuit-by-car                                             162 B         141 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-agra                                            624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-amritsar                                        624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-delhi                                           624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-haridwar                                        624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-jaipur                                          624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-jaisalmer                                       624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-jodhpur                                         624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-rishikesh                                       624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-udaipur                                         624 B         151 kB          1h      1y
+├ ○ /hindi-speaking-tour-guide-varanasi                                        624 B         151 kB          1h      1y
+├ ○ /holi-mathura-vrindavan-cab-service                                        165 B         157 kB          1h      1y
+├ ○ /honeymoon-dharamshala                                                     161 B         152 kB          1h      1y
+├ ○ /honeymoon-jaipur-udaipur                                                  161 B         152 kB          1h      1y
+├ ○ /honeymoon-kashmir-by-car                                                  161 B         152 kB          1h      1y
+├ ○ /honeymoon-manali-by-car                                                   161 B         152 kB          1h      1y
+├ ○ /honeymoon-mussoorie-by-car                                                161 B         152 kB          1h      1y
+├ ○ /honeymoon-nainital-by-car                                                 160 B         152 kB          1h      1y
+├ ○ /honeymoon-shimla-manali-by-car                                            161 B         152 kB          1h      1y
+├ ○ /honeymoon-trip-by-car                                                     160 B         152 kB          1h      1y
+├ ○ /honeymoon-trip-cost-shimla-manali                                         169 B         156 kB          1h      1y
+├ ○ /honeymoon-udaipur-by-car                                                  162 B         152 kB          1h      1y
+├ ○ /hospital-visit-cab-service                                                171 B         153 kB          1h      1y
+├ ○ /how-many-km-per-day-by-car                                                161 B         141 kB          1h      1y
+├ ○ /how-to-hire-a-tour-guide-in-india                                         624 B         151 kB          1h      1y
+├ ○ /how-to-reach                                                              484 B         115 kB          1h      1y
+├ ○ /how-to-reach-kaza-from-delhi                                              162 B         141 kB          1h      1y
+├ ● /how-to-reach/[route]                                                    10.1 kB         155 kB          1h      1y
+├   ├ /how-to-reach/manali-from-delhi                                                                        1h      1y
+├   ├ /how-to-reach/shimla-from-delhi                                                                        1h      1y
+├   ├ /how-to-reach/rishikesh-from-delhi                                                                     1h      1y
+├   └ [+27 more paths]
+├ ○ /humayuns-tomb-guide                                                       624 B         151 kB          1h      1y
+├ ○ /independence-day-weekend-packages-2026                                    164 B         157 kB          1h      1y
+├ ○ /india-gate-guide                                                          624 B         151 kB          1h      1y
+├ ○ /india-road-trip-guide-for-tourists                                        484 B         115 kB          1h      1y
+├ ○ /inner-line-permit-kinnaur-spiti                                           162 B         141 kB          1h      1y
+├ ● /innova-crysta-hire/[route]                                                166 B         160 kB          1h      1y
+├   ├ /innova-crysta-hire/delhi-to-manali                                                                    1h      1y
+├   ├ /innova-crysta-hire/delhi-to-shimla                                                                    1h      1y
+├   ├ /innova-crysta-hire/delhi-to-jaipur                                                                    1h      1y
+├   └ [+15 more paths]
+├ ○ /innova-crysta-rent-per-km                                               2.56 kB         134 kB          1h      1y
+├ ● /innova-hire/[route]                                                       166 B         160 kB          1h      1y
+├   ├ /innova-hire/delhi-to-manali                                                                           1h      1y
+├   ├ /innova-hire/delhi-to-shimla                                                                           1h      1y
+├   ├ /innova-hire/delhi-to-haridwar                                                                         1h      1y
+├   └ [+22 more paths]
+├ ○ /innova-on-rent-near-me                                                  2.56 kB         134 kB          1h      1y
+├ ○ /innova-vs-ertiga-for-outstation                                           217 B         143 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-agra                                          624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-amritsar                                      624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-delhi                                         624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-haridwar                                      624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-jaipur                                        624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-jaisalmer                                     624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-jodhpur                                       624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-rishikesh                                     624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-udaipur                                       624 B         151 kB          1h      1y
+├ ○ /italian-speaking-tour-guide-varanasi                                      624 B         151 kB          1h      1y
+├ ○ /jaipur-airport-to-agra-taxi                                               169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-ajmer-taxi                                              169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-bikaner-taxi                                            169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-chittorgarh-taxi                                        169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-city-taxi                                               169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-jaisalmer-taxi                                          169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-jodhpur-taxi                                            169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-mount-abu-taxi                                          169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-pushkar-taxi                                            169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-ranthambore-taxi                                        169 B         157 kB          1h      1y
+├ ○ /jaipur-airport-to-udaipur-taxi                                            169 B         157 kB          1h      1y
+├ ○ /jaipur-beyond-hawa-mahal                                                  484 B         115 kB          1h      1y
+├ ○ /jaipur-food-tour                                                          484 B         115 kB          1h      1y
+├ ○ /jaipur-in-2-days-itinerary                                                169 B         163 kB          1h      1y
+├ ○ /jaipur-in-3-days-itinerary                                                168 B         163 kB          1h      1y
+├ ○ /jaipur-junction-station-taxi                                              165 B         169 kB          1h      1y
+├ ○ /jaipur-shopping-guide                                                     484 B         115 kB          1h      1y
+├ ○ /jaipur-to-udaipur-by-road                                                 162 B         141 kB          1h      1y
+├ ○ /jaipur-tour-guide                                                         624 B         151 kB          1h      1y
+├ ○ /jaipur-travel-guide                                                       484 B         115 kB          1h      1y
+├ ○ /jaipur-trip-cost-from-delhi                                               169 B         156 kB          1h      1y
+├ ○ /jaipur-vs-udaipur                                                         164 B         153 kB          1h      1y
+├ ○ /jaisalmer-in-2-days-itinerary                                             170 B         163 kB          1h      1y
+├ ○ /jaisalmer-shopping-guide                                                2.32 kB         119 kB          1h      1y
+├ ○ /jaisalmer-tour-guide                                                      624 B         151 kB          1h      1y
+├ ○ /jaisalmer-travel-guide                                                    484 B         115 kB          1h      1y
+├ ○ /jaisalmer-trip-cost-from-delhi                                            169 B         156 kB          1h      1y
+├ ○ /jaisalmer-vs-jodhpur                                                      165 B         153 kB          1h      1y
+├ ○ /janmashtami-mathura-vrindavan-cab                                         165 B         157 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-agra                                         624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-amritsar                                     624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-delhi                                        624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-haridwar                                     624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-jaipur                                       624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-jaisalmer                                    624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-jodhpur                                      624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-rishikesh                                    624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-udaipur                                      624 B         151 kB          1h      1y
+├ ○ /japanese-speaking-tour-guide-varanasi                                     624 B         151 kB          1h      1y
+├ ○ /jewar-airport-to-agra-taxi                                                169 B         157 kB          1h      1y
+├ ○ /jim-corbett-trip-cost-from-delhi                                          169 B         156 kB          1h      1y
+├ ○ /jodhpur-beyond-mehrangarh                                               2.32 kB         119 kB          1h      1y
+├ ○ /jodhpur-food-tour                                                         484 B         115 kB          1h      1y
+├ ○ /jodhpur-in-2-days-itinerary                                               168 B         163 kB          1h      1y
+├ ○ /jodhpur-shopping-guide                                                    484 B         115 kB          1h      1y
+├ ○ /jodhpur-tour-guide                                                        624 B         151 kB          1h      1y
+├ ○ /jodhpur-travel-guide                                                      484 B         115 kB          1h      1y
+├ ○ /jodhpur-trip-cost-from-delhi                                              169 B         156 kB          1h      1y
+├ ○ /kanwar-yatra-cab-haridwar                                                 484 B         115 kB          1h      1y
+├ ○ /kanwar-yatra-road-closures                                                162 B         141 kB          1h      1y
+├ ○ /kashmir-in-5-days-itinerary                                               169 B         163 kB          1h      1y
+├ ○ /kashmir-in-7-days-itinerary                                               168 B         163 kB          1h      1y
+├ ○ /kashmir-in-september                                                      165 B         157 kB          1h      1y
+├ ○ /kashmir-road-trip-from-delhi                                              484 B         115 kB          1h      1y
+├ ○ /kashmir-travel-guide                                                      484 B         115 kB          1h      1y
+├ ○ /kashmir-trip-cost-from-delhi                                              169 B         156 kB          1h      1y
+├ ○ /kashmir-vs-ladakh                                                         165 B         153 kB          1h      1y
+├ ○ /kasol-trip-cost-from-delhi                                                168 B         156 kB          1h      1y
+├ ○ /kedarnath-september-trip                                                  166 B         157 kB          1h      1y
+├ ○ /kullu-dussehra-2026-by-car                                                162 B         141 kB          1h      1y
+├ ○ /kumbh-mela-prayagraj-transport                                            165 B         157 kB          1h      1y
+├ ○ /ladakh-in-7-days-itinerary                                                168 B         163 kB          1h      1y
+├ ○ /leh-ladakh-august-september-trip                                          163 B         157 kB          1h      1y
+├ ○ /leh-ladakh-trip-cost-from-delhi                                           169 B         156 kB          1h      1y
+├ ○ /licensed-tour-guides-india                                                624 B         151 kB          1h      1y
+├ ○ /llms-full.txt                                                             269 B         102 kB          1h      1y
+├ ○ /llms.txt                                                                  269 B         102 kB          1h      1y
+├ ○ /local-package-or-outstation-which-applies                                 162 B         141 kB          1h      1y
+├ ○ /local-taxi                                                                484 B         115 kB          1h      1y
+├ ● /local-taxi/[city]                                                         13 kB         161 kB          1h      1y
+├   ├ /local-taxi/delhi                                                                                      1h      1y
+├   ├ /local-taxi/agra                                                                                       1h      1y
+├   ├ /local-taxi/jaipur                                                                                     1h      1y
+├   └ [+33 more paths]
+├ ○ /long-weekend-calendar-2026                                                484 B         115 kB          1h      1y
+├ ○ /long-weekend-getaway-packages-2026                                        166 B         151 kB          1h      1y
+├ ○ /lotus-temple-guide                                                        624 B         151 kB          1h      1y
+├ ○ /lucknow-airport-to-agra-taxi                                              169 B         157 kB          1h      1y
+├ ○ /lucknow-airport-to-ayodhya-taxi                                           169 B         157 kB          1h      1y
+├ ○ /lucknow-airport-to-prayagraj-taxi                                         169 B         157 kB          1h      1y
+├ ○ /lucknow-airport-to-varanasi-taxi                                          169 B         157 kB          1h      1y
+├ ○ /lucknow-beyond-bara-imambara                                              484 B         115 kB          1h      1y
+├ ○ /lucknow-food-tour                                                         484 B         115 kB          1h      1y
+├ ○ /lucknow-in-2-days-itinerary                                               170 B         163 kB          1h      1y
+├ ○ /lucknow-shopping-guide                                                    484 B         115 kB          1h      1y
+├ ○ /lucknow-travel-guide                                                      484 B         115 kB          1h      1y
+├ ○ /lucknow-trip-cost-from-delhi                                              169 B         156 kB          1h      1y
+├ ○ /luggage-capacity-by-vehicle                                               161 B         141 kB          1h      1y
+├ ○ /luxury-bus-for-events                                                     169 B         156 kB          1h      1y
+├ ○ /luxury-car-for-events                                                     169 B         156 kB          1h      1y
+├ ○ /luxury-car-rental-delhi-with-driver                                     2.56 kB         134 kB          1h      1y
+├ ○ /maha-shivratri-pilgrimage-cab                                             165 B         157 kB          1h      1y
+├ ○ /maharaja-tempo-traveller                                                  169 B         194 kB          1h      1y
+├ ○ /maharaja-tempo-traveller-price                                          2.56 kB         134 kB          1h      1y
+├ ○ /maharaja-tempo-traveller-vs-urbania                                     2.56 kB         134 kB          1h      1y
+├ ● /maharaja-tempo-traveller/[route]                                          168 B         158 kB          1h      1y
+├   ├ /maharaja-tempo-traveller/delhi                                                                        1h      1y
+├   ├ /maharaja-tempo-traveller/chandigarh                                                                   1h      1y
+├   ├ /maharaja-tempo-traveller/jaipur                                                                       1h      1y
+├   └ [+344 more paths]
+├ ○ /manali-beyond-solang-valley                                               484 B         115 kB          1h      1y
+├ ○ /manali-in-3-days-itinerary                                                169 B         163 kB          1h      1y
+├ ○ /manali-travel-guide                                                       484 B         115 kB          1h      1y
+├ ○ /manali-trip-cost-from-delhi                                               169 B         156 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-agra                                         624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-amritsar                                     624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-delhi                                        624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-haridwar                                     624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-jaipur                                       624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-jaisalmer                                    624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-jodhpur                                      624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-rishikesh                                    624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-udaipur                                      624 B         151 kB          1h      1y
+├ ○ /mandarin-speaking-tour-guide-varanasi                                     624 B         151 kB          1h      1y
+├ ○ /mathura-food-tour                                                         484 B         115 kB          1h      1y
+├ ○ /mathura-junction-station-taxi                                             165 B         169 kB          1h      1y
+├ ○ /mathura-vrindavan-1-day-package                                           169 B         163 kB          1h      1y
+├ ○ /mathura-vrindavan-travel-guide                                            484 B         115 kB          1h      1y
+├ ○ /mini-bus-rental-delhi                                                   2.56 kB         134 kB          1h      1y
+├ ○ /monsoon-hill-station-packages                                             165 B         157 kB          1h      1y
+├ ○ /monsoon-in-rajasthan-by-car                                               162 B         141 kB          1h      1y
+├ ○ /monsoon-landslide-risk-hill-roads                                         161 B         141 kB          1h      1y
+├ ○ /monsoon-road-trip-packages                                                165 B         157 kB          1h      1y
+├ ○ /monthly-car-rental                                                        161 B         144 kB          1h      1y
+├ ○ /monthly-car-rental-ajmer                                                  158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-amritsar                                               158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-ayodhya                                                158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-bikaner                                                158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-dharamshala                                            158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-faridabad                                              158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-ghaziabad                                              159 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-jaisalmer                                              158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-jodhpur                                                158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-manali                                                 158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-mathura                                                158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-mount-abu                                              158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-mussoorie                                              158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-nainital                                               158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-pushkar                                                159 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-rishikesh                                              159 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-shimla                                                 158 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-udaipur                                                159 B         139 kB          1h      1y
+├ ○ /monthly-car-rental-varanasi                                               158 B         139 kB          1h      1y
+├ ○ /moonlight-taj-mahal-tour                                                  484 B         115 kB          1h      1y
+├ ○ /mount-abu-travel-guide                                                    484 B         115 kB          1h      1y
+├ ○ /multi-day-cab-hire                                                        161 B         144 kB          1h      1y
+├ ○ /mussoorie-in-2-days-itinerary                                             169 B         163 kB          1h      1y
+├ ○ /mussoorie-travel-guide                                                    484 B         115 kB          1h      1y
+├ ○ /mussoorie-trip-cost-from-delhi                                            169 B         156 kB          1h      1y
+├ ○ /mussoorie-vs-nainital                                                     164 B         153 kB          1h      1y
+├ ○ /nainital-in-2-days-itinerary                                              168 B         163 kB          1h      1y
+├ ○ /nainital-travel-guide                                                     484 B         115 kB          1h      1y
+├ ○ /nainital-trip-cost-from-delhi                                             169 B         156 kB          1h      1y
+├ ○ /nainital-vs-jim-corbett                                                   164 B         153 kB          1h      1y
+├ ○ /navratri-vaishno-devi-by-road                                             162 B         141 kB          1h      1y
+├ ○ /navratri-vaishno-devi-cab                                                 166 B         157 kB          1h      1y
+├ ○ /new-delhi-station-taxi                                                    165 B         169 kB          1h      1y
+├ ○ /new-year-road-trip-packages                                               165 B         157 kB          1h      1y
+├ ○ /noida-weekend-trips                                                       162 B         141 kB          1h      1y
+├ ○ /one-day-trips-from-noida                                                  160 B         141 kB          1h      1y
+├ ○ /one-way-cab                                                             5.74 kB         142 kB          1h      1y
+├ ● /one-way-cab/[route]                                                     5.03 kB         147 kB          1h      1y
+├   ├ /one-way-cab/dehradun-to-mussoorie                                                                     1h      1y
+├   ├ /one-way-cab/dehradun-to-rishikesh                                                                     1h      1y
+├   ├ /one-way-cab/haridwar-to-rishikesh                                                                     1h      1y
+├   └ [+177 more paths]
+├ ○ /one-way-drop-charges-explained                                            161 B         141 kB          1h      1y
+├ ○ /one-way-taxi-near-me                                                    2.56 kB         134 kB          1h      1y
+├ ○ /one-way-vs-round-trip-cab                                                 217 B         143 kB          1h      1y
+├ ○ /our-tour-guides                                                           624 B         151 kB          1h      1y
+├ ○ /outstation-cabs                                                         3.56 kB         134 kB          1h      1y
+├ ○ /outstation-cabs-near-me                                                 2.56 kB         134 kB          1h      1y
+├ ● /outstation-cabs/[city]                                                    13 kB         166 kB          1h      1y
+├   ├ /outstation-cabs/delhi                                                                                 1h      1y
+├   ├ /outstation-cabs/agra                                                                                  1h      1y
+├   ├ /outstation-cabs/jaipur                                                                                1h      1y
+├   └ [+19 more paths]
+├ ○ /packages                                                                  484 B         115 kB          1h      1y
+├ ● /packages/[slug]                                                         11.7 kB         160 kB          1h      1y
+├   ├ /packages/manali-2-nights-with-cab                                                                     1h      1y
+├   ├ /packages/shimla-2-nights-with-cab                                                                     1h      1y
+├   ├ /packages/jaipur-2-nights-with-cab                                                                     1h      1y
+├   └ [+12 more paths]
+├ ○ /pedestrian-only-zones-trip-planning                                       162 B         141 kB          1h      1y
+├ ○ /pet-friendly-cab-service                                                  172 B         153 kB          1h      1y
+├ ○ /pilgrimage-cabs                                                         2.56 kB         134 kB          1h      1y
+├ ○ /places-to-visit-near-agra                                                 169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-ajmer                                                169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-amritsar                                             169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-ayodhya                                              169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-bikaner                                              169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-chandigarh                                           168 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-dalhousie                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-dehradun                                             169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-delhi                                                169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-dharamshala                                          168 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-faridabad                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-ghaziabad                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-gurgaon                                              161 B         141 kB          1h      1y
+├ ○ /places-to-visit-near-haridwar                                             169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-jaipur                                               168 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-jaisalmer                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-jodhpur                                              169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-kasol                                                169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-lucknow                                              161 B         141 kB          1h      1y
+├ ○ /places-to-visit-near-manali                                               169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-mathura                                              169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-mcleodganj                                           169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-me                                                   161 B         141 kB          1h      1y
+├ ○ /places-to-visit-near-mount-abu                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-mussoorie                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-nainital                                             169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-noida                                                169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-prayagraj                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-pushkar                                              169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-ranthambore                                          169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-rishikesh                                            169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-shimla                                               169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-srinagar                                             168 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-udaipur                                              169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-varanasi                                             169 B         155 kB          1h      1y
+├ ○ /places-to-visit-near-vrindavan                                            169 B         155 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-agra                                       624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-amritsar                                   624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-delhi                                      624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-haridwar                                   624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-jaipur                                     624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-jaisalmer                                  624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-jodhpur                                    624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-rishikesh                                  624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-udaipur                                    624 B         151 kB          1h      1y
+├ ○ /portuguese-speaking-tour-guide-varanasi                                   624 B         151 kB          1h      1y
+├ ○ /prayagraj-sangam-tour                                                     484 B         115 kB          1h      1y
+├ ○ /pricing                                                                 2.97 kB         172 kB          1h      1y
+├ ○ /privacy-policy                                                          7.03 kB         169 kB          1h      1y
+├ ○ /private-driver-hire-india                                                 484 B         115 kB          1h      1y
+├ ○ /private-tour-with-guide-and-driver                                        624 B         151 kB          1h      1y
+├ ○ /pushkar-food-tour                                                         484 B         115 kB          1h      1y
+├ ○ /pushkar-mela-2026-by-car                                                  161 B         141 kB          1h      1y
+├ ○ /pushkar-mela-transport                                                    166 B         157 kB          1h      1y
+├ ○ /pushkar-travel-guide                                                      484 B         115 kB          1h      1y
+├ ○ /pushkar-trip-cost-from-delhi                                              169 B         156 kB          1h      1y
+├ ○ /qutub-minar-guide                                                         624 B         151 kB          1h      1y
+├ ○ /railway-station-taxi                                                      249 B         120 kB          1h      1y
+├ ● /railway-station-taxi/[station]                                          9.89 kB         154 kB          1h      1y
+├   ├ /railway-station-taxi/agra-cantt                                                                       1h      1y
+├   ├ /railway-station-taxi/agra-fort                                                                        1h      1y
+├   ├ /railway-station-taxi/new-delhi                                                                        1h      1y
+├   └ [+30 more paths]
+├ ○ /rajasthan-desert-circuit-tour                                             484 B         115 kB          1h      1y
+├ ○ /rajasthan-grand-circuit-by-car                                            161 B         141 kB          1h      1y
+├ ○ /rajasthan-in-5-days-itinerary                                             169 B         163 kB          1h      1y
+├ ○ /rajasthan-in-7-days-itinerary                                             169 B         163 kB          1h      1y
+├ ○ /rajasthan-trip-cost-budget                                                169 B         156 kB          1h      1y
+├ ○ /raksha-bandhan-cab-service                                                165 B         157 kB          1h      1y
+├ ○ /red-fort-guide                                                            624 B         151 kB          1h      1y
+├ ○ /religious-tours                                                           249 B         120 kB          1h      1y
+├ ● /religious-tours/[slug]                                                  11.1 kB         203 kB          1h      1y
+├   ├ /religious-tours/char-dham-yatra                                                                       1h      1y
+├   ├ /religious-tours/haridwar-rishikesh-ganga-darshan                                                      1h      1y
+├   ├ /religious-tours/vaishno-devi-yatra                                                                    1h      1y
+├   └ [+10 more paths]
+├ ○ /republic-day-delhi-cab                                                    165 B         151 kB          1h      1y
+├ ○ /reviews                                                                   484 B         115 kB          1h      1y
+├ ○ /rishikesh-beyond-rafting                                                  484 B         115 kB          1h      1y
+├ ○ /rishikesh-in-2-days-itinerary                                             169 B         163 kB          1h      1y
+├ ○ /rishikesh-tour-guide                                                      624 B         151 kB          1h      1y
+├ ○ /rishikesh-travel-guide                                                    484 B         115 kB          1h      1y
+├ ○ /rishikesh-trip-cost-from-delhi                                            169 B         156 kB          1h      1y
+├ ○ /rishikesh-vs-manali                                                       164 B         153 kB          1h      1y
+├ ○ /road-trip                                                                 484 B         115 kB          1h      1y
+├ ● /road-trip/[slug]                                                        15.4 kB         162 kB          1h      1y
+├   ├ /road-trip/golden-triangle-by-car                                                                      1h      1y
+├   ├ /road-trip/delhi-shimla-manali-chandigarh-circuit                                                      1h      1y
+├   ├ /road-trip/uttarakhand-hill-station-circuit                                                            1h      1y
+├   └ [+6 more paths]
+├ ○ /robots.txt                                                                269 B         102 kB
+├ ○ /rohtang-pass-permit-guide                                                 160 B         141 kB          1h      1y
+├ ○ /romantic-trip-agra-taj-mahal                                              160 B         152 kB          1h      1y
+├ ○ /round-trip                                                                484 B         115 kB          1h      1y
+├ ○ /round-trip-cab                                                          3.57 kB         140 kB          1h      1y
+├ ● /round-trip/[route]                                                      5.72 kB         142 kB          1h      1y
+├   ├ /round-trip/delhi-to-lansdowne                                                                         1h      1y
+├   ├ /round-trip/delhi-to-mcleodganj                                                                        1h      1y
+├   ├ /round-trip/delhi-to-neemrana                                                                          1h      1y
+├   └ [+76 more paths]
+├ ○ /routes                                                                  19.9 kB         197 kB          1h      1y
+├ ○ /rss.xml                                                                   269 B         102 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-agra                                          624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-amritsar                                      624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-delhi                                         624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-haridwar                                      624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-jaipur                                        624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-jaisalmer                                     624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-jodhpur                                       624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-rishikesh                                     624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-udaipur                                       624 B         151 kB          1h      1y
+├ ○ /russian-speaking-tour-guide-varanasi                                      624 B         151 kB          1h      1y
+├ ○ /safe-travel-india-for-tourists                                            484 B         115 kB          1h      1y
+├ ○ /safety                                                                    197 B         114 kB          1h      1y
+├ ○ /same-day-agra-tour-from-delhi                                             484 B         115 kB          1h      1y
+├ ○ /same-day-agra-tour-from-jaipur                                            172 B         166 kB          1h      1y
+├ ○ /same-day-agra-tour-from-lucknow                                           172 B         166 kB          1h      1y
+├ ○ /same-day-agra-tour-from-noida                                             173 B         166 kB          1h      1y
+├ ○ /same-day-amritsar-from-chandigarh                                         173 B         166 kB          1h      1y
+├ ○ /same-day-ayodhya-from-lucknow                                             172 B         166 kB          1h      1y
+├ ○ /same-day-bharatpur-from-agra                                              172 B         166 kB          1h      1y
+├ ○ /same-day-chail-from-chandigarh                                            172 B         166 kB          1h      1y
+├ ○ /same-day-dharamshala-from-chandigarh                                      172 B         166 kB          1h      1y
+├ ○ /same-day-fatehpur-sikri-from-agra                                         173 B         166 kB          1h      1y
+├ ○ /same-day-gwalior-from-agra                                                171 B         166 kB          1h      1y
+├ ○ /same-day-haridwar-from-delhi                                              172 B         166 kB          1h      1y
+├ ○ /same-day-haridwar-rishikesh-from-delhi                                    172 B         166 kB          1h      1y
+├ ○ /same-day-jaipur-tour-from-delhi                                           172 B         166 kB          1h      1y
+├ ○ /same-day-jim-corbett-from-delhi                                           172 B         166 kB          1h      1y
+├ ○ /same-day-kasauli-from-chandigarh                                          173 B         166 kB          1h      1y
+├ ○ /same-day-kurukshetra-from-delhi                                           172 B         166 kB          1h      1y
+├ ○ /same-day-mathura-vrindavan-from-agra                                      173 B         166 kB          1h      1y
+├ ○ /same-day-mathura-vrindavan-from-delhi                                     173 B         166 kB          1h      1y
+├ ○ /same-day-mussoorie-from-dehradun                                          172 B         166 kB          1h      1y
+├ ○ /same-day-neemrana-from-delhi                                              173 B         166 kB          1h      1y
+├ ○ /same-day-shimla-from-chandigarh                                           173 B         166 kB          1h      1y
+├ ○ /same-day-taj-mahal-tour                                                   484 B         115 kB          1h      1y
+├ ○ /school-trip-bus-rental                                                    172 B         153 kB          1h      1y
+├ ƒ /search                                                                  6.63 kB         182 kB
+├ ○ /sedan-cab-on-rent                                                       2.56 kB         134 kB          1h      1y
+├ ○ /sedan-or-suv-for-hill-roads                                               161 B         141 kB          1h      1y
+├ ○ /sedan-vs-suv                                                              249 B         120 kB          1h      1y
+├ ○ /sedan-vs-suv-for-hill-stations                                            217 B         143 kB          1h      1y
+├ ○ /self-drive-vs-chauffeur                                                   217 B         143 kB          1h      1y
+├ ○ /self-drive-vs-driver-cab-delhi                                          2.56 kB         134 kB          1h      1y
+├ ○ /senior-citizen-travel-service                                             171 B         153 kB          1h      1y
+├ ○ /september-long-weekend-trips-2026                                         165 B         157 kB          1h      1y
+├ ○ /services                                                                15.3 kB         185 kB          1h      1y
+├ ○ /shimla-beyond-mall-road                                                   484 B         115 kB          1h      1y
+├ ○ /shimla-in-2-days-itinerary                                                169 B         163 kB          1h      1y
+├ ○ /shimla-shopping-guide                                                     484 B         115 kB          1h      1y
+├ ○ /shimla-to-manali-by-road                                                  161 B         141 kB          1h      1y
+├ ○ /shimla-travel-guide                                                       484 B         115 kB          1h      1y
+├ ○ /shimla-trip-cost-from-delhi                                               168 B         156 kB          1h      1y
+├ ○ /shimla-vs-manali                                                          165 B         153 kB          1h      1y
+├ ○ /sightseeing                                                             12.6 kB         149 kB          1h      1y
+├ ● /sightseeing/[slug]                                                      15.6 kB         169 kB          1h      1y
+├   ├ /sightseeing/delhi-to-manali-tour-3-days                                                               1h      1y
+├   ├ /sightseeing/delhi-to-shimla-tour-3-days                                                               1h      1y
+├   ├ /sightseeing/delhi-to-kashmir-tour-6-days                                                              1h      1y
+├   └ [+166 more paths]
+├ ƒ /sitemap-images.xml                                                        269 B         102 kB
+├ ○ /sitemap.xml                                                               269 B         102 kB
+├ ○ /spanish-speaking-tour-guide-agra                                          624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-amritsar                                      624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-delhi                                         624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-haridwar                                      624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-jaipur                                        624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-jaisalmer                                     624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-jodhpur                                       624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-rishikesh                                     624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-udaipur                                       624 B         151 kB          1h      1y
+├ ○ /spanish-speaking-tour-guide-varanasi                                      624 B         151 kB          1h      1y
+├ ○ /spiti-in-7-days-itinerary                                                 169 B         163 kB          1h      1y
+├ ○ /spiti-valley-august-trip                                                  165 B         157 kB          1h      1y
+├ ○ /spiti-valley-road-trip-from-delhi                                         484 B         115 kB          1h      1y
+├ ○ /srinagar-airport-to-gulmarg-taxi                                          169 B         157 kB          1h      1y
+├ ○ /srinagar-airport-to-pahalgam-taxi                                         169 B         157 kB          1h      1y
+├ ○ /srinagar-pahalgam-gulmarg-by-road                                         162 B         141 kB          1h      1y
+├ ○ /summer-hill-station-packages                                              165 B         157 kB          1h      1y
+├ ○ /summer-vacation-cab-packages-2026                                         165 B         151 kB          1h      1y
+├ ○ /sunrise-taj-mahal-tour-from-delhi                                         484 B         115 kB          1h      1y
+├ ○ /taj-mahal-guide                                                           624 B         151 kB          1h      1y
+├ ○ /taj-mahal-private-tour-from-delhi                                         484 B         115 kB          1h      1y
+├ ○ /taj-mahal-tour-from-delhi                                                 484 B         115 kB          1h      1y
+├ ○ /taxi-fare                                                                 197 B         114 kB          1h      1y
+├ ● /taxi-fare/[city]                                                        12.8 kB         161 kB          1h      1y
+├   ├ /taxi-fare/delhi                                                                                       1h      1y
+├   ├ /taxi-fare/agra                                                                                        1h      1y
+├   ├ /taxi-fare/jaipur                                                                                      1h      1y
+├   └ [+15 more paths]
+├ ○ /taxi-vs-train-delhi-to-agra                                               161 B         141 kB          1h      1y
+├ ○ /tempo-traveller                                                           10 kB         149 kB          1h      1y
+├ ○ /tempo-traveller-for-events                                                169 B         156 kB          1h      1y
+├ ○ /tempo-traveller-hire-near-me                                            2.56 kB         134 kB          1h      1y
+├ ○ /tempo-traveller-or-two-sedans                                             161 B         141 kB          1h      1y
+├ ○ /tempo-traveller-vs-mini-bus                                               217 B         143 kB          1h      1y
+├ ● /tempo-traveller/[route]                                                 45.8 kB         265 kB          1h      1y
+├   ├ /tempo-traveller/delhi                                                                                 1h      1y
+├   ├ /tempo-traveller/chandigarh                                                                            1h      1y
+├   ├ /tempo-traveller/jaipur                                                                                1h      1y
+├   └ [+369 more paths]
+├ ○ /tempo-vs-bus                                                              249 B         120 kB          1h      1y
+├ ○ /terms-and-conditions                                                    8.64 kB         176 kB          1h      1y
+├ ○ /toll-cost                                                                 484 B         115 kB          1h      1y
+├ ● /toll-cost/[route]                                                       6.64 kB         143 kB          1h      1y
+├   ├ /toll-cost/delhi-to-agra                                                                               1h      1y
+├   ├ /toll-cost/delhi-to-jaipur                                                                             1h      1y
+├   ├ /toll-cost/delhi-to-chandigarh                                                                         1h      1y
+├   └ [+54 more paths]
+├ ○ /tour-guide                                                                17 kB         187 kB          1h      1y
+├ ○ /tour-guide-charges                                                        624 B         151 kB          1h      1y
+├ ○ /tour-guide-reviews                                                        624 B         151 kB          1h      1y
+├ ○ /tour-package                                                              484 B         115 kB          1h      1y
+├ ● /tour-package/[slug]                                                     3.58 kB         171 kB          1h      1y
+├   ├ /tour-package/golden-triangle-tour-from-jaipur                                                         1h      1y
+├   ├ /tour-package/golden-triangle-tour-from-agra                                                           1h      1y
+├   ├ /tour-package/rajasthan-tour-from-delhi                                                                1h      1y
+├   └ [+15 more paths]
+├ ● /tour-package/[slug]/book                                                7.42 kB         172 kB          1h      1y
+├   ├ /tour-package/golden-triangle-tour-from-jaipur/book                                                    1h      1y
+├   ├ /tour-package/golden-triangle-tour-from-agra/book                                                      1h      1y
+├   ├ /tour-package/rajasthan-tour-from-delhi/book                                                           1h      1y
+├   └ [+15 more paths]
+├ ● /tourist-attractions/[city]                                              7.56 kB         174 kB          1h      1y
+├   ├ /tourist-attractions/delhi                                                                             1h      1y
+├   ├ /tourist-attractions/agra                                                                              1h      1y
+├   ├ /tourist-attractions/jaipur                                                                            1h      1y
+├   └ [+11 more paths]
+├ ○ /tourist-places-within-100-km-of-agra                                      162 B         141 kB          1h      1y
+├ ○ /tourist-places-within-50-km-of-amritsar-and-haridwar                      161 B         141 kB          1h      1y
+├ ○ /tourist-spots                                                             249 B         120 kB          1h      1y
+├ ○ /tours-with-guide                                                        4.79 kB         127 kB          1h      1y
+├ ● /tours-with-guide/[slug]                                                 19.2 kB         170 kB          1h      1y
+├   ├ /tours-with-guide/taj-mahal-tour-with-guide-sedan                                                      1h      1y
+├   ├ /tours-with-guide/taj-mahal-tour-with-guide-tempo                                                      1h      1y
+├   ├ /tours-with-guide/taj-mahal-tour-with-guide-bus                                                        1h      1y
+├   └ [+84 more paths]
+├ ○ /tours-with-guide/by-guide-language                                      2.55 kB         124 kB          1h      1y
+├ ○ /tours-with-guide/by-vehicle                                             2.55 kB         124 kB          1h      1y
+├ ○ /train-taxi                                                                484 B         115 kB          1h      1y
+├ ● /train-taxi/[slug]                                                       11.9 kB         160 kB          1h      1y
+├   ├ /train-taxi/gatimaan-express-agra-taxi                                                                 1h      1y
+├   ├ /train-taxi/shatabdi-express-jaipur-taxi                                                               1h      1y
+├   ├ /train-taxi/rajdhani-express-taxi-service                                                              1h      1y
+├   └ [+12 more paths]
+├ ○ /travel-by-car                                                             484 B         115 kB          1h      1y
+├ ● /travel-by-car/[route]                                                   12.7 kB         185 kB          1h      1y
+├   ├ /travel-by-car/delhi-to-manali                                                                         1h      1y
+├   ├ /travel-by-car/delhi-to-shimla                                                                         1h      1y
+├   ├ /travel-by-car/delhi-to-rishikesh                                                                      1h      1y
+├   └ [+262 more paths]
+├ ○ /travel-options                                                            484 B         115 kB          1h      1y
+├ ● /travel-options/[route]                                                  13.3 kB         162 kB          1h      1y
+├   ├ /travel-options/delhi-to-manali                                                                        1h      1y
+├   ├ /travel-options/delhi-to-shimla                                                                        1h      1y
+├   ├ /travel-options/delhi-to-jaipur                                                                        1h      1y
+├   └ [+17 more paths]
+├ ● /traveller-12-seater/[route]                                               166 B         160 kB          1h      1y
+├   ├ /traveller-12-seater/delhi-to-manali                                                                   1h      1y
+├   └ /traveller-12-seater/delhi-to-haridwar                                                                 1h      1y
+├ ○ /travelling-with-elderly-parents-by-cab                                    162 B         141 kB          1h      1y
+├ ● /trip-cost/[route]                                                       7.08 kB         135 kB          1h      1y
+├   ├ /trip-cost/delhi-to-meerut                                                                             1h      1y
+├   ├ /trip-cost/jaipur-to-udaipur                                                                           1h      1y
+├   ├ /trip-cost/jaipur-to-jodhpur                                                                           1h      1y
+├   └ [+41 more paths]
+├ ○ /triveni-cabs-driver-verification                                          158 B         146 kB          1h      1y
+├ ○ /triveni-cabs-fleet                                                        157 B         146 kB          1h      1y
+├ ○ /triveni-cabs-pricing-transparency                                         157 B         146 kB          1h      1y
+├ ○ /triveni-cabs-safety-features                                              158 B         146 kB          1h      1y
+├ ○ /triveni-cabs-vs-cabbazar                                                  159 B         146 kB          1h      1y
+├ ○ /triveni-cabs-vs-makemytrip-cabs                                           158 B         146 kB          1h      1y
+├ ○ /triveni-cabs-vs-ola                                                       158 B         146 kB          1h      1y
+├ ○ /triveni-cabs-vs-savaari                                                   159 B         146 kB          1h      1y
+├ ○ /triveni-cabs-vs-uber                                                      159 B         146 kB          1h      1y
+├ ○ /trust                                                                     197 B         114 kB          1h      1y
+├ ○ /udaipur-airport-to-city-taxi                                              170 B         157 kB          1h      1y
+├ ○ /udaipur-beyond-city-palace                                                484 B         115 kB          1h      1y
+├ ○ /udaipur-food-tour                                                         484 B         115 kB          1h      1y
+├ ○ /udaipur-in-2-days-itinerary                                               168 B         163 kB          1h      1y
+├ ○ /udaipur-mount-abu-chittorgarh-by-road                                     161 B         141 kB          1h      1y
+├ ○ /udaipur-shopping-guide                                                    484 B         115 kB          1h      1y
+├ ○ /udaipur-tour-guide                                                        624 B         151 kB          1h      1y
+├ ○ /udaipur-travel-guide                                                      484 B         115 kB          1h      1y
+├ ○ /udaipur-trip-cost-from-delhi                                              168 B         156 kB          1h      1y
+├ ○ /uttar-pradesh-heritage-circuit-by-car                                     161 B         141 kB          1h      1y
+├ ○ /uttarakhand-hills-circuit-by-car                                          162 B         141 kB          1h      1y
+├ ○ /uttarakhand-spiritual-circuit-tour                                        484 B         115 kB          1h      1y
+├ ○ /uttarakhand-yatra-registration                                            161 B         141 kB          1h      1y
+├ ○ /valley-of-flowers-trek-from-delhi                                         165 B         157 kB          1h      1y
+├ ○ /varanasi-airport-to-ayodhya-taxi                                          169 B         157 kB          1h      1y
+├ ○ /varanasi-airport-to-bodh-gaya-taxi                                        169 B         157 kB          1h      1y
+├ ○ /varanasi-airport-to-sarnath-taxi                                          169 B         157 kB          1h      1y
+├ ○ /varanasi-ayodhya-prayagraj-by-road                                        162 B         141 kB          1h      1y
+├ ○ /varanasi-beyond-the-ghats                                                 484 B         115 kB          1h      1y
+├ ○ /varanasi-food-tour                                                        484 B         115 kB          1h      1y
+├ ○ /varanasi-in-2-days-itinerary                                              169 B         163 kB          1h      1y
+├ ○ /varanasi-in-3-days-itinerary                                              169 B         163 kB          1h      1y
+├ ○ /varanasi-shopping-guide                                                   484 B         115 kB          1h      1y
+├ ○ /varanasi-tour-guide                                                       624 B         151 kB          1h      1y
+├ ○ /varanasi-travel-guide                                                     484 B         115 kB          1h      1y
+├ ○ /varanasi-trip-cost-from-delhi                                             169 B         156 kB          1h      1y
+├ ○ /varanasi-vs-haridwar                                                      164 B         153 kB          1h      1y
+├ ○ /vehicles                                                                  202 B         120 kB          1h      1y
+├ ● /vehicles/[slug]                                                         24.1 kB         209 kB          1h      1y
+├   ├ /vehicles/sedan                                                                                        1h      1y
+├   ├ /vehicles/suv                                                                                          1h      1y
+├   ├ /vehicles/tempo-traveller                                                                              1h      1y
+├   └ [+15 more paths]
+├ ○ /wedding                                                                 11.6 kB         148 kB          1h      1y
+├ ○ /wedding-car-rental-near-me                                              2.56 kB         134 kB          1h      1y
+├ ● /wedding/[city]                                                          10.5 kB         173 kB          1h      1y
+├   ├ /wedding/delhi                                                                                         1h      1y
+├   ├ /wedding/jaipur                                                                                        1h      1y
+├   ├ /wedding/chandigarh                                                                                    1h      1y
+├   └ [+25 more paths]
+├ ○ /wedding/baraat-tempo-traveller                                            249 B         120 kB          1h      1y
+├ ○ /wedding/car-decoration-packages                                           249 B         120 kB          1h      1y
+├ ● /wedding/cars/[slug]                                                       249 B         120 kB          1h      1y
+├   ├ /wedding/cars/bmw-wedding-car                                                                          1h      1y
+├   ├ /wedding/cars/audi-wedding-car                                                                         1h      1y
+├   ├ /wedding/cars/mercedes-wedding-car                                                                     1h      1y
+├   └ /wedding/cars/vintage-car                                                                              1h      1y
+├ ○ /wedding/doli-car-rental                                                   249 B         120 kB          1h      1y
+├ ○ /week-long-cab-hire-cost                                                   161 B         141 kB          1h      1y
+├ ○ /weekend-getaways-from-agra-by-car                                         158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-ajmer-by-car                                        157 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-amritsar-by-car                                     158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-ayodhya-by-car                                      158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-bikaner-by-car                                      157 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-chandigarh-by-car                                   484 B         115 kB          1h      1y
+├ ○ /weekend-getaways-from-dalhousie-by-car                                    158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-dehradun-by-car                                     156 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-delhi-by-car                                        484 B         115 kB          1h      1y
+├ ○ /weekend-getaways-from-dharamshala-by-car                                  158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-faridabad-by-car                                    156 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-ghaziabad-by-car                                    158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-gurgaon-by-car                                      161 B         141 kB          1h      1y
+├ ○ /weekend-getaways-from-haridwar-by-car                                     158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-jaipur-by-car                                       484 B         115 kB          1h      1y
+├ ○ /weekend-getaways-from-jaisalmer-by-car                                    158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-jodhpur-by-car                                      157 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-kasol-by-car                                        158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-lucknow-by-car                                      158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-manali-by-car                                       158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-mathura-by-car                                      158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-mcleodganj-by-car                                   158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-mount-abu-by-car                                    158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-mussoorie-by-car                                    158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-nainital-by-car                                     158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-noida-by-car                                        484 B         115 kB          1h      1y
+├ ○ /weekend-getaways-from-prayagraj-by-car                                    158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-pushkar-by-car                                      158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-ranthambore-by-car                                  158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-rishikesh-by-car                                    157 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-shimla-by-car                                       158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-srinagar-by-car                                     158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-udaipur-by-car                                      484 B         115 kB          1h      1y
+├ ○ /weekend-getaways-from-varanasi-by-car                                     158 B         139 kB          1h      1y
+├ ○ /weekend-getaways-from-vrindavan-by-car                                    157 B         139 kB          1h      1y
+├ ○ /weekend-getaways-near-me                                                  161 B         141 kB          1h      1y
+├ ○ /what-if-the-road-closes-mid-trip                                          161 B         141 kB          1h      1y
+├ ○ /wheelchair-accessible-cab                                                 171 B         153 kB          1h      1y
+├ ○ /when-do-hill-stations-get-snow                                            161 B         141 kB          1h      1y
+├ ○ /when-does-rohtang-and-atal-tunnel-open                                    161 B         141 kB          1h      1y
+├ ● /where-to-go/[month]                                                     14.6 kB         151 kB          1h      1y
+├   ├ /where-to-go/january                                                                                   1h      1y
+├   ├ /where-to-go/february                                                                                  1h      1y
+├   ├ /where-to-go/march                                                                                     1h      1y
+├   └ [+9 more paths]
+├ ○ /why-triveni-cabs                                                          157 B         146 kB          1h      1y
+├ ○ /winter-snow-trip-packages                                                 165 B         157 kB          1h      1y
+├ ○ /women-safety-cab-service                                                  172 B         153 kB          1h      1y
+└ ○ /women-travelling-alone-by-chauffeur-cab                                   161 B         141 kB          1h      1y
++ First Load JS shared by all                                                 102 kB
+  ├ chunks/31684-c9113d11d8c06b03.js                                         46.6 kB
+  ├ chunks/4bd1b696-f3e54d03acdf9ea3.js                                      53.2 kB
+  └ other shared chunks (total)                                               2.4 kB
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> triveni@0.1.0 postbuild
+> node scripts/gen-route-manifest.mjs && node scripts/gen-link-destinations.mjs --check
+
+known routes: 4858 | root pages: 1089 | families: 16
+Verified 1332 final internal-link destinations.
+BUILD EXIT 0

@@ -288,3 +288,18 @@ Three templates were judged genuinely well designed and are the right reference
 for the rest: the tour detail page, the round trip route page, and the toll
 page's short-answer block, which was called the best content module on the site
 and is worth porting to the distance and one-way families.
+
+## Server housekeeping for this release
+
+Disk on the application server was at 93% before this release, with four
+previous-build backups from the week holding 11.7 GB between them. A release
+needs roughly 3.3 GB transiently, which would have left under a gigabyte free
+and risked the same resource pressure that produced the morning's gateway
+timeouts.
+
+The oldest backup was removed before deploying, on the owner's standing
+instruction to clear stale ones. It held build `b7D0r-cZAIrdqLj_ZoCd8`, three
+releases behind what was live. Its identifier was read and compared against
+the running build before anything was deleted. Three rollback points were
+kept, and the uploaded archive was cleared from the temporary directory after
+activation.

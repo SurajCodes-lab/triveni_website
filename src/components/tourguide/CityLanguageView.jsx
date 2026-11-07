@@ -79,7 +79,7 @@ export default function CityLanguageView({
         imageAlt={city.heroAlt}
         eyebrow={`${language.name}-speaking guide · ${city.name}`}
         nativeScript={{ text: language.nativeName, lang: language.bcp47 }}
-        title={`A ${language.name}-speaking guide in`}
+        title={`${/^[AEIOU]/i.test(language.name) ? 'An' : 'A'} ${language.name}-speaking guide in`}
         titleAccent={city.name}
         lead={
           `A licensed ${language.name}-speaking guide in ${city.name} costs ${rupees(rates.guideOnly.fullDay)} for a full day ` +
@@ -181,7 +181,7 @@ export default function CityLanguageView({
         />
         <PullQuote cite={`${language.name} · ${city.name}`}>{note.angle}</PullQuote>
         <CoversList
-          title="What your guide covers"
+          title={`What does a ${language.name}-speaking guide in ${city.name} do on the day?`}
           intro={language.register}
           items={note.covers}
           image={city.gallery[1]?.src || city.hero}
@@ -211,7 +211,7 @@ export default function CityLanguageView({
         <SectionHead
           num="05"
           eyebrow="The fare, stated plainly"
-          title="What is in the price and what is not"
+          title={`What does a ${language.name}-speaking guide in ${city.name} cost, and what is extra?`}
         />
         <IncludesPanel includes={includes} excludes={excludes} />
       </Section>
@@ -297,7 +297,7 @@ export default function CityLanguageView({
         <SectionHead
           num="09"
           eyebrow="Other combinations"
-          title="The same city in another language, or the same language in another city"
+          title={`Looking for a different language in ${city.name}, or ${language.name} in another city?`}
           intro="The two directions a reader usually wants next. Every rate shown is the published day rate for that language."
         />
 

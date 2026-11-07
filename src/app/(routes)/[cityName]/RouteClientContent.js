@@ -92,6 +92,10 @@ const vehicleCapacityMap = {
 };
 
 // Honest photo for any fare-row vehicle: exact map hit first, then derived.
+// Week 56: "a Agra" and "a Udaipur" were rendering in headings. The article
+// has to follow the word it precedes.
+const article = (word) => (/^[aeiou]/i.test(String(word || '').trim()) ? 'an' : 'a');
+
 function getFareVehicleImage(name) {
   if (vehicleImageMap[name]) return vehicleImageMap[name];
   const n = String(name || '').toLowerCase();
@@ -315,15 +319,31 @@ export default function RouteClientContent({
     },
     {
       q: `What vehicles are available for this route?`,
-      a: `We offer Sedan (4 seater), SUV Ertiga (6 seater), SUV Innova (7 seater), Tempo Traveller (12-26 seater), and Buses (22-56 seater). All vehicles are AC, GPS-enabled, and well-maintained.`
+      // Week 56 on-page audit: this answer was byte-identical on 322 corridor
+      // pages, in the visible text AND in the FAQPage structured data, so those
+      // pages shipped the same structured answer to a question searchers ask.
+      // Every value below is already rendered elsewhere on this page.
+      a: [
+        `${formattedCityName} to ${formattedDestination} is ${route.distance || estimatedDistance}, around ${route.time || estimatedTime} by road, so every vehicle in the fleet can run it.`,
+        answerFares.sedanOneWay ? `A sedan is ${answerFares.sedanOneWay} one way and seats four.` : 'A sedan seats four.',
+        answerFares.suvOneWay ? `${answerFares.suvName || 'An SUV'} is ${answerFares.suvOneWay} and seats six to seven, which is the usual choice when luggage or a hill road is involved.` : 'An SUV seats six to seven.',
+        answerFares.tempoFare ? `${answerFares.tempoName || 'A tempo traveller'} is ${answerFares.tempoFare} for a group of twelve or more.` : 'A tempo traveller carries twelve to twenty-six.',
+        'All of them are air conditioned and GPS tracked.',
+      ].filter(Boolean).join(' ')
     },
     {
       q: `How do I book a cab from ${formattedCityName} to ${formattedDestination}?`,
-      a: `Simply call us at ${phoneNumber} or WhatsApp for instant booking. Share your pickup location, date, time, and number of passengers. You’ll receive immediate confirmation with driver details.`
+      a: `Call ${phoneNumber} or send a WhatsApp message with your pickup point in ${formattedCityName}, the date and time, and how many are travelling. ${route.time || estimatedTime} of driving means an early start suits most ${formattedDestination} trips, so the pickup time is worth agreeing first. Driver and vehicle details are confirmed before pickup.`
     },
     {
-      q: `What is included in the fare?`,
-      a: `Our fare includes vehicle rental, fuel charges, driver allowance, GST, and basic insurance. Toll taxes, parking fees, and state permits are charged extra as per actuals.`
+      q: `What is included in the ${formattedCityName} to ${formattedDestination} fare?`,
+      a: [
+        answerFares.sedanOneWay
+          ? `The ${answerFares.sedanOneWay} sedan fare covers the vehicle, the fuel for all ${route.distance || estimatedDistance}, the driver's allowance and the air conditioning.`
+          : `The quoted fare covers the vehicle, the fuel for all ${route.distance || estimatedDistance}, the driver's allowance and the air conditioning.`,
+        `Toll, parking and any state entry charge on the ${formattedCityName} to ${formattedDestination} road are billed at actuals rather than marked up, and a night allowance applies if the driver stays over.`,
+        'The figure you are quoted does not move with traffic or demand.',
+      ].join(' ')
     }
   ];
 
@@ -561,7 +581,7 @@ export default function RouteClientContent({
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="direct-answer bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 md:p-8 border border-amber-200/60" data-snippet-type="direct-answer">
             <h2 className="font-serif text-2xl md:text-3xl font-black tracking-tight text-slate-900 mb-4">
-              How much is a {formattedCityName} to {formattedDestination} taxi in 2026?
+              How much is {article(formattedCityName)} {formattedCityName} to {formattedDestination} taxi in 2026?
             </h2>
             {/* v2 stat tiles — gold icon chip + foil key figure */}
             <div className="key-info grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
@@ -789,7 +809,7 @@ export default function RouteClientContent({
           <div className="text-center mb-12">
             <p className="text-[11px] font-black uppercase tracking-[0.25em] text-amber-400 mb-3">Why Triveni Cabs™</p>
             <h2 className="font-serif text-2xl md:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
-              Why book a {formattedCityName} to {formattedDestination} cab with <span className="text-gradient-gold">Triveni Cabs™</span>?
+              Why book {article(formattedCityName)} {formattedCityName} to {formattedDestination} cab with <span className="text-gradient-gold">Triveni Cabs™</span>?
             </h2>
             <p className="text-white/60 text-lg max-w-2xl mx-auto">
               Trusted by 50,000+ customers for reliable {formattedCityName} to {formattedDestination} taxi service
@@ -808,8 +828,10 @@ export default function RouteClientContent({
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold mb-3">100% Safe &amp; Secure Journey</h3>
                 <p className="text-white/70 text-lg mb-6 max-w-xl">
-                  All our drivers are police-verified with 5+ years of experience.
-                  Real-time GPS tracking, SOS button, and 24/7 monitoring for your safety.
+                  Drivers are police-verified and experienced on the {formattedCityName} to{' '}
+                  {formattedDestination} road, which matters more on a {route.time || estimatedTime}{' '}
+                  drive than general experience does. Live GPS tracking, an SOS button and
+                  round-the-clock monitoring run for the whole journey.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   {['Verified Drivers', 'GPS Tracking', 'Live Trip Sharing', 'SOS Support'].map((item, i) => (
@@ -1098,7 +1120,7 @@ export default function RouteClientContent({
       <section className="py-12 md:py-16 bg-gradient-to-b from-white to-slate-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl md:text-4xl font-black tracking-tight text-slate-900 mb-6">
-            Complete guide — how to plan a {formattedCityName} to <span className="text-gradient-gold">{formattedDestination}</span> trip by cab
+            Complete guide — how to plan {article(formattedCityName)} {formattedCityName} to <span className="text-gradient-gold">{formattedDestination}</span> trip by cab
           </h2>
           <div className="prose prose-lg prose-slate max-w-none" data-snippet-type="travel-guide">
             <p>

@@ -316,7 +316,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
               {/* See RouteClientContent: sr-only restores the word "to" in the
                   heading text at zero layout cost; the arrow stays decorative. */}
               <span className="sr-only"> to </span>{' '}
-              <span className="mx-2 text-white/40 sm:mx-3" aria-hidden="true">→</span>{' '}
+              <svg className="mx-2 text-white/40 sm:mx-3 inline h-[0.5em] w-[0.9em] align-middle" viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" focusable="false"><path d="M1 6h21M17 1l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>{' '}
               <span className="sr-only"> </span>{' '}
               <span className="text-gradient-gold">{displayDestination}</span>{' '}
               <span className="mt-2 block text-lg font-bold text-white/75 sm:text-2xl">

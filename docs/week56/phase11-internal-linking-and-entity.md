@@ -147,3 +147,11 @@ immediately demonstrated was necessary rather than ceremonial: the Lucknow to
 Ayodhya corridor resolves a cab service page for Ayodhya and correctly drops
 the fare page, because that one does not exist. A hardcoded list would have
 shipped a dead link there.
+
+## Server housekeeping for this release
+
+The oldest remaining build backup was removed before deploying, under the
+same standing instruction. It held build `NGQlXljSzdJiwwr9kRhFo`, superseded
+by three later releases, and its identifier was checked against the live
+build first. That recovered 2.9 GB and took the disk from 94% to 89%, leaving
+three rollback points. The uploaded archive was cleared after activation.

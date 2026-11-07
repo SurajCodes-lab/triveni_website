@@ -100,3 +100,16 @@ The hub component now accepts the sections as children and renders them inside
 the main element, ahead of the closing call to action. Worth recording because
 the fault was invisible to the obvious check: searching for the text finds it
 whether or not it is in the right place.
+
+## Server housekeeping for this release
+
+As with the preceding releases, the oldest build backup was removed first to
+make room: build `yr_JGLuvZX8fevGDDExH9`, superseded by three later ones and
+verified against the running build before deletion. Disk went from 94% to
+88%, three rollback points remained, and the uploaded archive was cleared
+after activation.
+
+Worth stating once for the week: every release this week has been preceded by
+removing exactly one stale backup, never the live build and never the two
+most recent, with the stored build identifier read and compared each time
+before anything was removed.

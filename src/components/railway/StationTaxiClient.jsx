@@ -140,7 +140,9 @@ export default function StationTaxiClient({ data }) {
 
               <h1 className="font-display-serif text-balance text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
                 {stationName}{' '}
-                <span className={`block ${FOIL}`}>Taxi Service</span>
+                {/* Week 56 on-page audit: "Railway" was missing, and the short form made
+                    all four Delhi station pages share one H1. */}
+                <span className={`block ${FOIL}`}>Railway Station Taxi</span>
               </h1>
 
               {/* Week 54: marked as the lead answer.

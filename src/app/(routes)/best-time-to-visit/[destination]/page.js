@@ -186,6 +186,13 @@ export default async function BestTimeToVisitPage({ params }) {
       <AEOHead pageType="cityHub" data={{ url: `/best-time-to-visit/${slug}`, title: `Best Time to Visit ${data.destination}`, city: data.destination }} />
       {/* Season table — "best time to visit X" is a month-by-month question,
           and a table is the format Google renders as a snippet for it. */}
+
+      <BestTimeClient data={data} relatedDestinations={relatedDestinations} />
+
+      {/* Week 56 on-page audit: this table rendered ABOVE the hero, so the
+          page opened with a table caption as its first heading and up to 224
+          words of table sat above the H1 on a phone, where 83% of sessions
+          are. Same table, same snippet eligibility, below the hero. */}
       <DataTable
         title={`Best time to visit ${data.destination} — season by season`}
         caption={`Seasons in ${data.destination} compared by months, typical temperature, crowd level and price tier.`}
@@ -201,8 +208,6 @@ export default async function BestTimeToVisitPage({ params }) {
         tone="light"
         className="bg-slate-50"
       />
-
-      <BestTimeClient data={data} relatedDestinations={relatedDestinations} />
     </>
   );
 }

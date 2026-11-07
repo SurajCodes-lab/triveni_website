@@ -114,7 +114,7 @@ export default function CityItineraryClient({ data }) {
               <h1 className="text-5xl sm:text-6xl md:text-7xl font-black mb-5 leading-[0.95] tracking-tight">
                 <span className="bg-gradient-to-r from-orange-300 via-yellow-200 to-yellow-300 bg-clip-text text-transparent">{data.city}</span>{' '}
                 <br />{' '}
-                <span className="text-white/90">in {data.days} Day{data.days > 1 ? 's' : ''}</span>
+                <span className="text-white/90">in {data.days} Day{data.days > 1 ? 's' : ''} Itinerary</span>
               </h1>
               <FamilyFacts family="itinerary" data={data} />
 

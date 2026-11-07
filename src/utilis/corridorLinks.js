@@ -142,6 +142,15 @@ const CITY_LINKS = [
   // plausible reader of that city's cab rates.
   { category: 'cab-service', side: 'to', path: (c) => `/cab-service/${c}`, label: (n) => `Cab service in ${n}`, sub: 'Local, outstation and airport' },
   { category: 'taxi-fare', side: 'to', path: (c) => `/taxi-fare/${c}`, label: (n) => `${n} taxi fares`, sub: 'Per-km rates by vehicle' },
+  // Week 56 SEO audit, finding on the group-vehicle families. The sibling strip
+  // on each vehicle page links the other two families for the same slug, which
+  // is symmetric by design and leaves the three with near-identical inbound
+  // counts: 24 of 27 cities had the two brand pages on exactly the same number.
+  // In nine of them the GENERIC city page had fewer links than either brand
+  // page, so for a city-generic query the site's own strongest signal pointed
+  // at a specific brand. This designates the generic page. Its label is the
+  // city, which does not collide with the route-level tempo link above it.
+  { category: 'tempo-traveller-city', side: 'to', path: (c) => `/tempo-traveller/${c}`, label: (n) => `Tempo traveller hire in ${n}`, sub: '12 to 26 seater with driver' },
 ];
 
 export function getCorridorCityLinks(slug) {

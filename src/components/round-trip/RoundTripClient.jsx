@@ -31,6 +31,10 @@ const BENEFITS = [
   { icon: Zap, title: 'Cost Effective', text: 'Flat 10% round trip discount vs two one-way bookings. Save on multi-day trips.' },
 ];
 
+// Week 56: "a Agra" and "a Udaipur" were rendering in headings. The article
+// has to follow the word it precedes.
+const article = (word) => (/^[aeiou]/i.test(String(word || '').trim()) ? 'an' : 'a');
+
 export default function RoundTripClient({ route, relatedRoutes, corridorLinks = [], seasonalCallout = null }) {
   const whatsappMsg = `Hi, I want to book a round trip cab from ${route.origin} to ${route.destination} (${route.distanceKm} km one-way, ${route.totalRoundTripKm} km round trip)`;
   const tripDays = route.suggestedItinerary?.length || 1;
@@ -144,7 +148,7 @@ export default function RoundTripClient({ route, relatedRoutes, corridorLinks = 
         <div className="max-w-4xl mx-auto">
           <div className="bg-white/5 rounded-2xl border border-amber-200/70 shadow-sm p-6 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-black text-white mb-3">
-              How much does a {route.origin} to {route.destination} round trip cab cost?
+              How much does {article(route.origin)} {route.origin} to {route.destination} round trip cab cost?
             </h2>
             <p className="speakable-lead text-slate-200 text-sm sm:text-base leading-relaxed">
               A <strong>{route.origin} to {route.destination} round trip cab</strong> starts at <strong>{route.cabFares.sedan}</strong> for an AC Sedan, with SUV at {route.cabFares.suv} and Tempo Traveller at {route.cabFares.tempo}. The route is <strong>{route.distanceKm} km one-way</strong> ({route.totalRoundTripKm} km round trip) via {route.highway}, taking about {route.duration} one-way. The <strong>same driver and car stay with you</strong> for the entire trip{route.nightHalt ? `, including the overnight halt at ${route.destination} (driver night halt ${route.driverAllowance})` : ' with same-day return'}. Fares include a <strong>10% round trip discount</strong>, fuel, driver and AC; toll, parking and state taxes are extra at actual.
@@ -162,7 +166,7 @@ export default function RoundTripClient({ route, relatedRoutes, corridorLinks = 
           <div>
             <p className="text-[10px] font-bold text-[#FACF2D] uppercase tracking-widest mb-1">Round Trip Fares</p>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-white">What does a {route.origin} to {route.destination} round-trip cost?</h2>
+              <h2 className="text-2xl sm:text-3xl font-black text-white">What does {article(route.origin)} {route.origin} to {route.destination} round-trip cost?</h2>
               <p className="text-slate-300 text-sm">All fares include driver, fuel, AC & 10% discount</p>
             </div>
           </div>

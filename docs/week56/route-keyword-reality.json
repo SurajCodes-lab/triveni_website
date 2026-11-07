@@ -1,0 +1,1934 @@
+{
+  "source": "trivenicabs.in-Performance-on-Search-2026-10-30.xlsx",
+  "commercial": [
+    {
+      "query": "delhi to agra cab",
+      "clicks": 43.0,
+      "impressions": 2021.0,
+      "ctr": 2.13,
+      "position": 10.37
+    },
+    {
+      "query": "car attachment in government office",
+      "clicks": 38.0,
+      "impressions": 797.0,
+      "ctr": 4.77,
+      "position": 9.67
+    },
+    {
+      "query": "one day trip from noida by car",
+      "clicks": 38.0,
+      "impressions": 110.0,
+      "ctr": 34.55,
+      "position": 1.78
+    },
+    {
+      "query": "triveni cab",
+      "clicks": 38.0,
+      "impressions": 62.0,
+      "ctr": 61.29,
+      "position": 1.15
+    },
+    {
+      "query": "monthly car rental with driver",
+      "clicks": 23.0,
+      "impressions": 187.0,
+      "ctr": 12.3,
+      "position": 3.37
+    },
+    {
+      "query": "chandigarh to manali cab",
+      "clicks": 20.0,
+      "impressions": 856.0,
+      "ctr": 2.34,
+      "position": 14.26
+    },
+    {
+      "query": "wedding car rental lucknow",
+      "clicks": 16.0,
+      "impressions": 157.0,
+      "ctr": 10.19,
+      "position": 5.27
+    },
+    {
+      "query": "wedding car booking lucknow",
+      "clicks": 16.0,
+      "impressions": 82.0,
+      "ctr": 19.51,
+      "position": 3.33
+    },
+    {
+      "query": "car attachment in government office near me",
+      "clicks": 15.0,
+      "impressions": 289.0,
+      "ctr": 5.19,
+      "position": 8.74
+    },
+    {
+      "query": "delhi to manali cab",
+      "clicks": 14.0,
+      "impressions": 1109.0,
+      "ctr": 1.26,
+      "position": 22.16
+    },
+    {
+      "query": "how to give car on rent to government",
+      "clicks": 13.0,
+      "impressions": 384.0,
+      "ctr": 3.39,
+      "position": 7.83
+    },
+    {
+      "query": "car attachment in government office contact number",
+      "clicks": 13.0,
+      "impressions": 228.0,
+      "ctr": 5.7,
+      "position": 8.04
+    },
+    {
+      "query": "car booking for wedding",
+      "clicks": 12.0,
+      "impressions": 144.0,
+      "ctr": 8.33,
+      "position": 6.92
+    },
+    {
+      "query": "car attachment in government office in delhi",
+      "clicks": 11.0,
+      "impressions": 62.0,
+      "ctr": 17.74,
+      "position": 7.45
+    },
+    {
+      "query": "chandigarh to kasauli cab",
+      "clicks": 10.0,
+      "impressions": 1193.0,
+      "ctr": 0.84,
+      "position": 12.72
+    },
+    {
+      "query": "delhi airport to agra cab",
+      "clicks": 10.0,
+      "impressions": 113.0,
+      "ctr": 8.85,
+      "position": 19.88
+    },
+    {
+      "query": "car attachment in government office delhi",
+      "clicks": 10.0,
+      "impressions": 61.0,
+      "ctr": 16.39,
+      "position": 7.02
+    },
+    {
+      "query": "best cab service in delhi",
+      "clicks": 9.0,
+      "impressions": 487.0,
+      "ctr": 1.85,
+      "position": 3.45
+    },
+    {
+      "query": "wedding car rental",
+      "clicks": 9.0,
+      "impressions": 379.0,
+      "ctr": 2.37,
+      "position": 32.41
+    },
+    {
+      "query": "triveni car rental",
+      "clicks": 9.0,
+      "impressions": 119.0,
+      "ctr": 7.56,
+      "position": 5.04
+    },
+    {
+      "query": "jewar airport taxi service",
+      "clicks": 9.0,
+      "impressions": 57.0,
+      "ctr": 15.79,
+      "position": 2.26
+    },
+    {
+      "query": "rishikesh to delhi cab",
+      "clicks": 8.0,
+      "impressions": 651.0,
+      "ctr": 1.23,
+      "position": 13.32
+    },
+    {
+      "query": "taxi fare calculator",
+      "clicks": 8.0,
+      "impressions": 365.0,
+      "ctr": 2.19,
+      "position": 10.29
+    },
+    {
+      "query": "wedding car booking",
+      "clicks": 8.0,
+      "impressions": 113.0,
+      "ctr": 7.08,
+      "position": 21.94
+    },
+    {
+      "query": "car rental for wedding",
+      "clicks": 8.0,
+      "impressions": 91.0,
+      "ctr": 8.79,
+      "position": 15.98
+    },
+    {
+      "query": "car attachment in government office jaipur",
+      "clicks": 8.0,
+      "impressions": 83.0,
+      "ctr": 9.64,
+      "position": 8.12
+    },
+    {
+      "query": "car rent for wedding",
+      "clicks": 8.0,
+      "impressions": 31.0,
+      "ctr": 25.81,
+      "position": 8.68
+    },
+    {
+      "query": "delhi to manali cab fare",
+      "clicks": 7.0,
+      "impressions": 776.0,
+      "ctr": 0.9,
+      "position": 12.12
+    },
+    {
+      "query": "chandigarh to kasauli taxi fare",
+      "clicks": 7.0,
+      "impressions": 549.0,
+      "ctr": 1.28,
+      "position": 13.38
+    },
+    {
+      "query": "cab",
+      "clicks": 7.0,
+      "impressions": 496.0,
+      "ctr": 1.41,
+      "position": 6.75
+    },
+    {
+      "query": "wedding car",
+      "clicks": 7.0,
+      "impressions": 289.0,
+      "ctr": 2.42,
+      "position": 18.98
+    },
+    {
+      "query": "one day trip from gurgaon by car",
+      "clicks": 7.0,
+      "impressions": 168.0,
+      "ctr": 4.17,
+      "position": 8.25
+    },
+    {
+      "query": "luxury car rental for wedding in lucknow",
+      "clicks": 7.0,
+      "impressions": 104.0,
+      "ctr": 6.73,
+      "position": 6.59
+    },
+    {
+      "query": "wedding car rental in lucknow",
+      "clicks": 7.0,
+      "impressions": 31.0,
+      "ctr": 22.58,
+      "position": 2.61
+    },
+    {
+      "query": "i want to give my car on rent to government",
+      "clicks": 7.0,
+      "impressions": 27.0,
+      "ctr": 25.93,
+      "position": 5.3
+    },
+    {
+      "query": "taxi service in delhi",
+      "clicks": 6.0,
+      "impressions": 418.0,
+      "ctr": 1.44,
+      "position": 34.51
+    },
+    {
+      "query": "best car for wedding",
+      "clicks": 6.0,
+      "impressions": 231.0,
+      "ctr": 2.6,
+      "position": 3.91
+    },
+    {
+      "query": "best car for wedding in india",
+      "clicks": 6.0,
+      "impressions": 167.0,
+      "ctr": 3.59,
+      "position": 3.27
+    },
+    {
+      "query": "brij 84 kos yatra by car price",
+      "clicks": 6.0,
+      "impressions": 76.0,
+      "ctr": 7.89,
+      "position": 4.38
+    },
+    {
+      "query": "attach car to government office",
+      "clicks": 6.0,
+      "impressions": 74.0,
+      "ctr": 8.11,
+      "position": 8.2
+    },
+    {
+      "query": "car rental in govt office",
+      "clicks": 6.0,
+      "impressions": 51.0,
+      "ctr": 11.76,
+      "position": 7.73
+    },
+    {
+      "query": "wheelchair accessible taxi in chennai",
+      "clicks": 6.0,
+      "impressions": 29.0,
+      "ctr": 20.69,
+      "position": 4.86
+    },
+    {
+      "query": "rental car for wedding",
+      "clicks": 6.0,
+      "impressions": 16.0,
+      "ctr": 37.5,
+      "position": 5.44
+    },
+    {
+      "query": "cab shuttle service",
+      "clicks": 6.0,
+      "impressions": 14.0,
+      "ctr": 42.86,
+      "position": 4.0
+    },
+    {
+      "query": "cab fare",
+      "clicks": 5.0,
+      "impressions": 2059.0,
+      "ctr": 0.24,
+      "position": 8.36
+    },
+    {
+      "query": "car",
+      "clicks": 5.0,
+      "impressions": 427.0,
+      "ctr": 1.17,
+      "position": 6.89
+    },
+    {
+      "query": "wedding car rental prices",
+      "clicks": 5.0,
+      "impressions": 138.0,
+      "ctr": 3.62,
+      "position": 32.91
+    },
+    {
+      "query": "bmw car booking for marriage price",
+      "clicks": 5.0,
+      "impressions": 107.0,
+      "ctr": 4.67,
+      "position": 4.43
+    },
+    {
+      "query": "taxi from new delhi railway station",
+      "clicks": 5.0,
+      "impressions": 89.0,
+      "ctr": 5.62,
+      "position": 24.03
+    },
+    {
+      "query": "car for wedding",
+      "clicks": 5.0,
+      "impressions": 47.0,
+      "ctr": 10.64,
+      "position": 5.43
+    },
+    {
+      "query": "monthly car rental delhi with driver",
+      "clicks": 5.0,
+      "impressions": 44.0,
+      "ctr": 11.36,
+      "position": 3.52
+    },
+    {
+      "query": "pre paid taxi at new delhi railway station rates",
+      "clicks": 5.0,
+      "impressions": 42.0,
+      "ctr": 11.9,
+      "position": 1.83
+    },
+    {
+      "query": "car rent to government",
+      "clicks": 5.0,
+      "impressions": 29.0,
+      "ctr": 17.24,
+      "position": 6.93
+    },
+    {
+      "query": "attach car to government",
+      "clicks": 5.0,
+      "impressions": 22.0,
+      "ctr": 22.73,
+      "position": 7.68
+    },
+    {
+      "query": "delhi to agra cab price",
+      "clicks": 4.0,
+      "impressions": 1254.0,
+      "ctr": 0.32,
+      "position": 12.31
+    },
+    {
+      "query": "delhi to agra taxi",
+      "clicks": 4.0,
+      "impressions": 768.0,
+      "ctr": 0.52,
+      "position": 13.25
+    },
+    {
+      "query": "delhi to manali taxi",
+      "clicks": 4.0,
+      "impressions": 556.0,
+      "ctr": 0.72,
+      "position": 38.37
+    },
+    {
+      "query": "delhi to agra cab package with driver",
+      "clicks": 4.0,
+      "impressions": 332.0,
+      "ctr": 1.2,
+      "position": 8.22
+    },
+    {
+      "query": "chandigarh to manali taxi fare",
+      "clicks": 4.0,
+      "impressions": 325.0,
+      "ctr": 1.23,
+      "position": 19.03
+    },
+    {
+      "query": "cab fare calculator",
+      "clicks": 4.0,
+      "impressions": 321.0,
+      "ctr": 1.25,
+      "position": 10.4
+    },
+    {
+      "query": "dehradun taxi service",
+      "clicks": 4.0,
+      "impressions": 200.0,
+      "ctr": 2.0,
+      "position": 48.38
+    },
+    {
+      "query": "delhi to manali car fare",
+      "clicks": 4.0,
+      "impressions": 179.0,
+      "ctr": 2.23,
+      "position": 10.43
+    },
+    {
+      "query": "best car for wedding groom",
+      "clicks": 4.0,
+      "impressions": 173.0,
+      "ctr": 2.31,
+      "position": 2.65
+    },
+    {
+      "query": "private car attachment in government office",
+      "clicks": 4.0,
+      "impressions": 159.0,
+      "ctr": 2.52,
+      "position": 9.99
+    },
+    {
+      "query": "delhi to kasol by car",
+      "clicks": 4.0,
+      "impressions": 148.0,
+      "ctr": 2.7,
+      "position": 6.8
+    },
+    {
+      "query": "rishikesh taxi service rates",
+      "clicks": 4.0,
+      "impressions": 132.0,
+      "ctr": 3.03,
+      "position": 7.98
+    },
+    {
+      "query": "how to rent my car in government office",
+      "clicks": 4.0,
+      "impressions": 119.0,
+      "ctr": 3.36,
+      "position": 7.13
+    },
+    {
+      "query": "barat car",
+      "clicks": 4.0,
+      "impressions": 89.0,
+      "ctr": 4.49,
+      "position": 14.69
+    },
+    {
+      "query": "car booking for marriage",
+      "clicks": 4.0,
+      "impressions": 84.0,
+      "ctr": 4.76,
+      "position": 15.3
+    },
+    {
+      "query": "cab from new delhi railway station",
+      "clicks": 4.0,
+      "impressions": 65.0,
+      "ctr": 6.15,
+      "position": 1.63
+    },
+    {
+      "query": "mount abu local sightseeing package by car",
+      "clicks": 4.0,
+      "impressions": 59.0,
+      "ctr": 6.78,
+      "position": 6.32
+    },
+    {
+      "query": "government contract car rental",
+      "clicks": 4.0,
+      "impressions": 58.0,
+      "ctr": 6.9,
+      "position": 7.9
+    },
+    {
+      "query": "mussoorie sightseeing cab",
+      "clicks": 4.0,
+      "impressions": 57.0,
+      "ctr": 7.02,
+      "position": 7.63
+    },
+    {
+      "query": "mount abu sightseeing taxi fare",
+      "clicks": 4.0,
+      "impressions": 55.0,
+      "ctr": 7.27,
+      "position": 5.09
+    },
+    {
+      "query": "isbt taxi union",
+      "clicks": 4.0,
+      "impressions": 47.0,
+      "ctr": 8.51,
+      "position": 4.04
+    },
+    {
+      "query": "car rental for government employees",
+      "clicks": 4.0,
+      "impressions": 39.0,
+      "ctr": 10.26,
+      "position": 3.64
+    },
+    {
+      "query": "wedding car booking varanasi",
+      "clicks": 4.0,
+      "impressions": 34.0,
+      "ctr": 11.76,
+      "position": 6.74
+    },
+    {
+      "query": "wedding car booking in lucknow",
+      "clicks": 4.0,
+      "impressions": 30.0,
+      "ctr": 13.33,
+      "position": 3.2
+    },
+    {
+      "query": "vintage car for wedding price",
+      "clicks": 4.0,
+      "impressions": 29.0,
+      "ctr": 13.79,
+      "position": 20.79
+    },
+    {
+      "query": "car rental for marriage",
+      "clicks": 4.0,
+      "impressions": 27.0,
+      "ctr": 14.81,
+      "position": 9.04
+    },
+    {
+      "query": "rent car to government",
+      "clicks": 4.0,
+      "impressions": 26.0,
+      "ctr": 15.38,
+      "position": 5.23
+    },
+    {
+      "query": "car rent for government",
+      "clicks": 4.0,
+      "impressions": 26.0,
+      "ctr": 15.38,
+      "position": 5.73
+    },
+    {
+      "query": "monthly rental car with driver",
+      "clicks": 4.0,
+      "impressions": 24.0,
+      "ctr": 16.67,
+      "position": 2.29
+    },
+    {
+      "query": "book car for wedding",
+      "clicks": 4.0,
+      "impressions": 21.0,
+      "ctr": 19.05,
+      "position": 3.62
+    },
+    {
+      "query": "wedding car rental dehradun",
+      "clicks": 4.0,
+      "impressions": 20.0,
+      "ctr": 20.0,
+      "position": 8.6
+    },
+    {
+      "query": "psu car rental",
+      "clicks": 4.0,
+      "impressions": 6.0,
+      "ctr": 66.67,
+      "position": 1.67
+    },
+    {
+      "query": "delhi to agra taxi fare",
+      "clicks": 3.0,
+      "impressions": 841.0,
+      "ctr": 0.36,
+      "position": 12.46
+    },
+    {
+      "query": "chandigarh to amritsar cab",
+      "clicks": 3.0,
+      "impressions": 796.0,
+      "ctr": 0.38,
+      "position": 7.71
+    },
+    {
+      "query": "taxi service",
+      "clicks": 3.0,
+      "impressions": 690.0,
+      "ctr": 0.43,
+      "position": 43.74
+    },
+    {
+      "query": "rishikesh to delhi taxi",
+      "clicks": 3.0,
+      "impressions": 503.0,
+      "ctr": 0.6,
+      "position": 20.42
+    },
+    {
+      "query": "taxi service near me",
+      "clicks": 3.0,
+      "impressions": 475.0,
+      "ctr": 0.63,
+      "position": 23.72
+    },
+    {
+      "query": "cab service near me",
+      "clicks": 3.0,
+      "impressions": 451.0,
+      "ctr": 0.67,
+      "position": 16.88
+    },
+    {
+      "query": "shimla to manali taxi fare",
+      "clicks": 3.0,
+      "impressions": 428.0,
+      "ctr": 0.7,
+      "position": 22.61
+    },
+    {
+      "query": "manali to rohtang pass taxi fare",
+      "clicks": 3.0,
+      "impressions": 310.0,
+      "ctr": 0.97,
+      "position": 21.26
+    },
+    {
+      "query": "chandigarh to kasauli taxi",
+      "clicks": 3.0,
+      "impressions": 297.0,
+      "ctr": 1.01,
+      "position": 21.49
+    },
+    {
+      "query": "chandigarh to amritsar taxi",
+      "clicks": 3.0,
+      "impressions": 269.0,
+      "ctr": 1.12,
+      "position": 6.72
+    },
+    {
+      "query": "manali taxi service",
+      "clicks": 3.0,
+      "impressions": 227.0,
+      "ctr": 1.32,
+      "position": 20.61
+    },
+    {
+      "query": "jaipur to haridwar taxi",
+      "clicks": 3.0,
+      "impressions": 224.0,
+      "ctr": 1.34,
+      "position": 8.7
+    },
+    {
+      "query": "vintage car for wedding",
+      "clicks": 3.0,
+      "impressions": 193.0,
+      "ctr": 1.55,
+      "position": 9.59
+    },
+    {
+      "query": "delhi to haridwar best route by car",
+      "clicks": 3.0,
+      "impressions": 189.0,
+      "ctr": 1.59,
+      "position": 6.31
+    },
+    {
+      "query": "jaipur to udaipur by car",
+      "clicks": 3.0,
+      "impressions": 183.0,
+      "ctr": 1.64,
+      "position": 8.15
+    },
+    {
+      "query": "leh ladakh road trip by car cost from delhi",
+      "clicks": 3.0,
+      "impressions": 161.0,
+      "ctr": 1.86,
+      "position": 3.66
+    },
+    {
+      "query": "chandigarh to manali cab fare",
+      "clicks": 3.0,
+      "impressions": 156.0,
+      "ctr": 1.92,
+      "position": 19.74
+    },
+    {
+      "query": "amritsar to dalhousie taxi fare",
+      "clicks": 3.0,
+      "impressions": 151.0,
+      "ctr": 1.99,
+      "position": 7.64
+    },
+    {
+      "query": "best car for groom wedding",
+      "clicks": 3.0,
+      "impressions": 127.0,
+      "ctr": 2.36,
+      "position": 3.02
+    },
+    {
+      "query": "chandigarh to dharamshala cab",
+      "clicks": 3.0,
+      "impressions": 115.0,
+      "ctr": 2.61,
+      "position": 18.95
+    },
+    {
+      "query": "manali to chandigarh cab",
+      "clicks": 3.0,
+      "impressions": 108.0,
+      "ctr": 2.78,
+      "position": 19.98
+    },
+    {
+      "query": "manali to rohtang pass taxi",
+      "clicks": 3.0,
+      "impressions": 102.0,
+      "ctr": 2.94,
+      "position": 21.27
+    },
+    {
+      "query": "which cab service is best in delhi",
+      "clicks": 3.0,
+      "impressions": 96.0,
+      "ctr": 3.12,
+      "position": 3.62
+    },
+    {
+      "query": "shimla railway station to mall road taxi fare",
+      "clicks": 3.0,
+      "impressions": 94.0,
+      "ctr": 3.19,
+      "position": 3.34
+    },
+    {
+      "query": "delhi to rishikesh shortest route by car",
+      "clicks": 3.0,
+      "impressions": 94.0,
+      "ctr": 3.19,
+      "position": 5.93
+    },
+    {
+      "query": "best route from delhi to varanasi by car",
+      "clicks": 3.0,
+      "impressions": 89.0,
+      "ctr": 3.37,
+      "position": 6.57
+    },
+    {
+      "query": "delhi to rishikesh best route by car",
+      "clicks": 3.0,
+      "impressions": 89.0,
+      "ctr": 3.37,
+      "position": 6.62
+    },
+    {
+      "query": "wedding car booking price",
+      "clicks": 3.0,
+      "impressions": 76.0,
+      "ctr": 3.95,
+      "position": 9.16
+    },
+    {
+      "query": "rishikesh to delhi cab price",
+      "clicks": 3.0,
+      "impressions": 63.0,
+      "ctr": 4.76,
+      "position": 9.21
+    },
+    {
+      "query": "mussoorie local sightseeing taxi fare",
+      "clicks": 3.0,
+      "impressions": 55.0,
+      "ctr": 5.45,
+      "position": 3.98
+    },
+    {
+      "query": "how to rent car in government office",
+      "clicks": 3.0,
+      "impressions": 51.0,
+      "ctr": 5.88,
+      "position": 7.53
+    },
+    {
+      "query": "wedding car booking near me",
+      "clicks": 3.0,
+      "impressions": 44.0,
+      "ctr": 6.82,
+      "position": 9.82
+    },
+    {
+      "query": "government car rental",
+      "clicks": 3.0,
+      "impressions": 40.0,
+      "ctr": 7.5,
+      "position": 4.58
+    },
+    {
+      "query": "shimla to jakhu temple taxi fare",
+      "clicks": 3.0,
+      "impressions": 40.0,
+      "ctr": 7.5,
+      "position": 5.65
+    },
+    {
+      "query": "local taxi fares",
+      "clicks": 3.0,
+      "impressions": 40.0,
+      "ctr": 7.5,
+      "position": 7.8
+    },
+    {
+      "query": "wedding car rental lucknow price",
+      "clicks": 3.0,
+      "impressions": 26.0,
+      "ctr": 11.54,
+      "position": 1.88
+    },
+    {
+      "query": "car on rent for wedding",
+      "clicks": 3.0,
+      "impressions": 20.0,
+      "ctr": 15.0,
+      "position": 6.25
+    },
+    {
+      "query": "how can i attach my car in government office",
+      "clicks": 3.0,
+      "impressions": 14.0,
+      "ctr": 21.43,
+      "position": 7.86
+    },
+    {
+      "query": "dharamshala to amritsar cab",
+      "clicks": 3.0,
+      "impressions": 3.0,
+      "ctr": 100.0,
+      "position": 15.0
+    },
+    {
+      "query": "delhi to chandigarh cab",
+      "clicks": 2.0,
+      "impressions": 758.0,
+      "ctr": 0.26,
+      "position": 34.04
+    },
+    {
+      "query": "delhi to dehradun cab",
+      "clicks": 2.0,
+      "impressions": 750.0,
+      "ctr": 0.27,
+      "position": 24.41
+    },
+    {
+      "query": "cab service",
+      "clicks": 2.0,
+      "impressions": 535.0,
+      "ctr": 0.37,
+      "position": 30.2
+    },
+    {
+      "query": "taxi service in rishikesh",
+      "clicks": 2.0,
+      "impressions": 510.0,
+      "ctr": 0.39,
+      "position": 22.76
+    },
+    {
+      "query": "delhi taxi service",
+      "clicks": 2.0,
+      "impressions": 503.0,
+      "ctr": 0.4,
+      "position": 30.18
+    },
+    {
+      "query": "ertiga car",
+      "clicks": 2.0,
+      "impressions": 415.0,
+      "ctr": 0.48,
+      "position": 2.34
+    },
+    {
+      "query": "dehradun to delhi taxi service",
+      "clicks": 2.0,
+      "impressions": 394.0,
+      "ctr": 0.51,
+      "position": 29.64
+    },
+    {
+      "query": "taxi fare",
+      "clicks": 2.0,
+      "impressions": 361.0,
+      "ctr": 0.55,
+      "position": 16.39
+    },
+    {
+      "query": "taxi",
+      "clicks": 2.0,
+      "impressions": 335.0,
+      "ctr": 0.6,
+      "position": 21.5
+    },
+    {
+      "query": "kasol to delhi cab",
+      "clicks": 2.0,
+      "impressions": 335.0,
+      "ctr": 0.6,
+      "position": 24.75
+    },
+    {
+      "query": "delhi to dehradun by car time",
+      "clicks": 2.0,
+      "impressions": 320.0,
+      "ctr": 0.62,
+      "position": 5.26
+    },
+    {
+      "query": "delhi to agra cab service",
+      "clicks": 2.0,
+      "impressions": 316.0,
+      "ctr": 0.63,
+      "position": 11.46
+    },
+    {
+      "query": "wedding car price",
+      "clicks": 2.0,
+      "impressions": 242.0,
+      "ctr": 0.83,
+      "position": 20.84
+    },
+    {
+      "query": "delhi to agra round trip taxi fare price",
+      "clicks": 2.0,
+      "impressions": 239.0,
+      "ctr": 0.84,
+      "position": 7.82
+    },
+    {
+      "query": "shimla to manali cab",
+      "clicks": 2.0,
+      "impressions": 222.0,
+      "ctr": 0.9,
+      "position": 22.57
+    },
+    {
+      "query": "jaipur to delhi by car",
+      "clicks": 2.0,
+      "impressions": 221.0,
+      "ctr": 0.9,
+      "position": 9.86
+    },
+    {
+      "query": "cab service in chandigarh",
+      "clicks": 2.0,
+      "impressions": 199.0,
+      "ctr": 1.01,
+      "position": 40.3
+    },
+    {
+      "query": "chandigarh to kasol taxi fare",
+      "clicks": 2.0,
+      "impressions": 198.0,
+      "ctr": 1.01,
+      "position": 28.27
+    },
+    {
+      "query": "haridwar to rishikesh taxi fare",
+      "clicks": 2.0,
+      "impressions": 194.0,
+      "ctr": 1.03,
+      "position": 24.77
+    },
+    {
+      "query": "jim corbett to nainital taxi fare",
+      "clicks": 2.0,
+      "impressions": 188.0,
+      "ctr": 1.06,
+      "position": 16.07
+    },
+    {
+      "query": "delhi to manali by car",
+      "clicks": 2.0,
+      "impressions": 181.0,
+      "ctr": 1.1,
+      "position": 9.63
+    },
+    {
+      "query": "taxi in rishikesh",
+      "clicks": 2.0,
+      "impressions": 176.0,
+      "ctr": 1.14,
+      "position": 12.93
+    },
+    {
+      "query": "chandigarh taxi service",
+      "clicks": 2.0,
+      "impressions": 174.0,
+      "ctr": 1.15,
+      "position": 34.2
+    },
+    {
+      "query": "bmw wedding car",
+      "clicks": 2.0,
+      "impressions": 164.0,
+      "ctr": 1.22,
+      "position": 20.35
+    },
+    {
+      "query": "rishikesh to dehradun cab",
+      "clicks": 2.0,
+      "impressions": 164.0,
+      "ctr": 1.22,
+      "position": 21.12
+    },
+    {
+      "query": "ajmer to pushkar taxi",
+      "clicks": 2.0,
+      "impressions": 163.0,
+      "ctr": 1.23,
+      "position": 35.51
+    },
+    {
+      "query": "delhi to srinagar by car",
+      "clicks": 2.0,
+      "impressions": 160.0,
+      "ctr": 1.25,
+      "position": 9.57
+    },
+    {
+      "query": "dehradun to haridwar taxi fare",
+      "clicks": 2.0,
+      "impressions": 151.0,
+      "ctr": 1.32,
+      "position": 17.42
+    }
+  ],
+  "worst": [
+    {
+      "query": "delhi to agra cab",
+      "clicks": 43.0,
+      "impressions": 2021.0,
+      "ctr": 2.13,
+      "position": 10.37
+    },
+    {
+      "query": "delhi to agra cab price",
+      "clicks": 4.0,
+      "impressions": 1254.0,
+      "ctr": 0.32,
+      "position": 12.31
+    },
+    {
+      "query": "chandigarh to kasauli cab",
+      "clicks": 10.0,
+      "impressions": 1193.0,
+      "ctr": 0.84,
+      "position": 12.72
+    },
+    {
+      "query": "delhi to manali cab",
+      "clicks": 14.0,
+      "impressions": 1109.0,
+      "ctr": 1.26,
+      "position": 22.16
+    },
+    {
+      "query": "chandigarh to manali cab",
+      "clicks": 20.0,
+      "impressions": 856.0,
+      "ctr": 2.34,
+      "position": 14.26
+    },
+    {
+      "query": "delhi to agra taxi fare",
+      "clicks": 3.0,
+      "impressions": 841.0,
+      "ctr": 0.36,
+      "position": 12.46
+    },
+    {
+      "query": "delhi to manali cab fare",
+      "clicks": 7.0,
+      "impressions": 776.0,
+      "ctr": 0.9,
+      "position": 12.12
+    },
+    {
+      "query": "delhi to agra taxi",
+      "clicks": 4.0,
+      "impressions": 768.0,
+      "ctr": 0.52,
+      "position": 13.25
+    },
+    {
+      "query": "delhi to chandigarh cab",
+      "clicks": 2.0,
+      "impressions": 758.0,
+      "ctr": 0.26,
+      "position": 34.04
+    },
+    {
+      "query": "delhi to dehradun cab",
+      "clicks": 2.0,
+      "impressions": 750.0,
+      "ctr": 0.27,
+      "position": 24.41
+    },
+    {
+      "query": "taxi service",
+      "clicks": 3.0,
+      "impressions": 690.0,
+      "ctr": 0.43,
+      "position": 43.74
+    },
+    {
+      "query": "rishikesh to delhi cab",
+      "clicks": 8.0,
+      "impressions": 651.0,
+      "ctr": 1.23,
+      "position": 13.32
+    },
+    {
+      "query": "delhi to manali taxi",
+      "clicks": 4.0,
+      "impressions": 556.0,
+      "ctr": 0.72,
+      "position": 38.37
+    },
+    {
+      "query": "chandigarh to kasauli taxi fare",
+      "clicks": 7.0,
+      "impressions": 549.0,
+      "ctr": 1.28,
+      "position": 13.38
+    },
+    {
+      "query": "cab service",
+      "clicks": 2.0,
+      "impressions": 535.0,
+      "ctr": 0.37,
+      "position": 30.2
+    },
+    {
+      "query": "taxi service in rishikesh",
+      "clicks": 2.0,
+      "impressions": 510.0,
+      "ctr": 0.39,
+      "position": 22.76
+    },
+    {
+      "query": "rishikesh to delhi taxi",
+      "clicks": 3.0,
+      "impressions": 503.0,
+      "ctr": 0.6,
+      "position": 20.42
+    },
+    {
+      "query": "delhi taxi service",
+      "clicks": 2.0,
+      "impressions": 503.0,
+      "ctr": 0.4,
+      "position": 30.18
+    },
+    {
+      "query": "taxi service near me",
+      "clicks": 3.0,
+      "impressions": 475.0,
+      "ctr": 0.63,
+      "position": 23.72
+    },
+    {
+      "query": "cab service near me",
+      "clicks": 3.0,
+      "impressions": 451.0,
+      "ctr": 0.67,
+      "position": 16.88
+    },
+    {
+      "query": "shimla to manali taxi fare",
+      "clicks": 3.0,
+      "impressions": 428.0,
+      "ctr": 0.7,
+      "position": 22.61
+    },
+    {
+      "query": "taxi service in delhi",
+      "clicks": 6.0,
+      "impressions": 418.0,
+      "ctr": 1.44,
+      "position": 34.51
+    },
+    {
+      "query": "dehradun to delhi taxi service",
+      "clicks": 2.0,
+      "impressions": 394.0,
+      "ctr": 0.51,
+      "position": 29.64
+    },
+    {
+      "query": "wedding car rental",
+      "clicks": 9.0,
+      "impressions": 379.0,
+      "ctr": 2.37,
+      "position": 32.41
+    },
+    {
+      "query": "taxi fare calculator",
+      "clicks": 8.0,
+      "impressions": 365.0,
+      "ctr": 2.19,
+      "position": 10.29
+    },
+    {
+      "query": "taxi fare",
+      "clicks": 2.0,
+      "impressions": 361.0,
+      "ctr": 0.55,
+      "position": 16.39
+    },
+    {
+      "query": "taxi",
+      "clicks": 2.0,
+      "impressions": 335.0,
+      "ctr": 0.6,
+      "position": 21.5
+    },
+    {
+      "query": "kasol to delhi cab",
+      "clicks": 2.0,
+      "impressions": 335.0,
+      "ctr": 0.6,
+      "position": 24.75
+    },
+    {
+      "query": "chandigarh to manali taxi fare",
+      "clicks": 4.0,
+      "impressions": 325.0,
+      "ctr": 1.23,
+      "position": 19.03
+    },
+    {
+      "query": "cab fare calculator",
+      "clicks": 4.0,
+      "impressions": 321.0,
+      "ctr": 1.25,
+      "position": 10.4
+    },
+    {
+      "query": "delhi to agra cab service",
+      "clicks": 2.0,
+      "impressions": 316.0,
+      "ctr": 0.63,
+      "position": 11.46
+    },
+    {
+      "query": "manali to rohtang pass taxi fare",
+      "clicks": 3.0,
+      "impressions": 310.0,
+      "ctr": 0.97,
+      "position": 21.26
+    },
+    {
+      "query": "chandigarh to kasauli taxi",
+      "clicks": 3.0,
+      "impressions": 297.0,
+      "ctr": 1.01,
+      "position": 21.49
+    },
+    {
+      "query": "wedding car",
+      "clicks": 7.0,
+      "impressions": 289.0,
+      "ctr": 2.42,
+      "position": 18.98
+    },
+    {
+      "query": "wedding car price",
+      "clicks": 2.0,
+      "impressions": 242.0,
+      "ctr": 0.83,
+      "position": 20.84
+    },
+    {
+      "query": "manali taxi service",
+      "clicks": 3.0,
+      "impressions": 227.0,
+      "ctr": 1.32,
+      "position": 20.61
+    },
+    {
+      "query": "shimla to manali cab",
+      "clicks": 2.0,
+      "impressions": 222.0,
+      "ctr": 0.9,
+      "position": 22.57
+    },
+    {
+      "query": "dehradun taxi service",
+      "clicks": 4.0,
+      "impressions": 200.0,
+      "ctr": 2.0,
+      "position": 48.38
+    },
+    {
+      "query": "cab service in chandigarh",
+      "clicks": 2.0,
+      "impressions": 199.0,
+      "ctr": 1.01,
+      "position": 40.3
+    },
+    {
+      "query": "chandigarh to kasol taxi fare",
+      "clicks": 2.0,
+      "impressions": 198.0,
+      "ctr": 1.01,
+      "position": 28.27
+    },
+    {
+      "query": "haridwar to rishikesh taxi fare",
+      "clicks": 2.0,
+      "impressions": 194.0,
+      "ctr": 1.03,
+      "position": 24.77
+    },
+    {
+      "query": "jim corbett to nainital taxi fare",
+      "clicks": 2.0,
+      "impressions": 188.0,
+      "ctr": 1.06,
+      "position": 16.07
+    },
+    {
+      "query": "delhi to manali car fare",
+      "clicks": 4.0,
+      "impressions": 179.0,
+      "ctr": 2.23,
+      "position": 10.43
+    },
+    {
+      "query": "taxi in rishikesh",
+      "clicks": 2.0,
+      "impressions": 176.0,
+      "ctr": 1.14,
+      "position": 12.93
+    },
+    {
+      "query": "chandigarh taxi service",
+      "clicks": 2.0,
+      "impressions": 174.0,
+      "ctr": 1.15,
+      "position": 34.2
+    },
+    {
+      "query": "bmw wedding car",
+      "clicks": 2.0,
+      "impressions": 164.0,
+      "ctr": 1.22,
+      "position": 20.35
+    },
+    {
+      "query": "rishikesh to dehradun cab",
+      "clicks": 2.0,
+      "impressions": 164.0,
+      "ctr": 1.22,
+      "position": 21.12
+    },
+    {
+      "query": "ajmer to pushkar taxi",
+      "clicks": 2.0,
+      "impressions": 163.0,
+      "ctr": 1.23,
+      "position": 35.51
+    },
+    {
+      "query": "chandigarh to manali cab fare",
+      "clicks": 3.0,
+      "impressions": 156.0,
+      "ctr": 1.92,
+      "position": 19.74
+    },
+    {
+      "query": "dehradun to haridwar taxi fare",
+      "clicks": 2.0,
+      "impressions": 151.0,
+      "ctr": 1.32,
+      "position": 17.42
+    },
+    {
+      "query": "wedding car rental prices",
+      "clicks": 5.0,
+      "impressions": 138.0,
+      "ctr": 3.62,
+      "position": 32.91
+    },
+    {
+      "query": "chandigarh to dharamshala cab",
+      "clicks": 3.0,
+      "impressions": 115.0,
+      "ctr": 2.61,
+      "position": 18.95
+    },
+    {
+      "query": "delhi airport to agra cab",
+      "clicks": 10.0,
+      "impressions": 113.0,
+      "ctr": 8.85,
+      "position": 19.88
+    },
+    {
+      "query": "wedding car booking",
+      "clicks": 8.0,
+      "impressions": 113.0,
+      "ctr": 7.08,
+      "position": 21.94
+    },
+    {
+      "query": "manali to chandigarh cab",
+      "clicks": 3.0,
+      "impressions": 108.0,
+      "ctr": 2.78,
+      "position": 19.98
+    },
+    {
+      "query": "manali to rohtang pass taxi",
+      "clicks": 3.0,
+      "impressions": 102.0,
+      "ctr": 2.94,
+      "position": 21.27
+    },
+    {
+      "query": "car rental for wedding",
+      "clicks": 8.0,
+      "impressions": 91.0,
+      "ctr": 8.79,
+      "position": 15.98
+    },
+    {
+      "query": "taxi from new delhi railway station",
+      "clicks": 5.0,
+      "impressions": 89.0,
+      "ctr": 5.62,
+      "position": 24.03
+    },
+    {
+      "query": "barat car",
+      "clicks": 4.0,
+      "impressions": 89.0,
+      "ctr": 4.49,
+      "position": 14.69
+    },
+    {
+      "query": "car booking for marriage",
+      "clicks": 4.0,
+      "impressions": 84.0,
+      "ctr": 4.76,
+      "position": 15.3
+    },
+    {
+      "query": "vintage car for wedding price",
+      "clicks": 4.0,
+      "impressions": 29.0,
+      "ctr": 13.79,
+      "position": 20.79
+    },
+    {
+      "query": "dharamshala to amritsar cab",
+      "clicks": 3.0,
+      "impressions": 3.0,
+      "ctr": 100.0,
+      "position": 15.0
+    }
+  ],
+  "close": [
+    {
+      "query": "cab fare",
+      "clicks": 5.0,
+      "impressions": 2059.0,
+      "ctr": 0.24,
+      "position": 8.36
+    },
+    {
+      "query": "car attachment in government office",
+      "clicks": 38.0,
+      "impressions": 797.0,
+      "ctr": 4.77,
+      "position": 9.67
+    },
+    {
+      "query": "chandigarh to amritsar cab",
+      "clicks": 3.0,
+      "impressions": 796.0,
+      "ctr": 0.38,
+      "position": 7.71
+    },
+    {
+      "query": "cab",
+      "clicks": 7.0,
+      "impressions": 496.0,
+      "ctr": 1.41,
+      "position": 6.75
+    },
+    {
+      "query": "best cab service in delhi",
+      "clicks": 9.0,
+      "impressions": 487.0,
+      "ctr": 1.85,
+      "position": 3.45
+    },
+    {
+      "query": "car",
+      "clicks": 5.0,
+      "impressions": 427.0,
+      "ctr": 1.17,
+      "position": 6.89
+    },
+    {
+      "query": "how to give car on rent to government",
+      "clicks": 13.0,
+      "impressions": 384.0,
+      "ctr": 3.39,
+      "position": 7.83
+    },
+    {
+      "query": "delhi to agra cab package with driver",
+      "clicks": 4.0,
+      "impressions": 332.0,
+      "ctr": 1.2,
+      "position": 8.22
+    },
+    {
+      "query": "delhi to dehradun by car time",
+      "clicks": 2.0,
+      "impressions": 320.0,
+      "ctr": 0.62,
+      "position": 5.26
+    },
+    {
+      "query": "car attachment in government office near me",
+      "clicks": 15.0,
+      "impressions": 289.0,
+      "ctr": 5.19,
+      "position": 8.74
+    },
+    {
+      "query": "chandigarh to amritsar taxi",
+      "clicks": 3.0,
+      "impressions": 269.0,
+      "ctr": 1.12,
+      "position": 6.72
+    },
+    {
+      "query": "delhi to agra round trip taxi fare price",
+      "clicks": 2.0,
+      "impressions": 239.0,
+      "ctr": 0.84,
+      "position": 7.82
+    },
+    {
+      "query": "best car for wedding",
+      "clicks": 6.0,
+      "impressions": 231.0,
+      "ctr": 2.6,
+      "position": 3.91
+    },
+    {
+      "query": "car attachment in government office contact number",
+      "clicks": 13.0,
+      "impressions": 228.0,
+      "ctr": 5.7,
+      "position": 8.04
+    },
+    {
+      "query": "jaipur to haridwar taxi",
+      "clicks": 3.0,
+      "impressions": 224.0,
+      "ctr": 1.34,
+      "position": 8.7
+    },
+    {
+      "query": "jaipur to delhi by car",
+      "clicks": 2.0,
+      "impressions": 221.0,
+      "ctr": 0.9,
+      "position": 9.86
+    },
+    {
+      "query": "vintage car for wedding",
+      "clicks": 3.0,
+      "impressions": 193.0,
+      "ctr": 1.55,
+      "position": 9.59
+    },
+    {
+      "query": "delhi to haridwar best route by car",
+      "clicks": 3.0,
+      "impressions": 189.0,
+      "ctr": 1.59,
+      "position": 6.31
+    },
+    {
+      "query": "monthly car rental with driver",
+      "clicks": 23.0,
+      "impressions": 187.0,
+      "ctr": 12.3,
+      "position": 3.37
+    },
+    {
+      "query": "jaipur to udaipur by car",
+      "clicks": 3.0,
+      "impressions": 183.0,
+      "ctr": 1.64,
+      "position": 8.15
+    },
+    {
+      "query": "delhi to manali by car",
+      "clicks": 2.0,
+      "impressions": 181.0,
+      "ctr": 1.1,
+      "position": 9.63
+    },
+    {
+      "query": "one day trip from gurgaon by car",
+      "clicks": 7.0,
+      "impressions": 168.0,
+      "ctr": 4.17,
+      "position": 8.25
+    },
+    {
+      "query": "best car for wedding in india",
+      "clicks": 6.0,
+      "impressions": 167.0,
+      "ctr": 3.59,
+      "position": 3.27
+    },
+    {
+      "query": "leh ladakh road trip by car cost from delhi",
+      "clicks": 3.0,
+      "impressions": 161.0,
+      "ctr": 1.86,
+      "position": 3.66
+    },
+    {
+      "query": "delhi to srinagar by car",
+      "clicks": 2.0,
+      "impressions": 160.0,
+      "ctr": 1.25,
+      "position": 9.57
+    },
+    {
+      "query": "private car attachment in government office",
+      "clicks": 4.0,
+      "impressions": 159.0,
+      "ctr": 2.52,
+      "position": 9.99
+    },
+    {
+      "query": "wedding car rental lucknow",
+      "clicks": 16.0,
+      "impressions": 157.0,
+      "ctr": 10.19,
+      "position": 5.27
+    },
+    {
+      "query": "amritsar to dalhousie taxi fare",
+      "clicks": 3.0,
+      "impressions": 151.0,
+      "ctr": 1.99,
+      "position": 7.64
+    },
+    {
+      "query": "delhi to kasol by car",
+      "clicks": 4.0,
+      "impressions": 148.0,
+      "ctr": 2.7,
+      "position": 6.8
+    },
+    {
+      "query": "car booking for wedding",
+      "clicks": 12.0,
+      "impressions": 144.0,
+      "ctr": 8.33,
+      "position": 6.92
+    },
+    {
+      "query": "rishikesh taxi service rates",
+      "clicks": 4.0,
+      "impressions": 132.0,
+      "ctr": 3.03,
+      "position": 7.98
+    },
+    {
+      "query": "best car for groom wedding",
+      "clicks": 3.0,
+      "impressions": 127.0,
+      "ctr": 2.36,
+      "position": 3.02
+    },
+    {
+      "query": "triveni car rental",
+      "clicks": 9.0,
+      "impressions": 119.0,
+      "ctr": 7.56,
+      "position": 5.04
+    },
+    {
+      "query": "how to rent my car in government office",
+      "clicks": 4.0,
+      "impressions": 119.0,
+      "ctr": 3.36,
+      "position": 7.13
+    },
+    {
+      "query": "bmw car booking for marriage price",
+      "clicks": 5.0,
+      "impressions": 107.0,
+      "ctr": 4.67,
+      "position": 4.43
+    },
+    {
+      "query": "luxury car rental for wedding in lucknow",
+      "clicks": 7.0,
+      "impressions": 104.0,
+      "ctr": 6.73,
+      "position": 6.59
+    },
+    {
+      "query": "which cab service is best in delhi",
+      "clicks": 3.0,
+      "impressions": 96.0,
+      "ctr": 3.12,
+      "position": 3.62
+    },
+    {
+      "query": "shimla railway station to mall road taxi fare",
+      "clicks": 3.0,
+      "impressions": 94.0,
+      "ctr": 3.19,
+      "position": 3.34
+    },
+    {
+      "query": "delhi to rishikesh shortest route by car",
+      "clicks": 3.0,
+      "impressions": 94.0,
+      "ctr": 3.19,
+      "position": 5.93
+    },
+    {
+      "query": "best route from delhi to varanasi by car",
+      "clicks": 3.0,
+      "impressions": 89.0,
+      "ctr": 3.37,
+      "position": 6.57
+    },
+    {
+      "query": "delhi to rishikesh best route by car",
+      "clicks": 3.0,
+      "impressions": 89.0,
+      "ctr": 3.37,
+      "position": 6.62
+    },
+    {
+      "query": "car attachment in government office jaipur",
+      "clicks": 8.0,
+      "impressions": 83.0,
+      "ctr": 9.64,
+      "position": 8.12
+    },
+    {
+      "query": "wedding car booking lucknow",
+      "clicks": 16.0,
+      "impressions": 82.0,
+      "ctr": 19.51,
+      "position": 3.33
+    },
+    {
+      "query": "brij 84 kos yatra by car price",
+      "clicks": 6.0,
+      "impressions": 76.0,
+      "ctr": 7.89,
+      "position": 4.38
+    },
+    {
+      "query": "wedding car booking price",
+      "clicks": 3.0,
+      "impressions": 76.0,
+      "ctr": 3.95,
+      "position": 9.16
+    },
+    {
+      "query": "attach car to government office",
+      "clicks": 6.0,
+      "impressions": 74.0,
+      "ctr": 8.11,
+      "position": 8.2
+    },
+    {
+      "query": "rishikesh to delhi cab price",
+      "clicks": 3.0,
+      "impressions": 63.0,
+      "ctr": 4.76,
+      "position": 9.21
+    },
+    {
+      "query": "car attachment in government office in delhi",
+      "clicks": 11.0,
+      "impressions": 62.0,
+      "ctr": 17.74,
+      "position": 7.45
+    },
+    {
+      "query": "car attachment in government office delhi",
+      "clicks": 10.0,
+      "impressions": 61.0,
+      "ctr": 16.39,
+      "position": 7.02
+    },
+    {
+      "query": "mount abu local sightseeing package by car",
+      "clicks": 4.0,
+      "impressions": 59.0,
+      "ctr": 6.78,
+      "position": 6.32
+    },
+    {
+      "query": "government contract car rental",
+      "clicks": 4.0,
+      "impressions": 58.0,
+      "ctr": 6.9,
+      "position": 7.9
+    },
+    {
+      "query": "mussoorie sightseeing cab",
+      "clicks": 4.0,
+      "impressions": 57.0,
+      "ctr": 7.02,
+      "position": 7.63
+    },
+    {
+      "query": "mount abu sightseeing taxi fare",
+      "clicks": 4.0,
+      "impressions": 55.0,
+      "ctr": 7.27,
+      "position": 5.09
+    },
+    {
+      "query": "mussoorie local sightseeing taxi fare",
+      "clicks": 3.0,
+      "impressions": 55.0,
+      "ctr": 5.45,
+      "position": 3.98
+    },
+    {
+      "query": "car rental in govt office",
+      "clicks": 6.0,
+      "impressions": 51.0,
+      "ctr": 11.76,
+      "position": 7.73
+    },
+    {
+      "query": "how to rent car in government office",
+      "clicks": 3.0,
+      "impressions": 51.0,
+      "ctr": 5.88,
+      "position": 7.53
+    },
+    {
+      "query": "car for wedding",
+      "clicks": 5.0,
+      "impressions": 47.0,
+      "ctr": 10.64,
+      "position": 5.43
+    },
+    {
+      "query": "isbt taxi union",
+      "clicks": 4.0,
+      "impressions": 47.0,
+      "ctr": 8.51,
+      "position": 4.04
+    },
+    {
+      "query": "monthly car rental delhi with driver",
+      "clicks": 5.0,
+      "impressions": 44.0,
+      "ctr": 11.36,
+      "position": 3.52
+    },
+    {
+      "query": "wedding car booking near me",
+      "clicks": 3.0,
+      "impressions": 44.0,
+      "ctr": 6.82,
+      "position": 9.82
+    }
+  ]
+}

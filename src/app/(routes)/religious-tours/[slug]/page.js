@@ -198,6 +198,15 @@ export default async function ReligiousTourPage({ params }) {
           real query shape, and a numbered list of days is precisely what a table
           renders well and what an assistant can extract without guessing which
           description belongs to which day. */}
+
+      {/* "How to reach" was addressed on none of these thirteen pages. It is the
+          first question a pilgrim asks and the one a cab service should answer. */}
+      <ArrivalGuide slug={resolvedParams.slug} />
+
+      {/* Week 56 on-page audit: this table rendered ABOVE the hero, so the
+          page opened with a table caption as its first heading and up to 224
+          words of table sat above the H1 on a phone, where 83% of sessions
+          are. Same table, same snippet eligibility, below the hero. */}
       <DataTable
         title={`${tourName} — day-by-day itinerary`}
         caption={`Day-by-day itinerary for the ${tourName}, listing what happens on each day of the tour.`}
@@ -210,10 +219,6 @@ export default async function ReligiousTourPage({ params }) {
         tone="light"
         className="bg-slate-50"
       />
-
-      {/* "How to reach" was addressed on none of these thirteen pages. It is the
-          first question a pilgrim asks and the one a cab service should answer. */}
-      <ArrivalGuide slug={resolvedParams.slug} />
 
     </>
   );
