@@ -1,5 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
-import { getAllTollCostSlugs } from '@/utilis/tollCostData';
+import { getAllTollCostSlugs, getTollCostRoute } from '@/utilis/tollCostData';
+import TollComparisonTable from '@/components/seo/TollComparisonTable';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
@@ -88,6 +89,12 @@ export default function Page() {
         items={items}
         waText={"Hi, I need help choosing — Toll Cost Guides"}
       />
+      {/* Week 57: this hub ran to 773 words around 191 links. A searcher
+          typing "delhi to agra toll" wants the figure, and the hub sent them
+          off to find it. Every number below is read from the existing toll
+          records - plaza-level charges summed by createTollRoute - and a
+          corridor with no record is absent rather than estimated. */}
+      <TollComparisonTable routes={getAllTollCostSlugs().map(getTollCostRoute).filter(Boolean)} />
     </>
   );
 }
