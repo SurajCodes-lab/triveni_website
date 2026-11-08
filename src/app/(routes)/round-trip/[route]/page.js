@@ -148,10 +148,10 @@ export default async function RoundTripPage({ params }) {
       url: 'https://www.trivenicabs.in',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '366, Dandupura, near Tajganj',
+        streetAddress: 'Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad',
         addressLocality: 'Agra',
         addressRegion: 'Uttar Pradesh',
-        postalCode: '282006',
+        postalCode: '201007',
         addressCountry: 'IN',
       },
     },

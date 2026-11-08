@@ -81,7 +81,7 @@ const FAQ_ENTRIES = [
   },
   {
     q: "What are your customer support hours?",
-    a: "Booking support on phone and WhatsApp runs 24x7. Our Agra office is open for walk-in visits between 9:00 AM and 6:00 PM."
+    a: "Booking support on phone and WhatsApp runs 24x7. Our Ghaziabad office is open for walk-in visits between 9:00 AM and 6:00 PM."
   },
   {
     q: "Which cities does Triveni Cabs™ operate in?",
@@ -192,7 +192,7 @@ export default function ContactPage() {
               "latitude": COMPANY_INFO.geo.latitude,
               "longitude": COMPANY_INFO.geo.longitude
             },
-            "hasMap": "https://maps.google.com/?q=366+Dandupura+near+Tajganj+Agra+Uttar+Pradesh+282006",
+            "hasMap": "https://maps.google.com/?q=Khasra+No+2678+Hanuman+Mandir+Loni+Industrial+Area+Mohan+Nagar+Sahibabad+Ghaziabad+Uttar+Pradesh+201007",
             "url": PAGE_URL,
             "priceRange": "₹₹",
             "currenciesAccepted": "INR",

@@ -38,7 +38,7 @@ export default function KanwarYatraCabHaridwar() {
     "name": "Kanwar Yatra Cab to Haridwar — Triveni Cabs",
     "brand": { "@type": "Brand", "name": "Triveni Cabs" },
     "description": "Specialized transport service for Kanwar Yatra from Delhi, Noida, Ghaziabad to Haridwar. AC vehicles, Tempo Travellers, and group buses available.",
-    "provider": { "@type": "LocalBusiness", "@id": "https://www.trivenicabs.in/#organization", "name": "Triveni Cabs", "telephone": "+91-7668570551", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "366, Dandupura, near Tajganj", "addressLocality": "Agra", "postalCode": "282006", "addressCountry": "IN" } },
+    "provider": { "@type": "LocalBusiness", "@id": "https://www.trivenicabs.in/#organization", "name": "Triveni Cabs", "telephone": "+91-7668570551", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad", "addressLocality": "Ghaziabad", "postalCode": "201007", "addressCountry": "IN" } },
     "areaServed": [
       { "@type": "City", "name": "Delhi" },
       { "@type": "City", "name": "Noida" },
@@ -371,7 +371,7 @@ export default function KanwarYatraCabHaridwar() {
                 For group pilgrimages (sangats), we offer 12-seater, 17-seater, and 26-seater <Link href="/tempo-traveller" className="text-orange-600 hover:text-indigo-600 underline underline-offset-2">Tempo Travellers</Link> with AC, push-back seats, and dedicated roof/boot space for kanwars. Group discounts of 10-15% apply when booking 3 or more vehicles. Our <Link href="/pricing" className="text-orange-600 hover:text-indigo-600 underline underline-offset-2">transparent pricing</Link> includes fuel, tolls, and driver wait time in Haridwar.
               </p>
               <p>
-                We also accommodate special requirements — vehicles with extra roof carriers for tall kanwars, early morning pickup from Ghaziabad and Greater Noida industrial areas, and coordinated departure for multiple vehicles from the same locality. Our dispatch team at 366 Dandupura, Agra coordinates all logistics so you can focus on your devotion.
+                We also accommodate special requirements — vehicles with extra roof carriers for tall kanwars, early morning pickup from Ghaziabad and Greater Noida industrial areas, and coordinated departure for multiple vehicles from the same locality. Our dispatch team at Mohan Nagar, Sahibabad, Ghaziabad coordinates all logistics so you can focus on your devotion.
               </p>
 
               <h3 className="text-xl font-bold text-stone-800 mt-8 mb-3">Safety Is Non-Negotiable on Yatra Routes</h3>

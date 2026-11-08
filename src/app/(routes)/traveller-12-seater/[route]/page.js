@@ -93,7 +93,7 @@ export default async function VehicleHirePage({ params }) {
       "telephone": "+91-7668570551",
       "email": "cabstriveni@gmail.com",
       "url": "https://www.trivenicabs.in",
-      "address": { "@type": "PostalAddress", "streetAddress": "366, Dandupura, near Tajganj", "addressLocality": "Agra", "addressRegion": "Uttar Pradesh", "postalCode": "282006", "addressCountry": "IN" }
+      "address": { "@type": "PostalAddress", "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad", "addressLocality": "Ghaziabad", "addressRegion": "Uttar Pradesh", "postalCode": "201007", "addressCountry": "IN" }
     },
     "areaServed": [{ "@type": "City", "name": routeData.origin }, { "@type": "City", "name": routeData.destination }],
     "offers": { "@type": "Offer", "price": routeData.fare.toString(), "priceCurrency": "INR", "availability": "https://schema.org/InStock" }

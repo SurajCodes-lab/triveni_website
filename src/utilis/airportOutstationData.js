@@ -1434,7 +1434,7 @@ export function getAirportRouteServiceSchema(slug) {
       "name": "Triveni Cabs",
       "telephone": "+91-7668570551",
       "url": "https://www.trivenicabs.in",
-      "address": { "@type": "PostalAddress", "addressLocality": "Agra", "postalCode": "282006", "addressCountry": "IN" }
+      "address": { "@type": "PostalAddress", "addressLocality": "Agra", "postalCode": "201007", "addressCountry": "IN" }
     },
     "offers": airportFareOffers(route),
     "areaServed": { "@type": "Place", "name": `${route.airport} to ${route.destination}` }

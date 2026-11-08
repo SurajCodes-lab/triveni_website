@@ -43,7 +43,7 @@ export default function AyodhyaRamMandirTourFromLucknow() {
     "serviceType": "Lucknow to Ayodhya Ram Mandir Tour",
     "name": "Ayodhya Ram Mandir Tour from Lucknow",
     "description": "Cab service from Lucknow to Ayodhya for Ram Mandir darshan. Just 135km, same-day return feasible.",
-    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "email": "cabstriveni@gmail.com", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "366, Dandupura, near Tajganj", "addressLocality": "Agra", "postalCode": "282006", "addressCountry": "IN" } },
+    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "email": "cabstriveni@gmail.com", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad", "addressLocality": "Ghaziabad", "postalCode": "201007", "addressCountry": "IN" } },
     "areaServed": { "@type": "City", "name": "Lucknow" },
     "offers": [
       { "@type": "Offer", "name": "Sedan Same-Day", "price": "3500", "priceCurrency": "INR" },
@@ -378,7 +378,7 @@ export default function AyodhyaRamMandirTourFromLucknow() {
                 Lucknow to Ayodhya is the <strong>shortest and most affordable route</strong> to the Ram Mandir — just 135 km via the direct NH27 highway. Triveni Cabs™ has completed <strong>1,200+ Lucknow to Ayodhya trips</strong> since the temple inauguration, making us the most experienced <Link href="/outstation-cabs" className="text-emerald-600 hover:text-teal-600 underline underline-offset-2">outstation cab provider</Link> on this route. Our drivers navigate this highway daily and can get you to Ayodhya in under 2.5 hours — even accounting for the Faizabad town traffic.
               </p>
               <p>
-                Unlike ride-hailing apps that charge surge pricing during festival seasons, our <Link href="/pricing" className="text-emerald-600 hover:text-teal-600 underline underline-offset-2">Lucknow to Ayodhya cab fare</Link> stays fixed year-round. The ₹3,500 sedan fare includes fuel, tolls, and driver charges. No hidden costs, no surge, no negotiation. We have been operating since 2015 from our headquarters at 366 Dandupura, Agra, with a dedicated Lucknow dispatch team for this popular route.
+                Unlike ride-hailing apps that charge surge pricing during festival seasons, our <Link href="/pricing" className="text-emerald-600 hover:text-teal-600 underline underline-offset-2">Lucknow to Ayodhya cab fare</Link> stays fixed year-round. The ₹3,500 sedan fare includes fuel, tolls, and driver charges. No hidden costs, no surge, no negotiation. We have been operating since 2015 from our headquarters at Mohan Nagar, Sahibabad, Ghaziabad, with a dedicated Lucknow dispatch team for this popular route.
               </p>
 
               <h3 className="text-xl font-bold text-stone-800 mt-8 mb-3">Same-Day Return: How It Works</h3>

@@ -64,9 +64,9 @@ export default function MonthlyCarRentalGhaziabadPage() {
       "url": "https://www.trivenicabs.in",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "366, Dandupura, near Tajganj",
-        "addressLocality": "Agra",
-        "postalCode": "282006",
+        "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
+        "addressLocality": "Ghaziabad",
+        "postalCode": "201007",
         "addressCountry": "IN",
       },
     },

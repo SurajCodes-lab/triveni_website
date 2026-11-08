@@ -13,10 +13,10 @@ import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 // Company info - consistent NAP across all pages
 const companyName = "Triveni Cabs™";
 const companyEmail = "cabstriveni@gmail.com";
-const companyAddress = "366, Dandupura, near Tajganj";
+const companyAddress = "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad";
 const companyCity = "Agra";
 const companyState = "Uttar Pradesh";
-const companyZip = "282006";
+const companyZip = "201007";
 
 // Server-side metadata for SEO
 export const metadata = {
@@ -262,7 +262,7 @@ const HOME_LONG_TAIL_FAQS = [
   { question: 'Are sightseeing tours available with an English-speaking guide?', answer: 'Yes. Driver guides are included free of charge on all our tours. For a Ministry of Tourism-recognised English / German / French / Spanish / Japanese / Mandarin-speaking professional guide, add the guide service at booking — typically ₹1,500–3,000 per day depending on language and city.' },
   { question: 'What is special about Triveni Cabs™ vs Ola / Uber for outstation?', answer: 'Three differences: (1) Fixed all-inclusive fare on our published rates — no surge pricing or surprise charges. (2) Same driver stays with you for the entire round-trip — Ola/Uber rotate drivers. (3) Driver knows the destination city — our Agra and Jaipur drivers have done thousands of those specific routes and can guide you to less-crowded restaurants, parking, photo spots.' },
   { question: 'Can I add multiple stops or sightseeing on a one-way / round-trip booking?', answer: 'Yes — add up to 2 sightseeing stops or pickup points at no extra charge, provided total distance stays within the booked km band. Longer detours are charged at the per-km rate of your vehicle category. For multi-stop itineraries spanning several cities, our round-trip booking with custom itinerary is the right choice.' },
-  { question: 'Where is Triveni Cabs™ based?', answer: 'Registered office: 366 Dandupura, near Tajganj, Agra, Uttar Pradesh 282006, India. Operations run from Agra with driver hubs in Delhi, Jaipur, Haridwar, Dehradun, Shimla, Amritsar and Lucknow. Office hours are 24×7 for booking and dispatch.' },
+  { question: 'Where is Triveni Cabs™ based?', answer: 'Registered office: Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201007, India. Operations run from Ghaziabad with driver hubs in Delhi, Jaipur, Haridwar, Dehradun, Shimla, Amritsar and Lucknow. Office hours are 24×7 for booking and dispatch.' },
 ];
 
 function HomeRichBlock() {

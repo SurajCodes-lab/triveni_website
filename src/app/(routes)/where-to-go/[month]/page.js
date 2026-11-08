@@ -78,7 +78,7 @@ export default async function WhereToGoPage({ params }) {
     "name": `Best Places to Visit in ${data.month} — India Travel Guide`,
     "description": `Top ${data.destinations.length} destinations to visit in ${data.month}: ${data.destinations.map(d => d.name).join(', ')}. Complete weather, cost, and festival guide.`,
     "touristType": "Leisure Travelers",
-    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "email": "cabstriveni@gmail.com", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "366, Dandupura, near Tajganj", "addressLocality": "Agra", "addressRegion": "Uttar Pradesh", "postalCode": "282006", "addressCountry": "IN" } }
+    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "email": "cabstriveni@gmail.com", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad", "addressLocality": "Ghaziabad", "addressRegion": "Uttar Pradesh", "postalCode": "201007", "addressCountry": "IN" } }
   };
 
   const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivenicabs.in" }, { "@type": "ListItem", "position": 2, "name": "Where to Go", "item": "https://www.trivenicabs.in/where-to-go" }, { "@type": "ListItem", "position": 3, "name": data.month, "item": `https://www.trivenicabs.in/where-to-go/${slug}` } ] };

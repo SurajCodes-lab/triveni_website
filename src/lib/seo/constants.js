@@ -35,18 +35,30 @@ export const COMPANY_INFO = {
   },
 
   // Physical Address (Registered Office)
+  //
+  // Week 57: the registered office moved from Agra to Ghaziabad. This address
+  // must match the Google Business Profile exactly — the site and the profile
+  // disagreeing about where the business is costs more local visibility than
+  // either address would gain on its own, and it is the single signal a cab
+  // company cannot afford to get wrong.
   address: {
-    streetAddress: '366, Dandupura, near Tajganj',
-    addressLocality: 'Agra',
+    streetAddress: 'Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad',
+    addressLocality: 'Ghaziabad',
     addressRegion: 'Uttar Pradesh',
-    postalCode: '282006',
+    postalCode: '201007',
     addressCountry: 'IN'
   },
 
   // Geographic Coverage
+  //
+  // Ghaziabad city centre, which is also the CITY_GEO_COORDS entry for
+  // Ghaziabad, so the registered office and the Ghaziabad city page agree.
+  // Mohan Nagar sits roughly ten kilometres west of this point: approximate,
+  // but in the right city, which is the property that matters. Replace with
+  // the exact Google Business Profile pin when it is to hand.
   geo: {
-    latitude: 27.1767,
-    longitude: 78.0081
+    latitude: 28.6692,
+    longitude: 77.4538
   },
 
   // Social Media

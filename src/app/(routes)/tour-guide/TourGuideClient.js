@@ -830,8 +830,8 @@ Please confirm my booking. Thank you!`;
                 <div>
                   <h3 className="text-2xl font-black text-[#FACF2D] mb-3">Visit Our Office</h3>
                   <p className="text-gray-300 leading-relaxed">
-                    366, Dandupura, near Tajganj<br />
-                    Agra, Uttar Pradesh, 282006<br />
+                    Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad<br />
+                    Agra, Uttar Pradesh, 201007<br />
                     India
                   </p>
                 </div>

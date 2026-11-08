@@ -320,7 +320,7 @@ export default function PrivacyClient() {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-gray-500 mt-0.5" />
                   <span className="text-gray-700">
-                    366, Dandupura, near Tajganj, Agra, Uttar Pradesh 282006, India
+                    Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201007, India
                   </span>
                 </div>
               </div>

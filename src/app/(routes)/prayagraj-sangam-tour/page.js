@@ -36,7 +36,7 @@ export default function PrayagrajSangamTour() {
     "serviceType": "Prayagraj Triveni Sangam Pilgrimage Tour",
     "name": "Prayagraj Sangam Tour from Delhi",
     "description": "Pilgrimage tour to Prayagraj Triveni Sangam from Delhi. 630km, 2-3 day packages with AC vehicles, boat ride assistance.",
-    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "366, Dandupura, near Tajganj", "addressLocality": "Agra", "postalCode": "282006", "addressCountry": "IN" } },
+    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad", "addressLocality": "Ghaziabad", "postalCode": "201007", "addressCountry": "IN" } },
     "areaServed": { "@type": "City", "name": "Delhi" },
     "offers": { "@type": "Offer", "price": "10500", "priceCurrency": "INR", "description": "Sedan package, 2-3 days" }
   };

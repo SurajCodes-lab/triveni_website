@@ -43,7 +43,7 @@ export default function AyodhyaRamMandirTourFromDelhi() {
     "serviceType": "Delhi to Ayodhya Ram Mandir Tour",
     "name": "Ayodhya Ram Mandir Tour from Delhi",
     "description": "Comfortable cab service from Delhi to Ayodhya for Ram Mandir darshan. 530km drive, 2-3 day packages with AC vehicles.",
-    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "email": "cabstriveni@gmail.com", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "366, Dandupura, near Tajganj", "addressLocality": "Agra", "postalCode": "282006", "addressCountry": "IN" } },
+    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "email": "cabstriveni@gmail.com", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad", "addressLocality": "Ghaziabad", "postalCode": "201007", "addressCountry": "IN" } },
     "areaServed": { "@type": "City", "name": "Delhi" },
     "offers": [
       { "@type": "Offer", "name": "Sedan Package", "price": "8500", "priceCurrency": "INR" },
@@ -429,7 +429,7 @@ export default function AyodhyaRamMandirTourFromDelhi() {
                 Triveni Cabs™ has been operating <Link href="/outstation-cabs" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">outstation cab services</Link> across North India since 2015, and our Delhi to Ayodhya Ram Mandir tour is among the most booked pilgrimage routes in our fleet. With <strong>500+ Ayodhya trips completed</strong> in the last year alone, our drivers know every kilometer of the 530 km Delhi-Ayodhya highway — from the best dhaba stops near Kanpur to the fastest route through Lucknow to avoid city traffic.
               </p>
               <p>
-                What makes booking a <strong>Delhi to Ayodhya cab</strong> with us different? First, every vehicle in our Ayodhya tour fleet is <Link href="/safety" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">GPS-tracked with real-time monitoring</Link> from our dispatch center at 366 Dandupura, Agra. Second, our drivers are not just drivers — they are experienced yatra guides who help you navigate the Ram Mandir darshan queue, suggest the best time for Hanuman Garhi visit, and know exactly where to park near Saryu Ghat for the evening aarti.
+                What makes booking a <strong>Delhi to Ayodhya cab</strong> with us different? First, every vehicle in our Ayodhya tour fleet is <Link href="/safety" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">GPS-tracked with real-time monitoring</Link> from our dispatch center at Mohan Nagar, Sahibabad, Ghaziabad. Second, our drivers are not just drivers — they are experienced yatra guides who help you navigate the Ram Mandir darshan queue, suggest the best time for Hanuman Garhi visit, and know exactly where to park near Saryu Ghat for the evening aarti.
               </p>
 
               <h3 className="text-xl font-bold text-stone-800 mt-8 mb-3">Understanding the Delhi to Ayodhya Route</h3>

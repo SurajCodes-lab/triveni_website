@@ -36,7 +36,7 @@ export default function HoliMathuraVrindavanCabPage() {
     "serviceType": "Holi Festival Transport Service",
     "name": "Holi Special Mathura Vrindavan Cab Service",
     "description": "Book Holi special cab from Delhi to Mathura and Vrindavan. Experience Lathmar Holi, Barsana Holi, and Banke Bihari Temple celebrations.",
-    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "366, Dandupura, near Tajganj", "addressLocality": "Agra", "postalCode": "282006", "addressCountry": "IN" } },
+    "provider": { "@type": "LocalBusiness", "name": "Triveni Cabs", "telephone": "+91-7668570551", "url": "https://www.trivenicabs.in", "address": { "@type": "PostalAddress", "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad", "addressLocality": "Ghaziabad", "postalCode": "201007", "addressCountry": "IN" } },
     "areaServed": [{ "@type": "City", "name": "Delhi" }, { "@type": "City", "name": "Mathura" }, { "@type": "City", "name": "Vrindavan" }],
     "offers": { "@type": "AggregateOffer", "lowPrice": "3500", "highPrice": "10000", "priceCurrency": "INR" }
   };

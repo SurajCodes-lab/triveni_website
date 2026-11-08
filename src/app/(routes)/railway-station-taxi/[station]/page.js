@@ -93,9 +93,9 @@ export default async function RailwayStationPage({ params }) {
       "telephone": "+91-7668570551",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "366, Dandupura, near Tajganj",
-        "addressLocality": "Agra",
-        "postalCode": "282006",
+        "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
+        "addressLocality": "Ghaziabad",
+        "postalCode": "201007",
         "addressCountry": "IN",
       },
       "priceRange": `\u20B9${groupDigits(lowestFare)} - \u20B9${groupDigits(highestFare)}`,
@@ -156,10 +156,10 @@ export default async function RailwayStationPage({ params }) {
     "url": "https://www.trivenicabs.in",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "366, Dandupura, near Tajganj",
-      "addressLocality": "Agra",
+      "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
+      "addressLocality": "Ghaziabad",
       "addressRegion": "Uttar Pradesh",
-      "postalCode": "282006",
+      "postalCode": "201007",
       "addressCountry": "IN",
     },
     "openingHoursSpecification": {

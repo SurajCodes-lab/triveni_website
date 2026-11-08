@@ -317,10 +317,10 @@ export default function TourGuidePage() {
             "priceRange": "₹1,200-₹2,500",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "366, Dandupura, near Tajganj",
-              "addressLocality": "Agra",
+              "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
+              "addressLocality": "Ghaziabad",
               "addressRegion": "Uttar Pradesh",
-              "postalCode": "282006",
+              "postalCode": "201007",
               "addressCountry": "IN"
             },
             "geo": {

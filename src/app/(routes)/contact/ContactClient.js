@@ -36,7 +36,7 @@ const WA_ALT_DISPLAY = "+91 89235 34551";
 const WA_ALT_LINK = `https://wa.me/918923534551?text=${encodeURIComponent(WA_TEXT)}`;
 const EMAIL = "cabstriveni@gmail.com";
 const MAPS_LINK =
-  "https://maps.google.com/?q=366+Dandupura+near+Tajganj+Agra+Uttar+Pradesh+282006";
+  "https://maps.google.com/?q=Khasra+No+2678+Hanuman+Mandir+Loni+Industrial+Area+Mohan+Nagar+Sahibabad+Ghaziabad+Uttar+Pradesh+201007";
 
 // The site-wide WhatsApp interceptor in StickyCtaProvider stops click events on
 // wa.me anchors during the capture phase, so analytics has to fire on pointerdown.
@@ -160,7 +160,7 @@ const FAQS = [
   },
   {
     q: "What are your customer support hours?",
-    a: "Booking support on phone and WhatsApp runs 24x7. Our Agra office is open for walk-in visits between 9:00 AM and 6:00 PM.",
+    a: "Booking support on phone and WhatsApp runs 24x7. Our Ghaziabad office is open for walk-in visits between 9:00 AM and 6:00 PM.",
   },
   {
     q: "Which cities does Triveni Cabs™ operate in?",
@@ -592,9 +592,9 @@ export default function ContactClient() {
                   <address className="not-italic">
                     <p className="text-sm font-bold text-white">Triveni Cabs™</p>
                     <p className="mt-1 text-sm leading-relaxed text-white/55">
-                      366, Dandupura, near Tajganj,
+                      Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad,
                       <br />
-                      Agra, Uttar Pradesh 282006, India
+                      Ghaziabad, Uttar Pradesh 201007, India
                     </p>
                   </address>
                 </div>
@@ -669,8 +669,8 @@ export default function ContactClient() {
                   until scrolled into view. Address and pin are the same place. */}
               <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
                 <iframe
-                  title="Triveni Cabs™ office map — 366 Dandupura, near Tajganj, Agra 282006"
-                  src="https://maps.google.com/maps?q=366+Dandupura+near+Tajganj+Agra+Uttar+Pradesh+282006&z=15&output=embed"
+                  title="Triveni Cabs™ office map — Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad 201007"
+                  src="https://maps.google.com/maps?q=Khasra+No+2678+Hanuman+Mandir+Loni+Industrial+Area+Mohan+Nagar+Sahibabad+Ghaziabad+Uttar+Pradesh+201007&z=15&output=embed"
                   className="h-64 w-full border-0 sm:h-72"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

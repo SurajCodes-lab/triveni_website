@@ -134,9 +134,9 @@ export default async function BusStandPage({ params }) {
       "telephone": "+91-7668570551",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "366, Dandupura, near Tajganj",
-        "addressLocality": "Agra",
-        "postalCode": "282006",
+        "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
+        "addressLocality": "Ghaziabad",
+        "postalCode": "201007",
         "addressCountry": "IN",
       },
       "geo": {

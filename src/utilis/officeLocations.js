@@ -15,6 +15,13 @@ export const officeLocations = {
     timings: "24/7 Available"
   },
 
+  // This map is the per-CITY office directory read by getRouteOffices, not the
+  // registered office. When the head office moved to Ghaziabad in Week 57 the
+  // sitewide address replacement overwrote this entry too, which was wrong:
+  // the Agra entry describes the Agra presence a route page shows to an Agra
+  // traveller, and it is a separate fact from where the company is registered.
+  // Restored. If the Agra premises have actually been given up, this entry
+  // should be removed rather than pointed at Ghaziabad.
   Agra: {
     name: "Triveni Cabs Agra",
     address: "366, Dandupura, near Tajganj",

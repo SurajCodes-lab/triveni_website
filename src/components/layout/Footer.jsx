@@ -254,7 +254,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
               className="h-9 w-auto"
             />
             <p className="mt-3 max-w-xs text-sm leading-snug text-slate-400">
-              Chauffeur-driven cabs across North India. Based in Agra, operating since 2015.
+              Chauffeur-driven cabs across North India. Based in Ghaziabad, operating since 2015.
             </p>
             <div className="mt-4 flex items-center gap-2" role="group" aria-label="Social media links">
               {SOCIAL.map(({ name, href, Icon, key }) => (
@@ -298,7 +298,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
               </TrackedLink>
               <p className="flex items-start gap-2.5 text-slate-400">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-                366, Dandupura, near Tajganj, Agra, Uttar Pradesh 282006
+                Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201007
               </p>
               <p className="pl-[26px] text-xs text-slate-500">Dispatch answers 24×7.</p>
             </div>
