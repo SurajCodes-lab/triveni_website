@@ -18,7 +18,7 @@ import { bestTimeToVisitData } from "@/utilis/bestTimeToVisitData";
 import { getCityLocalInfo } from "@/utilis/cityLocalInfo";
 import { generateRouteMetadata, generateCityHubMetadata } from "@/lib/seo/metadata-factory";
 import { generateRouteFAQs, generateCityFAQs } from "@/lib/seo/faq-generator";
-import { COMPANY_INFO, AGGREGATE_RATING, BASE_URL } from "@/lib/seo/constants";
+import { COMPANY_INFO, AGGREGATE_RATING, BASE_URL, CITY_GEO_COORDS } from "@/lib/seo/constants";
 import CityServiceClient from "@/components/cities/CityServiceClient";
 import RouteClientContent from "./RouteClientContent";
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
@@ -658,41 +658,32 @@ export default function CityNamePage({ params }) {
       };
     }
 
-    // City GeoCoordinates lookup for LocalBusiness schema
-    const cityGeoCoords = {
-      'Delhi': { lat: 28.6139, lng: 77.2090 },
-      'Jaipur': { lat: 26.9124, lng: 75.7873 },
-      'Agra': { lat: 27.1767, lng: 78.0081 },
-      'Chandigarh': { lat: 30.7333, lng: 76.7794 },
-      'Shimla': { lat: 31.1048, lng: 77.1734 },
-      'Manali': { lat: 32.2396, lng: 77.1887 },
-      'Amritsar': { lat: 31.6340, lng: 74.8723 },
-      'Haridwar': { lat: 29.9457, lng: 78.1642 },
-      'Rishikesh': { lat: 30.0869, lng: 78.2676 },
-      'Dehradun': { lat: 30.3165, lng: 78.0322 },
-      'Udaipur': { lat: 24.5854, lng: 73.7125 },
-      'Jodhpur': { lat: 26.2389, lng: 73.0243 },
-      'Varanasi': { lat: 25.3176, lng: 82.9739 },
-      'Lucknow': { lat: 26.8467, lng: 80.9462 },
-      'Ayodhya': { lat: 26.7922, lng: 82.1998 },
-      'Ahmedabad': { lat: 23.0225, lng: 72.5714 },
-      'Mathura': { lat: 27.4924, lng: 77.6737 },
-      'Nainital': { lat: 29.3803, lng: 79.4636 },
-      'Mussoorie': { lat: 30.4598, lng: 78.0644 },
-      'Jim Corbett': { lat: 29.5300, lng: 78.7747 },
-      'Pushkar': { lat: 26.4899, lng: 74.5511 },
-      'Ajmer': { lat: 26.4499, lng: 74.6399 },
-      'Mount Abu': { lat: 24.5926, lng: 72.7156 },
-      'Bikaner': { lat: 28.0229, lng: 73.3119 },
-      'Jaisalmer': { lat: 26.9157, lng: 70.9083 },
-      'Ranthambore': { lat: 26.0173, lng: 76.5026 },
-      'Dharamshala': { lat: 32.2190, lng: 76.3234 },
-      'Noida': { lat: 28.5355, lng: 77.3910 },
-      'Gurgaon': { lat: 28.4595, lng: 77.0266 },
-      'Ghaziabad': { lat: 28.6692, lng: 77.4538 }
-    };
-
-    const geo = cityGeoCoords[formattedCityName] || { lat: COMPANY_INFO.geo.latitude, lng: COMPANY_INFO.geo.longitude };
+    // Week 57: this file carried its own copy of the city coordinate map, with
+    // the same 30 cities as CITY_GEO_COORDS in constants.js and the same
+    // head-office fallback. The site has 46 city pages, so the other 16 — among
+    // them Faridabad, Srinagar, Meerut and Prayagraj — published their own name
+    // against Agra's latitude and longitude. Verified on the built output:
+    // exactly those 16 pages carried a locality contradicting its own
+    // coordinates inside one schema node.
+    //
+    // Two copies of one fact is how that happened, so there is now one. The
+    // missing 16 were added to CITY_GEO_COORDS rather than papered over with a
+    // fallback, because a correct coordinate is a stronger signal than none and
+    // that map also drives the geo.region / geo.position / ICBM meta tags.
+    // Looked up case-insensitively on purpose. The data file spells this city
+    // "Mcleodganj" and the coordinate map "McLeodganj", and an exact-key lookup
+    // silently returned nothing — which is the same class of failure as the
+    // duplicated map above: a miss here does not throw, it just quietly falls
+    // back to head-office coordinates and publishes a wrong location.
+    const cityCoords =
+      CITY_GEO_COORDS[formattedCityName] ||
+      Object.entries(CITY_GEO_COORDS).find(
+        ([name]) => name.toLowerCase() === String(formattedCityName || '').trim().toLowerCase()
+      )?.[1] ||
+      null;
+    const geo = cityCoords
+      ? { lat: cityCoords.lat, lng: cityCoords.lng }
+      : { lat: COMPANY_INFO.geo.latitude, lng: COMPANY_INFO.geo.longitude };
 
     // GEO: anchor the hub to the real-world city entity (Place/TouristDestination
     // with GeoCoordinates, postal code and alternateName) so AI engines can bind

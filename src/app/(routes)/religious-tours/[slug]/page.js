@@ -7,6 +7,7 @@ import DataTable from '@/components/seo/DataTable';
 import ArrivalGuide from '@/components/content/ArrivalGuide';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveReligiousTourAnswer, tourShortName } from '@/utilis/directAnswers';
+import { localIdentityNode } from '@/lib/seo/local-identity';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -165,6 +166,13 @@ export default async function ReligiousTourPage({ params }) {
 
   return (
     <>
+      {/* Week 57: this family carried no local-business identity at all, so
+          the page read as an article about taxis rather than as a company with
+          a phone number behind it. Coordinates are emitted only where the
+          page's own city is known - see local-identity.js. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(
+        localIdentityNode({ city: null, serviceName: 'Religious tour transport' })
+      ) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

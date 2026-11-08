@@ -48,6 +48,7 @@ import { getAttractionSchema, getAttractionId } from '@/lib/seo/attraction-schem
 import { getMonumentGlance, getDestinationGlance } from '@/lib/seo/monument-glance';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { getBlogOpeningAnswer } from '@/lib/content/blog-opening-answer';
+import { localIdentityNode } from '@/lib/seo/local-identity';
 // ISR - Revalidate every hour (3600 seconds)
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -598,6 +599,13 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <>
+      {/* Week 57: this family carried no local-business identity at all, so
+          the page read as an article about taxis rather than as a company with
+          a phone number behind it. Coordinates are emitted only where the
+          page's own city is known - see local-identity.js. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(
+        localIdentityNode({ city: null, serviceName: 'Cab and taxi hire' })
+      ) }} />
       {/* Article Structured Data for SEO */}
       <script
         type="application/ld+json"

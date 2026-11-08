@@ -17,6 +17,7 @@ import {
 } from '@/utilis/eventTransportData';
 import { getRatingAndReviews, getCityPlaceSchema } from '@/lib/seo/review-helpers';
 import { getArticleSchema } from '@/lib/seo/speakable-helpers';
+import { localIdentityNode } from '@/lib/seo/local-identity';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -171,6 +172,12 @@ export default async function EventCityPage({ params }) {
 
   return (
     <>
+      {/* Week 57: 108 of the 129 event transport pages carried no
+          local-business identity. Coordinates only where this page's own
+          city is known - local-identity.js never falls back to head office. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(
+        localIdentityNode({ city: city?.name || null, serviceName: 'Event transport' })
+      ) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       {cityPlaceSchema && (

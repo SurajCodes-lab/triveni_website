@@ -19,6 +19,7 @@ import { Calendar, MapPin, Clock, Users, Car, Star, Coffee, BedDouble, CheckCirc
 // Import the client components
 import { TrackingProvider, ItineraryWrapper, AccommodationWrapper, BookNowButton } from "./client-components";
 import { tightenTitle, tightenDescription, DESC_BUDGET } from '@/lib/seo/serp-ctr';
+import { localIdentityNode } from '@/lib/seo/local-identity';
 
 // SEO Content for each package - This will be visible on the page
 const seoContent = {
@@ -458,6 +459,13 @@ export default function TourPackagePage({ params }) {
   return (
     <TrackingProvider slug={slug} packageTitle={packageInfo.title}>
       <AEOHead pageType="tour" data={{ url: `/tour-package/${slug}`, title: packageInfo.title || '' }} />
+      {/* Week 57: all 36 tour packages carried no local-business identity, so
+          the page read as an article rather than as a company that can be rung.
+          Coordinates only where the page's own city is known — see
+          local-identity.js, which never falls back to head-office geo. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(
+        localIdentityNode({ serviceName: 'Tour package' })
+      ) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

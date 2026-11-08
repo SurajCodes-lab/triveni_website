@@ -204,6 +204,33 @@ export const CITY_GEO_COORDS = {
   'Noida':       { lat: 28.5355, lng: 77.3910, region: 'IN-UP' },
   'Gurgaon':     { lat: 28.4595, lng: 77.0266, region: 'IN-HR' },
   'Ghaziabad':   { lat: 28.6692, lng: 77.4538, region: 'IN-UP' },
+
+  // Week 57. The site has 46 city pages and this map held 30 of them, so the
+  // other 16 fell through generateLocalBusinessSchema's head-office fallback
+  // and published their own name against Agra's latitude and longitude — a
+  // Faridabad address at 27.1767, 78.0081. Verified on the built output: those
+  // 16 pages, and only those 16, carried a locality contradicting its own
+  // coordinates inside a single schema node.
+  //
+  // Adding the real centroids fixes it with a correct signal rather than by
+  // withholding one, and it also switches on the geo.region / geo.position /
+  // ICBM meta tags for these cities, which this map drives.
+  'Vrindavan':     { lat: 27.5650, lng: 77.6593, region: 'IN-UP' },
+  'McLeodganj':    { lat: 32.2432, lng: 76.3220, region: 'IN-HP' },
+  'Kasauli':       { lat: 30.8978, lng: 76.9650, region: 'IN-HP' },
+  'Dalhousie':     { lat: 32.5387, lng: 75.9707, region: 'IN-HP' },
+  'Kasol':         { lat: 32.0100, lng: 77.3152, region: 'IN-HP' },
+  'Bharatpur':     { lat: 27.2173, lng: 77.4895, region: 'IN-RJ' },
+  'Prayagraj':     { lat: 25.4358, lng: 81.8463, region: 'IN-UP' },
+  'Bodhgaya':      { lat: 24.6961, lng: 84.9869, region: 'IN-BR' },
+  'Gwalior':       { lat: 26.2183, lng: 78.1828, region: 'IN-MP' },
+  'Srinagar':      { lat: 34.0837, lng: 74.7973, region: 'IN-JK' },
+  'Gulmarg':       { lat: 34.0484, lng: 74.3805, region: 'IN-JK' },
+  'Pahalgam':      { lat: 34.0161, lng: 75.3150, region: 'IN-JK' },
+  'Leh Ladakh':    { lat: 34.1526, lng: 77.5771, region: 'IN-LA' },
+  'Greater Noida': { lat: 28.4744, lng: 77.5040, region: 'IN-UP' },
+  'Faridabad':     { lat: 28.4089, lng: 77.3178, region: 'IN-HR' },
+  'Meerut':        { lat: 28.9845, lng: 77.7064, region: 'IN-UP' },
 };
 
 // Available vehicle types

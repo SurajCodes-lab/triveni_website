@@ -9,7 +9,8 @@ import {
   SITE_CONFIG,
   AGGREGATE_RATING,
   PRICING,
-  VEHICLE_TYPES
+  VEHICLE_TYPES,
+  CITY_GEO_COORDS
 } from './constants';
 
 /**
@@ -66,8 +67,43 @@ export function generateOrganizationSchema() {
 /**
  * Generate LocalBusiness schema
  */
+/**
+ * Resolve a city name to its own coordinates. Case- and spacing-insensitive.
+ * Returns null for a city the site has no coordinates for, which is the point:
+ * see the note in generateLocalBusinessSchema.
+ */
+function cityCoords(city) {
+  if (!city) return null;
+  const want = String(city).trim().toLowerCase();
+  for (const [name, c] of Object.entries(CITY_GEO_COORDS)) {
+    if (name.toLowerCase() === want) return c;
+  }
+  return null;
+}
+
 export function generateLocalBusinessSchema(options = {}) {
   const { city, specificServices = [] } = options;
+
+  // Week 57. This function swapped `addressLocality` to the caller's city while
+  // always emitting the head-office coordinates in Agra. A sitewide read of the
+  // built output found 2,717 pages asserting a locality at another city's
+  // latitude and longitude — "this business is in Amritsar, at 27.1767,
+  // 78.0081", which is Agra. That is not a weak local signal, it is a
+  // self-contradicting one, and it was on more than half the site.
+  //
+  // A wrong location is worse than a missing one, so: coordinates are emitted
+  // only when they belong to the locality being named. A city the site holds no
+  // coordinates for gets the locality and no geo block at all, and a page with
+  // no city keeps the real registered address and its real coordinates.
+  const coords = cityCoords(city);
+  const locality = city || COMPANY_INFO.address.addressLocality;
+  const geo = coords
+    ? { '@type': 'GeoCoordinates', latitude: coords.lat, longitude: coords.lng }
+    : (city ? null : {
+        '@type': 'GeoCoordinates',
+        latitude: COMPANY_INFO.geo.latitude,
+        longitude: COMPANY_INFO.geo.longitude,
+      });
 
   return {
     '@context': 'https://schema.org',
@@ -81,16 +117,17 @@ export function generateLocalBusinessSchema(options = {}) {
     address: {
       '@type': 'PostalAddress',
       streetAddress: COMPANY_INFO.address.streetAddress,
-      addressLocality: city || COMPANY_INFO.address.addressLocality,
+      addressLocality: locality,
       addressRegion: COMPANY_INFO.address.addressRegion,
       postalCode: COMPANY_INFO.address.postalCode,
       addressCountry: COMPANY_INFO.address.addressCountry
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: COMPANY_INFO.geo.latitude,
-      longitude: COMPANY_INFO.geo.longitude
-    },
+    // Present only when the coordinates belong to the locality named above.
+    ...(geo ? { geo } : {}),
+    // A named city is a service area whether or not its coordinates are known,
+    // and stating it is always safe — which is what makes it the right thing to
+    // carry when the geo block is correctly withheld.
+    ...(city ? { areaServed: { '@type': 'City', name: city } } : {}),
     image: `${BASE_URL}${SITE_CONFIG.logoUrl}`,
     priceRange: '₹₹',
     openingHoursSpecification: {
