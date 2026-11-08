@@ -1,8 +1,0 @@
-   ▲ Next.js 15.3.6
-   - Local:        http://localhost:3161
-   - Network:      http://192.168.31.222:3161
-
- ✓ Starting...
- ✓ Ready in 551ms
- ⚠ "next" should not be imported directly, imported in D:\Desktop\triveni_website\.next\server\app\(routes)\airport-service\page.js
-See more info here: https://nextjs.org/docs/messages/import-next
