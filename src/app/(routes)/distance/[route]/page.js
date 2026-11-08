@@ -7,6 +7,7 @@ import { getSeasonalCorridorCallout } from '@/utilis/seasonalCorridors';
 import { canonicalLink } from '@/lib/seo/canonical-link';
 import { servedHref } from '@/lib/seo/route-exists';
 import AEOHead from '@/components/seo/AEOHead';
+import PageAnswer from '@/components/seo/PageAnswer';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getHowToSchema, getComparisonSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
@@ -281,6 +282,38 @@ export default async function DistanceGuidePage({ params }) {
         <script key={`geo-${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }} />
       ))}
       <AEOHead pageType="route" data={{ url: `/distance/${slug}`, title: `${route.origin} to ${route.destination} Distance`, origin: route.origin, destination: route.destination, city: route.origin }} />
+      {/*
+        Week 57. `route.directAnswer` has existed on all 206 of these routes for
+        some time and was referenced only inside the FAQ/article JSON-LD above —
+        so the page asserted an answer to a machine and showed a reader nothing.
+        A sitewide read found all 206 distance pages with no answer visible in
+        the body, the worst of any family and on precisely the family where the
+        search engine already prints its own answer panel.
+
+        It renders server-side and above the guide, which is why PageAnswer
+        exists rather than the client-side DirectAnswer: this block sits at the
+        top of the page and must not wait for a bundle to become visible.
+
+        The sentence is the one already in the data, unchanged, so nothing new
+        is asserted here — it names the route, the road, the drive time and the
+        sedan fare, and it stays true when lifted off the page, which is what an
+        assistant composing an answer needs.
+      */}
+      <div className="mx-auto max-w-5xl px-4 pt-6">
+        <PageAnswer
+          question={`How far is ${route.destination} from ${route.origin}?`}
+          answer={route.directAnswer}
+          facts={[
+            { label: 'Distance', value: `${route.distance.km} km` },
+            { label: 'Drive time', value: route.duration },
+            { label: 'Highway', value: String(route.highway || '').split(/\s+via\s+/i)[0] },
+            ...(route.cabFares && route.cabFares.sedan
+              ? [{ label: 'Sedan, one way', value: route.cabFares.sedan }]
+              : []),
+          ]}
+          source="Triveni Cabs published rate card and route records"
+        />
+      </div>
       <DistanceGuideClient
         route={routeForClient}
         relatedRoutes={relatedRoutes}
