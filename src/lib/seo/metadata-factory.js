@@ -345,26 +345,57 @@ export function generateCityHubMetadata({ city, minPrice = 11, services = [], sl
   const extras = (facts && Array.isArray(facts.extras) ? facts.extras : []).slice(0, 2).join(' and ');
 
   // A ladder rather than a truncation: the longest variant that fits the
-  // 45-character display budget is used whole, so no title ends mid-clause.
+  // display budget is used whole, so no title ends mid-clause.
+  //
+  // Week 57: the ladder was measured against a hardcoded 45 while the corridor
+  // builder above it measures against DISPLAY_BUDGET (58). The effect was that
+  // the richest variant — the one carrying the local package price alongside
+  // the per-km rate — is 51 characters for a city like Rishikesh and was
+  // therefore rejected on every one of the 46 city pages, which all rendered
+  // the third or fourth rung instead. The local package is the figure a
+  // "taxi service in <city>" searcher is actually pricing, and it was the one
+  // being dropped. The two builders now use the same budget.
   const title = facts && facts.localPrice
     ? pickTitle([
         `Taxi Service in ${city}: Cab ₹${groupDigits(minPrice)}/km, Local ${facts.localPrice}`,
         `Taxi Service in ${city}: Cab ₹${groupDigits(minPrice)}/km, AC 24/7`,
         `Taxi Service in ${city}: Cab ₹${groupDigits(minPrice)}/km`,
         `Taxi Service in ${city} — ₹${groupDigits(minPrice)}/km`,
-      ], 45)
+      ], DISPLAY_BUDGET)
     : truncateTitle(`Taxi Service in ${city} — Cab ₹${groupDigits(minPrice)}/km, AC, 24/7 | Book Now`);
   const ogTitle = truncateOGTitle(`${city} Taxi & Cab Service — From ₹${groupDigits(minPrice)}/km, AC Vehicles, Verified Drivers | Triveni Cabs™`);
   const serviceList = services.length > 0 ? services.slice(0, 3).join(', ') : 'Airport, Local, Outstation';
 
   const twoRoutes = routes.slice(0, 2).map((r) => (r.km ? `${r.to} (${r.km} km)` : r.to)).join(' and ');
-  const built = [
+
+  // Week 57: the closing clause was "Chauffeur included; tolls extra" on all 46
+  // city pages — one inclusion and one exclusion, with the exclusion last. On a
+  // result page where the competing listings end on "no hidden charges", that
+  // spends the most-read position in the snippet on the weakest true fact.
+  //
+  // The fare does not change and the disclosure does not go away: tolls remain
+  // payable by the customer and every one of these pages states so in its body.
+  // What changes is the order and the count — three inclusions before the
+  // exclusion, which is the pattern generateRouteMetadata already uses on the
+  // corridor pages and the one the rest of the site is being brought up to.
+  //
+  // A ladder rather than a truncation, for the same reason as the title above:
+  // the clause is chosen to fit what the rest of the sentence leaves, so a city
+  // with two long corridor names keeps its corridors and takes a shorter
+  // closer, instead of having the closer cut mid-phrase by smartTruncate.
+  const head = [
     `Taxi service in ${city}: AC sedan ₹${groupDigits(minPrice)}/km`,
     localLine ? `, ${localLine}` : '',
     twoRoutes ? `. Outstation to ${twoRoutes}` : '',
     !twoRoutes && extras ? `. ${extras.charAt(0).toUpperCase()}${extras.slice(1)}` : '',
-    '. Chauffeur included; tolls extra.',
   ].filter(Boolean).join('');
+  const closers = [
+    '. Fuel, driver and GST included, tolls extra.',
+    '. Fuel, driver and GST included.',
+    '. Fuel, driver, GST included.',
+    '. Driver and GST included.',
+  ];
+  const built = head + (closers.find((c) => head.length + c.length <= DESC_BUDGET) || closers[closers.length - 1]);
 
   const description = truncateDescription(
     namedRoutes || localLine
@@ -761,8 +792,13 @@ function tempoRouteDescription({ pair, price, seats, estimate }) {
   const est = estimate && estimate.km > 0 && estimate.seats
     ? ` ${estimate.km} km each way; ${estimate.seats} seater and larger quoted on request, billed both ways.`
     : '';
+  // Week 57: "Driver and fuel included, tolls extra" named two of the three
+  // things the fare covers and then the one it does not. GST is included on
+  // these bookings exactly as it is on the corridor pages, so naming it costs
+  // five characters and makes the clause match the sitewide pattern. Tolls
+  // remain payable by the customer and the clause still says so, last.
   return tightenDescription(
-    `${pair} tempo traveller ${seaterClause}.${est} Driver and fuel included, tolls extra. Call 7668570551.`
+    `${pair} tempo traveller ${seaterClause}.${est} Fuel, driver and GST included, tolls extra. Call 7668570551.`
   );
 }
 

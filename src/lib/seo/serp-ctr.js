@@ -596,10 +596,22 @@ export function buildDistanceMeta(route, slug) {
         `Sedan cab ${fare}.`,
       ]
     : [
-        `AC sedan cab ${fare} ${unitLower}, SUV ${suv}, Tempo ${tempo}; toll extra.`,
-        `AC sedan cab ${fare} ${unitLower}, SUV ${suv}; toll extra.`,
-        `Sedan cab ${fare}, SUV ${suv}, Tempo ${tempo}; toll extra.`,
-        `Sedan cab ${fare}, SUV ${suv}; toll extra.`,
+        // Week 57: these rungs closed on "toll extra" — the last thing read in
+        // the snippet, and on this family the only thing in it that is not a
+        // fact the searcher asked for. The pages that take this branch are the
+        // ones with no measured toll, so the exclusion was not even paired with
+        // a figure. GST is included in the fare on every one of them, which is
+        // true, is the same claim the corridor pages make, and is what the
+        // competing listings on these results lead with.
+        //
+        // Lengths are held at or near the old ones so the fare ladder's fit is
+        // unchanged: this family has lost its fare to a length change three
+        // times, and the last two rungs carry no suffix precisely so that it
+        // cannot happen again.
+        `AC sedan cab ${fare} ${unitLower}, SUV ${suv}, Tempo ${tempo}; GST incl.`,
+        `AC sedan cab ${fare} ${unitLower}, SUV ${suv}; GST included.`,
+        `Sedan cab ${fare}, SUV ${suv}, Tempo ${tempo}; GST incl.`,
+        `Sedan cab ${fare}, SUV ${suv}; GST included.`,
         `Sedan ${fare}, SUV ${suv}.`,
         `Sedan cab ${fare}.`,
       ];
@@ -1407,14 +1419,22 @@ export function buildTravelByCarMeta(route) {
     `${pair} by Car: ${price}`,
   ], DISPLAY_BUDGET);
 
+  // Week 57: the exclusion sat in a parenthetical immediately after the fare —
+  // the earliest and most-read position in the snippet — on all 265 pages of
+  // this family, which was the widest instance of that pattern on the site.
+  // The fare is unchanged and tolls remain payable by the customer; the page
+  // body still says so. The parenthetical now carries only the rate, and the
+  // inclusions are offered as the longest ladder rung so the clause renders
+  // wherever the rest of the sentence leaves room for it.
   const lead = fare
-    ? `${pair} by car: cab from ${fare} (sedan ₹11/km, toll extra) or self-drive. `
-    : `${pair} by car: cab at ₹11/km (sedan, toll extra) or self-drive. `;
+    ? `${pair} by car: cab from ${fare} (sedan ₹11/km) or self-drive. `
+    : `${pair} by car: cab at ₹11/km (sedan) or self-drive. `;
   const facts = km && time ? `, ${km} km in ${time}` : km ? `, ${km} km` : '';
 
   const description = pickDescription([
-    `${lead}Road condition by segment, food and fuel stops, seasonal warnings${facts}. Call 7668570551.`,
+    `${lead}Road by segment, fuel and food stops, seasonal warnings${facts}. Fuel, driver, GST included.`,
     `${lead}Road condition by segment, food and fuel stops, seasonal warnings${facts}.`,
+    `${lead}Road by segment, stops and warnings${facts}. Fuel, driver, GST included.`,
     `${lead}Road condition by segment, stops and seasonal warnings${facts}.`,
   ]);
 
