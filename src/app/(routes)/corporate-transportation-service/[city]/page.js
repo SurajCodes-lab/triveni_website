@@ -6,6 +6,14 @@ import {
   corporateFleet,
   corporateBenefits,
   corporateFAQs,
+  // Week 57: the four procurement blocks. These were imported and rendered by
+  // the national hub only, so the page a corporate buyer actually lands on --
+  // this one -- carried the fleet and the benefits and none of the substance a
+  // supplier is judged on.
+  corporatePricingModels,
+  corporateVsAggregator,
+  corporateOnboardingSteps,
+  corporateCompliance,
   getCorporateCityBySlug,
   getAllCorporateSlugs,
   getCorporateCityPlaceSchema
@@ -18,6 +26,7 @@ import { getAllUseCases } from '@/utilis/corporateUseCaseData';
 import AEOHead from '@/components/seo/AEOHead';
 import CorporateFleetTable from '@/components/seo/CorporateFleetTable';
 import CorporateCityLocal from '@/components/seo/CorporateCityLocal';
+import CorporateProcurement from '@/components/seo/CorporateProcurement';
 // Week 53: the nine city hubs were 97.7% identical to one another. These are
 // the per-city operational facts that make each page about its own city.
 import { getCorporateCityLocal } from '@/utilis/corporateCityLocal';
@@ -543,6 +552,16 @@ export default async function CorporateCityPage({ params }) {
         {/* Benefits Section */}
         {/* Week 49: the fleet-and-rate table, from the same fleet records the cards above render. */}
         <CorporateFleetTable city={cityData.name} />
+        {/* Week 57: billing models, the comparison a buyer is asked to justify,
+            onboarding and compliance -- rendered here, named for this city,
+            from the same records the national hub uses. */}
+        <CorporateProcurement
+          city={cityData.name}
+          pricingModels={corporatePricingModels}
+          vsAggregator={corporateVsAggregator}
+          onboardingSteps={corporateOnboardingSteps}
+          compliance={corporateCompliance}
+        />
         <section className="py-16 md:py-24 px-4 bg-gradient-to-br from-cyan-600 via-blue-600 to-indigo-700 relative overflow-hidden">
           {/* Decorative Elements */}
 
