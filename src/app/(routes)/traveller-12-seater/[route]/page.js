@@ -3,7 +3,6 @@ import { getVehicleHireRoute, getAllVehicleHireRoutes, getVehicleSpec } from '@/
 import VehicleHireClient from '@/components/vehicle-hire/VehicleHireClient';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
 import AEOHead from '@/components/seo/AEOHead';
-import PageAnswer from '@/components/seo/PageAnswer';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 const VEHICLE_TYPE = 'traveller-12-seater';
 const VEHICLE_SLUG = 'traveller-12-seater';
@@ -126,29 +125,6 @@ export default async function VehicleHirePage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <AEOHead pageType="route" data={{ url: `/${VEHICLE_SLUG}/${slug}`, title: `${vehicleSpec.name} Hire: ${routeData.origin} to ${routeData.destination}`, origin: routeData.origin, destination: routeData.destination, city: routeData.origin }} />
-      {/*
-        Week 57. `routeData.directAnswer` already existed on every one of these
-        routes and was only ever serialised into the JSON-LD above, so the page
-        answered a machine and showed the reader nothing. A sitewide read found
-        all 105 vehicle-hire route pages in that state.
-
-        Server-rendered and above the client bundle on purpose: this sits at the
-        top of the page, so it must not wait for JavaScript to become visible.
-        The sentence is the one already in the data, unchanged.
-      */}
-      <div className="mx-auto max-w-5xl px-4 pt-6">
-        <PageAnswer
-          question={`What does a ${vehicleSpec.name} cost from ${routeData.origin} to ${routeData.destination}?`}
-          answer={routeData.directAnswer}
-          facts={[
-            { label: 'Fare, one way', value: routeData.fareFormatted },
-            { label: 'Distance', value: `${routeData.distanceKm} km` },
-            { label: 'Drive time', value: routeData.duration },
-            { label: 'Seats', value: String(vehicleSpec.seating) },
-          ]}
-          source="Triveni Cabs published rate card"
-        />
-      </div>
       <VehicleHireClient
         vehicleSpec={vehicleSpec}
         routeData={routeData}
