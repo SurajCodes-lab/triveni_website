@@ -1,5 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
-import { getAllTravelOptionsSlugs } from '@/utilis/travelOptionsData';
+import { getAllTravelOptionsSlugs, getTravelOptionsRoute } from '@/utilis/travelOptionsData';
+import TravelModeTable from '@/components/seo/TravelModeTable';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
@@ -88,6 +89,10 @@ export default function Page() {
         items={items}
         waText={"Hi, I need help choosing — Travel Options"}
       />
+      {/* Week 57: measured at 44-48% trigram overlap with the other hubs
+          because it had no data of its own - the CategoryHubClient wrapper
+          showing through. Distinct data is the fix. */}
+      <TravelModeTable routes={getAllTravelOptionsSlugs().map(getTravelOptionsRoute).filter(Boolean)} />
     </>
   );
 }
