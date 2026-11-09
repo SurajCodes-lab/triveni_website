@@ -1,5 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
-import { getAllRoundTripSlugs } from '@/utilis/roundTripData';
+import { getAllRoundTripSlugs, getRoundTripRoute } from '@/utilis/roundTripData';
+import RoundTripFareTable from '@/components/seo/RoundTripFareTable';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
@@ -88,6 +89,11 @@ export default function Page() {
         items={items}
         waText={"Hi, I need help choosing — Round Trip Cabs"}
       />
+      {/* Week 57: this hub ran to 849 words around 217 links with no figure
+          on it. Fares below are read from the round-trip records, not
+          recalculated - a second implementation of the pricing rule is how a
+          table and a page start disagreeing. */}
+      <RoundTripFareTable routes={getAllRoundTripSlugs().map(getRoundTripRoute).filter(Boolean)} />
     </>
   );
 }
