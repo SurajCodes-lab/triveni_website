@@ -7,7 +7,6 @@ import DirectAnswer from "@/components/content/DirectAnswer";
 import { vehicleDetails } from "@/utilis/data";
 import { vehicleHirePages, getAllVehicleHireSlugs } from "@/utilis/vehicleHireData";
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
-import { localIdentityNode } from '@/lib/seo/local-identity';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
@@ -199,13 +198,6 @@ export default async function VehicleSlugPage({ params }) {
     const schemas = generateVehicleHireStructuredData(vehicleHire);
     return (
       <>
-        {/* Week 57: this family carried no local-business identity at all, so
-            the page read as an article about taxis rather than as a company with
-            a phone number behind it. Coordinates are emitted only where the
-            page's own city is known - see local-identity.js. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(
-          localIdentityNode({ city: null, serviceName: 'Vehicle hire' })
-        ) }} />
         {schemas.map((schema, i) => (
           <script
             key={i}
