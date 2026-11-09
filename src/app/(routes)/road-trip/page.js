@@ -1,5 +1,6 @@
 import CategoryHubClient from '@/components/hubs/CategoryHubClient';
-import { getAllRoadTripSlugs } from '@/utilis/roadTripData';
+import { getAllRoadTripSlugs, getRoadTrip } from '@/utilis/roadTripData';
+import RoadTripCircuitTable from '@/components/seo/RoadTripCircuitTable';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
@@ -88,6 +89,10 @@ export default function Page() {
         items={items}
         waText={"Hi, I need help choosing — Road Trip Circuits"}
       />
+      {/* Week 57: this hub was 644 words around 147 links and the thinnest
+          page in the root family. Distances, days and costs are read from the
+          road trip records, not recalculated. */}
+      <RoadTripCircuitTable trips={getAllRoadTripSlugs().map(getRoadTrip).filter(Boolean)} />
     </>
   );
 }
