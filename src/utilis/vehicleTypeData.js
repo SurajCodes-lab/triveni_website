@@ -556,8 +556,49 @@ export function getVehicleSeaterData(typeSlug, seatsKey) {
 
   const title =
     `${seater.name} on Rent ₹${groupDigits(seater.perKm)}/km — AC + Driver | Triveni Cabs™`;
-  const description =
-    `Hire a ${lower} (${seater.capacity}) from ₹${groupDigits(seater.perKm)}/km. ${type.tagline} AC, experienced driver, transparent pricing. Call 7668570551.`;
+  // Week 57. This ended "AC, experienced driver, transparent pricing. Call
+  // 7668570551." — and because that sat last, tightenDescription dropped the
+  // whole clause on most of these pages. What rendered was the tagline and
+  // nothing about what the fare covers, on a listing that quotes a per-km rate.
+  //
+  // The sitewide read found 2,556 pages in that state: a price in the listing
+  // and no statement of what it includes, while the operators observed above
+  // this site on the commercial searches all end on "all-inclusive, no hidden
+  // charges". "Transparent pricing" is a claim; "fuel, driver and GST included,
+  // tolls extra" is a fact, and it is the same length.
+  //
+  // A ladder rather than one string, for the same reason as the city pages: the
+  // tagline varies in length, so the longest rung that fits is used whole
+  // instead of being cut mid-clause.
+  // Order is the whole point. Appending the inclusion AFTER the tagline does
+  // nothing: the Urbania tagline alone takes the line past 155 characters, so
+  // the clause never fits and tightenDescription drops the tail. What rendered
+  // was a price and a description of the seats, with no statement of what the
+  // fare covers.
+  //
+  // So the inclusion goes immediately after the price, where it survives, and
+  // the tagline becomes the optional tail. Each rung is tried with the tagline
+  // and then without, longest first, so a page with a short tagline keeps both
+  // and a page with a long one keeps the fact rather than the adjectives.
+  const priceLead = `Hire a ${lower} (${seater.capacity}) from ₹${groupDigits(seater.perKm)}/km.`;
+  // The tagline's first sentence only — several run to two.
+  const tagline = String(type.tagline || '').split(/(?<=\.)\s+/)[0] || '';
+  const inclusions = [
+    ' Fuel, driver and GST included, tolls extra.',
+    ' Fuel, driver, GST included.',
+    ' Driver and fuel included.',
+  ];
+  // Every rung WITH the tagline is tried before any rung without it. Dropping
+  // to a shorter inclusion is cheap — "Fuel, driver, GST included" says the
+  // same thing as the long form; dropping the tagline costs the one clause that
+  // distinguishes a 10-seater Urbania listing from a 12-seater one, which is
+  // the duplication this programme has spent weeks removing.
+  const candidates = [
+    ...(tagline ? inclusions.map((inc) => `${priceLead}${inc} ${tagline}`) : []),
+    ...inclusions.map((inc) => `${priceLead}${inc}`),
+    tagline ? `${priceLead} ${tagline}` : priceLead,
+  ];
+  const description = candidates.find((c) => c.length <= 155) ?? priceLead;
 
   return {
     ...seater,

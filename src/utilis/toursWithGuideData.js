@@ -993,7 +993,26 @@ function langDeepRecord(slug, basis, langKey) {
     bundledFare: basis.vehicleFare + lang.dailyFee,
     guideLanguage: lang.name,
     languageNative: lang.nativeName,
-    headline: `${basis.headline.replace(/with Guide.*$/, '').replace(/—.*$/, '').trim()} with ${lang.name}-Speaking Guide`,
+    // Week 57. This read `.replace(/with Guide.*$/, '')`, which never matched:
+    // the base headline is "Taj Mahal Tour with LICENSED Guide — Sedan", so the
+    // guide clause survived and the result was "... with Licensed Guide with
+    // English-Speaking Guide" — "guide" twice and "with" twice. tightenTitle
+    // then trimmed that to the display budget and dropped the tail, publishing
+    // "English Guide — Taj Mahal Tour with Licensed" on all seven language
+    // pages: a title ending mid-phrase on an orphan word.
+    //
+    // These are the most valuable pages in the family to get right. A search
+    // for a French- or Spanish-speaking guide at the Taj is specific, has real
+    // intent and almost no competition, while the vehicle permutations around
+    // them all compete for the same "taj mahal tour with guide" query.
+    //
+    // Order matters: strip the em-dash variant suffix first, then the guide
+    // clause, so "Taj Mahal Tour with Licensed Guide — Sedan" reduces to
+    // "Taj Mahal Tour" before the language clause is appended.
+    headline: `${basis.headline
+      .replace(/\s*—.*$/, '')
+      .replace(/\s+with\s+(?:a\s+)?(?:licensed\s+|private\s+)*guide\b.*$/i, '')
+      .trim()} with ${lang.name}-Speaking Guide`,
     intro: `${basis.intro.split('.')[0]}. This page is for travellers who want a ${lang.name}-speaking (${lang.nativeName}) Ministry-licensed guide for the tour. Day rate ₹${lang.dailyFee.toLocaleString('en-IN')}. Bundled fare ₹${(basis.vehicleFare + lang.dailyFee).toLocaleString('en-IN')}.`,
   };
   return adjusted;
