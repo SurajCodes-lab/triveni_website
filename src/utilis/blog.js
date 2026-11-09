@@ -16,6 +16,11 @@ import newBlogsWeek49 from './newBlogsWeek49';
 import newBlogsWeek52 from './newBlogsWeek52';
 import newBlogsWeek57 from './newBlogsWeek57';
 import newBlogsWeek57b from './newBlogsWeek57b';
+import newBlogsWeek57c from './newBlogsWeek57c';
+import newBlogsWeek57d from './newBlogsWeek57d';
+import newBlogsWeek57e from './newBlogsWeek57e';
+import newBlogsWeek57f from './newBlogsWeek57f';
+import newBlogsWeek57g from './newBlogsWeek57g';
 // 30-Blog Pillar+Cluster+Decision Program (May 2026)
 import { blogPosts30 } from './blogPosts30';
 // Blog utilities no longer needed - all blogs now in correct format
@@ -4909,6 +4914,11 @@ export const blogPosts = [
   ...newBlogsWeek52,
   ...newBlogsWeek57,
   ...newBlogsWeek57b,
+  ...newBlogsWeek57c,
+  ...newBlogsWeek57d,
+  ...newBlogsWeek57e,
+  ...newBlogsWeek57f,
+  ...newBlogsWeek57g,
   ...travelBlogPosts,
   ...attractionBlogPosts,
   ...sightseeingBlogPosts,
