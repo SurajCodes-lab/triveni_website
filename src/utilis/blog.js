@@ -26,6 +26,7 @@ import newBlogsWeek57i from './newBlogsWeek57i';
 import newBlogsWeek57j from './newBlogsWeek57j';
 import newBlogsWeek57k from './newBlogsWeek57k';
 import newBlogsWeek57l from './newBlogsWeek57l';
+import newBlogsWeek57m from './newBlogsWeek57m';
 // 30-Blog Pillar+Cluster+Decision Program (May 2026)
 import { blogPosts30 } from './blogPosts30';
 // Blog utilities no longer needed - all blogs now in correct format
@@ -4929,6 +4930,7 @@ export const blogPosts = [
   ...newBlogsWeek57j,
   ...newBlogsWeek57k,
   ...newBlogsWeek57l,
+  ...newBlogsWeek57m,
   ...travelBlogPosts,
   ...attractionBlogPosts,
   ...sightseeingBlogPosts,
