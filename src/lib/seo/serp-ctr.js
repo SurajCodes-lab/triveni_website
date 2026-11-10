@@ -504,6 +504,24 @@ export function enrichRouteWithToll(route, slug) {
  * Tier A (measured toll available): sedan fare + car toll.
  * Tier B (no measured toll): sedan fare + SUV fare.
  */
+/**
+ * Which arm of the Week 57 distance-title test a route belongs to.
+ *
+ * Deterministic on the slug, so a page never changes arm between builds — a
+ * test whose membership moves measures nothing. Roughly a quarter are fare-led.
+ *
+ * Exported so the analysis can split the export's rows the same way the site
+ * split the titles, rather than by eye.
+ */
+export function distanceTitleTestGroup(slug) {
+  let h = 0;
+  const s = String(slug || '');
+  for (let i = 0; i < s.length; i += 1) {
+    h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h) % 4 === 0;
+}
+
 export function buildDistanceMeta(route, slug) {
   const { origin, destination, duration, highway } = route;
   const km = route.distance ? route.distance.km : null;
@@ -529,8 +547,47 @@ export function buildDistanceMeta(route, slug) {
   // which used to lead, follows. A searcher who asked how far it is and is shown
   // a price instead does not click, which is what the export showed: positions 6
   // to 10 across this family at a fraction of a percent.
+  // ── Week 57: a controlled test, because this is the fourth attempt ──────
+  //
+  // Weeks 43, 48 and 52 each rewrote this family's listing and it has stayed at
+  // roughly 0.15% across 2.99M impressions. Week 49's reasoning below is sound
+  // on its face — someone asking "how far" wants the kilometres — but a fourth
+  // blind rewrite on the same reasoning is not a plan.
+  //
+  // What this week added is an observation nobody had made: the result page for
+  // "delhi to agra distance by road km" was read directly, and THIS SITE DOES
+  // NOT APPEAR IN THE TOP TEN. Yatra, MakeMyTrip, zingbus and Wikipedia hold it
+  // and Google panels the number above all of them. Meanwhile the toll-shaped
+  // query "delhi to agra toll charges yamuna expressway" returns this site at
+  // positions 3, 4 AND 7.
+  //
+  // So the premise may be wrong: if the family does not rank for the bare
+  // distance query, those impressions are coming from somewhere else, and
+  // leading with the kilometre figure is optimising for a query we do not win.
+  //
+  // That is a hypothesis, not a finding, and the thing that would settle it —
+  // the query-level export for /distance/ — is not available. So instead of
+  // changing 206 pages on a guess, a deterministic quarter of them lead with
+  // the FARE and the rest are left exactly as they are. Same build, same week,
+  // same crawl cycle: the only difference is the title order, which makes the
+  // comparison clean in a way none of the three previous attempts were.
+  //
+  // Read the result by splitting this family's rows on the slug hash below.
+  // If the fare-led quarter does not beat the control, the honest conclusion is
+  // that this family's ceiling is structural and effort should stop here.
+  const fareLed = distanceTitleTestGroup(slug);
+
   const title = tightenTitle(
-    pickTitle([
+    pickTitle(fareLed ? [
+      // Fare-led arm. The fare is the one item Google's panel never shows.
+      `${pair} Cab ${fare} One Way — ${km} km, ${hrs}`,
+      `${pair} Cab ${fare} — ${km} km, ${hrs}`,
+      `${pair} Cab ${fare} One Way, ${km} km`,
+      `${pair} Cab ${fare} — ${km} km`,
+      `${pair} Cab ${fare}`,
+      `${pair}: ${km} km, ${hrs}`,
+      `${pair}: ${km} km`,
+    ] : [
       // The fare is the one item in this title that Google's distance panel does
       // not already show, so it is the reason anybody clicks through. These
       // variants therefore give up the literal word "Distance" before they give
