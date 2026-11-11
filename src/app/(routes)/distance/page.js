@@ -81,6 +81,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Spiti_Valley/Spiti_Valley_hero_section.jpg"
+      heroAlt="Road distances and drive times across North India"
         title={"Road Distance Guides — Km, Drive Time & Cab Fares"}
         subtitle={"Every major North India route, with real driving distance & one-way cab fares"}
         intro={"Find the exact road distance, driving time, highway, toll and AC cab fare for hundreds of North India routes. Each guide is built from real route data so you can plan the trip and book a cab in one place."}

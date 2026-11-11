@@ -81,6 +81,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Manali/Manali_hero_section.jpg"
+      heroAlt="Comparing bus and cab travel on North India routes"
         title={"Bus vs Cab — Honest Route-by-Route Comparison"}
         subtitle={"Which is really cheaper, faster and comfier?"}
         intro={"A clear bus-vs-cab comparison for each route — real cost, total time, comfort and convenience — so you can decide with confidence and book the option that suits you."}

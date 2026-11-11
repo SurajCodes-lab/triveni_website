@@ -81,6 +81,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Rishikesh/Rishikesh_hero_section.jpg"
+      heroAlt="How to reach destinations across North India"
         title={"How to Reach — Complete Route & Transport Guides"}
         subtitle={"Every way to get there, with the easiest option"}
         intro={"Detailed \"how to reach\" guides for North India destinations — by car, train, bus and air — with distances, times and the most comfortable door-to-door cab option."}

@@ -82,6 +82,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Agra/Agra_Hero_section.jpg"
+      heroAlt="Toll costs on major North India corridors"
         title={"Toll Cost & Toll Plaza Lists for North India Routes"}
         subtitle={"Exact toll-plaza-wise charges for car travel across North India"}
         intro={"See the complete toll-plaza-wise breakdown and total toll cost for car journeys across North India, plus a toll-inclusive cab fare so there are no surprises on the highway."}

@@ -82,6 +82,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Ladakh/Ladakh_hero_section.jpg"
+      heroAlt="Road trip routes across North India"
         title={"Road Trip Circuits by Car — Multi-Day Itineraries"}
         subtitle={"Epic North India drives, fully planned"}
         intro={"Discover multi-day road-trip circuits across the Himalayas, Rajasthan and beyond — day-by-day itineraries, distances and the right vehicle — with a driver who knows the roads."}

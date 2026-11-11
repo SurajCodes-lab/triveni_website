@@ -81,6 +81,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Udaipur/Udaipur_hero_section.jpg"
+      heroAlt="Hotel and cab packages across North India"
         title={"Hotel + Cab Packages — Stay & Travel Bundled"}
         subtitle={"Curated trips with stay and chauffeur-driven cab"}
         intro={"Browse value bundles that pair comfortable stays with a chauffeur-driven cab for sightseeing and transfers — one simple booking for a stress-free North India trip."}

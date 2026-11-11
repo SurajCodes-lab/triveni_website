@@ -82,6 +82,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Ranthambore/Ranthambore_hero_section.jpg"
+      heroAlt="Travel options to North India destinations"
         title={"Travel Options Compared — Cab vs Train vs Bus"}
         subtitle={"Pick the smartest way to travel each route"}
         intro={"Compare cab, train, bus and flight options for North India routes — cost, time and comfort side by side — so you can choose the best way to travel, then book a cab if it wins."}

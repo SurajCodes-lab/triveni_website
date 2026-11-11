@@ -81,6 +81,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Varanasi/varanasi_hero_section.jpg"
+      heroAlt="Train and taxi combinations to North India destinations"
         title={"Train + Taxi — Station Transfers & Last-Mile Cabs"}
         subtitle={"Seamless onward travel from the railway station"}
         intro={"Combine train travel with a reliable taxi for the last mile — station pickups with flight/PNR tracking, fixed fares and onward outstation cabs from major railway stations."}

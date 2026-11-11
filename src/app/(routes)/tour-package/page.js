@@ -90,6 +90,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Jaisalmer/Jaisalmer_hero_section.jpg"
+      heroAlt="Tour packages across North India"
         title="Tour Packages by Car"
         subtitle="Curated multi-day North India trips with a chauffeur-driven cab"
         intro="Explore hand-picked tour packages — Golden Triangle, Rajasthan, Himachal, Kashmir, Char Dham and more — each with day-by-day itineraries and a private car with an experienced driver. Pick a package below or tell us your dates for a custom quote."

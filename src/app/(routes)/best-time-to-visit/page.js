@@ -81,6 +81,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Kashmir_Valley/Kashmir_Valley_hero_section.jpg"
+      heroAlt="Seasonal travel across North India — when to visit"
         title={"Best Time to Visit — North India Destination Guides"}
         subtitle={"Season-by-season advice for every destination"}
         intro={"Find the best time to visit popular North India destinations — weather by season, peak vs off-season, festivals and what to pack — then book a cab for a comfortable trip."}

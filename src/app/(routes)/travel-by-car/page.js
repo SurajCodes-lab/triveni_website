@@ -86,6 +86,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Khajjiar/Khajjiar_hero_section.jpg"
+      heroAlt="Travelling by car across North India"
         title={"Travel by Car — Route Guides for North India"}
         subtitle={"Scenic drives, stops and cab options for every corridor"}
         intro={"Plan a comfortable car journey on any North India corridor — route, drive time, scenic stops and the right vehicle — and book a chauffeur-driven cab so you just enjoy the ride."}

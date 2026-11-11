@@ -181,6 +181,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Lucknow/Lucknow_hero_section.jpg"
+      heroAlt="City cab service across North India"
         title={"City Cab & Taxi Services Across North India"}
         subtitle={"Local trips, outstation, airport transfers — city by city"}
         intro={"Book reliable AC cabs in any of our service cities for local sightseeing, outstation tours, airport transfers and corporate travel — verified drivers, transparent fares, 24/7 support."}

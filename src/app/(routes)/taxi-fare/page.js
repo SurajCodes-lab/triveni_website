@@ -192,6 +192,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Jaipur/jaipur_hero_section.jpg"
+      heroAlt="Taxi fares on North India routes"
         title={"Taxi Fare Guides — Transparent City & Route Pricing"}
         subtitle={"Know the fare before you book"}
         intro={"Check transparent taxi fares for cities and routes across North India — sedan, SUV and tempo rates, per-km pricing and estimated totals, with no hidden charges."}

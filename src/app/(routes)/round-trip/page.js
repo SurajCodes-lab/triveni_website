@@ -82,6 +82,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CategoryHubClient
+      heroImage="/images/sightseeing/Mussoorie/Mussoorie_Hero_section.jpg"
+      heroAlt="Round trip cab routes from Delhi and across North India"
         title={"Round Trip Cab Routes — Same Cab Both Ways"}
         subtitle={"Return journeys at the best round-trip fares"}
         intro={"Book a round-trip cab that keeps the same car and driver for your return, with transparent two-way fares and free waiting at your destination. Browse popular round-trip routes below."}

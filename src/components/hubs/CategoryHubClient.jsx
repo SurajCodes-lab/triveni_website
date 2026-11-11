@@ -18,6 +18,14 @@ export default function CategoryHubClient({
   breadcrumbLabel,
   items = [],
   waText,
+  // Week 57: all fourteen hubs on this template rendered ZERO photographs —
+  // the only <img> on any of them was the site logo. A photographic hero is
+  // optional so a hub without a sensible image degrades to the old flat
+  // slate panel rather than rendering a broken one. Plain <img>, server
+  // rendered, fetchPriority high: this is the LCP element and must not wait
+  // on hydration.
+  heroImage,
+  heroAlt,
   // Week 56: the detail sections were rendering as a sibling after </main>,
   // so the page's own fare table and questions sat outside its primary
   // content. They belong inside, ahead of the closing call to action.
@@ -29,8 +37,21 @@ export default function CategoryHubClient({
   return (
     <main className="bg-[#f8f7f4] min-h-screen">
       {/* Hero */}
-      <section className="bg-slate-900 text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <section className="relative bg-slate-900 text-white overflow-hidden">
+        {heroImage && (
+          <>
+            <img
+              src={heroImage}
+              alt={heroAlt || title}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-slate-900/85 to-slate-900/65" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-950/60" />
+          </>
+        )}
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="text-xs text-white/60 mb-5">
             <Link href="/" className="hover:text-white/90">Home</Link>
