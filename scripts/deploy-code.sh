@@ -54,6 +54,27 @@ if [ -f .next/BUILD_ID ] && [ "$TB_CHUNKS" -ne "$LOCAL_CHUNKS" ]; then
   echo "ERROR: tarball app-chunk count ($TB_CHUNKS) != local .next ($LOCAL_CHUNKS) — packed during a build/dev run? ABORT." >&2; exit 1
 fi
 
+# --- STALE-TARBALL GUARD -------------------------------------------------
+# This script SHIPS the newest existing /tmp/triveni-code-*.tar.gz; it does
+# not pack one. So a build that is never packed gets silently deployed as the
+# PREVIOUS build, "DEPLOY COMPLETE" and all. The chunk-count check above does
+# not catch it, because two consecutive builds usually have the same count.
+# Twice on 10 Nov 2026 a batch of new blog pages 404'd in production after a
+# clean deploy for exactly this reason. Compare the BUILD_IDs.
+if [ -f .next/BUILD_ID ]; then
+  TB_BUILD_ID=$(tar xzOf "$TARBALL_LOCAL" .next/BUILD_ID 2>/dev/null | tr -d '
+')
+  LOCAL_BUILD_ID=$(tr -d '
+' < .next/BUILD_ID)
+  echo "  BUILD_ID: tarball=$TB_BUILD_ID local=$LOCAL_BUILD_ID"
+  if [ "$TB_BUILD_ID" != "$LOCAL_BUILD_ID" ]; then
+    echo "ERROR: tarball BUILD_ID ($TB_BUILD_ID) != local .next ($LOCAL_BUILD_ID)." >&2
+    echo "       This tarball is from an EARLIER build. Pack the current one first:" >&2
+    echo "         tar czf /tmp/triveni-code-\$(date +%Y%m%d_%H%M%S).tar.gz .next src next.config.mjs package.json jsconfig.json" >&2
+    echo "       ABORT." >&2; exit 1
+  fi
+fi
+
 CHUNK_DIR="/tmp/triveni-code-chunks-${TIMESTAMP}"
 mkdir -p "$CHUNK_DIR"
 echo "=== [1/8] Split into 10 chunks ==="
