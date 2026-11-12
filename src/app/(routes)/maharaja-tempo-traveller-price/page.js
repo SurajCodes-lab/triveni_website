@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/tempo/20_seater.jpg"
+      heroAlt="Maharaja tempo traveller price"
       slug="maharaja-tempo-traveller-price"
       vehicleName="Maharaja Tempo Traveller"
       h1="Maharaja Tempo Traveller Price — Luxury Seater Fare Breakdown"

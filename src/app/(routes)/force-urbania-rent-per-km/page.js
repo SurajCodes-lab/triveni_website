@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/tempo/16_seater.jpg"
+      heroAlt="Force Urbania on rent per km"
       slug="force-urbania-rent-per-km"
       vehicleName="Force Urbania"
       h1="Force Urbania Rent per KM — Modern Group Van, All-Inclusive"

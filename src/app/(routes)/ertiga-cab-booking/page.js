@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/car/ertiga.jpg"
+      heroAlt="Maruti Ertiga cab booking with driver"
       slug="ertiga-cab-booking"
       vehicleName="Maruti Ertiga"
       h1="Ertiga Cab Booking — Spacious 6+1 SUV at ₹15/km"

@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/bus/25_SEATER_BUS.jpg"
+      heroAlt="Mini bus rental in Delhi with driver"
       slug="mini-bus-rental-delhi"
       vehicleName="Mini Bus"
       h1="Mini Bus Rental in Delhi — AC Mini Coaches, Chauffeur-Driven"

@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <NearMePage
+      heroImage="/images/tempo/12_seater.jpg"
+      heroAlt="Tempo traveller hire near me"
       slug="tempo-traveller-hire-near-me"
       h1="Tempo Traveller Hire Near You — 9 to 26 Seater AC Group Cabs"
       intro="Travelling with a group? Triveni Cabs™ rents tempo travellers and Force Urbania minibuses from 9 to 26 seats — perfect for family tours, office outings, pilgrimage trips and wedding baraat. Pushback seats, powerful AC, ample luggage space and a verified driver, all at an upfront per-km fare with no hidden charges."

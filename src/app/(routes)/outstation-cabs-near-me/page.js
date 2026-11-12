@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <NearMePage
+      heroImage="/images/sightseeing/Mussoorie/Mussoorie_Hero_section.jpg"
+      heroAlt="Outstation cabs near me"
       slug="outstation-cabs-near-me"
       h1="Outstation Cabs Near You — One-Way Drops & Round-Trip Tours"
       intro="Need to travel to another city? Triveni Cabs™ runs intercity outstation cabs from your doorstep to any destination across North India — one-way drops where you only pay for the onward journey, round-trip tours with a driver at your disposal, and multi-city holiday packages. One upfront fare covers fuel, driver, toll and AC for the whole route."

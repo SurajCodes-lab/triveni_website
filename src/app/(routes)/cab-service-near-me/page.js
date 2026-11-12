@@ -32,6 +32,8 @@ export const metadata = {
 export default function Page() {
   return (
     <NearMePage
+      heroImage="/images/sightseeing/Lucknow/Lucknow_hero_section.jpg"
+      heroAlt="Cab service near me across North India"
       slug="cab-service-near-me"
       h1="Cab Service Near You — Verified AC Cabs, Doorstep Pickup"
       intro="Whatever city you're in, Triveni Cabs™ brings a clean, air-conditioned cab and a background-verified driver straight to your doorstep. Tell us your pickup point and drop — you get a confirmed, all-inclusive fare in two minutes. No surge pricing, no meter surprises, no waiting on a street corner."

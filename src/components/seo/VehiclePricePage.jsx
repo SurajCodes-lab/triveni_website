@@ -34,8 +34,12 @@ export default function VehiclePricePage({
   faqs = [],
   relatedLinks = [],
   ogImage = '/images/HERO_SECTION_MAIN_PAGE.jpg',
+  heroImage,
+  heroAlt,
 }) {
   const url = `${BASE_URL}/${slug}`;
+  // Fall back to the OG image so a page that sets nothing still renders one.
+  const hero = heroImage || ogImage;
   const primaryFare = fareRows[0];
 
   const serviceSchema = {
@@ -87,9 +91,24 @@ export default function VehiclePricePage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      {/* HERO */}
+      {/* HERO
+          Week 57: these templates accepted an `ogImage` but only ever passed it
+          to metadata, so every page on them rendered no photograph at all — the
+          sitewide audit found 164 such pages. `heroImage` falls back to the same
+          value so a page that sets nothing still gains an image. Plain <img>,
+          server rendered, fetchPriority high: it is the LCP element and must not
+          wait on hydration. */}
       <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/40" />
+        {hero && (
+          <img
+            src={hero}
+            alt={heroAlt || h1}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <div className={`absolute inset-0 ${hero ? 'bg-gradient-to-br from-slate-950/95 via-slate-900/85 to-slate-950/70' : 'bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/40'}`} />
         <div className="relative z-10 max-w-5xl mx-auto px-4 py-16 sm:py-24">
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 mb-6">
             <Gauge className="h-3.5 w-3.5" /> {category} · {seating} seater · chauffeur-driven

@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/wedding/luxury_car.jpg"
+      heroAlt="Luxury car rental in Delhi with driver"
       slug="luxury-car-rental-delhi-with-driver"
       vehicleName="Luxury Car"
       h1="Luxury Car Rental in Delhi with Driver — Premium, Chauffeur-Driven"

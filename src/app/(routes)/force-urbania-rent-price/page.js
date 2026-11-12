@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/tempo/17_seater.jpg"
+      heroAlt="Force Urbania rental price"
       slug="force-urbania-rent-price"
       vehicleName="Force Urbania"
       h1="Force Urbania Rent Price — Complete Fare Breakdown"

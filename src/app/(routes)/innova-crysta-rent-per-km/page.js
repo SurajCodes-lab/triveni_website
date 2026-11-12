@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/car/innova_crysta.jpg"
+      heroAlt="Toyota Innova Crysta on rent per km"
       slug="innova-crysta-rent-per-km"
       vehicleName="Innova Crysta"
       h1="Innova Crysta Rent per KM — Upfront, All-Inclusive Fare"

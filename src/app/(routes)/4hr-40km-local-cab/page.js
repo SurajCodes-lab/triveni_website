@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/car/premium_suv.jpg"
+      heroAlt="4hr/40km local cab package"
       slug="4hr-40km-local-cab"
       vehicleName="4hr/40km Local Cab Package"
       h1="4hr/40km Local Cab Package — Half-Day Rental with Driver"

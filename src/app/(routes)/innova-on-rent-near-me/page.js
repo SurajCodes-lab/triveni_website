@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <NearMePage
+      heroImage="/images/car/innova_crysta.jpg"
+      heroAlt="Innova on rent near me"
       slug="innova-on-rent-near-me"
       h1="Innova on Rent Near You — Crysta & Hycross with Verified Driver"
       intro="Need a spacious, comfortable SUV for a family trip, airport transfer or outstation tour? Triveni Cabs™ rents Toyota Innova, Innova Crysta and the new Hycross — 6+1 seating, premium AC, ample boot space and a professional driver. One upfront per-km fare covers fuel, driver and AC for your entire journey."

@@ -28,6 +28,8 @@ export const metadata = {
 export default function Page() {
   return (
     <VehiclePricePage
+      heroImage="/images/car/swift_dzire.jpg"
+      heroAlt="Sedan cab with driver on rent"
       slug="sedan-cab-on-rent"
       vehicleName="Sedan Cab"
       h1="Sedan Cab on Rent — Upfront Per-KM Fare, Chauffeur-Driven"
