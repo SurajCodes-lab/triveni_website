@@ -108,7 +108,14 @@ export default function ChandigarhFoodTourPage() {
       <div className="min-h-screen bg-gradient-to-b from-orange-50 to-white">
         {/* HERO */}
         <section className="relative min-h-[75vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-900 via-rose-900 to-amber-900"></div>
+          <img
+            src="/images/sightseeing/Chandigarh/Chandigarh_hero_section.jpg"
+            alt="Chandigarh Food Tour — Triveni Cabs"
+            fetchPriority="high"
+            decoding="async"
+            className="hero-photo absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-orange-900/92 via-rose-900/78 to-amber-900/92"></div>
           <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url("/images/sightseeing/Chandigarh/Chandigarh_hero_section.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
           <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
             <nav className="inline-flex items-center gap-2 text-white/80 text-sm mb-6">

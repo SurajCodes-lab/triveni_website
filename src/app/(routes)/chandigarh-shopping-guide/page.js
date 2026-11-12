@@ -105,7 +105,14 @@ export default function ChandigarhShoppingGuidePage() {
 
       <div className="min-h-screen bg-gradient-to-b from-emerald-50 to-white">
         <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-900 via-teal-900 to-blue-900"></div>
+          <img
+            src="/images/sightseeing/Chandigarh/Chandigarh_hero_section.jpg"
+            alt="Chandigarh Shopping Guide — Triveni Cabs"
+            fetchPriority="high"
+            decoding="async"
+            className="hero-photo absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/92 via-teal-900/78 to-blue-900/92"></div>
           <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
             <nav className="inline-flex items-center gap-2 text-white/80 text-sm mb-6">
               <Link href="/" className="hover:text-white">Home</Link>
