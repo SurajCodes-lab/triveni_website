@@ -1,5 +1,6 @@
 import { getTripCostBySlug } from '@/utilis/tripCostData';
 import TripCostClient from '@/components/tripcost/TripCostClient';
+import { getTripCostMedia } from '@/utilis/tripCostMedia';
 import { getArticleSchema, getHowToSchema, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import { buildTripCostService } from '@/utilis/tripSchemaHelper';
 import { buildTripCostMeta, tightenDescription } from '@/lib/seo/serp-ctr';
@@ -81,7 +82,7 @@ export default function KasolTripCostPage() {
       {placeSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeSchema) }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <TripCostClient data={data} />
+      <TripCostClient data={data} media={getTripCostMedia('kasol')} />
     </>
   );
 }
