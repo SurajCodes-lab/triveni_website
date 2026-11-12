@@ -3,6 +3,7 @@ import FareCalculator from '@/components/calculator/FareCalculator';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import { OUTSTATION_MIN_KM, PER_KM } from '@/utilis/pricing';
 
 export const revalidate = 3600;
 
@@ -11,14 +12,14 @@ const BASE = 'https://www.trivenicabs.in';
 export const metadata = {
   title: tightenTitle('Taxi Fare Calculator India 2026 — Cab, Tempo & Bus Rates in 10 Seconds'),
   description:
-    tightenDescription('Free taxi fare calculator: sedan ₹11/km, SUV ₹15–18/km, tempo traveller ₹20–28/km, bus from ₹30/km. Enter your route, get the all-inclusive fare instantly — fuel, driver and GST included.'),
+    tightenDescription('Free taxi fare calculator: sedan ₹11/km, SUV ₹15–18/km, tempo traveller ₹23–31/km, bus from ₹30/km. Enter your route, get the all-inclusive fare instantly — fuel, driver and GST included.'),
   keywords:
     'taxi fare calculator, cab fare calculator india, outstation cab fare calculator, tempo traveller fare calculator, delhi taxi fare per km, cab rate calculator 2026',
   alternates: { canonical: `${BASE}/fare-calculator` },
   openGraph: {
     title: 'Taxi Fare Calculator — Instant All-Inclusive Cab Rates',
     description:
-      'Work out any one-way or round-trip fare in seconds. Sedan ₹11/km · SUV ₹15–18 · Tempo ₹20–28 · Bus ₹30+. No hidden charges.',
+      'Work out any one-way or round-trip fare in seconds. Sedan ₹11/km · SUV ₹15–18 · Tempo ₹23–31 · Bus ₹30+. No hidden charges.',
     url: `${BASE}/fare-calculator`,
     type: 'website',
     siteName: 'Triveni Cabs™',
@@ -39,15 +40,56 @@ const RATE_ROWS = [
 ];
 
 export default function FareCalculatorPage() {
+  // Week 57: this page targets "taxi cost per km india" and carried no FAQPage
+  // schema at all. Rates are read from the pricing engine so the answers cannot
+  // drift from the calculator above them.
+  const faqs = [
+    {
+      question: 'How much does a taxi cost per km in India?',
+      answer: `A chauffeur-driven sedan is ₹${PER_KM.sedan}/km, an Ertiga ₹${PER_KM.ertiga}/km, an Innova Crysta ₹${PER_KM.innova}/km and a Tempo Traveller from ₹${PER_KM.tempo}/km, rising to ₹31/km for the 20 and 26-seaters. Those rates already include fuel, the driver and GST. Tolls, state entry permits and parking are charged at actual on top.`,
+    },
+    {
+      question: 'Why is my short trip costing more per km than a long one?',
+      answer: `Because outstation travel is billed on a minimum of ${OUTSTATION_MIN_KM} km per day. The car is committed to you for the day and has to return to base whether you use the distance or not, so any trip shorter than ${OUTSTATION_MIN_KM} km is charged at ${OUTSTATION_MIN_KM} km. A 230 km run and a 290 km run therefore cost the same. Past ${OUTSTATION_MIN_KM} km you pay only for the kilometres you actually travel.`,
+    },
+    {
+      question: 'Does the calculator include tolls?',
+      answer: 'No. The figure it returns covers fuel, the driver and GST. Tolls and state taxes vary by route and change without notice, so they are charged at actual and you are given an estimate for your corridor before you travel. Quoting a fare with tolls baked in would mean padding it to cover the worst case, which costs you more on most trips.',
+    },
+    {
+      question: 'Is a one-way trip half the price of a round trip?',
+      answer: 'For a sedan or SUV, a one-way trip is cheaper than a round trip but not half, because the driver still has to bring the car back. For a Tempo Traveller or a bus, a one-way booking is billed as a round trip — those vehicles have no return load and the operator carries the empty leg either way.',
+    },
+    {
+      question: 'Are the rates different at night or in peak season?',
+      answer: 'The per-km rate does not change. There is no surge pricing. A night allowance applies when the driver has to stay overnight away from base, and it is a fixed amount per night quoted with the fare rather than added at the end. What changes in peak season is availability, not price — the larger vehicles and hill-route drivers are booked first.',
+    },
+    {
+      question: 'How accurate is the estimate?',
+      answer: 'It uses real road distance rather than straight-line, so for a standard point-to-point trip it is close to the final figure. It will differ if you add stops, change the route on the day, or exceed the daily distance — all of which are charged at the same per-km rate rather than a penalty rate. For a firm quote including the toll estimate, call 7668570551.',
+    },
+  ];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.speakable-faq-first'] },
+  };
+
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: 'How to calculate your taxi fare',
     description:
-      'Estimate any outstation cab fare in India with per-km rates: distance × rate, with a 250–300 km/day minimum for outstation trips.',
+      'Estimate any outstation cab fare in India with per-km rates: distance × rate, with a 300 km/day minimum for outstation trips.',
     totalTime: 'PT1M',
     step: [
-      { '@type': 'HowToStep', position: 1, name: 'Pick the vehicle', text: 'Sedan ₹11/km, SUV ₹15–18/km, Tempo Traveller ₹20–28/km by seater, Bus from ₹30/km.' },
+      { '@type': 'HowToStep', position: 1, name: 'Pick the vehicle', text: 'Sedan ₹11/km, SUV ₹15–18/km, Tempo Traveller ₹23–31/km by seater, Bus from ₹30/km.' },
       { '@type': 'HowToStep', position: 2, name: 'Enter the route', text: 'Type origin and destination — the calculator uses the real road distance.' },
       { '@type': 'HowToStep', position: 3, name: 'Read the all-inclusive fare', text: 'Fuel, driver allowance and GST included. Tolls and state tax at actuals. Tempo and bus one-way trips bill as round trips.' },
     ],
@@ -66,6 +108,7 @@ export default function FareCalculatorPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
 
       <div className="min-h-screen bg-slate-950 text-white">
@@ -88,11 +131,11 @@ export default function FareCalculatorPage() {
               <QuickAnswer
                 tone="dark"
                 question="How much does a taxi cost per km in India?"
-                answer="With Triveni Cabs™ a sedan costs ₹11/km, an SUV ₹15–18/km, a tempo traveller ₹20–28/km depending on seater, and a 22–56 seater bus from ₹30/km — all-inclusive of fuel, driver and GST. Outstation trips bill a 250–300 km/day minimum, and tempo/bus one-way trips are charged as round trips."
+                answer="With Triveni Cabs™ a sedan costs ₹11/km, an SUV ₹15–18/km, a tempo traveller ₹23–31/km depending on seater, and a 22–56 seater bus from ₹30/km — all-inclusive of fuel, driver and GST. Outstation trips bill a 300 km/day minimum, and tempo/bus one-way trips are charged as round trips."
                 facts={[
                   { label: 'Sedan', value: '₹11/km' },
                   { label: 'SUV', value: '₹15–18/km' },
-                  { label: 'Tempo', value: '₹20–28/km' },
+                  { label: 'Tempo', value: '₹23–31/km' },
                   { label: 'Bus', value: 'from ₹30/km' },
                 ]}
               />
@@ -161,7 +204,7 @@ export default function FareCalculatorPage() {
               </table>
             </div>
             <p className="mt-3 text-xs text-white/40">
-              Outstation minimum billing 250–300 km/day · round trips include ₹300/night
+              Outstation minimum billing 300 km/day · round trips include ₹300/night
               driver allowance · tolls and state tax at actuals.
             </p>
 
@@ -178,6 +221,25 @@ export default function FareCalculatorPage() {
               <Link href="/long-weekend-calendar-2026" className="rounded-xl border border-[#FACF2D]/40 bg-[#FACF2D]/10 px-5 py-3 text-sm font-bold text-[#FACF2D] transition-all hover:bg-[#FACF2D]/20">
                 Long Weekend Calendar 2026
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section bg-white">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 sm:py-16">
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 mb-6">
+              Questions about cab fares
+            </h2>
+            <div className="space-y-3">
+              {faqs.map((f, i) => (
+                <details key={f.question} className="group rounded-2xl border border-slate-200 bg-[#f8f7f4] overflow-hidden" open={i === 0}>
+                  <summary className="cursor-pointer list-none px-5 py-4 font-bold text-slate-900 flex items-start justify-between gap-4 hover:bg-slate-50">
+                    <span className={i === 0 ? 'speakable-faq-first' : ''}>{f.question}</span>
+                    <span className="text-amber-600 shrink-0 text-xl leading-none transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <div className="px-5 pb-5 text-sm leading-relaxed text-slate-600">{f.answer}</div>
+                </details>
+              ))}
             </div>
           </div>
         </section>
