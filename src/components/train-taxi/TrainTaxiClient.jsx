@@ -23,7 +23,16 @@ const WA = <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><pat
 export default function TrainTaxiClient({ route, relatedRoutes }) {
   const cheapest = Math.min(...route.taxiPackages.map(p => p.sedan));
   const heroImage = getCityImage(route.city);
-  const whatsappMsg = `Hi, I am arriving by ${route.train.name} (${route.train.number}) at ${route.city}. Need taxi pickup. Train arrival: ${route.train.arrival}`;
+  // Week 57: two records carried schedule data that could not stand. The
+  // Delhi-Agra "Vande Bharat" was using 22436, which is the Delhi-Varanasi
+  // service's number, and the Rajdhani record had the literal string
+  // "Various" as a train number. Both were nulled rather than replaced with a
+  // guess — publishing a wrong departure time makes somebody miss a train.
+  // These fall back to an honest instruction instead of rendering blank.
+  const trainField = (v, fallback = 'Check IRCTC') => (v == null || v === '' ? fallback : v);
+  const scheduleUnverified = Boolean(route.train?.scheduleUnverified);
+
+  const whatsappMsg = `Hi, I am arriving by ${route.train.name} (${trainField(route.train.number, '—')}) at ${route.city}. Need taxi pickup. Train arrival: ${trainField(route.train.arrival)}`;
   const whatsappUrl = `https://wa.me/917668570551?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
@@ -79,11 +88,11 @@ export default function TrainTaxiClient({ route, relatedRoutes }) {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Train</p>
-                    <p className="text-sm font-bold text-white truncate">{route.train.number}</p>
+                    <p className="text-sm font-bold text-white truncate">{trainField(route.train.number, '—')}</p>
                   </div>
                   <div>
                     <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Duration</p>
-                    <p className="text-sm font-bold text-white">{route.train.duration}</p>
+                    <p className="text-sm font-bold text-white">{trainField(route.train.duration, '—')}</p>
                   </div>
                   <div>
                     <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Cab From</p>
@@ -115,8 +124,8 @@ export default function TrainTaxiClient({ route, relatedRoutes }) {
           <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold mb-5 text-center">Your Connected Journey</p>
           <div className="flex items-center justify-center gap-0 w-full">
             {[
-              { label: 'Board Train', sub: route.train.departure, color: 'bg-cyan-500', icon: TrainFront },
-              { label: route.city + ' Station', sub: route.train.arrival, color: 'bg-sky-500', icon: MapPin },
+              { label: 'Board Train', sub: trainField(route.train.departure), color: 'bg-cyan-500', icon: TrainFront },
+              { label: route.city + ' Station', sub: trainField(route.train.arrival), color: 'bg-sky-500', icon: MapPin },
               { label: 'Cab Pickup', sub: '15 min early', color: 'bg-[#FACF2D]', icon: Car },
               { label: 'Destination', sub: 'Door to door', color: 'bg-emerald-500', icon: MapPin },
             ].map((step, i) => (
@@ -168,12 +177,21 @@ export default function TrainTaxiClient({ route, relatedRoutes }) {
             <div className="bg-white rounded-2xl border border-slate-100 p-6 sm:p-7 shadow-sm" data-snippet-type="direct-answer">
               <div className="key-info grid grid-cols-2 md:grid-cols-3 gap-5 mb-5">
                 <div><div className="text-xs text-cyan-600 uppercase tracking-wider font-bold mb-1">Train</div><div className="text-lg font-black text-slate-900">{route.train.name}</div></div>
-                <div><div className="text-xs text-cyan-600 uppercase tracking-wider font-bold mb-1">Number</div><div className="text-lg font-black text-slate-900">{route.train.number}</div></div>
-                <div><div className="text-xs text-cyan-600 uppercase tracking-wider font-bold mb-1">Duration</div><div className="text-lg font-black text-slate-900">{route.train.duration}</div></div>
-                <div><div className="text-xs text-sky-600 uppercase tracking-wider font-bold mb-1">Departure</div><div className="text-base font-bold text-slate-700">{route.train.departure}</div></div>
-                <div><div className="text-xs text-sky-600 uppercase tracking-wider font-bold mb-1">Arrival</div><div className="text-base font-bold text-slate-700">{route.train.arrival}</div></div>
+                <div><div className="text-xs text-cyan-600 uppercase tracking-wider font-bold mb-1">Number</div><div className="text-lg font-black text-slate-900">{trainField(route.train.number, '—')}</div></div>
+                <div><div className="text-xs text-cyan-600 uppercase tracking-wider font-bold mb-1">Duration</div><div className="text-lg font-black text-slate-900">{trainField(route.train.duration, '—')}</div></div>
+                <div><div className="text-xs text-sky-600 uppercase tracking-wider font-bold mb-1">Departure</div><div className="text-base font-bold text-slate-700">{trainField(route.train.departure)}</div></div>
+                <div><div className="text-xs text-sky-600 uppercase tracking-wider font-bold mb-1">Arrival</div><div className="text-base font-bold text-slate-700">{trainField(route.train.arrival)}</div></div>
                 <div><div className="text-xs text-sky-600 uppercase tracking-wider font-bold mb-1">Classes</div><div className="text-sm text-slate-600">{route.train.classes.join(', ')}</div></div>
               </div>
+              {scheduleUnverified && (
+                <div className="mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-slate-700">
+                  <strong className="text-slate-900">Confirm the timings before you book.</strong>{' '}
+                  Indian Railways revises its timetable annually and we have not been able to verify
+                  the current schedule for this service, so we have left it off rather than print a
+                  departure time that might be wrong. Check irctc.co.in for the live timing. The taxi
+                  packages below are ours and are current.
+                </div>
+              )}
               <div className="bg-cyan-50 border border-cyan-200 rounded-xl p-4 flex items-start gap-3">
                 <Sparkles className="w-4 h-4 text-cyan-600 mt-0.5 flex-shrink-0" />
                 <div><span className="text-cyan-700 font-bold text-sm">Pro Tip: </span><span className="text-slate-600 text-sm">{route.bookingTip}</span></div>
@@ -241,7 +259,7 @@ export default function TrainTaxiClient({ route, relatedRoutes }) {
           </ScrollReveal>
           <div className="space-y-3">
             {[
-              { step: '1', title: 'Book Train on IRCTC', desc: `Book ${route.train.name} (${route.train.number}) on irctc.co.in. Share PNR with us.` },
+              { step: '1', title: 'Book Train on IRCTC', desc: `Book ${route.train.name} (${trainField(route.train.number, '—')}) on irctc.co.in. Share PNR with us.` },
               { step: '2', title: 'Call/WhatsApp Us', desc: 'Call 7668570551 or WhatsApp. Share PNR, arrival time, and sightseeing preference.' },
               { step: '3', title: 'Driver Tracks Your Train', desc: 'Our driver monitors train status and arrives 15 minutes before your train.' },
               { step: '4', title: 'Seamless Pickup', desc: `Driver waits at ${route.city} station exit with your name board. No waiting, no haggling.` },
@@ -280,7 +298,7 @@ export default function TrainTaxiClient({ route, relatedRoutes }) {
                 <ScrollReveal key={i} stagger={i * 50}>
                   <Link href={`/train-taxi/${rr.slug}`} className="group bg-white rounded-xl border border-slate-200 p-5 hover:border-cyan-300 hover:shadow-md transition-all block">
                     <h3 className="font-black text-slate-900 group-hover:text-cyan-600 transition-colors mb-0.5">{rr.train.name}</h3>
-                    <p className="text-sm text-slate-400 mb-2">{rr.city} &middot; {rr.train.duration}</p>
+                    <p className="text-sm text-slate-400 mb-2">{rr.city} &middot; {rr.train?.duration || '—'}</p>
                     <span className="text-cyan-600 text-sm font-semibold flex items-center gap-1">View Combo <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" /></span>
                   </Link>
                 </ScrollReveal>
