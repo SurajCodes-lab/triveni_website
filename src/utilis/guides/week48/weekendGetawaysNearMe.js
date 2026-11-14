@@ -38,7 +38,7 @@ export const guide = {
 
   intro: [
     'This is a “near me” page for the whole National Capital Region, not a list written for one origin. The drive times below are from the edge of the region nearest each destination, and every band tells you which expressway carries you there so you can judge how much of the journey is spent leaving the city.',
-    'Every fare on the page comes from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹23/km, billed on a 300 km per day minimum with tolls and parking extra at actual. There is no weekend or festival surcharge. The 4 hour / 40 km local package at ₹2,200 only applies to runs under about 100 km, and nothing on this page is that close: every destination here is an outstation trip.',
+    'Every fare on the page comes from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹25/km, billed on a 300 km per day minimum with tolls and parking extra at actual. There is no weekend or festival surcharge. The 4 hour / 40 km local package at ₹2,200 only applies to runs under about 100 km, and nothing on this page is that close: every destination here is an outstation trip.',
   ],
 
   bands: [
@@ -146,7 +146,7 @@ export const guide = {
       heading: 'What does a weekend cab from Delhi NCR actually cost?',
       paras: [
         'Outstation cabs are billed by the day on a 300 km minimum, and for a weekend that matters more than the per-kilometre rate. A Saturday–Sunday trip to Agra is 460 km of driving but bills 600 km, so the sedan fare is ₹6,600 whether you go to Neemrana or Jaipur. Only the Shimla, Amritsar and Dharamshala rows in the table climb above that, because their round trip genuinely exceeds 600 km.',
-        'An Ertiga or similar SUV at ₹15/km bills ₹9,000 for the same two days; an Innova Crysta at ₹18/km is ₹10,800; a 12-seater Tempo Traveller at ₹23/km is ₹13,800, which for a group of ten is less than the sedan works out per head for four. Driver allowance and fuel are inside those figures. Tolls, parking and hill-state entry fees are paid at actual, and the driver carries FASTag so you do not queue.',
+        'An Ertiga or similar SUV at ₹15/km bills ₹9,000 for the same two days; an Innova Crysta at ₹18/km is ₹10,800; a 12-seater Tempo Traveller at ₹25/km is ₹13,800, which for a group of ten is less than the sedan works out per head for four. Driver allowance and fuel are inside those figures. Tolls, parking and hill-state entry fees are paid at actual, and the driver carries FASTag so you do not queue.',
         'If you are only going for the day and staying within about a hundred kilometres, ask for the 4 hour / 40 km local package instead: ₹2,200 for a sedan, with kilometres beyond forty charged at the normal rate. A same-day Mathura–Vrindavan run from Noida is not a local job, though: at 180 km each way it is an outstation day and bills the 300 km minimum, ₹3,300 for a sedan, or more if the actual kilometres exceed 300. The 4 hour / 40 km and 8 hour / 80 km packages are for runs inside the NCR or under about 100 km.',
       ],
       link: { label: 'Local packages: 4 hr / 40 km and full day', href: '/4hr-40km-local-cab' },
@@ -166,7 +166,7 @@ export const guide = {
       heading: 'Should I book a one-way drop or a round trip for a weekend?',
       paras: [
         'For a weekend you almost always want the round trip: the same car and driver stay with you, take you to the sights, and bring you back on Sunday. A one-way drop is cheaper only when you are not coming back with the car, for example if you are driving out to Jaipur and flying home, or being collected by family. The one-way pages quote the single-drop fare for each corridor; the round-trip pages quote the two-day figure in the table above.',
-        'For groups the same rule applies: a Tempo Traveller round trip bills the greater of twice the one-way fare or 300 km per day at ₹23/km, so a two-day weekend is ₹13,800 for the whole group, and it makes sense to book it as a round trip and use the vehicle both days.',
+        'For groups the same rule applies: a Tempo Traveller round trip bills the greater of twice the one-way fare or 300 km per day at ₹24/km, so a two-day weekend is ₹13,800 for the whole group, and it makes sense to book it as a round trip and use the vehicle both days.',
       ],
       link: { label: 'Round-trip cab pages by destination', href: '/round-trip-cab' },
     },
@@ -181,7 +181,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹11/km', fare: '₹6,600' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹15/km', fare: '₹9,000' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹18/km', fare: '₹10,800' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹23/km', fare: '₹13,800' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹25/km', fare: '₹13,800' },
     ],
     footnote: '600 km billed over two days. Shimla, Amritsar and Dharamshala bill their actual round-trip distance; see the table above. A third day adds 300 km at the vehicle’s rate.',
     waText: 'Hi, I want a two-day weekend cab from Delhi NCR. Destination, dates and number of people to follow.',
@@ -214,7 +214,7 @@ export const guide = {
     { question: 'Can I do a hill station from Delhi in one night?', answer: 'You can, but it is thirteen to fourteen hours of driving for one evening. Mussoorie and Nainital are six to seven hours each way. Give the hills two nights and use a long weekend; for one night choose Agra, Neemrana, Haridwar or Rishikesh.' },
     { question: 'What is the best weekend getaway from Delhi in winter?', answer: 'Rajasthan and the Braj towns are at their best from October to March: Jaipur, Neemrana, Alwar, Bharatpur for the migratory birds, and Agra for a foggy Taj sunrise. For snow, Shimla and Kufri usually have it from late December.' },
     { question: 'What is the best weekend getaway from Delhi in summer?', answer: 'The hills: Mussoorie, Nainital, Kasauli, Shimla and Lansdowne from March to June, and Dharamshala for a long weekend. Rishikesh works until the monsoon closes the rafting season in early July.' },
-    { question: 'Do you charge extra on long weekends or festivals?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹23/km, on a 300 km per day minimum. Long weekends simply need to be booked earlier because the fleet fills.' },
+    { question: 'Do you charge extra on long weekends or festivals?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km, on a 300 km per day minimum. Long weekends simply need to be booked earlier because the fleet fills.' },
   ],
 
   related: [

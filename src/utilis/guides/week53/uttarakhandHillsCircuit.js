@@ -48,7 +48,7 @@ export const guide = {
   intro: [
     'The mistake most Uttarakhand itineraries make is treating the state as a single hill region. It is two, separated by the width of the Ganga plain, and the crossing between them is the longest day of any trip that does both. Pretending otherwise produces the classic eight-day plan with eleven hours of driving on day five.',
     'The circuit below goes west first — Haridwar and Rishikesh on the way up, Mussoorie for two nights — then crosses to Kumaon on a single committed driving day, and finishes with Nainital, the lakes and Corbett before an easy run home on NH-9. Garhwal first matters because the Kumaon half ends closer to Delhi.',
-    'Distances and hours are from the site’s corridor data and from the drivers who run these roads. Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km — on a 300 km per day minimum, with tolls, parking, Uttarakhand entry and the driver night allowance at actual.',
+    'Distances and hours are from the site’s corridor data and from the drivers who run these roads. Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km — on a 300 km per day minimum, with tolls, parking, Uttarakhand entry and the driver night allowance at actual.',
   ],
 
   timelineTitle: 'The circuit, day by day and kilometre by kilometre',

@@ -228,7 +228,7 @@ export const comparisonData = {
 
   '12-seater-vs-17-seater-tempo': {
     title: '12 Seater vs 17 Seater Tempo Traveller - Which to Book?',
-    metaDescription: 'Compare 12-seater vs 17-seater Tempo Traveller for your group trip. Pricing from ₹23/km, seat comfort, luggage space, and best use cases.',
+    metaDescription: 'Compare 12-seater vs 17-seater Tempo Traveller for your group trip. Pricing from ₹28/km, seat comfort, luggage space, and best use cases.',
     slug: '12-seater-vs-17-seater-tempo',
     category: 'Group Size Decision',
     vehicle1: {

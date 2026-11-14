@@ -96,7 +96,7 @@ export const metadata = {
     // the homepage, and the pages that genuinely want it in the title still
     // carry it in their own string.
   },
-  description: tightenDescription('Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km. 4.9★ from 354 Google reviews. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!'),
+  description: tightenDescription('Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km. 4.9★ from 354 Google reviews. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!'),
   keywords: 'taxi service India, car rental India, outstation cab booking, airport transfer Delhi, tempo traveller hire, wedding car rental, Delhi taxi 24/7, Agra tour packages, Jaipur cab booking, Triveni Cabs, one way taxi, round trip cab, cab service near me',
   authors: [{ name: 'Triveni Cabs™ - Car Rental & Tours' }],
   creator: 'Triveni Cabs™ Travel Services',
@@ -121,7 +121,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Triveni Cabs™ — Taxi ₹11/km | 4.9★ Rated | 24/7 Booking India',
-    description: 'Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km. 4.9★ from 354 Google reviews. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!',
+    description: 'Triveni Cabs™ — India\'s trusted taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km. 4.9★ from 354 Google reviews. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551!',
     url: 'https://www.trivenicabs.in',
     siteName: 'Triveni Cabs™ - Car Rental & Tour Services',
     images: [
@@ -138,7 +138,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Triveni Cabs™ — Taxi ₹11/km | 4.9★ Rated | 24/7 Booking',
-    description: 'Triveni Cabs™ — India\'s trusted taxi. Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km. 10,000+ happy riders. Call 7668570551!',
+    description: 'Triveni Cabs™ — India\'s trusted taxi. Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km. 10,000+ happy riders. Call 7668570551!',
     images: ['/images/HERO_SECTION_MAIN_PAGE.jpg'],
     creator: '@trivenicabs',
     site: '@trivenicabs',
@@ -197,7 +197,7 @@ const structuredData = {
       "height": 315
     },
     "image": "https://www.trivenicabs.in/images/logo/logo-tm.webp",
-    "description": "India's trusted car rental & taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo from ₹23/km. 50+ cities, 24/7 booking.",
+    "description": "India's trusted car rental & taxi service. Sedan ₹11/km, SUV ₹15/km, Tempo from ₹24/km. 50+ cities, 24/7 booking.",
     "telephone": "+91-7668570551",
     "email": "cabstriveni@gmail.com",
     "address": {
@@ -281,7 +281,7 @@ const structuredData = {
       "https://www.trivenicabs.in/images/car/swift_dzire.jpg",
       "https://www.trivenicabs.in/images/car/premium_suv.jpg"
     ],
-    "description": "Best car rental, taxi service and tour packages in India. Sedan ₹11/km, SUV ₹15/km, Tempo Traveller from ₹23/km. Professional drivers, AC vehicles, 24/7 support.",
+    "description": "Best car rental, taxi service and tour packages in India. Sedan ₹11/km, SUV ₹15/km, Tempo Traveller from ₹24/km. Professional drivers, AC vehicles, 24/7 support.",
     "url": "https://www.trivenicabs.in",
     "telephone": "+91-7668570551",
     "email": "cabstriveni@gmail.com",

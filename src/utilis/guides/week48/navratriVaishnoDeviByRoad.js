@@ -157,7 +157,7 @@ export const guide = {
     { image: `${IMG}/Vaishno_Devi/Vaishno_Devi_Temple.jpg`, title: 'The Bhawan', text: 'Darshan through the cave passage.', tag: 'Bhawan' },
     { image: `${IMG}/Vaishno_Devi/Bhairavnath_Temple.jpg`, title: 'Bhairon temple', text: 'The end of the yatra.', tag: 'Bhairon' },
     { image: `${IMG}/Amritsar/Golden_Temple.jpg`, title: 'Golden Temple, Amritsar', text: 'The Dussehra add-on, 230 km from Katra.', tag: 'On the way home' },
-    { image: '/images/tempo/12_seater.jpg', title: 'The group vehicle', text: '12-seater Tempo Traveller, ₹23/km.', tag: 'Fleet' },
+    { image: '/images/tempo/12_seater.jpg', title: 'The group vehicle', text: '12-seater Tempo Traveller, ₹25/km.', tag: 'Fleet' },
   ],
 
   tips: [

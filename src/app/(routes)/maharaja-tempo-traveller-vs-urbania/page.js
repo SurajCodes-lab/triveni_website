@@ -41,7 +41,7 @@ export default function Page() {
         { label: 'Seat type', left: 'Captain seats (1x1 / 2x1)', right: 'Reclining seats (2x2)' },
         { label: 'Legroom', left: 'More (luxury config)', right: 'Good but tighter than Maharaja' },
         { label: 'AC strength', left: 'Powerful', right: 'Powerful + newer vents' },
-        { label: 'Starting price (outstation)', left: '₹26/km (9-seater)', right: '₹27/km (12-seater)' },
+        { label: 'Starting price (outstation)', left: '₹28/km (9-seater)', right: '₹27/km (12-seater)' },
         { label: 'Best for long Himalayan routes', left: 'Good', right: 'Better (suspension)' },
         { label: 'Best for maximum seat comfort', left: '✓', right: '—' },
         { label: 'Availability (newer fleet)', left: '—', right: '✓' },
@@ -49,7 +49,7 @@ export default function Page() {
       verdict="Choose the Maharaja tempo traveller when seat comfort and a classic spacious feel matter most — long family tours where everyone wants a captain seat. Choose the Force Urbania when you want a quieter, smoother ride, especially on long or rough Himalayan routes like Char Dham, and a newer vehicle. Both are chauffeur-driven, AC, and priced upfront by Triveni Cabs™ — and both cost about the same per km. Not sure? Call us with your route and group size and we'll recommend."
       faqs={[
         { question: 'Is the Force Urbania more comfortable than a tempo traveller?', answer: 'The Urbania has a smoother, quieter ride thanks to its modern monocoque body — better on rough roads. The Maharaja tempo, however, has more luxurious captain seats. Comfort depends on whether you value ride smoothness (Urbania) or seat luxury (Maharaja).' },
-        { question: 'Which is cheaper — Maharaja tempo or Force Urbania?', answer: 'They are close. The Urbania starts at ₹27/km (12-seater) and the Maharaja at ₹27/km (9-seater). For the same seat count the Urbania is usually a little cheaper. See full fares at [Maharaja tempo traveller price](/maharaja-tempo-traveller-price) and [Force Urbania rent price](/force-urbania-rent-price).' },
+        { question: 'Which is cheaper — Maharaja tempo or Force Urbania?', answer: 'They are close. The Urbania starts at ₹38/km (12-seater) and the Maharaja at ₹30/km (9-seater). For the same seat count the Urbania is usually a little cheaper. See full fares at [Maharaja tempo traveller price](/maharaja-tempo-traveller-price) and [Force Urbania rent price](/force-urbania-rent-price).' },
         { question: 'Which is better for Char Dham / mountain routes?', answer: 'The Force Urbania is generally preferred for Himalayan routes — its suspension handles rough mountain roads better and the cabin is quieter over long stretches. See [Char Dham yatra by tempo traveller](/char-dham-yatra-by-tempo-traveller).' },
         { question: 'Do both come with a driver and AC?', answer: 'Yes. Every Triveni Cabs™ tempo traveller and Urbania is chauffeur-driven with AC, and fuel + driver are included in the per-km fare. We are not a self-drive provider.' },
         { question: 'What sizes are available in each?', answer: 'Maharaja: 9, 12 and 17-seater. Urbania: 12 and 17-seater (plus a luxury captain-seat config). For groups over 17, ask about our larger mini buses.' },

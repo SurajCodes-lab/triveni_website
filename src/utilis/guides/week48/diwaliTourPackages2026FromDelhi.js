@@ -38,7 +38,7 @@ export const guide = {
 
   intro: [
     'A Diwali package by car is a round trip with the driver staying on, and the reason to build it around the car rather than a train is the dates: Diwali weekend is one of the heaviest on the railways, and the roads out of Delhi are empty on Diwali morning itself. The packages below are the seven we run most, each with the days it needs, the distance and the rate-card fare. None has a festival surcharge.',
-    'Fares: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum, tolls and parking at actual. Hotels are yours to book, and for Ayodhya and Varanasi they need booking now.',
+    'Fares: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum, tolls and parking at actual. Hotels are yours to book, and for Ayodhya and Varanasi they need booking now.',
   ],
 
   lanternsTitle: 'Seven Diwali trips, by the kind of Diwali you want',
@@ -75,7 +75,7 @@ export const guide = {
       { trip: 'Shimla, the escape', dates: '7–9 Nov', days: '3', distance: '350 km', sedan: '₹9,900', innova: '₹16,200' },
       { trip: 'Rishikesh, the quiet one', dates: '7–9 Nov', days: '3', distance: '250 km', sedan: '₹9,900', innova: '₹16,200' },
     ],
-    footnote: 'Ertiga ₹15/km and 12-seater Tempo Traveller ₹23/km on the same rules. Ayodhya and Varanasi bill their actual distance because it exceeds the day minimum. Fares include fuel and driver; no Diwali surcharge.',
+    footnote: 'Ertiga ₹15/km and 12-seater Tempo Traveller ₹25/km on the same rules. Ayodhya and Varanasi bill their actual distance because it exceeds the day minimum. Fares include fuel and driver; no Diwali surcharge.',
   },
 
   sections: [
@@ -120,7 +120,7 @@ export const guide = {
       eyebrow: 'Groups',
       heading: 'Can a large family do a Diwali trip in one vehicle?',
       paras: [
-        'Yes, and it is the cheapest way to do it. A 12-seater Tempo Traveller at ₹23/km bills ₹20,700 for a three-day trip within 300 km, which for ten people is under ₹2,100 a head for three days of transport; a 17-seater is available for larger families. Tempo Travellers are charged the same for one-way and round trip, so book the whole trip and keep the vehicle for the days you are there.',
+        'Yes, and it is the cheapest way to do it. A 12-seater Tempo Traveller at ₹25/km bills ₹20,700 for a three-day trip within 300 km, which for ten people is under ₹2,100 a head for three days of transport; a 17-seater is available for larger families. Tempo Travellers are charged the same for one-way and round trip, so book the whole trip and keep the vehicle for the days you are there.',
       ],
       link: { label: 'Tempo Traveller from Delhi', href: '/tempo-traveller/delhi' },
     },
@@ -135,7 +135,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹11/km', fare: '₹9,900' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹15/km', fare: '₹13,500' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹18/km', fare: '₹16,200' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹23/km', fare: '₹20,700' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹25/km', fare: '₹20,700' },
     ],
     footnote: '900 km billed over three days. Longer distances bill the actual round trip. A two-day Mathura–Vrindavan trip bills 600 km.',
     waText: 'Hi, I want a three-day Diwali trip by car from Delhi. Destination and headcount to follow.',
@@ -163,11 +163,11 @@ export const guide = {
     { question: 'When is Diwali 2026 and is there a long weekend?', answer: 'Diwali 2026 is on Sunday 8 November. With Saturday the 7th and Monday the 9th it makes a three-day long weekend without leave.' },
     { question: 'What are the best Diwali tour packages from Delhi by car?', answer: 'Ayodhya for Deepotsav and Diwali (3 days), Amritsar for the Golden Temple’s Diwali lighting (3 days), Jaipur for the market illuminations (3 days), Mathura–Vrindavan for Govardhan Puja (2 days), Varanasi (5 days, or Dev Deepawali on 24 November), and Shimla or Rishikesh for a quiet Diwali (3 days each).' },
     { question: 'How much does a Diwali trip from Delhi cost by car?', answer: 'A three-day trip within 300 km bills ₹9,900 for a sedan, ₹13,500 for an Ertiga, ₹16,200 for an Innova Crysta and ₹20,700 for a 12-seater Tempo Traveller, fuel and driver included. Ayodhya is ₹13,860 and Varanasi ₹18,040 for a sedan because they exceed the day minimum. Tolls and hotels are extra.' },
-    { question: 'Is there a Diwali surcharge on cabs?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹23/km on a 300 km per day minimum. Diwali weekend books out early, which is the only difference.' },
+    { question: 'Is there a Diwali surcharge on cabs?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km on a 300 km per day minimum. Diwali weekend books out early, which is the only difference.' },
     { question: 'Which is the best place near Delhi to spend Diwali?', answer: 'For the festival itself, Ayodhya or Amritsar; for colour, Jaipur; for a family Diwali in the temple towns, Mathura and Vrindavan with Govardhan Puja; for clean air, Shimla or Rishikesh.' },
     { question: 'When should I leave Delhi for the Diwali weekend?', answer: 'Before six on Saturday the 7th, or on Friday evening. Return on Monday the 9th, when the roads into Delhi are clear. For Ayodhya, leave at four on the 7th to be in position for Deepotsav by five in the evening.' },
     { question: 'Can I see Deepotsav in Ayodhya on a Diwali package?', answer: 'Yes. Deepotsav is on the evening of Saturday 7 November, the day before Diwali; the three-day Ayodhya package leaves Delhi at four that morning. The dedicated Deepotsav guide covers where to stand and when to leave.' },
-    { question: 'Can a group of ten travel together for Diwali?', answer: 'Yes, in a 12-seater Tempo Traveller at ₹23/km, ₹20,700 for a three-day trip within 300 km. A 17-seater is available for larger families. Tempo Travellers are charged the same for one-way and round trip.' },
+    { question: 'Can a group of ten travel together for Diwali?', answer: 'Yes, in a 12-seater Tempo Traveller at ₹25/km, ₹20,700 for a three-day trip within 300 km. A 17-seater is available for larger families. Tempo Travellers are charged the same for one-way and round trip.' },
   ],
 
   related: [

@@ -96,7 +96,7 @@ export function GuideHero({ guide, theme }) {
 
             <p className={`mt-3 text-[11px] ${theme.crumb}`}>
               Updated <time dateTime={guide.updatedOn || guide.publishedOn}>{fmtDate(guide.updatedOn || guide.publishedOn)}</time>
-              {' · '}Fares from the published rate card, Sedan ₹11/km to Tempo ₹23/km
+              {' · '}Fares from the published rate card, Sedan ₹11/km to Tempo ₹24/km
             </p>
           </div>
 

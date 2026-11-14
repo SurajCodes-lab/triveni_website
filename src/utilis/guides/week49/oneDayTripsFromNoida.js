@@ -45,7 +45,7 @@ export const guide = {
 
   intro: [
     'A one-day trip means out and back the same day with enough hours at the far end to make the drive worth it, and from Noida that draws a clear line. Everything down the Yamuna Expressway fits, because the expressway starts at Pari Chowk and Greater Noida is closer to it still. The Aravalli side, Neemrana and Alwar, fits with an early start, because it means crossing the city first. The Uttarakhand side is the long day, and it is on this page with a warning rather than a recommendation. Delhi’s own monuments are the fallback for the day when nobody wants a highway at all.',
-    'Every distance, drive time and best month on this page is the one our places-to-visit list for Noida publishes; the Agra figures are also on the Noida to Agra distance page. Fares come from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum, which every trip here bills. Tolls are paid at actual by the driver on FASTag; the Yamuna Expressway plazas are the ones listed on the Delhi to Mathura and Delhi to Agra toll pages.',
+    'Every distance, drive time and best month on this page is the one our places-to-visit list for Noida publishes; the Agra figures are also on the Noida to Agra distance page. Fares come from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum, which every trip here bills. Tolls are paid at actual by the driver on FASTag; the Yamuna Expressway plazas are the ones listed on the Delhi to Mathura and Delhi to Agra toll pages.',
   ],
 
   bands: [

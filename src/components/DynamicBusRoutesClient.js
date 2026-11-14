@@ -613,7 +613,7 @@ export default function DynamicBusRoutesClient({ data }) {
             <p className="mt-3 text-xs text-slate-400">
               Rates include fuel, driver and AC. Tolls, parking, state permits and interstate taxes are extra. A bus charter costs the same for a one-way drop as for a round trip. For a group of twelve or fewer, a, a{' '}
               <Link href={tempoHref} className="font-semibold text-amber-400 hover:text-amber-300">
-                12-seater Tempo Traveller at ₹23/km
+                12-seater Tempo Traveller at ₹25/km
               </Link>{' '}
               usually works out cheaper per seat.
             </p>
@@ -696,7 +696,7 @@ export default function DynamicBusRoutesClient({ data }) {
               A one-way drop is billed as a round trip, because the coach returns to base either way — there is no
               one-way discount on bus charter. The rate covers fuel and the driver; tolls, parking, state permits and
               the driver night allowance are billed extra at actual. This is a private charter for your own group,
-              not a scheduled seat-booking service. For a group of twelve or fewer, a <strong>12-seater Tempo Traveller at ₹23/km</strong>
+              not a scheduled seat-booking service. For a group of twelve or fewer, a <strong>12-seater Tempo Traveller at ₹25/km</strong>
               usually costs less per seat.
             </p>
             {uniqueIntro && (
@@ -1137,7 +1137,7 @@ export default function DynamicBusRoutesClient({ data }) {
             >
               <div className="mb-2 text-2xl">🚐</div>
               <h3 className="font-bold text-slate-900 transition-colors group-hover:text-amber-600">{origin} to {destination} Tempo</h3>
-              <p className="mt-1 text-sm text-slate-500">12-26 seater AC tempo from ₹23/km</p>
+              <p className="mt-1 text-sm text-slate-500">12-26 seater AC tempo from ₹36/km</p>
             </Link>
             <Link
               href={oneWayHref}

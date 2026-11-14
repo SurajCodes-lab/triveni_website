@@ -50,7 +50,7 @@ export const guide = {
 
   intro: [
     'Rajasthan rewards a car more than almost anywhere in India, because the distances between its cities are real but the roads between them are good, and the things worth stopping for — a step well, a fort on a ridge, a village of painted houses — are not on any train line. The circuit below is the one our drivers run most often, and it is built around two constraints that catch first-time planners out: Jaisalmer is a long way from everything, and Udaipur deserves two nights rather than one.',
-    'Distances are from the site’s own corridor data. Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km — on a 300 km per day minimum, with tolls, parking and state entry at actual. The ten-day figure is a flat one rather than the sum of the legs, because the local days bill the minimum.',
+    'Distances are from the site’s own corridor data. Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km — on a 300 km per day minimum, with tolls, parking and state entry at actual. The ten-day figure is a flat one rather than the sum of the legs, because the local days bill the minimum.',
     'One thing to settle before booking anything: October to March. This is desert and desert-edge country and from April to June daytime temperatures pass 45 degrees on the Bikaner and Jaisalmer stretches, with long open roads and no shade. The circuit is not worth doing in that window.',
   ],
 

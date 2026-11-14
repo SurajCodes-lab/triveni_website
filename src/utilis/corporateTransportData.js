@@ -81,7 +81,7 @@ export const corporateFleet = [
     // delegation, a board visit, senior staff to the airport — where the
     // interior gets noticed and a standard minibus reads as the wrong choice.
     // Rates and specs come from the same published card as vehicleTypeData.js
-    // (₹25/km for the 10-seater up to ₹30/km for the 17-seater).
+    // (₹25/km for the 10-seater up to ₹42/km for the 17-seater).
     id: 'urbania',
     name: 'Force Urbania (Executive)',
     capacity: '10-17 Passengers',
@@ -99,7 +99,7 @@ export const corporateFleet = [
     ideal: 'Team outings, employee transport',
     vehicles: ['12 Seater', '17 Seater', '20 Seater', '26 Seater'],
     features: ['AC', 'Pushback Seats', 'Music System', 'Charging Points'],
-    priceRange: '₹23/km',
+    priceRange: '₹24/km',
     icon: '🚐',
     image: '/images/tempo/17_seater.jpg'
   },
@@ -528,7 +528,7 @@ export const corporateFAQs = [
   },
   {
     question: 'How much does a corporate cab cost per kilometer?',
-    answer: 'Corporate cab rates start at around ₹11/km for sedans on contract, ₹15–18/km for SUVs, ₹23/km for tempo travellers, and ₹45-75/km for buses. The exact rate depends on city, volume, shift pattern, and whether you choose per-trip, monthly, or dedicated-fleet billing. Monthly contracts for 50+ employees unlock the lowest per-km rates with no surge pricing.'
+    answer: 'Corporate cab rates start at around ₹11/km for sedans on contract, ₹15–18/km for SUVs, ₹24/km for tempo travellers, and ₹45-75/km for buses. The exact rate depends on city, volume, shift pattern, and whether you choose per-trip, monthly, or dedicated-fleet billing. Monthly contracts for 50+ employees unlock the lowest per-km rates with no surge pricing.'
   },
   {
     question: 'What is the minimum number of employees for a corporate tie-up?',

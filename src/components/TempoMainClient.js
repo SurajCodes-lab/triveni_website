@@ -37,25 +37,27 @@ const PHONE = "7668570551";
 const WHATSAPP = "917668570551";
 const TRUST_ROW = "4.9★ · Since 2015 · No hidden charges · Pay after trip";
 
-// Canonical tempo card rates — 12→₹20 · 16→₹22 · 17→₹24 · 20→₹26 · 26→₹28 per km.
+// Rates come from the issued card in src/utilis/groupVehicleRates.js:
+// 9 from 24 · 12 from 25 · 14/15 from 27 · 16/17 from 28 · 20 from 32 · 25/26 from 36.
+// Written without a currency mark so a rate sweep cannot rewrite this note.
 const fleet = [
   {
     seats: "12 Seater",
-    price: "₹23/km",
+    price: "₹25–₹26/km",
     image: "/images/tempo/12_seater.jpg",
     best: "Small families & friend groups",
     features: ["Push-back seats", "AC", "Music system", "Luggage space"],
   },
   {
     seats: "16 Seater",
-    price: "₹25/km",
+    price: "₹28–₹30/km",
     image: "/images/tempo/16_seater.jpg",
     best: "Bigger families & small tour groups",
     features: ["Push-back seats", "AC", "Music system", "GPS tracking"],
   },
   {
     seats: "17 Seater",
-    price: "₹25/km",
+    price: "₹28–₹30/km",
     image: "/images/tempo/17_seater.jpg",
     best: "Mid-size groups & corporate outings",
     features: ["Push-back seats", "AC", "Music system", "Extra legroom"],
@@ -63,14 +65,14 @@ const fleet = [
   },
   {
     seats: "20 Seater",
-    price: "₹26/km",
+    price: "₹32–₹34/km",
     image: "/images/tempo/20_seater.jpg",
     best: "Large groups & tours",
     features: ["Push-back seats", "AC", "Music system", "Big luggage area"],
   },
   {
     seats: "26 Seater",
-    price: "₹31/km",
+    price: "₹36–₹40/km",
     image: "/images/tempo/26_seater.jpg",
     best: "Very large groups & events",
     features: ["Push-back seats", "AC", "Music system", "Maximum capacity"],
@@ -82,35 +84,35 @@ const seaterRows = [
     size: "12 Seater",
     capacity: "Up to 11 + driver",
     bestFor: "Families, small friend groups",
-    price: "From ₹23/km",
+    price: "From ₹25/km",
     popular: "Delhi to Agra, Vrindavan",
   },
   {
     size: "16 Seater",
     capacity: "Up to 15 + driver",
     bestFor: "Bigger families, society groups",
-    price: "From ₹22/km",
+    price: "From ₹28/km",
     popular: "Delhi to Rishikesh, Agra",
   },
   {
     size: "17 Seater",
     capacity: "Up to 16 + driver",
     bestFor: "Corporate outings, mid groups",
-    price: "From ₹25/km",
+    price: "From ₹28/km",
     popular: "Delhi to Jaipur, Haridwar",
   },
   {
     size: "20 Seater",
     capacity: "Up to 19 + driver",
     bestFor: "Large tour groups, schools",
-    price: "From ₹26/km",
+    price: "From ₹32/km",
     popular: "Chardham Yatra, Manali",
   },
   {
     size: "26 Seater",
     capacity: "Up to 25 + driver",
     bestFor: "Weddings, big events",
-    price: "From ₹28/km",
+    price: "From ₹36/km",
     popular: "Baraat, large pilgrimages",
   },
 ];
@@ -240,7 +242,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      <SetStickyCta price="From ₹23/km" label="Tempo Traveller Hire" whatsappText="Hi, I want to book a Tempo Traveller. Please share availability and fare." />
+      <SetStickyCta price="From ₹24/km" label="Tempo Traveller Hire" whatsappText="Hi, I want to book a Tempo Traveller. Please share availability and fare." />
       {jsonLd && (
         <script
           type="application/ld+json"
@@ -274,12 +276,12 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 <span className="text-gradient-gold">Tempo Traveller</span> on Rent{' '}
                 <span className="mt-2 block text-lg font-bold text-white/75 sm:text-2xl">
-                  12–26 Seater AC · Driver &amp; Fuel Included · From ₹23/km
+                  12–26 Seater AC · Driver &amp; Fuel Included · From ₹24/km
                 </span>
               </h1>
               <p className="speakable-lead mt-5 max-w-xl text-base leading-relaxed text-slate-300/90 sm:text-lg">
                 Hire a 12, 17, 20, or 26 seater AC tempo traveller with an
-                experienced driver from just ₹23/km across Delhi NCR, Agra,
+                experienced driver from just ₹24/km across Delhi NCR, Agra,
                 Jaipur, Himachal, and the Chardham circuit. Fuel, driver, and AC
                 are included, with transparent pricing and 24/7 support.
               </p>
@@ -430,7 +432,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
             </h2>
             <p className="mb-4 leading-relaxed text-slate-300/90">
               A tempo traveller on rent in North India costs between{" "}
-              <strong className="text-amber-400">₹23/km and ₹31/km</strong> depending on the seater size: a
+              <strong className="text-amber-400">₹24/km and ₹40/km</strong> depending on the seater size: a
               12-seater starts at ₹23/km, a 17-seater at ₹25/km, a 20-seater at
               ₹31/km, and a 26-seater at ₹31/km. These rates include the vehicle,
               fuel, air conditioning, and an experienced driver. For outstation

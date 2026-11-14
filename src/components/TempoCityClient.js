@@ -44,7 +44,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
   return (
     <MotionConfig reducedMotion={shouldReduceMotion ? "always" : "never"}>
     <div className="min-h-screen overflow-x-clip bg-white">
-      <SetStickyCta price="From ₹23/km" label={`${data.city} Tempo Traveller`} whatsappText={`Hi, I want to book a Tempo Traveller in ${data.city}. Please share availability and fare.`} />
+      <SetStickyCta price="From ₹24/km" label={`${data.city} Tempo Traveller`} whatsappText={`Hi, I want to book a Tempo Traveller in ${data.city}. Please share availability and fare.`} />
       {/* ============================================ */}
       {/* HERO SECTION - City Specific */}
       {/* ============================================ */}
@@ -332,7 +332,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
               How much does a tempo traveller cost in {cityData.name}?
             </h2>
             <p className="speakable-lead text-slate-700 leading-relaxed text-base md:text-lg">
-              A <strong>tempo traveller in {cityData.name}</strong> starts at <strong>₹23/km</strong> for a 12-seater AC tempo and
+              A <strong>tempo traveller in {cityData.name}</strong> starts at <strong>₹25/km</strong> for a 12-seater AC tempo and
               goes up to <strong>₹31/km</strong> for a 26-seater Maharaja edition, with local 8-hour/80-km day packages from
               <strong> ₹6,000</strong>. Triveni Cabs™ offers 12, 16, 17, 20 and 26 seater AC tempo travellers in {cityData.name} with
               pushback seats, music system, charging points and GPS tracking — ideal for family trips, pilgrimages, weddings and
@@ -354,10 +354,10 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                 </thead>
                 <tbody className="text-sm text-slate-700">
                   {[
-                    { v: '12 Seater Tempo', s: '10-12', r: '₹23/km', b: 'Small families' },
-                    { v: '17 Seater Tempo', s: '15-17', r: '₹25/km', b: 'Most popular — groups' },
-                    { v: '20 Seater Tempo', s: '18-20', r: '₹31/km', b: 'Large groups with LED TV' },
-                    { v: '26 Seater Maharaja', s: '24-26', r: '₹28/km', b: 'Weddings & big groups' },
+                    { v: '12 Seater Tempo', s: '10-12', r: '₹25/km', b: 'Small families' },
+                    { v: '17 Seater Tempo', s: '15-17', r: '₹28/km', b: 'Most popular — groups' },
+                    { v: '20 Seater Tempo', s: '18-20', r: '₹32/km', b: 'Large groups with LED TV' },
+                    { v: '26 Seater Maharaja', s: '24-26', r: '₹33/km', b: 'Weddings & big groups' },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-amber-50/40'}>
                       <td className="px-4 py-3 font-bold text-slate-900">{row.v}</td>
@@ -968,7 +968,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                     </span>
                     <span className="font-bold text-gray-900">
                       {cityData.name} to {formatDestinationForDisplay(dest.name)}
-                      <span className="block text-xs font-medium text-gray-500">Tempo Traveller • from ₹23/km</span>
+                      <span className="block text-xs font-medium text-gray-500">Tempo Traveller • from ₹24/km</span>
                     </span>
                   </span>
                   <ArrowRight className="w-5 h-5 text-amber-500 group-hover:translate-x-1 transition-transform" />

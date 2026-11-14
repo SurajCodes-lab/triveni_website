@@ -48,7 +48,7 @@ export const guide = {
   intro: [
     'This is a one-way circuit rather than a loop, and that is deliberate. Driving back from Varanasi to Delhi is 820 km and a wasted day and a half; flying or taking the train from Varanasi and releasing the car there is the arrangement that makes the itinerary work. Tell us at the booking stage and the fare is quoted accordingly.',
     'The route runs west to east because that is the direction the expressways run and because it builds. Mathura and Agra are Mughal and Braj; Lucknow is Awadhi; Ayodhya and Prayagraj are pilgrimage; Varanasi is all of it at once and is the right place to finish rather than to start.',
-    'Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km — on a 300 km per day minimum, with tolls, parking and the driver night allowance at actual. The expressway tolls on this route are substantial and all three are FASTag-enabled.',
+    'Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km — on a 300 km per day minimum, with tolls, parking and the driver night allowance at actual. The expressway tolls on this route are substantial and all three are FASTag-enabled.',
   ],
 
   timelineTitle: 'The circuit, day by day and kilometre by kilometre',

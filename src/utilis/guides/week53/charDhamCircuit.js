@@ -49,7 +49,7 @@ export const guide = {
   intro: [
     'Two things decide a Char Dham trip and neither is distance. The first is that the shrines open and close with the season — roughly late April or early May on Akshaya Tritiya, and closing around Diwali in late October or November. Outside that window the roads carry snow and the temples are shut; the deities are moved to their winter seats at Kharsali, Mukhba, Ukhimath and Joshimath.',
     'The second is the walking. Gangotri and Badrinath have road right up to the temple. Yamunotri is a 6 km climb from Jankichatti, which most people manage in two to three hours with ponies and palanquins available. Kedarnath is 16 km from Gaurikund with a 1,500 metre gain, which is a full day in each direction, and the helicopter from Phata or Sersi is what a great many families use instead.',
-    'The circuit below is the traditional order and the one our drivers run. Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km — on a 300 km per day minimum, with tolls, parking, Uttarakhand entry and the driver night allowance at actual.',
+    'The circuit below is the traditional order and the one our drivers run. Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km — on a 300 km per day minimum, with tolls, parking, Uttarakhand entry and the driver night allowance at actual.',
   ],
 
   timelineTitle: 'The circuit, day by day',

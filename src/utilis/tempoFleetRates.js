@@ -4,13 +4,13 @@
  * WHY THIS EXISTS (Week 54)
  * -------------------------
  * `tempoFleet` in tempoTravellerData.js is what the tempo pages actually print
- * and what their structured data declares: 12-seater ₹23/km, 17-seater ₹25/km,
- * 20-seater ₹31/km, 26-seater ₹28/km. The stat panel and the fare calculator on
+ * and what their structured data declares: 12-seater ₹25/km, 17-seater ₹28/km,
+ * 20-seater ₹32/km, 26-seater ₹36/km. The stat panel and the fare calculator on
  * the same pages had a second set typed into the component — 20, 24, 26 and 28 —
  * so three of the four contradicted the fare chart sitting a few hundred pixels
  * above them, on 357 pages.
  *
- * The component even said so: "Canonical tempo card rates (12 to ₹23/km, 17 to
+ * The component even said so: "Canonical tempo card rates (12 to ₹24/km, 17 to
  * ₹25/km) — must match the fare chart, the seater selector and the
  * PriceCalculator below", directly above `const seater12 = 20`.
  *
@@ -19,6 +19,12 @@
  * there is no number in it.
  */
 import { tempoFleet } from './tempoTravellerData';
+import { rateFrom } from './groupVehicleRates';
+
+// Week 58: the rates now come from the issued card in groupVehicleRates.js
+// rather than from parsing the printed string. Same property as before — no
+// number is written in this file — but one less step to drift through, and a
+// band like "Rs25-Rs26/km" no longer has to be parsed to find its floor.
 
 /** First seat count mentioned in a fleet entry's name, e.g. "17 Seater …" -> 17 */
 const seatsOf = (name) => {
@@ -36,8 +42,7 @@ const perKmOf = (rate) => {
 export const TEMPO_PER_KM = Object.freeze(
   tempoFleet.reduce((acc, v) => {
     const seats = seatsOf(v.name);
-    const perKm = perKmOf(v.outstationRate);
-    if (seats && perKm && acc[seats] === undefined) acc[seats] = perKm;
+    if (seats && acc[seats] === undefined) acc[seats] = rateFrom('deluxe', seats);
     return acc;
   }, {})
 );

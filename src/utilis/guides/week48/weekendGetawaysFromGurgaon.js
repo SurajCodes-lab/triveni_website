@@ -38,7 +38,7 @@ export const guide = {
 
   intro: [
     'Every distance below is from Cyber City, and every drive time assumes you get onto NH-48 or the Sohna road before eight in the morning. The single most useful fact about weekend trips from Gurgaon is directional: the Rajasthan side is close and the Uttarakhand side is far, and the difference is mostly the ring road you have to cross.',
-    'Fares are from the rate card that every page on this site uses: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum, tolls and parking extra. Pickups are dispatched from the Gurgaon zone, so a Sohna Road or Golf Course Road start does not lose an hour to Delhi.',
+    'Fares are from the rate card that every page on this site uses: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum, tolls and parking extra. Pickups are dispatched from the Gurgaon zone, so a Sohna Road or Golf Course Road start does not lose an hour to Delhi.',
   ],
 
   bands: [
@@ -157,7 +157,7 @@ export const guide = {
       eyebrow: 'Groups',
       heading: 'Which vehicle should a Gurgaon group book for a weekend?',
       paras: [
-        'Four people fit a sedan and six an Ertiga or Innova Crysta, but for a hill weekend with luggage an Innova is the comfortable choice for five. Anything above seven is Tempo Traveller territory: the 12-seater at ₹23/km bills ₹13,800 for two days, which for ten people is less per head than two sedans, and everyone travels together.',
+        'Four people fit a sedan and six an Ertiga or Innova Crysta, but for a hill weekend with luggage an Innova is the comfortable choice for five. Anything above seven is Tempo Traveller territory: the 12-seater at ₹25/km bills ₹13,800 for two days, which for ten people is less per head than two sedans, and everyone travels together.',
         'Tempo Travellers are charged the same for one-way and round trip because the vehicle returns empty either way, so book it as a round trip and keep it for the whole weekend.',
       ],
       link: { label: 'Tempo Traveller from Gurgaon', href: '/tempo-traveller/gurgaon' },
@@ -173,7 +173,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹11/km', fare: '₹6,600' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹15/km', fare: '₹9,000' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹18/km', fare: '₹10,800' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹23/km', fare: '₹13,800' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹25/km', fare: '₹13,800' },
     ],
     footnote: '600 km billed over two days. Destinations beyond 300 km each way bill their actual round-trip distance; see the table above.',
     waText: 'Hi, I want a two-day weekend cab from Gurgaon. Destination, dates and headcount to follow.',
@@ -204,7 +204,7 @@ export const guide = {
     { question: 'How much does a weekend cab from Gurgaon cost?', answer: 'A two-day weekend to anything within 300 km is ₹6,600 for a sedan, ₹9,000 for an Ertiga, ₹10,800 for an Innova Crysta and ₹13,800 for a 12-seater Tempo Traveller, fuel and driver included, tolls extra. Longer trips such as Shimla, Pushkar or Amritsar bill their actual distance.' },
     { question: 'Can I go from Gurgaon to Agra without crossing Delhi?', answer: 'Yes. The Kundli–Manesar–Palwal expressway joins the Yamuna Expressway at Palwal, so Gurgaon to Agra is about 240 km and three and a half hours without entering Delhi. The same route serves Mathura, Vrindavan and Bharatpur.' },
     { question: 'Which hill station is nearest to Gurgaon?', answer: 'Kasauli at about 330 km and six hours via NH-44 and NH-5, and Mussoorie at 320 km and six and a half hours via the Delhi–Dehradun expressway. Both are long-weekend trips; see the dedicated guide to hill stations near Gurgaon and Noida.' },
-    { question: 'Is there a weekend surcharge on cabs from Gurgaon?', answer: 'No. The rates are the same every day: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹23/km on a 300 km per day minimum. Long weekends simply book out earlier.' },
+    { question: 'Is there a weekend surcharge on cabs from Gurgaon?', answer: 'No. The rates are the same every day: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km on a 300 km per day minimum. Long weekends simply book out earlier.' },
     { question: 'Do you pick up from Sohna Road, Golf Course Road and New Gurgaon?', answer: 'Yes. Pickups are dispatched from the Gurgaon zone for every sector, including Dwarka Expressway, Sohna Road, Golf Course Extension and Manesar. Share the sector when booking on 7668570551.' },
   ],
 

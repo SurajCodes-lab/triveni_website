@@ -382,7 +382,7 @@ export default function BusMainClient({ data }) {
         )}
         {/* Honest cross-sell — smaller groups ride cheaper per seat in a tempo */}
         <p className="mt-5 text-center text-sm text-slate-400">
-          For a group of twelve or fewer, a <Link href="/tempo-traveller" className="font-semibold text-amber-400 underline underline-offset-2 hover:text-amber-300">12-seater Tempo Traveller</Link> at ₹23/km may be more economical. Call <a href="tel:+917668570551" onClick={() => trackPhoneCall('bus_hub_comparison')} className="font-semibold text-amber-400 hover:text-amber-300">{PHONE}</a> for a tailored quote.
+          For a group of twelve or fewer, a <Link href="/tempo-traveller" className="font-semibold text-amber-400 underline underline-offset-2 hover:text-amber-300">12-seater Tempo Traveller</Link> at ₹25/km may be more economical. Call <a href="tel:+917668570551" onClick={() => trackPhoneCall('bus_hub_comparison')} className="font-semibold text-amber-400 hover:text-amber-300">{PHONE}</a> for a tailored quote.
         </p>
       </Section>
 

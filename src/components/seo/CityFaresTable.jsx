@@ -92,7 +92,7 @@ export default function CityFaresTable({ city, citySlug, routes = [], limit = 12
           { key: 'tempo', label: 'Tempo Traveller', align: 'right' },
         ]}
         rows={rows}
-        footnote="Sedan ₹11/km, Innova Crysta ₹18/km, Tempo Traveller ₹23/km. Outstation journeys use a 300 km minimum; local routes under 100 km use the published local package."
+        footnote="Sedan ₹11/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km. Outstation journeys use a 300 km minimum; local routes under 100 km use the published local package."
       />
     </section>
   );

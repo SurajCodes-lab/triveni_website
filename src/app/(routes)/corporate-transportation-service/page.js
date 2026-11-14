@@ -495,7 +495,7 @@ export default function CorporateTransportationPage() {
                 {[
                   { image: '/images/wedding/luxury_car.jpg', title: 'Executive Sedans', desc: 'Premium comfort for leadership', price: '₹12-15/km' },
                   { image: '/images/wedding/premium_suv.jpg', title: 'Premium SUVs', desc: 'Spacious & elegant travel', price: '₹16-20/km' },
-                  { image: '/images/tempo/17_seater.jpg', title: 'Tempo Traveller', desc: '12-26 seater for teams', price: '₹20-28/km' },
+                  { image: '/images/tempo/17_seater.jpg', title: 'Tempo Traveller', desc: '12-26 seater for teams', price: '₹24-40/km' },
                   { image: '/images/bus/45_SEATER_BUS.jpg', title: 'Corporate Buses', desc: '32-56 seater shuttles', price: '₹45-75/km' }
                 ].map((item, idx) => (
                   <div

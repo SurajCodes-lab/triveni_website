@@ -35,7 +35,7 @@
  *
  *   innova               ₹14/km   rate card says 18
  *   ertiga               ₹13/km   rate card says 15
- *   traveller-12-seater  ₹20/km   rate card says 23 (tempo)
+ *   traveller-12-seater  ₹24/km   rate card says 23 (tempo)
  *   innova-crysta        ₹18/km   matches
  *   dzire                ₹11/km   matches
  *

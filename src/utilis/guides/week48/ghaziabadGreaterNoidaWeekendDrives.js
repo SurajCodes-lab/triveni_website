@@ -38,7 +38,7 @@ export const guide = {
 
   intro: [
     'This is one guide for two neighbouring cities because they overlap: both use the Meerut expressway for Uttarakhand, and a Ghaziabad family and a Greater Noida family will meet at Har Ki Pauri on the same Saturday evening. But the nearest trips differ completely. Ghaziabad’s are north-east along the Ganga; Greater Noida’s are south down the Yamuna. The two bands below keep them apart, and the third is the shared long-weekend list.',
-    'Distances are from Indirapuram for Ghaziabad and from Pari Chowk for Greater Noida. Fares follow the rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum; under about a hundred kilometres the 4 hour / 40 km local package at ₹2,200 applies instead.',
+    'Distances are from Indirapuram for Ghaziabad and from Pari Chowk for Greater Noida. Fares follow the rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum; under about a hundred kilometres the 4 hour / 40 km local package at ₹2,200 applies instead.',
   ],
 
   bands: [
@@ -155,7 +155,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹11/km', fare: '₹3,300', roundTrip: '₹6,600' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹15/km', fare: '₹4,500', roundTrip: '₹9,000' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹18/km', fare: '₹5,400', roundTrip: '₹10,800' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹23/km', fare: '₹6,900', roundTrip: '₹13,800' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹25/km', fare: '₹6,900', roundTrip: '₹13,800' },
     ],
     footnote: '300 km per day minimum. Trips whose round trip exceeds 600 km bill actual distance. Tolls at actual.',
     waText: 'Hi, I want a weekend cab from Ghaziabad or Greater Noida. Area, destination, dates and headcount to follow.',

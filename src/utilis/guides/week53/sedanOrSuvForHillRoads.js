@@ -72,7 +72,7 @@ export const guide = {
       { route: 'Abu Road ghat to Mount Abu', veh: 'Ertiga or Innova', why: '27 km of continuous hairpins — engine braking on a loaded descent' },
       { route: 'Spiti via Kunzum La', veh: 'Innova, high clearance', why: 'Unmade sections, water crossings and 4,590 m; a sedan is not appropriate' },
     ],
-    footnote: 'Published rates: sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km. Over a nine-day Himachal circuit the difference between a sedan and an Innova is about ₹18,900 — real money, and worth it on some of these routes and not others.',
+    footnote: 'Published rates: sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km. Over a nine-day Himachal circuit the difference between a sedan and an Innova is about ₹18,900 — real money, and worth it on some of these routes and not others.',
   },
 
   sections: [

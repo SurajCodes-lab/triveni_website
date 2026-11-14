@@ -167,9 +167,9 @@ const vehicleTypes = [
   { type: 'Sedan', seats: '4', price: '₹11/km', image: '/images/car/swift_dzire.jpg', rating: '4.9', category: 'car' },
   { type: 'SUV Ertiga', seats: '6', price: '₹15/km', image: '/images/car/ertiga.jpg', rating: '4.8', category: 'car' },
   { type: 'SUV Innova', seats: '7', price: '₹18/km', image: '/images/car/innova_crysta.jpg', rating: '4.9', category: 'car' },
-  { type: '12 Seater Tempo', seats: '12', price: '₹23/km', image: '/images/tempo/12_seater.jpg', rating: '4.8', category: 'tempo' },
-  { type: '17 Seater Tempo', seats: '17', price: '₹25/km', image: '/images/tempo/17_seater.jpg', rating: '4.8', category: 'tempo' },
-  { type: '26 Seater Maharaja', seats: '26', price: '₹28/km', image: '/images/tempo/26_seater.jpg', rating: '4.9', category: 'tempo' },
+  { type: '12 Seater Tempo', seats: '12', price: '₹25/km', image: '/images/tempo/12_seater.jpg', rating: '4.8', category: 'tempo' },
+  { type: '17 Seater Tempo', seats: '17', price: '₹28/km', image: '/images/tempo/17_seater.jpg', rating: '4.8', category: 'tempo' },
+  { type: '26 Seater Maharaja', seats: '26', price: '₹33/km', image: '/images/tempo/26_seater.jpg', rating: '4.9', category: 'tempo' },
   { type: '27 Seater Bus', seats: '27', price: '₹30/km', image: '/images/bus/27_SEATER_BUS.jpg', rating: '4.7', category: 'bus' },
   { type: '45 Seater Bus', seats: '45', price: '₹40/km', image: '/images/bus/45_SEATER_BUS.jpg', rating: '4.8', category: 'bus' }
 ];

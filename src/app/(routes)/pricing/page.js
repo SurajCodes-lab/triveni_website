@@ -13,11 +13,11 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Taxi Rates 2026 — Sedan ₹11/km, SUV ₹15/km, Transparent'),
-  description: 'Triveni Cabs™ pricing: Sedan ₹11/km, SUV ₹15/km, Tempo ₹20-28/km, Bus ₹30-42/km. No hidden charges. Includes driver, fuel, toll.',
+  description: 'Triveni Cabs™ pricing: Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km, Bus ₹30-42/km. No hidden charges. Includes driver, fuel, toll.',
   keywords: 'taxi rates India, cab fare calculator, taxi price per km, sedan rental rates, SUV hire price, tempo traveller rates, bus rental cost, outstation taxi fare, airport taxi rates, transparent taxi pricing',
   openGraph: {
     title: 'Taxi Rates & Pricing — Sedan ₹11/km, SUV ₹15/km | Triveni Cabs™',
-    description: 'Transparent taxi pricing. Sedan ₹11/km, SUV ₹15/km, Tempo ₹20-28/km. No hidden charges. Get instant fare estimates.',
+    description: 'Transparent taxi pricing. Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km. No hidden charges. Get instant fare estimates.',
     url: 'https://www.trivenicabs.in/pricing',
   },
   alternates: {
@@ -27,7 +27,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Taxi Rates & Pricing — Sedan ₹11/km, SUV ₹15/km | Triveni Cabs™",
-    description: "Transparent taxi pricing. Sedan ₹11/km, SUV ₹15/km, Tempo ₹20-28/km. No hidden charges. Get instant fare estimates.",
+    description: "Transparent taxi pricing. Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km. No hidden charges. Get instant fare estimates.",
     creator: '@trivenicabs',
     site: '@trivenicabs',
   },
@@ -450,7 +450,7 @@ export default function PricingPage() {
           __html: JSON.stringify(getArticleSchema({
             slug: 'pricing',
             headline: 'Triveni Cabs™ Taxi Rates 2026 — Transparent Per-KM Pricing',
-            description: 'Sedan ₹11/km, SUV ₹15/km, Tempo ₹20-28/km, Bus ₹30-42/km. All-inclusive fares with no hidden charges.',
+            description: 'Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km, Bus ₹30-42/km. All-inclusive fares with no hidden charges.',
             image: '/images/citypage_hero_section_image.jpg',
             speakableSelectors: ['.speakable-headline', '.speakable-lead']
           }))
@@ -466,7 +466,7 @@ export default function PricingPage() {
             totalTime: 'PT5M',
             estimatedCost: { currency: 'INR', value: 2999 },
             steps: [
-              { name: 'Pick your vehicle', text: 'Choose a sedan (₹11/km), SUV (₹15/km), tempo traveller (₹23-31/km) or bus (₹30-42/km) based on group size.' },
+              { name: 'Pick your vehicle', text: 'Choose a sedan (₹11/km), SUV (₹15/km), tempo traveller (₹24-40/km) or bus (₹30-42/km) based on group size.' },
               { name: 'Multiply by distance', text: 'Per-km rate × trip distance, with a minimum of 250 km/day for outstation trips (300 km for Volvo coaches).' },
               { name: 'Add driver allowance', text: 'A fixed per-day driver allowance applies; fuel, AC and GST are already included in the rate.' },
               { name: 'Confirm your fixed quote', text: 'Call 7668570551 or WhatsApp for a fixed all-inclusive quote. Toll and parking are billed as actuals; there is no surge pricing.' }
@@ -485,7 +485,7 @@ export default function PricingPage() {
             "priceCurrency": "INR",
             "price": "11",
             "unitText": "per kilometer",
-            "description": "Sedan taxi rates starting from ₹11 per kilometer. SUV from ₹15/km, Tempo Traveller from ₹23/km.",
+            "description": "Sedan taxi rates starting from ₹11 per kilometer. SUV from ₹15/km, Tempo Traveller from ₹24/km.",
             "eligibleQuantity": {
               "@type": "QuantitativeValue",
               "minValue": 250,
@@ -525,7 +525,7 @@ export default function PricingPage() {
                 "name": "What is the taxi rate per km in India?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Taxi rates in India vary by vehicle type. With Triveni Cabs™: Sedan costs ₹11-14/km, SUV costs ₹15-18/km, Tempo Traveller costs ₹20-28/km, and Bus costs ₹30-50/km. All rates include fuel and driver charges."
+                  "text": "Taxi rates in India vary by vehicle type. With Triveni Cabs™: Sedan costs ₹11-14/km, SUV costs ₹15-18/km, Tempo Traveller costs ₹24-40/km, and Bus costs ₹30-50/km. All rates include fuel and driver charges."
                 }
               },
               {

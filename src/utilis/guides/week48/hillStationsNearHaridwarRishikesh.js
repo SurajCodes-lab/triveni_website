@@ -99,7 +99,7 @@ export const guide = {
       { place: 'Nainital', from: 'Haridwar', distance: '250 km', time: '6 hrs', road: 'via Bijnor, Kashipur, Haldwani', sedan: '₹3,300' },
       { place: 'Auli', from: 'Rishikesh', distance: '280 km', time: '8–9 hrs', road: 'NH-7 to Joshimath', sedan: '₹3,300' },
     ],
-    footnote: 'Round trips bill per day: 300 km × ₹11 = ₹3,300 a day for a sedan. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹23/km. Tolls, parking and Mussoorie eco-cess at actual.',
+    footnote: 'Round trips bill per day: 300 km × ₹11 = ₹3,300 a day for a sedan. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km. Tolls, parking and Mussoorie eco-cess at actual.',
   },
 
   sections: [
@@ -157,7 +157,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹2,200 + ₹11/km', fare: '₹2,585' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹2,500 + ₹15/km', fare: '₹3,025' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹2,800 + ₹18/km', fare: '₹3,430' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹2,800 + ₹23/km', fare: '₹3,605' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹2,800 + ₹25/km', fare: '₹3,605' },
     ],
     footnote: 'Local package: 40 km included; the extra 35 km at the vehicle’s per-km rate. For a same-day return with the car waiting, see the Haridwar to Mussoorie same-day tour page. Mussoorie eco-cess and parking at actual.',
     waText: 'Hi, I want a cab from Rishikesh or Haridwar to Mussoorie. Date and headcount to follow.',

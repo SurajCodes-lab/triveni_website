@@ -60,7 +60,7 @@ const TEMPO_VS_BUS_FAQS = [
   {
     question: "Is a tempo traveller or a bus cheaper for group travel?",
     answer:
-      "A tempo traveller is cheaper for groups up to 26 people. At about ₹25/km versus ₹55/km for a bus, a 17-seater tempo on a 500 km trip costs roughly ₹12,500 total (about ₹735 per person), while a 35-seater bus costs around ₹29,500 (about ₹843 per person). A bus only becomes cost-effective per head when you genuinely have 30+ travellers to fill it.",
+      "A tempo traveller is cheaper for groups up to 26 people. At about ₹28/km versus ₹55/km for a bus, a 17-seater tempo on a 500 km trip costs roughly ₹12,500 total (about ₹735 per person), while a 35-seater bus costs around ₹29,500 (about ₹843 per person). A bus only becomes cost-effective per head when you genuinely have 30+ travellers to fill it.",
   },
   {
     question: "Can a bus go to hill stations like Manali or Shimla?",

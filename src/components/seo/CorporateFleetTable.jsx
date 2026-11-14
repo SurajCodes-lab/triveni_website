@@ -31,7 +31,7 @@ export default function CorporateFleetTable({ city = '', context = 'corporate tr
           { key: 'ideal', label: 'Best for' },
         ]}
         rows={rows}
-        footnote="Sedan ₹11/km, Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km on the published rate card; Force Urbania and coaches on their own published rates."
+        footnote="Sedan ₹11/km, Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km on the published rate card; Force Urbania and coaches on their own published rates."
       />
     </section>
   );

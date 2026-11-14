@@ -25,11 +25,11 @@ import DestinationPhotos from '@/components/seo/DestinationPhotos';
 const PHONE = '+917668570551';
 const wa = (text) => `https://wa.me/917668570551?text=${encodeURIComponent(text)}`;
 
-// Canonical airport fleet-card rates: Sedan ₹11/km · SUV ₹15/km · Tempo ₹23/km.
+// Canonical airport fleet-card rates: Sedan ₹11/km · SUV ₹15/km · Tempo ₹24/km.
 const FLEET = [
   { name: 'Sedan', cars: 'Dzire · Etios', seats: '1–4', bags: '2–3', rate: '₹11/km', tag: null, img: '/images/car/swift_dzire.jpg' },
   { name: 'SUV', cars: 'Innova · Ertiga', seats: '1–6', bags: '4', rate: '₹15/km', tag: 'Most Booked', img: '/images/car/innova_crysta.jpg' },
-  { name: 'Tempo', cars: '12–16 Seater', seats: '7–16', bags: '12+', rate: '₹23/km', tag: null, img: '/images/tempo/16_seater.jpg' },
+  { name: 'Tempo', cars: '12–16 Seater', seats: '7–16', bags: '12+', rate: '₹28/km', tag: null, img: '/images/tempo/16_seater.jpg' },
 ];
 
 // Terminal-level pages per airport city. Keeps every terminal page one click
@@ -118,7 +118,7 @@ export default function CityAirportServiceClient({ city, citySlug, cityTours = [
               </h1>
               <p className="mt-2 font-mono text-sm tracking-wide text-slate-400">{city.airport}</p>
 
-              <AirportAnswerBox updatedOn="2026-09-12" answer={`${city.airport} serves this ${city.name} transfer page (${city.distance}). Published fleet rates start at ₹11/km for a sedan, ₹15/km for an SUV and ₹23/km for a Tempo Traveller. Confirm the fixed airport quote and terminal meeting point before booking.`}
+              <AirportAnswerBox updatedOn="2026-09-12" answer={`${city.airport} serves this ${city.name} transfer page (${city.distance}). Published fleet rates start at ₹11/km for a sedan, ₹15/km for an SUV and ₹24/km for a Tempo Traveller. Confirm the fixed airport quote and terminal meeting point before booking.`}
                 facts={[{label:'Airport',value:city.airportCode},{label:'Distance',value:city.distance},{label:'Terminals',value:city.terminals},{label:'Sedan rate',value:'From ₹11/km'}]} />
 
               {/* quick facts — glass stat tiles, missing values omitted */}

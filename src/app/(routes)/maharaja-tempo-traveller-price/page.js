@@ -6,7 +6,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Maharaja Tempo Traveller Price — Luxury Seater Fare 2026'),
-  description: tightenDescription('Maharaja tempo traveller price from ₹26/km — 9, 12 and 17-seater luxury configs with captain seats, AC and driver included. Full fare breakdown. Call 7668570551.'),
+  description: tightenDescription('Maharaja tempo traveller price from ₹28/km — 9, 12 and 17-seater luxury configs with captain seats, AC and driver included. Full fare breakdown. Call 7668570551.'),
   keywords: ['maharaja tempo traveller price', 'maharaja tempo traveller rent', 'maharaja tempo fare', 'maharaja tempo 12 seater price', 'maharaja tempo 17 seater price', 'luxury tempo traveller price', '1x1 tempo traveller rent'],
   authors: [{ name: COMPANY_INFO.name }],
   creator: COMPANY_INFO.name,
@@ -15,7 +15,7 @@ export const metadata = {
   alternates: { canonical: '/maharaja-tempo-traveller-price' },
   openGraph: {
     title: 'Maharaja Tempo Traveller Price — Luxury Seater Fare',
-    description: '9–17 seater luxury configs from ₹26/km. Full breakdown. Call 7668570551.',
+    description: '9–17 seater luxury configs from ₹28/km. Full breakdown. Call 7668570551.',
     url: `${BASE_URL}/maharaja-tempo-traveller-price`,
     siteName: COMPANY_INFO.name,
     type: 'website',
@@ -37,9 +37,9 @@ export default function Page() {
       category="Tempo Traveller"
       seating="9–17"
       fareRows={[
-        { vehicle: 'Maharaja 9 seater (1x1)', perKm: '₹26/km', minKmDay: '300 km/day', note: 'Captain seats · AC' },
-        { vehicle: 'Maharaja 12 seater (2x1)', perKm: '₹28/km', minKmDay: '300 km/day', note: 'Pushback · AC' },
-        { vehicle: 'Maharaja 17 seater (2x2)', perKm: '₹32/km', minKmDay: '300 km/day', note: 'Large group luxury' },
+        { vehicle: 'Maharaja 9 seater (1x1)', perKm: '₹28/km', minKmDay: '300 km/day', note: 'Captain seats · AC' },
+        { vehicle: 'Maharaja 12 seater (2x1)', perKm: '₹30/km', minKmDay: '300 km/day', note: 'Pushback · AC' },
+        { vehicle: 'Maharaja 17 seater (2x2)', perKm: '₹33/km', minKmDay: '300 km/day', note: 'Large group luxury' },
         { vehicle: 'Maharaja (local 8hr/80km)', perKm: '₹7,500/day', minKmDay: '8 hr / 80 km', note: 'Within city package' },
       ]}
       features={[
@@ -58,7 +58,7 @@ export default function Page() {
         'Wedding baraat in comfort',
       ]}
       faqs={[
-        { question: 'What is the price of a Maharaja tempo traveller?', answer: 'The Maharaja starts at ₹26/km for the 9-seater (1x1 captain seats), ₹28/km for the 12-seater and ₹32/km for the 17-seater — all including fuel, driver and AC. A local 8hr/80km day package is ₹7,500.' },
+        { question: 'What is the price of a Maharaja tempo traveller?', answer: 'The Maharaja starts at ₹28/km for the 9-seater (1x1 captain seats), ₹28/km for the 12-seater and ₹32/km for the 17-seater — all including fuel, driver and AC. A local 8hr/80km day package is ₹7,500.' },
         { question: 'What makes a Maharaja tempo different from a normal one?', answer: 'The Maharaja has wide captain seats (often 1x1), more legroom and upgraded AC versus a standard tempo traveller\'s bench seating. It is built for comfort on long journeys.' },
         { question: 'Maharaja tempo traveller vs Force Urbania — which is better?', answer: 'The Maharaja has more luxurious seating; the Urbania is newer, quieter and rides better on bad roads. For a full comparison see [Maharaja tempo traveller vs Urbania](/maharaja-tempo-traveller-vs-urbania).' },
         { question: 'What is the minimum billing for a Maharaja?', answer: 'Outstation trips bill per km with a minimum of 300 km/day. Local rentals are available on 8hr/80km or 4hr/40km packages.' },

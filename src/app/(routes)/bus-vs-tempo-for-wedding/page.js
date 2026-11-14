@@ -48,7 +48,7 @@ export const metadata = {
 
 const COMPARISON_ROWS = [
   { feature: 'Guest capacity', v1: '40-56 passengers', v2: '12-26 passengers' },
-  { feature: 'Price per km', v1: '₹45-65/km', v2: '₹20-28/km' },
+  { feature: 'Price per km', v1: '₹45-65/km', v2: '₹24-40/km' },
   { feature: 'Per-person cost (40 guests)', v1: 'Lowest in one vehicle', v2: 'Needs 2-3 tempos' },
   { feature: 'Venue road access', v1: 'Needs wide roads', v2: 'Reaches any venue' },
   { feature: 'Baraat suitability', v1: 'Limited', v2: 'Traditional — DJ + decoration' },

@@ -133,7 +133,7 @@ export default function FleetPage() {
             description: 'For large groups, corporate outings, weddings, and pilgrimage tours. Multiple seater options available.',
             features: [
               { title: '12-Seater Tempo Traveller', description: 'Compact group vehicle with pushback seats, AC, and music system. Perfect for small groups. From ₹18/km.' },
-              { title: '16-Seater Tempo Traveller', description: 'Mid-size group transport with comfortable seating, charging points, and ample luggage space. From ₹23/km.' },
+              { title: '16-Seater Tempo Traveller', description: 'Mid-size group transport with comfortable seating, charging points, and ample luggage space. From ₹28/km.' },
               { title: '20-26 Seater Options', description: 'Large group buses for corporate events, weddings, and pilgrimage tours. AC, music system, and experienced drivers. From ₹25/km.' },
             ],
           },

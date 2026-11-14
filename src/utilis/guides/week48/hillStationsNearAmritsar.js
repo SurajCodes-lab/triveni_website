@@ -37,7 +37,7 @@ export const guide = {
 
   intro: [
     'Amritsar sits on the plain, but the Himalayan foothills begin barely a hundred kilometres east at Pathankot, and that town is the hinge for every hill trip from the city. The road to Pathankot is the four-lane Amritsar–Jalandhar–Pathankot highway; from there one road climbs north-east to Dalhousie and Chamba, and another runs east through Kangra to Dharamshala, Palampur and Bir.',
-    'Every distance below is from the Golden Temple, and every fare comes from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum with tolls and Himachal entry tax extra at actual.',
+    'Every distance below is from the Golden Temple, and every fare comes from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum with tolls and Himachal entry tax extra at actual.',
   ],
 
   bands: [
@@ -88,7 +88,7 @@ export const guide = {
       { place: 'Shimla', distance: '340 km', time: '7.5 hrs', road: 'NH-44, NH-5 via Kalka', one: '₹3,740', two: '₹7,480' },
       { place: 'Manali', distance: '400 km', time: '9 hrs', road: 'NH-44, NH-3 via Mandi', one: '₹4,400', two: '₹8,800' },
     ],
-    footnote: 'Two-day fare = the greater of twice the one-way fare or 2 × 300 km × ₹11. Himachal entry tax, tolls and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹23/km on the same rules.',
+    footnote: 'Two-day fare = the greater of twice the one-way fare or 2 × 300 km × ₹11. Himachal entry tax, tolls and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km on the same rules.',
   },
 
   sections: [
@@ -133,7 +133,7 @@ export const guide = {
       heading: 'I am visiting Amritsar for the Golden Temple. Can I add a hill station?',
       paras: [
         'Yes, and it is the most common trip we run out of the city. Two nights in Amritsar for the Golden Temple, Jallianwala Bagh and the Wagah ceremony, then two nights in Dalhousie or McLeodganj, and back to Amritsar for the flight or train. A pickup straight from arrivals avoids the old-city traffic and can save half an hour or so over a Golden Temple start, so going from the airport directly to the hills is a real option.',
-        'A four-day round trip for a sedan bills ₹13,200 on the 300 km per day minimum, with the driver staying with you throughout. For a group, the 12-seater Tempo Traveller at ₹23/km is ₹27,600 for the same four days.',
+        'A four-day round trip for a sedan bills ₹13,200 on the 300 km per day minimum, with the driver staying with you throughout. For a group, the 12-seater Tempo Traveller at ₹25/km is ₹27,600 for the same four days.',
       ],
       link: { label: 'Amritsar sightseeing tours', href: '/sightseeing/amritsar' },
     },

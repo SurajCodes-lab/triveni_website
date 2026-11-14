@@ -1,3 +1,4 @@
+import { rateText } from './groupVehicleRates';
 // City metadata for tempo traveller service
 export const tempoCities = {
   Delhi: {
@@ -391,7 +392,7 @@ export const tempoFleet = [
     id: 1,
     name: "12 Seater Tempo Traveller",
     capacity: "11-12 Passengers",
-    outstationRate: "₹23/km",
+    outstationRate: rateText('deluxe', 12),
     localRate: "₹6,000-7,500/Day",
     features: ["Comfortable Pushback Seats", "AC", "Music System", "Charging Points"],
     image: "/images/tempo/12_seater.jpg",
@@ -401,7 +402,7 @@ export const tempoFleet = [
     id: 2,
     name: "16 Seater Tempo Traveller",
     capacity: "15-16 Passengers",
-    outstationRate: "₹25/km",
+    outstationRate: rateText('deluxe', 16),
     localRate: "₹7,500-8,500/Day",
     features: ["Spacious Seating", "Air-conditioned", "Ample Luggage Space", "GPS Tracking"],
     image: "/images/tempo/16_seater.jpg",
@@ -411,7 +412,7 @@ export const tempoFleet = [
     id: 3,
     name: "17 Seater Tempo Traveller",
     capacity: "14-17 Passengers",
-    outstationRate: "₹25/km",
+    outstationRate: rateText('deluxe', 17),
     localRate: "₹9,000-10,500/Day",
     features: ["Luxury Pushback Seats", "Music System", "Charging Points", "Premium Interiors"],
     image: "/images/tempo/17_seater.jpg",
@@ -422,7 +423,7 @@ export const tempoFleet = [
     id: 4,
     name: "20 Seater Luxury Tempo Traveller",
     capacity: "18-20 Passengers",
-    outstationRate: "₹31/km",
+    outstationRate: rateText('deluxe', 20),
     localRate: "₹9,000-10,000/Day",
     features: ["LED TV", "Music System", "AC", "Ample Luggage Space"],
     image: "/images/tempo/20_seater.jpg",
@@ -432,7 +433,7 @@ export const tempoFleet = [
     id: 5,
     name: "26 Seater Maharaja Edition",
     capacity: "22-26 Passengers",
-    outstationRate: "₹28/km",
+    outstationRate: rateText('deluxe', 26),
     localRate: "₹10,000-11,000/Day",
     features: ["Super Luxury Interiors", "Recliner Seats", "Premium Comfort", "Entertainment System"],
     image: "/images/tempo/26_seater.jpg",

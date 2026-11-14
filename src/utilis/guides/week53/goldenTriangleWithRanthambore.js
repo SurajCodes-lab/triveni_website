@@ -50,7 +50,7 @@ export const guide = {
   intro: [
     'The Golden Triangle is the most-driven route in India and the four-day version works. Delhi for a day, Agra for a day with the Taj at sunrise, Jaipur for a day and a half, and home. Nothing is rushed and nothing important is missed.',
     'So the useful question is not how to stretch it but what to add. Three things qualify, in this order: Ranthambore, because a tiger reserve is the one experience the triangle has no equivalent of and it needs two safari slots rather than one; Bharatpur, because Keoladeo is forty kilometres from Agra and on the road you are already taking; and Abhaneri, because the Chand Baori step well is ninety kilometres before Jaipur on the Ranthambore road and takes an hour.',
-    'Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km — on a 300 km per day minimum, with tolls, parking and state entry at actual. Ranthambore safari permits are booked separately and must be fixed before the car.',
+    'Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km — on a 300 km per day minimum, with tolls, parking and state entry at actual. Ranthambore safari permits are booked separately and must be fixed before the car.',
   ],
 
   timelineTitle: 'The circuit, day by day and kilometre by kilometre',

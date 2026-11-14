@@ -93,7 +93,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹12,420",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -212,7 +212,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹8,050",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -330,7 +330,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -445,7 +445,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -560,7 +560,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -671,7 +671,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹11,960",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -782,7 +782,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹22,770",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -892,7 +892,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹15,640",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1009,7 +1009,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹14,490",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1118,7 +1118,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹10,580",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1226,7 +1226,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹12,190",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1341,7 +1341,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1454,7 +1454,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹9,085",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1563,7 +1563,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹13,110",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1671,7 +1671,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1780,7 +1780,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹11,500",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1889,7 +1889,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -1997,7 +1997,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -2100,7 +2100,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹7,130",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -2210,7 +2210,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -2312,7 +2312,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -2422,7 +2422,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -2536,7 +2536,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -2747,7 +2747,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [
@@ -2861,7 +2861,7 @@ const howToReachRoutes = {
       "tempo": {
         "type": "Tempo Traveller (12-seater)",
         "price": "₹6,900",
-        "perKm": "₹23/km"
+        "perKm": "₹25/km"
       }
     },
     "faqs": [

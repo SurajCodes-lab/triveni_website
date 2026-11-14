@@ -36,7 +36,7 @@ export const guide = {
     { label: 'Non-cost reasons', value: 'One driver, one convoy, one plan' },
   ],
   stickyLabel: 'Group cab hire',
-  stickyPrice: 'Tempo Traveller ₹23/km',
+  stickyPrice: 'Tempo Traveller ₹24/km',
   waText: 'Hi, we are a group and would like a quote comparing a Tempo Traveller with smaller cars.',
 
   intro: [
@@ -70,7 +70,7 @@ export const guide = {
       { pax: '12', opt: '1 Tempo Traveller', rate: '₹23', per: '**₹1.92**', verdict: '**Tempo, by a wide margin**' },
       { pax: '17', opt: '1 Tempo 17-seater', rate: 'On request', per: 'Lower still', verdict: 'Larger vehicle' },
     ],
-    footnote: 'Published rates: sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km, with a 300 km per day minimum on outstation trips. Tolls, parking, state entry and the driver night allowance are extra at actual — and note that two cars means two sets of tolls and two driver allowances, which the per-km comparison above does not include.',
+    footnote: 'Published rates: sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km, with a 300 km per day minimum on outstation trips. Tolls, parking, state entry and the driver night allowance are extra at actual — and note that two cars means two sets of tolls and two driver allowances, which the per-km comparison above does not include.',
   },
 
   sections: [

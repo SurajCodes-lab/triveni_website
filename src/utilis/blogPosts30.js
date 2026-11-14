@@ -1137,7 +1137,7 @@ export const blogPosts30 = [
       <p class="speakable-lead">Delhi to <a href="/one-way-cab/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">Manali</a> in December, January or February is 530 km and twelve to thirteen hours on NH-44 and NH-21, and the road is open the whole way. What changes in those months is not the route but the vehicle and the conditions it has to handle. This page is about that half of it: tyres and chains, what a driver checks before the climb, where the fuel stops are, and how the Atal Tunnel fits into a winter day. What the corridor itself is like stretch by stretch is covered in <a href="/blog/manali-in-winter-by-road-december-to-february-drive" class="text-blue-600 hover:underline font-semibold">Manali in winter by road</a>.</p>
 
       <h2 class="speakable-headline">Which Vehicle Actually Goes</h2>
-      <p>An SUV or an Innova Crysta. Every Manali page on this site recommends one for the hill road in any season, and in winter our drivers prefer it without argument - for the ground clearance on a bend that has snow pushed to the side of it, and for the grip on the climb above the town to Solang. On the published rate card the 530 km bills its distance: a sedan is ₹5,830 at ₹11/km, an Ertiga or SUV ₹7,950 at ₹15/km, an Innova Crysta ₹9,540 at ₹18/km and a 12-seater Tempo Traveller ₹12,190 at ₹23/km, on a 300 km per day minimum, with tolls, parking and the driver's night halt at actual.</p>
+      <p>An SUV or an Innova Crysta. Every Manali page on this site recommends one for the hill road in any season, and in winter our drivers prefer it without argument - for the ground clearance on a bend that has snow pushed to the side of it, and for the grip on the climb above the town to Solang. On the published rate card the 530 km bills its distance: a sedan is ₹5,830 at ₹11/km, an Ertiga or SUV ₹7,950 at ₹15/km, an Innova Crysta ₹9,540 at ₹18/km and a 12-seater Tempo Traveller ₹12,190 at ₹25/km, on a 300 km per day minimum, with tolls, parking and the driver's night halt at actual.</p>
       <p>A sedan will reach Manali perfectly well on a clear winter day, and thousands do. The case for the larger car is the day that is not clear: a fresh fall on the last stretch, a bend where the cleared width has narrowed to one lane, the run up to Solang where the snow starts below the road-head. That is also why we do not put self-drive customers on this route in these months. Every winter booking here is chauffeur-driven, with a driver who has done the corridor before.</p>
 
       <h2>Tyres, and Then Chains</h2>
@@ -1839,9 +1839,9 @@ export const blogPosts30 = [
     slug: "tempo-traveller-12-seater-vs-17-seater-mileage-comfort-booking-math",
     title: "Tempo Traveller 12-Seater vs 17-Seater: Mileage, Comfort, Booking Math",
     excerpt: "Per-pax cost math + hill-road performance + AC duct reach + luggage space. Pick the right tempo size for your group.",
-    relatedTours: [{ id: "tempo", name: "Tempo Traveller", slug: "tempo-traveller", city: "delhi", price: "₹23/km" }],
+    relatedTours: [{ id: "tempo", name: "Tempo Traveller", slug: "tempo-traveller", city: "delhi", price: "₹24/km" }],
     relatedDestinations: [{ name: "Delhi", slug: "delhi", type: "city" }],
-    primaryCTA: { text: "Book Tempo Traveller", url: "/tempo-traveller", description: "12-seater ₹23/km on the rate card; 17-seater and larger quoted on request per seater", price: "From ₹23/km" },
+    primaryCTA: { text: "Book Tempo Traveller", url: "/tempo-traveller", description: "12-seater ₹25/km on the rate card; 17-seater and larger quoted on request per seater", price: "From ₹28/km" },
     content: `
       <p class="speakable-lead">For broader vehicle decisions see our <a href="/blog/premium-suv-vs-sedan-delhi-to-manali-mountain-road-test" class="text-blue-600 hover:underline">SUV vs sedan guide</a>.</p>
       <h2 class="speakable-headline">30-Second Answer Per Group Size</h2>
@@ -1878,7 +1878,7 @@ export const blogPosts30 = [
       <h3 class="speakable-headline">12-seater or 17-seater tempo for hill route?</h3><p>12-seater. Better switchback handling.</p>
       <h3>Mileage of 17-seater Force Urbania?</h3><p>~9 km/L diesel. 12-seater ~10 km/L.</p>
       <h3>Best tempo for 14 people?</h3><p>17-seater Force Urbania.</p>
-      <h3>Tempo traveller per km charge?</h3><p>12-seater ₹23/km on the rate card, ₹6,900 for a 300 km day. 17-seater and larger quoted on request per seater. Plus driver allowance.</p>
+      <h3>Tempo traveller per km charge?</h3><p>12-seater ₹25/km on the rate card, ₹6,900 for a 300 km day. 17-seater and larger quoted on request per seater. Plus driver allowance.</p>
       <h3>Are tempo travellers AC?</h3><p>Yes — both sizes. 17-seater has better duct reach to last row.</p>
       <h3>Can 17-seater fit in old Manali lanes?</h3><p>Tight. 12-seater easier.</p>
       <h3>Driver allowance for tempo?</h3><p>₹500-700/day. Bundled in our packages.</p>

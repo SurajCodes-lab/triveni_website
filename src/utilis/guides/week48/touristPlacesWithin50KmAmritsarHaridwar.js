@@ -171,7 +171,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '+₹11/km beyond', fare: '₹2,200', roundTrip: '₹3,800' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '+₹15/km beyond', fare: '₹2,500', roundTrip: 'On request' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '+₹18/km beyond', fare: '₹2,800', roundTrip: 'On request' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '+₹23/km beyond', fare: '₹2,800', roundTrip: 'On request' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '+₹25/km beyond', fare: '₹2,800', roundTrip: 'On request' },
     ],
     footnote: 'Extra kilometres and hours at the published local rates. Safari permits, rafting and parking at actual.',
     waText: 'Hi, I want a half-day local cab in Amritsar or Haridwar. City, places and date to follow.',

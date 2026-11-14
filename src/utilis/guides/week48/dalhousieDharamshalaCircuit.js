@@ -40,7 +40,7 @@ export const guide = {
 
   intro: [
     'The two towns get compared because they are the same distance from Delhi and both sit in the Dhauladhar foothills, but they are not alternatives so much as opposites. Dalhousie is colonial and quiet, a ridge of churches and pine with Khajjiar’s meadow behind it. Dharamshala’s upper town, McLeodganj, is Tibetan and busy, with the Dalai Lama’s temple, the Bhagsu walk, the cafés and the Triund trek. Choosing one means missing the other kind of hill town; the circuit means you do not have to.',
-    'The distances and times below are from the site’s corridor data and from the drivers who run this loop. Fares follow the rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum, tolls and Himachal entry at actual.',
+    'The distances and times below are from the site’s corridor data and from the drivers who run this loop. Fares follow the rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum, tolls and Himachal entry at actual.',
   ],
 
   timelineTitle: 'The circuit, day by day and kilometre by kilometre',
@@ -142,7 +142,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹11/km', fare: '₹16,500' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹15/km', fare: '₹22,500' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹18/km', fare: '₹27,000' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹23/km', fare: '₹34,500' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹25/km', fare: '₹34,500' },
     ],
     footnote: '1,500 km billed over five days (5 × 300 km). Starting from Chandigarh or Amritsar shortens the loop; ask for the fare from your city.',
     waText: 'Hi, I want the five-day Dalhousie and Dharamshala circuit by car from Delhi. Dates, vehicle and headcount to follow.',

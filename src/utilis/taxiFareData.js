@@ -1,7 +1,7 @@
 import { groupDigits } from '@/utilis/pricing';
 import { taxiFareFaqs } from './taxiFareFaqs';
 // src/utilis/taxiFareData.js - Complete data for 18 city taxi fare pages
-// Base Rates: Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km | Minimum Fare: ₹300
+// Base Rates: Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km | Minimum Fare: ₹300
 
 function generateFaqs(city, baseFare, comparisonWithOla) {
   return [

@@ -40,7 +40,7 @@ export default function Page() {
       fareChips={[
         { label: 'Sedan (Dzire/Etios)', value: '₹11/km' },
         { label: 'SUV (Ertiga/Innova)', value: '₹14–18/km' },
-        { label: 'Tempo Traveller', value: '₹23/km' },
+        { label: 'Tempo Traveller', value: '₹24/km' },
       ]}
       serviceType="TaxiService"
       faqs={[

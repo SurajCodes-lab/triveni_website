@@ -86,7 +86,7 @@ export const guide = {
       { from: 'Bhuntar airport', distance: '10 km', time: '20 min', road: 'NH-3', fare: '₹2,200 local' },
       { from: 'Amritsar', distance: '360 km', time: '8 hrs', road: 'via Jalandhar, Hoshiarpur, Mandi', fare: '₹3,960' },
     ],
-    footnote: 'Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km. A three-day Chandigarh–Kullu–Chandigarh sedan round trip bills ₹9,900 (three days at the minimum); from Delhi, ₹11,000.',
+    footnote: 'Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km. A three-day Chandigarh–Kullu–Chandigarh sedan round trip bills ₹9,900 (three days at the minimum); from Delhi, ₹11,000.',
   },
 
   sections: [
@@ -129,7 +129,7 @@ export const guide = {
       eyebrow: 'Groups',
       heading: 'Which vehicle for a Kullu Dussehra trip?',
       paras: [
-        'A sedan is fine on the Chandigarh–Kullu road in October; for a family with luggage or anyone prone to car sickness in the gorge an Innova Crysta is more comfortable, at ₹18/km. Groups travel best in a Tempo Traveller, which at ₹23/km for twelve seats is cheaper per head than two cars and keeps everyone together for the valley day trips; the Delhi to Kullu tempo page quotes the group fares.',
+        'A sedan is fine on the Chandigarh–Kullu road in October; for a family with luggage or anyone prone to car sickness in the gorge an Innova Crysta is more comfortable, at ₹18/km. Groups travel best in a Tempo Traveller, which at ₹24/km for twelve seats is cheaper per head than two cars and keeps everyone together for the valley day trips; the Delhi to Kullu tempo page quotes the group fares.',
       ],
       link: { label: 'Delhi to Kullu by Tempo Traveller', href: '/tempo-traveller/delhi-to-kullu' },
     },

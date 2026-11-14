@@ -7,7 +7,8 @@
 // package price. Every value comes from the same records the page itself
 // renders, computed with the same rate-card function; where a record lacks
 // the fields, no fact is returned rather than a guess. Server-only.
-import { fareFor, rupees, groupDigits } from '@/utilis/pricing';
+import { fareFor, rupees, groupDigits, OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { rateText } from '@/utilis/groupVehicleRates';
 import { cityRoutesData, basicCityRoutes, defaultRoutes } from '@/utilis/cityRoutesData';
 import { getOneWayRoute } from '@/utilis/oneWayCabData';
 import { roundTripRoutes } from '@/utilis/roundTripData';
@@ -100,13 +101,19 @@ export function pageFact(path) {
       const [o, d] = rest.split('-to-');
       const dr = getDistanceRoute(rest);
       const dk = dr ? km(dr.distance) : null;
-      const fare = dk && top === 'tempo-traveller' ? `; 12-seater ${rupees(fareFor(dk, 'tempo').amount)} one way on the rate card (₹23/km, 300 km minimum)` : '';
+      // A tempo traveller is never quoted one way: the coach has no return load,
+      // so a one-way booking is billed as a round trip either way. Saying "one
+      // way" here promised a half-journey price that is not offered. The rate
+      // also came from the card rather than a literal — see groupVehicleRates.js.
+      const fare = dk && top === 'tempo-traveller'
+        ? `; 12-seater from ${rupees(fareFor(dk, 'tempo').amount)}, billed as a round trip (${rateText('deluxe', 12)}, ${OUTSTATION_MIN_KM} km minimum)`
+        : '';
       return dr && dk ? `${title(o)} to ${title(d)} by ${vehicle}: ${kmText(dr.distance)}${dr.duration ? `, ${dr.duration}` : ''}${fare}.` : null;
     }
     const cityName = Object.keys(tempoCities).find((n) => tempoCities[n].slug === rest);
     if (!cityName) return null;
     const n = (tempoRoutes[cityName] || []).length;
-    return `${vehicle} in ${cityName}: ${n} outstation routes; a 12-seater tempo traveller is ${rupees(fareFor(300, 'tempo').amount)} a day on the rate card (300 km at ₹23/km), driver and fuel included.`;
+    return `${vehicle} in ${cityName}: ${n} outstation routes; a 12-seater tempo traveller is ${rupees(fareFor(300, 'tempo').amount)} a day on the rate card (300 km at ₹25/km), driver and fuel included.`;
   }
   if (top === 'local-taxi' && rest) {
     const c = getLocalTaxiCity(rest);
@@ -144,7 +151,7 @@ export function pageFact(path) {
     const tf = getTaxiFareCity(top);
     const name = cityName || (tf && tf.city) || null;
     if (!name) return null;
-    return `Cabs in ${name}: sedan ₹11/km, Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater tempo traveller ₹23/km on the rate card, driver and fuel included; outstation bills a 300 km minimum per day, tolls and parking extra.`;
+    return `Cabs in ${name}: sedan ₹11/km, Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater tempo traveller ₹25/km on the rate card, driver and fuel included; outstation bills a 300 km minimum per day, tolls and parking extra.`;
   }
   return null;
 }

@@ -3594,7 +3594,7 @@ export const sightseeingTours = {
         tempoTraveller: 30000,
         tempoTraveller17: 35500,
         currency: "INR",
-        extraKm: "Sedan ₹11/km, SUV ₹15/km, Tempo Traveller ₹23/km"
+        extraKm: "Sedan ₹11/km, SUV ₹15/km, Tempo Traveller ₹24/km"
       },
       highlights: [
         "Delhi - Red Fort, Qutub Minar, India Gate, Lotus Temple, Akshardham",
@@ -3639,7 +3639,7 @@ export const sightseeingTours = {
         "Elephant ride at Amber Fort (₹1,100-1400)",
         "Camera fees at monuments",
         "Personal expenses and shopping",
-        "Extra kilometers beyond 900-1000 km (₹11/km Sedan, ₹15/km SUV, ₹23/km Tempo Traveller)"
+        "Extra kilometers beyond 900-1000 km (₹11/km Sedan, ₹15/km SUV, ₹24/km Tempo Traveller)"
       ],
       bestTimeToVisit: "October to March (pleasant weather). Avoid summer (April-June) due to extreme heat in all three cities.",
       difficulty: "Easy to Moderate (involves extensive walking at monuments, long drives)",
@@ -3841,7 +3841,7 @@ export const sightseeingTours = {
         tempoTraveller: 41500,
         tempoTraveller17: 45000,
         currency: "INR",
-        extraKm: "Sedan ₹11/km, SUV ₹15/km, Tempo Traveller ₹23/km"
+        extraKm: "Sedan ₹11/km, SUV ₹15/km, Tempo Traveller ₹24/km"
       },
       highlights: [
         "Delhi - Extended exploration including Chandni Chowk, Akshardham Temple",
@@ -3894,7 +3894,7 @@ export const sightseeingTours = {
         "Elephant ride at Amber Fort (₹1,100-1400)",
         "Camera fees at monuments",
         "Personal expenses and shopping",
-        "Extra kilometers beyond 1200 km (₹11/km Sedan, ₹15/km SUV, ₹23/km Tempo Traveller)"
+        "Extra kilometers beyond 1200 km (₹11/km Sedan, ₹15/km SUV, ₹24/km Tempo Traveller)"
       ],
       bestTimeToVisit: "October to March. Best months are November and February for comfortable weather.",
       difficulty: "Easy to Moderate (more relaxed pace than 3-day tour)",
@@ -4165,7 +4165,7 @@ export const sightseeingTours = {
         tempoTraveller: 51500,
         tempoTraveller17: 55000,
         currency: "INR",
-        extraKm: "Sedan ₹11/km, SUV ₹15/km, Tempo Traveller ₹23/km"
+        extraKm: "Sedan ₹11/km, SUV ₹15/km, Tempo Traveller ₹24/km"
       },
       highlights: [
         "Delhi - Complete exploration including hidden gems and local experiences",
@@ -4215,7 +4215,7 @@ export const sightseeingTours = {
         "Craft workshop visits",
         "Camera fees at monuments",
         "Personal expenses and shopping",
-        "Extra kilometers beyond 1500 km (₹11/km Sedan, ₹15/km SUV, ₹23/km Tempo Traveller)"
+        "Extra kilometers beyond 1500 km (₹11/km Sedan, ₹15/km SUV, ₹24/km Tempo Traveller)"
       ],
       bestTimeToVisit: "October to March. November is ideal for Pushkar Camel Fair (if included).",
       difficulty: "Easy (most relaxed pace, suitable for all ages)",

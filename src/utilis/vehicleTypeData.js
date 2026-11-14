@@ -1,3 +1,4 @@
+import { rateFrom } from './groupVehicleRates';
 import { groupDigits } from '@/utilis/pricing';
 // src/utilis/vehicleTypeData.js
 // Data for the three "vehicle type" hub pages built to demo the new design
@@ -87,7 +88,7 @@ export const vehicleTypeData = {
     name: "Tempo Traveller on Rent",
     shortName: "Tempo Traveller",
     model: "Force Traveller 3350 / 4020",
-    perKm: 23,
+    perKm: rateFrom('deluxe', 9),
     localRate: "₹6,000 – ₹9,500 / day",
     localKm: "80 km / 8 hours",
     capacity: "12 to 26 passengers",
@@ -115,31 +116,31 @@ export const vehicleTypeData = {
     seaters: [
       {
         seats: 12, name: "12 Seater", shortName: "12 Seater",
-        perKm: 23, capacity: "11 passengers + driver", luggage: "8–10 bags",
+        perKm: rateFrom('deluxe', 12), capacity: "11 passengers + driver", luggage: "8–10 bags",
         image: "/images/tempo/12_seater.jpg",
         blurb: "Tight-knit families & small corporate teams",
       },
       {
         seats: 16, name: "16 Seater", shortName: "16 Seater",
-        perKm: 25, capacity: "15 passengers + driver", luggage: "10–12 bags",
+        perKm: rateFrom('deluxe', 16), capacity: "15 passengers + driver", luggage: "10–12 bags",
         image: "/images/tempo/16_seater.jpg",
         blurb: "Mid-size wedding & college groups",
       },
       {
         seats: 17, name: "17 Seater", shortName: "17 Seater",
-        perKm: 25, capacity: "16 passengers + driver", luggage: "12–14 bags",
+        perKm: rateFrom('deluxe', 17), capacity: "16 passengers + driver", luggage: "12–14 bags",
         image: "/images/tempo/17_seater.jpg",
         blurb: "The all-rounder for outstation tours",
       },
       {
         seats: 20, name: "20 Seater", shortName: "20 Seater",
-        perKm: 28, capacity: "19 passengers + driver", luggage: "14–16 bags",
+        perKm: rateFrom('deluxe', 20), capacity: "19 passengers + driver", luggage: "14–16 bags",
         image: "/images/tempo/20_seater.jpg",
         blurb: "Large family & pilgrimage batches",
       },
       {
         seats: 26, name: "26 Seater", shortName: "26 Seater",
-        perKm: 31, capacity: "25 passengers + driver", luggage: "18–20 bags",
+        perKm: rateFrom('deluxe', 26), capacity: "25 passengers + driver", luggage: "18–20 bags",
         image: "/images/tempo/26_seater.jpg",
         blurb: "Corporate excursions & big tour groups",
       },
@@ -181,9 +182,9 @@ export const vehicleTypeData = {
     routes: VEHICLE_TYPE_ROUTES,
 
     tagline:
-      "The most-booked AC group vehicle in North India — 12 to 26 seater with driver, from ₹23/km.",
+      "The most-booked AC group vehicle in North India — 12 to 26 seater with driver, from ₹24/km.",
     intro:
-      "The Tempo Traveller is the backbone of Indian group travel. Force Motors' proven Traveller platform seats 12 to 26 passengers in air-conditioned comfort, with push-back seats, a music system, charging points and an experienced driver included. Whether it is a Delhi–Manali family holiday, a Haridwar pilgrimage, a Rajasthan wedding baraat or a corporate offsite, the right seater tempo keeps the whole group together for a fraction of what multiple cars would cost. Outstation trips start at ₹23/km with transparent, itemised pricing — no surge, no hidden charges.",
+      "The Tempo Traveller is the backbone of Indian group travel. Force Motors' proven Traveller platform seats 12 to 26 passengers in air-conditioned comfort, with push-back seats, a music system, charging points and an experienced driver included. Whether it is a Delhi–Manali family holiday, a Haridwar pilgrimage, a Rajasthan wedding baraat or a corporate offsite, the right seater tempo keeps the whole group together for a fraction of what multiple cars would cost. Outstation trips start at ₹24/km with transparent, itemised pricing — no surge, no hidden charges.",
     idealFor: [
       "Family & friend groups of 8 to 25",
       "Wedding baraat & guest shuttles",
@@ -195,7 +196,7 @@ export const vehicleTypeData = {
     specs: [
       ["Seating capacity", "12, 16, 17, 20 or 26 seater"],
       ["Vehicle model", "Force Traveller 3350 / 4020, AC"],
-      ["Outstation rate", "From ₹23/km (min 250 km/day)"],
+      ["Outstation rate", "From ₹24/km by seater (min 300 km/day)"],
       ["Local package", "₹6,000 – ₹9,500 for 80 km / 8 hrs"],
       ["Luggage capacity", "8 – 20 large suitcases"],
       ["Driver", "Experienced, verified, uniformed — included"],
@@ -213,12 +214,12 @@ export const vehicleTypeData = {
       {
         question: "What is the per km rate for a tempo traveller?",
         answer:
-          "Outstation tempo traveller rates start at ₹23/km for the 12 seater and scale to ₹31/km for the 26 seater, with a 250 km/day minimum. Local same-city packages run ₹6,000–₹9,500 for 80 km / 8 hours. Tolls, parking, state tax and driver allowance for overnight trips are charged at actuals and quoted upfront.",
+          "Outstation tempo traveller rates start at ₹25/km for the 12 seater and scale to ₹31/km for the 26 seater, with a 250 km/day minimum. Local same-city packages run ₹6,000–₹9,500 for 80 km / 8 hours. Tolls, parking, state tax and driver allowance for overnight trips are charged at actuals and quoted upfront.",
       },
     ],
 
     meta: {
-      title: "Tempo Traveller on Rent — 12 to 26 Seater AC from ₹23/km",
+      title: "Tempo Traveller on Rent — 12 to 26 Seater AC from ₹24/km",
       description:
         "Book AC Tempo Travellers (12, 16, 17, 20, 26 seater) with experienced drivers across Delhi, Agra, Jaipur, Manali & 50+ cities. Transparent ₹/km pricing, 4.9★ rated, 24/7 booking. Call 7668570551.",
       keywords:
@@ -235,7 +236,7 @@ export const vehicleTypeData = {
     name: "Force Urbania on Rent",
     shortName: "Force Urbania",
     model: "Force Urbania 2024+",
-    perKm: 25,
+    perKm: rateFrom('urbania', 9),
     localRate: "₹7,500 – ₹11,000 / day",
     localKm: "80 km / 8 hours",
     capacity: "10 to 17 passengers",
@@ -263,25 +264,25 @@ export const vehicleTypeData = {
     seaters: [
       {
         seats: 10, name: "10 Seater", shortName: "10 Seater",
-        perKm: 25, capacity: "9 passengers + driver", luggage: "10–12 bags",
+        perKm: rateFrom('urbania', 10), capacity: "9 passengers + driver", luggage: "10–12 bags",
         image: "/images/tempo/12_seater.jpg",
         blurb: "VIP & executive small groups",
       },
       {
         seats: 12, name: "12 Seater", shortName: "12 Seater",
-        perKm: 27, capacity: "11 passengers + driver", luggage: "12–14 bags",
+        perKm: rateFrom('urbania', 12), capacity: "11 passengers + driver", luggage: "12–14 bags",
         image: "/images/tempo/16_seater.jpg",
         blurb: "Premium family & business travel",
       },
       {
         seats: 13, name: "13 Seater", shortName: "13 Seater",
-        perKm: 28, capacity: "12 passengers + driver", luggage: "12–14 bags",
+        perKm: rateFrom('urbania', 13), capacity: "12 passengers + driver", luggage: "12–14 bags",
         image: "/images/tempo/17_seater.jpg",
         blurb: "The most-booked Urbania layout",
       },
       {
         seats: 17, name: "17 Seater", shortName: "17 Seater",
-        perKm: 30, capacity: "16 passengers + driver", luggage: "14–16 bags",
+        perKm: rateFrom('urbania', 17), capacity: "16 passengers + driver", luggage: "14–16 bags",
         image: "/images/tempo/20_seater.jpg",
         blurb: "Maximum capacity Urbania",
       },
@@ -337,7 +338,7 @@ export const vehicleTypeData = {
     specs: [
       ["Seating capacity", "10, 12, 13 or 17 seater"],
       ["Vehicle model", "Force Urbania 2024+, AC"],
-      ["Outstation rate", "₹25–30/km by seater (min 250 km/day)"],
+      ["Outstation rate", "₹36–45/km by seater (min 300 km/day)"],
       ["Local package", "₹7,500 – ₹11,000 for 80 km / 8 hrs"],
       ["Luggage capacity", "10 – 16 large suitcases"],
       ["Driver", "Experienced, uniformed, English-speaking — included"],
@@ -355,7 +356,7 @@ export const vehicleTypeData = {
       {
         question: "What is the per km rate for a Force Urbania?",
         answer:
-          "Force Urbania outstation runs ₹25/km for the 10 seater, ₹27/km for the 12 seater, ₹28/km for the 13 seater and ₹30/km for the 17 seater, with a 250 km/day minimum. Local packages run ₹7,500–₹11,000 for 80 km / 8 hours. Driver allowance, tolls and parking are at actuals and quoted upfront.",
+          "Force Urbania outstation runs ₹36/km for the 10 seater, ₹36/km for the 12 seater, ₹38/km for the 13 seater and ₹38/km for the 17 seater, with a 250 km/day minimum. Local packages run ₹7,500–₹11,000 for 80 km / 8 hours. Driver allowance, tolls and parking are at actuals and quoted upfront.",
       },
     ],
 
@@ -377,7 +378,7 @@ export const vehicleTypeData = {
     name: "Maharaja Tempo Traveller on Rent",
     shortName: "Maharaja Tempo",
     model: "Force Traveller Maharaja spec",
-    perKm: 26,
+    perKm: rateFrom('maharaja', 9),
     localRate: "₹9,000 – ₹13,000 / day",
     localKm: "80 km / 8 hours",
     capacity: "12 to 17 passengers",
@@ -405,13 +406,13 @@ export const vehicleTypeData = {
     seaters: [
       {
         seats: 12, name: "Maharaja 12 Seater", shortName: "Maharaja 12",
-        perKm: 26, capacity: "11 passengers + driver", luggage: "10–12 bags",
+        perKm: rateFrom('maharaja', 12), capacity: "11 passengers + driver", luggage: "10–12 bags",
         image: "/images/tempo/12_seater.jpg",
         blurb: "Royal weddings & VIP family tours",
       },
       {
         seats: 17, name: "Maharaja 17 Seater", shortName: "Maharaja 17",
-        perKm: 30, capacity: "16 passengers + driver", luggage: "12–14 bags",
+        perKm: rateFrom('maharaja', 17), capacity: "16 passengers + driver", luggage: "12–14 bags",
         image: "/images/tempo/17_seater.jpg",
         blurb: "The flagship luxury group vehicle",
       },
@@ -467,7 +468,7 @@ export const vehicleTypeData = {
     specs: [
       ["Seating capacity", "12 or 17 seater (Maharaja spec)"],
       ["Vehicle model", "Force Traveller Maharaja spec, AC"],
-      ["Outstation rate", "From ₹26/km (min 250 km/day)"],
+      ["Outstation rate", "From ₹33/km (min 300 km/day)"],
       ["Local package", "₹9,000 – ₹13,000 for 80 km / 8 hrs"],
       ["Luggage capacity", "10 – 14 large suitcases"],
       ["Driver", "Experienced, uniformed — included"],
@@ -490,7 +491,7 @@ export const vehicleTypeData = {
     ],
 
     meta: {
-      title: "Maharaja Tempo Traveller on Rent — Luxury Seater from ₹26/km",
+      title: "Maharaja Tempo Traveller on Rent — Luxury Seater from ₹28/km",
       description:
         "Hire the luxury Maharaja Tempo Traveller with wide reclining captain seats, ambient cabin and zoned AC. Perfect for weddings, corporate events & family tours. 50+ cities. Call 7668570551.",
       keywords:
@@ -534,7 +535,7 @@ export function getVehicleSeaterData(typeSlug, seatsKey) {
     ["Seating capacity", seater.capacity],
     ["Recommended group size", `${Math.max(2, seater.seats - 2)} – ${seater.seats - 1} people`],
     ["Vehicle model", type.model],
-    ["Outstation rate", `From ₹${groupDigits(seater.perKm)}/km (min 250 km/day)`],
+    ["Outstation rate", `From ₹${groupDigits(seater.perKm)}/km (min 300 km/day)`],
     ["Luggage capacity", seater.luggage],
     ["Air conditioning", "Fully AC, front + rear vents"],
     ["Driver", "Experienced, verified, uniformed — included"],

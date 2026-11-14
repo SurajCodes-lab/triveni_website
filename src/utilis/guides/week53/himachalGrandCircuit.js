@@ -49,7 +49,7 @@ export const guide = {
   intro: [
     'The thing to understand about a Himachal circuit is that kilometres tell you almost nothing. Shimla to Manali is 250 km and takes seven to eight hours. Dharamshala to Dalhousie is 120 km and takes four. A plains driver looking at a map will plan this trip badly, and the commonest result is three towns seen from a car window.',
     'The nine-day version below has six driving days and three local ones, which is the minimum that gives each town a proper day. Distances and times are from the site’s corridor data and from the drivers who run this loop through the season.',
-    'Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km — on a 300 km per day minimum, with tolls, parking, Himachal entry and the driver night allowance at actual.',
+    'Fares follow the published rate card — sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km — on a 300 km per day minimum, with tolls, parking, Himachal entry and the driver night allowance at actual.',
   ],
 
   timelineTitle: 'The circuit, day by day and kilometre by kilometre',

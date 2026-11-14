@@ -4,6 +4,7 @@ import QuickAnswer from '@/components/seo/QuickAnswer';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { OUTSTATION_MIN_KM, PER_KM } from '@/utilis/pricing';
+import { rateText } from '@/utilis/groupVehicleRates';
 
 export const revalidate = 3600;
 
@@ -12,14 +13,14 @@ const BASE = 'https://www.trivenicabs.in';
 export const metadata = {
   title: tightenTitle('Taxi Fare Calculator India 2026 — Cab, Tempo & Bus Rates in 10 Seconds'),
   description:
-    tightenDescription('Free taxi fare calculator: sedan ₹11/km, SUV ₹15–18/km, tempo traveller ₹23–31/km, bus from ₹30/km. Enter your route, get the all-inclusive fare instantly — fuel, driver and GST included.'),
+    tightenDescription('Free taxi fare calculator: sedan ₹11/km, SUV ₹15–18/km, tempo traveller from ₹24/km, bus from ₹30/km. Enter your route, get the all-inclusive fare instantly — fuel, driver and GST included.'),
   keywords:
     'taxi fare calculator, cab fare calculator india, outstation cab fare calculator, tempo traveller fare calculator, delhi taxi fare per km, cab rate calculator 2026',
   alternates: { canonical: `${BASE}/fare-calculator` },
   openGraph: {
     title: 'Taxi Fare Calculator — Instant All-Inclusive Cab Rates',
     description:
-      'Work out any one-way or round-trip fare in seconds. Sedan ₹11/km · SUV ₹15–18 · Tempo ₹23–31 · Bus ₹30+. No hidden charges.',
+      'Work out any one-way or round-trip fare in seconds. Sedan ₹11/km · SUV ₹15–18 · Tempo from ₹24 · Bus ₹30+. No hidden charges.',
     url: `${BASE}/fare-calculator`,
     type: 'website',
     siteName: 'Triveni Cabs™',
@@ -31,11 +32,21 @@ const RATE_ROWS = [
   ['Sedan (Dzire / Etios)', '₹11/km', '4 passengers', 'One-way discount applies'],
   ['SUV Ertiga', '₹15/km', '6 passengers', 'One-way discount applies'],
   ['SUV Innova Crysta', '₹18/km', '7 passengers', 'One-way discount applies'],
-  ['Tempo Traveller 12-seater', '₹23/km', '12 passengers', 'Billed as round trip'],
-  ['Tempo Traveller 16-seater', '₹25/km', '16 passengers', 'Billed as round trip'],
-  ['Tempo Traveller 17-seater', '₹25/km', '17 passengers', 'Billed as round trip'],
-  ['Tempo Traveller 20-seater', '₹31/km', '20 passengers', 'Billed as round trip'],
-  ['Tempo Traveller 26-seater', '₹31/km', '26 passengers', 'Billed as round trip'],
+  // Week 58: rates read from the issued card. The round-trip note stays on every
+  // row — a tempo has no return load, so a one-way booking is billed both ways.
+  ['Tempo Traveller 9-seater', rateText('deluxe', 9), '9 passengers', 'Billed as round trip'],
+  ['Tempo Traveller 12-seater', rateText('deluxe', 12), '12 passengers', 'Billed as round trip'],
+  ['Tempo Traveller 14/15-seater', rateText('deluxe', 15), '15 passengers', 'Billed as round trip'],
+  ['Tempo Traveller 16/17-seater', rateText('deluxe', 17), '17 passengers', 'Billed as round trip'],
+  ['Tempo Traveller 20-seater', rateText('deluxe', 20), '20 passengers', 'Billed as round trip'],
+  ['Tempo Traveller 25/26-seater', rateText('deluxe', 26), '26 passengers', 'Billed as round trip'],
+  ['Maharaja Tempo 9-seater', rateText('maharaja', 9), '9 passengers', 'Billed as round trip'],
+  ['Maharaja Tempo 12-seater', rateText('maharaja', 12), '12 passengers', 'Billed as round trip'],
+  ['Maharaja Tempo 15/16-seater', rateText('maharaja', 16), '16 passengers', 'Billed as round trip'],
+  ['Force Urbania 9-seater', rateText('urbania', 9), '9 passengers', 'Billed as round trip'],
+  ['Force Urbania 12/13-seater', rateText('urbania', 13), '13 passengers', 'Billed as round trip'],
+  ['Force Urbania 16/17-seater', rateText('urbania', 17), '17 passengers', 'Billed as round trip'],
+  ['Maharaja Urbania VIP 9/12-seater', rateText('urbaniaVip', 12), '12 passengers', 'Billed as round trip'],
   ['Bus (22–56 seater)', 'from ₹30/km', 'up to 56', 'Billed as round trip'],
 ];
 
@@ -46,7 +57,7 @@ export default function FareCalculatorPage() {
   const faqs = [
     {
       question: 'How much does a taxi cost per km in India?',
-      answer: `A chauffeur-driven sedan is ₹${PER_KM.sedan}/km, an Ertiga ₹${PER_KM.ertiga}/km, an Innova Crysta ₹${PER_KM.innova}/km and a Tempo Traveller from ₹${PER_KM.tempo}/km, rising to ₹31/km for the 20 and 26-seaters. Those rates already include fuel, the driver and GST. Tolls, state entry permits and parking are charged at actual on top.`,
+      answer: `A chauffeur-driven sedan is ₹${PER_KM.sedan}/km, an Ertiga ₹${PER_KM.ertiga}/km, an Innova Crysta ₹${PER_KM.innova}/km and a Tempo Traveller from ₹${PER_KM.tempo}/km, rising to ₹36/km for the 20 and 26-seaters. Those rates already include fuel, the driver and GST. Tolls, state entry permits and parking are charged at actual on top.`,
     },
     {
       question: 'Why is my short trip costing more per km than a long one?',
@@ -89,7 +100,7 @@ export default function FareCalculatorPage() {
       'Estimate any outstation cab fare in India with per-km rates: distance × rate, with a 300 km/day minimum for outstation trips.',
     totalTime: 'PT1M',
     step: [
-      { '@type': 'HowToStep', position: 1, name: 'Pick the vehicle', text: 'Sedan ₹11/km, SUV ₹15–18/km, Tempo Traveller ₹23–31/km by seater, Bus from ₹30/km.' },
+      { '@type': 'HowToStep', position: 1, name: 'Pick the vehicle', text: 'Sedan ₹11/km, SUV ₹15–18/km, Tempo Traveller from ₹24/km by seater, Bus from ₹30/km.' },
       { '@type': 'HowToStep', position: 2, name: 'Enter the route', text: 'Type origin and destination — the calculator uses the real road distance.' },
       { '@type': 'HowToStep', position: 3, name: 'Read the all-inclusive fare', text: 'Fuel, driver allowance and GST included. Tolls and state tax at actuals. Tempo and bus one-way trips bill as round trips.' },
     ],
@@ -131,11 +142,11 @@ export default function FareCalculatorPage() {
               <QuickAnswer
                 tone="dark"
                 question="How much does a taxi cost per km in India?"
-                answer="With Triveni Cabs™ a sedan costs ₹11/km, an SUV ₹15–18/km, a tempo traveller ₹23–31/km depending on seater, and a 22–56 seater bus from ₹30/km — all-inclusive of fuel, driver and GST. Outstation trips bill a 300 km/day minimum, and tempo/bus one-way trips are charged as round trips."
+                answer="With Triveni Cabs™ a sedan costs ₹11/km, an SUV ₹15–18/km, a tempo traveller from ₹24/km depending on seater, and a 22–56 seater bus from ₹30/km — all-inclusive of fuel, driver and GST. Outstation trips bill a 300 km/day minimum, and tempo/bus one-way trips are charged as round trips."
                 facts={[
                   { label: 'Sedan', value: '₹11/km' },
                   { label: 'SUV', value: '₹15–18/km' },
-                  { label: 'Tempo', value: '₹23–31/km' },
+                  { label: 'Tempo', value: 'from ₹24/km' },
                   { label: 'Bus', value: 'from ₹30/km' },
                 ]}
               />

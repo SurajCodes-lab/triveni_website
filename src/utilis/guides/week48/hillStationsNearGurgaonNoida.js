@@ -38,7 +38,7 @@ export const guide = {
 
   intro: [
     'There is no hill station within three hours of either city; the Himalaya begins about 250 km north-east of Noida and 300 km north of Gurgaon. So the question is really which hill station costs you the least road, and that depends on which door of the National Capital Region you leave by. Noida has the Meerut and Dehradun expressways at its doorstep and the Uttarakhand hills are its natural direction; Gurgaon has NH-44 and the Himachal foothills are marginally closer for it, though the Uttarakhand hills are reachable via the Eastern Peripheral in the same time.',
-    'Distances below are from Sector 18 in Noida and from Cyber City in Gurgaon. Fares follow the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum, tolls and hill-state entry at actual.',
+    'Distances below are from Sector 18 in Noida and from Cyber City in Gurgaon. Fares follow the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum, tolls and hill-state entry at actual.',
   ],
 
   bands: [
@@ -99,7 +99,7 @@ export const guide = {
       { place: 'Dharamshala', noida: '520 km · 10 hrs', gurgaon: '500 km · 9.5 hrs', road: 'NH-44, NH-503 via Una', sedan: '₹11,000–11,440' },
       { place: 'Manali', noida: '580 km · 11 hrs', gurgaon: '560 km · 11 hrs', road: 'NH-44, NH-3 via Mandi', sedan: '₹12,320–12,760' },
     ],
-    footnote: 'Three-day fare = the greater of the actual round-trip distance or 3 × 300 km, at ₹11/km; where the two cities differ, the range runs from the Gurgaon figure to the Noida figure. Tolls, Himachal or Uttarakhand entry and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹23/km on the same rules.',
+    footnote: 'Three-day fare = the greater of the actual round-trip distance or 3 × 300 km, at ₹11/km; where the two cities differ, the range runs from the Gurgaon figure to the Noida figure. Tolls, Himachal or Uttarakhand entry and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km on the same rules.',
   },
 
   sections: [
@@ -159,7 +159,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹11/km', fare: '₹9,900' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹15/km', fare: '₹13,500' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹18/km', fare: '₹16,200' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹23/km', fare: '₹20,700' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹25/km', fare: '₹20,700' },
     ],
     footnote: '900 km billed over three days. Tolls, parking and hill-state entry at actual. A two-day version bills 600 km.',
     waText: 'Hi, I want a three-day hill station cab from Gurgaon or Noida. Sector, destination and dates to follow.',

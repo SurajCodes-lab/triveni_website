@@ -1,3 +1,4 @@
+import { TEMPO_DEFAULT_PER_KM } from './groupVehicleRates';
 /**
  * Canonical fare policy — single source of truth
  * ==============================================
@@ -42,8 +43,13 @@ export const LOCAL_PACKAGE = {
   base: { sedan: 2200, ertiga: 2500, suv: 2500, innova: 2800, tempo: 2800 },
 };
 
-/** Per-km rates by vehicle key, used for outstation billing and for local extra km. */
-export const PER_KM = { sedan: 11, ertiga: 15, suv: 15, innova: 18, tempo: 23 };
+/** Per-km rates by vehicle key, used for outstation billing and for local extra km.
+ *
+ * Week 58: the tempo rate is no longer a literal. Group vehicles are priced by
+ * class and seat count from the issued rate card in groupVehicleRates.js, and a
+ * bare "tempo" resolves to the 12-seater deluxe floor. Putting a number back
+ * here would let the engine disagree with the card and with the pages. */
+export const PER_KM = { sedan: 11, ertiga: 15, suv: 15, innova: 18, tempo: TEMPO_DEFAULT_PER_KM };
 
 /**
  * Resolve the fare for one vehicle on one route.

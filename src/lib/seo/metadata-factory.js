@@ -739,7 +739,7 @@ export function generateEventMetadata({ eventType, city, slug }) {
 /**
  * Tempo route listing copy, Week 48 (workstream C3).
  *
- * The old formula was "<pair> Tempo ₹23/km — 12-26 Seater AC 4.9★ | Book". On
+ * The old formula was "<pair> Tempo ₹36/km — 12-26 Seater AC 4.9★ | Book". On
  * the five pages GSC ranked 4th-10th it earned 0.32% CTR from 23,241
  * impressions, and the reasons are visible in the rendered titles:
  *

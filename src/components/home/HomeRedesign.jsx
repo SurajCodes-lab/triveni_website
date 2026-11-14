@@ -360,7 +360,7 @@ const RATE_CARD = [
   { vehicle: 'Sedan — Dzire, Etios', seats: '4 seats', rate: '₹11/km' },
   { vehicle: 'Ertiga SUV', seats: '6 seats', rate: '₹15/km' },
   { vehicle: 'Innova Crysta', seats: '7 seats', rate: '₹18/km' },
-  { vehicle: 'Tempo Traveller', seats: '12–26 seats', rate: '₹23/km' },
+  { vehicle: 'Tempo Traveller', seats: '12–26 seats', rate: '₹24/km' },
 ];
 
 const TOLL_LINKS = [

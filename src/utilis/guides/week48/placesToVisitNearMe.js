@@ -125,7 +125,7 @@ export const guide = {
       { place: 'Nainital', ring: 'Within 300 km', distance: '300 km', time: '6.5–7 hrs', day: 'Two nights', fare: '₹3,300 one-way' },
       { place: 'Kasauli', ring: 'Within 300 km', distance: '300 km', time: '5.5–6 hrs', day: 'One or two nights', fare: '₹3,300 one-way' },
     ],
-    footnote: 'Round trips bill per day: a same-day return or two days is ₹6,600 for a sedan. Tolls, parking and monument tickets are extra. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹23/km on the same rules.',
+    footnote: 'Round trips bill per day: a same-day return or two days is ₹6,600 for a sedan. Tolls, parking and monument tickets are extra. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km on the same rules.',
   },
 
   sections: [
@@ -179,7 +179,7 @@ export const guide = {
       { vehicle: 'Sedan, outstation same-day return', seats: '4', rate: '₹11/km', fare: '₹6,600' },
       { vehicle: 'Ertiga / SUV, outstation one-way (up to 300 km)', seats: '6', rate: '₹15/km', fare: '₹4,500' },
       { vehicle: 'Innova Crysta, outstation one-way (up to 300 km)', seats: '6–7', rate: '₹18/km', fare: '₹5,400' },
-      { vehicle: 'Tempo Traveller 12-seater, outstation one-way (up to 300 km)', seats: '12', rate: '₹23/km', fare: '₹6,900' },
+      { vehicle: 'Tempo Traveller 12-seater, outstation one-way (up to 300 km)', seats: '12', rate: '₹25/km', fare: '₹6,900' },
     ],
     footnote: 'Local packages: extra kilometres at the vehicle’s per-km rate, extra hours as published. Outstation: tolls, parking and monument parking at actual.',
     waText: 'Hi, I want a cab for a day out from Delhi. Please share the fare for my destination and date.',

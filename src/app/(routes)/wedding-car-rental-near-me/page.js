@@ -36,7 +36,7 @@ export default function Page() {
       fareChips={[
         { label: 'Luxury sedan', value: 'from ₹15k' },
         { label: 'Mercedes/BMW', value: 'on request' },
-        { label: 'Baraat tempo', value: '₹23/km' },
+        { label: 'Baraat tempo', value: '₹24/km' },
       ]}
       serviceType="TaxiService"
       faqs={[

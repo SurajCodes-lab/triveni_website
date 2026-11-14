@@ -39,7 +39,7 @@ export const guide = {
 
   intro: [
     'Distances below are from Sector 18, and they assume you join the Noida Expressway before eight. The guide is split the way people actually plan: places that give a full day and get you home for dinner, and places that need a night. There is a separate place-by-place list for Noida; this page is about how to spend the weekend.',
-    'Fares come from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum. Tolls, including the Yamuna Expressway plazas, are paid at actual by the driver on FASTag.',
+    'Fares come from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum. Tolls, including the Yamuna Expressway plazas, are paid at actual by the driver on FASTag.',
   ],
 
   bands: [
@@ -161,7 +161,7 @@ export const guide = {
       { vehicle: 'Sedan (Swift Dzire, Etios)', seats: '4', rate: '₹11/km', fare: '₹3,300', roundTrip: '₹6,600' },
       { vehicle: 'Ertiga / SUV', seats: '6', rate: '₹15/km', fare: '₹4,500', roundTrip: '₹9,000' },
       { vehicle: 'Innova Crysta', seats: '6–7', rate: '₹18/km', fare: '₹5,400', roundTrip: '₹10,800' },
-      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹23/km', fare: '₹6,900', roundTrip: '₹13,800' },
+      { vehicle: 'Tempo Traveller (12-seater)', seats: '12', rate: '₹25/km', fare: '₹6,900', roundTrip: '₹13,800' },
     ],
     footnote: '300 km per day minimum. Trips whose round trip exceeds 600 km bill the actual distance.',
     waText: 'Hi, I want a weekend cab from Noida. Sector, destination, dates and headcount to follow.',
@@ -193,7 +193,7 @@ export const guide = {
     { question: 'Which hill station is nearest to Noida?', answer: 'By distance, Lansdowne at 250 km; by drive time, Mussoorie, the nearest full hill station, at about 270 km and five and a half hours via the Delhi–Dehradun expressway. Nainital is 280 km and six hours. See the dedicated guide to hill stations near Gurgaon and Noida for the full comparison.' },
     { question: 'Is Haridwar–Rishikesh a one-day or two-day trip from Noida?', answer: 'Two days. Haridwar is four hours away and the evening aarti at Har Ki Pauri is the reason to go, so stay the night and spend Sunday in Rishikesh. The same-day version exists but skips the aarti.' },
     { question: 'Do you pick up from Greater Noida and the Yamuna Expressway sectors?', answer: 'Yes. Noida, Greater Noida, Pari Chowk, Jewar and the expressway sectors are all in the Noida dispatch zone; Greater Noida pickups are closer to the Yamuna Expressway and save fifteen minutes on the Agra run.' },
-    { question: 'Is there a weekend surcharge on cabs from Noida?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹23/km, on a 300 km per day minimum.' },
+    { question: 'Is there a weekend surcharge on cabs from Noida?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km, on a 300 km per day minimum.' },
   ],
 
   related: [

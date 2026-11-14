@@ -45,7 +45,7 @@ export const guide = {
 
   intro: [
     'The useful way to read a list of places near Gurgaon is by ring, because the ring decides the trip. Within 100 km is a Sunday. Within 200 km is a full day out, or an easy night away. Within 300 km is a weekend, and the ring where the 300 km per day minimum makes every destination cost the same. Beyond 300 km is a long weekend, priced on the distance. The fifteen places below are the ones our Gurgaon list has always carried; what is new is the grouping, a paragraph on each, and a table that puts the season beside the distance.',
-    'Every distance, drive time and best month is from that list. Fares come from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum, tolls and parking at actual. Pickups dispatch from the Gurgaon zone, so a Cyber City, DLF, Golf Course Road or Sohna Road start goes straight onto NH-48 or the Sohna road without a detour through Delhi.',
+    'Every distance, drive time and best month is from that list. Fares come from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum, tolls and parking at actual. Pickups dispatch from the Gurgaon zone, so a Cyber City, DLF, Golf Course Road or Sohna Road start goes straight onto NH-48 or the Sohna road without a detour through Delhi.',
   ],
 
   bands: [

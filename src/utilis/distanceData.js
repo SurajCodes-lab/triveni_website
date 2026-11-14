@@ -3,7 +3,7 @@ import { buildReverseDistanceRoutes } from './distanceReverse';
 import { groupDigits } from '@/utilis/pricing';
 
 // src/utilis/distanceData.js - Complete data for 100 distance & travel guide pages
-// Pricing: outstation Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km (min 300 km billing).
+// Pricing: outstation Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km (min 300 km billing).
 // Short routes (< 100 km) are quoted from the published local half-day package
 // instead — see src/utilis/pricing.js for the policy and the reasoning.
 

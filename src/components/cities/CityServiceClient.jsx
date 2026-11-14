@@ -236,7 +236,7 @@ const vehicleTypes = [
   { type: 'Sedan', seats: '4', price: '₹11/km', image: '/images/car/swift_dzire.jpg', rating: '4.9' },
   { type: 'SUV Ertiga', seats: '6', price: '₹15/km', image: '/images/car/ertiga.jpg', rating: '4.8' },
   { type: 'SUV Innova', seats: '7', price: '₹18/km', image: '/images/car/innova_crysta.jpg', rating: '4.9' },
-  { type: 'Tempo Traveller', seats: '12-17', price: '₹23/km', image: '/images/tempo/17_seater.jpg', rating: '4.8' },
+  { type: 'Tempo Traveller', seats: '12-17', price: '₹24/km', image: '/images/tempo/17_seater.jpg', rating: '4.8' },
   { type: 'Mini Bus', seats: '22-27', price: '₹28/km', image: '/images/bus/25_SEATER_BUS.jpg', rating: '4.7' },
   { type: 'Luxury Bus', seats: '35-56', price: '₹35/km', image: '/images/bus/45_SEATER_BUS.jpg', rating: '4.8' }
 ];
@@ -1297,7 +1297,7 @@ export default function CityServiceClient({
                 Why Travellers Prefer Our Cabs in {formattedCityName}
               </h3>
               <ul className="list-disc pl-6 space-y-2 text-slate-700">
-                <li><strong>Lowest fares</strong> &mdash; Sedan from &#8377;11/km, SUV from &#8377;14/km, Tempo Traveller from &#8377;23/km</li>
+                <li><strong>Lowest fares</strong> &mdash; Sedan from &#8377;11/km, SUV from &#8377;14/km, Tempo Traveller from &#8377;24/km</li>
                 <li><strong>No hidden charges</strong> &mdash; Toll, parking, and driver allowance clearly stated upfront</li>
                 <li><strong>24/7 availability</strong> &mdash; Early morning flights, late-night arrivals &mdash; we never say no</li>
                 <li><strong>GPS-tracked rides</strong> &mdash; Real-time vehicle tracking shared with you and your family</li>

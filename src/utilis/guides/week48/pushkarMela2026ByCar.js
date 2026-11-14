@@ -86,7 +86,7 @@ export const guide = {
       { from: 'Jodhpur', distance: '190 km', time: '3.5 hrs', road: 'via Bilara and Merta', fare: '₹3,300' },
       { from: 'Udaipur', distance: '280 km', time: '5 hrs', road: 'NH-48 via Chittorgarh and Bhilwara', fare: '₹3,300' },
     ],
-    footnote: 'Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹23/km. A three-day Delhi–Pushkar–Delhi sedan round trip bills ₹9,900 (three days at the minimum exceeds the actual distance); from Jaipur, ₹9,900 for three days too.',
+    footnote: 'Ertiga ₹15/km, Innova Crysta ₹18/km, 12-seater Tempo Traveller ₹25/km. A three-day Delhi–Pushkar–Delhi sedan round trip bills ₹9,900 (three days at the minimum exceeds the actual distance); from Jaipur, ₹9,900 for three days too.',
   },
 
   sections: [
@@ -129,7 +129,7 @@ export const guide = {
       eyebrow: 'Onward',
       heading: 'What can I add to a Pushkar Mela trip by car?',
       paras: [
-        'Jaipur is on the way from Delhi and worth a night in either direction. Jodhpur is 190 km west of Pushkar and Udaipur 280 km south; the classic extension is Pushkar to Jodhpur to Udaipur and back to Jaipur, five or six days, which the Rajasthan itineraries on this site set out. Ranthambore is 220 km east via Tonk for a safari at the end. For groups, a Tempo Traveller does the Pushkar–Ajmer Sharif pairing over three days at ₹23/km.',
+        'Jaipur is on the way from Delhi and worth a night in either direction. Jodhpur is 190 km west of Pushkar and Udaipur 280 km south; the classic extension is Pushkar to Jodhpur to Udaipur and back to Jaipur, five or six days, which the Rajasthan itineraries on this site set out. Ranthambore is 220 km east via Tonk for a safari at the end. For groups, a Tempo Traveller does the Pushkar–Ajmer Sharif pairing over three days at ₹24/km.',
       ],
       link: { label: 'Delhi to Pushkar and Ajmer Sharif by Tempo Traveller', href: '/tempo-traveller/delhi-to-pushkar-ajmer-sharif' },
     },
@@ -173,7 +173,7 @@ export const guide = {
     { question: 'Where do cars park during the Pushkar Mela?', answer: 'On the perimeter of the fairground and along the Ajmer road, where the police direct them from the first day. Hotels on the Ajmer road and the resort belt are reachable by car; lakeside and old-town hotels are a walk from the nearest parking.' },
     { question: 'Where should I stay for the Pushkar Mela?', answer: 'Tented camps on the fairground side, lakeside guesthouses in the town, or the resorts on the Ajmer road; all book out by October. Ajmer, fourteen kilometres away, is the fallback with normal prices and a half-hour drive to the fair.' },
     { question: 'What is the nearest airport and railway station to Pushkar?', answer: 'Jaipur airport, 145 km and two and a half hours, is the nearest with regular flights; a cab meets arrivals and drives straight to Pushkar. Ajmer junction, 14 km away, is the nearest railway station.' },
-    { question: 'Is there a festival surcharge on the cab?', answer: 'No. Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹23/km on a 300 km per day minimum, tolls extra, on every date. Mela week books out early, especially the days around Kartik Purnima.' },
+    { question: 'Is there a festival surcharge on the cab?', answer: 'No. Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km on a 300 km per day minimum, tolls extra, on every date. Mela week books out early, especially the days around Kartik Purnima.' },
   ],
 
   related: [

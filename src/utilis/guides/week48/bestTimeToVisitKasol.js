@@ -42,7 +42,7 @@ export const guide = {
 
   intro: [
     'Kasol has two good seasons and two that need a warning, and the search results for this question tend to give you a weather panel and nothing else. This page goes month by month instead, because the thing that actually decides a Kasol trip is not the temperature but what the month does to the trail to Kheerganga, to the room rates on the riverside, and to the last 31 km of road up from Bhuntar.',
-    'Every fare on the page is from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹23/km, on a 300 km per day minimum with tolls and parking at actual. There is no season surcharge in May or at New Year. The temperatures are the same ranges the site has always published for Kasol, broken down by month so you can see where the edges of each season fall.',
+    'Every fare on the page is from the published rate card: Sedan ₹11/km, Ertiga or SUV ₹15/km, Innova Crysta ₹18/km and a 12-seater Tempo Traveller ₹25/km, on a 300 km per day minimum with tolls and parking at actual. There is no season surcharge in May or at New Year. The temperatures are the same ranges the site has always published for Kasol, broken down by month so you can see where the edges of each season fall.',
   ],
 
   bands: [

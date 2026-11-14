@@ -30,9 +30,9 @@ export const metadata = {
 };
 
 const TEMPO_OPTIONS = [
-  { vehicle: 'Maharaja 9-seater (1x1 captain seats)', perKm: '₹26/km', note: 'Small group · luxury seats' },
-  { vehicle: 'Maharaja 12-seater (2x1)', perKm: '₹28/km', note: 'Most popular for families' },
-  { vehicle: 'Force Urbania 12-seater', perKm: '₹27/km', note: 'Smoothest ride on mountains' },
+  { vehicle: 'Maharaja 9-seater (1x1 captain seats)', perKm: '₹28/km', note: 'Small group · luxury seats' },
+  { vehicle: 'Maharaja 12-seater (2x1)', perKm: '₹30/km', note: 'Most popular for families' },
+  { vehicle: 'Force Urbania 12-seater', perKm: '₹38/km', note: 'Smoothest ride on mountains' },
   { vehicle: '17-seater tempo (2x2)', perKm: '₹30/km', note: 'Larger groups' },
 ];
 

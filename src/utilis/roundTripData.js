@@ -1,7 +1,7 @@
 import { roundTripFaqs } from './roundTripFaqs';
 // src/utilis/roundTripData.js - Complete data for 25 round-trip route pages
 // Pricing: Round trip = one-way fare * 2 with 10% discount
-// Per km: Sedan ₹11/km, SUV ₹15/km, Tempo ₹23/km (min 300km billing per direction)
+// Per km: Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km (min 300km billing per direction)
 
 // Exported so the weekend-getaway pages quote round trips from the SAME model
 // the 79 live round-trip pages already publish, rather than introducing a second

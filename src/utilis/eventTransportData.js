@@ -130,7 +130,7 @@ export const eventFleet = [
     ideal: 'Group guests, relative transport',
     vehicles: ['12 Seater', '17 Seater', '20 Seater', '26 Seater Maharaja'],
     features: ['AC', 'Pushback Seats', 'Music', 'Charging Points'],
-    priceRange: '₹23/km',
+    priceRange: '₹33/km',
     icon: '🚐',
     image: '/images/tempo/17_seater.jpg',
     highlight: true

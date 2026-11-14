@@ -10,6 +10,7 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 import { chardhamRoutes, getChardhamExtendedFaqs, DHAM_FACTS } from '@/utilis/chardhamData';
 import { generateTempoMetadata } from '@/lib/seo/metadata-factory';
+import { rateFrom } from '@/utilis/groupVehicleRates';
 import { generateTempoServiceSchema } from '@/lib/seo/schema-generators';
 import { VERIFIED } from '@/lib/seo/business-rating';
 import { getRatingAndReviews, getYatraReviews } from '@/lib/seo/review-helpers';
@@ -256,7 +257,7 @@ export async function generateMetadata({ params }) {
       // showed before, which did not match the rate card. Title under 60 chars.
       title: tightenTitle(`Tempo Traveller in ${cityData.name} ₹6,900 a Day, 12-Seater | Hire`),
       description: tightenDescription(buildFareFirstDescription([
-        `12-seater tempo traveller in ${cityData.name} ₹6,900 a day (300 km at ₹23/km)`,
+        `12-seater tempo traveller in ${cityData.name} ₹6,900 a day (300 km at ₹25/km)`,
         '17 and 26 seater on request',
         `${routeCount}+ routes from ${cityData.name}`,
         'driver + fuel included, tolls extra',
@@ -277,7 +278,7 @@ export async function generateMetadata({ params }) {
       },
       openGraph: {
         title: `Tempo Traveller from ${cityData.name} | ${routeCount} Destinations | Book Online`,
-        description: `${cityData.tagline} - Book tempo traveller from ${cityData.name} to ${cityData.popularDestinations.join(', ')} and more. ₹20-28/km all-inclusive.`,
+        description: `${cityData.tagline} - Book tempo traveller from ${cityData.name} to ${cityData.popularDestinations.join(', ')} and more. ₹24-40/km all-inclusive.`,
         url: `https://www.trivenicabs.in/tempo-traveller/${route}`,
         type: 'website',
         locale: 'en_IN',
@@ -294,7 +295,7 @@ export async function generateMetadata({ params }) {
       },
       twitter: {
         card: 'summary_large_image',
-        title: `Tempo Traveller from ${cityData.name} | ${routeCount} Destinations | ₹23/km`,
+        title: `Tempo Traveller from ${cityData.name} | ${routeCount} Destinations | ₹24/km`,
         description: `${cityData.tagline} | Book tempo traveller to ${cityData.popularDestinations.join(', ')} | Call +91-7668570551`,
         site: '@trivenicabs',
         images: ['/images/tempo_hero_section.jpg'],
@@ -332,7 +333,9 @@ export async function generateMetadata({ params }) {
   const baseMeta = generateTempoMetadata({
     origin: originFormatted,
     destination: destinationFormatted,
-    price: '23/km',
+    // From the issued rate card, not a literal: the cheapest tempo is the
+    // 9-seater, so that is the honest "from" figure for the family.
+    price: `${rateFrom('deluxe', 9)}/km`,
     seats: '12-26',
     slug: route,
     estimate: buildTempoEstimate({ slug: route, origin: originFormatted, destination: destinationFormatted, routeMeta }),
@@ -599,7 +602,7 @@ export default async function TempoTravellerRoutePage({ params }) {
       "serviceType": "Tempo Traveller Rental",
       "name": `Tempo Traveller on Rent in ${cityData.name} — Triveni Cabs`,
       "brand": { "@type": "Brand", "name": "Triveni Cabs" },
-      "description": `Book 12-26 seater AC tempo traveller in ${cityData.name}. ${cityRoutes.length}+ routes to ${cityData.popularDestinations.join(', ')} and more. From ₹23/km all-inclusive.`,
+      "description": `Book 12-26 seater AC tempo traveller in ${cityData.name}. ${cityRoutes.length}+ routes to ${cityData.popularDestinations.join(', ')} and more. From ₹36/km all-inclusive.`,
       "provider": {
         "@type": "LocalBusiness",
         "@id": "https://www.trivenicabs.in/#organization",
@@ -645,7 +648,7 @@ export default async function TempoTravellerRoutePage({ params }) {
         // traveller in lucknow") rather than formal site copy, per
         // Workstream F's "FAQ questions in the searcher's words".
         question: `Tempo Traveller in ${cityData.name}: how much does it cost?`,
-        answer: `Tempo traveller hire in ${cityData.name} starts at ₹23/km for a 12-seater AC tempo and goes up to ₹31/km for a 26-seater Maharaja edition. Local 8-hour/80-km day packages start around ₹6,000. Fares include fuel and driver; tolls, parking and state taxes are extra. Call 7668570551 for an exact ${cityData.name} quote.`
+        answer: `Tempo traveller hire in ${cityData.name} starts at ₹25/km for a 12-seater AC tempo and goes up to ₹31/km for a 26-seater Maharaja edition. Local 8-hour/80-km day packages start around ₹6,000. Fares include fuel and driver; tolls, parking and state taxes are extra. Call 7668570551 for an exact ${cityData.name} quote.`
       },
       {
         question: `What seater tempo travellers are available in ${cityData.name}?`,
@@ -716,7 +719,7 @@ export default async function TempoTravellerRoutePage({ params }) {
     const cityArticleSchema = getArticleSchema({
       slug: `tempo-traveller/${route}`,
       headline: `Tempo Traveller in ${cityData.name} (2026) — Fares, Seater Options, Routes & Booking Guide`,
-      description: `Complete guide to hiring a 12-26 seater AC tempo traveller in ${cityData.name}: per-km fares from ₹23/km, local day packages, ${cityRoutes.length}+ outstation routes, wedding and corporate options.`,
+      description: `Complete guide to hiring a 12-26 seater AC tempo traveller in ${cityData.name}: per-km fares from ₹36/km, local day packages, ${cityRoutes.length}+ outstation routes, wedding and corporate options.`,
       image: '/images/tempo_hero_section.jpg',
       authorName: 'editorial',
       speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
@@ -952,7 +955,7 @@ export default async function TempoTravellerRoutePage({ params }) {
         "name": `What is the fare for ${originFormatted} to ${destinationFormatted} tempo traveller?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Tempo traveller fare from ${originFormatted} to ${destinationFormatted} starts at ₹23/km for 12 seater and goes up to ₹31/km for 26 seater AC tempo. ${routeDesc?.distance ? `The total distance is approximately ${routeDesc.distance}.` : ''} Price includes driver, fuel, and AC. Toll and parking extra. Call 7668570551 for exact quote.`
+          "text": `Tempo traveller fare from ${originFormatted} to ${destinationFormatted} starts at ₹25/km for 12 seater and goes up to ₹31/km for 26 seater AC tempo. ${routeDesc?.distance ? `The total distance is approximately ${routeDesc.distance}.` : ''} Price includes driver, fuel, and AC. Toll and parking extra. Call 7668570551 for exact quote.`
         }
       },
       {
@@ -1039,7 +1042,7 @@ export default async function TempoTravellerRoutePage({ params }) {
   const routeArticleSchema = getArticleSchema({
     slug: `tempo-traveller/${route}`,
     headline: `${originFormatted} to ${destinationFormatted} Tempo Traveller (2026) — Fare, Seater Options & Booking Guide`,
-    description: `Complete guide to booking a 12-26 seater AC tempo traveller from ${originFormatted} to ${destinationFormatted}${routeDesc?.distance ? ` (${routeDesc.distance})` : ''}. Fares from ₹23/km, all-inclusive of fuel, driver and tolls.`,
+    description: `Complete guide to booking a 12-26 seater AC tempo traveller from ${originFormatted} to ${destinationFormatted}${routeDesc?.distance ? ` (${routeDesc.distance})` : ''}. Fares from ₹36/km, all-inclusive of fuel, driver and tolls.`,
     image: '/images/tempo_hero_section.jpg',
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
