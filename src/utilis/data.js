@@ -1049,7 +1049,7 @@ import {
       cancellationCharge: "₹500",
       perDayLimit: "300 km per day minimum",
       variants: [
-        { name: "12 Seater", capacity: "11-12 Passengers", rate: "₹23/km", localRate: "₹6,000-7,500/Day" },
+        { name: "12 Seater", capacity: "11-12 Passengers", rate: "₹25/km", localRate: "₹6,000-7,500/Day" },
         { name: "16 Seater", capacity: "15-16 Passengers", rate: "₹25/km", localRate: "₹7,500-8,500/Day" },
         { name: "17 Seater", capacity: "14-17 Passengers", rate: "₹25/km", localRate: "₹9,000-10,500/Day", popular: true },
         { name: "20 Seater Luxury", capacity: "18-20 Passengers", rate: "₹27/km", localRate: "₹9,000-10,000/Day" },

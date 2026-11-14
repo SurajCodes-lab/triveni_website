@@ -250,7 +250,7 @@ const SERVICES = [
   {
     title: 'Tempo Traveller',
     desc: '12-26 seater for family & groups',
-    price: 'From ₹23/km',
+    price: 'From ₹24/km',
     icon: Users,
     href: '/tempo-traveller',
     gradient: 'from-amber-500 to-orange-600',

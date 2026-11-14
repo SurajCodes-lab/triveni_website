@@ -60,7 +60,7 @@ export const comparisonData = {
 
   'tempo-traveller-vs-mini-bus': {
     title: 'Tempo Traveller vs Mini Bus - Which is Better for Group Travel?',
-    metaDescription: 'Compare Tempo Traveller (12-17 seater) vs Mini Bus (20-27 seater) for group trips. Side-by-side comparison of capacity, pricing from ₹23/km, comfort.',
+    metaDescription: 'Compare Tempo Traveller (12-17 seater) vs Mini Bus (20-27 seater) for group trips. Side-by-side comparison of capacity, pricing from ₹24/km, comfort.',
     slug: 'tempo-traveller-vs-mini-bus',
     category: 'Group Travel',
     vehicle1: {
@@ -70,7 +70,7 @@ export const comparisonData = {
       seating: '12-17 passengers',
       bootSpace: 'Moderate boot area',
       acType: 'Roof-mounted AC',
-      ratePerKm: '₹23/km',
+      ratePerKm: '₹25/km',
       minimumCharge: '₹6,000 (250km/day)',
       fuelType: 'Diesel',
       mileage: '8-10 km/l',
@@ -310,7 +310,7 @@ export const comparisonData = {
       seating: '12-26 passengers',
       bootSpace: 'Moderate boot area',
       acType: 'Roof-mounted AC',
-      ratePerKm: '₹23/km',
+      ratePerKm: '₹25/km',
       minimumCharge: '₹5,500-7,000 (250km/day)',
       fuelType: 'Diesel',
       mileage: '7-10 km/l',

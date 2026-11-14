@@ -85,7 +85,7 @@ export const eventVehicles = {
     specs: [
       ["Seating options", "12, 16, 17, 20 & 26 seater"],
       ["Best group size", "10 – 25 guests per vehicle"],
-      ["Rate", "From ₹23/km (by seater size)"],
+      ["Rate", "From ₹24/km (by seater size)"],
       ["Configuration", "AC, pushback seats, music system, luggage space"],
       ["Use cases", "Weddings, offsites, transfers, small groups"],
     ],

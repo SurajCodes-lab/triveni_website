@@ -1847,7 +1847,7 @@ export const blogPosts30 = [
       <h2 class="speakable-headline">30-Second Answer Per Group Size</h2>
       <ul><li><strong>8-12 pax + hill route:</strong> 12-seater (better switchback handling)</li><li><strong>12-15 pax + plains:</strong> 17-seater</li><li><strong>16-17 pax:</strong> 17-seater (no choice)</li><li><strong>Mixed AC needs:</strong> 17-seater (better duct reach)</li></ul>
       <h2>The 12-Seater (Force Traveller 4020)</h2>
-      <p>Seats 12 + driver. ~10 km/L diesel. ₹23/km on the rate card, so ₹6,900 for a 300 km day. Easier hill-road handling. Boot fits 12 medium suitcases bare.</p>
+      <p>Seats 12 + driver. ~10 km/L diesel. ₹25/km on the rate card, so ₹7,500 for a 300 km day. Easier hill-road handling. Boot fits 12 medium suitcases bare.</p>
       <h2>The 17-Seater (Force Urbania)</h2>
       <p>Seats 17 + driver. ~9 km/L. Quoted on request per seater; the rate card publishes the 12-seater only. More luggage room. AC duct reaches all rows (12-seater AC weak in last row).</p>
       <h2>Per-Head Cost Math</h2>

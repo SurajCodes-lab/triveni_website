@@ -353,7 +353,7 @@ const structuredData = {
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sedan Car Rental", "description": "4 passenger sedan rental starting ₹11/km" }, "price": "11", "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "11", "priceCurrency": "INR", "unitText": "per kilometer" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SUV Car Rental", "description": "6-7 passenger SUV rental starting ₹15/km" }, "price": "15", "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "15", "priceCurrency": "INR", "unitText": "per kilometer" } },
         // Week 54: this declared price "20" twice while its own description said
-        // "starting ₹23/km", in the sitewide LocalBusiness node — so every page
+        // "starting ₹24/km", in the sitewide LocalBusiness node — so every page
         // on the site published a tempo rate that contradicts the rate card and
         // the sentence beside it. The sedan and SUV offers above were already
         // correct at 11 and 15; only this one had drifted.

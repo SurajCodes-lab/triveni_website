@@ -1037,7 +1037,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
           <p className="text-gray-700 leading-relaxed">
             Looking for a tempo traveller in {cityData.name}? Triveni Cabs™ offers 12 to 26 seater AC tempo travellers
             with professional drivers for outstation trips, local sightseeing, pilgrimages, corporate events, and weddings
-            from {cityData.name}. {cityData.description} Our outstation rates start from <strong>₹23/km</strong> and local
+            from {cityData.name}. {cityData.description} Our outstation rates start from <strong>₹24/km</strong> and local
             day packages from <strong>₹6,000/day</strong>.
           </p>
           <p className="text-gray-700 leading-relaxed">

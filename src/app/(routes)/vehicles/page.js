@@ -78,7 +78,7 @@ const vehicleCategories = [
     description: "Comfortable 12-26 seater tempo travellers with luxury pushback seats, LED TV, and GPS tracking. Perfect for pilgrimages, corporate tours, and wedding parties.",
     capacity: "12-26 Passengers",
     luggage: "Ample Luggage Space",
-    priceStart: "₹23/km",
+    priceStart: "₹24/km",
     variants: ["12 Seater", "16 Seater", "17 Seater", "20 Seater Luxury", "26 Seater Maharaja"],
     features: ["AC", "Luxury Pushback Seats", "LED TV", "Music System", "GPS Tracking", "Charging Points"],
     image: "/images/tempo/17_seater.jpg",

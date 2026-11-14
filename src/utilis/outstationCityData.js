@@ -24,7 +24,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -58,7 +58,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -92,7 +92,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -126,7 +126,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -158,7 +158,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -190,7 +190,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -223,7 +223,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -257,7 +257,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -290,7 +290,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -322,7 +322,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -354,7 +354,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -386,7 +386,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -418,7 +418,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -451,7 +451,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -485,7 +485,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -519,7 +519,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -553,7 +553,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -585,7 +585,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -618,7 +618,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -651,7 +651,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -683,7 +683,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
@@ -716,7 +716,7 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 23, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",

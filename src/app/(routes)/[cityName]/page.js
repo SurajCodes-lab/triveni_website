@@ -975,7 +975,7 @@ export default function CityNamePage({ params }) {
           "brand": { "@type": "Brand", "name": "Triveni Cabs" },
           "offers": {
             "@type": "Offer",
-            // per-km starting rate parsed from the published label ("₹11/km", "from ₹23/km")
+            // per-km starting rate parsed from the published label ("₹11/km", "from ₹24/km")
             "price": String(vehicle.perKm || '').replace(/[^0-9]/g, '') || undefined,
             "priceCurrency": "INR",
             "availability": "https://schema.org/InStock",

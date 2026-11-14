@@ -126,7 +126,7 @@ export const guide = {
         'Book the guest fleet after the guest list settles and before the last fortnight. In the October-to-March wedding season the Tempo Travellers book out first, and the same 17-seaters that carry guests by day are the baraat tempos by night, so the two bookings should be made together.',
       ],
       link: { label: 'Bus or Tempo Traveller for a wedding?', href: '/bus-vs-tempo-for-wedding' },
-      image: { src: '/images/tempo/26_seater.jpg', alt: 'A 26-seater Tempo Traveller for wedding guests', tag: 'Guests · 26-seater', side: 'left', caption: 'One 26-seater moves a whole side of the family between hotel and venue at ₹23/km.' },
+      image: { src: '/images/tempo/26_seater.jpg', alt: 'A 26-seater Tempo Traveller for wedding guests', tag: 'Guests · 26-seater', side: 'left', caption: 'One 26-seater moves a whole side of the family between hotel and venue at ₹36/km.' },
     },
     {
       eyebrow: 'The rate card',
