@@ -59,7 +59,7 @@ export default function TempoTravellerPage() {
     {
       question: "How much does a tempo traveller cost per km?",
       answer:
-        "Tempo traveller rentals start at ₹25/km for a 12-seater and go up to ₹31/km for a 26-seater luxury model. Final pricing depends on the route, season, and vehicle type. We provide transparent per-km quotes with no hidden charges.",
+        "Tempo traveller rentals start at ₹25/km for a 12-seater and go up to ₹36/km for a 26-seater luxury model. Final pricing depends on the route, season, and vehicle type. We provide transparent per-km quotes with no hidden charges.",
     },
     {
       question: "Which tempo traveller seater should I choose?",

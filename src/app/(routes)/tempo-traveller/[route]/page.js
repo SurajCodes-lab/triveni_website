@@ -648,7 +648,7 @@ export default async function TempoTravellerRoutePage({ params }) {
         // traveller in lucknow") rather than formal site copy, per
         // Workstream F's "FAQ questions in the searcher's words".
         question: `Tempo Traveller in ${cityData.name}: how much does it cost?`,
-        answer: `Tempo traveller hire in ${cityData.name} starts at ₹25/km for a 12-seater AC tempo and goes up to ₹31/km for a 26-seater Maharaja edition. Local 8-hour/80-km day packages start around ₹6,000. Fares include fuel and driver; tolls, parking and state taxes are extra. Call 7668570551 for an exact ${cityData.name} quote.`
+        answer: `Tempo traveller hire in ${cityData.name} starts at ₹25/km for a 12-seater AC tempo and goes up to ₹36/km for a 26-seater Maharaja edition. Local 8-hour/80-km day packages start around ₹6,000. Fares include fuel and driver; tolls, parking and state taxes are extra. Call 7668570551 for an exact ${cityData.name} quote.`
       },
       {
         question: `What seater tempo travellers are available in ${cityData.name}?`,
@@ -955,7 +955,7 @@ export default async function TempoTravellerRoutePage({ params }) {
         "name": `What is the fare for ${originFormatted} to ${destinationFormatted} tempo traveller?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Tempo traveller fare from ${originFormatted} to ${destinationFormatted} starts at ₹25/km for 12 seater and goes up to ₹31/km for 26 seater AC tempo. ${routeDesc?.distance ? `The total distance is approximately ${routeDesc.distance}.` : ''} Price includes driver, fuel, and AC. Toll and parking extra. Call 7668570551 for exact quote.`
+          "text": `Tempo traveller fare from ${originFormatted} to ${destinationFormatted} starts at ₹25/km for 12 seater and goes up to ₹40/km for 26 seater AC tempo. ${routeDesc?.distance ? `The total distance is approximately ${routeDesc.distance}.` : ''} Price includes driver, fuel, and AC. Toll and parking extra. Call 7668570551 for exact quote.`
         }
       },
       {

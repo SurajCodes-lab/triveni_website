@@ -102,7 +102,7 @@ export const eventVehicles = {
       {
         question: "What does a tempo traveller for events cost?",
         answer:
-          "Event tempo travellers start from ₹25/km for a 12 seater and scale up to ₹31/km for a 26 seater Maharaja edition. Local event-day packages (8 hours / 80 km) are available. We quote a fixed, GST-invoiced price based on your seater and itinerary.",
+          "Event tempo travellers start from ₹25/km for a 12 seater and scale up to ₹40/km for a 26 seater Maharaja edition. Local event-day packages (8 hours / 80 km) are available. We quote a fixed, GST-invoiced price based on your seater and itinerary.",
       },
       {
         question: "Which tempo traveller size is right for my event?",

@@ -333,7 +333,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
             </h2>
             <p className="speakable-lead text-slate-700 leading-relaxed text-base md:text-lg">
               A <strong>tempo traveller in {cityData.name}</strong> starts at <strong>₹25/km</strong> for a 12-seater AC tempo and
-              goes up to <strong>₹31/km</strong> for a 26-seater Maharaja edition, with local 8-hour/80-km day packages from
+              goes up to <strong>₹40/km</strong> for a 26-seater Maharaja edition, with local 8-hour/80-km day packages from
               <strong> ₹6,000</strong>. Triveni Cabs™ offers 12, 16, 17, 20 and 26 seater AC tempo travellers in {cityData.name} with
               pushback seats, music system, charging points and GPS tracking — ideal for family trips, pilgrimages, weddings and
               corporate outings to {cityData.popularDestinations?.slice(0, 3).join(', ')} and {routes.length}+ destinations. Book by

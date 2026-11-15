@@ -33,7 +33,7 @@ const FARE_ROWS = [
   { vehicle: 'Sedan (Dzire/Etios)', perKm: '₹11/km', note: '4 pax · good roads only' },
   { vehicle: 'Ertiga SUV', perKm: '₹15/km', note: '6 pax · recommended min' },
   { vehicle: 'Innova Crysta', perKm: '₹18/km', note: '6+1 pax · best comfort' },
-  { vehicle: 'Maharaja Tempo (9-seater)', perKm: '₹31/km', note: 'Groups · captain seats' },
+  { vehicle: 'Maharaja Tempo (9-seater)', perKm: '₹28/km', note: 'Groups · captain seats' },
   { vehicle: 'Force Urbania (12-seater)', perKm: '₹38/km', note: 'Groups · smoother ride' },
 ];
 

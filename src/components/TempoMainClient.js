@@ -434,7 +434,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
               A tempo traveller on rent in North India costs between{" "}
               <strong className="text-amber-400">₹24/km and ₹40/km</strong> depending on the seater size: a
               12-seater starts at ₹25/km, a 17-seater at ₹28/km, a 20-seater at
-              ₹31/km, and a 26-seater at ₹31/km. These rates include the vehicle,
+              ₹32/km, and a 26-seater at ₹36/km. These rates include the vehicle,
               fuel, air conditioning, and an experienced driver. For outstation
               trips a minimum of 250 km per day applies, and tolls, parking, state
               taxes, and overnight driver allowance are billed separately or

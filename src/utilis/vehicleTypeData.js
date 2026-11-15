@@ -214,7 +214,7 @@ export const vehicleTypeData = {
       {
         question: "What is the per km rate for a tempo traveller?",
         answer:
-          "Outstation tempo traveller rates start at ₹25/km for the 12 seater and scale to ₹31/km for the 26 seater, with a 250 km/day minimum. Local same-city packages run ₹6,000–₹9,500 for 80 km / 8 hours. Tolls, parking, state tax and driver allowance for overnight trips are charged at actuals and quoted upfront.",
+          "Outstation tempo traveller rates start at ₹25/km for the 12 seater and scale to ₹40/km for the 26 seater, with a 250 km/day minimum. Local same-city packages run ₹6,000–₹9,500 for 80 km / 8 hours. Tolls, parking, state tax and driver allowance for overnight trips are charged at actuals and quoted upfront.",
       },
     ],
 

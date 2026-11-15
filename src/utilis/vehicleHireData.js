@@ -203,11 +203,11 @@ Book a Toyota Fortuner with Triveni Cabs™ at \u20B925/km for outstation trips.
     ac: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKmRate: { outstation: "\u20B928/km", local: "\u20B932/km" },
+    perKmRate: { outstation: "\u20B936/km", local: "\u20B932/km" },
     packages: {
       halfDay: "\u20B97,000 (4 hrs / 40 km)",
       fullDay: "\u20B911,000 (8 hrs / 80 km)",
-      outstationPerKm: "\u20B928/km (min 300 km/day)"
+      outstationPerKm: "\u20B936/km (min 300 km/day)"
     },
     features: ["AC", "Pushback Seats", "USB Charging", "LED Interior", "Large Windows", "PA System", "Luggage Rack"],
     bestFor: ["Corporate groups", "Family reunions", "Pilgrimage groups", "Airport group transfers"],
@@ -227,11 +227,11 @@ Triveni Cabs™ is among the first operators to offer the Force Urbania for rent
 
 The Urbania is perfect for corporate teams, extended families, and travel groups of 10-12 who want premium comfort without booking an entire bus. Its modern design and smooth ride quality make it ideal for highway travel, and the powerful diesel engine handles hill stations with ease.
 
-Book the Force Urbania with Triveni Cabs™ at \u20B928/km and experience the future of group travel. All bookings include an experienced driver, fuel, and 24/7 support.`,
+Book the Force Urbania with Triveni Cabs™ at \u20B936/km and experience the future of group travel. All bookings include an experienced driver, fuel, and 24/7 support.`,
     faqs: [
       { question: "What is the seating capacity of Force Urbania?", answer: "The Force Urbania seats 12 passengers comfortably with individual pushback seats. It is designed for premium group travel with more space per seat than a standard tempo traveller." },
       { question: "How is the Urbania different from a tempo traveller?", answer: "The Urbania offers car-like ride quality, better noise insulation, modern styling, and individual pushback seats. It feels more like a luxury van than a traditional tempo traveller." },
-      { question: "What is the per km rate for Force Urbania?", answer: "The Urbania rental is \u20B928/km for outstation and \u20B932/km for local trips with a minimum of 300 km/day for outstation." },
+      { question: "What is the per km rate for Force Urbania?", answer: "The Urbania rental is \u20B936/km for outstation and \u20B932/km for local trips with a minimum of 300 km/day for outstation." },
       { question: "Is the Urbania good for hill station trips?", answer: "Yes, the Urbania handles hill roads well. Its powerful diesel engine and modern suspension provide a comfortable ride even on winding mountain roads." },
       { question: "Can I book the Urbania for a corporate outing?", answer: "Absolutely. The Force Urbania is our most popular choice for corporate outings, team trips, and office events due to its premium comfort and professional appearance." },
       { question: "Does the Urbania have luggage space?", answer: "Yes, the Urbania has a dedicated rear luggage compartment that can accommodate 6+ large bags. Additional luggage can be stored in overhead racks inside the cabin." }
@@ -295,7 +295,7 @@ Book the Mahindra XUV700 with Triveni Cabs™ at \u20B922/km for outstation trip
     ac: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKmRate: { outstation: "\u20B931/km", local: "\u20B930/km" },
+    perKmRate: { outstation: "\u20B928/km", local: "\u20B930/km" },
     packages: {
       halfDay: "\u20B96,500 (4 hrs / 40 km)",
       fullDay: "\u20B910,500 (8 hrs / 80 km)",
@@ -320,11 +320,11 @@ Triveni Cabs™ offers Maharaja Tempo Travellers in 12-seater and 17-seater conf
 
 The Maharaja Tempo is the preferred choice for Char Dham Yatra, Do Dham pilgrimages, Rajasthan tours, and wedding guest transfers. The spacious interior, roof-mounted luggage carrier, and ice box make multi-day trips comfortable and convenient.
 
-Book a Maharaja Tempo Traveller with Triveni Cabs™ starting at \u20B931/km. Available in 12 and 17-seater variants with professional drivers experienced in hill and highway driving.`,
+Book a Maharaja Tempo Traveller with Triveni Cabs™ starting at \u20B928/km. Available in 12 and 17-seater variants with professional drivers experienced in hill and highway driving.`,
     faqs: [
       { question: "What is the difference between Maharaja and regular tempo traveller?", answer: "The Maharaja variant features luxury pushback seats with more recline, LED TV, premium interior, curtains, ice box, and shoe rack. Regular tempo travellers have standard fixed seats and basic amenities." },
       { question: "How many seats are available in a Maharaja Tempo?", answer: "We offer Maharaja Tempo Travellers in 12-seater and 17-seater variants. The 12-seater offers more space per passenger." },
-      { question: "What is the per km rate for Maharaja Tempo?", answer: "The Maharaja Tempo Traveller rate is \u20B931/km for outstation with a minimum of 300 km/day. Local usage is \u20B930/km." },
+      { question: "What is the per km rate for Maharaja Tempo?", answer: "The Maharaja Tempo Traveller rate is \u20B928/km for outstation with a minimum of 300 km/day. Local usage is \u20B930/km." },
       { question: "Is the Maharaja Tempo good for Char Dham Yatra?", answer: "Yes, the Maharaja Tempo is one of the most popular vehicles for Char Dham Yatra. The comfortable seats, powerful engine, and experienced hill drivers make it ideal for the pilgrimage route." },
       { question: "Does the Maharaja Tempo have a TV?", answer: "Yes, all our Maharaja Tempo Travellers are equipped with LED TV screens for passenger entertainment during long journeys." },
       { question: "Can I book a Maharaja Tempo for a wedding?", answer: "Absolutely. The Maharaja Tempo is very popular for wedding guest transfers, baraat parties, and mehndi events. We can arrange decorated vehicles on request." },
