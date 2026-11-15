@@ -19,7 +19,9 @@
  * what the fare chart's "from ₹30/km" means, and it is the bound the page's own
  * fare estimate already uses.
  */
-import { busFleet } from './busRoutesData';
+// Imported from the extracted module, NOT from busRoutesData: that one is
+// 1,512 KB and pulling it in here put all of it in the client bundle.
+import { busFleet } from './busFleet';
 
 const seatsOf = (name) => {
   const m = String(name || '').match(/(\d+)\s*Seater/i);

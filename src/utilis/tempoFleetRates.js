@@ -18,7 +18,9 @@
  * mechanism here. Nothing in this file is a new price; it cannot be, because
  * there is no number in it.
  */
-import { tempoFleet } from './tempoTravellerData';
+// From the extracted module, NOT from tempoTravellerData: that one is
+// 346 KB and importing it here put all of it in the client bundle.
+import { tempoFleet } from './tempoFleet';
 import { rateFrom } from './groupVehicleRates';
 
 // Week 58: the rates now come from the issued card in groupVehicleRates.js
