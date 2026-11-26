@@ -1,5 +1,64 @@
 export const destinationCompareData = [
   {
+    slug: "jim-corbett-vs-ranthambore",
+    title: "Jim Corbett vs Ranthambore 2026: Which for a 5-Day Trip?",
+    metaDescription: "Corbett is 260 km from Delhi (5-6 hrs, cab \u20b93,300); Ranthambore is 370 km (7-9 hrs, \u20b94,070). They sit in different states \u2014 for five days, pick one. Which, and why.",
+    quickAnswer: "For a five-day trip, pick one \u2014 they are in different states and too far apart to pair comfortably. Choose Jim Corbett if the drive matters: 260 km from Delhi in 5-6 hours leaves you three full days in the park. Choose Ranthambore if you want the trip to carry more than wildlife \u2014 it is 370 km and 7-9 hours from Delhi, but sits 180 km from Jaipur and 260 km from Agra, so it folds into a Golden Triangle route that Corbett cannot.",
+    keywords: "jim corbett vs ranthambore, corbett or ranthambore, corbett vs ranthambore which is better, ranthambore vs corbett 5 day trip, corbett ranthambore comparison",
+    dest1: {
+      name: "Jim Corbett",
+      image: "corbett",
+      distanceFromDelhi: "260 km",
+      driveTime: "5-6 hours",
+      bestFor: ["Short trips from Delhi", "Families with children", "First-time safari", "Weekend breaks"],
+      highlights: ["Dhikala zone", "Ramganga reservoir", "Corbett Falls", "Sal forest drives", "Elephant habitat", "Kosi riverbank"],
+      cabFare: "\u20b93,300 one way, \u20b96,600 round trip (sedan)",
+      weather: "Humid summers, cool winters in the Himalayan foothills",
+      bestTime: "Core zones open through the cooler, drier months; parts close across the monsoon",
+      avgDailyCost: "Varies with zone and lodge",
+      rating: 4.6,
+      vibe: "Dense riverine forest at the foot of the Himalaya",
+      pros: ["Closest major tiger reserve to Delhi \u2014 reachable in a morning", "India's oldest national park, established 1936", "Elephants, gharial and over 600 bird species alongside tigers", "Short drive leaves more days in the park on a five-day trip", "Riverside lodges along the Kosi and Ramganga"],
+      cons: ["Dense forest makes tigers harder to see than in open terrain", "Dhikala stays are limited and go early", "Nothing else of scale nearby \u2014 it is a single-destination trip", "Monsoon closes a large part of the park"]
+    },
+    dest2: {
+      name: "Ranthambore",
+      image: "ranthambore",
+      distanceFromDelhi: "370 km",
+      driveTime: "7-9 hours",
+      bestFor: ["Combining with Jaipur or Agra", "Photography", "Open-terrain sightings", "History with wildlife"],
+      highlights: ["Ranthambore Fort", "Padam Talao", "Dry deciduous zones", "Fort-top Ganesh temple", "Lakeside ruins", "Open grassland tracks"],
+      cabFare: "\u20b94,070 one way, \u20b98,140 round trip (sedan)",
+      weather: "Hot, dry summers and mild winters in eastern Rajasthan",
+      bestTime: "Core zones open through the cooler, drier months; parts close across the monsoon",
+      avgDailyCost: "Varies with zone and lodge",
+      rating: 4.6,
+      vibe: "Dry forest wrapped around a tenth-century hill fort",
+      pros: ["Open, drier terrain makes wildlife easier to spot and photograph", "A UNESCO-listed hill fort inside the reserve itself", "180 km from Jaipur and 260 km from Agra \u2014 folds into a Golden Triangle trip", "Lakes and ruins give the landscape more variety than forest alone", "Reachable without doubling back to Delhi"]
+      ,
+      cons: ["370 km and 7-9 hours from Delhi \u2014 a long first day", "Peak-season zones are heavily booked", "Hot before the monsoon", "Monsoon closes a large part of the park"]
+    },
+    comparisonPoints: [
+      { category: "Distance from Delhi", dest1: "260 km (5-6 hrs)", dest2: "370 km (7-9 hrs)", winner: "corbett" },
+      { category: "Cab Cost (Round Trip)", dest1: "\u20b96,600 (sedan)", dest2: "\u20b98,140 (sedan)", winner: "corbett" },
+      { category: "Days left in the park on a 5-day trip", dest1: "Three full days", dest2: "Two to three", winner: "corbett" },
+      { category: "Ease of spotting wildlife", dest1: "Dense forest \u2014 harder", dest2: "Open terrain \u2014 easier", winner: "ranthambore" },
+      { category: "Combining with other destinations", dest1: "Stands alone", dest2: "Jaipur 180 km, Agra 260 km", winner: "ranthambore" },
+      { category: "Beyond wildlife", dest1: "Waterfalls and river walks", dest2: "A UNESCO hill fort inside the park", winner: "ranthambore" },
+      { category: "Suitability for young children", dest1: "Shorter drive, easier logistics", dest2: "Long first day in the car", winner: "corbett" },
+      { category: "Range of species", dest1: "Tigers, elephants, gharial, 600+ birds", dest2: "Tigers, leopards, sloth bear, 300+ birds", winner: "corbett" }
+    ],
+    verdict: "Over five days, choose Jim Corbett if the priority is time in the forest \u2014 260 km and 5-6 hours from Delhi means you arrive the same morning and keep three full days. Choose Ranthambore if you want the trip to be more than a safari: the 370 km drive costs you most of a day, but Jaipur sits 180 km away and Agra 260 km, so the same five days can hold a fort, a tiger reserve and the Taj. What does not work in five days is both parks \u2014 they are in different states with a long cross-country drive between them, and attempting it spends the week in the car.",
+    faqs: [
+      { q: "Can I visit both Jim Corbett and Ranthambore in 5 days?", a: "Not comfortably. Corbett is in Uttarakhand and Ranthambore in Rajasthan, on opposite sides of Delhi, and the drive between them runs most of a day in each direction. In five days you would spend more time travelling than watching wildlife. Pick one, or allow nine to ten days for both." },
+      { q: "Which is closer to Delhi, Corbett or Ranthambore?", a: "Jim Corbett, by a wide margin. It is 260 km from Delhi and takes 5-6 hours by cab at \u20b93,300 one way for a sedan. Ranthambore is 370 km and 7-9 hours at \u20b94,070. On a short trip that difference is most of a day." },
+      { q: "Where are you more likely to see a tiger?", a: "Ranthambore's terrain is drier and more open, so sightlines are longer and animals are easier to spot and photograph. Corbett is dense sal forest and riverine grassland, which hides wildlife more effectively \u2014 though it holds elephants, gharial and a far wider range of birds." },
+      { q: "Which pairs better with Jaipur and Agra?", a: "Ranthambore, clearly. It is 180 km from Jaipur and 260 km from Agra, so it drops into a Golden Triangle route without doubling back. Corbett sits north of Delhi in the Himalayan foothills and pairs with Nainital rather than with Rajasthan." },
+      { q: "What does a cab to each park cost from Delhi?", a: "Delhi to Jim Corbett is \u20b93,300 one way and \u20b96,600 return for a sedan, 260 km each way. Delhi to Ranthambore is \u20b94,070 one way and \u20b98,140 return, 370 km each way. Larger vehicles are charged at their own per-kilometre rate; fuel, driver and tax are included and tolls are extra at actual." },
+      { q: "When are the parks open?", a: "Both reserves keep their core zones open through the cooler, drier part of the year and close a large part of the park across the monsoon. Opening dates and zone permits are set by the park authorities each season and are best booked directly with them \u2014 we do not sell safari permits, only the vehicle that gets you there." }
+    ]
+  },
+  {
     slug: "shimla-vs-manali",
     title: "Shimla vs Manali 2026: Which Is Better? Cost & Verdict",
     metaDescription: "Shimla wins for budget & families (350 km, ₹7,700); Manali wins for snow & adventure (540 km). Full 2026 cost & distance compared. Cab from Delhi at ₹11/km. Call 7668570551.",
