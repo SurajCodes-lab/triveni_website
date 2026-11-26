@@ -63,7 +63,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Haridwar",
-      distance: "240 km",
+      distance: "230 km",
       time: "4-5 hours",
       description: "Sacred journey to Haridwar, the gateway to the Himalayas.",
       tags: ["Holy Ganges", "Har Ki Pauri"],
@@ -92,7 +92,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Chandigarh",
-      distance: "260 km",
+      distance: "250 km",
       time: "4-5 hours",
       description: "Visit the beautiful planned city of Chandigarh with our premium cab service.",
       tags: ["Rock Garden", "Sukhna Lake"],
@@ -208,7 +208,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Dehradun",
-      distance: "250 km",
+      distance: "255 km",
       time: "5-6 hours",
       description: "Travel to the capital of Uttarakhand with our comfortable cab service.",
       tags: ["Educational Hub", "Gateway to Hills"],
@@ -237,7 +237,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Rishikesh",
-      distance: "240 km",
+      distance: "250 km",
       time: "5-6 hours",
       description: "Visit the Yoga Capital of the World with our reliable taxi service.",
       tags: ["Adventure Sports", "Spiritual Journey"],
@@ -420,7 +420,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Mathura",
-      distance: "150 km",
+      distance: "180 km",
       time: "3-4 hours",
       description: "Visit Lord Krishna birthplace from Delhi.",
       tags: ["Religious Tourism", "Krishna Janmabhoomi"],
@@ -449,7 +449,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Vrindavan",
-      distance: "160 km",
+      distance: "185 km",
       time: "3-4 hours",
       description: "Sacred journey to Vrindavan temples from Delhi.",
       tags: ["Temple Town", "Holi Festival"],
@@ -503,7 +503,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Jim Corbett",
-      distance: "250 km",
+      distance: "260 km",
       time: "5-6 hours",
       description: "Wildlife adventure at Jim Corbett National Park from Delhi.",
       tags: ["Wildlife Safari", "Tiger Reserve"],
@@ -760,7 +760,7 @@ const recordedCityRoutesData = {
   Jaipur: [
     {
       destination: "Delhi",
-      distance: "290 km",
+      distance: "280 km",
       time: "5-6 hours",
       description: "Travel from Jaipur to Delhi with our comfortable cab service.",
       tags: ["Capital City", "Modern amenities"],
@@ -1093,7 +1093,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Pushkar",
-      distance: "145 km",
+      distance: "150 km",
       time: "3-4 hours",
       description: "Short trip to the holy town of Pushkar from Jaipur.",
       tags: ["Holy Lake", "Brahma Temple"],
@@ -1421,7 +1421,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Shimla",
-      distance: "120 km",
+      distance: "115 km",
       time: "2-3 hours",
       description: "Experience the Queen of Hills from Chandigarh with our reliable cab service.",
       tags: ["Hill Station", "Short drive"],
@@ -2443,7 +2443,7 @@ const recordedCityRoutesData = {
     },
     {
       destination: "Chandigarh",
-      distance: "120 km",
+      distance: "115 km",
       time: "2-3 hours",
       description: "Travel from Shimla to Chandigarh with our comfortable taxi service.",
       tags: ["Planned city", "Short journey"],
@@ -2671,7 +2671,7 @@ const recordedCityRoutesData = {
   Dehradun: [
     {
       destination: "Delhi",
-      distance: "250 km",
+      distance: "255 km",
       time: "5-6 hours",
       description: "Travel from Dehradun to Delhi with our comfortable cab service.",
       tags: ["Capital City", "Fast highway"],
@@ -2999,7 +2999,7 @@ const recordedCityRoutesData = {
   Rishikesh: [
     {
       destination: "Delhi",
-      distance: "240 km",
+      distance: "250 km",
       time: "5-6 hours",
       description: "Travel from Rishikesh to Delhi with our comfortable cab service.",
       tags: ["Capital City", "Expressway route"],
@@ -3330,7 +3330,7 @@ const recordedBasicCityRoutes = {
   Haridwar: [
     {
       destination: "Delhi",
-      distance: "240 km",
+      distance: "230 km",
       time: "4-5 hours",
       description: "Travel from Haridwar to Delhi with our comfortable cab service.",
       tags: ["Capital City", "Express Highway"],
@@ -4846,7 +4846,7 @@ const recordedBasicCityRoutes = {
     },
     {
       destination: "Mount Abu",
-      distance: "220 km",
+      distance: "225 km",
       time: "4-5 hours",
       description: "Hill station from Ahmedabad.",
       tags: ["Dilwara Temples", "Cool Weather"],
@@ -4973,7 +4973,7 @@ const recordedBasicCityRoutes = {
     },
     {
       destination: "Prayagraj",
-      distance: "120 km",
+      distance: "125 km",
       time: "2-3 hours",
       description: "Sangam city from Varanasi.",
       tags: ["Triveni Sangam", "Kumbh"],
@@ -5327,7 +5327,7 @@ const recordedBasicCityRoutes = {
   Mathura: [
     {
       destination: "Delhi",
-      distance: "150 km",
+      distance: "180 km",
       time: "3-4 hours",
       description: "Travel from Mathura to Delhi with our comfortable cab service.",
       tags: ["Capital City", "Short Trip"],
@@ -5554,7 +5554,7 @@ const recordedBasicCityRoutes = {
     },
     {
       destination: "Dehradun",
-      distance: "280 km",
+      distance: "290 km",
       time: "5-6 hours",
       description: "State capital from Nainital.",
       tags: ["Valley Region", "Gateway"],
@@ -5960,7 +5960,7 @@ const recordedBasicCityRoutes = {
   Pushkar: [
     {
       destination: "Jaipur",
-      distance: "145 km",
+      distance: "150 km",
       time: "3-4 hours",
       description: "Pink City from Pushkar.",
       tags: ["Royal Heritage", "Short Trip"],
@@ -7276,7 +7276,7 @@ Gurgaon: [
     },
     {
       destination: "Jaipur",
-      distance: "260 km",
+      distance: "250 km",
       time: "4-5 hours",
       description: "Explore the Pink City with our reliable Gurgaon to Jaipur taxi service.",
       tags: ["Pink City", "Royal Palaces"],
