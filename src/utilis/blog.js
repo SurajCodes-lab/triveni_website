@@ -2354,7 +2354,7 @@ export const travelBlogPosts = [
     date: "2026-01-15",
     readTime: "13 min read",
     image: "/images/sightseeing/Jim_Corbett/Jim_corbett_hero_section.jpg",
-    category: "WildLife",
+    category: "Wildlife",
     tags: ["Jim Corbett", "Wildlife", "Tiger Safari", "Nature"],
     keywords: ["jim corbett national park", "jim corbett safari booking", "dhikala zone", "best time to visit jim corbett", "tiger sighting in corbett", "jungle safari india", "resorts in jim corbett", "delhi to jim corbett cab", "jim corbett packages", "wildlife photography india", "bijrani zone", "jhirna zone", "corbett waterfall", "garjia devi temple", "jeep safari booking", "canter safari dhikala", "ramnagar to corbett", "project tiger", "corbett itinerary 3 days"],
     featured: true,
