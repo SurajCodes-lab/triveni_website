@@ -523,7 +523,7 @@ export default function GuideCarousel3D({
                 onClick={() => jump(i)}
                 aria-label={it.title}
                 aria-current={i === active ? 'true' : undefined}
-                className="h-2 rounded-full transition-all"
+                className="h-2 rounded-full transition-all tap-target-dot"
                 style={{
                   width: i === active ? '1.75rem' : '0.5rem',
                   background: i === active ? 'var(--tg-accent)' : 'var(--tg-line)',

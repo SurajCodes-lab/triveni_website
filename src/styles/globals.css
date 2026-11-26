@@ -903,6 +903,47 @@ body.calls-limited a[href^="tel:"]:not([data-keep-call] a):not([data-keep-call])
 .tap-shrink { transition: transform 0.12s ease-out; }
 .tap-shrink:active { transform: scale(0.98); }
 
+/* ─────────────────── Form controls: 16px on phones ───────────────────
+   iOS Safari zooms the whole page when a focused field's font-size is below
+   16px, then leaves the visitor zoomed in and scrolled sideways. The booking
+   form, the fare calculator and every enquiry field were set to text-sm, which
+   is 14px — so tapping the phone number field zoomed the page on every iPhone.
+
+   Fixing it at the 199 call sites would mean changing a deliberate visual
+   choice on desktop too. This raises the computed size only where the zoom
+   happens, below the md breakpoint, and leaves the design intact above it.
+   Checkboxes and radios are excluded: they have no text to size. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* ─────────────────── Tap targets on carousel dots ───────────────────
+   The slide indicators render as 8px circles. They carry correct aria-label
+   and aria-current, so a screen reader handles them well, but 8px is far below
+   the ~44px a fingertip needs and they sit close together, so the wrong slide
+   gets selected.
+
+   The dot keeps its 8px look. The hit area is grown around it with a
+   pseudo-element, which costs no layout space and so cannot disturb the row's
+   spacing or alignment. */
+.tap-target-dot {
+  position: relative;
+}
+.tap-target-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+
 /* A dropdown or panel that appears because somebody typed or tapped, not
    because the page scrolled. .reveal-up is driven by a view() timeline, so on a
    panel that is already inside the viewport it would sit at whatever progress
