@@ -120,9 +120,66 @@ const BY_PATH = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// Destination fallback
+//
+// The map above is hand-written per path, which is why only ten pages carried a
+// cross-link: 371 pages on this site are about Rishikesh or Haridwar and 361 of
+// them had no route to the Adventure site at all. Writing an entry for each is
+// neither realistic nor useful — most would say the same thing.
+//
+// So any page naming one of those two destinations falls back to a block for
+// that destination. The hand-written entries above still win where they exist,
+// because a page-specific intro is better than a generic one.
+//
+// Only these two destinations have a fallback. The Adventure site is a
+// Rishikesh operation: 91 of its 119 pages are Rishikesh and four are Haridwar.
+// There is nothing to link a Jaipur or Amritsar page to, and inventing one
+// would be a link for the link's sake.
+const BY_DESTINATION = {
+  rishikesh: {
+    heading: 'What to do once you get to Rishikesh',
+    intro:
+      'Triveni Adventure is our own Rishikesh operation, and it runs the half of the trip this page does not: the river, the gorge and the camps. Worth booking before you fix a pickup time, because the reporting slot decides when you need to leave.',
+    links: [
+      ['things-to-do-in-rishikesh', 'Things to do in Rishikesh', 'The full activity list with prices'],
+      ['river-rafting-in-rishikesh', 'River rafting', 'Stretches from 9 km to 36 km'],
+      ['camping-in-rishikesh', 'Riverside camping', 'Overnight camps with meals and a bonfire'],
+      ['rishikesh-adventure-packages', 'Activity packages', 'Rafting, camping and zipline combined'],
+    ],
+  },
+  haridwar: {
+    heading: 'What to do once you get to Haridwar',
+    intro:
+      'Triveni Adventure runs our Haridwar and Rishikesh activities. Har Ki Pauri at dusk is the reason most people make this journey, and Rishikesh is close enough to add to the same trip.',
+    links: [
+      ['things-to-do-in-haridwar', 'Things to do in Haridwar', 'The ghats, the temples and the timings'],
+      ['haridwar-ganga-aarti-tour', 'Ganga Aarti tour', 'Har Ki Pauri at dusk, with a seat'],
+      ['rishikesh-haridwar-combo-tour', 'Haridwar with Rishikesh', 'Both towns across one trip'],
+      ['river-rafting-in-rishikesh', 'River rafting in Rishikesh', 'An hour upstream from Haridwar'],
+    ],
+  },
+};
+
 /** The Adventure block for a given path on this site, or null. */
 export function adventureLinksFor(path) {
-  return BY_PATH[path] || null;
+  const exact = BY_PATH[path];
+  if (exact) return exact;
+
+  const p = String(path || '').toLowerCase();
+  // The LAST destination named in the path wins, because a corridor slug reads
+  // origin-to-destination: /one-way-cab/rishikesh-to-haridwar is a journey that
+  // ENDS in Haridwar, and the activities worth showing are at the far end.
+  let best = null;
+  let bestAt = -1;
+  for (const key of Object.keys(BY_DESTINATION)) {
+    const at = p.lastIndexOf(key);
+    if (at > bestAt) {
+      bestAt = at;
+      best = key;
+    }
+  }
+  return best ? BY_DESTINATION[best] : null;
 }
 
 export { BY_PATH as adventureCrossLinks };
