@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Phone,
   WhatsAppIcon,
@@ -27,15 +26,10 @@ const WHATSAPP = "917668570551";
 
 function Reveal({ children, className = "", delay = 0 }) {
   return (
-    <motion.div
-      initial={{ y: 16 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
+    <div
+  className={`${className} reveal-up`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -86,7 +80,7 @@ export default function GoldenTriangleClient({ data, others = [] }) {
         </nav>
 
         <div className="relative max-w-7xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-10 items-center">
-          <motion.div initial={{ y: 22 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+          <div className="reveal-up">
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-amber-300 uppercase">
               <Sparkles className="w-3.5 h-3.5" /> {data.cities.join(" · ")}
             </div>
@@ -125,16 +119,16 @@ export default function GoldenTriangleClient({ data, others = [] }) {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div initial={{ y: 26 }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }} className="relative">
+          <div className="relative reveal-up">
             <div className="relative aspect-[4/3] rounded-[1.75rem] overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,0.85)] ring-1 ring-amber-200/15">
               <Image src={data.heroImage} alt={`${data.cities.join(", ")} — Golden Triangle`} fill className="object-cover" priority />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                 <div className="flex items-center gap-2 text-white font-semibold"><MapPin className="w-4 h-4 text-amber-300" /> {data.cities.join(" → ")}</div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

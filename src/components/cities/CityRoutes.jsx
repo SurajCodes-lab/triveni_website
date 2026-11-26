@@ -8,7 +8,6 @@ import {
   Clock, MapPin, Car, Users, ArrowRight, Phone, Star,
   Sparkles, Navigation, ChevronRight, Zap, Shield, MapPinned
 } from '@/components/ui/icons';
-import { motion } from 'framer-motion';
 // cityRoutesData is NOT imported here. It is 605 KB and this is a client
 // component, so the whole map of every city's routes was shipped to the browser
 // to read one key out of it. That one key's value arrives as a prop.
@@ -98,44 +97,25 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
     <section className="py-8 sm:py-12 md:py-16">
       {/* Section Header */}
       <div className="text-center mb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FACF2D]/20 to-yellow-100 px-4 py-2 rounded-full mb-4"
-        >
+        <div
+ className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FACF2D]/20 to-yellow-100 px-4 py-2 rounded-full mb-4 reveal-up">
           <Sparkles className="w-4 h-4 text-[#D4A017]" />
           <span className="text-sm font-semibold text-[#D4A017]">POPULAR DESTINATIONS</span>
-        </motion.div>
+        </div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-black text-slate-900 mb-4"
-        >
+        <h2
+ className="text-3xl md:text-4xl font-black text-slate-900 mb-4 reveal-up">
           Routes from <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4A017] to-[#FACF2D]">{cityName}</span>
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-slate-600 max-w-2xl mx-auto mb-8"
-        >
+        <p
+ className="text-slate-600 max-w-2xl mx-auto mb-8 reveal-up">
           Book premium cabs to {routes.length}+ destinations with transparent pricing
-        </motion.p>
+        </p>
 
         {/* Trip Type Toggle */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="inline-flex bg-slate-100 p-1.5 rounded-2xl"
-        >
+        <div
+ className="inline-flex bg-slate-100 p-1.5 rounded-2xl reveal-up">
           <button
             onClick={() => setActiveTab('oneWay')}
             className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${
@@ -156,22 +136,17 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
           >
             Round Trip
           </button>
-        </motion.div>
+        </div>
       </div>
 
       {/* Routes Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
         {routesToDisplay.map((route, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.05 }}
-            onMouseEnter={() => setHoveredRoute(index)}
-            onMouseLeave={() => setHoveredRoute(null)}
-            className="group relative"
-          >
+          <div
+ key={index}
+ onMouseEnter={() => setHoveredRoute(index)}
+ onMouseLeave={() => setHoveredRoute(null)}
+ className="group relative reveal-up">
             <div className={`relative bg-white rounded-2xl border-2 overflow-hidden transition-all duration-500 ${
               hoveredRoute === index
                 ? 'border-[#FACF2D] shadow-2xl shadow-[#FACF2D]/20 -translate-y-2'
@@ -267,18 +242,14 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
                 hoveredRoute === index ? 'translate-x-full' : ''
               }`} />
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
       {/* Show More Button */}
       {routes.length > 8 && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mt-10"
-        >
+        <div
+ className="text-center mt-10 reveal-up">
           <button
             onClick={() => setShowAllRoutes(!showAllRoutes)}
             className="group inline-flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-white px-8 py-4 rounded-2xl font-bold transition-all duration-300 hover:shadow-xl"
@@ -295,16 +266,12 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
               </>
             )}
           </button>
-        </motion.div>
+        </div>
       )}
 
       {/* Bottom CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mt-12 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 md:p-10 text-center relative overflow-hidden"
-      >
+      <div
+ className="mt-12 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 md:p-10 text-center relative overflow-hidden reveal-up">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
         </div>
@@ -342,7 +309,7 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
             </a>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

@@ -4,7 +4,6 @@ import React, { useCallback } from 'react';
 // Centralized icon imports for better bundle optimization
 import { MapPin, Phone, Clock, Navigation, Mail, Sparkles, Building2, CheckCircle, ArrowRight } from '@/components/ui/icons';
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
-import { motion } from 'framer-motion';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 
 /**
@@ -91,15 +90,10 @@ const OfficeCard = ({ office, cityName, isOrigin = false, index }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateOfficeStructuredData()) }}
       />
-      <motion.article
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.1 }}
-        className="group h-full"
-        itemScope
-        itemType="https://schema.org/LocalBusiness"
-      >
+      <article
+ className="group h-full reveal-up"
+ itemScope
+ itemType="https://schema.org/LocalBusiness">
         <div className="relative bg-white rounded-2xl border-2 border-slate-100 overflow-hidden transition-all duration-500 hover:border-[#FACF2D] hover:shadow-2xl hover:shadow-[#FACF2D]/20 hover:-translate-y-1 h-full flex flex-col">
           {/* Top Gradient Bar */}
           <div className={`h-1.5 bg-gradient-to-r ${isOrigin ? 'from-blue-400 via-blue-500 to-blue-600' : 'from-green-400 via-emerald-400 to-green-500'}`} />
@@ -170,47 +164,38 @@ const OfficeCard = ({ office, cityName, isOrigin = false, index }) => {
             {/* Action Buttons */}
             <div className="space-y-2">
               <div className="grid grid-cols-2 gap-2">
-                <motion.button
-                  onClick={handleCall}
-                  
-                  whileTap={{ scale: 0.98 }}
-                  className="bg-[#FACF2D] text-black py-3 px-4 rounded-xl text-sm font-bold hover:bg-yellow-400 transition-colors flex items-center justify-center gap-2"
-                  aria-label={`Call taxi office at ${office.contact.phone}`}
-                >
+                <button
+ onClick={handleCall}
+ className="bg-[#FACF2D] text-black py-3 px-4 rounded-xl text-sm font-bold hover:bg-yellow-400 transition-colors flex items-center justify-center gap-2 tap-shrink"
+ aria-label={`Call taxi office at ${office.contact.phone}`}>
                   <Phone className="w-4 h-4" />
                   Call Now
-                </motion.button>
+                </button>
 
-                <motion.button
-                  onClick={handleWhatsApp}
-                  
-                  whileTap={{ scale: 0.98 }}
-                  className="bg-green-500 text-white py-3 px-4 rounded-xl text-sm font-bold hover:bg-green-600 transition-colors flex items-center justify-center gap-2"
-                  aria-label={`WhatsApp taxi office in ${cityName}`}
-                >
+                <button
+ onClick={handleWhatsApp}
+ className="bg-green-500 text-white py-3 px-4 rounded-xl text-sm font-bold hover:bg-green-600 transition-colors flex items-center justify-center gap-2 tap-shrink"
+ aria-label={`WhatsApp taxi office in ${cityName}`}>
                   <BsWhatsapp className="w-4 h-4" />
                   WhatsApp
-                </motion.button>
+                </button>
               </div>
 
-              <motion.button
-                onClick={handleGetDirections}
-                
-                whileTap={{ scale: 0.99 }}
-                className="w-full bg-slate-900 text-white py-3 px-4 rounded-xl text-sm font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"
-                aria-label={`Get directions to taxi office in ${cityName}`}
-              >
+              <button
+ onClick={handleGetDirections}
+ className="w-full bg-slate-900 text-white py-3 px-4 rounded-xl text-sm font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 tap-shrink"
+ aria-label={`Get directions to taxi office in ${cityName}`}>
                 <Navigation className="w-4 h-4" />
                 Get Directions
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
+              </button>
             </div>
           </div>
 
           {/* Shine effect on hover */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
         </div>
-      </motion.article>
+      </article>
     </>
   );
 };
@@ -265,12 +250,8 @@ const OfficeLocations = ({ originCity, destinationCity, offices }) => {
       />
       <section className="space-y-8" aria-labelledby="office-locations-heading">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
+        <div
+ className="text-center reveal-up">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FACF2D]/20 to-yellow-100 px-4 py-2 rounded-full mb-4">
             <Building2 className="w-4 h-4 text-[#D4A017]" />
             <span className="text-sm font-semibold text-[#D4A017]">OUR OFFICES</span>
@@ -281,7 +262,7 @@ const OfficeLocations = ({ originCity, destinationCity, offices }) => {
           <p className="text-slate-600 text-lg max-w-2xl mx-auto">
             Get personalized assistance for your {originCity} to {destinationCity} trip at our local offices
           </p>
-        </motion.div>
+        </div>
 
         {/* Office Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -304,11 +285,7 @@ const OfficeLocations = ({ originCity, destinationCity, offices }) => {
         </div>
 
         {/* Benefits Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
+        <div className="reveal-up">
           <div className="relative bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-2xl overflow-hidden">
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-10">
@@ -327,18 +304,13 @@ const OfficeLocations = ({ originCity, destinationCity, offices }) => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {benefits.map((benefit, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.05 }}
-                    className="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10 hover:bg-white/20 transition-all"
-                  >
+                  <div
+ key={index}
+ className="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10 hover:bg-white/20 transition-all reveal-up">
                     <span className="text-2xl">{benefit.icon}</span>
                     <span className="text-white text-sm font-medium">{benefit.text}</span>
                     <CheckCircle className="w-4 h-4 text-[#FACF2D] ml-auto flex-shrink-0" />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -349,7 +321,7 @@ const OfficeLocations = ({ originCity, destinationCity, offices }) => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
     </>
   );

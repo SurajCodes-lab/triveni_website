@@ -11,7 +11,6 @@
  * - Updated timestamps for freshness signals
  */
 
-import { motion } from 'framer-motion';
 // Centralized icon imports for better bundle optimization
 import { TrendingUp, Users, Star, Clock, MapPin, Shield, Award, Phone } from '@/components/ui/icons';
 
@@ -47,12 +46,8 @@ export default function QuotableStats({
     >
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10"
-        >
+        <div
+ className="text-center mb-10 reveal-up">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
             {title}
           </h2>
@@ -60,7 +55,7 @@ export default function QuotableStats({
             {source}
             {lastUpdated && ` | Last updated: ${lastUpdated}`}
           </p>
-        </motion.div>
+        </div>
 
         {/* Stats Grid */}
         <div className={variants[variant]}>
@@ -68,14 +63,9 @@ export default function QuotableStats({
             const IconComponent = iconMap[stat.icon] || iconMap.default;
 
             return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/10 hover:bg-white/15 transition-colors"
-              >
+              <div
+ key={index}
+ className="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/10 hover:bg-white/15 transition-colors reveal-up">
                 <div className="flex justify-center mb-3">
                   <div className="w-12 h-12 bg-[#FACF2D]/20 rounded-full flex items-center justify-center">
                     <IconComponent className="w-6 h-6 text-[#FACF2D]" />
@@ -101,7 +91,7 @@ export default function QuotableStats({
                     {stat.detail}
                   </div>
                 )}
-              </motion.div>
+              </div>
             );
           })}
         </div>

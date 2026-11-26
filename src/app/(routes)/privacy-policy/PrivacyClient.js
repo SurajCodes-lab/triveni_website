@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+
 // Centralized icon imports for better bundle optimization
 import { Phone, Mail, MapPin } from "@/components/ui/icons";
 import Link from '@/components/ui/CanonicalLink';
@@ -13,22 +13,18 @@ const fadeInUp = {
 };
 
 // Animated Section Component
-const AnimatedSection = ({ children, className = "" }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+// The scroll reveal that used to be a useInView hook plus a variants pair.
+// Same fade-and-rise, done by the compositor; the content is visible whether
+// the animation runs or not, and a reduced-motion visitor simply sees it still.
+const AnimatedSection = ({ children, className = "", delay = 0 }) => (
+  <div
+    className={`${className} reveal-up`}
+    style={delay ? { animationDelay: `${delay}s` } : undefined}
+  >
+    {children}
+  </div>
+);
 
-  return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={fadeInUp}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-};
 
 // Section Component
 const Section = ({ number, title, children }) => (
@@ -62,11 +58,7 @@ export default function PrivacyClient({ heroImage = null }) {
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FACF2D] via-amber-400 to-orange-400" />
         <div className="absolute -top-16 right-[15%] w-64 h-64 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div className="reveal-up">
             <h1 className="font-display-serif text-3xl md:text-4xl font-bold text-white mb-4">
               Privacy <span className="text-gold-foil">Policy</span>
             </h1>
@@ -88,7 +80,7 @@ export default function PrivacyClient({ heroImage = null }) {
             <p className="text-gray-400 text-sm">
               Effective Date: January 2026 | Last Updated: January 2026
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 

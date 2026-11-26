@@ -11,7 +11,6 @@
  * - Quotable text formatting
  */
 
-import { motion } from 'framer-motion';
 // Centralized icon imports for better bundle optimization
 import { CheckCircle, Info, ArrowRight } from '@/components/ui/icons';
 
@@ -32,15 +31,11 @@ export default function DirectAnswer({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className={`direct-answer rounded-xl p-6 md:p-8 ${variants[variant]} mb-8`}
-      // Schema markup for speakable content
-      itemScope
-      itemType="https://schema.org/Question"
-    >
+    <div
+ className={`direct-answer rounded-xl p-6 md:p-8 ${variants[variant]} mb-8 reveal-up`}
+ // Schema markup for speakable content
+ itemScope
+ itemType="https://schema.org/Question">
       {/* Question */}
       <h3
         className="text-lg md:text-xl font-bold text-gray-900 mb-4 flex items-start gap-3"
@@ -104,7 +99,7 @@ export default function DirectAnswer({
           <ArrowRight className="w-4 h-4" />
         </a>
       )}
-    </motion.div>
+    </div>
   );
 }
 

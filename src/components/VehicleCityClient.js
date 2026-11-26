@@ -16,7 +16,6 @@ import {
   Sparkles, ChevronDown, Crown, Gem, ArrowLeft, Map, Plane, Info, Gauge,
   Snowflake, Receipt, ShieldCheck, Building2, Mountain, Heart,
 } from '@/components/ui/icons';
-import { motion, MotionConfig } from 'framer-motion';
 import { useShouldReduceMotion } from '@/hooks/useIsMobile';
 import { getTypeIcon, formatDestinationForDisplay } from '@/utilis/tempoColors';
 import { resolveDestinationImage } from '@/utilis/destinationImage';
@@ -62,7 +61,6 @@ export default function VehicleCityClient({ data }) {
   useEffect(() => { setMounted(true); }, []);
 
   return (
-    <MotionConfig reducedMotion={reduce ? 'always' : 'never'}>
       <div className={`min-h-screen ${theme.pageBg} overflow-hidden`}>
         <SetStickyCta price={`From ₹${groupDigits(v.lowPrice)}/km`} label={`${cityData.name} ${v.type}`} whatsappText={waText} />
 
@@ -119,7 +117,7 @@ export default function VehicleCityClient({ data }) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {v.usps.map((u, i) => (
-                <motion.div key={i} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }} whileHover={{ y: -8 }}>
+                <div key={i} className="reveal-up tap-shrink">
                   <ThemedCard theme={theme} index={i} className="h-full p-7">
                     <div className={`inline-flex p-3.5 rounded-xl mb-5 ${isRoyal ? 'bg-gradient-to-br from-amber-300 to-amber-600' : 'bg-gradient-to-br from-[#0B1E3F] to-[#1E3A8A]'}`}>
                       <Icon name={u.icon} className="w-7 h-7 text-white" />
@@ -127,7 +125,7 @@ export default function VehicleCityClient({ data }) {
                     <h3 className={`text-lg font-bold mb-2 ${isRoyal ? 'font-display-serif text-[#4C0519]' : 'text-[#0B1E3F]'}`}>{u.title}</h3>
                     <p className={`text-sm ${isRoyal ? 'text-amber-800/80' : 'text-slate-600'}`}>{u.desc}</p>
                   </ThemedCard>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -153,8 +151,8 @@ export default function VehicleCityClient({ data }) {
                 // Show the DESTINATION city's image on the card (Delhi→Manali shows Manali).
                 const destImg = resolveDestinationImage(destName, resolveVariant({ destination: route.name }));
                 return (
-                  <motion.div key={index} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.04 }}
-                    onMouseEnter={() => setHoveredRoute(index)} onMouseLeave={() => setHoveredRoute(null)}>
+                  <div key={index}
+ onMouseEnter={() => setHoveredRoute(index)} onMouseLeave={() => setHoveredRoute(null)} className="reveal-up">
                     <Link href={`${v.hubHref}/${routeSlug}`} className="block group">
                       <div className={`relative ${isRoyal ? 'bg-[#FFFBF2] border-amber-300/70 rounded-2xl' : 'bg-white border-slate-200 rounded-xl'} overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border ${hoveredRoute === index ? (isRoyal ? 'border-amber-400 -translate-y-1.5' : 'border-cyan-400 -translate-y-1.5') : ''}`}>
                         <div className="relative h-32 overflow-hidden">
@@ -181,7 +179,7 @@ export default function VehicleCityClient({ data }) {
                         </div>
                       </div>
                     </Link>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -203,7 +201,7 @@ export default function VehicleCityClient({ data }) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {(showAllVehicles ? fleet : fleet.slice(0, 3)).map((veh, index) => (
-                <motion.div key={veh.id} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }} className="group">
+                <div key={veh.id} className="group reveal-up">
                   <div className={`relative rounded-2xl overflow-hidden border transition-all duration-300 ${isRoyal ? 'bg-[#4C0512]/60 border-amber-400/30 hover:border-amber-300/60' : 'bg-white/5 border-white/10 hover:border-cyan-400/40'}`}>
                     {veh.popular && <div className="absolute top-4 right-4 z-20 bg-gradient-to-r from-amber-400 to-orange-500 text-black px-3 py-1 rounded-full text-[10px] font-bold flex items-center gap-1"><Star className="w-3 h-3" /> POPULAR</div>}
                     {veh.premium && <div className="absolute top-4 right-4 z-20 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1 rounded-full text-[10px] font-bold flex items-center gap-1"><Gem className="w-3 h-3" /> PREMIUM</div>}
@@ -238,7 +236,7 @@ export default function VehicleCityClient({ data }) {
                       </a>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
             {fleet.length > 3 && (
@@ -294,7 +292,7 @@ export default function VehicleCityClient({ data }) {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {allCities.filter((c) => c.slug !== cityData.slug).slice(0, 8).map((city, index) => (
-                <motion.div key={city.slug} initial={{ opacity: 0, y: 24, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.04 }} className="group">
+                <div key={city.slug} className="group reveal-up">
                   <Link href={`${v.hubHref}/${city.slug}`} className="block h-full">
                     <div className={`relative h-full min-h-[180px] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border ${isRoyal ? 'border-amber-200 hover:border-amber-400' : 'border-slate-200 hover:border-cyan-300'}`}>
                       {city.image && <Image src={city.image} alt={city.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" onError={(e) => { e.target.style.display = 'none'; }} />}
@@ -313,7 +311,7 @@ export default function VehicleCityClient({ data }) {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -323,7 +321,7 @@ export default function VehicleCityClient({ data }) {
         <section className={`relative py-20 md:py-28 overflow-hidden ${isRoyal ? 'bg-gradient-to-br from-[#3B0712] via-[#7F1D1D] to-[#9F1239]' : 'bg-gradient-to-br from-[#0B1E3F] via-[#102A54] to-[#1E3A8A]'}`}>
           {isRoyal ? <><RoyalFrame /><Embers count={12} /></> : <BlueprintGrid />}
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
+            <div className="reveal-up">
               {isRoyal ? <Crest letter={cityData.name.charAt(0)} className="w-16 h-16 mx-auto mb-6" /> : <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center"><span className="text-3xl">{cityData.icon}</span></div>}
               <div className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full mb-6 border ${isRoyal ? 'bg-amber-400/15 border-amber-400/40 text-amber-300' : 'bg-cyan-400/15 border-cyan-400/40 text-cyan-300'}`}>
                 <Sparkles className="w-4 h-4" /><span className="font-bold text-sm tracking-wider">BOOK YOUR JOURNEY TODAY</span>
@@ -341,7 +339,7 @@ export default function VehicleCityClient({ data }) {
                   <div key={i} className="flex items-center gap-2 text-white/70"><it.icon className={`w-5 h-5 ${isRoyal ? 'text-amber-300' : 'text-cyan-300'}`} /><span className="text-sm font-medium">{it.label}</span></div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -412,7 +410,6 @@ export default function VehicleCityClient({ data }) {
 
         <VehicleCityRichBlock vehicle={v} cityData={cityData} isRoyal={isRoyal} />
       </div>
-    </MotionConfig>
   );
 }
 
@@ -513,9 +510,9 @@ function RoyalHero({ theme, look, v, cityData, routes, otherVehicleTypes, mounte
           <ArrowLeft className="w-4 h-4" /><span className="text-sm font-medium">All {v.type} cities</span>
         </Link>
 
-        <motion.div initial={{ scale: 0, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 160, delay: 0.15 }} className="flex justify-center mb-6">
+        <div className="flex justify-center mb-6 reveal-scale">
           <Crest letter={cityData.name.charAt(0)} className="w-20 h-20" />
-        </motion.div>
+        </div>
 
         {otherVehicleTypes.length > 0 && (
           <div className="flex flex-wrap justify-center gap-2 mb-8">

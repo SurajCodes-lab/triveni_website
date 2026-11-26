@@ -856,3 +856,115 @@ dd {
 body.calls-limited a[href^="tel:"]:not([data-keep-call] a):not([data-keep-call]) {
   display: none !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Scroll reveals, in CSS instead of JavaScript.
+
+   These replace framer-motion's whileInView/initial pairs. Every animation it
+   was running on the city and corridon pages was decorative - a fade and slide
+   on scroll, a fade and scale, a 0.98 tap on buttons - and each one cost
+   JavaScript that had to parse and execute before the page would respond to a
+   tap. The library is 111 KB on its own.
+
+   Two deliberate properties:
+     - Nothing here leaves content invisible if the animation never runs. The
+       framer-motion version started at opacity 0 and only appeared once JS had
+       executed, which is the anti-pattern this replaces.
+     - A browser supporting animation-timeline gets the scroll-linked reveal.
+       Everything else gets a short fade on load. Both end visible.
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-up,
+  .reveal-scale {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+
+  .reveal-up { animation-name: fade-in-up; }
+  .reveal-scale { animation-name: reveal-scale; }
+
+  @supports (animation-timeline: view()) {
+    .reveal-up,
+    .reveal-scale {
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Replaces whileTap={{ scale: 0.98 }} - the press feedback, free. */
+.tap-shrink { transition: transform 0.12s ease-out; }
+.tap-shrink:active { transform: scale(0.98); }
+
+/* A dropdown or panel that appears because somebody typed or tapped, not
+   because the page scrolled. .reveal-up is driven by a view() timeline, so on a
+   panel that is already inside the viewport it would sit at whatever progress
+   the scroll position implies. This one is plain elapsed time: it runs once, on
+   mount, and finishes. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .pop-in {
+    animation: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+
+/* ─────────── Looping ambient motion (was framer-motion repeat: Infinity) ───────────
+   Four effects that ran forever through JavaScript: the pulsing glow behind a
+   hero, the motes drifting up over it, the scroll-down nudge, and the dot inside
+   the scroll wheel. A JS loop for these costs a main-thread frame callback for
+   as long as the page is open, which is the part that makes a page feel heavy to
+   touch. The compositor runs all four for free.
+
+   Duration, delay and travel are read from custom properties so each element can
+   keep its own stagger — that variation is what stopped the effect looking
+   mechanical, and it is set inline per element exactly as it was before.
+
+   All of it sits inside no-preference: a visitor who asks for less motion gets
+   a still page, which the JS version never honoured. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ambient-pulse {
+    0%, 100% { transform: scale(1); opacity: var(--pulse-min, 0.15); }
+    50% { transform: scale(var(--pulse-scale, 1.2)); opacity: var(--pulse-max, 0.3); }
+  }
+  .ambient-pulse {
+    animation: ambient-pulse var(--pulse-dur, 10s) ease-in-out infinite;
+    animation-delay: var(--pulse-delay, 0s);
+    will-change: transform, opacity;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(var(--mote-from, 110%)); opacity: 0; }
+    20% { opacity: var(--mote-peak, 0.6); }
+    80% { opacity: var(--mote-peak, 0.6); }
+    100% { transform: translateY(var(--mote-to, -12%)); opacity: 0; }
+  }
+  .float-up {
+    animation: float-up var(--mote-dur, 8s) linear infinite;
+    animation-delay: var(--mote-delay, 0s);
+    will-change: transform, opacity;
+  }
+
+  @keyframes nudge-down {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(var(--nudge, 15px)); }
+  }
+  .nudge-down { animation: nudge-down var(--nudge-dur, 2s) ease-in-out infinite; }
+
+  @keyframes wheel-dot {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(var(--wheel-travel, 20px)); opacity: 0; }
+  }
+  .wheel-dot { animation: wheel-dot 2s ease-in-out infinite; }
+}
+

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from '@/components/ui/CanonicalLink';
-import { motion } from "framer-motion";
 import {
   Star, Car, Users, MapPin, Clock, Phone, Shield, Heart,
   CheckCircle, ArrowRight, Headphones, Navigation, Crown,
@@ -127,12 +126,8 @@ function HeroSection() {
           {/* Left — Content */}
           <div className="lg:col-span-3 text-center lg:text-left">
             {/* Trust micro-strip */}
-            <motion.div
-              initial={{ opacity: 1, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="flex items-center justify-center lg:justify-start gap-2 sm:gap-4 mb-7 flex-wrap"
-            >
+            <div
+ className="flex items-center justify-center lg:justify-start gap-2 sm:gap-4 mb-7 flex-wrap reveal-up">
               <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full px-4 py-2 shadow-[0_4px_20px_rgba(250,207,45,0.1)]">
                 <div className="flex gap-0.5">
                   {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 text-[#FACF2D] fill-[#FACF2D]" />)}
@@ -145,30 +140,22 @@ function HeroSection() {
                 <span className="flex items-center gap-1"><Shield className="w-3 h-3 text-green-400" /> 100% Safe</span>
                 <span className="flex items-center gap-1"><Zap className="w-3 h-3 text-amber-400" /> ~2 min Response</span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 1, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-display-serif text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-black text-white leading-[1.05] tracking-tight drop-shadow-lg mb-5"
-            >
+            <h1
+ className="font-display-serif text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-black text-white leading-[1.05] tracking-tight drop-shadow-lg mb-5 reveal-up">
               Every Service{" "}
               <br className="hidden sm:block" />
               You Need.{" "}
               <span className="text-gold-foil">
                 One Platform.
               </span>
-            </motion.h1>
+            </h1>
 
             {/* Pricing strip */}
-            <motion.div
-              initial={{ opacity: 1, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex items-center justify-center lg:justify-start gap-3 sm:gap-5 mb-4 flex-wrap"
-            >
+            <div
+ className="flex items-center justify-center lg:justify-start gap-3 sm:gap-5 mb-4 flex-wrap reveal-up">
               {[
                 { type: "Sedan", price: "\u20B911/km" },
                 { type: "SUV", price: "\u20B915/km" },
@@ -178,23 +165,15 @@ function HeroSection() {
                   {v.type}{" "}<span className="text-[#FACF2D]">{v.price}</span>
                 </span>
               ))}
-            </motion.div>
-            <motion.p
-              initial={{ opacity: 1 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="text-sm text-white/50 mb-8 max-w-lg mx-auto lg:mx-0"
-            >
+            </div>
+            <p
+ className="text-sm text-white/50 mb-8 max-w-lg mx-auto lg:mx-0 reveal-up">
               Cabs &middot; Airport Transfers &middot; Wedding Cars &middot; Tours &middot; Corporate Travel &middot; Group Transport
-            </motion.p>
+            </p>
 
             {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 1, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap gap-3 justify-center lg:justify-start"
-            >
+            <div
+ className="flex flex-wrap gap-3 justify-center lg:justify-start reveal-up">
               <Link
                 href={`https://wa.me/91${phoneNumber}?text=Hello!%20I%27m%20interested%20in%20booking.%20Please%20share%20a%20quote.`}
                 target="_blank"
@@ -211,17 +190,13 @@ function HeroSection() {
               >
                 <Phone className="w-4 h-4" /> {phoneNumber}
               </Link>
-            </motion.div>
+            </div>
 
             {/* Live activity */}
-            <motion.div
-              initial={{ opacity: 1 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="flex justify-center lg:justify-start mt-6"
-            >
+            <div
+ className="flex justify-center lg:justify-start mt-6 reveal-up">
               <LiveActivityBadge type="booked" min={8} max={24} />
-            </motion.div>
+            </div>
           </div>
 
           {/* Right — Floating Glass Stat Cards (desktop) */}
@@ -233,32 +208,24 @@ function HeroSection() {
                 { value: "10,000+", label: "Trips Done", icon: Route, top: "50%", left: "0%", delay: 0.6 },
                 { value: "4.9/5", label: "Rating", icon: Star, top: "52%", left: "50%", delay: 0.7 },
               ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 1, scale: 0.8, y: 30 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: stat.delay }}
-                  className="absolute"
-                  style={{ top: stat.top, left: stat.left }}
-                >
+                <div
+ key={i}
+ className="absolute reveal-up"
+ style={{ top: stat.top, left: stat.left }}>
                   <div className="px-7 py-6 rounded-2xl bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.15)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.2)] hover:-translate-y-1 hover:bg-white/15 transition-all duration-500 min-w-[160px]">
                     <stat.icon className="w-4.5 h-4.5 text-[#FACF2D] mb-2.5" />
                     <div className="text-2xl font-black text-white tracking-tight">{stat.value}</div>
                     <div className="text-[10px] text-white/50 font-semibold uppercase tracking-[0.2em] mt-1">{stat.label}</div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </div>
 
         {/* Mobile stats grid */}
-        <motion.div
-          initial={{ opacity: 1, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-          className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 lg:hidden"
-        >
+        <div
+ className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 lg:hidden reveal-up">
           {[
             { value: "\u20B911/km", label: "Starting Rate" },
             { value: "55+", label: "Services" },
@@ -270,15 +237,11 @@ function HeroSection() {
               <div className="text-[10px] text-white/50 font-semibold uppercase tracking-wider mt-0.5">{s.label}</div>
             </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Quick service chips */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="flex flex-wrap justify-center gap-2 mt-8 max-w-3xl mx-auto"
-        >
+        <div
+ className="flex flex-wrap justify-center gap-2 mt-8 max-w-3xl mx-auto reveal-up">
           {SERVICE_CATEGORIES.map((cat, i) => (
             <Link key={i} href={cat.href}>
               <span className="flex items-center gap-1.5 px-3.5 py-2 bg-white/[0.07] backdrop-blur-xl border border-white/10 rounded-full text-[11px] text-white/70 font-medium hover:bg-white/15 hover:text-white hover:border-white/20 transition-all duration-300">
@@ -287,7 +250,7 @@ function HeroSection() {
               </span>
             </Link>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -308,13 +271,8 @@ function ServiceCategoriesSection() {
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-100/20 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
-        >
+        <div
+ className="text-center mb-12 sm:mb-16 reveal-up">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200/60 mb-6">
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             <span className="text-[11px] font-bold text-amber-700 uppercase tracking-[0.15em]">Complete Service Suite</span>
@@ -324,18 +282,13 @@ function ServiceCategoriesSection() {
             <span className="text-gold-foil">Services</span>
           </h2>
           <p className="text-gray-500 text-sm sm:text-base max-w-xl mx-auto">9 categories, 55+ services — from daily rides to dream vacations</p>
-        </motion.div>
+        </div>
 
         {/* Featured — Top 3 as large bento cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-5">
           {featured.map((cat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-            >
+            <div
+ key={i} className="reveal-up">
               <Link href={cat.href} className="group block h-full">
                 <div className="relative h-72 sm:h-80 overflow-hidden rounded-[24px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_50px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 transition-all duration-500">
                   <Image
@@ -377,20 +330,15 @@ function ServiceCategoriesSection() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Remaining 6 in compact glass grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {rest.map((cat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-            >
+            <div
+ key={i} className="reveal-up">
               <Link href={cat.href} className="group block">
                 <div className="relative h-48 sm:h-56 overflow-hidden rounded-[20px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-500">
                   <Image
@@ -419,17 +367,13 @@ function ServiceCategoriesSection() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Premium CTA Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-8 relative overflow-hidden rounded-2xl"
-        >
+        <div
+ className="mt-8 relative overflow-hidden rounded-2xl reveal-up">
           <div className="absolute inset-0 bg-gray-900" />
           <div className="absolute inset-0 opacity-[0.04]" style={{
             backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)",
@@ -465,7 +409,7 @@ function ServiceCategoriesSection() {
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -484,13 +428,8 @@ function PopularServicesSection() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex items-end justify-between mb-12"
-        >
+        <div
+ className="flex items-end justify-between mb-12 reveal-up">
           <div>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200/60 mb-5">
               <Zap className="w-3.5 h-3.5 text-amber-600" />
@@ -502,18 +441,13 @@ function PopularServicesSection() {
           <Link href="/outstation-cabs" className="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-600 hover:text-amber-600 hover:border-amber-300 hover:bg-amber-50 transition-all duration-300">
             View All <ArrowRight className="w-4 h-4" />
           </Link>
-        </motion.div>
+        </div>
 
         {/* Bento layout: Hero card + grid */}
         <div className="grid lg:grid-cols-2 gap-4 sm:gap-5 mb-5">
           {/* Large hero card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:row-span-2"
-          >
+          <div
+ className="lg:row-span-2 reveal-up">
             <Link href={hero.href} className="group block h-full">
               <div className="relative h-full min-h-[320px] sm:min-h-[400px] overflow-hidden rounded-[24px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_50px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-500">
                 <Image
@@ -547,17 +481,12 @@ function PopularServicesSection() {
                 </div>
               </div>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Right side — 2 cards stacked */}
           {others.slice(0, 2).map((service, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: (i + 1) * 0.1 }}
-            >
+            <div
+ key={i} className="reveal-up">
               <Link href={service.href} className="group block h-full">
                 <div className="relative h-full min-h-[190px] overflow-hidden rounded-[20px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-500">
                   <Image src={service.image} alt={service.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" sizes="(max-width:1024px) 100vw, 50vw" />
@@ -578,20 +507,15 @@ function PopularServicesSection() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Bottom 3 cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           {others.slice(2).map((service, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-            >
+            <div
+ key={i} className="reveal-up">
               <Link href={service.href} className="group block">
                 <div className="relative overflow-hidden rounded-[20px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-500">
                   <div className="relative h-40 sm:h-48 overflow-hidden">
@@ -615,7 +539,7 @@ function PopularServicesSection() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -642,35 +566,26 @@ function TrustSection() {
             { value: "50+", label: "Cities Covered", icon: MapPin, gradient: "from-emerald-500 to-teal-600" },
             { value: "4.9/5", label: "Customer Rating", icon: Star, gradient: "from-violet-500 to-purple-600" },
           ].map((stat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative px-5 py-7 rounded-[20px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_30px_rgba(0,0,0,0.06)] text-center group hover:shadow-[0_8px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-500"
-            >
+            <div
+ key={i}
+ className="relative px-5 py-7 rounded-[20px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_30px_rgba(0,0,0,0.06)] text-center group hover:shadow-[0_8px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-500 reveal-up">
               <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-lg mx-auto mb-4`}>
                 <stat.icon className="w-5 h-5 text-white" />
               </div>
               <div className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">{stat.value}</div>
               <div className="text-xs text-gray-500 font-semibold mt-1 uppercase tracking-wider">{stat.label}</div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10"
-        >
+        <div
+ className="text-center mb-10 reveal-up">
           <h2 className="font-display-serif text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
             Why 10,000+ Travellers{" "}
             <span className="text-gold-foil">Choose Us</span>
           </h2>
-        </motion.div>
+        </div>
 
         {/* Features — Premium glass cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
@@ -680,20 +595,15 @@ function TrustSection() {
             { title: "24/7 Support", desc: "Dedicated support via call, WhatsApp or email anytime", icon: Headphones, gradient: "from-emerald-500 to-teal-600" },
             { title: "No Hidden Fees", desc: "Transparent pricing — what you see is what you pay", icon: CheckCircle, gradient: "from-violet-500 to-purple-600" },
           ].map((feature, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="p-5 sm:p-6 rounded-[20px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-500 group"
-            >
+            <div
+ key={i}
+ className="p-5 sm:p-6 rounded-[20px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-500 group reveal-up">
               <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center shadow-lg mb-4`}>
                 <feature.icon className="w-5 h-5 text-white" />
               </div>
               <h3 className="text-base font-bold text-gray-900 mb-2">{feature.title}</h3>
               <p className="text-sm text-gray-500 leading-relaxed">{feature.desc}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -734,13 +644,8 @@ function CitiesCTASection() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cities Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+        <div
+ className="text-center mb-12 reveal-up">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200/60 mb-6">
             <MapPin className="w-3.5 h-3.5 text-amber-600" />
             <span className="text-[11px] font-bold text-amber-700 uppercase tracking-[0.15em]">Nationwide Coverage</span>
@@ -750,18 +655,13 @@ function CitiesCTASection() {
             <span className="text-gold-foil">50+ Cities</span>
           </h2>
           <p className="text-gray-500 text-sm sm:text-base max-w-xl mx-auto">Premium cab services across major destinations in India</p>
-        </motion.div>
+        </div>
 
         {/* Premium City Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
           {TOP_CITIES.map((city, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.04 }}
-            >
+            <div
+ key={i} className="reveal-up">
               <Link href={`/${city.name.toLowerCase()}`} className="group block">
                 <div className="relative h-48 sm:h-56 rounded-[20px] overflow-hidden bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-500">
                   <Image src={city.image} alt={`${city.name} cab service`} fill sizes="(max-width:640px) 50vw,(max-width:1024px) 33vw,25vw" className="object-cover group-hover:scale-110 transition-transform duration-700" />
@@ -774,12 +674,12 @@ function CitiesCTASection() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Also Serving */}
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mb-10 sm:mb-16">
+        <div className="text-center mb-10 sm:mb-16 reveal-up">
           <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.25em] mb-4">Also Serving</p>
           <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
             {ALSO_SERVING.map((c, i) => (
@@ -788,15 +688,11 @@ function CitiesCTASection() {
               </Link>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Compare & Choose — Premium design */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-10 sm:mb-16"
-        >
+        <div
+ className="mb-10 sm:mb-16 reveal-up">
           <div className="flex items-center gap-4 mb-8">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-300/30">
               <Navigation className="w-5 h-5 text-white" />
@@ -808,13 +704,8 @@ function CitiesCTASection() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {COMPARISON_GUIDES.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: i * 0.03 }}
-              >
+              <div
+ key={i} className="reveal-up">
                 <Link href={item.href}>
                   <div className="group flex items-center gap-3 p-4 rounded-2xl bg-white/70 backdrop-blur-xl border border-gray-200/50 hover:border-amber-300/60 hover:bg-amber-50/50 hover:shadow-md transition-all duration-300">
                     <div className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center group-hover:bg-amber-100 transition-colors duration-300 flex-shrink-0">
@@ -824,19 +715,14 @@ function CitiesCTASection() {
                     <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-amber-500 group-hover:translate-x-0.5 flex-shrink-0 transition-all duration-300" />
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Final CTA — Premium gold gradient */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-[28px]"
-        >
+        <div
+ className="relative overflow-hidden rounded-[28px] reveal-up">
           <div className="absolute inset-0 bg-gradient-to-br from-[#FACF2D] via-amber-400 to-orange-400" />
           <div className="absolute inset-0 opacity-10" style={{
             backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,0,0,0.1) 1px, transparent 0)",
@@ -886,7 +772,7 @@ function CitiesCTASection() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* SEO Content */}
         <div className="border-t border-gray-200/60 pt-8 mt-12">

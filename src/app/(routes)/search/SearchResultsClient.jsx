@@ -4,7 +4,6 @@ import { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from '@/components/ui/CanonicalLink';
-import { motion } from 'framer-motion';
 import {
   Phone, MapPin, Clock, Star, ArrowRight, Users, Shield, CheckCircle,
   Car, Bus, ChevronDown, Info, Sparkles, Zap, Headphones, ShieldCheck,
@@ -115,12 +114,8 @@ function VehicleCard({ vehicle, from, to, date, tripType, index }) {
   const vehicleImage = getVehicleImage();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="group"
-    >
+    <div
+ className="group reveal-up">
       <div className="relative overflow-hidden rounded-[20px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-500">
         <div className="flex flex-col sm:flex-row">
           {/* Vehicle Image */}
@@ -189,7 +184,7 @@ function VehicleCard({ vehicle, from, to, date, tripType, index }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -208,11 +203,7 @@ function RouteIntelligence({ result }) {
   ].filter(Boolean);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.3 }}
-    >
+    <div className="reveal-up">
       <div className="flex items-center gap-3 mb-4">
         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-300/30">
           <Info className="w-4 h-4 text-white" />
@@ -232,7 +223,7 @@ function RouteIntelligence({ result }) {
           </div>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -259,12 +250,8 @@ function EmptySearchState() {
         </div>
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10"
-          >
+          <div
+ className="text-center mb-10 reveal-up">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200/60 mb-6">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span className="text-[11px] font-bold text-amber-700 uppercase tracking-[0.15em]">500+ Routes Available</span>
@@ -274,15 +261,11 @@ function EmptySearchState() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACF2D] via-amber-500 to-orange-500">Perfect Ride</span>
             </h1>
             <p className="text-gray-500 text-sm sm:text-base max-w-lg mx-auto">Search across 500+ routes with transparent pricing. Sedan, SUV, Tempo &amp; Bus options.</p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-          >
+          <div className="reveal-up">
             <CabSearchWidget cities={cities} />
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -291,12 +274,8 @@ function EmptySearchState() {
         <h2 className="text-xl font-black text-gray-900 mb-5">Popular Routes</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {popularRoutes.map((route, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 + i * 0.05 }}
-            >
+            <div
+ key={i} className="reveal-up">
               <Link href={`/search?from=${route.from.toLowerCase()}&to=${route.to.toLowerCase()}&type=oneway`}>
                 <div className="group p-4 rounded-[18px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300">
                   <div className="flex items-center gap-1.5 text-sm font-bold text-gray-900 mb-2">
@@ -312,7 +291,7 @@ function EmptySearchState() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
@@ -375,11 +354,8 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-6 sm:pb-8">
           {/* Trust strip */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-3 mb-5 flex-wrap"
-          >
+          <div
+ className="flex items-center gap-3 mb-5 flex-wrap reveal-up">
             <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full px-3 py-1.5">
               <div className="flex gap-0.5">
                 {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
@@ -390,14 +366,10 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
               <span className="flex items-center gap-1"><Shield className="w-3 h-3 text-green-400" /> Verified Drivers</span>
               <span className="flex items-center gap-1"><Zap className="w-3 h-3 text-amber-400" /> Instant Confirmation</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Route heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
+          <div className="reveal-up">
             <div className="flex items-center gap-3 mb-2 flex-wrap">
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
                 {fromDisplay} <span className="text-white/40 mx-1">&rarr;</span> {toDisplay}
@@ -435,15 +407,11 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
                 ))}
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Modify search */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mt-5"
-          >
+          <div
+ className="mt-5 reveal-up">
             <button
               onClick={() => setShowModify(!showModify)}
               className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl text-sm text-white/80 font-medium hover:bg-white/20 transition-all duration-300"
@@ -452,15 +420,12 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
               {showModify ? 'Hide Search' : 'Modify Search'}
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${showModify ? 'rotate-180' : ''}`} />
             </button>
-          </motion.div>
+          </div>
 
           {/* Collapsible search widget */}
           {showModify && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-4"
-            >
+            <div
+ className="mt-4 reveal-up">
               <CabSearchWidget
                 cities={cities}
                 compact
@@ -469,7 +434,7 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
                 initialType={type}
                 initialDate={date}
               />
-            </motion.div>
+            </div>
           )}
         </div>
       </section>
@@ -480,11 +445,8 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
           <>
             {/* Estimate Notice */}
             {result.isEstimate && (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-amber-50/80 backdrop-blur border border-amber-200/60 rounded-[18px] p-4 sm:p-5 mb-6 flex items-start gap-3"
-              >
+              <div
+ className="bg-amber-50/80 backdrop-blur border border-amber-200/60 rounded-[18px] p-4 sm:p-5 mb-6 flex items-start gap-3 reveal-up">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center flex-shrink-0">
                   <Info className="w-4 h-4 text-white" />
                 </div>
@@ -494,7 +456,7 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
                     Prices shown are estimates based on per-km rates. Call us for an exact quote for this route.
                   </p>
                 </div>
-              </motion.div>
+              </div>
             )}
 
             {/* Vehicle count + filter */}
@@ -560,12 +522,8 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
             </div>
 
             {/* Why Book With Us — Trust Strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8"
-            >
+            <div
+ className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 reveal-up">
               {[
                 { title: "No Hidden Charges", desc: "Transparent pricing", icon: Shield, gradient: "from-amber-400 to-orange-500" },
                 { title: "Verified Drivers", desc: "Background-checked", icon: ShieldCheck, gradient: "from-blue-500 to-indigo-600" },
@@ -580,15 +538,11 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
                   <p className="text-[11px] text-gray-500 mt-0.5">{f.desc}</p>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
             {/* Premium Help CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="relative overflow-hidden rounded-[22px]"
-            >
+            <div
+ className="relative overflow-hidden rounded-[22px] reveal-up">
               <div className="absolute inset-0 bg-gray-900" />
               <div className="absolute inset-0 opacity-[0.04]" style={{
                 backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)",
@@ -622,15 +576,11 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Related Services Cross-sell */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="mt-8 mb-4"
-            >
+            <div
+ className="mt-8 mb-4 reveal-up">
               <h3 className="text-lg font-black text-gray-900 mb-4">You Might Also Need</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
@@ -650,7 +600,7 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
                   </Link>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </>
         )}
       </div>

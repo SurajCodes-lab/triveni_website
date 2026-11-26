@@ -15,7 +15,6 @@
 // without per-page rewrites, while each theme stays visually unique.
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { useShouldReduceMotion } from '@/hooks/useIsMobile';
 
 // ───────────────────────────── THEME TOKENS ─────────────────────────────
@@ -117,14 +116,18 @@ export function Embers({ count = 14 }) {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {[...Array(count)].map((_, i) => (
-        <motion.span
-          key={i}
-          initial={{ y: '110%', x: `${(i * 7.3) % 100}%`, opacity: 0 }}
-          animate={{ y: '-12%', opacity: [0, 0.8, 0] }}
-          transition={{ duration: (i % 5) + 7, repeat: Infinity, delay: (i % 4), ease: 'linear' }}
-          className="absolute w-1 h-1 rounded-full bg-amber-300"
-          style={{ boxShadow: '0 0 8px 1px rgba(250,207,45,0.7)' }}
-        />
+        <span
+ key={i}
+          className="absolute w-1 h-1 rounded-full bg-amber-300 float-up"
+          style={{
+            boxShadow: '0 0 8px 1px rgba(250,207,45,0.7)',
+            left: `${(i * 7.3) % 100}%`,
+            '--mote-dur': `${(i % 5) + 7}s`,
+            '--mote-delay': `${i % 4}s`,
+            '--mote-peak': 0.8,
+            '--mote-from': '110%',
+            '--mote-to': '-12%',
+          }} />
       ))}
     </div>
   );

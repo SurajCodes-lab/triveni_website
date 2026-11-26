@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { Star, ArrowRight, Phone, Shield, Clock, CheckCircle, Car, Bus, Users, MapPin, Search, Plane, Heart, Zap, ShieldCheck, Headphones, Sparkles, MessageCircle } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
 import CabSearchWidget from './CabSearchWidget';
@@ -35,12 +34,8 @@ function HeroSection() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 pt-6 sm:pt-10 pb-8 sm:pb-12">
         {/* Trust micro-strip — immediately visible */}
-        <motion.div
-          initial={{ opacity: 1, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="flex items-center justify-center gap-2 sm:gap-4 mb-6 flex-wrap"
-        >
+        <div
+ className="flex items-center justify-center gap-2 sm:gap-4 mb-6 flex-wrap reveal-up">
           <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-3 py-1.5">
             <div className="flex gap-0.5">
               {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
@@ -53,15 +48,11 @@ function HeroSection() {
             <span className="flex items-center gap-1"><Clock className="w-3 h-3 text-blue-400" /> 24/7 Support</span>
             <span className="hidden sm:flex items-center gap-1"><Zap className="w-3 h-3 text-amber-400" /> ~2 min Response</span>
           </div>
-        </motion.div>
+        </div>
 
         {/* Headline — benefit-driven with price as the hook */}
-        <motion.div
-          initial={{ opacity: 1, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-center mb-6 sm:mb-8"
-        >
+        <div
+ className="text-center mb-6 sm:mb-8 reveal-up">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-black text-white leading-[1.1] tracking-tight drop-shadow-lg">
             North India&apos;s Trusted{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACF2D] via-amber-400 to-orange-400">
@@ -78,34 +69,26 @@ function HeroSection() {
           <p className="text-sm text-white/60 mt-3 max-w-lg mx-auto">
             Cars &middot; Buses &middot; Tempo Travellers &middot; Chardham Yatra &middot; Wedding Cars &middot; Airport Transfers
           </p>
-        </motion.div>
+        </div>
 
         {/* Search Widget — THE hero element */}
-        <motion.div
-          initial={{ opacity: 1, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="max-w-4xl mx-auto relative"
-        >
+        <div
+ className="max-w-4xl mx-auto relative reveal-up">
           <div className="relative">
             <CabSearchWidget />
           </div>
-        </motion.div>
+        </div>
 
         {/* Live activity + Trust bullets — below form */}
         <div className="flex justify-center mt-4">
           <LiveActivityBadge type="booked" min={8} max={24} />
         </div>
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.35 }}
-          className="flex items-center justify-center gap-4 sm:gap-6 mt-3 flex-wrap text-xs sm:text-sm text-white/70"
-        >
+        <div
+ className="flex items-center justify-center gap-4 sm:gap-6 mt-3 flex-wrap text-xs sm:text-sm text-white/70 reveal-up">
           <span className="flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5 text-green-400" /> No Hidden Charges</span>
           <span className="flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5 text-green-400" /> Free Cancellation</span>
           <span className="flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5 text-green-400" /> Verified Drivers</span>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -297,13 +280,8 @@ function ServicesSection() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
           {SERVICES.map((s, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.06 }}
-            >
+            <div
+ key={idx} className="reveal-up">
               <Link href={s.href} className="group block h-full">
                 <div className="h-full rounded-2xl overflow-hidden bg-white border border-gray-200/60 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   {/* Image — smaller on mobile for faster load */}
@@ -335,7 +313,7 @@ function ServicesSection() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -647,13 +625,8 @@ function AirportHeroBanner() {
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FACF2D] to-transparent z-10" />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full px-4 py-14 sm:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-2xl"
-        >
+        <div
+ className="max-w-2xl reveal-up">
           {/* Live flight-status pill */}
           <div className="inline-flex items-center gap-2 rounded-full border border-[#FACF2D]/30 bg-[#FACF2D]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FACF2D] backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
@@ -701,7 +674,7 @@ function AirportHeroBanner() {
               <WhatsAppIcon className="w-4 h-4 text-emerald-400" /> WhatsApp
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

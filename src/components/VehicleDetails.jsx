@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import Head from "next/head";
 // Centralized icon imports for better bundle optimization
 import {
@@ -546,12 +545,8 @@ const VehicleDetails = ({ slug }) => {
         />
       </Head>
 
-      <motion.div
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="min-h-screen bg-gradient-to-b from-white to-[#FFFCD1]"
-      >
+      <div
+ className="min-h-screen bg-gradient-to-b from-white to-[#FFFCD1] reveal-up">
         {/* Breadcrumb Navigation */}
         <nav
           className="relative bg-cover bg-center bg-no-repeat text-sm text-gray-600 py-16 sm:py-32"
@@ -590,13 +585,10 @@ const VehicleDetails = ({ slug }) => {
         </nav>
 
         <div className="max-w-7xl mx-auto px-4 py-10 sm:py-16">
-          <motion.div
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            className="bg-white rounded-2xl shadow-xl overflow-hidden"
-            itemScope
-            itemType="https://schema.org/Product"
-          >
+          <div
+ className="bg-white rounded-2xl shadow-xl overflow-hidden reveal-up"
+ itemScope
+ itemType="https://schema.org/Product">
             {/* Vehicle Image Gallery */}
             <div className="relative h-96">
               <Image
@@ -808,16 +800,12 @@ const VehicleDetails = ({ slug }) => {
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                         {getVehicleFeatures().map((feature, index) => (
-                          <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                            className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
-                          >
+                          <div
+ key={index}
+ className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg reveal-up">
                             <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
                             <span className="text-sm font-medium">{feature}</span>
-                          </motion.div>
+                          </div>
                         ))}
                       </div>
 
@@ -874,11 +862,8 @@ const VehicleDetails = ({ slug }) => {
 
                     {/* Booking Sidebar - Right Column */}
                     <div className="lg:col-span-1">
-                      <motion.div
-                        initial={{ scale: 0.95, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl sticky top-8 border border-yellow-200"
-                      >
+                      <div
+ className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl sticky top-8 border border-yellow-200 reveal-up">
                         <h3 className="text-2xl font-semibold mb-6 text-center">
                           Book Your {selectedVehicles.type}
                         </h3>
@@ -943,7 +928,7 @@ const VehicleDetails = ({ slug }) => {
                             </div>
                           </div>
                         </div> */}
-                      </motion.div>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -952,17 +937,13 @@ const VehicleDetails = ({ slug }) => {
                 {activeTab === "maintenance" && <MaintenanceAndSafety />}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* FAQ Section for SEO */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="mt-12 bg-white rounded-2xl shadow-lg p-8"
-            itemScope
-            itemType="https://schema.org/FAQPage"
-          >
+          <div
+ className="mt-12 bg-white rounded-2xl shadow-lg p-8 reveal-up"
+ itemScope
+ itemType="https://schema.org/FAQPage">
             <h2 className="text-2xl font-bold text-center mb-8">
               Frequently Asked Questions - {selectedVehicles.type} Rental
             </h2>
@@ -999,9 +980,9 @@ const VehicleDetails = ({ slug }) => {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </>
   );
 };

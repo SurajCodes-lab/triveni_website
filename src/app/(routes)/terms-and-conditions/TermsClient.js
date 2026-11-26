@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+
 // Centralized icon imports for better bundle optimization
 import {
   ScrollText,
@@ -51,25 +51,17 @@ const scaleIn = {
 };
 
 // Animated Section Component
-const AnimatedSection = ({ children, className = "", delay = 0 }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={{
-        hidden: { opacity: 0, y: 50 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay } }
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-};
+// The scroll reveal that used to be a useInView hook plus a variants pair.
+// Same fade-and-rise, done by the compositor; the content is visible whether
+// the animation runs or not, and a reduced-motion visitor simply sees it still.
+const AnimatedSection = ({ children, className = "", delay = 0 }) => (
+  <div
+    className={`${className} reveal-up`}
+    style={delay ? { animationDelay: `${delay}s` } : undefined}
+  >
+    {children}
+  </div>
+);
 
 // Terms Data
 const termsData = [
@@ -195,76 +187,50 @@ export default function TermsClient() {
         {/* Hero Content */}
         <div className="relative z-10 max-w-6xl mx-auto px-4 text-center">
           {/* Top Badge */}
-          <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
-            className="mb-6"
-          >
+          <div
+ className="mb-6 reveal-scale">
             <div className="inline-flex items-center gap-3 bg-gradient-to-r from-[#FACF2D] to-amber-400 rounded-full px-6 py-3 shadow-xl">
               <ScrollText className="w-5 h-5 text-gray-800" />
               <span className="text-gray-800 font-bold text-sm tracking-wide">TERMS & CONDITIONS</span>
               <Sparkles className="w-5 h-5 text-gray-800" />
             </div>
-          </motion.div>
+          </div>
 
           {/* Main Headline */}
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mb-6"
-          >
+          <div
+ className="mb-6 reveal-up">
             <h1 className="font-display-serif text-4xl md:text-6xl lg:text-7xl font-black mb-4 leading-tight tracking-tight">
               <span className="block text-white drop-shadow-lg">Terms &</span>{' '}
-              <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-                className="block text-gold-foil"
-              >
+              <span
+ className="block text-gold-foil reveal-up">
                 Conditions
-              </motion.span>
+              </span>
             </h1>
-          </motion.div>
+          </div>
 
           {/* Subheadline */}
-          <motion.p
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed font-medium"
-          >
+          <p
+ className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed font-medium reveal-up">
             Please read our terms and conditions carefully before using Triveni Cabs™ services.
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <motion.button
-              
-              whileTap={{ scale: 0.95 }}
-              onClick={() => handleWhatsAppClick("Hi! I'd like to book a cab with Triveni Cabs™.")}
-              className="group px-8 py-4 lg:w-auto lg:px-5 lg:py-2 lg:text-[13px] bg-gradient-to-r from-[#FACF2D] to-amber-500 text-black font-bold rounded-full shadow-xl flex items-center gap-3"
-            >
+          <div
+ className="flex flex-col sm:flex-row gap-4 justify-center items-center reveal-up">
+            <button
+ onClick={() => handleWhatsAppClick("Hi! I'd like to book a cab with Triveni Cabs™.")}
+ className="group px-8 py-4 lg:w-auto lg:px-5 lg:py-2 lg:text-[13px] bg-gradient-to-r from-[#FACF2D] to-amber-500 text-black font-bold rounded-full shadow-xl flex items-center gap-3 tap-shrink">
               Book Now
               <ArrowRight className="w-5 h-5 lg:w-4 lg:h-4 group-hover:translate-x-1 transition-transform" />
-            </motion.button>
+            </button>
 
-            <motion.a
-              
-              whileTap={{ scale: 0.95 }}
-              href={`tel:+91${phoneNumber}`}
-              className="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold rounded-full flex items-center gap-3 hover:bg-white/20 transition-all"
-            >
+            <a
+ href={`tel:+91${phoneNumber}`}
+ className="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold rounded-full flex items-center gap-3 hover:bg-white/20 transition-all tap-shrink">
               <Phone className="w-5 h-5" />
               Contact Us
-            </motion.a>
-          </motion.div>
+            </a>
+          </div>
         </div>
 
         {/* Scroll Indicator (static — infinite animation removed for INP) */}
@@ -303,10 +269,8 @@ export default function TermsClient() {
           <div className="space-y-8">
             {termsData.map((section, index) => (
               <AnimatedSection key={section.id} delay={index * 0.1}>
-                <motion.div
-                  whileHover={{ y: -5 }}
-                  className="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border-2 border-gray-100 hover:border-amber-300"
-                >
+                <div
+ className="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border-2 border-gray-100 hover:border-amber-300 tap-shrink">
                   {/* Section Header */}
                   <div className={`bg-gradient-to-r ${section.gradient} p-6 md:p-8 text-white relative overflow-hidden`}>
                     <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-white/10 transform translate-x-20 -translate-y-20"></div>
@@ -362,7 +326,7 @@ export default function TermsClient() {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </AnimatedSection>
             ))}
           </div>
@@ -384,36 +348,25 @@ export default function TermsClient() {
             </p>
           </AnimatedSection>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8"
-          >
+          <div
+ initial="hidden"
+ whileInView="visible"
+ className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {statsItems.map((stat, index) => (
-              <motion.div
-                key={index}
-                variants={scaleIn}
-                
-                className="text-center group"
-              >
+              <div
+ key={index}
+ className="text-center group">
                 <div className={`w-20 h-20 mx-auto mb-6 bg-gradient-to-br ${stat.color} rounded-2xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300`}>
                   <stat.icon className="w-10 h-10 text-white" />
                 </div>
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="text-4xl md:text-5xl font-black bg-gradient-to-r from-[#FACF2D] to-amber-400 bg-clip-text text-transparent mb-2"
-                >
+                <div
+ className="text-4xl md:text-5xl font-black bg-gradient-to-r from-[#FACF2D] to-amber-400 bg-clip-text text-transparent mb-2 reveal-up">
                   {stat.value}
-                </motion.div>
+                </div>
                 <p className="text-gray-400 font-medium">{stat.label}</p>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -435,43 +388,34 @@ export default function TermsClient() {
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-6">
-                  <motion.a
-                    
-                    whileTap={{ scale: 0.95 }}
-                    href={`tel:+91${phoneNumber}`}
-                    className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/30 transition-all duration-300 block"
-                  >
+                  <a
+ href={`tel:+91${phoneNumber}`}
+ className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/30 transition-all duration-300 block tap-shrink">
                     <Phone className="w-8 h-8 mb-4" />
                     <h3 className="font-semibold text-lg mb-2">Phone Support</h3>
                     <p className="text-lg font-bold">+91-{phoneNumber}</p>
                     <p className="text-sm opacity-80">24/7 Available</p>
-                  </motion.a>
+                  </a>
 
-                  <motion.a
-                    
-                    whileTap={{ scale: 0.95 }}
-                    href="mailto:cabstriveni@gmail.com"
-                    className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/30 transition-all duration-300 block"
-                  >
+                  <a
+ href="mailto:cabstriveni@gmail.com"
+ className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/30 transition-all duration-300 block tap-shrink">
                     <Mail className="w-8 h-8 mb-4" />
                     <h3 className="font-semibold text-lg mb-2">Email Support</h3>
                     <p className="text-lg font-bold">cabstriveni@gmail.com</p>
                     <p className="text-sm opacity-80">Quick Response</p>
-                  </motion.a>
+                  </a>
 
-                  <motion.a
-                    
-                    whileTap={{ scale: 0.95 }}
-                    href="https://www.trivenicabs.in"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/30 transition-all duration-300 block"
-                  >
+                  <a
+ href="https://www.trivenicabs.in"
+ target="_blank"
+ rel="noopener noreferrer"
+ className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/30 transition-all duration-300 block tap-shrink">
                     <Globe className="w-8 h-8 mb-4" />
                     <h3 className="font-semibold text-lg mb-2">Website</h3>
                     <p className="text-lg font-bold">trivenicabs.in</p>
                     <p className="text-sm opacity-80">Online Booking</p>
-                  </motion.a>
+                  </a>
                 </div>
               </div>
             </div>
@@ -488,15 +432,10 @@ export default function TermsClient() {
         <div className="max-w-5xl mx-auto px-4 relative z-10">
           <AnimatedSection>
             <div className="text-center">
-              <motion.div
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ type: "spring", stiffness: 200 }}
-                className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-[#FACF2D] to-amber-500 rounded-full mb-6 shadow-xl"
-              >
+              <div
+ className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-[#FACF2D] to-amber-500 rounded-full mb-6 shadow-xl reveal-scale">
                 <Heart className="w-10 h-10 text-gray-800" />
-              </motion.div>
+              </div>
 
               <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
                 Ready to Book Your Ride?
@@ -507,25 +446,19 @@ export default function TermsClient() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <motion.button
-                  
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => handleWhatsAppClick("Hi! I want to book a taxi with Triveni Cabs™. Can you help me with the booking?")}
-                  className="group px-10 py-5 bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-bold text-lg rounded-full shadow-xl flex items-center justify-center gap-3 hover:shadow-2xl transition-all"
-                >
+                <button
+ onClick={() => handleWhatsAppClick("Hi! I want to book a taxi with Triveni Cabs™. Can you help me with the booking?")}
+ className="group px-10 py-5 bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-bold text-lg rounded-full shadow-xl flex items-center justify-center gap-3 hover:shadow-2xl transition-all tap-shrink">
                   <MessageCircle className="w-6 h-6" />
                   Book Now on WhatsApp
-                </motion.button>
+                </button>
 
-                <motion.a
-                  
-                  whileTap={{ scale: 0.95 }}
-                  href={`tel:+91${phoneNumber}`}
-                  className="px-10 py-5 bg-transparent border-2 border-white text-white font-bold text-lg rounded-full flex items-center justify-center gap-3 hover:bg-white hover:text-gray-900 transition-all"
-                >
+                <a
+ href={`tel:+91${phoneNumber}`}
+ className="px-10 py-5 bg-transparent border-2 border-white text-white font-bold text-lg rounded-full flex items-center justify-center gap-3 hover:bg-white hover:text-gray-900 transition-all tap-shrink">
                   <Phone className="w-6 h-6" />
                   Call +91-{phoneNumber}
-                </motion.a>
+                </a>
               </div>
 
               {/* Trust Badges */}
@@ -537,19 +470,14 @@ export default function TermsClient() {
                     { icon: Award, text: "Best Rated" },
                     { icon: CheckCircle2, text: "Verified" }
                   ].map((item, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex flex-col items-center gap-2 text-center"
-                    >
+                    <div
+ key={index}
+ className="flex flex-col items-center gap-2 text-center reveal-up">
                       <div className="w-12 h-12 bg-gradient-to-br from-amber-400/20 to-orange-400/20 rounded-xl flex items-center justify-center">
                         <item.icon className="w-6 h-6 text-amber-400" />
                       </div>
                       <span className="text-sm font-semibold text-gray-400">{item.text}</span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>

@@ -17,7 +17,6 @@ import { phoneNumber } from '@/utilis/contact';
 // bestTimeToVisitData is NOT imported here. It is a 69 KB seasonal table for
 // every destination, and this component displays one city's row. The row is
 // selected on the server and arrives as a prop.
-import { motion } from "framer-motion";
 import dynamic from 'next/dynamic';
 
 // Dynamically import below-fold components
@@ -450,11 +449,8 @@ export default function CityServiceClient({
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 md:pt-8 md:pb-28">
 
           {/* Breadcrumb */}
-          <motion.nav
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            className="mb-4 sm:mb-8"
-          >
+          <nav
+ className="mb-4 sm:mb-8 reveal-up">
             <ol className="flex items-center gap-2 text-sm">
               <li>
                 <Link href="/" className="text-white/60 hover:text-white transition-colors">Home</Link>
@@ -462,18 +458,14 @@ export default function CityServiceClient({
               <ChevronRight className="w-4 h-4 text-white/40" />
               <li className="text-[#FACF2D] font-medium">{formattedCityName}</li>
             </ol>
-          </motion.nav>
+          </nav>
 
           {/* BENTO GRID HERO */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6">
 
             {/* Main Content - Left */}
-            <motion.div
-              initial={{ opacity: 1 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 xl:col-span-8"
-            >
+            <div
+ className="lg:col-span-7 xl:col-span-8 reveal-up">
               <div className="bg-white/5 backdrop-blur-2xl rounded-[2rem] p-6 md:p-10 border border-white/10 h-full">
 
                 {/* Badge */}
@@ -521,36 +513,26 @@ export default function CityServiceClient({
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <motion.button
-                    onClick={handleCallClick}
-                    
-                    whileTap={{ scale: 0.98 }}
-                    className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#FACF2D]/25 transition-colors"
-                  >
+                  <button
+ onClick={handleCallClick}
+ className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#FACF2D]/25 transition-colors tap-shrink">
                     <Phone className="w-5 h-5" />
                     Call Now
-                  </motion.button>
+                  </button>
 
-                  <motion.button
-                    onClick={handleWhatsAppClick}
-                    
-                    whileTap={{ scale: 0.98 }}
-                    className="bg-white/10 hover:bg-white/15 backdrop-blur-xl text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 border border-white/20 transition-colors"
-                  >
+                  <button
+ onClick={handleWhatsAppClick}
+ className="bg-white/10 hover:bg-white/15 backdrop-blur-xl text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 border border-white/20 transition-colors tap-shrink">
                     <BsWhatsapp className="w-5 h-5" />
                     WhatsApp
-                  </motion.button>
+                  </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Side Cards */}
-            <motion.div
-              initial={{ opacity: 1 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-5 xl:col-span-4 flex flex-col gap-4 md:gap-6"
-            >
+            <div
+ className="lg:col-span-5 xl:col-span-4 flex flex-col gap-4 md:gap-6 reveal-up">
               {/* Popular Routes Card — only corridors that exist (Week 48).
                   Hidden below lg: the same routes are listed in full, with
                   fares, in the Routes from <city> section further down this
@@ -623,17 +605,13 @@ export default function CityServiceClient({
 
               {/* Enquiry Form */}
               <QuickEnquiryForm fromCity={formattedCityName} pageType="city" />
-            </motion.div>
+            </div>
 
           </div>
 
           {/* Trust Badges */}
-          <motion.div
-            initial={{ opacity: 1, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-6 md:gap-10"
-          >
+          <div
+ className="mt-8 flex flex-wrap items-center justify-center gap-6 md:gap-10 reveal-up">
             {[
               { icon: BadgeCheck, label: 'Verified Drivers' },
               { icon: Shield, label: 'GPS Tracking' },
@@ -645,7 +623,7 @@ export default function CityServiceClient({
                 <span className="text-sm font-medium">{item.label}</span>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -724,12 +702,8 @@ export default function CityServiceClient({
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <div className="inline-flex items-center gap-2 bg-slate-900 text-[#FACF2D] px-5 py-2.5 rounded-full mb-6">
               <Car className="w-4 h-4" />
               <span className="text-sm font-bold">OUR FLEET</span>
@@ -740,15 +714,11 @@ export default function CityServiceClient({
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               From sedans to luxury buses - we have the perfect vehicle for your journey
             </p>
-          </motion.div>
+          </div>
 
           {/* Vehicle Filter Tabs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-3 mb-10"
-          >
+          <div
+ className="flex flex-wrap justify-center gap-3 mb-10 reveal-up">
             {[
               { id: 'all', label: 'All', icon: Sparkles },
               { id: 'car', label: 'Cars & SUVs', icon: Car },
@@ -768,19 +738,14 @@ export default function CityServiceClient({
                 {tab.label}
               </button>
             ))}
-          </motion.div>
+          </div>
 
           {/* Vehicle Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredVehicles.map((vehicle, index) => (
-              <motion.div
-                key={vehicle.type}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-slate-300 transition-all group"
-              >
+              <div
+ key={vehicle.type}
+ className="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-slate-300 transition-all group reveal-up">
                 {/* Image */}
                 <div className="relative h-48 bg-gradient-to-br from-slate-100 to-slate-50">
                   <Image
@@ -842,7 +807,7 @@ export default function CityServiceClient({
                     </button>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -853,30 +818,22 @@ export default function CityServiceClient({
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-black text-slate-900 mb-4">
               Why Choose Our Taxi Service in {formattedCityName}?
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Trusted by 10,000+ customers for reliable cab booking in {formattedCityName}
             </p>
-          </motion.div>
+          </div>
 
           {/* Bento Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
 
             {/* Large Card - Safety */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="lg:col-span-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-3xl p-8 md:p-10 text-white relative overflow-hidden"
-            >
+            <div
+ className="lg:col-span-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-3xl p-8 md:p-10 text-white relative overflow-hidden reveal-up">
               <div className="relative z-10">
                 <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-6">
                   <Shield className="w-7 h-7 text-white" />
@@ -894,16 +851,11 @@ export default function CityServiceClient({
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Pricing Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="bg-slate-50 rounded-3xl p-6 md:p-8 border border-slate-200"
-            >
+            <div
+ className="bg-slate-50 rounded-3xl p-6 md:p-8 border border-slate-200 reveal-up">
               <div className="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-5">
                 <CreditCard className="w-7 h-7 text-amber-600" />
               </div>
@@ -915,16 +867,11 @@ export default function CityServiceClient({
                 <CheckCircle className="w-5 h-5" />
                 <span>Fixed rates guaranteed</span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Fleet Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="bg-slate-50 rounded-3xl p-6 md:p-8 border border-slate-200"
-            >
+            <div
+ className="bg-slate-50 rounded-3xl p-6 md:p-8 border border-slate-200 reveal-up">
               <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-5">
                 <Car className="w-7 h-7 text-blue-600" />
               </div>
@@ -936,16 +883,11 @@ export default function CityServiceClient({
                 <CheckCircle className="w-5 h-5" />
                 <span>Regular maintenance</span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Support Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="bg-slate-900 rounded-3xl p-6 md:p-8 text-white"
-            >
+            <div
+ className="bg-slate-900 rounded-3xl p-6 md:p-8 text-white reveal-up">
               <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-5">
                 <Headphones className="w-7 h-7 text-[#FACF2D]" />
               </div>
@@ -956,16 +898,11 @@ export default function CityServiceClient({
               <a onClick={() => trackPhoneCall('city_service')} href={`tel:+91${phoneNumber}`} className="text-[#FACF2D] font-bold text-lg">
                 {phoneNumber}
               </a>
-            </motion.div>
+            </div>
 
             {/* Experience Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="bg-gradient-to-br from-violet-500 to-purple-600 rounded-3xl p-6 md:p-8 text-white"
-            >
+            <div
+ className="bg-gradient-to-br from-violet-500 to-purple-600 rounded-3xl p-6 md:p-8 text-white reveal-up">
               <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-5">
                 <Award className="w-7 h-7 text-white" />
               </div>
@@ -979,7 +916,7 @@ export default function CityServiceClient({
                 ))}
                 <span className="ml-2 font-bold">4.9/5</span>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -989,12 +926,8 @@ export default function CityServiceClient({
       {citySpots && citySpots.length > 0 && (
         <section className="py-16 md:py-24 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
+            <div
+ className="text-center mb-12 reveal-up">
               <div className="inline-flex items-center gap-2 bg-slate-900 text-[#FACF2D] px-5 py-2.5 rounded-full mb-6">
                 <MapPin className="w-4 h-4" />
                 <span className="text-sm font-bold">EXPLORE</span>
@@ -1005,18 +938,13 @@ export default function CityServiceClient({
               <p className="text-slate-600 text-lg max-w-2xl mx-auto">
                 Explore top tourist destinations with our reliable taxi service
               </p>
-            </motion.div>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {citySpots.slice(0, 6).map((spot, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border border-slate-100"
-                >
+                <div
+ key={idx}
+ className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border border-slate-100 reveal-up">
                   <div className="relative h-52 overflow-hidden">
                     <Image
                       src={spot.image || '/images/about/about_banner.webp'}
@@ -1039,7 +967,7 @@ export default function CityServiceClient({
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -1086,12 +1014,8 @@ export default function CityServiceClient({
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
               {/* Section Header */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-center mb-10 md:mb-14"
-              >
+              <div
+ className="text-center mb-10 md:mb-14 reveal-up">
                 <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FACF2D]/20 to-yellow-100 px-5 py-2.5 rounded-full mb-6">
                   <Calendar className="w-5 h-5 text-[#D4A017]" />
                   <span className="text-sm font-bold text-[#D4A017]">TRAVEL PLANNING</span>
@@ -1102,15 +1026,11 @@ export default function CityServiceClient({
                 <p className="text-slate-600 text-lg max-w-3xl mx-auto">
                   {visitData.overview}
                 </p>
-              </motion.div>
+              </div>
 
               {/* Quick Info Row */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="flex flex-wrap justify-center gap-3 md:gap-4 mb-10 md:mb-14"
-              >
+              <div
+ className="flex flex-wrap justify-center gap-3 md:gap-4 mb-10 md:mb-14 reveal-up">
                 <div className="bg-white rounded-xl border-2 border-gray-100 hover:border-[#FACF2D] px-4 md:px-5 py-3 flex items-center gap-3 shadow-sm hover:shadow-md transition-all">
                   <div className="p-2 rounded-lg bg-[#FACF2D]">
                     <Sun className="w-4 h-4 md:w-5 md:h-5 text-black" />
@@ -1138,19 +1058,14 @@ export default function CityServiceClient({
                     <p className="text-gray-900 font-bold text-sm">{visitData.idealDuration}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Seasons Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 mb-10 md:mb-14">
                 {visitData.seasons.map((season, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group"
-                  >
+                  <div
+ key={index}
+ className="group reveal-up">
                     <div className="bg-white rounded-2xl border-2 border-gray-100 hover:border-[#FACF2D] p-5 md:p-6 h-full shadow-md hover:shadow-xl transition-all duration-300">
                       {/* Season Header */}
                       <div className="flex items-center justify-between mb-4">
@@ -1195,17 +1110,13 @@ export default function CityServiceClient({
                       {/* Description */}
                       <p className="text-sm text-gray-600 leading-relaxed">{season.description}</p>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
               {/* Festivals Section */}
               {visitData.festivals && visitData.festivals.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                >
+                <div className="reveal-up">
                   <div className="bg-white rounded-2xl border-2 border-gray-100 p-6 md:p-8 shadow-md">
                     <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
                       <div className="p-2 rounded-xl bg-[#FACF2D]">
@@ -1230,7 +1141,7 @@ export default function CityServiceClient({
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               )}
             </div>
           </section>
@@ -1240,11 +1151,7 @@ export default function CityServiceClient({
       {/* ==================== SEO CONTENT SECTION — Search Query Targeted ==================== */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <div className="reveal-up">
             {/* Was "Why Choose Our Taxi Service in {city}" — word for word the
                 heading of the feature grid several sections above, on all 46
                 city pages. The grid answers "why us" in bullets; this is the
@@ -1318,7 +1225,7 @@ export default function CityServiceClient({
                 and comfortable <strong>cabs in {formattedCityName}</strong> every day.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -1328,12 +1235,8 @@ export default function CityServiceClient({
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FACF2D]/20 to-yellow-100 px-5 py-2.5 rounded-full mb-6">
               <Sparkles className="w-5 h-5 text-[#D4A017]" />
               <span className="text-sm font-bold text-[#D4A017]">GOT QUESTIONS?</span>
@@ -1344,18 +1247,13 @@ export default function CityServiceClient({
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Everything about cab booking, rates &amp; taxi service in {formattedCityName}
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className="group"
-              >
+              <div
+ key={index}
+ className="group reveal-up">
                 <div className="relative bg-white rounded-3xl border-2 border-slate-100 overflow-hidden transition-all duration-500 hover:border-[#FACF2D] hover:shadow-2xl hover:shadow-[#FACF2D]/20 hover:-translate-y-2 h-full">
                   {/* Gradient accent */}
                   <div className="h-2 bg-gradient-to-r from-[#FACF2D] via-yellow-400 to-[#D4A017]" />
@@ -1380,17 +1278,13 @@ export default function CityServiceClient({
                   {/* Shine effect */}
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Bottom CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-12 text-center"
-          >
+          <div
+ className="mt-12 text-center reveal-up">
             <p className="text-slate-500 mb-4">Still have questions?</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
@@ -1408,7 +1302,7 @@ export default function CityServiceClient({
                 WhatsApp Us
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -1477,11 +1371,7 @@ export default function CityServiceClient({
       {/* ==================== FINAL CTA ==================== */}
       <section className="py-16 md:py-24 bg-slate-900">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <div className="reveal-up">
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-black text-white mb-4">
               Ready to Book Your <span className="text-[#FACF2D]">{formattedCityName}</span> Taxi?
             </h2>
@@ -1490,27 +1380,21 @@ export default function CityServiceClient({
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.button
-                onClick={handleCallClick}
-                
-                whileTap={{ scale: 0.98 }}
-                className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#FACF2D]/25 transition-colors"
-              >
+              <button
+ onClick={handleCallClick}
+ className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#FACF2D]/25 transition-colors tap-shrink">
                 <Phone className="w-6 h-6" />
                 Call {phoneNumber}
-              </motion.button>
+              </button>
 
-              <motion.button
-                onClick={handleWhatsAppClick}
-                
-                whileTap={{ scale: 0.98 }}
-                className="bg-white hover:bg-slate-100 text-slate-900 px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-colors"
-              >
+              <button
+ onClick={handleWhatsAppClick}
+ className="bg-white hover:bg-slate-100 text-slate-900 px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-colors tap-shrink">
                 <BsWhatsapp className="w-6 h-6" />
                 WhatsApp Us
-              </motion.button>
+              </button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

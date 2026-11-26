@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ChevronRight, Phone, MapPin, Globe, Languages, Award, Users, Star, Sparkles, BookOpen, Compass, Camera, Heart, CheckCircle, BadgeCheck, Clock, HelpCircle, ArrowRight, Navigation } from '@/components/ui/icons';
 import { WhatsAppIcon as BsWhatsapp } from '@/components/ui/icons';
 import Link from '@/components/ui/CanonicalLink';
-import { motion, useInView } from 'framer-motion';
+
 import { TypeAnimation } from 'react-type-animation';
 import Image from 'next/image';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
@@ -140,10 +140,9 @@ Please confirm my booking. Thank you!`;
     <div className="min-h-screen bg-gradient-to-b from-orange-50 via-amber-50 to-white overflow-hidden">
 
       {/* Hero Section - Tourist Theme */}
-      <motion.section
-        ref={heroRef}
-        className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden"
-      >
+      <section
+ ref={heroRef}
+ className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         {/* Background Image with Parallax */}
         <div className="absolute inset-0">
           <div
@@ -159,36 +158,24 @@ Please confirm my booking. Thank you!`;
         <div className="relative z-10 max-w-7xl mx-auto px-4 text-center pb-8 pt-[22px]">
 
           {/* Badge */}
-          <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-            className="inline-flex items-center gap-3 bg-gradient-to-r from-[#FACF2D]/20 to-orange-500/20 backdrop-blur-md border-2 border-[#FACF2D]/50 px-6 py-2 rounded-full mb-6 shadow-xl"
-          >
+          <div
+ className="inline-flex items-center gap-3 bg-gradient-to-r from-[#FACF2D]/20 to-orange-500/20 backdrop-blur-md border-2 border-[#FACF2D]/50 px-6 py-2 rounded-full mb-6 shadow-xl reveal-scale">
             <Compass className="w-5 h-5 text-[#FACF2D]" />
             <span className="text-white font-bold text-xs md:text-sm tracking-wider">DISCOVER INCREDIBLE INDIA</span>
             <Sparkles className="w-5 h-5 text-[#FACF2D]" />
-          </motion.div>
+          </div>
 
           {/* Main Title with TypeAnimation */}
           <div className="mb-6">
-            <motion.h1
-              initial={{ y: 100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="speakable-headline text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-3"
-            >
+            <h1
+ className="speakable-headline text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-3 reveal-up">
               Your Journey, Guided by Licensed Local Experts
-            </motion.h1>
+            </h1>
             {/* A div, not an h1. This is a decorative typing animation and it
                 renders EMPTY in the served HTML, because the animation has not
                 started server-side — the page was shipping an empty second h1. */}
-            <motion.div
-              initial={{ y: 100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-black bg-gradient-to-r from-[#FACF2D] via-yellow-300 to-orange-400 bg-clip-text text-transparent leading-tight"
-            >
+            <div
+ className="text-4xl md:text-6xl lg:text-7xl font-black bg-gradient-to-r from-[#FACF2D] via-yellow-300 to-orange-400 bg-clip-text text-transparent leading-tight reveal-up">
               <TypeAnimation
                 sequence={[
                   'Our Passion',
@@ -202,115 +189,81 @@ Please confirm my booking. Thank you!`;
                 speed={50}
                 repeat={Infinity}
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="text-base md:text-lg lg:text-xl text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed font-medium"
-          >
+          <p
+ className="text-base md:text-lg lg:text-xl text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed font-medium reveal-up">
             Certified local guides • 6 Languages • 14+ Cities • Authentic Cultural Experiences
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="flex flex-wrap gap-3 justify-center mb-8"
-          >
-            <motion.a
-              onClick={() => trackWhatsAppClick('tour_guide_hero')}
-              href={`https://wa.me/${phoneNumber}?text=Hello!%20I%27m%20interested%20in%20booking%20a%20tour%20guide.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileTap={{ scale: 0.95 }}
-              className="group relative bg-gradient-to-r from-[#FACF2D] to-orange-500 text-black px-8 py-4 rounded-full font-bold text-base md:text-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(250,207,45,0.5)] transition-shadow"
-            >
+          <div
+ className="flex flex-wrap gap-3 justify-center mb-8 reveal-up">
+            <a
+ onClick={() => trackWhatsAppClick('tour_guide_hero')}
+ href={`https://wa.me/${phoneNumber}?text=Hello!%20I%27m%20interested%20in%20booking%20a%20tour%20guide.`}
+ target="_blank"
+ rel="noopener noreferrer"
+ className="group relative bg-gradient-to-r from-[#FACF2D] to-orange-500 text-black px-8 py-4 rounded-full font-bold text-base md:text-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(250,207,45,0.5)] transition-shadow tap-shrink">
               <span className="relative z-10 flex items-center">
                 <BsWhatsapp className="w-5 h-5 mr-2" />
                 Book Your Guide
               </span>
-            </motion.a>
+            </a>
 
-            <motion.a
-              onClick={() => trackPhoneCall('tour_guide_hero')}
-              href={`tel:+91${phoneNumber}`}
-              whileTap={{ scale: 0.95 }}
-              className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-base md:text-lg hover:bg-white/20 transition-all duration-300 flex items-center gap-2 shadow-xl"
-            >
+            <a
+ onClick={() => trackPhoneCall('tour_guide_hero')}
+ href={`tel:+91${phoneNumber}`}
+ className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-base md:text-lg hover:bg-white/20 transition-all duration-300 flex items-center gap-2 shadow-xl tap-shrink">
               <Phone className="w-5 h-5" />
               Call: {phoneNumber}
-            </motion.a>
-          </motion.div>
+            </a>
+          </div>
 
           {/* Trust Indicators */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto"
-          >
+          <div
+ className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto reveal-up">
             {[
               { icon: Award, text: 'Certified Guides', number: '100+' },
               { icon: Languages, text: 'Languages', number: '6+' },
               { icon: MapPin, text: 'Cities Covered', number: '14+' },
               { icon: Users, text: 'Happy Tourists', number: '5000+' }
             ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 1.3 + index * 0.1, type: "spring", stiffness: 200 }}
-                
-                className="bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-2xl p-3 hover:bg-white/20 transition-all shadow-lg"
-              >
+              <div
+ key={index}
+ className="bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-2xl p-3 hover:bg-white/20 transition-all shadow-lg reveal-scale">
                 <item.icon className="w-6 h-6 md:w-8 md:h-8 text-[#FACF2D] mx-auto mb-1" />
                 <p className="text-xl md:text-2xl font-black text-white mb-1">{item.number}</p>
                 <p className="text-white/80 text-xs md:text-sm font-semibold">{item.text}</p>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll Indicator */}
-        <motion.div
-          animate={{ y: [0, 15, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10"
-        >
+        <div
+ className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 reveal-up">
           <div className="flex flex-col items-center gap-2">
             <span className="text-white text-xs md:text-sm font-semibold">Explore</span>
             <ChevronRight className="w-5 h-5 text-[#FACF2D] rotate-90" />
           </div>
-        </motion.div>
-      </motion.section>
+        </div>
+      </section>
 
       {/* Features Section - Tourist Theme */}
       <section className="py-12 sm:py-20 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4">
 
           {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10 sm:mb-16"
-          >
-            <motion.div
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 200 }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-100 to-amber-100 px-6 py-3 rounded-full mb-6"
-            >
+          <div
+ className="text-center mb-10 sm:mb-16 reveal-up">
+            <div
+ className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-100 to-amber-100 px-6 py-3 rounded-full mb-6 reveal-scale">
               <Star className="w-5 h-5 text-orange-600" />
               <span className="text-orange-600 font-bold text-sm tracking-wider">WHY CHOOSE US</span>
-            </motion.div>
+            </div>
 
             <h2 className="text-4xl md:text-5xl font-black mb-4">
               Experience <span className="bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent">Authentic India</span>
@@ -332,29 +285,22 @@ Please confirm my booking. Thank you!`;
                 />
               </figure>
             )}
-          </motion.div>
+          </div>
 
           {/* Features Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {tourGuideFeatures.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                
-                className="group bg-gradient-to-br from-white to-orange-50/50 p-8 rounded-3xl shadow-lg hover:shadow-2xl border-2 border-orange-100 hover:border-orange-300 transition-all duration-300 relative overflow-hidden"
-              >
+              <div
+ key={index}
+ className="group bg-gradient-to-br from-white to-orange-50/50 p-8 rounded-3xl shadow-lg hover:shadow-2xl border-2 border-orange-100 hover:border-orange-300 transition-all duration-300 relative overflow-hidden reveal-up">
                 {/* Background Gradient on Hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-500/0 to-amber-500/0 group-hover:from-orange-500/10 group-hover:to-amber-500/10 transition-all duration-500" />
 
                 <div className="relative z-10">
-                  <motion.div
-                    className={`w-16 h-16 bg-gradient-to-br ${feature.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform hover:scale-110`}
-                  >
+                  <div
+ className={`w-16 h-16 bg-gradient-to-br ${feature.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform hover:scale-110`}>
                     <feature.icon className="w-8 h-8 text-white" />
-                  </motion.div>
+                  </div>
 
                   <h3 className="text-xl font-black text-gray-900 mb-3 group-hover:text-orange-600 transition-colors duration-300">
                     {feature.title}
@@ -363,18 +309,13 @@ Please confirm my booking. Thank you!`;
                     {feature.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Cities Coverage */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-10 sm:mt-16 bg-gradient-to-br from-orange-50 to-amber-50 rounded-3xl p-8 md:p-12 border-2 border-orange-100"
-          >
+          <div
+ className="mt-10 sm:mt-16 bg-gradient-to-br from-orange-50 to-amber-50 rounded-3xl p-8 md:p-12 border-2 border-orange-100 reveal-up">
             <div className="text-center mb-8">
               <h3 className="text-3xl font-black text-gray-900 mb-4">
                 <MapPin className="w-8 h-8 inline-block text-orange-600 mr-2" />
@@ -385,21 +326,15 @@ Please confirm my booking. Thank you!`;
 
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
               {availableLocations.map((city, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ scale: 0, rotate: -180 }}
-                  whileInView={{ scale: 1, rotate: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05, type: "spring", stiffness: 200 }}
-                  
-                  className="bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition-all border border-orange-200 hover:border-orange-400"
-                >
+                <div
+ key={index}
+ className="bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition-all border border-orange-200 hover:border-orange-400 reveal-scale">
                   <Navigation className="w-5 h-5 text-orange-600 mx-auto mb-2" />
                   <span className="text-sm font-bold text-gray-800">{city}</span>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -599,38 +534,23 @@ Please confirm my booking. Thank you!`;
         <div className="max-w-6xl mx-auto px-4">
 
           {/* Form Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <motion.div
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 200 }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-green-100 to-teal-100 px-6 py-3 rounded-full mb-6"
-            >
+          <div
+ className="text-center mb-12 reveal-up">
+            <div
+ className="inline-flex items-center gap-2 bg-gradient-to-r from-green-100 to-teal-100 px-6 py-3 rounded-full mb-6 reveal-scale">
               <BookOpen className="w-5 h-5 text-green-600" />
               <span className="text-green-600 font-bold text-sm tracking-wider">BOOK YOUR GUIDE</span>
-            </motion.div>
+            </div>
 
             <h2 className="text-4xl md:text-5xl font-black mb-4">
               Start Your <span className="bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">Adventure Today</span>
             </h2>
             <p className="text-xl text-gray-600">{`Fill the form below and we'll connect you with the perfect guide`}</p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-start">
             {/* Form */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
+            <div className="reveal-up">
               <form onSubmit={handleWhatsAppSubmit} className="bg-white shadow-2xl rounded-3xl p-8 space-y-6 border-2 border-orange-100">
 
                 <div className="grid md:grid-cols-2 gap-4">
@@ -718,12 +638,8 @@ Please confirm my booking. Thank you!`;
                 </div>
 
                 {formData.language && (
-                  <motion.div
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: "spring", stiffness: 200 }}
-                    className="bg-gradient-to-r from-orange-50 to-amber-50 p-6 rounded-2xl border-2 border-orange-200"
-                  >
+                  <div
+ className="bg-gradient-to-r from-orange-50 to-amber-50 p-6 rounded-2xl border-2 border-orange-200 reveal-up">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-gray-600 mb-1">Guide Price</p>
@@ -732,41 +648,31 @@ Please confirm my booking. Thank you!`;
                       </div>
                       <BadgeCheck className="w-16 h-16 text-orange-600" />
                     </div>
-                  </motion.div>
+                  </div>
                 )}
 
-                <motion.button
-                  type="submit"
-                  
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full bg-gradient-to-r from-green-600 to-teal-600 text-white py-5 px-8 rounded-xl hover:from-green-700 hover:to-teal-700 transition-all font-bold text-lg flex items-center justify-center gap-3 shadow-xl hover:shadow-2xl"
-                >
+                <button
+ type="submit"
+ className="w-full bg-gradient-to-r from-green-600 to-teal-600 text-white py-5 px-8 rounded-xl hover:from-green-700 hover:to-teal-700 transition-all font-bold text-lg flex items-center justify-center gap-3 shadow-xl hover:shadow-2xl tap-shrink">
                   <BsWhatsapp className="w-6 h-6" />
                   Book via WhatsApp
                   <ArrowRight className="w-5 h-5" />
-                </motion.button>
+                </button>
 
                 <div className="flex items-center justify-center gap-4 pt-4">
-                  <motion.a
-                    onClick={() => trackPhoneCall('tour_guide_form')}
-                    href={`tel:+91${phoneNumber}`}
-                    whileTap={{ scale: 0.95 }}
-                    className="bg-black text-white px-6 py-3 rounded-full flex items-center gap-2 hover:bg-gray-800 transition-all font-semibold shadow-lg"
-                  >
+                  <a
+ onClick={() => trackPhoneCall('tour_guide_form')}
+ href={`tel:+91${phoneNumber}`}
+ className="bg-black text-white px-6 py-3 rounded-full flex items-center gap-2 hover:bg-gray-800 transition-all font-semibold shadow-lg tap-shrink">
                     <Phone className="w-4 h-4" /> Call Now
-                  </motion.a>
+                  </a>
                 </div>
               </form>
-            </motion.div>
+            </div>
 
             {/* Benefits Sidebar */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
-            >
+            <div
+ className="space-y-6 reveal-up">
               <div className="bg-gradient-to-br from-orange-500 to-amber-600 text-white p-8 rounded-3xl shadow-2xl">
                 <h3 className="text-2xl font-black mb-6 flex items-center gap-3">
                   <Sparkles className="w-7 h-7" />
@@ -783,21 +689,16 @@ Please confirm my booking. Thank you!`;
                     '24/7 customer support',
                     'Best value guarantee'
                   ].map((benefit, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex items-center gap-3"
-                    >
+                    <div
+ key={index}
+ className="flex items-center gap-3 reveal-up">
                       <CheckCircle className="w-5 h-5 flex-shrink-0" />
                       <span className="font-medium">{benefit}</span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -816,27 +717,17 @@ Please confirm my booking. Thank you!`;
         />
 
         <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10 sm:mb-16"
-          >
+          <div
+ className="text-center mb-10 sm:mb-16 reveal-up">
             <h2 className="text-4xl md:text-5xl font-black mb-4">
               Need <span className="bg-gradient-to-r from-[#FACF2D] to-orange-500 bg-clip-text text-transparent">Instant Assistance?</span>
             </h2>
             <p className="text-xl text-gray-400">Our team is available 24/7 to help you plan your perfect tour</p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              
-              className="bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-[#FACF2D]/50 transition-all"
-            >
+            <div
+ className="bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-[#FACF2D]/50 transition-all reveal-up">
               <div className="flex items-start gap-6">
                 <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-[#FACF2D] to-orange-500 rounded-2xl flex items-center justify-center">
                   <MapPin className="w-8 h-8 text-black" />
@@ -850,15 +741,10 @@ Please confirm my booking. Thank you!`;
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              
-              className="bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-[#FACF2D]/50 transition-all"
-            >
+            <div
+ className="bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-[#FACF2D]/50 transition-all reveal-up">
               <div className="flex items-start gap-6">
                 <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl flex items-center justify-center">
                   <Phone className="w-8 h-8 text-white" />
@@ -873,7 +759,7 @@ Please confirm my booking. Thank you!`;
                   <p className="text-gray-400">Available for immediate booking & assistance</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -881,39 +767,24 @@ Please confirm my booking. Thank you!`;
       {/* FAQ Section - Optimized Content */}
       <section className="faq-section py-12 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10 sm:mb-16"
-          >
-            <motion.div
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 200 }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-100 to-purple-100 px-6 py-3 rounded-full mb-6"
-            >
+          <div
+ className="text-center mb-10 sm:mb-16 reveal-up">
+            <div
+ className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-100 to-purple-100 px-6 py-3 rounded-full mb-6 reveal-scale">
               <Globe className="w-5 h-5 text-blue-600" />
               <span className="text-blue-600 font-bold text-sm tracking-wider">FREQUENTLY ASKED QUESTIONS</span>
-            </motion.div>
+            </div>
 
             <h2 className="text-4xl md:text-5xl font-black mb-4">
               Everything You <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Need to Know</span>
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-4 md:gap-5">
             {faqs.map((faq, index) => (
-              <motion.details
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Math.min(index, 4) * 0.06 }}
-                className="group bg-gradient-to-br from-white to-gray-50 rounded-3xl shadow-lg open:shadow-2xl border-2 border-gray-100 open:border-orange-300 hover:border-orange-200 transition-all"
-              >
+              <details
+ key={index}
+ className="group bg-gradient-to-br from-white to-gray-50 rounded-3xl shadow-lg open:shadow-2xl border-2 border-gray-100 open:border-orange-300 hover:border-orange-200 transition-all reveal-up">
                 <summary className="flex items-center gap-4 cursor-pointer list-none p-6 md:p-7 min-h-[44px] rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
                   <span className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center shadow">
                     <HelpCircle className="w-5 h-5 text-white" />
@@ -924,7 +795,7 @@ Please confirm my booking. Thank you!`;
                   </span>
                 </summary>
                 <p className={`text-gray-600 leading-relaxed px-6 md:px-7 pb-6 md:pb-7 pl-[4.75rem] md:pl-[5.25rem] text-sm md:text-base ${index === 0 ? 'speakable-faq-first' : ''}`}>{faq.answer}</p>
-              </motion.details>
+              </details>
             ))}
           </div>
 
@@ -966,42 +837,33 @@ Please confirm my booking. Thank you!`;
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring', stiffness: 200 }}
-          >
+          <div className="reveal-scale">
             <h2 className="text-4xl md:text-5xl font-black text-black mb-6">
               Ready to Explore India with Expert Guides?
             </h2>
             <p className="text-xl text-gray-900 mb-12 font-semibold">
               Book now and discover the stories, secrets, and soul of incredible India
             </p>
-          </motion.div>
+          </div>
 
           <div className="flex flex-wrap justify-center gap-6">
-            <motion.a
-              onClick={() => trackWhatsAppClick('tour_guide_final_cta')}
-              href={`https://wa.me/${phoneNumber}?text=Hello!%20I%27m%20ready%20to%20book%20a%20tour%20guide.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileTap={{ scale: 0.95 }}
-              className="bg-black text-[#FACF2D] px-12 py-6 rounded-full font-black text-lg inline-flex items-center gap-3 shadow-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] transition-shadow"
-            >
+            <a
+ onClick={() => trackWhatsAppClick('tour_guide_final_cta')}
+ href={`https://wa.me/${phoneNumber}?text=Hello!%20I%27m%20ready%20to%20book%20a%20tour%20guide.`}
+ target="_blank"
+ rel="noopener noreferrer"
+ className="bg-black text-[#FACF2D] px-12 py-6 rounded-full font-black text-lg inline-flex items-center gap-3 shadow-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] transition-shadow tap-shrink">
               <BsWhatsapp className="w-6 h-6" />
               BOOK YOUR GUIDE NOW
-            </motion.a>
+            </a>
 
-            <motion.a
-              onClick={() => trackPhoneCall('tour_guide_final_cta')}
-              href={`tel:+91${phoneNumber}`}
-              whileTap={{ scale: 0.95 }}
-              className="bg-white text-black px-12 py-6 rounded-full font-black text-lg inline-flex items-center gap-3 shadow-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] transition-shadow"
-            >
+            <a
+ onClick={() => trackPhoneCall('tour_guide_final_cta')}
+ href={`tel:+91${phoneNumber}`}
+ className="bg-white text-black px-12 py-6 rounded-full font-black text-lg inline-flex items-center gap-3 shadow-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] transition-shadow tap-shrink">
               <Phone className="w-6 h-6" />
               CALL: {phoneNumber}
-            </motion.a>
+            </a>
           </div>
         </div>
       </section>

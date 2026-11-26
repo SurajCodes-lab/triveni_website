@@ -16,7 +16,6 @@ import {
   Shield,
   Lock,
 } from "@/components/ui/icons";
-import { motion } from "framer-motion";
 import { trackFormSubmission, trackWhatsAppClick, trackPhoneCall, trackFormInteraction, trackBooking } from "@/utilis/analytics";
 import { groupDigits } from '@/utilis/pricing';
 
@@ -194,11 +193,8 @@ const BookingForm = ({ slug, packageInfo }) => {
       <div className="max-w-6xl mx-auto px-4 bg-gray-50 py-12">
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Main Form */}
-          <motion.div
-            className="flex-1 bg-white rounded-2xl shadow-xl overflow-hidden"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
+          <div
+ className="flex-1 bg-white rounded-2xl shadow-xl overflow-hidden reveal-up">
             {/* Header */}
             <div className="bg-gradient-to-r from-[#FACF2D] to-[#FFE17D] p-8">
               <div className="flex flex-wrap items-center justify-between">
@@ -230,33 +226,28 @@ const BookingForm = ({ slug, packageInfo }) => {
                 {steps.map((step, index) => (
                   <li key={index} className="flex items-center">
                     <div className="flex items-center">
-                      <motion.div
-                        className={`min-w-[48px] min-h-[48px] w-12 h-12 rounded-full flex items-center justify-center font-semibold ${
-                          currentStep >= step.number
-                            ? "bg-[#FACF2D] text-black"
-                            : "bg-gray-200 text-gray-500"
-                        }`}
-                        aria-current={currentStep === step.number ? "step" : undefined}
-                        aria-label={`Step ${step.number}: ${step.title}${currentStep > step.number ? " (completed)" : currentStep === step.number ? " (current)" : ""}`}
-                      >
+                      <div
+ className={`min-w-[48px] min-h-[48px] w-12 h-12 rounded-full flex items-center justify-center font-semibold ${
+ currentStep>= step.number
+ ? "bg-[#FACF2D] text-black"
+ : "bg-gray-200 text-gray-500"
+ }`}
+ aria-current={currentStep === step.number ? "step" : undefined}
+ aria-label={`Step ${step.number}: ${step.title}${currentStep> step.number ? " (completed)" : currentStep === step.number ? " (current)" : ""}`}>
                         {currentStep > step.number ? (
                           <Check className="w-6 h-6" aria-hidden="true" />
                         ) : (
                           step.number
                         )}
-                      </motion.div>
+                      </div>
                       <span className="ml-3 font-medium hidden sm:block text-gray-900">
                         {step.title}
                       </span>
                     </div>
                     {index < steps.length - 1 && (
                       <div className="w-8 sm:w-16 md:w-32 h-1 mx-1 sm:mx-2 md:mx-4 bg-gray-200" aria-hidden="true">
-                        <motion.div
-                          className="h-full bg-[#FACF2D]"
-                          initial={{ width: 0 }}
-                          animate={{ width: currentStep > step.number ? "100%" : "0%" }}
-                          transition={{ duration: 0.5 }}
-                        />
+                        <div
+ className="h-full bg-[#FACF2D]" />
                       </div>
                     )}
                   </li>
@@ -268,7 +259,7 @@ const BookingForm = ({ slug, packageInfo }) => {
             <div className="p-8">
               {/* Step 1: Trip Overview — just select number of travelers */}
               {currentStep === 1 && (
-                <motion.div {...fadeInUp} className="space-y-6" role="region" aria-label="Trip overview">
+                <div {...fadeInUp} className="space-y-6" role="region" aria-label="Trip overview">
                   <h2 className="text-2xl font-bold mb-2 text-gray-900">How many travelers?</h2>
                   <p className="text-gray-500 text-sm mb-6">Select the number of people for this trip. You can add individual names later.</p>
 
@@ -324,12 +315,12 @@ const BookingForm = ({ slug, packageInfo }) => {
                     <span className="flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Free cancellation</span>
                     <span className="flex items-center gap-1"><Lock className="w-3.5 h-3.5" /> Price lock guarantee</span>
                   </div>
-                </motion.div>
+                </div>
               )}
 
               {/* Step 2: Contact Info */}
               {currentStep === 2 && (
-                <motion.div {...fadeInUp} className="space-y-6">
+                <div {...fadeInUp} className="space-y-6">
                   <h2 className="text-2xl font-semibold mb-2 text-gray-900">Your Contact Details</h2>
                   <p className="text-gray-500 text-sm mb-6">We need this to confirm your booking. Takes 30 seconds.</p>
 
@@ -418,12 +409,12 @@ const BookingForm = ({ slug, packageInfo }) => {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               )}
 
               {/* Step 3: Traveler Names (optional) + Final Booking */}
               {currentStep === 3 && (
-                <motion.div {...fadeInUp} className="space-y-6">
+                <div {...fadeInUp} className="space-y-6">
                   <div className="flex items-center justify-between mb-2">
                     <h2 className="text-2xl font-semibold text-gray-900">Traveler Names</h2>
                     <button
@@ -442,13 +433,9 @@ const BookingForm = ({ slug, packageInfo }) => {
 
                   <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
                     {formData.passengers.map((passenger, index) => (
-                      <motion.div
-                        key={index}
-                        className="bg-gray-50 p-4 rounded-xl border border-gray-200"
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.05 }}
-                      >
+                      <div
+ key={index}
+ className="bg-gray-50 p-4 rounded-xl border border-gray-200 reveal-up">
                         <p className="text-xs font-semibold text-gray-400 mb-2">Traveler {index + 1}</p>
                         <div className="grid sm:grid-cols-2 gap-3">
                           <input
@@ -478,7 +465,7 @@ const BookingForm = ({ slug, packageInfo }) => {
                             }}
                           />
                         </div>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
 
@@ -496,66 +483,58 @@ const BookingForm = ({ slug, packageInfo }) => {
                     </div>
 
                     <div className="flex gap-3">
-                      <motion.button
-                        onClick={() => {
-                          setFormData(prev => ({ ...prev, skippedPassengerNames: false }));
-                          handleWhatsAppBooking();
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                        className="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors flex items-center justify-center min-h-[48px]"
-                      >
+                      <button
+ onClick={() => {
+ setFormData(prev => ({ ...prev, skippedPassengerNames: false }));
+ handleWhatsAppBooking();
+ }}
+ className="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors flex items-center justify-center min-h-[48px] tap-shrink">
                         <MessageCircleMore className="w-5 h-5 mr-2" />
                         Book via WhatsApp
-                      </motion.button>
-                      <motion.a
-                        href="tel:+917668570551"
-                        onClick={() => trackPhoneCall('booking_form')}
-                        whileTap={{ scale: 0.98 }}
-                        className="bg-[#FACF2D] text-black px-6 py-3 rounded-lg font-semibold hover:bg-black hover:text-white transition-colors flex items-center justify-center min-h-[48px]"
-                      >
+                      </button>
+                      <a
+ href="tel:+917668570551"
+ onClick={() => trackPhoneCall('booking_form')}
+ className="bg-[#FACF2D] text-black px-6 py-3 rounded-lg font-semibold hover:bg-black hover:text-white transition-colors flex items-center justify-center min-h-[48px] tap-shrink">
                         <PhoneCall className="w-5 h-5 mr-2" />
                         Call Us
-                      </motion.a>
+                      </a>
                     </div>
 
                     <p className="text-xs text-green-600 mt-3 text-center">
                       Your details will be pre-filled on WhatsApp. Our team confirms within minutes.
                     </p>
                   </div>
-                </motion.div>
+                </div>
               )}
             </div>
 
             {/* Navigation Buttons */}
             <div className="px-8 py-6 bg-gray-50 border-t flex justify-between">
               {currentStep > 1 && (
-                <motion.button
-                  whileTap={{ scale: 0.98 }}
-                  className="px-6 py-3 text-gray-600 font-medium hover:text-black transition-colors min-h-[48px]"
-                  onClick={() => setCurrentStep(currentStep - 1)}
-                >
+                <button
+ className="px-6 py-3 text-gray-600 font-medium hover:text-black transition-colors min-h-[48px] tap-shrink"
+ onClick={() => setCurrentStep(currentStep - 1)}>
                   Back
-                </motion.button>
+                </button>
               )}
               {currentStep < 3 && (
-                <motion.button
-                  whileTap={{ scale: 0.98 }}
-                  className={`ml-auto px-8 py-3 font-semibold rounded-lg transition-colors flex items-center min-h-[48px] ${
-                    isStepValid()
-                      ? "bg-[#FACF2D] text-black hover:bg-black hover:text-white"
-                      : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                  }`}
-                  onClick={() => {
-                    if (isStepValid()) handleStepChange(currentStep + 1);
-                  }}
-                  disabled={!isStepValid()}
-                >
+                <button
+ className={`ml-auto px-8 py-3 font-semibold rounded-lg transition-colors flex items-center min-h-[48px] ${
+ isStepValid()
+ ? "bg-[#FACF2D] text-black hover:bg-black hover:text-white"
+ : "bg-gray-300 text-gray-500 cursor-not-allowed"
+ } tap-shrink`}
+ onClick={() => {
+ if (isStepValid()) handleStepChange(currentStep + 1);
+ }}
+ disabled={!isStepValid()}>
                   Continue
                   <ChevronRight className="ml-2 w-5 h-5" />
-                </motion.button>
+                </button>
               )}
             </div>
-          </motion.div>
+          </div>
 
           {/* Persistent Price Sidebar (desktop) */}
           <div className="hidden lg:block w-72 shrink-0">

@@ -10,7 +10,6 @@ import {
   Award, MapPinned, Bus, Route, CreditCard, Headphones, Snowflake,
   Search, Filter, X, BadgeCheck, Timer
 } from '@/components/ui/icons';
-import { motion, AnimatePresence } from 'framer-motion';
 import { WhatsAppIcon as BsWhatsapp, OutlineMailIcon as HiOutlineMail } from '@/components/ui/icons';
 import { phoneNumber, emailAddress } from '@/utilis/contact';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
@@ -288,11 +287,8 @@ export default function CityRoutesMainClient({ data }) {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 md:pt-8 md:pb-28">
 
           {/* Breadcrumb */}
-          <motion.nav
-            initial={{ opacity: 1, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8"
-          >
+          <nav
+ className="mb-8 reveal-up">
             <ol className="flex items-center gap-2 text-sm">
               <li>
                 <Link href="/" className="text-white/60 hover:text-white transition-colors">Home</Link>
@@ -300,18 +296,14 @@ export default function CityRoutesMainClient({ data }) {
               <ChevronRight className="w-4 h-4 text-white/40" />
               <li className="text-[#FACF2D] font-medium">All Routes</li>
             </ol>
-          </motion.nav>
+          </nav>
 
           {/* BENTO GRID HERO */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6">
 
             {/* Main Content - Left */}
-            <motion.div
-              initial={{ opacity: 1, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 xl:col-span-8"
-            >
+            <div
+ className="lg:col-span-7 xl:col-span-8 reveal-up">
               <div className="bg-white/5 backdrop-blur-2xl rounded-[2rem] p-6 md:p-10 border border-white/10 h-full">
 
                 {/* Badge */}
@@ -351,46 +343,33 @@ export default function CityRoutesMainClient({ data }) {
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
-                  <motion.button
-                    onClick={handleCallClick}
-                    
-                    whileTap={{ scale: 0.98 }}
-                    className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-6 py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 shadow-lg shadow-[#FACF2D]/25 transition-colors"
-                  >
+                  <button
+ onClick={handleCallClick}
+ className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-6 py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 shadow-lg shadow-[#FACF2D]/25 transition-colors tap-shrink">
                     <Phone className="w-5 h-5" />
                     Call Now
-                  </motion.button>
+                  </button>
 
-                  <motion.button
-                    onClick={handleWhatsAppClick}
-                    
-                    whileTap={{ scale: 0.98 }}
-                    className="bg-white/10 hover:bg-white/15 backdrop-blur-xl text-white px-6 py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 border border-white/20 transition-colors"
-                  >
+                  <button
+ onClick={handleWhatsAppClick}
+ className="bg-white/10 hover:bg-white/15 backdrop-blur-xl text-white px-6 py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 border border-white/20 transition-colors tap-shrink">
                     <BsWhatsapp className="w-5 h-5" />
                     WhatsApp
-                  </motion.button>
+                  </button>
 
-                  <motion.button
-                    onClick={handleEmailClick}
-                    
-                    whileTap={{ scale: 0.98 }}
-                    className="bg-white/10 hover:bg-white/15 backdrop-blur-xl text-white px-6 py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 border border-white/20 transition-colors"
-                  >
+                  <button
+ onClick={handleEmailClick}
+ className="bg-white/10 hover:bg-white/15 backdrop-blur-xl text-white px-6 py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 border border-white/20 transition-colors tap-shrink">
                     <HiOutlineMail className="w-5 h-5" />
                     Email
-                  </motion.button>
+                  </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Side - Search & Quick Links */}
-            <motion.div
-              initial={{ opacity: 1, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-5 xl:col-span-4 flex flex-col gap-4 md:gap-6"
-            >
+            <div
+ className="lg:col-span-5 xl:col-span-4 flex flex-col gap-4 md:gap-6 reveal-up">
               {/* Search Card */}
               <div className="bg-white/5 backdrop-blur-2xl rounded-[2rem] p-6 border border-white/10">
                 <h3 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
@@ -430,13 +409,9 @@ export default function CityRoutesMainClient({ data }) {
                   )}
 
                   {/* Autocomplete Dropdown */}
-                  <AnimatePresence>
                     {showSuggestions && searchQuery.length > 0 && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="absolute top-full left-0 right-0 mt-2 bg-slate-900/95 backdrop-blur-xl rounded-xl border border-white/20 overflow-hidden z-50 shadow-2xl"
+                      <div
+                        className="absolute top-full left-0 right-0 mt-2 bg-slate-900/95 backdrop-blur-xl rounded-xl border border-white/20 overflow-hidden z-50 shadow-2xl pop-in"
                       >
                         {searchSuggestions.length > 0 ? (
                           searchSuggestions.map((city, index) => (
@@ -488,9 +463,8 @@ export default function CityRoutesMainClient({ data }) {
                             </div>
                           </div>
                         )}
-                      </motion.div>
+                      </div>
                     )}
-                  </AnimatePresence>
                 </div>
 
                 {/* Quick city links */}
@@ -539,17 +513,13 @@ export default function CityRoutesMainClient({ data }) {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
           </div>
 
           {/* Trust Badges */}
-          <motion.div
-            initial={{ opacity: 1, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-6 md:gap-10"
-          >
+          <div
+ className="mt-8 flex flex-wrap items-center justify-center gap-6 md:gap-10 reveal-up">
             {[
               { icon: BadgeCheck, label: 'Verified Drivers' },
               { icon: Shield, label: 'GPS Tracking' },
@@ -561,29 +531,23 @@ export default function CityRoutesMainClient({ data }) {
                 <span className="text-sm font-medium">{item.label}</span>
               </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Scroll indicator */}
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="mt-10 flex flex-col items-center text-white/50 cursor-pointer"
-            onClick={() => document.getElementById('cities-section')?.scrollIntoView({ behavior: 'smooth' })}
-          >
+          <div
+ className="mt-10 flex flex-col items-center text-white/50 cursor-pointer reveal-up"
+ onClick={() => document.getElementById('cities-section')?.scrollIntoView({ behavior: 'smooth' })}>
             <span className="text-xs font-medium mb-2">Explore All Cities</span>
             <ChevronDown className="w-6 h-6" />
-          </motion.div>
+          </div>
         </div>
       </section>
 
 
       {/* ==================== ROUTE MARQUEE ==================== */}
       <section className="bg-slate-900 py-4 overflow-hidden border-y border-slate-800">
-        <motion.div
-          className="flex whitespace-nowrap"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ x: { repeat: Infinity, repeatType: "loop", duration: 40, ease: "linear" } }}
-        >
+        <div
+ className="flex whitespace-nowrap">
           {[...popularRoutes, ...popularRoutes].map((route, idx) => (
             <Link
               key={idx}
@@ -598,7 +562,7 @@ export default function CityRoutesMainClient({ data }) {
               </span>
             </Link>
           ))}
-        </motion.div>
+        </div>
       </section>
 
 
@@ -606,12 +570,8 @@ export default function CityRoutesMainClient({ data }) {
       <section id="cities-section" className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <div className="inline-flex items-center gap-2 bg-slate-900 text-[#FACF2D] px-5 py-2.5 rounded-full mb-6">
               <MapPin className="w-4 h-4" />
               <span className="text-sm font-bold">14 MAJOR CITIES</span>
@@ -622,7 +582,7 @@ export default function CityRoutesMainClient({ data }) {
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Book reliable outstation cabs from any of our service cities with transparent pricing
             </p>
-          </motion.div>
+          </div>
 
           {/* Cities Grid */}
           {filteredCities.length > 0 ? (
@@ -631,14 +591,9 @@ export default function CityRoutesMainClient({ data }) {
                 const isLarge = index === 0 || index === 5;
 
                 return (
-                  <motion.div
-                    key={city.name}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.05 }}
-                    className={isLarge ? 'md:col-span-2 md:row-span-2' : ''}
-                  >
+                  <div
+ key={city.name}
+  className={`${isLarge ? 'md:col-span-2 md:row-span-2' : ''} reveal-up`}>
                     <Link href={`/${city.name.toLowerCase().replace(/\s+/g, '-')}`} className="block group h-full">
                       <div className={`relative overflow-hidden rounded-3xl h-full ${
                         isLarge ? 'min-h-[300px] md:min-h-[400px]' : 'min-h-[180px] md:min-h-[200px]'
@@ -702,17 +657,14 @@ export default function CityRoutesMainClient({ data }) {
                         <div className="absolute inset-0 rounded-3xl border-2 border-transparent group-hover:border-[#FACF2D]/50 transition-colors" />
                       </div>
                     </Link>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
           ) : (
             /* City Not Found - Full Width Message with Positive Messaging */
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-3xl p-8 md:p-12 text-center border border-amber-200"
-            >
+            <div
+ className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-3xl p-8 md:p-12 text-center border border-amber-200 reveal-up">
               <div className="max-w-lg mx-auto">
                 <div className="w-20 h-20 bg-[#FACF2D] rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-amber-200">
                   <Sparkles className="w-10 h-10 text-black" />
@@ -780,7 +732,7 @@ export default function CityRoutesMainClient({ data }) {
                   Browse All Available Cities
                 </button>
               </div>
-            </motion.div>
+            </div>
           )}
         </div>
       </section>
@@ -790,12 +742,8 @@ export default function CityRoutesMainClient({ data }) {
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <div className="inline-flex items-center gap-2 bg-slate-900 text-[#FACF2D] px-5 py-2.5 rounded-full mb-6">
               <Car className="w-4 h-4" />
               <span className="text-sm font-bold">OUR FLEET</span>
@@ -806,15 +754,11 @@ export default function CityRoutesMainClient({ data }) {
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               From 4-seater sedans to 56-seater luxury buses. AC, GPS-enabled & well-maintained.
             </p>
-          </motion.div>
+          </div>
 
           {/* Vehicle Tabs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-3 mb-10"
-          >
+          <div
+ className="flex flex-wrap justify-center gap-3 mb-10 reveal-up">
             {[
               { id: 'all', label: 'All', icon: Sparkles },
               { id: 'car', label: 'Cars & SUVs', icon: Car },
@@ -834,19 +778,14 @@ export default function CityRoutesMainClient({ data }) {
                 {tab.label}
               </button>
             ))}
-          </motion.div>
+          </div>
 
           {/* Vehicle Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredVehicles.map((vehicle, index) => (
-              <motion.div
-                key={vehicle.type}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-slate-300 transition-all group"
-              >
+              <div
+ key={vehicle.type}
+ className="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-slate-300 transition-all group reveal-up">
                 {/* Image */}
                 <div className="relative h-44 bg-gradient-to-br from-slate-100 to-slate-50">
                   <Image
@@ -899,7 +838,7 @@ export default function CityRoutesMainClient({ data }) {
                     </button>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -910,30 +849,22 @@ export default function CityRoutesMainClient({ data }) {
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
               Why Triveni Cabs™?
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Trusted by 10,000+ customers for reliable outstation taxi service
             </p>
-          </motion.div>
+          </div>
 
           {/* Features Bento Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
 
             {/* Large Card - Safety */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="lg:col-span-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-3xl p-8 md:p-10 text-white relative overflow-hidden"
-            >
+            <div
+ className="lg:col-span-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-3xl p-8 md:p-10 text-white relative overflow-hidden reveal-up">
               <div className="relative z-10">
                 <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-6">
                   <Shield className="w-7 h-7 text-white" />
@@ -951,34 +882,24 @@ export default function CityRoutesMainClient({ data }) {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Other Features */}
             {serviceFeatures.slice(1, 3).map((feature, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + idx * 0.1 }}
-                className="bg-slate-50 rounded-3xl p-6 md:p-8 border border-slate-200"
-              >
+              <div
+ key={idx}
+ className="bg-slate-50 rounded-3xl p-6 md:p-8 border border-slate-200 reveal-up">
                 <div className={`w-14 h-14 bg-gradient-to-br ${feature.gradient} rounded-2xl flex items-center justify-center mb-5`}>
                   <feature.icon className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">{feature.title}</h3>
                 <p className="text-slate-600">{feature.description}</p>
-              </motion.div>
+              </div>
             ))}
 
             {/* Support Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="bg-slate-900 rounded-3xl p-6 md:p-8 text-white"
-            >
+            <div
+ className="bg-slate-900 rounded-3xl p-6 md:p-8 text-white reveal-up">
               <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-5">
                 <Headphones className="w-7 h-7 text-[#FACF2D]" />
               </div>
@@ -987,16 +908,11 @@ export default function CityRoutesMainClient({ data }) {
               <a href={`tel:+91${phoneNumber}`} className="text-[#FACF2D] font-bold text-lg">
                 {phoneNumber}
               </a>
-            </motion.div>
+            </div>
 
             {/* Rating Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="bg-gradient-to-br from-violet-500 to-purple-600 rounded-3xl p-6 md:p-8 text-white"
-            >
+            <div
+ className="bg-gradient-to-br from-violet-500 to-purple-600 rounded-3xl p-6 md:p-8 text-white reveal-up">
               <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-5">
                 <Award className="w-7 h-7 text-white" />
               </div>
@@ -1008,7 +924,7 @@ export default function CityRoutesMainClient({ data }) {
                 ))}
                 <span className="ml-2 font-bold">4.9/5</span>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -1018,19 +934,15 @@ export default function CityRoutesMainClient({ data }) {
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
               Popular Routes & Fares
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Indicative one-way fares for sedan. SUV, Innova, Tempo & Bus rates on request.
             </p>
-          </motion.div>
+          </div>
 
           <div className="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200">
             {/* Header */}
@@ -1047,13 +959,8 @@ export default function CityRoutesMainClient({ data }) {
                 key={idx}
                 href={`/${route.from.toLowerCase().replace(/\s+/g, '-')}-to-${route.to.toLowerCase().replace(/\s+/g, '-')}`}
               >
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.03 }}
-                  className={`grid grid-cols-4 md:grid-cols-5 items-center ${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'} hover:bg-[#FACF2D]/10 transition-colors cursor-pointer group border-b border-slate-100 last:border-0`}
-                >
+                <div
+ className={`grid grid-cols-4 md:grid-cols-5 items-center ${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'} hover:bg-[#FACF2D]/10 transition-colors cursor-pointer group border-b border-slate-100 last:border-0 reveal-up`}>
                   <div className="p-4 col-span-2 font-semibold text-slate-900 group-hover:text-[#D4A017]">
                     {route.from}
                     <ArrowRight className="w-4 h-4 inline mx-2 text-[#FACF2D]" />
@@ -1062,7 +969,7 @@ export default function CityRoutesMainClient({ data }) {
                   <div className="p-4 text-slate-600 hidden md:block">{route.distance}</div>
                   <div className="p-4 text-slate-600">{route.time}</div>
                   <div className="p-4 font-black text-[#FACF2D] text-lg">₹{groupDigits(route.price)}</div>
-                </motion.div>
+                </div>
               </Link>
             ))}
           </div>
@@ -1077,11 +984,7 @@ export default function CityRoutesMainClient({ data }) {
       {/* ==================== FINAL CTA ==================== */}
       <section className="py-16 md:py-24 bg-slate-900">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <div className="reveal-up">
             <h2 className="text-3xl md:text-5xl font-black text-white mb-4">
               Ready to Book Your <span className="text-[#FACF2D]">Outstation Trip</span>?
             </h2>
@@ -1090,27 +993,21 @@ export default function CityRoutesMainClient({ data }) {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.button
-                onClick={handleCallClick}
-                
-                whileTap={{ scale: 0.98 }}
-                className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#FACF2D]/25 transition-colors"
-              >
+              <button
+ onClick={handleCallClick}
+ className="bg-[#FACF2D] hover:bg-yellow-400 text-black px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#FACF2D]/25 transition-colors tap-shrink">
                 <Phone className="w-6 h-6" />
                 Call {phoneNumber}
-              </motion.button>
+              </button>
 
-              <motion.button
-                onClick={handleWhatsAppClick}
-                
-                whileTap={{ scale: 0.98 }}
-                className="bg-white hover:bg-slate-100 text-slate-900 px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-colors"
-              >
+              <button
+ onClick={handleWhatsAppClick}
+ className="bg-white hover:bg-slate-100 text-slate-900 px-10 py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-colors tap-shrink">
                 <BsWhatsapp className="w-6 h-6" />
                 WhatsApp Us
-              </motion.button>
+              </button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

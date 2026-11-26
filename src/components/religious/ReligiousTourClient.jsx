@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 // Centralized icon imports for better bundle optimization
 import {
@@ -99,26 +98,18 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
           </nav>
 
           {/* Top Badge */}
-          <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
-            className="mb-4 md:mb-6"
-          >
+          <div
+ className="mb-4 md:mb-6 reveal-scale">
             <div className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full px-4 py-2 md:px-8 md:py-3 shadow-lg">
               <Sun className="w-4 h-4 md:w-6 md:h-6 text-white" />
               <span className="text-white font-bold text-xs md:text-base tracking-wide">{tour.subtitle}</span>
               <Mountain className="w-4 h-4 md:w-6 md:h-6 text-white" />
             </div>
-          </motion.div>
+          </div>
 
           {/* Main Headline */}
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mb-4 md:mb-6"
-          >
+          <div
+ className="mb-4 md:mb-6 reveal-up">
             {/* Both halves had to change together. Fixing only the name would
                 print the full "Mathura–Vrindavan–Barsana Tour" over
                 "Vrindavan" - a word the line above has already shown. */}
@@ -132,29 +123,21 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                 </span>
               )}
             </h1>
-          </motion.div>
+          </div>
 
           {/* Tagline */}
-          <motion.p
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-sm sm:text-base md:text-lg lg:text-xl text-white mb-6 max-w-4xl mx-auto leading-relaxed font-semibold drop-shadow-lg bg-black/20 backdrop-blur-sm px-3 py-2 md:px-6 md:py-3 rounded-xl md:rounded-2xl border border-white/20"
-          >
+          <p
+ className="text-sm sm:text-base md:text-lg lg:text-xl text-white mb-6 max-w-4xl mx-auto leading-relaxed font-semibold drop-shadow-lg bg-black/20 backdrop-blur-sm px-3 py-2 md:px-6 md:py-3 rounded-xl md:rounded-2xl border border-white/20 reveal-up">
             <span className="flex items-center justify-center gap-2">
               <Heart className="w-4 h-4 md:w-5 md:h-5 text-rose-300" />
               {tour.tagline}
               <Heart className="w-4 h-4 md:w-5 md:h-5 text-rose-300" />
             </span>
-          </motion.p>
+          </p>
 
           {/* Stats Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="grid grid-cols-3 gap-3 md:gap-4 max-w-2xl mx-auto mb-8 px-4"
-          >
+          <div
+ className="grid grid-cols-3 gap-3 md:gap-4 max-w-2xl mx-auto mb-8 px-4 reveal-up">
             {[
               { icon: Calendar, value: tour.duration, label: 'Duration' },
               { icon: MapPinned, value: tour.highlights.length, label: 'Sacred Sites' },
@@ -171,39 +154,29 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                 <div className="text-gray-600 text-xs hidden md:block">{stat.label}</div>
               </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-4"
-          >
-            <motion.button
-              
-              whileTap={{ scale: 0.95 }}
-              onClick={() => handleBookNowClick()}
-              className="group relative w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm md:text-base rounded-full shadow-xl overflow-hidden"
-            >
+          <div
+ className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-4 reveal-up">
+            <button
+ onClick={() => handleBookNowClick()}
+ className="group relative w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm md:text-base rounded-full shadow-xl overflow-hidden tap-shrink">
               <span className="relative z-10 flex items-center justify-center gap-2 md:gap-3">
                 <BsWhatsapp className="w-5 h-5 md:w-6 md:h-6" />
                 Book This Pilgrimage
                 <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
               </span>
-            </motion.button>
+            </button>
 
             <a onClick={() => trackPhoneCall('religious_tour_hero')} href={`tel:+91${phoneNumber}`} className="w-full sm:w-auto">
-              <motion.span
-
-                whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3 md:py-4 bg-white border-2 md:border-3 border-orange-300 text-gray-800 font-bold text-sm md:text-base rounded-full shadow-lg flex items-center justify-center gap-2 md:gap-3 hover:bg-orange-50 hover:border-orange-400 transition-all"
-              >
+              <span
+ className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3 md:py-4 bg-white border-2 md:border-3 border-orange-300 text-gray-800 font-bold text-sm md:text-base rounded-full shadow-lg flex items-center justify-center gap-2 md:gap-3 hover:bg-orange-50 hover:border-orange-400 transition-all tap-shrink">
                 <Phone className="w-5 h-5 md:w-6 md:h-6" />
                 <span className="truncate">Call: {phoneNumber}</span>
-              </motion.span>
+              </span>
             </a>
-          </motion.div>
+          </div>
 
           {/* Trust row */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white font-medium">
@@ -220,22 +193,18 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
         </div>
 
         {/* Scroll Indicator */}
-        <motion.div
-          animate={{ y: [0, 15, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 hidden md:block"
-        >
+        <div
+ className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 hidden md:block nudge-down"
+          style={{ '--nudge': '15px' }}>
           <div className="flex flex-col items-center gap-2">
             <span className="text-white text-sm font-semibold">Scroll Down</span>
             <div className="w-8 h-14 border-3 border-orange-400 rounded-full flex items-start justify-center p-2 bg-white/10 backdrop-blur-sm">
-              <motion.div
-                animate={{ y: [0, 20, 0], opacity: [1, 0, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="w-2 h-4 bg-orange-500 rounded-full"
-              />
+              <div
+ className="w-2 h-4 bg-orange-500 rounded-full wheel-dot"
+                style={{ '--wheel-travel': '20px' }} />
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* The short answer, rendered on the server. It sits here, directly after
@@ -289,11 +258,8 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Image Card */}
             <div className="relative">
-              <motion.div
-                
-                transition={{ duration: 0.3 }}
-                className="relative bg-white rounded-3xl shadow-2xl p-6 md:p-8 border-2 border-orange-100 hover:shadow-3xl hover:border-orange-300"
-              >
+              <div
+ className="relative bg-white rounded-3xl shadow-2xl p-6 md:p-8 border-2 border-orange-100 hover:shadow-3xl hover:border-orange-300">
                 <div className="aspect-video bg-gradient-to-br from-orange-400 via-amber-400 to-yellow-400 rounded-2xl flex items-center justify-center relative overflow-hidden">
                   <Image
                     src={tour.images.hero}
@@ -328,7 +294,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                     <div className="text-xs text-gray-600">Starting</div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
 
             {/* Content */}
@@ -396,49 +362,29 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
         <div className="max-w-7xl mx-auto px-4">
           {/* Section Header */}
           <div className="text-center mb-12 md:mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-800 px-6 py-2 rounded-full mb-6 shadow-sm"
-            >
+            <div
+ className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-800 px-6 py-2 rounded-full mb-6 shadow-sm reveal-up">
               <Mountain className="w-5 h-5" />
               <span className="font-semibold">Sacred Destinations</span>
-            </motion.div>
+            </div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 bg-clip-text text-transparent"
-            >
+            <h2
+ className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 bg-clip-text text-transparent reveal-up">
               Holy Sites You&apos;ll Visit
-            </motion.h2>
+            </h2>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-base md:text-lg text-gray-700 max-w-3xl mx-auto"
-            >
+            <p
+ className="text-base md:text-lg text-gray-700 max-w-3xl mx-auto reveal-up">
               Experience divine blessings at these sacred temples and spiritual centers
-            </motion.p>
+            </p>
           </div>
 
           {/* Destinations Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {tour.highlights.map((highlight, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                
-                className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-orange-100 hover:border-orange-300"
-              >
+              <div
+ key={index}
+ className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-orange-100 hover:border-orange-300 reveal-up">
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-100 to-amber-100 rounded-2xl flex items-center justify-center text-4xl md:text-5xl shadow-inner">
                     {highlight.icon}
@@ -449,7 +395,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                     <p className="text-gray-600 text-sm md:text-base leading-relaxed">{highlight.description}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -478,13 +424,8 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
           {/* Itinerary Accordion */}
           <div className="space-y-3 md:space-y-4">
             {tour.itinerary.map((day, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-              >
+              <div
+ key={index} className="reveal-up">
                 <button
                   onClick={() => setActiveDay(activeDay === index ? null : index)}
                   className="w-full text-left"
@@ -507,17 +448,14 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                       />
                     </div>
                     {activeDay === index && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        className="mt-4 pt-4 border-t border-orange-200"
-                      >
+                      <div
+ className="mt-4 pt-4 border-t border-orange-200 reveal-up">
                         <p className="text-gray-700 text-sm md:text-base">{day.description}</p>
-                      </motion.div>
+                      </div>
                     )}
                   </div>
                 </button>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -542,21 +480,16 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
           {/* Inclusions Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tour.inclusions.map((inclusion, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="bg-white rounded-xl md:rounded-2xl p-4 md:p-6 shadow-md hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
-              >
+              <div
+ key={index}
+ className="bg-white rounded-xl md:rounded-2xl p-4 md:p-6 shadow-md hover:shadow-lg transition-all border border-green-100 hover:border-green-300 reveal-up">
                 <div className="flex items-start gap-4">
                   <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
                     <Check className="w-5 h-5 text-white" />
                   </div>
                   <p className="text-gray-700 font-medium text-sm md:text-base">{inclusion}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -585,19 +518,13 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
           {/* Features Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {tour.whyChoose.map((reason, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                
-                className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl text-center border-2 border-gray-100 hover:border-orange-300 transition-all duration-300"
-              >
+              <div
+ key={index}
+ className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl text-center border-2 border-gray-100 hover:border-orange-300 transition-all duration-300 reveal-up">
                 <div className="text-4xl md:text-5xl mb-4">{reason.icon}</div>
                 <h3 className="text-lg md:text-xl font-bold text-gray-800 mb-2">{reason.title}</h3>
                 <p className="text-gray-600 text-sm">{reason.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

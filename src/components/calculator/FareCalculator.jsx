@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
 // Centralized icon imports for better bundle optimization
 import {
   MapPin,
@@ -342,15 +341,11 @@ const FareCalculator = ({
       <div className="container mx-auto px-3 sm:px-4">
         {/* Header */}
         <div className="text-center mb-6 sm:mb-10">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4"
-          >
+          <div
+ className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4 reveal-up">
             <Calculator className="w-4 h-4" />
             <span>Instant Fare Calculator</span>
-          </motion.div>
+          </div>
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 sm:mb-3">
             Calculate Your Trip Fare
           </h2>
@@ -518,14 +513,11 @@ const FareCalculator = ({
 
             {/* Results Section */}
             {isCalculated && fareDetails && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                className="bg-gradient-to-r from-amber-500 to-orange-500 p-4 sm:p-6 md:p-8 text-white"
-                role="region"
-                aria-live="polite"
-                aria-label="Fare estimate results"
-              >
+              <div
+ className="bg-gradient-to-r from-amber-500 to-orange-500 p-4 sm:p-6 md:p-8 text-white reveal-up"
+ role="region"
+ aria-live="polite"
+ aria-label="Fare estimate results">
                 <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-center">Your Fare Estimate</h3>
 
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 sm:p-4 mb-3 sm:mb-4">
@@ -595,7 +587,7 @@ const FareCalculator = ({
                 <p className="text-center text-[10px] sm:text-xs mt-3 opacity-80">
                   *Final fare may vary based on actual route, waiting time, and parking charges
                 </p>
-              </motion.div>
+              </div>
             )}
           </div>
         </div>

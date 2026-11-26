@@ -8,7 +8,6 @@ import {
   ArrowRight, Route, Navigation, Search, Award, Headphones, CreditCard,
   Compass, Sparkles, ChevronDown, Crown, Gem, ArrowLeft, Map, Plane, Info
 } from '@/components/ui/icons';
-import { motion, MotionConfig } from 'framer-motion';
 import { useShouldReduceMotion } from '@/hooks/useIsMobile';
 import { getTypeColor, getTypeBadgeColor, getTypeIcon, formatDestinationForDisplay } from '@/utilis/tempoColors';
 import { trackWhatsAppClick } from '@/utilis/analytics';
@@ -42,7 +41,6 @@ export default function TempoCityClient({ data, planningGuide = null }) {
   }, []);
 
   return (
-    <MotionConfig reducedMotion={shouldReduceMotion ? "always" : "never"}>
     <div className="min-h-screen overflow-x-clip bg-white">
       <SetStickyCta price="From ₹24/km" label={`${data.city} Tempo Traveller`} whatsappText={`Hi, I want to book a Tempo Traveller in ${data.city}. Please share availability and fare.`} />
       {/* ============================================ */}
@@ -68,52 +66,28 @@ export default function TempoCityClient({ data, planningGuide = null }) {
         </div>
 
         {/* Animated background elements */}
-        <motion.div
-          animate={{
-            x: [0, 50, 0],
-            y: [0, -30, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-20 left-10 w-64 h-64 bg-white/5 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 40, 0],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-20 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl"
-        />
+        <div
+ className="absolute top-20 left-10 w-64 h-64 bg-white/5 rounded-full blur-3xl ambient-pulse"
+          style={{ '--pulse-dur': '15s', '--pulse-scale': 1.1, '--pulse-min': 1, '--pulse-max': 1 }} />
+        <div
+ className="absolute bottom-20 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl ambient-pulse"
+          style={{ '--pulse-dur': '12s', '--pulse-delay': '2s', '--pulse-scale': 1.2, '--pulse-min': 1, '--pulse-max': 1 }} />
 
         {/* Floating particles */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {mounted && !shouldReduceMotion && [...Array(12)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ y: '100vh', x: `${Math.random() * 100}%`, opacity: 0 }}
-              animate={{ y: '-10vh', opacity: [0, 0.6, 0] }}
-              transition={{
-                duration: Math.random() * 12 + 8,
-                repeat: Infinity,
-                delay: Math.random() * 5,
-                ease: "linear"
-              }}
-              className="absolute w-1 h-1 bg-white/60 rounded-full"
-            />
+            <div
+ key={i}
+ className="absolute w-1 h-1 bg-white/60 rounded-full float-up"
+              style={{ left: `${(i * 8.3) % 100}%`, '--mote-dur': `${(i % 5) * 2.4 + 8}s`, '--mote-delay': `${(i % 5) * 1.1}s`, '--mote-peak': 0.6, '--mote-from': '100vh', '--mote-to': '-10vh' }} />
           ))}
         </div>
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-14 sm:pt-24 pb-10 sm:pb-16">
           {/* Back Button */}
-          <motion.div
-            initial={{ opacity: 1, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="absolute top-8 left-4 sm:left-8"
-          >
+          <div
+ className="absolute top-8 left-4 sm:left-8 reveal-up">
             <Link
               href="/tempo-traveller"
               className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-white/90 hover:bg-white/20 transition-all border border-white/20"
@@ -121,62 +95,42 @@ export default function TempoCityClient({ data, planningGuide = null }) {
               <ArrowLeft className="w-4 h-4" />
               <span className="text-sm font-medium">All Cities</span>
             </Link>
-          </motion.div>
+          </div>
 
           {/* City Icon */}
-          <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-            className="inline-flex items-center justify-center w-24 h-24 bg-white/10 backdrop-blur-xl rounded-3xl mb-6 border border-white/20 shadow-2xl"
-          >
+          <div
+ className="inline-flex items-center justify-center w-24 h-24 bg-white/10 backdrop-blur-xl rounded-3xl mb-6 border border-white/20 shadow-2xl reveal-scale">
             <span className="text-5xl">{cityData.icon}</span>
-          </motion.div>
+          </div>
 
           {/* Tagline Badge */}
-          <motion.div
-            initial={{ opacity: 1, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-full mb-6 border border-white/30 shadow-lg"
-          >
+          <div
+ className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-full mb-6 border border-white/30 shadow-lg reveal-up">
             <Sparkles className="w-4 h-4 text-amber-300" />
             <span className="text-white font-semibold text-sm" style={{ textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>{cityData.tagline}</span>
-          </motion.div>
+          </div>
 
           {/* City Name */}
-          <motion.h1
-            initial={{ opacity: 1, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="speakable-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-4 tracking-tight"
-            style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}
-          >
+          <h1
+ className="speakable-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-4 tracking-tight reveal-up"
+ style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>
             Tempo Traveller in{' '}
             <br />
             <span className="inline-block text-amber-400" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>
               {cityData.name}
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Description */}
-          <motion.p
-            initial={{ opacity: 1, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-xl text-white max-w-2xl mx-auto mb-8 font-medium"
-            style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
-          >
+          <p
+ className="text-xl text-white max-w-2xl mx-auto mb-8 font-medium reveal-up"
+ style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
             {cityData.description}
-          </motion.p>
+          </p>
 
           {/* Quick Stats */}
-          <motion.div
-            initial={{ opacity: 1, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-wrap justify-center gap-4 mb-10"
-          >
+          <div
+ className="flex flex-wrap justify-center gap-4 mb-10 reveal-up">
             <div className="bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/20">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-xl bg-amber-500/20">
@@ -210,55 +164,43 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 1, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <motion.a
-              href="tel:+917668570551"
-              
-              whileTap={{ scale: 0.95 }}
-              className="group relative bg-white text-gray-900 px-8 py-4 rounded-full font-bold text-lg overflow-hidden shadow-2xl"
-            >
+          <div
+ className="flex flex-col sm:flex-row gap-4 justify-center reveal-up">
+            <a
+ href="tel:+917668570551"
+ className="group relative bg-white text-gray-900 px-8 py-4 rounded-full font-bold text-lg overflow-hidden shadow-2xl tap-shrink">
               <span className="relative z-10 flex items-center justify-center gap-3">
                 <Phone className="w-5 h-5" />
                 Call: +91 76685 70551
               </span>
-            </motion.a>
+            </a>
 
-            <motion.a
-              href={`https://wa.me/917668570551?text=Hi, I need tempo traveller from ${cityData.name}. Please share options.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onPointerDown={() => trackWhatsAppClick('tempo_city_hero', `tempo traveller from ${cityData.name}`, cityData.name)}
-              whileTap={{ scale: 0.95 }}
-              className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all shadow-2xl"
-            >
+            <a
+ href={`https://wa.me/917668570551?text=Hi, I need tempo traveller from ${cityData.name}. Please share options.`}
+ target="_blank"
+ rel="noopener noreferrer"
+ onPointerDown={() => trackWhatsAppClick('tempo_city_hero', `tempo traveller from ${cityData.name}`, cityData.name)}
+ className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all shadow-2xl tap-shrink">
               <span className="flex items-center justify-center gap-3">
                 <MessageCircle className="w-5 h-5" />
                 WhatsApp Us
               </span>
-            </motion.a>
-          </motion.div>
+            </a>
+          </div>
         </div>
 
         {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2"
-        >
+        <div
+ className="absolute bottom-6 left-1/2 -translate-x-1/2 nudge-down"
+          style={{ '--nudge': '10px' }}>
           <div className="flex flex-col items-center text-white/50">
             <span className="text-xs font-medium mb-2">View Destinations</span>
             <ChevronDown className="w-5 h-5" />
           </div>
-        </motion.div>
+        </div>
       </section>
       {planningGuide}
 
@@ -390,13 +332,8 @@ export default function TempoCityClient({ data, planningGuide = null }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12 md:mb-16"
-          >
+          <div
+ className="text-center mb-12 md:mb-16 reveal-up">
             <div className={`inline-flex items-center gap-2 bg-gradient-to-r ${cityData.color} bg-opacity-10 px-6 py-3 rounded-full mb-6`}>
               <Navigation className="w-5 h-5 text-gray-700" />
               <span className="text-gray-700 font-bold text-sm tracking-wider">DESTINATIONS FROM {cityData.name.toUpperCase()}</span>
@@ -407,22 +344,17 @@ export default function TempoCityClient({ data, planningGuide = null }) {
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Book tempo traveller from {cityData.name} to {routes.length} amazing destinations across India
             </p>
-          </motion.div>
+          </div>
 
           {/* Routes Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {routes.map((route, index) => {
               const routeSlug = `${cityData.slug}-to-${route.name.toLowerCase().replace(/\s+/g, '-')}`;
               return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
-                  onMouseEnter={() => setHoveredRoute(index)}
-                  onMouseLeave={() => setHoveredRoute(null)}
-                >
+                <div
+ key={index}
+ onMouseEnter={() => setHoveredRoute(index)}
+ onMouseLeave={() => setHoveredRoute(null)} className="reveal-up">
                   <Link href={`/tempo-traveller/${routeSlug}`} className="block group">
                     <div className={`relative bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border-2 ${hoveredRoute === index ? 'border-amber-400 -translate-y-2' : 'border-gray-100'
                       }`}>
@@ -487,17 +419,15 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                         </div>
 
                         {/* Book Button */}
-                        <motion.div
-                          
-                          className={`w-full bg-gradient-to-r from-gray-900 to-gray-800 group-hover:${cityData.color} text-white group-hover:text-white font-bold py-3.5 rounded-xl transition-all duration-300 text-center flex items-center justify-center gap-2`}
-                        >
+                        <div
+ className={`w-full bg-gradient-to-r from-gray-900 to-gray-800 group-hover:${cityData.color} text-white group-hover:text-white font-bold py-3.5 rounded-xl transition-all duration-300 text-center flex items-center justify-center gap-2`}>
                           <span>View Route</span>
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </motion.div>
+                        </div>
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -515,13 +445,8 @@ export default function TempoCityClient({ data, planningGuide = null }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12 md:mb-16"
-          >
+          <div
+ className="text-center mb-12 md:mb-16 reveal-up">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full mb-6 border border-white/20">
               <Car className="w-5 h-5 text-amber-400" />
               <span className="text-amber-400 font-bold text-sm tracking-wider">OUR FLEET</span>
@@ -532,19 +457,14 @@ export default function TempoCityClient({ data, planningGuide = null }) {
             <p className="text-lg text-white/70 max-w-2xl mx-auto">
               Premium AC tempo travellers available for {cityData.name} tours
             </p>
-          </motion.div>
+          </div>
 
           {/* Fleet Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {(showAllVehicles ? fleet : fleet.slice(0, 3)).map((vehicle, index) => (
-              <motion.div
-                key={vehicle.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group"
-              >
+              <div
+ key={vehicle.id}
+ className="group reveal-up">
                 <div className="relative bg-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 hover:border-amber-400/50 transition-all duration-500">
                   {/* Badge */}
                   {vehicle.popular && (
@@ -621,28 +541,21 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                     </a>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* View All Button */}
           {fleet.length > 3 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-center mt-10"
-            >
-              <motion.button
-                
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setShowAllVehicles(!showAllVehicles)}
-                className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border-2 border-white/20 text-white font-bold py-4 px-8 rounded-full hover:bg-white/20 transition-all"
-              >
+            <div
+ className="text-center mt-10 reveal-up">
+              <button
+ onClick={() => setShowAllVehicles(!showAllVehicles)}
+ className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border-2 border-white/20 text-white font-bold py-4 px-8 rounded-full hover:bg-white/20 transition-all tap-shrink">
                 <Car className="w-5 h-5" />
                 {showAllVehicles ? 'Show Less' : `View All ${fleet.length} Vehicles`}
-              </motion.button>
-            </motion.div>
+              </button>
+            </div>
           )}
         </div>
       </section>
@@ -652,13 +565,8 @@ export default function TempoCityClient({ data, planningGuide = null }) {
       {/* ============================================ */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12 md:mb-16"
-          >
+          <div
+ className="text-center mb-12 md:mb-16 reveal-up">
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-green-100 to-emerald-100 px-6 py-3 rounded-full mb-6 border border-green-200">
               <Award className="w-5 h-5 text-green-600" />
               <span className="text-green-700 font-bold text-sm tracking-wider">WHY BOOK FROM {cityData.name.toUpperCase()}</span>
@@ -666,7 +574,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
             <h2 className="text-3xl md:text-5xl font-black text-gray-900 mb-4">
               The <span className={`bg-gradient-to-r ${cityData.color} bg-clip-text text-transparent`}>Triveni</span> Advantage
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -695,15 +603,9 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                 color: 'from-purple-400 to-pink-500',
               },
             ].map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="group"
-              >
+              <div
+ key={index}
+ className="group reveal-up tap-shrink">
                 <div className="bg-gray-50 hover:bg-white rounded-3xl p-8 border-2 border-gray-100 hover:border-amber-300 hover:shadow-xl transition-all duration-500 h-full">
                   <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${feature.color} mb-6`}>
                     <feature.icon className="w-8 h-8 text-white" />
@@ -711,7 +613,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                   <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
                   <p className="text-gray-600">{feature.description}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -725,12 +627,8 @@ export default function TempoCityClient({ data, planningGuide = null }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div
+ className="text-center mb-12 reveal-up">
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-100 to-purple-100 px-6 py-3 rounded-full mb-6 border border-indigo-200">
               <Compass className="w-5 h-5 text-indigo-600" />
               <span className="text-indigo-700 font-bold text-sm tracking-wider">MORE STARTING POINTS</span>
@@ -741,7 +639,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
             <p className="text-lg text-gray-600 max-w-xl mx-auto">
               Book tempo traveller from other starting points across India
             </p>
-          </motion.div>
+          </div>
 
           {/* Cities Grid - Beautiful Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -749,15 +647,9 @@ export default function TempoCityClient({ data, planningGuide = null }) {
               .filter(city => city.slug !== cityData.slug)
               .slice(0, 8)
               .map((city, index) => (
-                <motion.div
-                  key={city.slug}
-                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  
-                  className="group"
-                >
+                <div
+ key={city.slug}
+ className="group reveal-up">
                   <Link href={`/tempo-traveller/${city.slug}`} className="block h-full">
                     <div className="relative h-full min-h-[180px] md:min-h-[200px] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-indigo-200">
                       {/* Background Image */}
@@ -805,7 +697,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               ))}
           </div>
         </div>
@@ -822,64 +714,37 @@ export default function TempoCityClient({ data, planningGuide = null }) {
         <div className={`absolute inset-0 bg-gradient-to-br ${cityData.bgGradient} opacity-40`} />
 
         {/* Animated Orbs */}
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.3, 0.15] }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/30 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.25, 0.1] }}
-          transition={{ duration: 12, repeat: Infinity, delay: 2 }}
-          className="absolute bottom-0 right-1/4 w-80 h-80 bg-purple-500/30 rounded-full blur-3xl"
-        />
+        <div
+ className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/30 rounded-full blur-3xl ambient-pulse"
+          style={{ '--pulse-dur': '10s', '--pulse-scale': 1.2, '--pulse-min': 0.15, '--pulse-max': 0.3 }} />
+        <div
+ className="absolute bottom-0 right-1/4 w-80 h-80 bg-purple-500/30 rounded-full blur-3xl ambient-pulse"
+          style={{ '--pulse-dur': '12s', '--pulse-delay': '2s', '--pulse-scale': 1.3, '--pulse-min': 0.1, '--pulse-max': 0.25 }} />
 
         {/* Floating Particles */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {mounted && [...Array(8)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ y: '100vh', x: `${Math.random() * 100}%`, opacity: 0 }}
-              animate={{ y: '-10vh', opacity: [0, 0.5, 0] }}
-              transition={{
-                duration: Math.random() * 10 + 8,
-                repeat: Infinity,
-                delay: Math.random() * 3,
-                ease: "linear"
-              }}
-              className="absolute w-1.5 h-1.5 bg-amber-400 rounded-full"
-            />
+            <div
+ key={i}
+ className="absolute w-1.5 h-1.5 bg-amber-400 rounded-full float-up"
+              style={{ left: `${(i * 12.7) % 100}%`, '--mote-dur': `${(i % 5) * 2 + 8}s`, '--mote-delay': `${(i % 3) * 1.1}s`, '--mote-peak': 0.5, '--mote-from': '100vh', '--mote-to': '-10vh' }} />
           ))}
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
+          <div className="reveal-up">
             {/* City Icon with glow */}
-            <motion.div
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-              className="inline-flex items-center justify-center w-24 h-24 bg-white/10 backdrop-blur-xl rounded-3xl mb-8 border border-white/20 shadow-2xl"
-            >
+            <div
+ className="inline-flex items-center justify-center w-24 h-24 bg-white/10 backdrop-blur-xl rounded-3xl mb-8 border border-white/20 shadow-2xl reveal-scale">
               <span className="text-5xl">{cityData.icon}</span>
-            </motion.div>
+            </div>
 
             {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="inline-flex items-center gap-2 bg-amber-400/20 backdrop-blur-md px-6 py-3 rounded-full mb-6 border border-amber-400/30"
-            >
+            <div
+ className="inline-flex items-center gap-2 bg-amber-400/20 backdrop-blur-md px-6 py-3 rounded-full mb-6 border border-amber-400/30 reveal-up">
               <Sparkles className="w-5 h-5 text-amber-400" />
               <span className="text-amber-400 font-bold text-sm tracking-wider">BOOK YOUR JOURNEY TODAY</span>
-            </motion.div>
+            </div>
 
             <h2 className="text-4xl md:text-6xl font-black text-white mb-6" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>
               Ready to Explore from{' '}
@@ -892,37 +757,27 @@ export default function TempoCityClient({ data, planningGuide = null }) {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.a
-                href="tel:+917668570551"
-                
-                whileTap={{ scale: 0.95 }}
-                className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-black px-10 py-5 rounded-full font-bold text-lg shadow-2xl flex items-center justify-center gap-3"
-              >
+              <a
+ href="tel:+917668570551"
+ className="bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-black px-10 py-5 rounded-full font-bold text-lg shadow-2xl flex items-center justify-center gap-3 tap-shrink">
                 <Phone className="w-6 h-6" />
                 Call: +91 76685 70551
-              </motion.a>
+              </a>
 
-              <motion.a
-                href={`https://wa.me/917668570551?text=Hi, I need tempo traveller from ${cityData.name}. Please share options.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onPointerDown={() => trackWhatsAppClick('tempo_city_final_cta', `tempo traveller from ${cityData.name}`, cityData.name)}
-                whileTap={{ scale: 0.95 }}
-                className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/20 transition-all shadow-2xl flex items-center justify-center gap-3"
-              >
+              <a
+ href={`https://wa.me/917668570551?text=Hi, I need tempo traveller from ${cityData.name}. Please share options.`}
+ target="_blank"
+ rel="noopener noreferrer"
+ onPointerDown={() => trackWhatsAppClick('tempo_city_final_cta', `tempo traveller from ${cityData.name}`, cityData.name)}
+ className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/20 transition-all shadow-2xl flex items-center justify-center gap-3 tap-shrink">
                 <MessageCircle className="w-6 h-6" />
                 WhatsApp Us
-              </motion.a>
+              </a>
             </div>
 
             {/* Trust badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-wrap justify-center gap-6 mt-12"
-            >
+            <div
+ className="flex flex-wrap justify-center gap-6 mt-12 reveal-up">
               {[
                 { icon: Shield, label: 'Safe & Secure' },
                 { icon: Star, label: '4.9 Rating' },
@@ -933,8 +788,8 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                   <span className="text-sm font-medium">{item.label}</span>
                 </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
       {/* ============================================ */}
@@ -1059,7 +914,6 @@ export default function TempoCityClient({ data, planningGuide = null }) {
       {/* RICH-UI + RANKING BLOCK — May 23 sprint (Tempo city variant) */}
       <TempoCityRichBlock cityData={cityData} />
     </div>
-    </MotionConfig>
   );
 }
 

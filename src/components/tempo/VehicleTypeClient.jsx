@@ -11,7 +11,6 @@
 import React, { useState } from "react";
 import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Phone as FaPhone,
   MessageCircle as FaWhatsapp,
@@ -127,13 +126,8 @@ function Eyebrow({ children }) {
 
 function SectionHeading({ kicker, title, desc, align = "center" }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, ease }}
-      className={cn(align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl text-left")}
-    >
+    <div
+  className={`${cn(align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl text-left")} reveal-up`}>
       {align === "center" ? (
         <div className="flex justify-center"><Eyebrow>{kicker}</Eyebrow></div>
       ) : (
@@ -143,7 +137,7 @@ function SectionHeading({ kicker, title, desc, align = "center" }) {
         {title}
       </h2>
       {desc && <p className="mt-4 text-white/60 leading-relaxed">{desc}</p>}
-    </motion.div>
+    </div>
   );
 }
 
@@ -190,7 +184,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 pt-14 pb-24 lg:pt-20 lg:pb-32">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-12 items-center">
             {/* left */}
-            <motion.div initial={{ opacity: 1, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
+            <div className="reveal-up">
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-60" />
@@ -227,10 +221,10 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
                 <span className="inline-flex items-center gap-1.5"><FaCheckCircle className="h-3.5 w-3.5 text-amber-400" /> Fully AC</span>
                 <span className="inline-flex items-center gap-1.5"><FaCheckCircle className="h-3.5 w-3.5 text-amber-400" /> No surge pricing</span>
               </div>
-            </motion.div>
+            </div>
 
             {/* right — floating vehicle card */}
-            <motion.div initial={{ opacity: 1, scale: 0.95, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.1 }} className="relative">
+            <div className="relative reveal-up">
               <div className="absolute -inset-8 -z-10 rounded-full blur-3xl opacity-50" style={{ background: `linear-gradient(135deg, ${data.accent}, transparent 70%)` }} />
               <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-inset ring-white/15 bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
@@ -257,12 +251,8 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
               </div>
 
               {/* floating glass rating card */}
-              <motion.div
-                initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.6, ease, delay: 0.5 }}
-                className="absolute -bottom-6 -left-3 sm:-left-6 z-10 rounded-2xl border border-white/15 bg-[#070B16]/80 p-4 shadow-2xl backdrop-blur-xl"
-              >
+              <div
+ className="absolute -bottom-6 -left-3 sm:-left-6 z-10 rounded-2xl border border-white/15 bg-[#070B16]/80 p-4 shadow-2xl backdrop-blur-xl reveal-up">
                 <div className="flex items-center gap-3">
                   <div className="font-display-serif text-3xl font-bold leading-none bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-transparent">4.9</div>
                   <div>
@@ -270,19 +260,15 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
                     <div className="mt-0.5 text-[11px] text-white/55">10,000+ trips</div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* floating price chip top-right */}
-              <motion.div
-                initial={{ opacity: 0, y: -14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease, delay: 0.6 }}
-                className="absolute -top-4 -right-3 sm:-right-5 z-10 rounded-full border border-amber-400/30 bg-[#070B16]/80 px-4 py-2 shadow-2xl backdrop-blur-xl"
-              >
+              <div
+ className="absolute -top-4 -right-3 sm:-right-5 z-10 rounded-full border border-amber-400/30 bg-[#070B16]/80 px-4 py-2 shadow-2xl backdrop-blur-xl reveal-up">
                 <span className="text-xs text-white/55">from </span>
                 <span className="text-sm font-bold text-amber-300">₹{groupDigits(data.perKm)}/km</span>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </div>
         {/* bottom gradient fade into next section */}
@@ -294,19 +280,14 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-white/[0.07] lg:divide-x">
             {data.stats.map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, ease, delay: i * 0.06 }}
-                className="relative px-6 py-9 text-center lg:text-left"
-              >
+              <div
+ key={i}
+ className="relative px-6 py-9 text-center lg:text-left reveal-up">
                 <div className="font-display-serif text-4xl sm:text-5xl font-bold leading-none">
                   <span className="bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">{s.value}</span>
                 </div>
                 <div className="mt-2 text-sm text-white/55">{s.label}</div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -341,13 +322,9 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
           </div>
 
           {/* active variant detail */}
-          <motion.div
-            key={activeSeater}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease }}
-            className="mt-10 grid lg:grid-cols-2 gap-8 items-stretch"
-          >
+          <div
+ key={activeSeater}
+ className="mt-10 grid lg:grid-cols-2 gap-8 items-stretch reveal-up">
             <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-inset ring-white/12 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
               <div className="relative aspect-[16/10] w-full">
                 <Image src={seater.image} alt={`${seater.name} — Triveni Cabs`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
@@ -384,7 +361,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
 
               <div className="mt-auto pt-8"><CtaButtons variant="light" label={data.slug} /></div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -397,24 +374,19 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
               const Icon = USP_ICONS[u.icon] || FaZap;
               const feature = i === 0;
               return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.55, ease, delay: i * 0.06 }}
-                  className={cn(
-                    "group relative overflow-hidden rounded-[2rem] ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-8 transition-all duration-500 hover:ring-amber-400/40 hover:-translate-y-1.5 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)]",
-                    feature && "sm:row-span-1"
-                  )}
-                >
+                <div
+ key={i}
+  className={`${cn(
+ "group relative overflow-hidden rounded-[2rem] ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-8 transition-all duration-500 hover:ring-amber-400/40 hover:-translate-y-1.5 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)]",
+ feature && "sm:row-span-1"
+ )} reveal-up`}>
                   <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full opacity-10 blur-3xl transition-opacity duration-500 group-hover:opacity-30" style={{ background: data.accent }} />
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400/25 to-orange-500/10 ring-1 ring-amber-400/25 text-amber-300">
                     <Icon className="h-7 w-7" />
                   </div>
                   <h3 className="font-display-serif mt-6 text-2xl font-bold leading-tight">{u.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-white/65">{u.desc}</p>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -430,20 +402,15 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
             {data.useCases.map((u, i) => {
               const Icon = USECASE_ICONS[u.icon] || FaZap;
               return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, ease, delay: i * 0.05 }}
-                  className="group rounded-3xl ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-6 text-center transition-all duration-500 hover:-translate-y-1.5 hover:ring-amber-400/40"
-                >
+                <div
+ key={i}
+ className="group rounded-3xl ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-6 text-center transition-all duration-500 hover:-translate-y-1.5 hover:ring-amber-400/40 reveal-up">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-500/10 ring-1 ring-amber-400/20 text-amber-300 transition-transform duration-500 group-hover:scale-110">
                     <Icon className="h-7 w-7" />
                   </div>
                   <div className="mt-4 font-semibold">{u.label}</div>
                   <div className="mt-1 text-xs text-white/50">{u.desc}</div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -457,19 +424,14 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
             <SectionHeading align="left" kicker="What's onboard" title="Everything included, nothing hidden" desc="A consistent standard across the fleet — every vehicle ships with the same comfort kit." />
             <div className="mt-8 grid sm:grid-cols-2 gap-3">
               {data.features.map((f, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.4, ease, delay: i * 0.04 }}
-                  className="flex items-center gap-3 rounded-2xl ring-1 ring-inset ring-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:ring-amber-400/30"
-                >
+                <div
+ key={i}
+ className="flex items-center gap-3 rounded-2xl ring-1 ring-inset ring-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:ring-amber-400/30 reveal-up">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-400/15 ring-1 ring-amber-400/20">
                     <FaCheckCircle className="h-4 w-4 text-amber-400" />
                   </span>
                   <span className="text-sm text-white/80">{f}</span>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -519,22 +481,17 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
           <SectionHeading kicker="The fleet" title="Real vehicles, real comfort" desc="A look at the vehicles in this class. Studio shots of every variant coming soon." />
           <div className="mt-12 grid sm:grid-cols-3 gap-4">
             {data.gallery.map((g, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55, ease, delay: i * 0.06 }}
-                className={cn(
-                  "group relative overflow-hidden rounded-[1.75rem] ring-1 ring-inset ring-white/10 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)]",
-                  i === 0 && "sm:col-span-2 sm:row-span-2"
-                )}
-              >
+              <div
+ key={i}
+  className={`${cn(
+ "group relative overflow-hidden rounded-[1.75rem] ring-1 ring-inset ring-white/10 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)]",
+ i === 0 && "sm:col-span-2 sm:row-span-2"
+ )} reveal-up`}>
                 <div className={cn("relative w-full overflow-hidden", i === 0 ? "aspect-[16/10] sm:aspect-[4/5] lg:aspect-square" : "aspect-[4/3]")}>
                   <Image src={g} alt={`${data.shortName} fleet photo ${i + 1}`} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070B16]/60 to-transparent" />
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -563,16 +520,11 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
               const exists = clientRouteExists(cityHref);
               const inner = (<><FaMapPin className="h-3.5 w-3.5 text-amber-400" />{c}</>);
               return (
-              <motion.span
-                key={c}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, ease, delay: (i % 10) * 0.03 }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-all duration-300 hover:border-amber-400/40 hover:bg-white/[0.07] hover:text-white"
-              >
+              <span
+ key={c}
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-all duration-300 hover:border-amber-400/40 hover:bg-white/[0.07] hover:text-white reveal-up">
                 {exists ? <Link href={cityHref} className="inline-flex items-center gap-2">{inner}</Link> : inner}
-              </motion.span>
+              </span>
               );
             })}
           </div>
@@ -603,20 +555,15 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
           <div className="mt-14 relative grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="hidden lg:block absolute top-[2.6rem] left-12 right-12 h-px bg-gradient-to-r from-transparent via-amber-400/30 to-transparent" />
             {howToSteps.map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55, ease, delay: i * 0.07 }}
-                className="relative rounded-[2rem] ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)]"
-              >
+              <div
+ key={i}
+ className="relative rounded-[2rem] ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)] reveal-up">
                 <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 font-display-serif text-xl font-bold text-[#070B16] shadow-lg">
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/60">{s.text}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -713,7 +660,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
           }}
         />
         <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}>
+          <div className="reveal-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur">
               Book in minutes
             </span>
@@ -732,7 +679,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
               <span className="inline-flex items-center gap-2"><FaShieldCheck className="h-4 w-4 text-amber-400" /> Verified drivers</span>
               <span className="inline-flex items-center gap-2"><FaReceipt className="h-4 w-4 text-amber-400" /> GST invoice on request</span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

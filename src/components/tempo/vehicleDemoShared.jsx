@@ -13,7 +13,6 @@
 
 import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight as FaArrowRight, Star as FaStar, Quote as FaQuote } from "@/components/ui/icons";
 import { cn } from "@/utilis/cn";
 import { canonicalClientHref } from '@/lib/seo/client-route-exists';
@@ -79,13 +78,8 @@ export function PopularRoutes({ routes = [], accent, limit = 6, title = "Popular
       </div>
       <div className="mt-6 grid grid-cols-2 lg:grid-cols-3 gap-4">
         {items.map((r, i) => (
-          <motion.div
-            key={r}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, ease, delay: (i % 3) * 0.06 }}
-          >
+          <div
+ key={r} className="reveal-up">
             <Link
               href={canonicalClientHref(`/${r}`)}
               className="group relative block overflow-hidden rounded-3xl ring-1 ring-inset ring-white/10 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] transition-all duration-500 hover:ring-amber-400/50 hover:-translate-y-1"
@@ -116,7 +110,7 @@ export function PopularRoutes({ routes = [], accent, limit = 6, title = "Popular
                 </span>
               </div>
             </Link>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
@@ -137,14 +131,9 @@ export function Testimonials({ accent }) {
   return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {TESTIMONIALS.map((t, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease, delay: (i % 3) * 0.06 }}
-          className="group relative flex flex-col overflow-hidden rounded-3xl ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)] transition-all duration-500 hover:ring-amber-400/40 hover:-translate-y-1"
-        >
+        <div
+ key={i}
+ className="group relative flex flex-col overflow-hidden rounded-3xl ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)] transition-all duration-500 hover:ring-amber-400/40 hover:-translate-y-1 reveal-up">
           <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-[0.07] blur-2xl transition-opacity duration-500 group-hover:opacity-20" style={{ background: accent }} />
           <FaQuote className="h-9 w-9 text-amber-400/15" />
           <div className="mt-4 flex items-center gap-0.5">
@@ -162,7 +151,7 @@ export function Testimonials({ accent }) {
               <div className="text-xs text-white/50">{t.trip}</div>
             </div>
           </div>
-        </motion.div>
+        </div>
       ))}
     </div>
   );

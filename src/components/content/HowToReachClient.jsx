@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from '@/components/ui/CanonicalLink';
-import { motion } from 'framer-motion';
 import {
   Plane, TrainFront, Car, Bus, MapPin, Clock, Phone,
   ChevronDown, Users, ArrowRight, Navigation, Shield,
@@ -75,30 +74,29 @@ export default function HowToReachClient({ cityData }) {
             <span className="text-emerald-400">How to Reach {name}</span>
           </nav>
 
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="max-w-4xl"
-          >
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+          <div
+ initial="hidden"
+ animate="visible"
+ variants={staggerContainer}
+ className="max-w-4xl">
+            <div variants={fadeInUp} className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
               <Navigation className="w-4 h-4" />
               <span>Travel Guide</span>
-            </motion.div>
+            </div>
 
-            <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+            <h1 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
               How to Reach{' '}
               <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
                 {name}
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p variants={fadeInUp} className="text-lg text-slate-300 leading-relaxed mb-8 max-w-3xl">
+            <p variants={fadeInUp} className="text-lg text-slate-300 leading-relaxed mb-8 max-w-3xl">
               {introduction}
-            </motion.p>
+            </p>
 
             {/* Quick Stats */}
-            <motion.div variants={fadeInUp} className="flex flex-wrap gap-3">
+            <div variants={fadeInUp} className="flex flex-wrap gap-3">
               {byAir?.airport && (
                 <div className="bg-white/5 backdrop-blur-xl rounded-xl border border-white/10 px-4 py-3 flex items-center gap-3">
                   <Plane className="w-5 h-5 text-emerald-400 flex-shrink-0" />
@@ -135,10 +133,10 @@ export default function HowToReachClient({ cityData }) {
                   </div>
                 </div>
               )}
-            </motion.div>
+            </div>
 
             {/* Above-the-fold CTAs */}
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 mt-8">
+            <div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 mt-8">
               <a
                 onClick={() => trackPhoneCall('how_to_reach_hero')}
                 href={`tel:${COMPANY_INFO.phone.primary}`}
@@ -155,43 +153,41 @@ export default function HowToReachClient({ cityData }) {
               >
                 <WhatsAppIcon className="w-5 h-5" /> WhatsApp Us
               </a>
-            </motion.div>
+            </div>
 
             {/* Trust row */}
-            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-slate-400">
+            <div variants={fadeInUp} className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-slate-400">
               <span className="flex items-center gap-1.5"><Star className="w-4 h-4 text-amber-400 fill-amber-400" /> 4.9&#9733; Rated</span>
               <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-400" /> 10,000+ Trips</span>
               <span className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-emerald-400" /> Verified Drivers</span>
               <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-400" /> No Advance Payment</span>
-            </motion.div>
+            </div>
 
             {/* Lead capture form */}
-            <motion.div variants={fadeInUp} className="mt-8">
+            <div variants={fadeInUp} className="mt-8">
               <QuickEnquiryForm toCity={name} pageType="route" />
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Transport Tabs Section */}
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-50px' }}
-            variants={staggerContainer}
-          >
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-center mb-3">
+          <div
+ initial="hidden"
+ whileInView="visible"
+ variants={staggerContainer}>
+            <h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-center mb-3">
               Ways to Reach{' '}
               <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">{name}</span>
-            </motion.h2>
-            <motion.p variants={fadeInUp} className="text-slate-400 text-center mb-10 max-w-2xl mx-auto">
+            </h2>
+            <p variants={fadeInUp} className="text-slate-400 text-center mb-10 max-w-2xl mx-auto">
               Choose the most convenient mode of transport based on your budget, time, and comfort preferences.
-            </motion.p>
+            </p>
 
             {/* Tab Navigation */}
-            <motion.div variants={fadeInUp} className="flex flex-wrap justify-center gap-2 mb-8">
+            <div variants={fadeInUp} className="flex flex-wrap justify-center gap-2 mb-8">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 return (
@@ -209,10 +205,10 @@ export default function HowToReachClient({ cityData }) {
                   </button>
                 );
               })}
-            </motion.div>
+            </div>
 
             {/* Tab Content */}
-            <motion.div variants={fadeInUp} className="max-w-4xl mx-auto">
+            <div variants={fadeInUp} className="max-w-4xl mx-auto">
               {/* By Air */}
               {activeTab === 'air' && byAir && (
                 <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6 md:p-8">
@@ -400,8 +396,8 @@ export default function HowToReachClient({ cityData }) {
                   </div>
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -409,21 +405,19 @@ export default function HowToReachClient({ cityData }) {
       {vehicleRecommendation && (
         <section className="py-12 md:py-16 bg-slate-900/50">
           <div className="container mx-auto px-4">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-50px' }}
-              variants={staggerContainer}
-            >
-              <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-center mb-3">
+            <div
+ initial="hidden"
+ whileInView="visible"
+ variants={staggerContainer}>
+              <h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-center mb-3">
                 Recommended Vehicles for{' '}
                 <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">{name}</span>
-              </motion.h2>
-              <motion.p variants={fadeInUp} className="text-slate-400 text-center mb-10 max-w-2xl mx-auto">
+              </h2>
+              <p variants={fadeInUp} className="text-slate-400 text-center mb-10 max-w-2xl mx-auto">
                 Choose the right vehicle based on your group size and travel needs.
-              </motion.p>
+              </p>
 
-              <motion.div variants={fadeInUp} className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              <div variants={fadeInUp} className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                 {/* Solo/Couple */}
                 <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 hover:border-emerald-500/30 transition-all duration-300 p-6">
                   <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4">
@@ -456,8 +450,8 @@ export default function HowToReachClient({ cityData }) {
                   <p className="text-sm text-slate-400 mb-3">8+ Travellers</p>
                   <p className="text-slate-300 text-sm leading-relaxed">{vehicleRecommendation.group}</p>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </section>
       )}
@@ -481,18 +475,16 @@ export default function HowToReachClient({ cityData }) {
       {relatedLinks && (
         <section className="py-12 md:py-16 bg-slate-900/50">
           <div className="container mx-auto px-4">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-50px' }}
-              variants={staggerContainer}
-            >
-              <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-center mb-10">
+            <div
+ initial="hidden"
+ whileInView="visible"
+ variants={staggerContainer}>
+              <h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-center mb-10">
                 Explore {name} with{' '}
                 <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">Triveni Cabs™</span>
-              </motion.h2>
+              </h2>
 
-              <motion.div variants={fadeInUp} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+              <div variants={fadeInUp} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
                 {relatedLinks.sightseeing && (
                   <Link
                     href={relatedLinks.sightseeing}
@@ -533,8 +525,8 @@ export default function HowToReachClient({ cityData }) {
                     <p className="text-xs text-slate-400 mt-1">12-17 seater for groups</p>
                   </Link>
                 )}
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </section>
       )}
@@ -543,22 +535,20 @@ export default function HowToReachClient({ cityData }) {
       <section className="py-16 md:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-slate-950 to-teal-900/20" />
         <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
+          <div
+ initial="hidden"
+ whileInView="visible"
+ variants={staggerContainer}
+ className="text-center max-w-3xl mx-auto">
+            <h2 variants={fadeInUp} className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
               Ready to Travel to{' '}
               <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">{name}</span>?
-            </motion.h2>
-            <motion.p variants={fadeInUp} className="text-slate-300 text-lg mb-8">
+            </h2>
+            <p variants={fadeInUp} className="text-slate-300 text-lg mb-8">
               Book a comfortable and affordable cab with Triveni Cabs™. Professional drivers, well-maintained vehicles, and 24/7 support.
-            </motion.p>
+            </p>
 
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 onClick={() => trackPhoneCall('how_to_reach')} href={`tel:${COMPANY_INFO.phone.primary}`}
                 className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl font-semibold transition-colors text-lg"
@@ -575,9 +565,9 @@ export default function HowToReachClient({ cityData }) {
                 <WhatsAppIcon className="w-5 h-5" />
                 WhatsApp Us
               </a>
-            </motion.div>
+            </div>
 
-            <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-6 mt-8 text-sm text-slate-400">
+            <div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-6 mt-8 text-sm text-slate-400">
               <span className="flex items-center gap-1.5">
                 <CheckCircle className="w-4 h-4 text-emerald-400" />
                 No hidden charges
@@ -590,8 +580,8 @@ export default function HowToReachClient({ cityData }) {
                 <Clock className="w-4 h-4 text-emerald-400" />
                 24/7 availability
               </span>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
