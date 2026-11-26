@@ -50,11 +50,11 @@ We pick up from anywhere in Delhi — IGI Airport with flight tracking, any hote
   "delhi-to-faridabad": {
     from: "Delhi",
     to: "Faridabad",
-    distance: "35 km",
-    distanceNum: 35,
+    distance: "30 km",
+    distanceNum: 30,
     time: "1-1.5 hours",
     highway: "NH-19 (Mathura Road)",
-    ...calcFares(35),
+    ...calcFares(30),
     highlights: [
       "Short intercity transfer from Delhi south into Faridabad, a large Haryana industrial city in the NCR",
       "About 35 km on NH-19 (Mathura Road), typically 1-1.5 hours depending on traffic and the Badarpur stretch",
@@ -140,11 +140,11 @@ We pick up from anywhere in Delhi with doorstep service and flight tracking for 
   "delhi-to-karnal": {
     from: "Delhi",
     to: "Karnal",
-    distance: "125 km",
-    distanceNum: 125,
+    distance: "130 km",
+    distanceNum: 130,
     time: "2.5-3 hours",
     highway: "NH-44 (GT Road)",
-    ...calcFares(125),
+    ...calcFares(130),
     highlights: [
       "Smooth run north on NH-44 (GT Road) to Karnal, a well-planned Haryana city and agricultural hub",
       "About 125 km, usually 2.5-3 hours on the wide GT Road",
