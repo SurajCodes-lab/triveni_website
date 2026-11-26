@@ -27,16 +27,16 @@ export const priorityPageGuides = {
   // the price signal look far stronger than it is.
   '/blog/qutub-minar-delhi-complete-guide-2026': {
     metaTitle: 'Qutub Minar: Timings, Metro Access & Visit Guide',
-    metaDescription: 'Plan a Qutub Minar visit: when to arrive, the nearest metro and the walk from it, what the Qutb complex actually contains beyond the minaret, and where a cab can wait.',
+    metaDescription: 'Qutub Minar opens 7 AM to 5 PM daily. Entry ₹35 Indian, ₹550 foreign, under-15s free. Emptiest in the first hour. Cab waits while you visit.',
   },
   '/blog/agra-fort-complete-guide-2026': {
     metaTitle: 'Agra Fort: Timings, Taj Views & Visit Guide',
-    metaDescription: 'Plan an Agra Fort visit: which gate you enter by, where the Taj Mahal views are from inside the fort, how long the walk takes, and how to pair it with a Taj Mahal trip.',
+    metaDescription: 'Agra Fort opens 6 AM to 6 PM, closed Fridays. Entry ₹40 Indian, ₹550 foreign, under-15s free. Pairs with the Taj in one morning; cab waits.',
   },
 
   '/blog/akshardham-temple-delhi-guide-2026': {
     metaTitle: 'Akshardham Delhi: Timings & Visit Planning',
-    metaDescription: 'Check Akshardham entry and darshan times, Monday closure, exhibition tickets, phone rules and practical return-pickup advice for your Delhi visit.',
+    metaDescription: 'Akshardham opens 10 AM, last entry 6:30 PM, closed Mondays. Temple free, exhibitions ₹260. Cab waits while you visit — phones stay in the locker.',
     title: 'Plan entry, exhibitions and your return pickup',
     intro: 'Decide whether you want mandir darshan only or an afternoon with exhibitions and the water show before arranging your Delhi cab.',
     sections: [
@@ -49,7 +49,7 @@ export const priorityPageGuides = {
   },
   '/blog/ayodhya-ram-mandir-complete-travel-guide-2026': {
     metaTitle: 'Ayodhya Ram Mandir: Darshan & Travel Guide',
-    metaDescription: 'Plan your Ayodhya Ram Mandir visit, local stops and return journey. Keep darshan arrangements separate from cab booking and choose the right itinerary.',
+    metaDescription: 'Ram Mandir darshan runs 7–11:30 AM and 2–7 PM, entry free; aarti passes book online. Busiest at weekends. Cab waits through your darshan.',
     title: 'Build your Ayodhya day around darshan',
     intro: 'Keep transport arrangements separate from temple entry arrangements. A cab booking is for your journey; it is not a darshan or aarti confirmation.',
     sections: [
@@ -62,7 +62,7 @@ export const priorityPageGuides = {
   },
   '/blog/india-gate-delhi-complete-guide-2026': {
     metaTitle: 'India Gate: Timings, Access & Visit Guide',
-    metaDescription: 'Plan an India Gate visit with access guidance, Kartavya Path, nearby sights and pickup advice. Check separate arrangements for the National War Memorial.',
+    metaDescription: 'India Gate is open 24 hours, every day, free. Best after dark when it is lit. Cab waits on Kartavya Path so you are not re-booking at 10 PM.',
     title: 'Arrange an India Gate stop that fits your Delhi day',
     intro: 'An India Gate stop, a walk along Kartavya Path and a visit to the National War Memorial are different parts of an outing. Specify which ones you want when planning transport.',
     sections: [
@@ -75,7 +75,7 @@ export const priorityPageGuides = {
   },
   '/blog/hawa-mahal-jaipur-complete-guide-2026': {
     metaTitle: 'Hawa Mahal: Tickets, Timings & Visit Guide',
-    metaDescription: 'Plan a Hawa Mahal photo stop or an inside visit, with ticket information, walking considerations and onward Jaipur sightseeing ideas.',
+    metaDescription: 'Hawa Mahal opens 9 AM to 5 PM daily. Entry ₹100 Indian, ₹600 foreign, under-15s free. The facade faces east, so go early. Cab waits.',
     title: 'Choose a Hawa Mahal photo stop or an inside visit',
     intro: 'Tell your driver whether Hawa Mahal is a short exterior stop or a visit inside the palace. That choice changes how much of your Jaipur day to set aside.',
     sections: [
@@ -88,7 +88,7 @@ export const priorityPageGuides = {
   },
   '/blog/lotus-temple-delhi-complete-guide-2026': {
     metaTitle: 'Lotus Temple: Timings & Delhi Visit Guide',
-    metaDescription: 'Plan a Lotus Temple visit with opening-day guidance, quiet visiting advice, transport options and time for your next Delhi sightseeing stop.',
+    metaDescription: 'Lotus Temple opens 9 AM to 5:30 PM, closed Mondays, entry free. The shortest queue is right at opening. Cab waits while you visit.',
     title: 'Plan a quiet Lotus Temple visit and your next stop',
     intro: 'Build the visit around time inside the House of Worship, rather than treating it only as a photograph on a packed Delhi sightseeing list.',
     sections: [
@@ -101,7 +101,7 @@ export const priorityPageGuides = {
   },
   '/blog/nahargarh-fort-jaipur-complete-guide-2026': {
     metaTitle: 'Nahargarh Fort: Timings & Jaipur Visit Guide',
-    metaDescription: 'Plan Nahargarh Fort entry, sunset viewing and your return to Jaipur. Distinguish the fort from the biological park and check attraction-specific access.',
+    metaDescription: 'Nahargarh Fort opens 10 AM to 5:30 PM daily, to 9 PM in peak season. Entry ₹100 Indian, ₹600 foreign. Go for sunset; the cab waits.',
     title: 'Plan the Nahargarh visit and the journey back',
     intro: 'Decide whether your priority is the palace, the city view or a wider Jaipur fort itinerary. Arrange the return pickup as carefully as the outward journey.',
     sections: [
