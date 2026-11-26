@@ -1,4 +1,4 @@
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { getTravelByCarRoute, getAllTravelByCarSlugs, getRelatedTravelByCarRoutes, cityNameToGeoSlug, canonicalTravelByCarSlug } from '@/utilis/travelByCarData';
 import TravelByCarClient from '@/components/travel-by-car/TravelByCarClient';
 import { servedHref } from '@/lib/seo/route-exists';
@@ -11,6 +11,7 @@ import {
   getComparisonSchema, getCityPlaceSchema,
 } from '@/lib/seo/speakable-helpers';
 import { buildTravelByCarMeta, tightenDescription } from '@/lib/seo/serp-ctr';
+import AdventureActivities from '@/components/content/AdventureActivities';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -94,11 +95,26 @@ export async function generateMetadata({ params }) {
 export default async function TravelByCarPage({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
-  const canonicalSlug = canonicalTravelByCarSlug(slug);
-
-  if (canonicalSlug !== slug) {
-    permanentRedirect(`/travel-by-car/${canonicalSlug}`);
-  }
+  // The four duplicate slugs — delhi-to-jim-corbett, jim-corbett-to-delhi,
+  // delhi-to-kaza and delhi-to-srinagar — are NOT redirected here, and that is
+  // a correction rather than an omission.
+  //
+  // This used to call permanentRedirect() when the slug was not its own
+  // canonical. On a statically generated page that does not produce an HTTP
+  // 308: Next bakes the redirect into the flight payload instead, so the route
+  // answered 200 with a complete <head> — title, description, canonical — and
+  // a main element containing no text whatsoever. A crawler that does not run
+  // the payload sees a titled page with nothing on it, which is a soft 404,
+  // and all four were live in that state.
+  //
+  // The note in travelByCarData.js that introduced these aliases describes the
+  // intended fix exactly: "the fix for a published duplicate is a canonical
+  // rather than a deletion ... a page that renders and declines to claim it is
+  // the canonical answer". Rendering is the part that was missing.
+  //
+  // generateMetadata already points alternates.canonical at the canonical slug
+  // independently of this, so removing the redirect consolidates the duplicate
+  // exactly as intended while giving the reader a page instead of a blank.
 
   const route = getTravelByCarRoute(slug);
 
@@ -268,6 +284,8 @@ export default async function TravelByCarPage({ params }) {
       {/* Sibling chips resolved here rather than synthesised in the client:
           42 reverse corridors have no /toll-cost/ page, and a guessed href
           would have 404-ed on every one of them. */}
+      {/* Renders only on the Rishikesh and Haridwar corridors; returns null everywhere else. */}
+      <AdventureActivities path={`/travel-by-car/${slug}`} />
       <TravelByCarClient
         route={route}
         relatedRoutes={relatedRoutes}
