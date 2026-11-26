@@ -88,22 +88,23 @@ const BOOK = [
   { name: "Sightseeing tours", href: "/sightseeing" },
   { name: "Religious tours", href: "/religious-tours" },
   { name: "Char Dham Yatra", href: "/chardham-yatra" },
+  { name: "Rent a car with driver", href: "/rent-a-car" },
   { name: "Private driver hire", href: "/private-driver-hire-india" },
   { name: "Tour packages", href: "/tour-package" },
 ];
 
 const ROUTES = [
-  { name: "Delhi to Agra", href: canonical("/delhi-to-agra") },
-  { name: "Delhi to Jaipur", href: canonical("/delhi-to-jaipur") },
-  { name: "Jaipur to Agra", href: canonical("/jaipur-to-agra") },
-  { name: "Delhi to Chandigarh", href: canonical("/delhi-to-chandigarh") },
-  { name: "Delhi to Haridwar", href: canonical("/one-way-cab/delhi-to-haridwar") },
-  { name: "Delhi to Shimla", href: canonical("/delhi-to-shimla") },
-  { name: "Delhi to Manali", href: canonical("/one-way-cab/delhi-to-manali") },
-  { name: "Chandigarh to Shimla", href: canonical("/chandigarh-to-shimla") },
-  { name: "Chandigarh to Manali", href: canonical("/chandigarh-to-manali") },
-  { name: "Delhi to Amritsar", href: canonical("/delhi-to-amritsar") },
-  // The "Cab"/"Taxi" word below is intentional — exact-match anchors for
+  { name: "Delhi to Agra Taxi", href: canonical("/delhi-to-agra") },
+  { name: "Delhi to Jaipur Taxi", href: canonical("/delhi-to-jaipur") },
+  { name: "Jaipur to Agra Taxi", href: canonical("/jaipur-to-agra") },
+  { name: "Delhi to Chandigarh Cab", href: canonical("/delhi-to-chandigarh") },
+  { name: "Delhi to Haridwar Cab", href: canonical("/one-way-cab/delhi-to-haridwar") },
+  { name: "Delhi to Shimla Taxi", href: canonical("/delhi-to-shimla") },
+  { name: "Delhi to Manali Cab", href: canonical("/one-way-cab/delhi-to-manali") },
+  { name: "Chandigarh to Shimla Taxi", href: canonical("/chandigarh-to-shimla") },
+  { name: "Chandigarh to Manali Cab", href: canonical("/chandigarh-to-manali") },
+  { name: "Delhi to Amritsar Taxi", href: canonical("/delhi-to-amritsar") },
+  // The "Cab"/"Taxi" word on every entry here is intentional — exact-match anchors for
   // booking queries stuck at position 8-25. Do not trim to match the style
   // of the entries above.
   { name: "Delhi to Dehradun Taxi", href: canonical("/one-way-cab/delhi-to-dehradun") },
@@ -113,10 +114,19 @@ const ROUTES = [
   { name: "Delhi to Kasol Cab", href: "/round-trip/delhi-to-kasol" },
 ];
 
+// Anchor text, not just the link. Measured across the rendered site: about 95%
+// of the ~4,600 internal links to each city page used the bare city name, so
+// the site was describing these pages as PLACES. They rank 2nd-3rd on a bare
+// city name and 11th-40th on "taxi service in <city>" - which is the search
+// that converts, and the one the page's own h1 already targets.
+//
+// "<City> taxi" still contains the city name, so the place signal is kept and
+// a service signal is added. Nothing is traded away. This list renders on every
+// page, which makes it the highest-leverage anchor text on the site.
 const CITIES = [
   "Delhi", "Agra", "Jaipur", "Chandigarh", "Shimla", "Manali", "Amritsar",
   "Haridwar", "Rishikesh", "Dehradun", "Udaipur", "Varanasi", "Lucknow", "Ahmedabad",
-].map((c) => ({ name: c, href: `/${c.toLowerCase()}` }));
+].map((c) => ({ name: `${c} taxi`, href: `/${c.toLowerCase()}` }));
 
 const PLAN = [
   { name: "Fare calculator", href: "/fare-calculator" },
