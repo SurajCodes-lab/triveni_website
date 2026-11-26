@@ -24,7 +24,6 @@ import { getAllOutstationCitySlugs } from "@/utilis/outstationCityData";
 import { getAllHowToReachSlugs } from "@/utilis/howToReachRouteData";
 // Used to keep 301 sources out of the sitemap — see the filter before the return.
 import { bookingCanonicalRedirects } from "@/lib/seo/booking-canonical-redirects.mjs";
-import { oneWayDuplicateRedirects } from "@/lib/seo/one-way-duplicate-redirects.mjs";
 import { brokenLinkRedirects } from "@/lib/seo/broken-link-redirects.mjs";
 // De-indexed templated families (Week 47) — see the filter before the return.
 import { isNoindexPath } from "@/lib/seo/noindex-families.mjs";
@@ -1747,7 +1746,13 @@ export default function sitemap() {
   // coverage report.
   const redirectSources = new Set([
     ...bookingCanonicalRedirects,
-    ...(oneWayDuplicateRedirects || []),
+    // NOT oneWayDuplicateRedirects. Those 86 redirects were written but never
+    // wired into next.config.mjs, which defines 22 redirect sources and does
+    // not reference this map. All 86 /one-way-cab/<corridor> pages serve 200
+    // and declare themselves canonical, so excluding them here submitted
+    // nothing while leaving them live — the sitemap contradicting the pages.
+    // Decision (Week 59): keep all 86 as pages and submit them. Re-add this
+    // line if, and only if, the redirects are actually configured.
     ...(brokenLinkRedirects || []),
   ].map((r) => `${baseUrl}${r.source}`));
   const canonical = deduped.filter((u) => !redirectSources.has(u.url));
