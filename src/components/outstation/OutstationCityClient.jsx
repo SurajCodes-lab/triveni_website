@@ -80,7 +80,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
               </div>
 
               <p className="speakable-lead text-white/55 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">
-                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}0+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}23/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
+                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}0+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}25/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
               </p>
             </div>
 

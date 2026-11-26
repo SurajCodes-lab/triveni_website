@@ -4,7 +4,7 @@
 // WHY THIS SHAPE
 // A comparison question with an arithmetic answer that nobody publishes, and one
 // where the cheaper option is also the better one — which makes it a rare case
-// of advice that costs us nothing to give honestly. A 12-seater at Rs 23/km
+// of advice that costs us nothing to give honestly. A 12-seater at Rs 25/km
 // looks expensive against a sedan at Rs 11 until you divide by heads.
 
 export const guide = {
