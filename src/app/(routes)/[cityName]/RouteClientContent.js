@@ -506,8 +506,27 @@ export default function RouteClientContent({
                 </div>
                 <p className="mt-1 text-xs text-white/50">Fuel · driver · GST included</p>
 
-                {/* trip toggle */}
-                <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-white/5 p-1">
+                {/* Trip toggle.
+                    The track was bg-white/5 sitting on an already-dark hero, which
+                    is barely a visible edge, and the selected half was painted by
+                    swapping a background class instantly. Neither told you it was a
+                    control you could slide, so it did not read as a switch at all.
+                    Now the track has a real border, the selected half is a pill that
+                    physically travels between the two halves, and each button
+                    reports aria-pressed so it is announced as a toggle.
+                    The pill is exactly one half wide and the track has no gap, so
+                    translate-x-full lands it precisely on the other half. */}
+                <div
+                  role="group"
+                  aria-label="Trip type"
+                  className="relative mt-5 grid grid-cols-2 rounded-xl border border-white/20 bg-slate-900/50 p-1"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-amber-400 shadow-lg shadow-amber-500/30 transition-transform duration-300 ease-out ${
+                      tripType === 'roundTrip' ? 'translate-x-full' : 'translate-x-0'
+                    }`}
+                  />
                   {[
                     { k: 'oneWay', label: 'One Way' },
                     { k: 'roundTrip', label: 'Round Trip' },
@@ -515,9 +534,10 @@ export default function RouteClientContent({
                     <button
                       key={t.k}
                       type="button"
+                      aria-pressed={tripType === t.k}
                       onClick={() => setTripType(t.k)}
-                      className={`rounded-lg py-2 text-sm font-bold transition-all ${
-                        tripType === t.k ? 'bg-amber-400 text-slate-900 shadow' : 'text-white/60 hover:text-white'
+                      className={`relative z-10 rounded-lg py-2 text-sm font-bold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
+                        tripType === t.k ? 'text-slate-900' : 'text-white/70 hover:text-white'
                       }`}
                     >
                       {t.label}
@@ -847,7 +867,7 @@ export default function RouteClientContent({
               Why book {article(formattedCityName)} {formattedCityName} to {formattedDestination} cab with <span className="text-gradient-gold">Triveni Cabs™</span>?
             </h2>
             <p className="text-white/60 text-lg max-w-2xl mx-auto">
-              Trusted by 50,000+ customers for reliable {formattedCityName} to {formattedDestination} taxi service
+              Trusted by 10,000+ customers for reliable {formattedCityName} to {formattedDestination} taxi service
             </p>
             <LaneDivider className="mt-5" />
           </div>
