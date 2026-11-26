@@ -49,16 +49,18 @@ export const COMPANY_INFO = {
     addressCountry: 'IN'
   },
 
-  // Geographic Coverage
-  //
-  // Ghaziabad city centre, which is also the CITY_GEO_COORDS entry for
-  // Ghaziabad, so the registered office and the Ghaziabad city page agree.
-  // Mohan Nagar sits roughly ten kilometres west of this point: approximate,
-  // but in the right city, which is the property that matters. Replace with
-  // the exact Google Business Profile pin when it is to hand.
+  // Geographic Coverage — Exact Google Business Profile pin (Mohan Nagar, Sahibabad, Ghaziabad)
   geo: {
-    latitude: 28.6692,
-    longitude: 77.4538
+    latitude: 28.6814573,
+    longitude: 77.3887009
+  },
+
+  // Google Business Profile identifiers & links
+  gbp: {
+    cid: '12208988950485332730',
+    kgId: '/g/11x8grh38k',
+    mapsUrl: 'https://www.google.com/maps?cid=12208988950485332730',
+    reviewsUrl: 'https://www.google.com/maps/place/Triveni+Cabs/@28.6814573,77.3887009,17z/data=!4m8!3m7!1s0x2834434d4fd45ca3:0xa96f0ac3b458f2fa!8m2!3d28.6814573!4d77.3887009!9m1!1b1!16s%2Fg%2F11x8grh38k'
   },
 
   // Social Media
@@ -148,10 +150,10 @@ export const PAGE_TYPES = {
   }
 };
 
-// Aggregate rating for schema
+// Aggregate rating for schema (synced with Google Business Profile)
 export const AGGREGATE_RATING = {
   ratingValue: 4.9,
-  reviewCount: 10000,
+  reviewCount: 365,
   bestRating: 5,
   worstRating: 1
 };

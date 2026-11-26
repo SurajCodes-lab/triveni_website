@@ -2,11 +2,11 @@
 
 export const officeLocations = {
   Delhi: {
-    name: "Triveni Cabs Delhi",
-    address: "Site 2, Industrial, S-65, Loni Rd, Block 9, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh",
+    name: "Triveni Cabs Delhi NCR (Registered Office)",
+    address: "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh",
     pincode: "201007",
-    fullAddress: "Site 2, Industrial, S-65, Loni Rd, Block 9, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201007",
-    landmark: "Loni Road",
+    fullAddress: "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201007",
+    landmark: "Near Hanuman Mandir, Loni Industrial Area",
     area: "Mohan Nagar, Sahibabad",
     contact: {
       phone: "7668570551",

@@ -160,16 +160,16 @@ export default function EventTransportationPage() {
     "email": "cabstriveni@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Sector 18",
-      "addressLocality": "Noida",
+      "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
+      "addressLocality": "Ghaziabad",
       "addressRegion": "Uttar Pradesh",
-      "postalCode": "201301",
+      "postalCode": "201007",
       "addressCountry": "IN"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "28.5706",
-      "longitude": "77.3211"
+      "latitude": "28.6814573",
+      "longitude": "77.3887009"
     },
     "sameAs": [
       "https://www.facebook.com/trivenicabs",
@@ -208,16 +208,16 @@ export default function EventTransportationPage() {
     "url": "https://www.trivenicabs.in",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Sector 18",
-      "addressLocality": "Noida",
+      "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
+      "addressLocality": "Ghaziabad",
       "addressRegion": "Uttar Pradesh",
-      "postalCode": "201301",
+      "postalCode": "201007",
       "addressCountry": "IN"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "28.5706",
-      "longitude": "77.3211"
+      "latitude": "28.6814573",
+      "longitude": "77.3887009"
     },
     "openingHoursSpecification": [
       {

@@ -36,7 +36,7 @@ const WA_ALT_DISPLAY = "+91 89235 34551";
 const WA_ALT_LINK = `https://wa.me/918923534551?text=${encodeURIComponent(WA_TEXT)}`;
 const EMAIL = "cabstriveni@gmail.com";
 const MAPS_LINK =
-  "https://maps.google.com/?q=Khasra+No+2678+Hanuman+Mandir+Loni+Industrial+Area+Mohan+Nagar+Sahibabad+Ghaziabad+Uttar+Pradesh+201007";
+  "https://www.google.com/maps?cid=12208988950485332730";
 
 // The site-wide WhatsApp interceptor in StickyCtaProvider stops click events on
 // wa.me anchors during the capture phase, so analytics has to fire on pointerdown.
@@ -582,8 +582,8 @@ export default function ContactClient() {
             <div>
               <SectionHeading
                 eyebrow="Head office"
-                title="Find us in Agra"
-                lead="We are a five-minute drive from the Tajganj side of the Taj Mahal, so a walk-in booking is easy if you are already sightseeing."
+                title="Find us in Ghaziabad"
+                lead="Our registered office is in Mohan Nagar, Sahibabad (Ghaziabad) — minutes from the Delhi–UP border, Hindon Elevated Road and Mohan Nagar Metro Station."
               />
 
               <div className={`mt-6 space-y-5 p-5 sm:p-6 ${GLASS}`}>

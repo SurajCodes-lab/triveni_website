@@ -124,9 +124,25 @@ const ROUTES = [
 // a service signal is added. Nothing is traded away. This list renders on every
 // page, which makes it the highest-leverage anchor text on the site.
 const CITIES = [
-  "Delhi", "Agra", "Jaipur", "Chandigarh", "Shimla", "Manali", "Amritsar",
-  "Haridwar", "Rishikesh", "Dehradun", "Udaipur", "Varanasi", "Lucknow", "Ahmedabad",
+  "Ghaziabad", "Delhi", "Noida", "Gurgaon", "Faridabad", "Agra", "Jaipur",
+  "Chandigarh", "Shimla", "Manali", "Amritsar", "Haridwar", "Rishikesh",
+  "Dehradun", "Udaipur", "Varanasi", "Lucknow", "Ahmedabad",
 ].map((c) => ({ name: `${c} taxi`, href: `/${c.toLowerCase()}` }));
+
+const NCR_AREAS = [
+  { name: "Sahibabad taxi", href: "/local-taxi/sahibabad" },
+  { name: "Indirapuram taxi", href: "/local-taxi/indirapuram" },
+  { name: "Vaishali taxi", href: "/local-taxi/vaishali" },
+  { name: "Kaushambi taxi", href: "/local-taxi/kaushambi" },
+  { name: "Vasundhara taxi", href: "/local-taxi/vasundhara" },
+  { name: "Ghaziabad local taxi", href: "/local-taxi/ghaziabad" },
+  { name: "Ghaziabad outstation cabs", href: "/outstation-cabs/ghaziabad" },
+  { name: "Ghaziabad taxi fare", href: "/taxi-fare/ghaziabad" },
+  { name: "Tempo Traveller Ghaziabad", href: "/tempo-traveller/ghaziabad" },
+  { name: "Tempo Traveller Indirapuram", href: "/tempo-traveller/indirapuram" },
+  { name: "Tempo Traveller Noida", href: "/tempo-traveller/noida" },
+  { name: "Greater Noida taxi", href: "/greater-noida" },
+];
 
 const PLAN = [
   { name: "Fare calculator", href: "/fare-calculator" },
@@ -243,6 +259,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
 
           <div className="min-w-0 space-y-7">
             <Group title="Cities we serve" links={CITIES} />
+            <Group title="NCR & Ghaziabad pickup areas" links={NCR_AREAS} />
             <Group title="This season" links={seasonLinks} />
             <Group title="Event transport" links={EVENT_CITIES} />
           </div>
@@ -310,7 +327,17 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
                 Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201007
               </p>
-              <p className="pl-[26px] text-xs text-slate-500">Dispatch answers 24×7.</p>
+              <p className="pl-[26px] text-xs text-slate-500">
+                Dispatch answers 24×7 ·{" "}
+                <a
+                  href="https://www.google.com/maps?cid=12208988950485332730"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-300/90 underline underline-offset-2 hover:text-amber-200"
+                >
+                  View on Google Maps (4.9★ · 365 reviews)
+                </a>
+              </p>
             </div>
           </address>
 

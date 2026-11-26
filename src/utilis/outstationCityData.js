@@ -730,6 +730,42 @@ const outstationCityData = {
     ],
     relatedCities: ["agra", "delhi", "jaipur", "mathura"],
   },
+
+  ghaziabad: {
+    slug: "ghaziabad",
+    city: "Ghaziabad",
+    tagline: "Sahibabad & Indirapuram Dispatch — Direct NH-9 & Delhi-Meerut Expressway Outstation Cabs",
+    popularRoutes: [
+      { destination: "Haridwar", distance: 195, fare: 3300, duration: "3h 45m", slug: "delhi-to-haridwar" },
+      { destination: "Rishikesh", distance: 215, fare: 3300, duration: "4h 15m", slug: "delhi-to-rishikesh" },
+      { destination: "Agra", distance: 215, fare: 3300, duration: "3h 30m", slug: "delhi-to-agra" },
+      { destination: "Dehradun", distance: 230, fare: 3300, duration: "4h 30m", slug: "delhi-to-dehradun" },
+      { destination: "Mussoorie", distance: 265, fare: 3300, duration: "5h 30m", slug: "delhi-to-mussoorie" },
+      { destination: "Nainital", distance: 275, fare: 3300, duration: "5h 45m", slug: "delhi-to-nainital" },
+      { destination: "Jim Corbett", distance: 225, fare: 3300, duration: "4h 30m", slug: "delhi-to-jim-corbett" },
+      { destination: "Mathura & Vrindavan", distance: 165, fare: 3300, duration: "2h 45m", slug: "delhi-to-mathura" },
+      { destination: "Jaipur", distance: 295, fare: 3300, duration: "5h", slug: "delhi-to-jaipur" },
+      { destination: "Shimla", distance: 360, fare: 3960, duration: "7h", slug: "delhi-to-shimla" },
+      { destination: "Manali", distance: 555, fare: 6105, duration: "11h 30m", slug: "delhi-to-manali" },
+      { destination: "Chandigarh", distance: 265, fare: 3300, duration: "4h 30m", slug: "delhi-to-chandigarh" },
+    ],
+    vehicleOptions: [
+      { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
+      { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+    ],
+    oneWayAvailable: true,
+    roundTripDiscount: "15% off return fare",
+    faqs: [
+      { question: "What is the outstation cab fare from Ghaziabad?", answer: "Outstation cabs from Ghaziabad start at ₹11/km for AC Sedan (Swift Dzire/Etios), ₹15/km for SUV (Ertiga/Innova Crysta), and from ₹24/km for 12-26 seater Tempo Traveller. Because our registered office and main dispatch hub sit in Mohan Nagar, Sahibabad (Ghaziabad 201007), there is zero dead-mileage pickup charge across Ghaziabad." },
+      { question: "Which Ghaziabad localities do you pick up from for outstation trips?", answer: "We provide doorstep pickup across all Ghaziabad localities including Sahibabad, Mohan Nagar, Indirapuram, Vaishali, Vasundhara, Kaushambi, Raj Nagar Extension, Crossings Republik, Kavi Nagar, Shastri Nagar, Lal Kuan, and Loni — within 20 to 30 minutes of booking." },
+      { question: "Why is Ghaziabad faster for Haridwar, Rishikesh, Nainital and Jim Corbett trips?", answer: "Starting from Ghaziabad lets you join the Delhi-Meerut Expressway (NH-34) or NH-9 (Hapur Highway) directly without crossing Delhi city traffic, saving 45 to 75 minutes on every trip to Haridwar, Rishikesh, Dehradun, Mussoorie, Nainital, and Jim Corbett." },
+      { question: "Are one-way cabs available from Ghaziabad to Agra, Haridwar and Jaipur?", answer: "Yes, one-way drops and round-trip outstation packages are available 24/7 from every Ghaziabad sector and society to Agra (via Noida & Yamuna Expressway), Haridwar, Rishikesh, Dehradun, Jaipur, Shimla, Manali, and 50+ North India destinations." },
+      { question: "Are FASTag tolls and state taxes included in the Ghaziabad outstation quote?", answer: "Our per-km rate includes fuel, AC, and vehicle charges. Highway FASTag tolls, state entry taxes, parking, and driver night allowance (₹300/night) are billed transparently at actuals — or we can provide an all-inclusive fixed quote on WhatsApp at +91 76685 70551." },
+      { question: "What is the cancellation policy for a Ghaziabad outstation cab booking?", answer: cancellationAnswer('a Ghaziabad outstation booking') },
+    ],
+    relatedCities: ["noida", "delhi", "haridwar", "agra"],
+  },
 };
 
 /**

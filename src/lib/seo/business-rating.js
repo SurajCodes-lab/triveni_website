@@ -86,9 +86,9 @@
  */
 export const VERIFIED = {
   ratingValue: 4.9,
-  reviewCount: 354,
+  reviewCount: 365,
   source: 'Google Business Profile',
-  asOf: '2026-10-10',
+  asOf: '2026-11-26',
 };
 
 /** Is there verified rating data to publish? */

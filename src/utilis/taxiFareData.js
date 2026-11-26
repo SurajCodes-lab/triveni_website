@@ -349,7 +349,7 @@ export const taxiFareCities = {
       { from: "Noida", to: "Agra", distance: 200, fare: 2200 },
     ],
     comparisonWithOla: { ola: "₹14-18/km", triveni: "₹11/km", savings: "30%" },
-    relatedCities: ["delhi", "gurgaon", "agra", "lucknow"],
+    relatedCities: ["ghaziabad", "delhi", "gurgaon", "agra"],
   }),
 
   "gurgaon": createCity({
@@ -368,7 +368,26 @@ export const taxiFareCities = {
       { from: "Manesar", to: "Cyber Hub", distance: 15, fare: 370 },
     ],
     comparisonWithOla: { ola: "₹14-18/km", triveni: "₹11/km", savings: "30%" },
-    relatedCities: ["delhi", "noida", "jaipur", "agra"],
+    relatedCities: ["delhi", "noida", "ghaziabad", "jaipur"],
+  }),
+
+  "ghaziabad": createCity({
+    slug: "ghaziabad", city: "Ghaziabad",
+    baseFare: { sedan: 11, suv: 15, tempo: 24 },
+    minimumFare: 300,
+    surcharges: { night: "25% after 11 PM", holiday: "10%", airport: "₹100 pickup fee" },
+    popularFares: [
+      { from: "Indirapuram (Shipra Mall)", to: "IGI Airport T3", distance: 36, fare: 650 },
+      { from: "Mohan Nagar, Sahibabad", to: "New Delhi Railway Station", distance: 20, fare: 450 },
+      { from: "Vaishali Metro", to: "Connaught Place", distance: 18, fare: 420 },
+      { from: "Kaushambi", to: "Anand Vihar Terminal", distance: 4, fare: 300 },
+      { from: "Raj Nagar Extension", to: "Noida Sector 62", distance: 22, fare: 480 },
+      { from: "Vasundhara", to: "Hindon Domestic Airport", distance: 9, fare: 320 },
+      { from: "Crossings Republik", to: "Greater Noida Pari Chowk", distance: 26, fare: 520 },
+      { from: "Ghaziabad", to: "Haridwar (via Delhi-Meerut Expy)", distance: 195, fare: 2450 },
+    ],
+    comparisonWithOla: { ola: "₹14-18/km", triveni: "₹11/km", savings: "30%" },
+    relatedCities: ["noida", "delhi", "gurgaon", "haridwar"],
   }),
 };
 

@@ -209,6 +209,7 @@ const structuredData = {
       "addressCountry": "IN"
     },
     "sameAs": [
+      "https://www.google.com/maps?cid=12208988950485332730",
       "https://www.facebook.com/trivenicabs",
       "https://www.instagram.com/cabstriveni",
       "https://twitter.com/trivenicabs"
@@ -293,7 +294,14 @@ const structuredData = {
       "postalCode": "201007",
       "addressCountry": "IN"
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 27.1767, "longitude": 78.0081 },
+    "geo": { "@type": "GeoCoordinates", "latitude": 28.6814573, "longitude": 77.3887009 },
+    "hasMap": "https://www.google.com/maps?cid=12208988950485332730",
+    "sameAs": [
+      "https://www.google.com/maps?cid=12208988950485332730",
+      "https://www.facebook.com/trivenicabs",
+      "https://www.instagram.com/cabstriveni",
+      "https://twitter.com/trivenicabs"
+    ],
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -314,7 +322,12 @@ const structuredData = {
     ],
     "areaServed": [
       { "@type": "Country", "name": "India" },
+      { "@type": "City", "name": "Ghaziabad" },
       { "@type": "City", "name": "Delhi" },
+      { "@type": "City", "name": "Noida" },
+      { "@type": "City", "name": "Greater Noida" },
+      { "@type": "City", "name": "Gurgaon" },
+      { "@type": "City", "name": "Faridabad" },
       { "@type": "City", "name": "Agra" },
       { "@type": "City", "name": "Jaipur" },
       { "@type": "City", "name": "Chandigarh" },
@@ -332,9 +345,7 @@ const structuredData = {
       { "@type": "City", "name": "Lucknow" },
       { "@type": "City", "name": "Varanasi" },
       { "@type": "City", "name": "Ayodhya" },
-      { "@type": "City", "name": "Dharamshala" },
-      { "@type": "City", "name": "Gurgaon" },
-      { "@type": "City", "name": "Noida" }
+      { "@type": "City", "name": "Dharamshala" }
     ],
     // Rating and reviews come from src/lib/seo/business-rating.js, which
     // publishes them only when they are backed by verified data. Both keys are
