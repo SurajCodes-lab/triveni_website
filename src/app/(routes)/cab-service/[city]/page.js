@@ -39,9 +39,18 @@ export async function generateMetadata({ params }) {
   }
 
   const cheapest = Math.min(...data.services.map(s => s.startingPrice));
-  const title = tightenTitle(`${data.city} Cab Service: Taxi from ₹${groupDigits(cheapest)} | Local, Outstation, Airport — 4.9★`);
-  const description = `Book cab in ${data.city} from ₹${groupDigits(cheapest)}. Local taxi, outstation cabs, airport transfer, railway station pickup. Sedan ₹11/km, SUV ₹15/km. 24/7 service. Call 7668570551.`;
-  const ogTitle = `${data.city} Cab Service — Local & Outstation Taxi from ₹${groupDigits(cheapest)} | 24/7 Booking | Triveni Cabs™`;
+  // This page is the service chooser for the city, not another answer to
+  // "taxi service in <city>" — the city hub owns that and answers it
+  // better. The title says "compare" so the two stop competing.
+  const title = tightenTitle(`Compare Cab Services in ${data.city}: ${data.services.length} Types & Fares`);
+  // Each service quotes its OWN starting figure. The previous description
+  // used the global minimum, which is the railway-station transfer — the
+  // cheapest single thing here, presented as the price of cab service.
+  const svcPrices = data.services
+    .map(s => `${s.name.replace(/ (Taxi|Cab|Transfer|Rental)$/, '').replace(/^Railway /, '').toLowerCase()} ₹${groupDigits(s.startingPrice)}`)
+    .join(', ');
+  const description = `Which cab you need in ${data.city}: ${svcPrices}. Compare all five and book.`;
+  const ogTitle = `Cab Services in ${data.city} Compared — Local, Outstation, Airport, Station, Wedding | Triveni Cabs™`;
 
   return {
     title,
