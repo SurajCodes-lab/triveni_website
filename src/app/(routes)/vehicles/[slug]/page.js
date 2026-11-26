@@ -6,6 +6,8 @@ import DataTable from "@/components/seo/DataTable";
 import DirectAnswer from "@/components/content/DirectAnswer";
 import { vehicleDetails } from "@/utilis/data";
 import { vehicleHirePages, getAllVehicleHireSlugs } from "@/utilis/vehicleHireData";
+// Thirteen of these pages showed no photograph of the vehicle they sell.
+import { getVehicleHireMedia, getVehicleHireImageUrl } from "@/utilis/vehicleHireMedia";
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -42,9 +44,13 @@ export async function generateMetadata({ params }) {
         locale: "en_IN",
         url: canonical,
         siteName: "Triveni Cabs™",
+        // Was innova_crysta.jpg for every vehicle, so sharing a Swift Dzire or a
+        // 45-seater coach page previewed a photograph of an Innova. Falls back
+        // to the site OG image where the vehicle has no photograph of its own,
+        // which is generic rather than wrong.
         images: [
           {
-            url: "https://www.trivenicabs.in/images/car/innova_crysta.jpg",
+            url: getVehicleHireImageUrl(slug) || "https://www.trivenicabs.in/images/og/og-default.jpg",
             width: 1200,
             height: 630,
             alt: `${vehicleHire.name} on Rent - Triveni Cabs`,
@@ -55,7 +61,7 @@ export async function generateMetadata({ params }) {
         card: "summary_large_image",
         title,
         description,
-        images: ["https://www.trivenicabs.in/images/car/innova_crysta.jpg"],
+        images: [getVehicleHireImageUrl(slug) || "https://www.trivenicabs.in/images/og/og-default.jpg"],
       },
       robots: { index: true, follow: true },
     };
@@ -127,7 +133,11 @@ function generateVehicleHireStructuredData(vehicle) {
     },
     category: vehicle.category,
     url: canonical,
-    image: "https://www.trivenicabs.in/images/car/innova_crysta.jpg",
+    // Was hardcoded to innova_crysta.jpg on EVERY vehicle, so a Swift Dzire
+    // page declared a photograph of an Innova in its structured data. Now the
+    // vehicle's own photograph, and the field is omitted where we have none
+    // rather than falling back to the wrong car.
+    ...(getVehicleHireImageUrl(vehicle.slug) ? { image: getVehicleHireImageUrl(vehicle.slug) } : {}),
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
@@ -206,7 +216,7 @@ export default async function VehicleSlugPage({ params }) {
           />
         ))}
         <AEOHead pageType="route" data={{ url: `/vehicles/${slug}`, title: vehicleHire.name || '' }} />
-        <VehicleHireClient vehicle={vehicleHire} />
+        <VehicleHireClient vehicle={vehicleHire} media={getVehicleHireMedia(slug)} />
       </>
     );
   }

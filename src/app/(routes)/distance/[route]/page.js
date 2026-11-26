@@ -14,6 +14,7 @@ import { buildDistanceMeta, enrichRouteWithToll, tightenDescription } from '@/li
 import { aliasFaq, aliasKeywords } from '@/lib/seo/place-aliases';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
+import AdventureActivities from '@/components/content/AdventureActivities';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -281,6 +282,8 @@ export default async function DistanceGuidePage({ params }) {
         <script key={`geo-${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }} />
       ))}
       <AEOHead pageType="route" data={{ url: `/distance/${slug}`, title: `${route.origin} to ${route.destination} Distance`, origin: route.origin, destination: route.destination, city: route.origin }} />
+      {/* Renders only on the Rishikesh and Haridwar corridors; returns null everywhere else. */}
+      <AdventureActivities path={`/distance/${slug}`} />
       <DistanceGuideClient
         route={routeForClient}
         relatedRoutes={relatedRoutes}

@@ -3,6 +3,7 @@ import FamilyTripClient from '@/components/audience/FamilyTripClient';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 import { buildTripSchemaGraph } from '@/utilis/tripSchemaHelper';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 const SLUG = "family-trip-auli-from-delhi";
 const data = familyTripData["auli"];
@@ -63,7 +64,7 @@ export default function FamilyTripPage() {
           ]}
         />
       </div>
-      <FamilyTripClient data={data} />
+      <FamilyTripClient heroImage={getPageHero("family-trip-auli-from-delhi")} data={data} />
     </>
   );
 }

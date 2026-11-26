@@ -184,8 +184,16 @@ export function ComparisonTable({ current, others, accent }) {
       {Array.from({ length: padCount }).map((_, i) => <div key={`pad${i}`} />)}
     </div>
   );
+  // A label column plus up to three vehicle columns is four columns, and they
+  // were fixed at four on every screen: about 76px each on a 360px phone, which
+  // wraps "12 / 16 / 17" and the row labels into unreadable stacks. The grid
+  // keeps its shape and the whole card scrolls sideways instead, which is the
+  // pattern already used for the wide comparison table in
+  // DestinationCompareClient. The negative margin lets it scroll edge to edge
+  // rather than being inset inside the section padding.
   return (
-    <div className="overflow-hidden rounded-3xl ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
+    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <div className="min-w-[34rem] overflow-hidden rounded-3xl ring-1 ring-inset ring-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
       {/* header */}
       <div className="grid grid-cols-4 gap-2 px-4 py-6 sm:px-6">
         <div />
@@ -222,6 +230,7 @@ export function ComparisonTable({ current, others, accent }) {
         ))}
         {Array.from({ length: padCount }).map((_, i) => <div key={`cp${i}`} />)}
       </div>
+    </div>
     </div>
   );
 }

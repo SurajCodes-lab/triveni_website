@@ -51,7 +51,7 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
                 <span className="text-[11px] font-bold text-[#FACF2D] uppercase tracking-widest">Service Directory</span>
               </div>
               <h1 className="speakable-headline text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
-                {data.city}{' '}{' '}<br />{' '}
+                {data.city}{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACF2D] to-amber-300">Cab Service</span>
               </h1>
               <p className="text-white/70 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{data.tagline}</p>

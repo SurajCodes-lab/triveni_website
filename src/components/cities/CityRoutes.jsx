@@ -312,7 +312,7 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
         <div className="relative z-10">
           <div className="flex items-center justify-center gap-2 mb-4">
             <Shield className="w-5 h-5 text-[#FACF2D]" />
-            <span className="text-[#FACF2D] font-semibold text-sm">TRUSTED BY 50,000+ TRAVELERS</span>
+            <span className="text-[#FACF2D] font-semibold text-sm">TRUSTED BY 10,000+ TRAVELERS</span>
           </div>
 
           <h3 className="text-2xl md:text-3xl font-black text-white mb-3">

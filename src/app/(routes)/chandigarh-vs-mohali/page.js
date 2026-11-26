@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, ChevronRight, ArrowRight, CheckCircle2, X, Building2, Home, Briefcase, Utensils, IndianRupee } from '@/components/ui/icons';
 import { getArticleSchema, withSpeakableFAQ, getComparisonSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -121,9 +122,10 @@ export default function ChandigarhVsMohaliPage() {
               <span className="text-amber-300">vs Mohali</span>
             </nav>
             <h1 className="speakable-headline text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
-              Chandigarh vs Mohali{' '}{' '}<br />{' '}
+              Chandigarh vs Mohali{' '}<br />{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-cyan-300">Complete Tricity Comparison</span>
             </h1>
+            <PageHeroImage slug="chandigarh-vs-mohali" />
             <p className="speakable-lead text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-8">
               Real estate prices · Lifestyle · IT hub · Schools · Healthcare · Food scene · Transport · Airport access. Honest 14-point side-by-side comparison to help you decide where to live, work, or visit.
             </p>

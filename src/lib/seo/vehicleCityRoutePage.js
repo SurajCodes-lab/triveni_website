@@ -36,6 +36,8 @@ import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
 import { getMoneyPageLinks } from '@/lib/seo/linkingHelper';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import AEOHead from '@/components/seo/AEOHead';
+// Renders only on the Rishikesh and Haridwar pages; null everywhere else.
+import AdventureActivities from '@/components/content/AdventureActivities';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 // Uplifted pictorial templates. These replace VehicleCityClient /
 // VehicleRouteClient across all ~518 force-urbania and maharaja pages, so the
@@ -390,6 +392,7 @@ export function makeVehicleRoutePage(vehicleSlug) {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
           {place && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(place) }} />}
           <AEOHead pageType="tempo" data={{ url: `/${vehicleSlug}/${route}`, title: `${cityData.name} ${vehicle.type}`, city: cityData.name }} />
+          <AdventureActivities path={`/${vehicleSlug}/${route}`} />
           <VehicleCityPictorialClient data={pageData} />
         </>
       );
@@ -540,6 +543,7 @@ export function makeVehicleRoutePage(vehicleSlug) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trip) }} />
         {geoNodes.map((n, i) => <script key={`geo-${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(n) }} />)}
         <AEOHead pageType="tempo" data={{ url: `/${vehicleSlug}/${route}`, title: `${vehicle.type} ${origin} to ${destination}`, origin, destination, city: origin }} />
+        <AdventureActivities path={`/${vehicleSlug}/${route}`} />
         <VehicleRoutePictorialClient data={pageData} />
         <div className="container mx-auto px-4 pb-12">
           <RelatedLinks heading={`Popular in ${origin}`} links={getMoneyPageLinks(origin, 5)} ariaLabel={`Popular ${origin} services`} tone="slate" />

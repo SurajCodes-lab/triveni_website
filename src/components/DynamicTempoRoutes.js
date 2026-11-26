@@ -1256,10 +1256,21 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
       {relatedRoutes && relatedRoutes.length > 0 && (
         <section className="bg-white py-12 text-slate-900 md:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* This heading used to read "More Tempo Traveller Routes from
+                {origin}" — the same words as the "Keep exploring" block a few
+                sections above, on all 323 route pages in this family. Two
+                sections, one heading, asking the reader to read the same
+                invitation twice.
+                Both are kept rather than one deleted: measured across the
+                family, this block contributes links the other one does not on
+                about half the pages, so removing it would cost real internal
+                links. Only the heading changes, to say what distinguishes it —
+                these are drawn from this corridor's related routes rather than
+                from a fixed popular list. */}
             <h2 className="mb-2 text-center text-2xl font-bold text-slate-900 md:text-3xl">
-              More Tempo Traveller Routes from {origin}
+              Groups from {origin} also book these
             </h2>
-            <p className="mb-8 text-center text-slate-500">Popular group travel destinations from {origin}</p>
+            <p className="mb-8 text-center text-slate-500">Related routes for the same vehicle, from {origin}</p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {relatedRoutes.map((r) => (
                 <Link

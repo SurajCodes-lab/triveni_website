@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Navigation, Zap } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -117,9 +118,10 @@ export default function AyodhyaRamMandirTourFromLucknow() {
                 </div>
 
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.1]">
-                  Lucknow to Ayodhya{' '}{' '}<br />{' '}
+                  Lucknow to Ayodhya{' '}<br />{' '}
                   <span className="text-transparent bg-gradient-to-r from-emerald-300 via-teal-300 to-amber-300 bg-clip-text">Ram Mandir Express</span>
                 </h1>
+                <PageHeroImage slug="ayodhya-ram-mandir-tour-from-lucknow" />
 
                 <p className="text-lg md:text-xl text-emerald-100/80 mb-8 max-w-xl leading-relaxed">
                   The fastest <Link href="/outstation-cabs" className="text-emerald-300 underline underline-offset-2 hover:text-white transition-colors">outstation cab route</Link> to Lord Ram. Just 135 km, 2.5 hours. Same-day return from ₹3,500 in our <Link href="/safety" className="text-emerald-300 underline underline-offset-2 hover:text-white transition-colors">GPS-tracked, AC vehicles</Link>. Depart morning, darshan by noon, home by evening.

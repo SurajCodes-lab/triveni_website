@@ -28,7 +28,7 @@ const GOLD_CTA =
 const GHOST_CTA_DARK =
   'inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-xl transition-colors hover:bg-white/10 lg:w-auto lg:px-5 lg:py-2 lg:text-[13px]';
 
-export default function FamilyTripClient({ data }) {
+export default function FamilyTripClient({ data, heroImage = null }) {
   const phoneNumber = '7668570551';
   const whatsappLink = waHref('Hi Triveni Cabs, I am planning a family trip and would like a quote.');
   const [openFaq, setOpenFaq] = useState(null);
@@ -87,6 +87,20 @@ export default function FamilyTripClient({ data }) {
             Family Trip to <span className="text-gold-foil">{data.destination}</span>{' '}
             <span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl lg:text-3xl">from Delhi by Car</span>
           </h1>
+          {/* The page's one photograph. The choice lives in
+              utilis/pageHeroImages.js and arrives as a prop, so this client
+              component does not pull the map into the browser bundle. */}
+          {heroImage?.src && (
+            <figure className="mx-auto my-6 max-w-5xl px-4">
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt || ''}
+                fetchPriority="high"
+                decoding="async"
+                className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-72"
+              />
+            </figure>
+          )}
           <p className="speakable-lead mb-5 max-w-3xl text-lg leading-relaxed text-amber-50/85 sm:text-xl">
             A family trip to {data.destination} from Delhi by car covers {data.distance} in about {data.duration}. Triveni Cabs™ offers a private {data.vehicle.name} from Rs {data.price.sedan.toLocaleString()} (sedan) to Rs {data.price.suv.toLocaleString()} (SUV), all-inclusive of toll, parking and driver allowance, with kid-friendly stops, child seats on request and verified drivers.
           </p>

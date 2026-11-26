@@ -7,6 +7,7 @@ import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getComparisonSchema, getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 const SLUG = 'bus-vs-tempo-for-wedding';
 const SITE = 'https://www.trivenicabs.in';
@@ -139,7 +140,7 @@ export default function BusVsTempoWeddingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
 
       <SemanticComparison data={data} />
-      <ComparisonClient data={data} />
+      <ComparisonClient heroImage={getPageHero("bus-vs-tempo-for-wedding")} data={data} />
 
       {/* AEO/GEO supplemental content — direct-answer verdict, attribute table, decision guide */}
       <section className="bg-slate-50 py-14 px-4">

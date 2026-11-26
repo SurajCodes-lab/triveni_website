@@ -42,7 +42,7 @@ export default function CompetitorCompareClient({ competitor, comparisonData }) 
               <span className="text-[11px] font-bold text-[#FACF2D] uppercase tracking-widest">{tagline}</span>
             </div>
             <h1 className="speakable-headline text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[0.95] tracking-tight">
-              Triveni Cabs™{' '}{' '}<br />{' '}
+              Triveni Cabs™{' '}<br />{' '}
               <span className="text-indigo-400">vs</span> <span className="text-white/70">{competitor}</span>
             </h1>
             <p className="speakable-lead text-white/70 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{intro}</p>

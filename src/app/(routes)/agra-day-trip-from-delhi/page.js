@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, IndianRupee, Calendar, Route, Coffee } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -127,6 +128,7 @@ export default function AgraDayTripFromDelhiPage() {
                   Agra Day Trip{' '}
                   <span className="block text-transparent bg-gradient-to-r from-emerald-300 via-amber-200 to-emerald-300 bg-clip-text">from Delhi</span>
                 </h1>
+                <PageHeroImage slug="agra-day-trip-from-delhi" />
 
                 <p className="text-stone-400 text-lg mb-8 max-w-lg leading-relaxed">
                   The honest, no-fluff guide to visiting Agra in one day. Real costs, real tips, real itineraries -- by the locals who drive this route daily.
@@ -223,30 +225,47 @@ export default function AgraDayTripFromDelhiPage() {
               <p className="text-stone-500 max-w-2xl mx-auto">Every rupee accounted for. No hidden charges, no surprises.</p>
             </div>
 
+            {/* This was five div columns with no breakpoint, so a 360px phone got
+                the same five columns as a desktop — roughly 50px each, which is
+                narrower than the words "Per Person". It is a table of figures, so
+                it is now a real <table>: the sitewide rule in globals.css restacks
+                every table below 640px into one card per row with each value
+                beside its column label, and a real table is also what makes this
+                eligible for a table snippet. No wrapper or opt-in class needed. */}
             <div className="bg-white rounded-3xl overflow-hidden shadow-xl border border-stone-100">
-              <div className="grid grid-cols-5 gap-4 p-4 bg-gradient-to-r from-emerald-600 to-teal-500 text-white text-sm font-bold">
-                <div className="col-span-2">Expense</div>
-                <div>Total Cost</div>
-                <div>Per Person (2)</div>
-                <div>Per Person (4)</div>
-              </div>
-              {costBreakdown.map((row, i) => (
-                <div key={i} className={`grid grid-cols-5 gap-4 p-4 text-sm items-center ${i % 2 === 0 ? 'bg-white' : 'bg-emerald-50/30'} border-b border-stone-100 last:border-0`}>
-                  <div className="col-span-2">
-                    <span className="font-semibold text-stone-800">{row.item}</span>
-                    <span className="text-stone-400 text-xs block">{row.note}</span>
-                  </div>
-                  <div className="text-emerald-600 font-bold">{row.cost}</div>
-                  <div className="text-stone-600">{row.perPerson2}</div>
-                  <div className="text-stone-600">{row.perPerson4}</div>
-                </div>
-              ))}
-              <div className="grid grid-cols-5 gap-4 p-4 bg-emerald-50 border-t-2 border-emerald-200 font-bold">
-                <div className="col-span-2 text-stone-900">Estimated Total (Indian)</div>
-                <div className="text-emerald-700">₹5,125-5,725</div>
-                <div className="text-emerald-700">₹2,575-2,875</div>
-                <div className="text-emerald-700">₹1,700-2,000</div>
-              </div>
+              <table className="w-full text-sm">
+                <caption className="sr-only">
+                  Cost breakdown for a day trip from Delhi to Agra, with the total and the per-person
+                  share for two and for four travellers
+                </caption>
+                <thead className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold">
+                  <tr>
+                    <th scope="col" className="w-2/5 p-4 text-left">Expense</th>
+                    <th scope="col" className="p-4 text-left">Total Cost</th>
+                    <th scope="col" className="p-4 text-left">Per Person (2)</th>
+                    <th scope="col" className="p-4 text-left">Per Person (4)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {costBreakdown.map((row, i) => (
+                    <tr key={i} className={`${i % 2 === 0 ? 'bg-white' : 'bg-emerald-50/30'} border-b border-stone-100`}>
+                      <th scope="row" className="p-4 text-left align-top font-semibold text-stone-800">
+                        {row.item}
+                        <span className="block text-xs font-normal text-stone-400">{row.note}</span>
+                      </th>
+                      <td data-label="Total cost" className="p-4 font-bold text-emerald-600">{row.cost}</td>
+                      <td data-label="Per person (2)" className="p-4 text-stone-600">{row.perPerson2}</td>
+                      <td data-label="Per person (4)" className="p-4 text-stone-600">{row.perPerson4}</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-emerald-50 border-t-2 border-emerald-200 font-bold">
+                    <th scope="row" className="p-4 text-left text-stone-900">Estimated Total (Indian)</th>
+                    <td data-label="Total cost" className="p-4 text-emerald-700">₹5,125-5,725</td>
+                    <td data-label="Per person (2)" className="p-4 text-emerald-700">₹2,575-2,875</td>
+                    <td data-label="Per person (4)" className="p-4 text-emerald-700">₹1,700-2,000</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

@@ -18,6 +18,9 @@ import { waHref } from '@/utilis/whatsapp';
 
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveComparisonAnswer } from '@/utilis/week56TemplateAnswers';
+// These comparison pages rendered no photograph. Server component, so the
+// map is resolved here and never reaches the browser bundle.
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 export default function ComparisonPage({
   slug,
@@ -35,6 +38,7 @@ export default function ComparisonPage({
   relatedLinks = [],
   ogImage = '/images/HERO_SECTION_MAIN_PAGE.jpg',
 }) {
+  const heroImage = getPageHero(slug);
   const url = `${BASE_URL}/${slug}`;
 
   const articleSchema = {
@@ -77,6 +81,18 @@ export default function ComparisonPage({
           <h1 className="font-display-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
             {h1}
           </h1>
+          {/* The page's one photograph — see utilis/pageHeroImages.js. */}
+          {heroImage?.src && (
+            <figure className="mx-auto mt-8 max-w-4xl">
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt || ''}
+                fetchPriority="high"
+                decoding="async"
+                className="h-56 w-full rounded-2xl object-cover shadow-lg sm:h-72"
+              />
+            </figure>
+          )}
           <p className="mt-6 max-w-2xl text-base sm:text-lg text-white/70 leading-relaxed">
             {intro}
           </p>

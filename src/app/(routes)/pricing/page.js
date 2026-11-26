@@ -8,6 +8,7 @@ import { generatePricingTableSchema, generateSpeakableSchema } from '@/lib/seo/a
 import { getArticleSchema, getHowToSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -151,6 +152,7 @@ export default function PricingPage() {
             <h1 className="speakable-headline font-display-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
               Taxi Rates &amp; <span className="text-gold-foil">Pricing</span>
             </h1>
+            <PageHeroImage slug="pricing" />
             <p className="speakable-lead text-base sm:text-xl md:text-2xl text-white/70 mb-6 sm:mb-8 px-4">
               Sedan from <span className="font-bold text-white">₹11/km</span> • SUV from <span className="font-bold text-white">₹15/km</span> • No Hidden Charges
             </p>

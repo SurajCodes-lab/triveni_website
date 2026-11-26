@@ -6,6 +6,7 @@ import { tightenTitle } from '@/lib/seo/serp-ctr';
 // servedHref: two destination slugs here are redirect sources, so the ItemList
 // markup was publishing a URL that 301s instead of the page actually served.
 import { servedHref } from '@/lib/seo/route-exists';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = 'weekend-getaways-from-delhi-by-car';
 
@@ -175,6 +176,7 @@ export default function WeekendGetawaysFromDelhiPage() {
                   <br />{' '}
                   <span className="text-stone-400 text-4xl md:text-5xl">from Delhi by Car</span>
                 </h1>
+                <PageHeroImage slug="weekend-getaways-from-delhi-by-car" />
                 <p className="speakable-lead text-stone-400 text-lg md:text-xl mb-10 max-w-lg leading-relaxed">
                   The best weekend getaways from Delhi by car include Agra (230 km), Jaipur (280 km), Rishikesh (250 km) and Mussoorie (290 km). Triveni Cabs™ runs all-inclusive outstation cabs from Rs 11/km (sedan) and Rs 11/km (SUV) covering fuel, tolls and driver allowance — from 1.5-hour quick escapes to 7-hour hill adventures.
                 </p>
@@ -316,7 +318,7 @@ export default function WeekendGetawaysFromDelhiPage() {
               {[
                 { icon: Shield, title: 'Safe Travel', desc: 'GPS-tracked vehicles, verified drivers, 24/7 roadside support', color: 'emerald' },
                 { icon: Star, title: 'Best Prices', desc: 'Transparent ₹9-12/km pricing with zero hidden charges', color: 'teal' },
-                { icon: Users, title: '5000+ Trips', desc: 'Experienced on every Delhi outstation route since 2015', color: 'cyan' },
+                { icon: Users, title: '10,000+ Trips', desc: 'Experienced on every Delhi outstation route since 2015', color: 'cyan' },
                 { icon: Clock, title: 'Flexible Plans', desc: 'Doorstep pickup, customizable itinerary, your pace', color: 'green' },
               ].map((item, i) => (
                 <div key={i} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group">

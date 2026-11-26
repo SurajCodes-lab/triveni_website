@@ -76,7 +76,7 @@ const FALLBACK_FAQS = [
   { question: 'Are your tour guides certified and licensed?', answer: 'Yes, all guides are certified by the Ministry of Tourism, Government of India.' },
 ];
 
-export default function TourGuideClient({ faqs = FALLBACK_FAQS, languageRows = [], compareRows = [] }) {
+export default function TourGuideClient({ faqs = FALLBACK_FAQS, languageRows = [], compareRows = [], heroImage = null }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -318,6 +318,20 @@ Please confirm my booking. Thank you!`;
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               With our expert local guides who bring stories to life
             </p>
+
+            {/* The page's one photograph. Note for later: this page has no
+                <h1> at all, only h2s — worth fixing separately. */}
+            {heroImage?.src && (
+              <figure className="mx-auto mt-8 max-w-5xl">
+                <img
+                  src={heroImage.src}
+                  alt={heroImage.alt || ''}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-72"
+                />
+              </figure>
+            )}
           </motion.div>
 
           {/* Features Grid */}
@@ -830,8 +844,8 @@ Please confirm my booking. Thank you!`;
                 <div>
                   <h3 className="text-2xl font-black text-[#FACF2D] mb-3">Visit Our Office</h3>
                   <p className="text-gray-300 leading-relaxed">
-                    Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad<br />
-                    Agra, Uttar Pradesh, 201007<br />
+                    Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad{' '}<br />
+                    Agra, Uttar Pradesh, 201007{' '}<br />
                     India
                   </p>
                 </div>

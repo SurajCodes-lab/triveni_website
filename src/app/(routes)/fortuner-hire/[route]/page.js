@@ -177,7 +177,12 @@ export default async function VehicleHirePage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <AEOHead pageType="route" data={{ url: `/${VEHICLE_SLUG}/${slug}`, title: `${vehicleSpec.name} Hire: ${routeData.origin} to ${routeData.destination}`, origin: routeData.origin, destination: routeData.destination, city: routeData.origin }} />
+      {/* The hub index for this family had ZERO inbound links from
+          anywhere on the site — it was built in Week 57 to close a 404
+          and never linked, so its 20 children were the only way in. */}
       <VehicleHireClient
+        hubHref={`/${VEHICLE_SLUG}`}
+        hubLabel={`All ${vehicleSpec.name} routes`}
         vehicleSpec={vehicleSpec}
         routeData={routeData}
         corridorNotes={getCorridorNotes(slug)}

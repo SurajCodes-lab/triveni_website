@@ -366,7 +366,7 @@ export default function DestinationCompareClient({ data, images }) {
               <span className="text-xs font-bold text-white/80 uppercase tracking-widest">Point by Point</span>
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight">
-              Head-to-Head
+              Head-to-Head{' '}
               <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-white to-orange-400">Comparison</span>
             </h2>
           </div>
@@ -534,7 +534,7 @@ export default function DestinationCompareClient({ data, images }) {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-white/50 text-sm">
             <span className="flex items-center gap-1.5"><Shield className="w-4 h-4" /> No Hidden Charges</span>
             <span className="flex items-center gap-1.5"><Star className="w-4 h-4" /> 4.9 Rated Service</span>
-            <span className="flex items-center gap-1.5"><Car className="w-4 h-4" /> 5000+ Trips Done</span>
+            <span className="flex items-center gap-1.5"><Car className="w-4 h-4" /> 10,000+ Trips Done</span>
           </div>
         </div>
       </section>

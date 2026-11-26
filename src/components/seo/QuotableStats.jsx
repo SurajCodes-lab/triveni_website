@@ -183,7 +183,7 @@ export const defaultTriveniStats = [
     icon: 'rating'
   },
   {
-    value: '50,000+',
+    value: '10,000+',
     label: 'Trips Completed',
     detail: 'And counting',
     icon: 'trips'

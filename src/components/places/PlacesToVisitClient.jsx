@@ -1,6 +1,11 @@
 'use client';
 
 import Link from '@/components/ui/CanonicalLink';
+// The hero was pure gradient on all 32 of these pages. This module is a
+// standalone map with no imports of its own (~6 KB), so importing it into a
+// client component does not drag a large data file into the browser bundle
+// the way busRoutesData did.
+import { getCityHeroImage } from '@/utilis/tripCostMedia';
 import { useState } from 'react';
 import {
   Phone, MapPin, Clock, Car, ArrowRight, Star, Shield, CheckCircle,
@@ -35,6 +40,7 @@ const animStyles = `
 `;
 
 export default function PlacesToVisitClient({ data, allCities }) {
+  const cityHero = getCityHeroImage(data.slug);
   const [expandedFaq, setExpandedFaq] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -74,6 +80,27 @@ export default function PlacesToVisitClient({ data, allCities }) {
       <section className="relative min-h-[80vh] flex items-center overflow-hidden">
         {/* Animated gradient background */}
         <div className="absolute inset-0 bg-gradient-to-br from-teal-900 via-emerald-900 to-green-950" />
+        {/* The city itself. A page about what to see near a city showed nothing
+            of it. Sits under the contour pattern and orbs so the composition is
+            unchanged; a plain <img> at high fetch priority rather than a CSS
+            background, because this is the largest element in an 80vh hero.
+            Cities with no photograph in the index render the gradient alone. */}
+        {cityHero && (
+          <>
+            <img
+              src={cityHero.src}
+              alt=""
+              aria-hidden="true"
+              fetchPriority="high"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.22]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-teal-900/80 via-emerald-900/70 to-green-950/85"
+            />
+          </>
+        )}
 
         {/* Topographic contour lines pattern */}
         <div className="absolute inset-0 opacity-[0.06]" style={{

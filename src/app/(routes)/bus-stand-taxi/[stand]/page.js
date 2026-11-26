@@ -315,7 +315,13 @@ export default async function BusStandPage({ params }) {
       {Array.isArray(stand.destinations) && stand.destinations.length > 1 && (
         <section className="mx-auto max-w-6xl px-4 py-10">
           <DataTable
-            title={`What does a taxi from ${stand.name} cost?`}
+            // Was the same sentence as the fare-card section's heading in
+            // BusStandClient, so all 13 pages asked "What does a taxi from X
+            // cost?" twice and answered it twice — once as cards, once as this
+            // table. Both are deliberate (the cards read better, the table is
+            // what a snippet can lift), so the table is renamed for what it is
+            // rather than removed.
+            title={`Fares from ${stand.name}, by destination`}
             caption={`Fixed sedan fares from ${stand.name}, ${stand.city}, by destination`}
             intro="AC sedan (Swift Dzire or Honda Amaze), fixed fare, no hidden charges; tolls and parking extra at actuals."
             columns={[{ key: 'name', label: 'Destination', strong: true }, { key: 'distance', label: 'Distance' }, { key: 'time', label: 'Time' }, { key: 'fare', label: 'Sedan fare', align: 'right' }]}

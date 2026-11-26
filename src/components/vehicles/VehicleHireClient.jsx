@@ -32,7 +32,7 @@ import SocialProofStrip from '@/components/shared/SocialProofStrip';
 import InclusionBadges from '@/components/shared/InclusionBadges';
 import { waHref } from '@/utilis/whatsapp';
 
-export default function VehicleHireClient({ vehicle }) {
+export default function VehicleHireClient({ vehicle, media = null }) {
   const [openFaq, setOpenFaq] = useState(null);
 
   const toggleFaq = (index) => {
@@ -76,6 +76,34 @@ export default function VehicleHireClient({ vehicle }) {
         {/* Animated background layers */}
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-slate-900/90 to-gray-950" />
+          {/* The vehicle itself. Thirteen pages selling a specific vehicle showed
+              no photograph of it, because this component had no imagery at all
+              while the five legacy category slugs next door render a full
+              gallery. It sits inside the existing background stack rather than
+              above the heading, so the hero keeps its shape and the white text
+              keeps its contrast, and the orbs and grid pattern below still read
+              over it. A plain <img> with a high fetch priority, not an image
+              placed by client code after hydration, so the largest element on
+              the page starts downloading with the HTML. Decorative: the heading
+              already names the vehicle. Four vehicles have no photograph in the
+              repository and correctly render without one — see
+              utilis/vehicleHireMedia.js. */}
+          {media?.src && (
+            <>
+              <img
+                src={media.src}
+                alt={media.alt || ''}
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.28]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/70 to-gray-950/40"
+              />
+            </>
+          )}
           {/* Animated orbs */}
           <div className="absolute bottom-10 right-[10%] w-96 h-96 bg-slate-400/10 rounded-full blur-3xl" style={{ animationDelay: "1s" }} />
           {/* Grid pattern overlay */}

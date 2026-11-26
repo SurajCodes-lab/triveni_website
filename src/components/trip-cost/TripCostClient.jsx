@@ -16,17 +16,46 @@ import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 const PHONE = '7668570551';
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
-export default function TripCostClient({ data, shortAnswer = null, links = [], corridorNotes = null }) {
+export default function TripCostClient({ data, shortAnswer = null, links = [], corridorNotes = null, media = null }) {
   const { origin, destination, km, duration, highway, vehicles, toll, fuel, crossing } = data;
   const msg = `Hi, I'd like the all-in cost for a ${origin} to ${destination} trip.`;
+  const hero = media?.hero;
 
   return (
     <main className="min-h-screen bg-white">
       {/* ─── HERO ─────────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-800 px-4 pb-14 pt-24 sm:px-6">
-        <div className="mx-auto max-w-5xl">
+      {/* All 44 pages in this family rendered no photograph. The destination
+          photo sits behind the existing dark gradient rather than above the
+          heading, so the hero keeps its shape and the text keeps its contrast.
+          It is a plain <img> with a high fetch priority, not an image placed by
+          client code after hydration, so the largest element on the page starts
+          downloading with the HTML. aria-hidden because the heading already
+          names the journey — the photograph is decorative here. */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-800 px-4 pb-14 pt-24 sm:px-6">
+        {hero && (
+          <>
+            <img
+              src={hero.src}
+              alt={hero.alt || ''}
+              aria-hidden="true"
+              fetchPriority="high"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-900/80 to-slate-900/90"
+            />
+          </>
+        )}
+        <div className="relative mx-auto max-w-5xl">
           <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-400">
             <Link href="/" className="hover:text-white">Home</Link>
+            <span className="px-2 text-slate-600">/</span>
+            {/* The hub level was missing from this breadcrumb, so /trip-cost —
+                the index for all 44 of these pages — had no link pointing at it
+                from any of them, nor from anywhere else on the site. */}
+            <Link href="/trip-cost" className="hover:text-white">Trip cost</Link>
             <span className="px-2 text-slate-600">/</span>
             <span className="text-white">{origin} to {destination} trip cost</span>
           </nav>

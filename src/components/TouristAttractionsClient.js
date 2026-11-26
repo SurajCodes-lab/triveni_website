@@ -15,7 +15,7 @@ import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { trackPhoneCall, trackWhatsAppClick } from '@/utilis/analytics';
 
-const TouristAttractionsClient = ({ data }) => {
+const TouristAttractionsClient = ({ data, heroImage = null }) => {
   const [selectedType, setSelectedType] = useState('all');
   const [expandedCard, setExpandedCard] = useState(null);
 
@@ -82,7 +82,21 @@ const TouristAttractionsClient = ({ data }) => {
       {/* Hero Section */}
       <div className="relative bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 py-12 sm:py-20 overflow-hidden">
         <div className="absolute inset-0 bg-black/30"></div>
-        <div className="absolute inset-0 bg-[url('/images/tourist-bg.jpg')] bg-cover bg-center opacity-20"></div>
+        {/* Was a single CSS background — bg-[url('/images/tourist-bg.jpg')] —
+            identical on all 14 city pages, so Varanasi and Shimla showed the
+            same picture. A CSS background is also invisible to image search and
+            cannot be the page's largest paintable element. Now the city's own
+            photograph as a real <img> with a high fetch priority, falling back
+            to the generic file where a city is not in the photo index.
+            Decorative: the heading already names the city. */}
+        <img
+          src={heroImage?.src || '/images/tourist-bg.jpg'}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Visual Breadcrumb */}
@@ -95,7 +109,12 @@ const TouristAttractionsClient = ({ data }) => {
               </li>
               <ChevronRight className="w-4 h-4 text-white/50" />
               <li>
-                <Link href="/tourist-spots" className="text-white/70 hover:text-white transition-colors">
+                {/* Was /tourist-spots. These pages live at
+                    /tourist-attractions/<city>, so that was not their parent —
+                    and the consequence showed: /tourist-attractions indexes all
+                    14 city pages and had ZERO inbound links, while
+                    /tourist-spots links only 3 of them and collected all 14. */}
+                <Link href="/tourist-attractions" className="text-white/70 hover:text-white transition-colors">
                   Tourist Attractions
                 </Link>
               </li>

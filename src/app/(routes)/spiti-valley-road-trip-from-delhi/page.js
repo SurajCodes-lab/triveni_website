@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { buildStaticService, buildPlaceSchemas, getArticleSchema, getHowToSchema } from '@/utilis/tripSchemaHelper';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = "spiti-valley-road-trip-from-delhi";
 
@@ -83,7 +84,8 @@ export default function SpitiValleyRoadTripPage() {
             <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-4 py-2 rounded-full mb-6">
               <Calendar className="w-4 h-4" /><span className="text-sm font-medium">10 Days | 4,590 m Peak | High-Altitude Adventure</span>
             </div>
-            <h1 className="speakable-headline text-4xl md:text-6xl font-bold mb-6 leading-tight">Spiti Valley Road Trip{' '}{' '}<br />from Delhi</h1>
+            <h1 className="speakable-headline text-4xl md:text-6xl font-bold mb-6 leading-tight">Spiti Valley Road Trip{' '}<br />from Delhi</h1>
+            <PageHeroImage slug="spiti-valley-road-trip-from-delhi" />
             <p className="speakable-lead text-xl text-stone-200 mb-4 max-w-3xl mx-auto">A Spiti Valley road trip from Delhi is a 10-day high-altitude circuit — Delhi &rarr; Shimla &rarr; Kinnaur &rarr; Spiti &rarr; Chandratal &rarr; Manali &rarr; Delhi — costing from Rs 65,000 (SUV) to Rs 80,000 (Innova Crysta) with Triveni Cabs™, all-inclusive of fuel, tolls, permits and an experienced high-altitude driver. The ultimate adventure through India&apos;s cold desert, best done June to October.</p>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               <span className="bg-white/10 px-4 py-2 rounded-full text-sm">SUV from ₹65,000</span>

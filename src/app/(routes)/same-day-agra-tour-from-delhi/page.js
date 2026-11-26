@@ -3,6 +3,7 @@ import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCirc
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -156,6 +157,7 @@ export default function SameDayAgraTourFromDelhiPage() {
               <span className="block text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 bg-clip-text">Agra Tour</span>{' '}
               <span className="block text-3xl md:text-4xl lg:text-5xl font-light text-amber-200/60 mt-2">from Delhi</span>
             </h1>
+            <PageHeroImage slug="same-day-agra-tour-from-delhi" />
 
             <p className="text-lg md:text-xl text-stone-400 mb-8 max-w-2xl mx-auto leading-relaxed">
               Taj Mahal, Agra Fort, Baby Taj & Mehtab Bagh -- all in one magnificent day. Private AC cab via Yamuna Expressway.

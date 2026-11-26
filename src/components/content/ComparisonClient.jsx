@@ -7,7 +7,7 @@ import { WhatsAppIcon } from '@/components/ui/icons';
 import { FAQSection } from '@/components/seo/FAQSection';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 
-export default function ComparisonClient({ data, media }) {
+export default function ComparisonClient({ data, media, heroImage = null }) {
   const { vehicle1: v1, vehicle2: v2, comparisonPoints, faqs, verdict } = data;
 
   // Optional side-by-side photography. Shape: { v1: {src, alt, caption}, v2: {...} }
@@ -48,6 +48,20 @@ export default function ComparisonClient({ data, media }) {
             <span className="inline-block mx-4 px-4 py-1 bg-gradient-to-r from-amber-500 to-orange-500 text-black rounded-xl text-2xl md:text-3xl font-black align-middle">VS</span>{' '}
             <span className="block mt-2 md:inline md:mt-0">{v2.name}</span>
           </h1>
+          {/* The page's one photograph. The choice lives in
+              utilis/pageHeroImages.js and arrives as a prop, so this client
+              component does not pull the map into the browser bundle. */}
+          {heroImage?.src && (
+            <figure className="mx-auto my-6 max-w-5xl px-4">
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt || ''}
+                fetchPriority="high"
+                decoding="async"
+                className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-72"
+              />
+            </figure>
+          )}
 
           <p className="text-slate-400 text-lg mb-8 max-w-2xl leading-relaxed">
             {data.metaDescription}

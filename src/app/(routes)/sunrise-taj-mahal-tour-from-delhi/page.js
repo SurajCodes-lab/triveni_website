@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, Calendar, ArrowRight, IndianRupee, Sunrise, Camera } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -140,6 +141,7 @@ export default function SunriseTajMahalTourPage() {
               Sunrise at the{' '}
               <span className="block text-transparent bg-gradient-to-r from-amber-300 via-orange-200 to-rose-300 bg-clip-text">Taj Mahal</span>
             </h1>
+            <PageHeroImage slug="sunrise-taj-mahal-tour-from-delhi" />
 
             <p className="text-purple-200/80 text-lg md:text-xl mb-4 max-w-2xl mx-auto leading-relaxed">
               Witness the white marble transform from pink to gold to brilliant white as the sun rises over the world&apos;s greatest monument to love.
@@ -226,31 +228,46 @@ export default function SunriseTajMahalTourPage() {
               <p className="text-stone-500 max-w-2xl mx-auto">Exact sunrise times, recommended departure from Delhi, and gate opening times for every month</p>
             </div>
 
+            {/* Five div columns with no breakpoint put five data columns into about
+                55px each on a 360px phone. It is a month-by-month timing table, so
+                it is a real <table> now and the sitewide rule in globals.css
+                restacks it below 640px into one card per month with every value
+                beside its label. A real table is also what a timings answer can be
+                lifted from. */}
             <div className="bg-white rounded-3xl overflow-hidden shadow-xl border border-stone-100">
-              {/* Table Header */}
-              <div className="grid grid-cols-5 gap-4 p-4 bg-gradient-to-r from-amber-600 to-orange-500 text-white text-sm font-bold">
-                <div>Month</div>
-                <div>Sunrise</div>
-                <div>Leave Delhi</div>
-                <div>Gate Opens</div>
-                <div>Fog Risk</div>
-              </div>
-              {sunriseTimings.map((row, i) => (
-                <div key={i} className={`grid grid-cols-5 gap-4 p-4 text-sm items-center ${i % 2 === 0 ? 'bg-white' : 'bg-amber-50/30'} border-b border-stone-100 last:border-0`}>
-                  <div className="font-semibold text-stone-800">{row.month}</div>
-                  <div className="text-amber-600 font-bold">{row.sunrise}</div>
-                  <div className="text-stone-600">{row.departure}</div>
-                  <div className="text-stone-600">{row.gate}</div>
-                  <div>
-                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                      row.fog === 'High' ? 'bg-red-100 text-red-700' :
-                      row.fog === 'Medium' ? 'bg-amber-100 text-amber-700' :
-                      row.fog === 'Low' ? 'bg-yellow-100 text-yellow-700' :
-                      'bg-emerald-100 text-emerald-700'
-                    }`}>{row.fog}</span>
-                  </div>
-                </div>
-              ))}
+              <table className="w-full text-sm">
+                <caption className="sr-only">
+                  Sunrise time, recommended Delhi departure, gate opening and fog risk for a
+                  sunrise Taj Mahal trip, by month
+                </caption>
+                <thead className="bg-gradient-to-r from-amber-600 to-orange-500 text-white font-bold">
+                  <tr>
+                    <th scope="col" className="p-4 text-left">Month</th>
+                    <th scope="col" className="p-4 text-left">Sunrise</th>
+                    <th scope="col" className="p-4 text-left">Leave Delhi</th>
+                    <th scope="col" className="p-4 text-left">Gate Opens</th>
+                    <th scope="col" className="p-4 text-left">Fog Risk</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sunriseTimings.map((row, i) => (
+                    <tr key={i} className={`${i % 2 === 0 ? 'bg-white' : 'bg-amber-50/30'} border-b border-stone-100`}>
+                      <th scope="row" className="p-4 text-left font-semibold text-stone-800">{row.month}</th>
+                      <td data-label="Sunrise" className="p-4 font-bold text-amber-600">{row.sunrise}</td>
+                      <td data-label="Leave Delhi" className="p-4 text-stone-600">{row.departure}</td>
+                      <td data-label="Gate opens" className="p-4 text-stone-600">{row.gate}</td>
+                      <td data-label="Fog risk" className="p-4">
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+                          row.fog === 'High' ? 'bg-red-100 text-red-700' :
+                          row.fog === 'Medium' ? 'bg-amber-100 text-amber-700' :
+                          row.fog === 'Low' ? 'bg-yellow-100 text-yellow-700' :
+                          'bg-emerald-100 text-emerald-700'
+                        }`}>{row.fog}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

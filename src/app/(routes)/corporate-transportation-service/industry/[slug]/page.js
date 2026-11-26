@@ -351,7 +351,7 @@ export default async function IndustryPage({ params }) {
                   </div>
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                  We Understand
+                  We Understand{' '}
                   <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text">{industry.name} Needs</span>
                 </h2>
                 <p className="text-xl text-slate-600 max-w-3xl mx-auto">
@@ -465,7 +465,7 @@ export default async function IndustryPage({ params }) {
                 </div>
 
                 <h2 className="font-display-serif text-5xl md:text-7xl font-bold text-white mt-10 mb-6 leading-tight">
-                  Serving
+                  Serving{' '}
                   <span className="block mt-2 text-gold-foil">
                     All 9 Cities
                   </span>
@@ -531,7 +531,7 @@ export default async function IndustryPage({ params }) {
                   </div>
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                  What Makes Us
+                  What Makes Us{' '}
                   <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text">Different</span>
                 </h2>
               </div>
@@ -592,7 +592,7 @@ export default async function IndustryPage({ params }) {
                   <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">Got Questions?</span>
                 </div>
                 <h2 className="font-display-serif text-4xl md:text-6xl font-bold text-slate-900 mb-6">
-                  Frequently Asked
+                  Frequently Asked{' '}
                   <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text">Questions</span>
                 </h2>
                 <p className="text-xl text-slate-500 max-w-2xl mx-auto">
@@ -670,10 +670,10 @@ export default async function IndustryPage({ params }) {
                 </div>
 
                 <h2 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Ready to
+                  Ready to{' '}
                   <span className="block text-gold-foil">
                     Streamline Your
-                  </span>
+                  </span>{' '}
                   <span className="block">{industry.name} Transport?</span>
                 </h2>
 

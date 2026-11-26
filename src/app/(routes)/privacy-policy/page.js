@@ -1,5 +1,6 @@
 import PrivacyClient from "./PrivacyClient";
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 export const revalidate = 3600;
 
@@ -53,7 +54,7 @@ export default function PrivacyPolicyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <PrivacyClient />
+      <PrivacyClient heroImage={getPageHero("privacy-policy")} />
     </>
   );
 }

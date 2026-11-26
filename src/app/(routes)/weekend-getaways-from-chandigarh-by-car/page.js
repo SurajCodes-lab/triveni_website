@@ -8,6 +8,7 @@ import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 // servedHref: two destination slugs here are redirect sources, so the ItemList
 // markup was publishing a URL that 301s instead of the page actually served.
 import { servedHref } from '@/lib/seo/route-exists';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = 'weekend-getaways-from-chandigarh-by-car';
 export const revalidate = 3600;
@@ -180,6 +181,7 @@ export default function WeekendGetawaysFromChandigarhPage() {
                   <br />{' '}
                   <span className="text-slate-500 text-3xl md:text-4xl font-light">from The City Beautiful</span>
                 </h1>
+                <PageHeroImage slug="weekend-getaways-from-chandigarh-by-car" />
                 <p className="speakable-lead text-slate-400 text-lg mb-10 max-w-xl leading-relaxed">
                   The best weekend getaways from Chandigarh by car include Kasauli, Shimla, Manali, Dharamshala, Dalhousie and Khajjiar. Triveni Cabs™ runs all-inclusive AC cabs covering fuel, tolls and driver allowance — 18 hill, adventure and spiritual escapes from 30 minutes to 12 hours away.
                 </p>

@@ -9,6 +9,7 @@ import {
 } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 export const revalidate = 3600;
 
@@ -646,7 +647,7 @@ export default function TourGuidePage() {
         <script key={`cmp-${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }} />
       ))}
 
-      <TourGuideClient faqs={TOUR_GUIDE_FAQS} languageRows={GUIDE_LANG_ROWS} compareRows={LICENSE_COMPARE_ROWS} />
+      <TourGuideClient heroImage={getPageHero("tour-guide")} faqs={TOUR_GUIDE_FAQS} languageRows={GUIDE_LANG_ROWS} compareRows={LICENSE_COMPARE_ROWS} />
     </>
   );
 }

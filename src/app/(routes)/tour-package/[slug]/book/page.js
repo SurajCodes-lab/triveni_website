@@ -462,6 +462,35 @@ export default function BookingPage({ params }) {
           </div>
         </div>
 
+        {/* The package being booked. These 18 pages carried no photograph at
+            all — a form asking for a deposit, with nothing showing what the
+            deposit is for. The image is the one the package's own page uses, so
+            the reader sees the same picture they clicked through from.
+            A plain <img> at high fetch priority rather than an image placed
+            after hydration, since it is the largest element above the fold. */}
+        {packageInfo.image && (
+          <div className="mx-auto max-w-7xl px-4 pt-6">
+            <div className="relative overflow-hidden rounded-2xl">
+              <img
+                src={packageInfo.image}
+                alt={`${packageInfo.title} — ${packageInfo.duration}`}
+                fetchPriority="high"
+                decoding="async"
+                className="h-48 w-full object-cover sm:h-64"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-white/80">
+                  {packageInfo.duration} · from {packageInfo.price}
+                </p>
+                <p className="mt-1 text-xl font-bold text-white sm:text-2xl">
+                  {packageInfo.title}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         <DirectAnswer
           heading={`How much is the ${packageInfo.title} and what does it include?`}
           lead={bookLead}

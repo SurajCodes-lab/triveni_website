@@ -5,6 +5,7 @@ import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, ArrowRight, Star, Shield, Clock } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -76,6 +77,7 @@ export default function Page() {
           <h1 className="font-display-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
             Pilgrimage Cabs — Darshan Taxi Service Across India
           </h1>
+          <PageHeroImage slug="pilgrimage-cabs" />
           <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-white/70 leading-relaxed">
             Travel to your sacred destinations in comfort and safety with a verified, respectful driver. From Char Dham in the Himalayas to Mathura-Vrindavan, Ayodhya, Vaishno Devi and Amritsar — we plan the route, handle the mountain roads and wait while you darshan. One upfront fare, no surge, AC included.
           </p>

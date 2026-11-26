@@ -3,6 +3,7 @@ import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCirc
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -116,9 +117,10 @@ export default function KanwarYatraCabHaridwar() {
               </div>
 
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-[1.05]">
-                Kanwar Yatra{' '}{' '}<br />{' '}
+                Kanwar Yatra{' '}<br />{' '}
                 <span className="text-transparent bg-gradient-to-r from-orange-400 via-amber-300 to-orange-400 bg-clip-text">Cab to Haridwar</span>
               </h1>
+              <PageHeroImage slug="kanwar-yatra-cab-haridwar" />
 
               <p className="text-xl md:text-2xl text-indigo-100/70 mb-4 max-w-2xl mx-auto">
                 Safe AC <Link href="/outstation-cabs" className="text-orange-300 underline underline-offset-2 hover:text-white transition-colors">outstation cab transport</Link> from Delhi, Noida, Ghaziabad. Midnight departures. <Link href="/safety" className="text-orange-300 underline underline-offset-2 hover:text-white transition-colors">GPS-tracked, verified vehicles</Link> for your sacred yatra.

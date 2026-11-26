@@ -1,6 +1,8 @@
 // src/app/tourist-attractions/[city]/page.js
 
 import TouristAttractionsClient from '@/components/TouristAttractionsClient';
+// All 14 city pages shared one generic background photograph.
+import { getCityHeroImage } from '@/utilis/tripCostMedia';
 import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { touristAttractions, getCitiesWithAttractions } from '@/utilis/touristAttractionsData';
 import AEOHead from '@/components/seo/AEOHead';
@@ -141,7 +143,7 @@ export default function TouristAttractionsPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationSchema) }}
       />
       <AEOHead pageType="tour" data={{ url: `/tourist-attractions/${city}`, title: `${cityName} Tourist Attractions`, city: cityName }} />
-      <TouristAttractionsClient data={pageData} />
+      <TouristAttractionsClient data={pageData} heroImage={getCityHeroImage(city)} />
     </>
   );
 }

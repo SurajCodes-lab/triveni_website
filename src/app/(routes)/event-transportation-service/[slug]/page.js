@@ -371,7 +371,7 @@ export default async function EventTypePage({ params }) {
               </div>
 
               <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 leading-tight">
-                Complete {eventType.name}
+                Complete {eventType.name}{' '}
                 <span className="block mt-2 text-transparent bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 bg-clip-text">Solutions</span>
               </h2>
 
@@ -476,7 +476,7 @@ export default async function EventTypePage({ params }) {
               </div>
 
               <h2 className="font-display-serif text-5xl md:text-7xl font-bold text-white mt-10 mb-6 leading-tight">
-                Serving
+                Serving{' '}
                 <span className="block mt-2 text-gold-foil">
                   All 12 Cities
                 </span>
@@ -547,7 +547,7 @@ export default async function EventTypePage({ params }) {
                 <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">Got Questions?</span>
               </div>
               <h2 className="font-display-serif text-4xl md:text-6xl font-bold text-slate-900 mb-6">
-                Frequently Asked
+                Frequently Asked{' '}
                 <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-blue-600 bg-clip-text">Questions</span>
               </h2>
               <p className="text-xl text-slate-500 max-w-2xl mx-auto">
@@ -657,7 +657,7 @@ export default async function EventTypePage({ params }) {
                 </div>
 
                 <h2 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Ready to Make Your
+                  Ready to Make Your{' '}
                   <span className="block text-gold-foil">
                     {eventType.name} Memorable?
                   </span>

@@ -391,12 +391,22 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
         </div>
       </section>
 
-      {/* ============================================== DIRECT-ANSWER LEAD
-          Voice + featured-snippet target — speakable classes preserved. */}
+      {/* ============================================== THE PER-VEHICLE SPLIT
+          Voice + featured-snippet target — speakable classes preserved.
+
+          This section used to be headed "How much is the toll from X to Y?",
+          which is word for word the heading of the standardised Short Answer
+          block higher up the same page. Every one of the 57 pages in this
+          family therefore asked and answered the identical question twice, a
+          few screens apart — and this is the best-ranking family on the site,
+          so it is the last place to look sloppy.
+          The paragraph stays: it splits the figure by vehicle and carries the
+          links to the distance and one-way pages. Only the heading changes, to
+          say what this section actually adds rather than repeat the question. */}
       <section className="border-b border-slate-100 bg-white py-10 sm:py-12">
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
           <h2 className="font-display-serif mb-2 text-lg font-black text-slate-900 sm:text-xl">
-            How much is the toll from {route.origin} to {route.destination}?
+            What a car pays, and what an SUV pays
           </h2>
           <p className="speakable-lead text-sm leading-relaxed text-slate-600 sm:text-base">
             The total toll from {route.origin} to {route.destination} is approximately

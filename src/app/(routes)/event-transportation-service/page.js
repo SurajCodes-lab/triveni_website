@@ -657,7 +657,7 @@ export default function EventTransportationPage() {
                 </div>
               </div>
               <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                Transportation for
+                Transportation for{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text">Every Occasion</span>
               </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
@@ -750,7 +750,7 @@ export default function EventTransportationPage() {
               </div>
 
               <h2 className="font-display-serif text-5xl md:text-7xl font-bold text-white mt-10 mb-6 leading-tight">
-                Event Transport
+                Event Transport{' '}
                 <span className="block mt-2 text-gold-foil">
                   Services
                 </span>
@@ -809,7 +809,7 @@ export default function EventTransportationPage() {
                 <span className="text-white font-semibold text-sm tracking-wider uppercase">Event Fleet</span>
               </div>
               <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                Vehicles for
+                Vehicles for{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text">Every Event</span>
               </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
@@ -910,7 +910,7 @@ export default function EventTransportationPage() {
                 <span className="text-cyan-300 font-semibold text-sm tracking-wider uppercase">Specialized Services</span>
               </div>
               <h2 className="text-4xl md:text-6xl font-black text-white mb-6">
-                Explore by
+                Explore by{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text">Event Type</span>
               </h2>
             </div>
@@ -965,7 +965,7 @@ export default function EventTransportationPage() {
                 <span className="text-white font-semibold text-sm tracking-wider uppercase">Service Locations</span>
               </div>
               <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                Event Hubs
+                Event Hubs{' '}
                 <span className="block text-transparent bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-600 bg-clip-text">We Serve</span>
               </h2>
             </div>
@@ -1045,7 +1045,7 @@ export default function EventTransportationPage() {
               </div>
 
               <h2 className="font-display-serif text-5xl md:text-7xl font-bold text-white mt-10 mb-6 leading-tight">
-                Event Transport
+                Event Transport{' '}
                 <span className="block mt-2 text-gold-foil">
                   Specialists
                 </span>
@@ -1331,7 +1331,7 @@ export default function EventTransportationPage() {
                 <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">Got Questions?</span>
               </div>
               <h2 className="font-display-serif text-4xl md:text-6xl font-bold text-slate-900 mb-6">
-                Frequently Asked
+                Frequently Asked{' '}
                 <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-blue-600 bg-clip-text">Questions</span>
               </h2>
             </div>
@@ -1446,7 +1446,7 @@ export default function EventTransportationPage() {
                 </div>
 
                 <h2 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Ready to Make Your
+                  Ready to Make Your{' '}
                   <span className="block text-gold-foil">
                     Event Memorable?
                   </span>

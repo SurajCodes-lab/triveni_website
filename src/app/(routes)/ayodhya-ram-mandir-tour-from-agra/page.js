@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Award, Route } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -102,6 +103,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-4 leading-[1.05] tracking-tight">
               Agra <span className="text-transparent bg-gradient-to-r from-amber-300 to-yellow-300 bg-clip-text">to</span> Ayodhya
             </h1>
+            <PageHeroImage slug="ayodhya-ram-mandir-tour-from-agra" />
             <p className="text-2xl md:text-3xl font-bold text-amber-200/80 mb-6">Ram Mandir Tour</p>
             <p className="text-lg text-amber-100/60 mb-10 max-w-2xl mx-auto">400 km via Agra-Lucknow Expressway. Fast, comfortable, and blessed. Direct from Triveni Cabs™ HQ in Agra.</p>
 

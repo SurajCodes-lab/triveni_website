@@ -67,7 +67,7 @@ export default function JodhpurTravelGuidePage() {
     { area: "Circuit House Area", desc: "Upscale residential neighbourhood with premium hotels. Quiet, clean, and well-connected. Near Umaid Bhawan Palace. Ideal for families and luxury travellers seeking peace.", budget: "&#8377;2,000-10,000/night" },
     { area: "PWD Road / Residency Road", desc: "Modern commercial area with business hotels and serviced apartments. Good food options. Centrally located for all Jodhpur attractions. 10-minute drive to both fort and airport.", budget: "&#8377;1,500-8,000/night" },
   ];
-  const trustFeatures = [{ icon: MapPin, title: "Rajasthan Specialists", desc: "Marwar route experts" }, { icon: Landmark, title: "Blue City", desc: "Mehrangarh Fort gateway" }, { icon: Users, title: "5000+ Travellers Served", desc: "Rajasthan tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
+  const trustFeatures = [{ icon: MapPin, title: "Rajasthan Specialists", desc: "Marwar route experts" }, { icon: Landmark, title: "Blue City", desc: "Mehrangarh Fort gateway" }, { icon: Users, title: "10,000+ Travellers Served", desc: "Rajasthan tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "8 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];
   // Article schema with auto-fresh dateModified + Speakable for voice search
   const articleSchema = getArticleSchema({

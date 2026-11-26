@@ -32,7 +32,7 @@ function FAQItem({ question, answer, isOpen, onClick }) {
   );
 }
 
-export default function FAQClient({ categories }) {
+export default function FAQClient({ categories, heroImage = null }) {
   const [openItems, setOpenItems] = useState({});
   const [activeCategory, setActiveCategory] = useState(null);
 
@@ -59,6 +59,20 @@ export default function FAQClient({ categories }) {
           <h1 className="speakable-headline text-3xl md:text-5xl font-bold text-gray-900 mb-4">
             Frequently Asked Questions
           </h1>
+          {/* The page's one photograph. The choice lives in
+              utilis/pageHeroImages.js and arrives as a prop, so this client
+              component does not pull the map into the browser bundle. */}
+          {heroImage?.src && (
+            <figure className="mx-auto my-6 max-w-5xl px-4">
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt || ''}
+                fetchPriority="high"
+                decoding="async"
+                className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-72"
+              />
+            </figure>
+          )}
           <p className="speakable-lead text-lg text-gray-600 max-w-2xl mx-auto">
             Everything you need to know about booking a cab with Triveni Cabs™ — pricing, vehicles, routes, safety, and more.
           </p>

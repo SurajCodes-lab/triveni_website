@@ -4,6 +4,7 @@ import QuickAnswer from '@/components/seo/QuickAnswer';
 import { buildTripSchemaGraph } from '@/utilis/tripSchemaHelper';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import SiblingPages from '@/components/seo/SiblingPages';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 const SLUG = "friends-trip-jibhi";
 const data = friendsTripData["jibhi"];
@@ -59,7 +60,7 @@ export default function FriendsTripPage() {
           ]}
         />
       </div>
-      <FriendsTripClient data={data} />
+      <FriendsTripClient heroImage={getPageHero("friends-trip-jibhi")} data={data} />
       {/* Week 49: the family this page belongs to — an audit found nothing linked to it */}
       <SiblingPages prefix="/friends-trip-" current="/friends-trip-jibhi" title="Friends&rsquo; trips from Delhi, by destination" intro="The same trip planned for the other hill towns and desert forts groups ask for." />
     </>

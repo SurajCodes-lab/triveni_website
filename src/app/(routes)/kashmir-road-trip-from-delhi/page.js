@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { buildStaticService, buildPlaceSchemas, getArticleSchema, getHowToSchema } from '@/utilis/tripSchemaHelper';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = "kashmir-road-trip-from-delhi";
 
@@ -105,6 +106,7 @@ export default function KashmirRoadTripPage() {
                 <br />{' '}
                 <span className="text-blue-500/40 text-3xl md:text-4xl font-light">Road Trip Plan 2026</span>
               </h1>
+              <PageHeroImage slug="kashmir-road-trip-from-delhi" />
 
               <p className="speakable-lead text-blue-200/40 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
                 A Kashmir road trip from Delhi costs from Rs 45,000 (sedan) to Rs 90,000 (premium SUV) with Triveni Cabs™, all-inclusive of fuel, tolls and an experienced mountain driver. Experience Dal Lake houseboats, Gulmarg gondola rides, Pahalgam meadows and Sonmarg glaciers — Paradise on Earth by road.

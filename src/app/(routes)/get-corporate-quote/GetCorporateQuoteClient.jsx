@@ -62,7 +62,7 @@ const employeeRanges = [
 
 const cities = ['Delhi NCR', 'Jaipur', 'Chandigarh', 'Dehradun', 'Agra', 'Multiple Cities'];
 
-export default function GetCorporateQuoteClient() {
+export default function GetCorporateQuoteClient({ heroImage = null }) {
   const [formData, setFormData] = useState({
     companyName: '',
     contactPerson: '',
@@ -199,6 +199,20 @@ ${formData.additionalInfo || 'None'}`;
                 Get Your{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text">Corporate Quote</span>
               </h1>
+              {/* The page's one photograph. The choice lives in
+                  utilis/pageHeroImages.js and arrives as a prop, so this client
+                  component does not pull the map into the browser bundle. */}
+              {heroImage?.src && (
+                <figure className="mx-auto my-6 max-w-5xl px-4">
+                  <img
+                    src={heroImage.src}
+                    alt={heroImage.alt || ''}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-72"
+                  />
+                </figure>
+              )}
 
               <p className="text-xl text-slate-300 mb-8">
                 Fill out the form and our corporate solutions team will create a customized transport proposal for your organization.

@@ -618,7 +618,7 @@ export default function CorporateTransportationPage() {
                 <span className="text-white font-semibold text-sm tracking-wider uppercase">Our Services</span>
               </div>
               <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                Complete Corporate
+                Complete Corporate{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text"> Mobility Solutions</span>
               </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
@@ -1229,7 +1229,7 @@ export default function CorporateTransportationPage() {
               </div>
 
               <h2 className="font-display-serif text-5xl md:text-7xl font-bold text-white mt-10 mb-6 leading-tight">
-                Why Choose
+                Why Choose{' '}
                 <span className="block mt-2 text-gold-foil">
                   Triveni Cabs™?
                 </span>
@@ -1381,7 +1381,7 @@ export default function CorporateTransportationPage() {
                 <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">Got Questions?</span>
               </div>
               <h2 className="font-display-serif text-4xl md:text-6xl font-bold text-slate-900 mb-6">
-                Frequently Asked
+                Frequently Asked{' '}
                 <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text">Questions</span>
               </h2>
               <p className="text-xl text-slate-500 max-w-2xl mx-auto">
@@ -1516,10 +1516,10 @@ export default function CorporateTransportationPage() {
                 </div>
 
                 <h2 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Ready to
+                  Ready to{' '}
                   <span className="block text-gold-foil">
                     Transform Your
-                  </span>
+                  </span>{' '}
                   <span className="block">Corporate Mobility?</span>
                 </h2>
 

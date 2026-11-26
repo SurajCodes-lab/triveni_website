@@ -3,6 +3,7 @@ import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCirc
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -145,6 +146,7 @@ export default function TajMahalTourFromDelhiPage() {
               <span className="block text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text">Taj Mahal</span>{' '}
               <span className="block text-3xl md:text-4xl font-light text-stone-400 mt-3">by Private Car</span>
             </h1>
+            <PageHeroImage slug="taj-mahal-tour-from-delhi" />
 
             <p className="text-stone-400 text-lg mb-8 max-w-2xl mx-auto">
               3-hour scenic drive on Yamuna Expressway. Your personal driver, your pace, your itinerary. From ₹4,500 all-inclusive.
@@ -191,7 +193,7 @@ export default function TajMahalTourFromDelhiPage() {
             {[
               { icon: Shield, label: "GPS Tracked", sub: "Real-time safety" },
               { icon: Star, label: "4.9 Rating", sub: "Google verified" },
-              { icon: Users, label: "5000+ Trips", sub: "Delhi-Agra route" },
+              { icon: Users, label: "10,000+ Trips", sub: "Delhi-Agra route" },
               { icon: Clock, label: "On Time", sub: "99.5% record" },
             ].map((t, i) => (
               <div key={i} className="flex items-center gap-3">
@@ -313,7 +315,7 @@ export default function TajMahalTourFromDelhiPage() {
                   { icon: Route, title: "Fastest Route", desc: "Yamuna Expressway -- 3 hours, not 5 like old NH-2" },
                   { icon: MapPin, title: "Local Expertise", desc: "Agra-based drivers who know every shortcut" },
                   { icon: Shield, title: "All Inclusive", desc: "Tolls, parking, driver allowance -- no surprises" },
-                  { icon: Star, title: "5000+ Trips", desc: "Trusted by thousands on this exact route" },
+                  { icon: Star, title: "10,000+ Trips", desc: "Trusted by thousands on this exact route" },
                 ].map((f, i) => (
                   <div key={i} className="bg-stone-50 rounded-2xl p-5 border border-stone-100">
                     <f.icon className="w-6 h-6 text-amber-500 mb-3" />

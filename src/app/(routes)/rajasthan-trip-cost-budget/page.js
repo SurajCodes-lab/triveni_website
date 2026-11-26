@@ -2,6 +2,7 @@ import { getTripCostBySlug } from '@/utilis/tripCostData';
 import TripCostClient from '@/components/tripcost/TripCostClient';
 import { buildTripCostBareGraph } from '@/utilis/tripSchemaHelper';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 const SLUG = 'rajasthan-trip-cost-budget';
 const data = getTripCostBySlug(SLUG);
@@ -58,7 +59,7 @@ export default function RajasthanTripCostPage() {
       {schemaGraph.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
-      <TripCostClient data={data} />
+      <TripCostClient data={data} media={{ hero: getPageHero("rajasthan-trip-cost-budget") }} />
     </>
   );
 }

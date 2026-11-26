@@ -15,6 +15,7 @@ import { FOUNDER_AUTHOR, EDITORIAL_TEAM, getAllEditorialPersons } from "@/lib/se
 import { BASE_URL, COMPANY_INFO } from "@/lib/seo/constants";
 import { getSpeakableSchema, getArticleSchema } from "@/lib/seo/speakable-helpers";
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -23,7 +24,7 @@ const PAGE_URL = `${BASE_URL}/trust`;
 export const metadata = {
   title: tightenTitle("Trust & Credentials | Triveni Cabs™ — Verified Since 2015"),
   description:
-    tightenDescription("Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, since 2015, 50,000+ trips, verified drivers, full insurance. Read who runs Triveni Cabs™ and why North India travellers trust us."),
+    tightenDescription("Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, since 2015, 10,000+ trips, verified drivers, full insurance. Read who runs Triveni Cabs™ and why North India travellers trust us."),
   keywords: [
     "Triveni Cabs™ trust",
     "Triveni Cabs™ founder",
@@ -143,7 +144,7 @@ export default function TrustPage() {
   const articleSchema = getArticleSchema({
     slug: 'trust',
     headline: 'Trust & Credentials — Triveni Cabs™, Verified Since 2015',
-    description: 'Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, 50,000+ trips since 2015, verified drivers, RTO permits, and full insurance.',
+    description: 'Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, 10,000+ trips since 2015, verified drivers, RTO permits, and full insurance.',
     image: '/images/about_page_hero_section.jpg',
     datePublished: '2015-01-01',
     authorName: 'editorial',
@@ -176,6 +177,7 @@ export default function TrustPage() {
           <h1 className="speakable-headline text-3xl md:text-5xl font-bold text-slate-900 mb-3">
             Trust &amp; Credentials
           </h1>
+          <PageHeroImage slug="trust" />
           <p className="speakable-lead text-lg text-slate-700 leading-relaxed">
             Triveni Cabs™ has operated outstation taxi service from Agra since 2015. This page concentrates
             the trust signals — founder, editorial team, certifications, insurance, awards, and press — that

@@ -207,7 +207,7 @@ export default function SightseeingMainClient({ data, faqData }) {
                   What is published now is the one figure the business can
                   evidence, attributed to where it comes from. */}
               <h2 id="quote-cta-heading" className="mb-6 text-2xl font-black leading-tight md:text-4xl">
-                Rated {VERIFIED.ratingValue} on
+                Rated {VERIFIED.ratingValue} on{' '}
                 <span className="block font-serif italic font-medium bg-gradient-to-r from-emerald-200 via-emerald-400 to-teal-600 bg-clip-text text-transparent">
                   {VERIFIED.source}
                 </span>

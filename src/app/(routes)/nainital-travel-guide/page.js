@@ -69,7 +69,7 @@ export default function NainitalTravelGuidePage() {
     { area: "Bhowali", desc: "A peaceful town 11 km from Nainital on the Kathgodam road. Known for its fruit market and TB sanatorium-era heritage. Budget-friendly with cleaner air. Good base for visiting Bhimtal, Sattal, and Naukuchiatal.", budget: "&#8377;400-3,000/night" },
     { area: "Bhimtal", desc: "A serene lakeside town 22 km from Nainital. Much quieter with its own beautiful lake and island. Ideal for those who want a peaceful Kumaoni experience without crowds. Several resorts with lake views.", budget: "&#8377;500-4,000/night" },
   ];
-  const trustFeatures = [{ icon: Waves, title: "Lake City Experts", desc: "Kumaon specialists" }, { icon: Landmark, title: "Lake District", desc: "India&apos;s beloved hill station" }, { icon: Users, title: "5000+ Trips Done", desc: "Nainital tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
+  const trustFeatures = [{ icon: Waves, title: "Lake City Experts", desc: "Kumaon specialists" }, { icon: Landmark, title: "Lake District", desc: "India&apos;s beloved hill station" }, { icon: Users, title: "10,000+ Trips Done", desc: "Nainital tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "9 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];
   // Article schema with auto-fresh dateModified + Speakable for voice search
   const articleSchema = getArticleSchema({

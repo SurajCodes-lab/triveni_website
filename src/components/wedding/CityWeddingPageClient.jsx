@@ -116,7 +116,7 @@ const CityWeddingHero = ({ city }) => {
           </p>
 
           <p className="mt-4 text-sm md:text-base text-rose-50/85 max-w-xl leading-relaxed">
-            Luxury Wedding Cars • Premium Baraat Tempo Travellers • Professional Chauffeurs<br/>
+            Luxury Wedding Cars • Premium Baraat Tempo Travellers • Professional Chauffeurs{' '}<br/>
             BMW · Audi · Mercedes · Vintage cars · Decorated vehicles
           </p>
 

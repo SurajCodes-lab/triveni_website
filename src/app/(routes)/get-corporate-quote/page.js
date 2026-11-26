@@ -1,5 +1,6 @@
 import GetCorporateQuoteClient from './GetCorporateQuoteClient';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 export const revalidate = 3600;
 
@@ -82,7 +83,7 @@ export default function GetCorporateQuotePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <GetCorporateQuoteClient />
+      <GetCorporateQuoteClient heroImage={getPageHero("get-corporate-quote")} />
     </>
   );
 }

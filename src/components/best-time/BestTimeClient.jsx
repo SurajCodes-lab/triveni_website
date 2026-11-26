@@ -66,7 +66,7 @@ export default function BestTimeClient({ data, relatedDestinations }) {
               <p className="text-white/70 text-sm font-medium uppercase tracking-widest mb-2">Best Time to Visit</p>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[0.95] tracking-tight">
                 {/* Week 56 on-page audit: this was the city name alone, on a page
-                    targeting "best time to visit <city>". The head term is back. */}
+                    targeting "best time to visit <city>". The head term is back. */}{' '}
                 <span className="block text-white/70 text-lg font-bold uppercase tracking-widest leading-normal mb-2 sm:text-xl">Best time to visit</span>{' '}
                 {data.destination}
               </h1>

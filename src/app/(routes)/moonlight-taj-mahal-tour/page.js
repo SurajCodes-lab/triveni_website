@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, ArrowRight, IndianRupee, Moon, Camera, Calendar, Ticket } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -145,6 +146,7 @@ export default function MoonlightTajMahalTourPage() {
               Moonlight{' '}
               <span className="block text-transparent bg-gradient-to-r from-blue-200 via-indigo-200 to-purple-200 bg-clip-text">Taj Mahal Tour</span>
             </h1>
+            <PageHeroImage slug="moonlight-taj-mahal-tour" />
 
             <p className="text-indigo-200/70 text-lg md:text-xl mb-4 max-w-2xl mx-auto leading-relaxed">
               The Taj Mahal glows with an ethereal silver-blue luminescence under the full moon. Only 400 visitors per night. An experience beyond imagination.

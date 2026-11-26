@@ -26,7 +26,7 @@ const GOLD_CTA =
 const GHOST_CTA_DARK =
   'inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-xl transition-colors hover:bg-white/10 lg:w-auto lg:px-5 lg:py-2 lg:text-[13px]';
 
-export default function FriendsTripClient({ data }) {
+export default function FriendsTripClient({ data, heroImage = null }) {
   const phoneNumber = '7668570551';
   const whatsappLink = waHref('Hi Triveni Cabs, I am planning a trip with friends and would like a quote.');
   const [openFaq, setOpenFaq] = useState(null);
@@ -93,6 +93,20 @@ export default function FriendsTripClient({ data }) {
               : <>Friends Trip to <span className="text-gold-foil">{data.destination}</span>{' '}<span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl lg:text-3xl">by Tempo Traveller from Delhi</span></>
             }
           </h1>
+          {/* The page's one photograph. The choice lives in
+              utilis/pageHeroImages.js and arrives as a prop, so this client
+              component does not pull the map into the browser bundle. */}
+          {heroImage?.src && (
+            <figure className="mx-auto my-6 max-w-5xl px-4">
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt || ''}
+                fetchPriority="high"
+                decoding="async"
+                className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-72"
+              />
+            </figure>
+          )}
 
           <p className="speakable-lead mb-4 max-w-3xl text-lg leading-relaxed text-orange-50/85 sm:text-xl">
             A friends trip to {data.destination} from Delhi by Tempo Traveller starts at around Rs {(data.price.perPerson17 || data.price.perPerson12 || 0).toLocaleString()} per person (12-17 seater AC). The full {data.vehicle.type} Tempo Traveller is Rs {(data.price.tempo12 || 0).toLocaleString()} to Rs {(data.price.tempo17 || 0).toLocaleString()}, all-inclusive of toll, parking and driver allowance, with a music system, reclining seats and luggage space for the whole gang.

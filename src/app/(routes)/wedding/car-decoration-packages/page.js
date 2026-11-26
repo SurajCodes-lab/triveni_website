@@ -499,7 +499,7 @@ export default function CarDecorationPage() {
             </div>
 
             <h2 className="font-display-serif text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-              Transform Your<br /><span className="text-gold-foil">Wedding Car</span>
+              Transform Your{' '}<br /><span className="text-gold-foil">Wedding Car</span>
             </h2>
             <p className="text-xl text-slate-300 mb-12 max-w-2xl mx-auto">Beautiful, fresh-flower decoration crafted by our expert team. Make every photograph frame-worthy.</p>
 

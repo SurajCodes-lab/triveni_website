@@ -5,6 +5,7 @@ import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, CheckCircle2, ArrowRight } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -85,6 +86,7 @@ export default function Page() {
           <h1 className="font-display-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
             Char Dham Yatra Taxi Fare From Haridwar
           </h1>
+          <PageHeroImage slug="char-dham-yatra-taxi-fare-from-haridwar" />
           <p className="mt-6 max-w-2xl text-base sm:text-lg text-white/70 leading-relaxed">
             Haridwar is the classic starting point for the Char Dham yatra — Yamunotri, Gangotri, Kedarnath and Badrinath. Here are the exact per-km and package taxi fares for the full circuit, with fuel, driver and AC included. No surge, no hidden charges — just the number you see.
           </p>

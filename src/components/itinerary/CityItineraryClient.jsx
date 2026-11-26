@@ -654,7 +654,7 @@ export default function CityItineraryClient({ data }) {
               <div className="flex items-center justify-center gap-6 md:gap-8 mt-8 text-xs text-white/40">
                 <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Verified Drivers</span>
                 <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> 4.9/5 Rating</span>
-                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> 5000+ Trips</span>
+                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> 10,000+ Trips</span>
               </div>
             </div>
           </div>

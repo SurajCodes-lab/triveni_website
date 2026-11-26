@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar, Heart } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -124,6 +125,7 @@ export default function IndiaRoadTripGuidePage() {
                 for International Tourists
               </span>
             </h1>
+            <PageHeroImage slug="india-road-trip-guide-for-tourists" />
 
             <p className="text-xl text-stone-300 mb-8 max-w-3xl mx-auto leading-relaxed">
               Everything you need to know — visa, currency, safety, cultural tips, best routes, weather, and how to hire a driver. Your complete 2026 India travel handbook.
@@ -204,7 +206,7 @@ export default function IndiaRoadTripGuidePage() {
           <div className="max-w-4xl mx-auto relative z-10">
             <div className="text-center mb-10 sm:mb-16">
               <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                Frequently Asked
+                Frequently Asked{' '}
                 <span className="block text-transparent bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text">Questions</span>
               </h2>
             </div>
@@ -234,7 +236,7 @@ export default function IndiaRoadTripGuidePage() {
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 py-14 sm:py-24 text-center">
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-              Ready to Explore
+              Ready to Explore{' '}
               <span className="block text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 bg-clip-text">India?</span>
             </h2>
             <p className="text-stone-300 text-xl mb-10">Hire an English-speaking driver from $45/day. Safe, comfortable, unforgettable.</p>

@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -309,6 +310,7 @@ export default function ComparisonPage() {
               Corporate Cab Service{' '}
               <span className="block text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text">vs Ola/Uber</span>
             </h1>
+            <PageHeroImage slug="corporate-cab-vs-aggregators" />
 
             <p className="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
               Discover why leading companies across India are switching from ride aggregators to dedicated corporate transportation partners
@@ -377,7 +379,7 @@ export default function ComparisonPage() {
                   </div>
 
                   {/* Table Header */}
-                  <div className="grid grid-cols-4 gap-4 mb-4 pb-4 border-b border-slate-200">
+                  <div className="grid grid-cols-3 md:grid-cols-4 gap-4 mb-4 pb-4 border-b border-slate-200">
                     <div className="font-semibold text-slate-700">Feature</div>
                     <div className="text-center font-semibold text-cyan-600">Triveni Cabs™</div>
                     <div className="text-center font-semibold text-slate-500">Aggregators</div>
@@ -387,7 +389,7 @@ export default function ComparisonPage() {
                   {/* Table Rows */}
                   <div className="space-y-3">
                     {section.items.map((item, iIdx) => (
-                      <div key={iIdx} className="grid grid-cols-4 gap-4 items-center py-3 border-b border-slate-100 last:border-0">
+                      <div key={iIdx} className="grid grid-cols-3 md:grid-cols-4 gap-4 items-center py-3 border-b border-slate-100 last:border-0">
                         <div className="font-medium text-slate-800">{item.feature}</div>
                         <div className="flex justify-center">
                           {item.triveni === true ? (

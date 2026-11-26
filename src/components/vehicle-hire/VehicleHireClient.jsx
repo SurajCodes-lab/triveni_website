@@ -22,7 +22,7 @@ const SPEC_ICONS = {
   Seating: Users, Luggage: Luggage, Fuel: Fuel, AC: Snowflake, Type: Car, 'Per Km': IndianRupee,
 };
 
-export default function VehicleHireClient({ vehicleSpec, routeData, corridorNotes = null }) {
+export default function VehicleHireClient({ vehicleSpec, routeData, corridorNotes = null, hubHref = null, hubLabel = null }) {
   const vehicleImage = getVehicleImage(vehicleSpec.name);
   const whatsappMsg = `Hi, I want to hire a ${vehicleSpec.name} from ${routeData.origin} to ${routeData.destination} (${routeData.distanceKm} km). Please share fare details.`;
 
@@ -54,7 +54,19 @@ export default function VehicleHireClient({ vehicleSpec, routeData, corridorNote
           <nav className="mb-6 flex items-center gap-1.5 text-xs text-white/40">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="text-white/60">{vehicleSpec.name}</span>
+            {/* The vehicle level of this breadcrumb was a plain <span>, so the
+                family's own index page had no link pointing at it from any of
+                its ~20 children — and none from anywhere else either. Five hub
+                pages were built in Week 57 to close 404s and then sat with zero
+                inbound links. The breadcrumb already represented the hub; it
+                just was not a link. */}
+            {hubHref ? (
+              <Link href={hubHref} className="text-white/60 hover:text-white/90 transition-colors">
+                {hubLabel || vehicleSpec.name}
+              </Link>
+            ) : (
+              <span className="text-white/60">{vehicleSpec.name}</span>
+            )}
             <ChevronRight className="w-3 h-3" />
             <span className="text-white/60">{routeData.origin} to {routeData.destination}</span>
           </nav>

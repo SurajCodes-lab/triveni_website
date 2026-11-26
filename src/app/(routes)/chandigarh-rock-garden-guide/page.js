@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, ChevronRight, ArrowRight, Camera, Trees, Calendar, Users, Star } from '@/components/ui/icons';
 import { getArticleSchema, withSpeakableFAQ, getHowToSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -136,9 +137,10 @@ export default function ChandigarhRockGardenGuidePage() {
               <span className="text-amber-300">Rock Garden</span>
             </nav>
             <h1 className="speakable-headline text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
-              Rock Garden of Chandigarh{' '}{' '}<br />{' '}
+              Rock Garden of Chandigarh{' '}<br />{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-rose-300">Nek Chand&#39;s Masterpiece</span>
             </h1>
+            <PageHeroImage slug="chandigarh-rock-garden-guide" />
             <p className="speakable-lead text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-8">
               40 acres. 18 years of secret nighttime building. Sculptures from industrial waste — broken bangles, ceramic shards, bicycle frames, electrical sockets. The complete 2026 visitor&#39;s guide to one of the world&#39;s most extraordinary outsider-art parks.
             </p>

@@ -21,6 +21,7 @@ import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { BASE_URL } from '@/lib/seo/constants';
+import AdventureActivities from '@/components/content/AdventureActivities';
 
 // Keep only the numeric part of a distance / duration so a long-form value
 // cannot eat the whole snippet.
@@ -576,6 +577,10 @@ export default async function BusRoutePage({ params }) {
         />
       )}
       <AEOHead pageType="route" data={{ url: `/bus-routes/${route}`, title: `${originFormatted} to ${destinationFormatted} Bus Service` }} />
+
+      {/* Renders only on the Rishikesh and Haridwar corridors; returns null everywhere else. */}
+
+      <AdventureActivities path={`/bus-routes/${route}`} />
 
       <DynamicBusRoutesClient
         data={{ ...pageData, corridorNotes: getCorridorNotes(route) }}

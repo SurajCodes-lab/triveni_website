@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar, Heart } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -110,6 +111,7 @@ export default function PrivateDriverHirePage() {
                     Driver in India
                   </span>
                 </h1>
+                <PageHeroImage slug="private-driver-hire-india" />
 
                 <p className="text-xl text-stone-300 max-w-lg leading-relaxed">
                   English-speaking chauffeur service for international tourists. Safe, comfortable, and affordable — explore India at your own pace.
@@ -195,7 +197,7 @@ export default function PrivateDriverHirePage() {
                 <span className="text-amber-300 font-semibold text-sm tracking-wider uppercase">Why Choose Us</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                Why International Tourists
+                Why International Tourists{' '}
                 <span className="block text-transparent bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text">Choose Us</span>
               </h2>
             </div>
@@ -355,7 +357,7 @@ export default function PrivateDriverHirePage() {
           <div className="max-w-4xl mx-auto relative z-10">
             <div className="text-center mb-10 sm:mb-16">
               <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                Frequently Asked
+                Frequently Asked{' '}
                 <span className="block text-transparent bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text">Questions</span>
               </h2>
             </div>
@@ -385,7 +387,7 @@ export default function PrivateDriverHirePage() {
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 py-14 sm:py-24 text-center">
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-              Start Planning Your
+              Start Planning Your{' '}
               <span className="block text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 bg-clip-text">India Adventure</span>
             </h2>
             <p className="text-stone-300 text-xl mb-10">English-speaking driver from $45/day. All-inclusive pricing. 24/7 support.</p>

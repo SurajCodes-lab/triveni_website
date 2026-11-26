@@ -97,7 +97,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
 
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-[0.95] tracking-tight mb-3">
                 {/* Week 56 on-page audit: the differentiator was missing entirely,
-                    and the bare H1 collided with travel-options on 18 corridors. */}
+                    and the bare H1 collided with travel-options on 18 corridors. */}{' '}
                 <span className="block text-white/70 text-lg font-bold uppercase tracking-widest leading-normal mb-2 sm:text-xl">Bus vs cab</span>{' '}
                 {route.origin} <span className="text-white/60">to</span>{' '}<br />{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-400">{route.destination}</span>

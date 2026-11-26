@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -72,7 +73,8 @@ export default function TajMahalPrivateTourPage() {
             <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-4 py-2 rounded-full mb-6">
               <Star className="w-4 h-4" /><span className="text-sm font-medium">One of the Seven Wonders of the World</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">Private Taj Mahal Tour{' '}{' '}<br />from Delhi</h1>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">Private Taj Mahal Tour{' '}<br />from Delhi</h1>
+            <PageHeroImage slug="taj-mahal-private-tour-from-delhi" />
             <p className="text-xl text-purple-100 mb-4 max-w-3xl mx-auto">A personal journey to one of humanity&apos;s greatest monuments. Private car, English-speaking driver, sunrise magic, and insider tips.</p>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               <span className="bg-white/10 px-4 py-2 rounded-full text-sm">From $42 (Sedan)</span>

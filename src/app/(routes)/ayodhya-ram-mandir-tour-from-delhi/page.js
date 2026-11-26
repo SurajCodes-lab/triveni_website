@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, IndianRupee, Sparkles, Navigation } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -127,10 +128,11 @@ export default function AyodhyaRamMandirTourFromDelhi() {
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-[1.1] tracking-tight">
-                  Ayodhya{' '}{' '}<br />{' '}
+                  Ayodhya{' '}<br />{' '}
                   <span className="text-transparent bg-gradient-to-r from-amber-300 via-orange-300 to-yellow-300 bg-clip-text">Ram Mandir</span>{' '}<br />{' '}
                   <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-orange-200/80">Tour from Delhi</span>
                 </h1>
+                <PageHeroImage slug="ayodhya-ram-mandir-tour-from-delhi" />
 
                 <p className="text-lg md:text-xl text-orange-100/80 mb-8 max-w-xl leading-relaxed">
                   Embark on a sacred 530 km journey to the magnificent Shri Ram Janmabhoomi Temple. Book our <Link href="/outstation-cabs" className="underline text-amber-300 hover:text-white">outstation cab service</Link> — AC sedan from ₹8,500. Complete darshan assistance with <Link href="/safety" className="underline text-amber-300 hover:text-white">GPS-tracked, verified vehicles</Link>.
@@ -641,7 +643,7 @@ export default function AyodhyaRamMandirTourFromDelhi() {
             </div>
 
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
-              Book Delhi to Ayodhya<br />Ram Mandir Tour
+              Book Delhi to Ayodhya{' '}<br />Ram Mandir Tour
             </h2>
 
             <div className="inline-block bg-white/15 backdrop-blur-xl rounded-3xl p-8 mb-10 border border-white/20 shadow-2xl">

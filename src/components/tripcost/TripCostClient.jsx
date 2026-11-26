@@ -270,7 +270,7 @@ export default function TripCostClient({ data, media }) {
             <span className="text-xs font-bold text-amber-700 uppercase tracking-widest">Cab Fare Breakdown</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight">
-            {data.origin} to {data.destination}
+            {data.origin} to {data.destination}{' '}
             <span className="block text-amber-600">Transportation Cost</span>
           </h2>
         </div>
@@ -342,7 +342,7 @@ export default function TripCostClient({ data, media }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="text-center mb-14">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
-              Itemized Trip
+              Itemized Trip{' '}
               <span className="block bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-300">Expense Sheet</span>
             </h2>
           </div>
@@ -457,7 +457,7 @@ export default function TripCostClient({ data, media }) {
             <span className="text-xs font-bold text-amber-700 uppercase tracking-widest">Save Money</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight">
-            Budget-Saving
+            Budget-Saving{' '}
             <span className="block text-amber-600">Pro Tips</span>
           </h2>
         </div>
@@ -500,7 +500,7 @@ export default function TripCostClient({ data, media }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xl rounded-full px-4 py-2 border border-white/20 mb-6">
             <Star className="w-4 h-4 text-yellow-300 fill-yellow-300" />
-            <span className="text-sm text-white/90 font-medium">Rated 4.9/5 by 5000+ Travelers</span>
+            <span className="text-sm text-white/90 font-medium">Rated 4.9/5 by 10,000+ Travelers</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-6xl font-black text-white tracking-tight mb-4">
             Book Your <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-yellow-200">{data.destination}</span> Cab

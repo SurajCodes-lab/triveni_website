@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, ArrowRight, Car, MapPin, ThumbsUp, Award, Quote } from '@/components/ui/icons';
 import { getSpeakableSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -258,6 +259,7 @@ export default function ReviewsPage() {
             <h1 className="speakable-headline font-display-serif text-xl md:text-2xl font-medium text-rose-100/70 mb-4 max-w-2xl mx-auto">
               Triveni Cabs™ is rated 4.9 out of 5 based on <strong className="text-white font-bold">354</strong> verified customer reviews
             </h1>
+            <PageHeroImage slug="reviews" />
 
             <p className="speakable-lead text-rose-200/50 max-w-lg mx-auto text-sm">
               Real feedback from real travelers who trust Triveni Cabs™ for outstation, airport, wedding, and local cab services across North India.

@@ -381,7 +381,7 @@ export default async function CorporateCityPage({ params }) {
                   <span className="text-cyan-700 font-semibold text-sm tracking-wider uppercase">About Our Service</span>
                 </div>
                 <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">
-                  Corporate Excellence
+                  Corporate Excellence{' '}
                   <span className="block text-transparent bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text">in {cityData.name}</span>
                 </h2>
                 <p className="text-lg text-slate-600 mb-8 leading-relaxed">
@@ -512,7 +512,7 @@ export default async function CorporateCityPage({ params }) {
                 <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">Our Services</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">
-                Complete Corporate Solutions
+                Complete Corporate Solutions{' '}
                 <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text">in {cityData.name}</span>
               </h2>
             </div>
@@ -601,7 +601,7 @@ export default async function CorporateCityPage({ params }) {
                 <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">Got Questions?</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">
-                FAQs About Corporate Transport
+                FAQs About Corporate Transport{' '}
                 <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text">in {cityData.name}</span>
               </h2>
             </div>
@@ -668,7 +668,7 @@ export default async function CorporateCityPage({ params }) {
                 </div>
 
                 <h2 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Start Your Corporate
+                  Start Your Corporate{' '}
                   <span className="block text-gold-foil">
                     Partnership in {cityData.name}
                   </span>

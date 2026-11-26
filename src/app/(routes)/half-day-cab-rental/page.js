@@ -4,6 +4,7 @@ import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getHowToSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 const rental = getRentalBySlug('half-day-cab-rental');
 
@@ -53,7 +54,7 @@ export default function HalfDayCabRentalPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      <RentalPackageClient rental={rental} />
+      <RentalPackageClient heroImage={getPageHero("half-day-cab-rental")} rental={rental} />
     </>
   );
 }

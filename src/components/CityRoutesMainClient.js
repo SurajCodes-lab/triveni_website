@@ -920,7 +920,7 @@ export default function CityRoutesMainClient({ data }) {
               Why Triveni Cabs™?
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-              Trusted by 50,000+ customers for reliable outstation taxi service
+              Trusted by 10,000+ customers for reliable outstation taxi service
             </p>
           </motion.div>
 

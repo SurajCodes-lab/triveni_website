@@ -54,7 +54,7 @@ const SubSection = ({ letter, title, children }) => (
   </div>
 );
 
-export default function PrivacyClient() {
+export default function PrivacyClient({ heroImage = null }) {
   return (
     <div className="min-h-screen bg-white">
       {/* Header Section */}
@@ -70,6 +70,20 @@ export default function PrivacyClient() {
             <h1 className="font-display-serif text-3xl md:text-4xl font-bold text-white mb-4">
               Privacy <span className="text-gold-foil">Policy</span>
             </h1>
+            {/* The page's one photograph. The choice lives in
+                utilis/pageHeroImages.js and arrives as a prop, so this client
+                component does not pull the map into the browser bundle. */}
+            {heroImage?.src && (
+              <figure className="mx-auto my-6 max-w-5xl px-4">
+                <img
+                  src={heroImage.src}
+                  alt={heroImage.alt || ''}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-56 w-full rounded-2xl object-cover shadow-sm sm:h-72"
+                />
+              </figure>
+            )}
 
             <p className="text-gray-400 text-sm">
               Effective Date: January 2026 | Last Updated: January 2026

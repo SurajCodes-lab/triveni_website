@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar, Heart } from '@/components/ui/icons';
 import { getSpeakableSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -167,6 +168,7 @@ export default function SafeTravelIndiaPage() {
                 for Foreign Tourists
               </span>
             </h1>
+            <PageHeroImage slug="safe-travel-india-for-tourists" />
 
             <p className="speakable-lead text-xl text-stone-300 mb-8 max-w-3xl mx-auto leading-relaxed">
               Your comprehensive safety handbook for traveling in India. Transportation, health, scam awareness, emergency numbers, women safety, and solo travel tips.
@@ -219,7 +221,7 @@ export default function SafeTravelIndiaPage() {
               <span className="text-amber-300 font-semibold text-sm tracking-wider uppercase">Travel Safer</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-              Travel Safer with
+              Travel Safer with{' '}
               <span className="block text-transparent bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text">Triveni Cabs™</span>
             </h2>
             <p className="text-stone-400 mb-12 max-w-2xl mx-auto text-lg">
@@ -276,7 +278,7 @@ export default function SafeTravelIndiaPage() {
           <div className="max-w-4xl mx-auto relative z-10">
             <div className="text-center mb-10 sm:mb-16">
               <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                Frequently Asked
+                Frequently Asked{' '}
                 <span className="block text-transparent bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text">Questions</span>
               </h2>
             </div>
@@ -306,7 +308,7 @@ export default function SafeTravelIndiaPage() {
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 py-14 sm:py-24 text-center">
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-              Travel India
+              Travel India{' '}
               <span className="block text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 bg-clip-text">Safely with Us</span>
             </h2>
             <p className="text-stone-300 text-xl mb-10">Verified drivers, GPS tracking, 24/7 support. Your safety is our priority.</p>

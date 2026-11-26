@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -89,6 +90,7 @@ export default function RajasthanDesertCircuitPage() {
                 <br />{' '}
                 <span className="text-yellow-600/40 text-3xl md:text-4xl font-light">Jaisalmer | Jodhpur | Bikaner</span>
               </h1>
+              <PageHeroImage slug="rajasthan-desert-circuit-tour" />
 
               <p className="text-yellow-200/40 text-lg mb-10 max-w-xl leading-relaxed">
                 Golden forts, blue city lanes, camel safaris, and nights under desert stars. The ultimate Thar Desert adventure.

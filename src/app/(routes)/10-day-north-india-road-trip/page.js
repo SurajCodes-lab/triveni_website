@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { buildStaticService, buildPlaceSchemas, getArticleSchema, getHowToSchema } from '@/utilis/tripSchemaHelper';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = "10-day-north-india-road-trip";
 
@@ -153,6 +154,7 @@ export default function NorthIndiaRoadTripPage() {
                   <br />{' '}
                   <span className="text-neutral-600 text-3xl md:text-4xl font-light">The Epic 10-Day Circuit</span>
                 </h1>
+                <PageHeroImage slug="10-day-north-india-road-trip" />
 
                 <p className="speakable-lead text-neutral-400 text-lg mb-10 max-w-xl leading-relaxed">
                   A 10-day North India road trip from Delhi covers Agra, Jaipur, Pushkar, Udaipur, Jodhpur and Jaisalmer, costing from Rs 55,000 (sedan) to Rs 1,20,000 (premium SUV) with Triveni Cabs™, all-inclusive of fuel, tolls and driver allowance. The ultimate circuit of Taj Mahal, royal forts, desert safaris and lake palaces through Rajasthan and back.

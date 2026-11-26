@@ -6,6 +6,7 @@ import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 // servedHref: two destination slugs here are redirect sources, so the ItemList
 // markup was publishing a URL that 301s instead of the page actually served.
 import { servedHref } from '@/lib/seo/route-exists';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = 'weekend-getaways-from-noida-by-car';
 
@@ -174,6 +175,7 @@ export default function WeekendGetawaysFromNoidaPage() {
                 <br />{' '}
                 <span className="text-amber-600/60 text-3xl md:text-5xl font-light tracking-wide">from Noida</span>
               </h1>
+              <PageHeroImage slug="weekend-getaways-from-noida-by-car" />
 
               <p className="speakable-lead text-amber-200/60 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
                 The best weekend getaways from Noida by car include Agra, Haridwar, Rishikesh, Mathura-Vrindavan and Nainital. Triveni Cabs™ runs all-inclusive AC cabs covering fuel, tolls and driver allowance to desert forts, lake palaces, tiger safaris and sacred temples across royal Rajasthan.

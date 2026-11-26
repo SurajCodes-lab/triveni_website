@@ -170,6 +170,19 @@ export default function Page() {
             minWidth={560}
             note="Counts are the attractions written up on each city page, not every sight in the city."
           />
+          {/* /tourist-spots covers the same ground as a single national round-up
+              rather than city by city. The 14 city pages used to carry their
+              breadcrumb to it, which left THIS page — their actual parent, and
+              the only index of all 14 — with no inbound links at all. The
+              breadcrumb now points here, so the link to that page belongs here
+              instead, rather than stranding it. */}
+          <p className="mt-6 text-sm text-slate-600">
+            Prefer one list covering the whole country rather than a city at a time?{' '}
+            <Link href="/tourist-spots" className="font-semibold text-amber-700 underline-offset-2 hover:underline">
+              Tourist spots across India
+            </Link>{' '}
+            is the national round-up.
+          </p>
         </HubSection>
       </CategoryHubClient>
 

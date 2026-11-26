@@ -359,7 +359,7 @@ export default async function EventCityPage({ params }) {
                 <span className="text-white font-semibold text-sm tracking-wider uppercase">Popular Venues</span>
               </div>
               <h2 className="font-display-serif text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                Venues We Serve in
+                Venues We Serve in{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text">{city.name}</span>
               </h2>
             </div>
@@ -398,7 +398,7 @@ export default async function EventCityPage({ params }) {
                 <span className="text-cyan-300 font-semibold text-sm tracking-wider uppercase">Event Services in {city.name}</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
-                All Events We Handle in
+                All Events We Handle in{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text">{city.name}</span>
               </h2>
               <p className="text-xl text-slate-400 max-w-2xl mx-auto">
@@ -476,7 +476,7 @@ export default async function EventCityPage({ params }) {
                 <span className="text-white font-semibold text-sm tracking-wider uppercase">Fleet in {city.name}</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">
-                Vehicles Available in
+                Vehicles Available in{' '}
                 <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text">{city.name}</span>
               </h2>
             </div>
@@ -534,7 +534,7 @@ export default async function EventCityPage({ params }) {
                 <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">FAQ</span>
               </div>
               <h2 className="font-display-serif text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                Common Questions About
+                Common Questions About{' '}
                 <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-blue-600 bg-clip-text">{city.name} Events</span>
               </h2>
             </div>
@@ -594,7 +594,7 @@ export default async function EventCityPage({ params }) {
                 </div>
 
                 <h2 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Ready to Make Your
+                  Ready to Make Your{' '}
                   <span className="block text-gold-foil">
                     {city.name} Event Memorable?
                   </span>

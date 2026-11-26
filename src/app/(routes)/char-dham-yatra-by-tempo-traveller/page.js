@@ -5,6 +5,7 @@ import { BASE_URL, COMPANY_INFO } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, Users, CheckCircle2, ArrowRight } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -70,6 +71,7 @@ export default function Page() {
           <h1 className="font-display-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
             Char Dham Yatra by Tempo Traveller
           </h1>
+          <PageHeroImage slug="char-dham-yatra-by-tempo-traveller" />
           <p className="mt-6 max-w-2xl text-base sm:text-lg text-white/70 leading-relaxed">
             Taking the family or satsang group on the Char Dham yatra? A tempo traveller or Force Urbania keeps everyone together, comfortable and in AC — no splitting across multiple cars. We run 9 to 17-seater group packages from Haridwar and Dehradun with fuel, driver and AC all included in one upfront per-km fare.
           </p>

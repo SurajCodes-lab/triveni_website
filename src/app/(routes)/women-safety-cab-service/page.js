@@ -1,6 +1,7 @@
 import { getSpecialTransportBySlug } from '@/utilis/specialTransportData';
 import SpecialTransportClient from '@/components/special/SpecialTransportClient';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 const service = getSpecialTransportBySlug('women-safety-cab-service');
 
@@ -28,7 +29,7 @@ export default function WomenSafetyCabPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <SpecialTransportClient service={service} />
+      <SpecialTransportClient heroImage={getPageHero("women-safety-cab-service")} service={service} />
     </>
   );
 }

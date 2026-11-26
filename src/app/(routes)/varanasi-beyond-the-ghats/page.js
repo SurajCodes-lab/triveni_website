@@ -2,6 +2,11 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, ArrowRight, Camera, Landmark, Compass, Calendar, Bird, Binoculars, Map, Target } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+// This hero was a gradient with no photograph of the city it is about.
+import { getCityHeroImage } from '@/utilis/tripCostMedia';
+
+const cityHero = getCityHeroImage('varanasi');
+
 
 export const revalidate = 3600;
 
@@ -185,6 +190,28 @@ export default function VaranasiBeyondTheGhatsPage() {
         {/* HERO */}
         <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-teal-950 via-slate-900 to-cyan-950" style={{ backgroundSize: '400% 400%', animation: 'gradient-shift 15s ease infinite' }} />
+          {/* The city itself. This hero was pure gradient, so a page about
+              what to see in Varanasi showed nothing of it. Sits inside the
+              existing absolute stack, under the grid overlay and the blurred
+              orbs, so the composition is unchanged. Decorative — the heading
+              already names the city. */}
+          {cityHero && (
+            <>
+              <img
+                src={cityHero.src}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.22]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-teal-950/80 via-slate-900/70 to-cyan-950/85"
+              />
+            </>
+          )}
+
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%2314b8a6' stroke-width='0.5' fill='none'/%3E%3C/svg%3E")` }} />
           <div className="absolute top-1/3 left-1/6 w-80 h-80 bg-teal-500/20 rounded-full blur-[120px]" />
           <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px]" />

@@ -512,7 +512,7 @@ export const tollReverseRoutes = (createTollRoute) => ({
   }),
 
   "delhi-to-karnal": createTollRoute({
-    slug: "delhi-to-karnal", origin: "delhi", destination: "karnal", totalDistance: 130,
+    slug: "delhi-to-karnal", origin: "Delhi", destination: "Karnal", totalDistance: 130,
     // Sub-segment of delhi-to-chandigarh. The plazas, tariffs and FASTag status are the
     // researched records from that corridor; only the kilometre position is
     // recomputed, measured from delhi instead of karnal.
@@ -535,7 +535,7 @@ export const tollReverseRoutes = (createTollRoute) => ({
   }),
 
   "delhi-to-moradabad": createTollRoute({
-    slug: "delhi-to-moradabad", origin: "delhi", destination: "moradabad", totalDistance: 170,
+    slug: "delhi-to-moradabad", origin: "Delhi", destination: "Moradabad", totalDistance: 170,
     // Sub-segment of delhi-to-nainital. The plazas, tariffs and FASTag status are the
     // researched records from that corridor; only the kilometre position is
     // recomputed, measured from delhi instead of moradabad.

@@ -3,6 +3,7 @@ import { Calendar, ChevronRight, Hourglass } from '@/components/ui/icons';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -201,6 +202,7 @@ export default function LongWeekendCalendar2026() {
             <h1 className="speakable-headline font-display-serif mt-4 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
               Long Weekend Calendar <span className="text-[#FACF2D]">2026</span>
             </h1>
+            <PageHeroImage slug="long-weekend-calendar-2026" />
             <p className="speakable-lead mt-4 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
               Every long weekend left in 2026, with the trip that fits it best and a cab
               to get you there. Plan the whole year from one page — expired weekends
@@ -219,6 +221,21 @@ export default function LongWeekendCalendar2026() {
                 ]}
               />
             </div>
+
+            {/* The 2027 calendar had no inbound link from anywhere on the site
+                — it was published and then left unreachable except through the
+                sitemap. This page is where a reader running out of 2026 dates
+                would look for the next year's. */}
+            <p className="mt-5 text-sm text-white/70">
+              Planning further out?{' '}
+              <Link
+                href="/long-weekend-calendar-2027"
+                className="font-semibold text-[#FACF2D] underline-offset-2 hover:underline"
+              >
+                The 2027 long weekend calendar
+              </Link>{' '}
+              has next year&rsquo;s dates and which of them actually work.
+            </p>
           </div>
         </section>
 

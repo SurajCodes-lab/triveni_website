@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { buildStaticService, buildPlaceSchemas, getArticleSchema, getHowToSchema } from '@/utilis/tripSchemaHelper';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = "7-day-himachal-tour-by-car";
 
@@ -185,6 +186,7 @@ export default function HimachalTourPage() {
                 <br />{' '}
                 <span className="text-green-600/50 text-3xl md:text-4xl font-light">7-Day Tour by Car</span>
               </h1>
+              <PageHeroImage slug="7-day-himachal-tour-by-car" />
 
               <p className="speakable-lead text-green-300/40 text-lg mb-8 max-w-xl leading-relaxed">
                 A 7-day Himachal tour by car covers Shimla, Manali and Dharamshala, costing from Rs 35,000 (sedan) to Rs 80,000 (premium SUV) with Triveni Cabs™, all-inclusive of fuel, tolls and an experienced hill driver. The definitive circuit of snow peaks, cedar forests, Tibetan culture and mountain adventures.

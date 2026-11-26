@@ -381,7 +381,7 @@ export default function BusRoutesPage() {
         "position": 1,
         "name": "Select Your Bus Size",
         "text": "Choose from our fleet of 22, 25, 27, 32, 35, 41, 45, 49, 52, or 56 seater luxury buses based on your group size and requirements.",
-        "image": "https://www.trivenicabs.in/images/bus/fleet.png"
+        "image": "https://www.trivenicabs.in/images/bus/45_SEATER_BUS.jpg"
       },
       {
         "@type": "HowToStep",

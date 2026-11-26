@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Clock, Star, ChevronRight, Shield, Users, Calendar } from '@/components/ui/icons';
 import { buildStaticService, buildPlaceSchemas, getArticleSchema, getHowToSchema } from '@/utilis/tripSchemaHelper';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 const SLUG = "5-day-rajasthan-road-trip-jaipur-udaipur-jodhpur";
 
@@ -115,7 +116,8 @@ export default function RajasthanRoadTripPage() {
             <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-4 py-2 rounded-full mb-6">
               <Calendar className="w-4 h-4" /><span className="text-sm font-medium">5 Days | 3 Royal Cities | 1 Unforgettable Trip</span>
             </div>
-            <h1 className="speakable-headline text-4xl md:text-6xl font-bold mb-6 leading-tight">5-Day Rajasthan Road Trip{' '}{' '}<br />Jaipur &bull; Udaipur &bull; Jodhpur</h1>
+            <h1 className="speakable-headline text-4xl md:text-6xl font-bold mb-6 leading-tight">5-Day Rajasthan Road Trip{' '}<br />Jaipur &bull; Udaipur &bull; Jodhpur</h1>
+            <PageHeroImage slug="5-day-rajasthan-road-trip-jaipur-udaipur-jodhpur" />
             <p className="speakable-lead text-xl text-rose-100 mb-4 max-w-3xl mx-auto">A 5-day Rajasthan road trip covering Jaipur, Udaipur and Jodhpur runs about 1,100 km and costs from Rs 28,000 (sedan) to Rs 40,000 (SUV) with Triveni Cabs™, all-inclusive of fuel, tolls and driver allowance. Explore the Pink City, the City of Lakes and the Blue City — three of India&apos;s most iconic destinations in one perfect road trip.</p>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               <span className="bg-white/10 px-4 py-2 rounded-full text-sm">Sedan ₹28,000</span>

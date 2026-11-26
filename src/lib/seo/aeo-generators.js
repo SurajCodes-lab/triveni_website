@@ -267,8 +267,11 @@ export function generateQuotableStats(context = {}) {
   const baseStats = {
     company: {
       yearsInBusiness: new Date().getFullYear() - parseInt(COMPANY_INFO.foundingDate),
-      totalTrips: '50,000+',
-      happyCustomers: '25,000+',
+      // One figure, site-wide. These read 50,000+ and 25,000+ while 4,254
+      // pages said 10,000+ and others said 5,000 — the same business with
+      // five different numbers, some of them on one page.
+      totalTrips: '10,000+',
+      happyCustomers: '10,000+',
       rating: AGGREGATE_RATING.ratingValue,
       reviewCount: AGGREGATE_RATING.reviewCount,
       citiesServed: SERVICE_AREAS.length,

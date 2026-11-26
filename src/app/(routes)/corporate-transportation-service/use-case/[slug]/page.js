@@ -345,7 +345,7 @@ export default async function UseCasePage({ params }) {
                   </div>
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                  Simple
+                  Simple{' '}
                   <span className="block text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text">4-Step Process</span>
                 </h2>
               </div>
@@ -412,7 +412,7 @@ export default async function UseCasePage({ params }) {
                 </div>
 
                 <h2 className="text-5xl md:text-7xl font-black text-white mt-10 mb-6 leading-tight">
-                  Everything You Need
+                  Everything You Need{' '}
                   <span className="block mt-2 text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text">
                     For {useCase.name}
                   </span>
@@ -471,7 +471,7 @@ export default async function UseCasePage({ params }) {
                   </div>
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                  Flexible
+                  Flexible{' '}
                   <span className="block text-transparent bg-gradient-to-r from-green-500 via-emerald-500 to-teal-600 bg-clip-text">Pricing Models</span>
                 </h2>
                 <p className="text-xl text-slate-600 max-w-3xl mx-auto">
@@ -580,7 +580,7 @@ export default async function UseCasePage({ params }) {
                 </div>
 
                 <h2 className="text-5xl md:text-7xl font-black text-white mt-10 mb-6 leading-tight">
-                  Why Choose Our
+                  Why Choose Our{' '}
                   <span className="block mt-2 text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text">
                     {useCase.name}
                   </span>
@@ -634,7 +634,7 @@ export default async function UseCasePage({ params }) {
                   <span className="text-white font-semibold text-sm tracking-wider uppercase">Vehicle Options</span>
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                  Choose Your
+                  Choose Your{' '}
                   <span className="block text-transparent bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 bg-clip-text">Vehicle</span>
                 </h2>
               </div>
@@ -695,7 +695,7 @@ export default async function UseCasePage({ params }) {
                   <span className="text-white font-semibold text-sm tracking-wider uppercase">Executive Fleet</span>
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                  Premium
+                  Premium{' '}
                   <span className="block text-transparent bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 bg-clip-text">Vehicles</span>
                 </h2>
               </div>
@@ -759,7 +759,7 @@ export default async function UseCasePage({ params }) {
                   <span className="text-white font-semibold text-sm tracking-wider uppercase">Shuttle Types</span>
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
-                  Shuttle
+                  Shuttle{' '}
                   <span className="block text-transparent bg-gradient-to-r from-violet-500 via-purple-500 to-pink-600 bg-clip-text">Solutions</span>
                 </h2>
               </div>
@@ -819,7 +819,7 @@ export default async function UseCasePage({ params }) {
                   <span className="text-indigo-700 font-semibold text-sm tracking-wider uppercase">Got Questions?</span>
                 </div>
                 <h2 className="font-display-serif text-4xl md:text-6xl font-bold text-slate-900 mb-6">
-                  Frequently Asked
+                  Frequently Asked{' '}
                   <span className="block text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text">Questions</span>
                 </h2>
               </div>
@@ -885,7 +885,7 @@ export default async function UseCasePage({ params }) {
                 </div>
 
                 <h2 className="font-display-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Ready to Get Started
+                  Ready to Get Started{' '}
                   <span className="block text-gold-foil">
                     With {useCase.name}?
                   </span>

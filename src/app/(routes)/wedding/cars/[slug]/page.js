@@ -384,7 +384,7 @@ export default async function WeddingCarModelPage({ params }) {
               <div>
                 <span className={`text-xs font-bold ${colors.accent} tracking-[0.3em] uppercase`}>Why {carModel.brand}?</span>
                 <h2 className="text-5xl md:text-6xl font-black text-white mt-4 mb-8 leading-tight">
-                  The Art of
+                  The Art of{' '}
                   <span className={`block text-transparent bg-gradient-to-r ${colors.primary} bg-clip-text`}>Wedding Luxury</span>
                 </h2>
                 <p className="text-lg text-white/40 leading-relaxed mb-10">{carModel.description}</p>
@@ -453,7 +453,7 @@ export default async function WeddingCarModelPage({ params }) {
             <div className="text-center mb-10 sm:mb-16">
               <span className={`text-xs font-bold ${colors.accent} tracking-[0.3em] uppercase`}>Knowledge Base</span>
               <h2 className="text-5xl md:text-6xl font-black text-white mt-3">
-                Frequently Asked
+                Frequently Asked{' '}
                 <span className={`block text-transparent bg-gradient-to-r ${colors.primary} bg-clip-text`}>Questions</span>
               </h2>
             </div>

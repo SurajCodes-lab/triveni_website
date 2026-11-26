@@ -863,7 +863,7 @@ export default function CityServiceClient({
               Why Choose Our Taxi Service in {formattedCityName}?
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-              Trusted by 50,000+ customers for reliable cab booking in {formattedCityName}
+              Trusted by 10,000+ customers for reliable cab booking in {formattedCityName}
             </p>
           </motion.div>
 
@@ -1245,8 +1245,12 @@ export default function CityServiceClient({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
+            {/* Was "Why Choose Our Taxi Service in {city}" — word for word the
+                heading of the feature grid several sections above, on all 46
+                city pages. The grid answers "why us" in bullets; this is the
+                long-form detail, so it is named for that. */}
             <h2 className="text-2xl md:text-4xl font-black text-slate-900 mb-8">
-              Why Choose Our Taxi Service in {formattedCityName}
+              Taxi service in {formattedCityName}, in detail
             </h2>
 
             <div className="prose prose-lg max-w-none text-slate-700 space-y-6">

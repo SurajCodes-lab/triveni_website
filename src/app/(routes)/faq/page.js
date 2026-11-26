@@ -2,6 +2,7 @@ import FAQClient from "./FAQClient";
 import { AGGREGATE_RATING, COMPANY_INFO, BASE_URL } from "@/lib/seo/constants";
 import { getSpeakableSchema, getArticleSchema } from "@/lib/seo/speakable-helpers";
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import { getPageHero } from '@/utilis/pageHeroImages';
 
 export const revalidate = 3600;
 
@@ -210,7 +211,7 @@ export default function FAQPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <FAQClient categories={faqCategories} />
+      <FAQClient heroImage={getPageHero("faq")} categories={faqCategories} />
     </>
   );
 }

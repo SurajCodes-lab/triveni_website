@@ -3,6 +3,7 @@ import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCirc
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -152,6 +153,7 @@ export default function SameDayTajMahalTourPage() {
                   <span className="block text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text">Taj Mahal</span>{' '}
                   <span className="block text-3xl md:text-4xl font-light text-stone-400 mt-3">Tour by Private Car</span>
                 </h1>
+                <PageHeroImage slug="same-day-taj-mahal-tour" />
 
                 <p className="text-stone-400 text-lg mb-8 max-w-lg leading-relaxed">
                   Witness the world&apos;s greatest monument to love. Sunrise golden hour, expert photography guidance, private AC cab from your city.
@@ -241,23 +243,36 @@ export default function SameDayTajMahalTourPage() {
               <p className="text-stone-500 max-w-2xl mx-auto">Everything you need to know before visiting. Timings: 30 minutes before sunrise to 30 minutes before sunset. Closed every Friday.</p>
             </div>
 
+            {/* Four div columns fixed at every width, so a phone got four data
+                columns of roughly 70px with a Notes column of prose inside one of
+                them. Now a real <table>: the sitewide rule in globals.css restacks
+                it below 640px into one card per visitor category with each value
+                beside its label. The restack chrome mixes from the inherited text
+                colour, so it works on this dark panel without extra overrides. */}
             <div className="bg-stone-900 rounded-3xl overflow-hidden shadow-2xl border border-stone-800">
-              {/* Table Header */}
-              <div className="grid grid-cols-4 gap-4 p-5 bg-gradient-to-r from-amber-600 to-yellow-500 text-stone-900 font-bold text-sm">
-                <div>Category</div>
-                <div>Entry Fee</div>
-                <div>Mausoleum</div>
-                <div>Notes</div>
-              </div>
-              {/* Table Rows */}
-              {entryDetails.map((row, i) => (
-                <div key={i} className={`grid grid-cols-4 gap-4 p-5 items-center ${i % 2 === 0 ? 'bg-stone-900' : 'bg-stone-800/50'} border-b border-stone-800 last:border-0`}>
-                  <div className="text-white font-semibold">{row.category}</div>
-                  <div className="text-amber-300 font-bold text-lg">{row.fee}</div>
-                  <div className="text-stone-400">{row.mausoleum}</div>
-                  <div className="text-stone-500 text-sm">{row.notes}</div>
-                </div>
-              ))}
+              <table className="w-full text-sm">
+                <caption className="sr-only">
+                  Taj Mahal entry fee, mausoleum charge and conditions by visitor category
+                </caption>
+                <thead className="bg-gradient-to-r from-amber-600 to-yellow-500 text-stone-900 font-bold">
+                  <tr>
+                    <th scope="col" className="p-5 text-left">Category</th>
+                    <th scope="col" className="p-5 text-left">Entry Fee</th>
+                    <th scope="col" className="p-5 text-left">Mausoleum</th>
+                    <th scope="col" className="p-5 text-left">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {entryDetails.map((row, i) => (
+                    <tr key={i} className={`${i % 2 === 0 ? 'bg-stone-900' : 'bg-stone-800/50'} border-b border-stone-800`}>
+                      <th scope="row" className="p-5 text-left font-semibold text-white">{row.category}</th>
+                      <td data-label="Entry fee" className="p-5 text-lg font-bold text-amber-300">{row.fee}</td>
+                      <td data-label="Mausoleum" className="p-5 text-stone-400">{row.mausoleum}</td>
+                      <td data-label="Notes" className="p-5 text-stone-500">{row.notes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">

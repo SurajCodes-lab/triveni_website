@@ -2,6 +2,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Navigation } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
@@ -130,10 +131,11 @@ export default function PrayagrajSangamTour() {
                 </div>
 
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.08]">
-                  Prayagraj{' '}{' '}<br />{' '}
+                  Prayagraj{' '}<br />{' '}
                   <span className="text-transparent bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-300 bg-clip-text">Triveni Sangam</span>{' '}
                   <br />Tour
                 </h1>
+                <PageHeroImage slug="prayagraj-sangam-tour" />
 
                 <p className="text-lg md:text-xl text-blue-100/70 mb-8 max-w-lg leading-relaxed">
                   Experience the divine power of the holiest confluence. Where Ganga, Yamuna, and Saraswati meet. 2-3 day <Link href="/outstation-cabs" className="text-cyan-300 underline underline-offset-2 hover:text-white transition-colors">outstation cab packages</Link> from Delhi starting at ₹10,500 with <Link href="/safety" className="text-cyan-300 underline underline-offset-2 hover:text-white transition-colors">GPS-tracked, verified vehicles</Link>.

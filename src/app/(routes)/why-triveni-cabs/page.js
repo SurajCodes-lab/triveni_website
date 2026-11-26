@@ -104,7 +104,7 @@ export default function WhyTriveniCabsPage() {
               { value: '10,000+', label: 'Happy Customers' },
               { value: '4.9★', label: 'Google Rating' },
               { value: '100+', label: 'Cities Covered' },
-              { value: '50,000+', label: 'Trips Completed' },
+              { value: '10,000+', label: 'Trips Completed' },
             ],
           },
           {
