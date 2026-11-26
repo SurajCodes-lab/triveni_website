@@ -5,20 +5,24 @@ import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { OUTSTATION_MIN_KM, PER_KM } from '@/utilis/pricing';
 import { rateText } from '@/utilis/groupVehicleRates';
+import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
 
 export const metadata = {
-  title: tightenTitle('Taxi Fare Calculator India 2026 — Cab, Tempo & Bus Rates in 10 Seconds'),
+  // Two queries bring people here: "taxi fare calculator" and "cab fare
+  // calculator". The old title carried the first as a phrase and only the
+  // word "Cab" from the second, so it matched one of the two properly.
+  title: tightenTitle('Taxi & Cab Fare Calculator 2026 — Sedan, SUV, Tempo Rates'),
   description:
     tightenDescription('Free taxi fare calculator: sedan ₹11/km, SUV ₹15–18/km, tempo traveller from ₹24/km, bus from ₹30/km. Enter your route, get the all-inclusive fare instantly — fuel, driver and GST included.'),
   keywords:
     'taxi fare calculator, cab fare calculator india, outstation cab fare calculator, tempo traveller fare calculator, delhi taxi fare per km, cab rate calculator 2026',
   alternates: { canonical: `${BASE}/fare-calculator` },
   openGraph: {
-    title: 'Taxi Fare Calculator — Instant All-Inclusive Cab Rates',
+    title: 'Taxi & Cab Fare Calculator — Instant All-Inclusive Rates',
     description:
       'Work out any one-way or round-trip fare in seconds. Sedan ₹11/km · SUV ₹15–18 · Tempo from ₹24 · Bus ₹30+. No hidden charges.',
     url: `${BASE}/fare-calculator`,
@@ -132,6 +136,7 @@ export default function FareCalculatorPage() {
             <h1 className="speakable-headline font-display-serif mt-4 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
               Taxi Fare <span className="text-[#FACF2D]">Calculator</span>
             </h1>
+            <PageHeroImage slug="fare-calculator" />
             <p className="speakable-lead mt-4 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
               The exact per-km rates we quote on the phone, in a calculator. Distance ×
               rate, all-inclusive — fuel, driver and GST in; tolls at actuals. Save this
