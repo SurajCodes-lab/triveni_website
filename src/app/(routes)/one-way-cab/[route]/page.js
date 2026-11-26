@@ -20,6 +20,7 @@ import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
 import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { BASE_URL } from '@/lib/seo/constants';
+import AdventureActivities from '@/components/content/AdventureActivities';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
@@ -44,14 +45,57 @@ export async function generateMetadata({ params }) {
   }
 
   // Varied title formulas (cycled by slug hash) so titles are not identical across all 59 routes
+  //
+  // WEEK 58 REWRITE — why these four changed
+  // ----------------------------------------
+  // This family sits at position 23.5 while /distance sits at 8.5 on the same
+  // corridors. Four explanations were measured and ruled out: inbound internal
+  // links (this is the MOST linked family on the site, 5,082 body links),
+  // content duplication (12-27%, low), content volume (these are the longest
+  // pages on the site at ~4,150 words) and page weight (r = +0.05 against
+  // position). What was left was what the titles actually spend their budget on.
+  //
+  // Audited across all 180 built pages, the old four variants produced:
+  //   26% opened with "Book" - an instruction, not an answer
+  //   20% carried "Save 50%"
+  //   26% carried "24x7"
+  //   only 26% carried the distance, and only 14% the duration
+  //
+  // /distance carries both figures on all 206 of its pages. Those are the
+  // numbers a searcher is checking before they click, and we were spending the
+  // budget on filler instead. Every variant below now carries the fare AND the
+  // distance, so the concrete figures are on 100% of pages rather than a quarter.
+  //
+  // "Save 50%" is also gone because it is not true against our own published
+  // price. savingsPercent is hardcoded "50%" and compares against sedan * 2
+  // (Rs 6,600 on a Rs 3,300 corridor), but the /round-trip family publishes
+  // Rs 5,940 for the same journey - a real saving of 44.4%. Quoting a discount
+  // against a round-trip price we do not charge is an overstatement, so the
+  // claim is dropped rather than restated.
+  //
+  // "One Way Drop" replaces the bare "One Way Cab" on two variants. It is the
+  // term customers actually use for a drop-only transfer, and it keeps this
+  // family off the exact phrasing /distance already wins on ("Cab Rs X One Way
+  // - N km, H hrs"). /distance is not being touched: it ranks 8.5 and works.
   const titleVariants = [
-    `${route.from} to ${route.to} One Way Cab from ${route.oneWayFares.sedan} — Save ${route.savingsPercent}`,
-    `One Way Cab ${route.from} to ${route.to} | ${route.time} · ${route.oneWayFares.sedan} Sedan`,
-    `${route.from} ${route.to} One Way Taxi | ${route.distance} · ₹11/km Sedan`,
-    `Book ${route.from} to ${route.to} One Way Cab @ ${route.oneWayFares.sedan} | 24×7`,
+    `${route.from} to ${route.to} One Way Drop ${route.oneWayFares.sedan} — ${route.distance}`,
+    `${route.from} to ${route.to} One Way Cab ${route.oneWayFares.sedan} · ${route.distance}, ${route.time}`,
+    `One Way Drop Taxi ${route.from} to ${route.to} — ${route.oneWayFares.sedan}, ${route.distance}`,
+    // No trailing qualifier on this one at all. tightenTitle trims whole words
+    // off the tail to meet the 58-character budget, and every phrase tried here
+    // got stranded by it: "No Return Fare" became "...No Return" on 32
+    // corridors, reading as though no return is offered; "Drop Only" became
+    // "...Drop" on 11 more. Moving the word next to the fare stopped the
+    // stranding but produced "...240 km, Rs 3,300 Drop", which reads as an
+    // instruction to drop Rs 3,300.
+    //
+    // Variants 1 and 3 already carry "One Way Drop", so the distinction is
+    // covered across the family and this one is simply left complete.
+    `One Way Cab ${route.from} to ${route.to} — ${route.distance}, ${route.oneWayFares.sedan}`,
   ];
   const h = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 0);
-  // 45-char budget: the root layout appends ' | Triveni Cabs' after this.
+  // Full 58-character display budget: the root layout's ' | Triveni Cabs'
+  // template was removed in Week 53, so nothing is appended after this.
   const title = tightenTitle(titleVariants[Math.abs(h) % titleVariants.length]);
 
   // Fare-first snippet: the concrete numbers lead so the SERP result answers
@@ -113,7 +157,10 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL('https://www.trivenicabs.in'),
     alternates: { canonical: `/one-way-cab/${slug}` },
     openGraph: {
-      title: `${route.from} → ${route.to} One Way Cab @ ${route.oneWayFares.sedan} | Save ${route.savingsPercent}`,
+      // Week 58: "Save 50%" removed here too. See the note on titleVariants —
+      // the figure is hardcoded and measured against sedan * 2, not against the
+      // round-trip fare we actually publish.
+      title: `${route.from} → ${route.to} One Way Drop ${route.oneWayFares.sedan} · ${route.distance}`,
       description: `${route.distance} in ${route.time}. Sedan ${route.oneWayFares.sedan}, Ertiga ${route.oneWayFares.ertiga}, Innova ${route.oneWayFares.innova}. Doorstep pickup, verified drivers, FASTag included.`,
       type: 'website',
       locale: 'en_IN',
@@ -123,8 +170,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${route.from} → ${route.to} One Way Cab · ${route.oneWayFares.sedan}`,
-      description: `${route.distance} in ${route.time}. Save ${route.savingsPercent}. 24×7 booking via call or WhatsApp.`,
+      title: `${route.from} → ${route.to} One Way Drop · ${route.oneWayFares.sedan}`,
+      description: `${route.distance} in ${route.time}. Sedan ${route.oneWayFares.sedan}, Ertiga ${route.oneWayFares.ertiga}, Innova ${route.oneWayFares.innova}. Drop only — no return fare charged.`,
       creator: '@trivenicabs',
       site: '@trivenicabs',
       images: [ogImage],
@@ -360,6 +407,10 @@ export default async function OneWayCabRoutePage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }} />
       <AEOHead pageType="route" data={{ url: `/one-way-cab/${slug}`, title: `One Way Cab ${route.from} to ${route.to}`, origin: route.from, destination: route.to, city: route.from }} />
+
+      {/* Renders only on the Rishikesh and Haridwar corridors; returns null everywhere else. */}
+
+      <AdventureActivities path={`/one-way-cab/${slug}`} />
 
       <OneWayCabRouteClient
         corridorNotes={getCorridorNotes(slug)}
