@@ -201,7 +201,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Taj Mahal</strong>, one of the Seven Wonders of the World, stands as an eternal symbol of love and India's most iconic monument. Built by Mughal Emperor Shah Jahan in memory of his beloved wife Mumtaz Mahal, this UNESCO World Heritage Site attracts over 8 million visitors annually. If you're planning to visit this architectural masterpiece, our <a href="/same-day-agra-tour-from-delhi" class="text-blue-600 hover:underline font-semibold">Agra day tour</a> offers the best experience with skip-the-line access and expert guides.</p>
 
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-amber-500">
-          <h3 class="text-xl font-bold mb-3">Skip the Planning - Book Ready-Made Taj Mahal Tour</h3>
+          <h2 class="text-xl font-bold mb-3">Skip the Planning - Book Ready-Made Taj Mahal Tour</h2>
           <p class="mb-4">Our <a href="/same-day-agra-tour-from-delhi" class="font-bold text-blue-600 hover:underline">Same Day Agra Tour</a> includes hotel pickup, AC car, skip-the-line entry, and expert guide.</p>
           <a href="/same-day-agra-tour-from-delhi" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Taj Mahal Tour - ₹3,500 →</a>
         </div>
@@ -631,7 +631,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Red Fort (Lal Qila)</strong> stands as a powerful symbol of India's rich Mughal heritage and independence history. This UNESCO World Heritage Site in Old Delhi served as the main residence of Mughal emperors for nearly 200 years. Today, it's where the Prime Minister hoists the national flag every Independence Day. Planning to visit? Our <a href="/sightseeing/delhi-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Delhi city tour</a> includes the Red Fort and all major Delhi attractions.</p>
 
         <div class="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-red-600">
-          <h3 class="text-xl font-bold mb-3">Explore Red Fort with Expert Guide</h3>
+          <h2 class="text-xl font-bold mb-3">Explore Red Fort with Expert Guide</h2>
           <p class="mb-4">Our <a href="/sightseeing/delhi-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Old Delhi Heritage Walk</a> covers Red Fort, Jama Masjid, and Chandni Chowk.</p>
           <a href="/sightseeing/delhi-full-day-city-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Heritage Tour - ₹1,800 →</a>
         </div>
@@ -983,7 +983,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Amber Fort (Amer Fort)</strong> stands as one of Rajasthan's most magnificent fortresses, showcasing the perfect blend of Mughal and Rajput architecture. Perched on a hilltop overlooking Maota Lake, this UNESCO World Heritage Site is a must-visit attraction in Jaipur. Our <a href="/sightseeing/jaipur-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Jaipur city tour</a> includes Amber Fort with expert guides and elephant ride options.</p>
 
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-amber-500">
-          <h3 class="text-xl font-bold mb-3">Experience Amber Fort Like Royalty</h3>
+          <h2 class="text-xl font-bold mb-3">Experience Amber Fort Like Royalty</h2>
           <p class="mb-4">Our <a href="/sightseeing/jaipur-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Jaipur Full Day Tour</a> includes Amber Fort, City Palace, Hawa Mahal, and more with expert guide.</p>
           <a href="/sightseeing/jaipur-full-day-city-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Jaipur Tour - ₹2,500 →</a>
         </div>
@@ -1280,7 +1280,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Golden Temple (Harmandir Sahib)</strong>, the holiest shrine in Sikhism, stands as a beacon of spirituality, equality, and selfless service. This stunning golden monument in Amritsar welcomes over 100,000 visitors daily from all faiths, completely free of charge, 24 hours a day. Experience the world's largest community kitchen (langar) serving free meals to everyone, regardless of religion, caste, or creed. Our <a href="/sightseeing/amritsar-golden-temple-wagah-border-tour" class="text-blue-600 hover:underline font-semibold">Amritsar Golden Temple & Wagah Border Tour</a> offers a complete spiritual and cultural experience.</p>
 
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-amber-500">
-          <h3 class="text-xl font-bold mb-3">Experience Golden Temple with Expert Guides</h3>
+          <h2 class="text-xl font-bold mb-3">Experience Golden Temple with Expert Guides</h2>
           <p class="mb-4">Our <a href="/sightseeing/amritsar-golden-temple-wagah-border-tour" class="font-bold text-blue-600 hover:underline">Amritsar Day Tour</a> includes Golden Temple visit, langar experience, and Wagah Border ceremony.</p>
           <a href="/sightseeing/amritsar-golden-temple-wagah-border-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Amritsar Tour - ₹2,800 →</a>
         </div>
@@ -1624,7 +1624,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Qutub Minar</strong>, standing tall at 72.5 meters, is the world's tallest brick minaret and an iconic UNESCO World Heritage Site. This magnificent Indo-Islamic architectural masterpiece has witnessed over 800 years of Delhi's history. Explore the mysterious rust-free Iron Pillar, intricate carvings, and stunning courtyard complex. Our <a href="/sightseeing/delhi-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Delhi Full Day City Tour</a> covers Qutub Minar along with 8+ major Delhi attractions.</p>
 
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-amber-500">
-          <h3 class="text-xl font-bold mb-3">Explore Qutub Minar with Expert Guides</h3>
+          <h2 class="text-xl font-bold mb-3">Explore Qutub Minar with Expert Guides</h2>
           <p class="mb-4">Our <a href="/sightseeing/delhi-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Delhi City Tour</a> includes Qutub Minar, Red Fort, India Gate, Lotus Temple & more.</p>
           <a href="/sightseeing/delhi-full-day-city-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Delhi Tour - ₹2,500 →</a>
         </div>
@@ -2101,7 +2101,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Hawa Mahal (Palace of Winds)</strong>, with its stunning pink sandstone facade adorned with 953 intricately carved windows, stands as Jaipur's most iconic and photographed landmark. This five-story architectural marvel was built in 1799 by Maharaja Sawai Pratap Singh to allow royal ladies to observe street festivals and everyday life without being seen. If you're planning to visit this magnificent palace, our <a href="/sightseeing/jaipur-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Jaipur city tour</a> offers the perfect experience, covering Hawa Mahal, Amber Fort, City Palace, and more.</p>
 
         <div class="bg-gradient-to-r from-pink-50 to-red-50 p-6 rounded-xl my-6 border-l-4 border-pink-500">
-          <h3 class="text-xl font-bold mb-3">Skip the Planning - Book Complete Jaipur Tour</h3>
+          <h2 class="text-xl font-bold mb-3">Skip the Planning - Book Complete Jaipur Tour</h2>
           <p class="mb-4">Our <a href="/sightseeing/jaipur-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Jaipur Full Day City Tour</a> includes Hawa Mahal, Amber Fort, City Palace, Jantar Mantar with AC car and expert guide.</p>
           <a href="/sightseeing/jaipur-full-day-city-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Jaipur Tour - ₹2,500 →</a>
         </div>
@@ -2452,7 +2452,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Agra Fort</strong>, a magnificent UNESCO World Heritage Site, stands as one of India's most impressive Mughal fortresses. This red sandstone marvel served as the main residence of the Mughal emperors for generations and witnessed some of the most pivotal moments in Indian history. From its ramparts, you can enjoy breathtaking views of the Taj Mahal across the Yamuna River. Our <a href="/same-day-agra-tour-from-delhi" class="text-blue-600 hover:underline font-semibold">Agra Same Day Tour</a> covers both Agra Fort and Taj Mahal with expert guides.</p>
 
         <div class="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-red-600">
-          <h3 class="text-xl font-bold mb-3">Experience Agra Fort with Expert Guides</h3>
+          <h2 class="text-xl font-bold mb-3">Experience Agra Fort with Expert Guides</h2>
           <p class="mb-4">Our <a href="/same-day-agra-tour-from-delhi" class="font-bold text-blue-600 hover:underline">Agra Day Tour</a> includes Taj Mahal, Agra Fort, and Fatehpur Sikri with skip-the-line access.</p>
           <a href="/same-day-agra-tour-from-delhi" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Agra Tour - ₹3,500 →</a>
         </div>
@@ -2859,7 +2859,7 @@ export const attractionBlogPosts = [
         <p><strong>India Gate</strong>, Delhi's most iconic landmark, stands majestically at the heart of New Delhi as a tribute to the 90,000 Indian soldiers who sacrificed their lives during World War I and the Afghan Wars. This 42-meter tall war memorial, designed by Sir Edwin Lutyens, has become synonymous with national pride and is a must-visit for every traveler to Delhi. Our <a href="/sightseeing/delhi-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Delhi Full Day City Tour</a> includes India Gate along with 8+ major attractions.</p>
 
         <div class="bg-gradient-to-r from-orange-50 to-amber-50 p-6 rounded-xl my-6 border-l-4 border-orange-500">
-          <h3 class="text-xl font-bold mb-3">Experience Delhi's Iconic Landmarks</h3>
+          <h2 class="text-xl font-bold mb-3">Experience Delhi's Iconic Landmarks</h2>
           <p class="mb-4">Our <a href="/sightseeing/delhi-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Delhi City Tour</a> covers India Gate, Red Fort, Qutub Minar, Lotus Temple and more with expert guide.</p>
           <a href="/sightseeing/delhi-full-day-city-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Delhi Tour - ₹2,500 →</a>
         </div>
@@ -3125,7 +3125,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Lotus Temple</strong>, one of the most visited buildings in the world, is an architectural masterpiece that welcomes over 10,000 visitors daily. Shaped like a magnificent lotus flower with 27 free-standing marble petals, this Bahai House of Worship in New Delhi is open to people of all faiths, backgrounds, and beliefs. Experience serene meditation and marvel at award-winning architecture. Our <a href="/sightseeing/delhi-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Delhi Full Day City Tour</a> includes Lotus Temple along with other iconic Delhi attractions.</p>
 
         <div class="bg-gradient-to-r from-pink-50 to-purple-50 p-6 rounded-xl my-6 border-l-4 border-pink-500">
-          <h3 class="text-xl font-bold mb-3">Experience Delhi's Architectural Wonder</h3>
+          <h2 class="text-xl font-bold mb-3">Experience Delhi's Architectural Wonder</h2>
           <p class="mb-4">Our <a href="/sightseeing/delhi-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Delhi City Tour</a> covers Lotus Temple, Red Fort, Qutub Minar, India Gate and more with expert guide.</p>
           <a href="/sightseeing/delhi-full-day-city-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Delhi Tour - ₹2,500 →</a>
         </div>
@@ -3455,7 +3455,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Gateway of India</strong>, Mumbai's most iconic landmark, stands majestically overlooking the Arabian Sea at Apollo Bunder. Built to commemorate the visit of King George V and Queen Mary in 1911, this magnificent arch has become the symbolic starting point for visitors exploring India's financial capital. From here, you can take ferries to the UNESCO-listed Elephanta Caves and enjoy spectacular sunsets over the sea.</p>
 
         <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl my-6 border-l-4 border-blue-500">
-          <h3 class="text-xl font-bold mb-3">Explore Mumbai's Iconic Landmark</h3>
+          <h2 class="text-xl font-bold mb-3">Explore Mumbai's Iconic Landmark</h2>
           <p class="mb-4">Visit Gateway of India, take a ferry to Elephanta Caves, and explore Mumbai's colonial heritage.</p>
           <a href="/sightseeing" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Explore Mumbai Tours →</a>
         </div>
@@ -3799,7 +3799,7 @@ export const attractionBlogPosts = [
         <p>Whether you're a history buff, architecture enthusiast, or cultural explorer, City Palace offers an unforgettable glimpse into Rajasthan's regal heritage. Our <a href="/sightseeing/jaipur-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Jaipur full-day city tour</a> ensures you experience this magnificent palace along with other Pink City highlights.</p>
 
         <div class="cta-box-early bg-blue-50 p-6 rounded-xl my-6">
-          <h3 class="text-xl font-bold mb-3">💎 Explore City Palace with Expert Guides</h3>
+          <h2 class="text-xl font-bold mb-3">💎 Explore City Palace with Expert Guides</h2>
           <p class="mb-4">Our <a href="/sightseeing/jaipur-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Jaipur City Tour</a> includes City Palace, Amber Fort, Hawa Mahal, Jantar Mantar & more!</p>
           <a href="/sightseeing/jaipur-full-day-city-tour" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Jaipur Tour - ₹2,500 →</a>
         </div>
@@ -4273,7 +4273,7 @@ export const attractionBlogPosts = [
         <p>Built in 1459 by Rao Jodha, the founder of Jodhpur, Mehrangarh Fort houses palaces, museums, courtyards, and galleries showcasing Rajasthan's glorious heritage. Whether you're a history enthusiast, architecture lover, or adventure seeker (zip lining!), Mehrangarh promises an unforgettable experience.</p>
 
         <div class="cta-box-early bg-blue-50 p-6 rounded-xl my-6">
-          <h3 class="text-xl font-bold mb-3">🏰 Explore Mehrangarh Fort with Expert Guides</h3>
+          <h2 class="text-xl font-bold mb-3">🏰 Explore Mehrangarh Fort with Expert Guides</h2>
           <p class="mb-4">Plan your complete <a href="/sightseeing" class="font-bold text-blue-600 hover:underline">Rajasthan tour</a> covering Jodhpur's magnificent forts and blue city!</p>
           <a href="/sightseeing" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Explore Rajasthan Tours →</a>
         </div>
@@ -4736,7 +4736,7 @@ export const attractionBlogPosts = [
         <p>Built in the 7th century and expanded over centuries, Chittorgarh Fort houses magnificent palaces, towers, temples, and reservoirs that tell tales of bravery and romance. If you're planning to explore Rajasthan's rich heritage, our <a href="/sightseeing" class="text-blue-600 hover:underline font-semibold">Rajasthan heritage tours</a> offer comprehensive experiences of historic forts and palaces.</p>
 
         <div class="bg-gradient-to-r from-orange-50 to-red-50 p-6 rounded-xl my-6 border-l-4 border-orange-500">
-          <h3 class="text-xl font-bold mb-3">🏰 Explore India's Largest Fort Complex</h3>
+          <h2 class="text-xl font-bold mb-3">🏰 Explore India's Largest Fort Complex</h2>
           <p class="mb-4">Experience the grandeur of Chittorgarh Fort with expert guides who bring Rajput history to life. Our <a href="/sightseeing" class="font-bold text-blue-600 hover:underline">Rajasthan tours</a> include comfortable transportation and skip-the-hassle planning.</p>
           <a href="/sightseeing" class="inline-block bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors">Book Rajasthan Tour →</a>
         </div>
@@ -5301,7 +5301,7 @@ export const attractionBlogPosts = [
         <p>Built in 1156 AD from golden-yellow sandstone, the fort glows honey-gold in the desert sun and turns magical golden-orange at sunset. This UNESCO World Heritage Site combines magnificent architecture, vibrant culture, and desert mystique. Plan your <a href="/sightseeing" class="text-blue-600 hover:underline font-semibold">Jaisalmer tour with desert safari</a> to experience the complete desert adventure.</p>
 
         <div class="bg-gradient-to-r from-yellow-50 to-amber-50 p-6 rounded-xl my-6 border-l-4 border-amber-500">
-          <h3 class="text-xl font-bold mb-3">🏜️ Experience the Living Golden Fort</h3>
+          <h2 class="text-xl font-bold mb-3">🏜️ Experience the Living Golden Fort</h2>
           <p class="mb-4">Explore Jaisalmer Fort + Desert Safari in one unforgettable tour. Our <a href="/sightseeing" class="font-bold text-blue-600 hover:underline">Jaisalmer packages</a> include fort tours, camel safaris, and cultural experiences.</p>
           <a href="/sightseeing" class="inline-block bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors">Book Jaisalmer Desert Tour →</a>
         </div>
@@ -5869,7 +5869,7 @@ export const attractionBlogPosts = [
         <p>The palace becomes even more magical every Sunday and public holiday evening when it's illuminated by nearly 100,000 light bulbs, creating a golden spectacle visible for miles. Combine stunning architecture, rich history, and royal grandeur, and you have one of India's most spectacular palaces. Plan your <a href="/sightseeing" class="text-blue-600 hover:underline font-semibold">Mysore tour</a> to experience this royal wonder.</p>
 
         <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-orange-500">
-          <h3 class="text-xl font-bold mb-3">👑 Experience Royal Mysore with Expert Guides</h3>
+          <h2 class="text-xl font-bold mb-3">👑 Experience Royal Mysore with Expert Guides</h2>
           <p class="mb-4">Explore Mysore Palace's grandeur, witness the Sunday illumination, and visit Chamundi Hills. Our <a href="/sightseeing" class="font-bold text-blue-600 hover:underline">Mysore tour packages</a> include guided palace tours and city sightseeing.</p>
           <a href="/sightseeing" class="inline-block bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors">Book Mysore Palace Tour →</a>
         </div>
@@ -6452,7 +6452,7 @@ export const attractionBlogPosts = [
         <p>Built in 1570, nine years after Emperor Humayun's death, this red sandstone and white marble tomb sits amidst stunning Persian-style Charbagh gardens. The tomb's perfect symmetry, double dome, and intricate decorations make it a must-visit monument in Delhi. Experience this architectural masterpiece with our <a href="/sightseeing/delhi-full-day-city-tour" class="text-blue-600 hover:underline font-semibold">Delhi heritage tours</a>.</p>
 
         <div class="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-red-500">
-          <h3 class="text-xl font-bold mb-3">🏛️ Explore Mughal Delhi with Expert Guides</h3>
+          <h2 class="text-xl font-bold mb-3">🏛️ Explore Mughal Delhi with Expert Guides</h2>
           <p class="mb-4">Discover Humayun's Tomb, Qutub Minar, Red Fort and more. Our <a href="/sightseeing/delhi-full-day-city-tour" class="font-bold text-blue-600 hover:underline">Delhi full-day tour</a> covers all major historical monuments with expert commentary.</p>
           <a href="/sightseeing/delhi-full-day-city-tour" class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">Book Delhi Heritage Tour →</a>
         </div>
@@ -6937,7 +6937,7 @@ export const attractionBlogPosts = [
         <p>Located just 40 km from Agra, Fatehpur Sikri showcases the finest examples of Mughal architecture, blending Hindu, Islamic, and Persian styles. From the towering Buland Darwaza (world's highest gateway) to the intricate Panch Mahal, every structure tells a story of Akbar's vision of religious harmony. Experience this architectural marvel with our <a href="/same-day-agra-tour-from-delhi" class="text-blue-600 hover:underline font-semibold">Agra tours with Fatehpur Sikri</a>.</p>
 
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-amber-500">
-          <h3 class="text-xl font-bold mb-3">🏛️ Explore Akbar's Ghost City</h3>
+          <h2 class="text-xl font-bold mb-3">🏛️ Explore Akbar's Ghost City</h2>
           <p class="mb-4">Discover Fatehpur Sikri along with Taj Mahal and Agra Fort. Our <a href="/same-day-agra-tour-from-delhi" class="font-bold text-blue-600 hover:underline">Agra day tour</a> covers all major monuments with expert commentary.</p>
           <a href="/same-day-agra-tour-from-delhi" class="inline-block bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors">Book Agra Tour with Fatehpur Sikri →</a>
         </div>
@@ -7394,7 +7394,7 @@ export const attractionBlogPosts = [
         <p><strong>Jaigarh Fort</strong>, known as the "Victory Fort," stands majestically atop the Cheel ka Teela (Hill of Eagles) in Jaipur's Aravalli range. Famous for housing <strong>Jaivana</strong>, the world's largest wheeled cannon ever made, this imposing red sandstone fortress offers breathtaking panoramic views and a fascinating glimpse into Rajputana military architecture. Connected to Amber Fort through an underground passage, Jaigarh Fort is essential for anyone seeking to understand Jaipur's royal heritage.</p>
 
         <div class="bg-orange-50 border-l-4 border-orange-600 p-6 my-6">
-          <h3 class="text-xl font-bold mb-3">🏰 Complete Jaipur Fort Experience</h3>
+          <h2 class="text-xl font-bold mb-3">🏰 Complete Jaipur Fort Experience</h2>
           <p>Our <a href="/sightseeing/jaipur-full-day-city-tour" class="font-bold text-orange-600 hover:underline">Jaipur Full Day Tour</a> covers all three hilltop forts - Jaigarh, Amber, and Nahargarh - with expert guide and comfortable AC transportation.</p>
           <a href="/sightseeing/jaipur-full-day-city-tour" class="inline-block mt-3 bg-orange-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-orange-700 transition-colors">Book Fort Tour - ₹2,500 →</a>
         </div>
@@ -7796,7 +7796,7 @@ export const attractionBlogPosts = [
         <p><strong>Nahargarh Fort</strong>, known as the "Tiger Fort," stands proudly along the Aravalli Hills, offering the most spectacular sunset views of Jaipur's Pink City skyline. Originally built in 1734 by Maharaja Sawai Jai Singh II, this fortress features the enchanting Madhavendra Palace and has become Jaipur's most romantic destination for sunset seekers, photographers, and couples alike.</p>
 
         <div class="bg-pink-50 border-l-4 border-pink-600 p-6 my-6">
-          <h3 class="text-xl font-bold mb-3">🌅 Magical Jaipur Sunset Experience</h3>
+          <h2 class="text-xl font-bold mb-3">🌅 Magical Jaipur Sunset Experience</h2>
           <p>Our <a href="/sightseeing/jaipur-full-day-city-tour" class="font-bold text-pink-600 hover:underline">Jaipur Full Day Tour</a> culminates at Nahargarh Fort for unforgettable sunset views over the Pink City.</p>
           <a href="/sightseeing/jaipur-full-day-city-tour" class="inline-block mt-3 bg-pink-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-pink-700 transition-colors">Book Sunset Tour - ₹2,500 →</a>
         </div>
@@ -8309,7 +8309,7 @@ export const attractionBlogPosts = [
         <p><strong>Lake Palace</strong>, appearing to float ethereally on Lake Pichola, is India's most iconic and romantic heritage hotel. Built in 1746 as a royal summer retreat, this stunning white marble palace covers the entire 4-acre Jag Niwas Island. Now operated as the luxurious Taj Lake Palace, it has hosted royalty, celebrities, and even James Bond, making it a must-see destination for anyone visiting Udaipur.</p>
 
         <div class="bg-blue-50 border-l-4 border-blue-600 p-6 my-6">
-          <h3 class="text-xl font-bold mb-3">🛥️ See Lake Palace Up Close</h3>
+          <h2 class="text-xl font-bold mb-3">🛥️ See Lake Palace Up Close</h2>
           <p>While entry is restricted to hotel guests, our <a href="/sightseeing/udaipur" class="font-bold text-blue-600 hover:underline">Udaipur tour includes Lake Pichola boat ride</a> circling the palace for stunning photo opportunities.</p>
           <a href="/sightseeing/udaipur" class="inline-block mt-3 bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">Book Udaipur Tour with Boat Ride →</a>
         </div>
@@ -8770,7 +8770,7 @@ export const attractionBlogPosts = [
         <p>The <strong>Kedarnath Temple</strong>, perched at 11,755 feet in the Garhwal Himalayas, is one of India's most sacred shrines and part of the prestigious Char Dham pilgrimage. Dedicated to Lord Shiva, this ancient temple attracts lakhs of devotees annually who undertake the challenging 16 km trek or opt for helicopter services. This complete guide covers everything you need for your Kedarnath Yatra 2026.</p>
 
         <div class="bg-blue-50 border-l-4 border-blue-600 p-6 my-6">
-          <h3 class="text-xl font-bold mb-3">🚁 Skip the Trek - Helicopter Packages Available</h3>
+          <h2 class="text-xl font-bold mb-3">🚁 Skip the Trek - Helicopter Packages Available</h2>
           <p>Our <a href="/sightseeing" class="font-bold text-blue-600 hover:underline">Kedarnath helicopter packages</a> include booking assistance, AC transportation to helipad, and complete travel arrangements.</p>
           <a href="/sightseeing" class="inline-block mt-3 bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">Explore Kedarnath Packages - ₹28,000+ →</a>
         </div>
@@ -8984,7 +8984,7 @@ export const attractionBlogPosts = [
 
         <div class="grid md:grid-cols-2 gap-4 mb-6">
           <div>
-            <h4 class="font-bold text-yellow-300 mb-2">Trek Packages Include:</h4>
+            <h3 class="font-bold text-yellow-300 mb-2">Trek Packages Include:</h3>
             <ul class="text-sm space-y-1">
               <li>✓ AC transportation Delhi to Gaurikund</li>
               <li>✓ Hotel accommodation all stops</li>
@@ -8995,7 +8995,7 @@ export const attractionBlogPosts = [
             </ul>
           </div>
           <div>
-            <h4 class="font-bold text-yellow-300 mb-2">Helicopter Packages Include:</h4>
+            <h3 class="font-bold text-yellow-300 mb-2">Helicopter Packages Include:</h3>
             <ul class="text-sm space-y-1">
               <li>✓ Helicopter ticket booking</li>
               <li>✓ AC car to helipad</li>
@@ -9231,7 +9231,7 @@ export const attractionBlogPosts = [
         <p><strong>Nainital</strong>, fondly called the Lake District of India, is one of the most enchanting hill stations nestled in the Kumaon foothills of the outer Himalayas. This pear-shaped emerald lake surrounded by seven majestic hills has captivated travelers for centuries with its serene beauty, pleasant climate, and colonial charm. Named after the goddess Naina Devi, whose temple graces the northern shore of Naini Lake, Nainital offers a perfect blend of natural splendor, spiritual significance, and recreational activities. Our <a href="/sightseeing/delhi-to-nainital-2-days" class="text-blue-600 hover:underline font-semibold">Delhi to Nainital tour package</a> ensures you experience every highlight of this magical destination.</p>
 
         <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl my-6 border-l-4 border-blue-500">
-          <h3 class="text-xl font-bold mb-3">Plan Your Perfect Nainital Getaway</h3>
+          <h2 class="text-xl font-bold mb-3">Plan Your Perfect Nainital Getaway</h2>
           <p class="mb-4">Our comprehensive <a href="/sightseeing/delhi-to-nainital-2-days" class="font-bold text-blue-600 hover:underline">Nainital 2 Days Tour</a> includes AC transportation, experienced driver, and covers all major attractions.</p>
           <a href="/sightseeing/delhi-to-nainital-2-days" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Book Nainital Tour - ₹9,000 →</a>
         </div>
@@ -9505,7 +9505,7 @@ export const attractionBlogPosts = [
         <p><strong>Mussoorie</strong>, romantically known as the Queen of the Hills, is one of India's most beloved hill stations perched at an altitude of 2,005 meters in the Garhwal Himalayan range. Established as a British summer retreat in 1823, this charming town has retained its colonial heritage while embracing modern tourism. With its misty mountains, cascading waterfalls, panoramic Himalayan views, and the iconic Mall Road, Mussoorie offers a perfect escape from the plains' heat. Our <a href="/sightseeing/delhi-to-mussoorie-2-days" class="text-blue-600 hover:underline font-semibold">Delhi to Mussoorie tour package</a> ensures you experience every magical aspect of this hill station.</p>
 
         <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-xl my-6 border-l-4 border-purple-500">
-          <h3 class="text-xl font-bold mb-3">Experience the Queen of Hills</h3>
+          <h2 class="text-xl font-bold mb-3">Experience the Queen of Hills</h2>
           <p class="mb-4">Our comprehensive <a href="/sightseeing/delhi-to-mussoorie-2-days" class="font-bold text-blue-600 hover:underline">Mussoorie 2 Days Tour</a> covers Mall Road, Kempty Falls, Gun Hill, and all major attractions.</p>
           <a href="/sightseeing/delhi-to-mussoorie-2-days" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">Book Mussoorie Tour - ₹9,000 →</a>
         </div>
@@ -9784,7 +9784,7 @@ export const attractionBlogPosts = [
         <p><strong>Jim Corbett National Park</strong>, established in 1936, holds the distinction of being India's first national park and the oldest in Asia. Named after the legendary hunter-turned-conservationist Jim Corbett, this 1,318 square kilometer wilderness is part of the larger Corbett Tiger Reserve and is one of the best places in India to spot the majestic Royal Bengal Tiger. Spread across the Himalayan foothills in Uttarakhand, the park encompasses diverse landscapes from dense sal forests to river valleys and grasslands, hosting an incredible variety of wildlife. Our <a href="/sightseeing/delhi-to-jim-corbett-2-days" class="text-blue-600 hover:underline font-semibold">Delhi to Jim Corbett tour package</a> offers you the best wildlife experience with expert guidance.</p>
 
         <div class="bg-gradient-to-r from-orange-50 to-yellow-50 p-6 rounded-xl my-6 border-l-4 border-orange-500">
-          <h3 class="text-xl font-bold mb-3">Experience India's Finest Wildlife</h3>
+          <h2 class="text-xl font-bold mb-3">Experience India's Finest Wildlife</h2>
           <p class="mb-4">Our comprehensive <a href="/sightseeing/delhi-to-jim-corbett-2-days" class="font-bold text-blue-600 hover:underline">Jim Corbett 2 Days Tour</a> includes transportation, safari guidance, and complete wildlife experience.</p>
           <a href="/sightseeing/delhi-to-jim-corbett-2-days" class="inline-block bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors">Book Corbett Safari Tour - ₹8,000 →</a>
         </div>
@@ -10071,7 +10071,7 @@ export const attractionBlogPosts = [
         <p><strong>Mathura Vrindavan</strong>, the sacred twin cities on the banks of River Yamuna, form the very heart of Krishna consciousness in India. Mathura is celebrated as the birthplace of Lord Krishna, while Vrindavan is where he spent his enchanting childhood, playing divine leelas with his friends and beloved Radha. These holy cities, collectively known as Braj Bhoomi, attract millions of devotees annually who come to experience the divine presence that pervades every temple, ghat, and narrow lane. Our <a href="/sightseeing/delhi-to-mathura-vrindavan-same-day" class="text-blue-600 hover:underline font-semibold">Delhi to Mathura Vrindavan tour</a> offers a complete spiritual journey through this sacred land.</p>
 
         <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl my-6 border-l-4 border-yellow-500">
-          <h3 class="text-xl font-bold mb-3">Experience Divine Krishna Bhumi</h3>
+          <h2 class="text-xl font-bold mb-3">Experience Divine Krishna Bhumi</h2>
           <p class="mb-4">Our comprehensive <a href="/sightseeing/delhi-to-mathura-vrindavan-same-day" class="font-bold text-blue-600 hover:underline">Mathura Vrindavan Day Tour</a> covers all major temples including Krishna Janmabhoomi, Banke Bihari, ISKCON, and Prem Mandir.</p>
           <a href="/sightseeing/delhi-to-mathura-vrindavan-same-day" class="inline-block bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors">Book Mathura Tour - ₹4,500 →</a>
         </div>
@@ -10359,7 +10359,7 @@ export const attractionBlogPosts = [
         <p><strong>Varanasi</strong>, also known as Kashi and Banaras, is one of the world's oldest continuously inhabited cities and the spiritual capital of India. Nestled on the banks of the sacred Ganges, this city of light (Kashi means "city of luminous light") has been a beacon of spirituality, philosophy, and learning for over 3,000 years. Mark Twain famously wrote, "Benaras is older than history, older than tradition, older even than legend, and looks twice as old as all of them put together." Our <a href="/sightseeing/delhi-to-varanasi-3-days" class="text-blue-600 hover:underline font-semibold">Delhi to Varanasi tour package</a> offers a transformative journey through this timeless city.</p>
 
         <div class="bg-gradient-to-r from-orange-50 to-red-50 p-6 rounded-xl my-6 border-l-4 border-orange-500">
-          <h3 class="text-xl font-bold mb-3">Experience Spiritual Kashi</h3>
+          <h2 class="text-xl font-bold mb-3">Experience Spiritual Kashi</h2>
           <p class="mb-4">Our comprehensive <a href="/sightseeing/delhi-to-varanasi-3-days" class="font-bold text-blue-600 hover:underline">Varanasi 3 Days Tour</a> includes Ganga Aarti, sunrise boat ride, Kashi Vishwanath darshan, and Sarnath exploration.</p>
           <a href="/sightseeing/delhi-to-varanasi-3-days" class="inline-block bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors">Book Varanasi Tour - ₹15,000 →</a>
         </div>

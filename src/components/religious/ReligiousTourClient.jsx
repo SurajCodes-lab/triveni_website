@@ -328,7 +328,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                       <item.icon className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-gray-900 text-sm">{item.title}</h4>
+                      <h3 className="font-bold text-gray-900 text-sm">{item.title}</h3>
                       <p className="text-xs text-gray-600 line-clamp-2">{item.desc}</p>
                     </div>
                   </div>
@@ -437,7 +437,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                           {day.day}
                         </div>
                         <div>
-                          <h4 className="font-bold text-gray-800 text-sm md:text-lg">{day.title}</h4>
+                          <h3 className="font-bold text-gray-800 text-sm md:text-lg">{day.title}</h3>
                           {activeDay !== index && (
                             <p className="text-gray-500 text-xs md:text-sm line-clamp-1">{day.description}</p>
                           )}

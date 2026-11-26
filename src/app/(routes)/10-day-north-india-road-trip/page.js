@@ -172,7 +172,7 @@ export default function NorthIndiaRoadTripPage() {
 
               {/* Route Journey Visualization */}
               <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8">
-                <h3 className="text-sm text-orange-400 uppercase tracking-widest font-medium mb-6">Your Route</h3>
+                <h2 className="text-sm text-orange-400 uppercase tracking-widest font-medium mb-6">Your Route</h2>
                 <div className="space-y-3">
                   {['Delhi', 'Agra', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Bikaner', 'Mandawa', 'Delhi'].map((city, i, arr) => (
                     <div key={i} className="flex items-center gap-4">

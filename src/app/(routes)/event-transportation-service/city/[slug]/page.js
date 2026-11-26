@@ -303,7 +303,7 @@ export default async function EventCityPage({ params }) {
                 <div className="relative">
                   <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 rounded-3xl blur-3xl" />
                   <div className="relative bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10">
-                    <h3 className="text-xl font-bold text-white mb-6">Why {city.name} Events Choose Us</h3>
+                    <h2 className="text-xl font-bold text-white mb-6">Why {city.name} Events Choose Us</h2>
                     <div className="space-y-4">
                       {city.highlights.map((highlight, idx) => (
                         <div key={idx} className="flex items-start gap-3">

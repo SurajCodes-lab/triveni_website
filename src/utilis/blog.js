@@ -324,7 +324,7 @@ export const travelBlogPosts = [
       <p>Planning to embark on this divine journey in 2026? <a href="/religious-tours/char-dham-yatra" class="text-orange-600 hover:underline font-semibold">Explore our complete Char Dham Yatra packages</a> with experienced drivers and comfortable vehicles designed for the challenging mountain terrain.</p>
 
       <div class="my-6 p-6 bg-gradient-to-r from-orange-50 to-amber-50 border-l-4 border-orange-500 rounded-r-lg">
-        <h3 class="text-xl font-bold mb-2 text-gray-800">Looking for Group Travel?</h3>
+        <h2 class="text-xl font-bold mb-2 text-gray-800">Looking for Group Travel?</h2>
         <p class="mb-3 text-gray-700">For families and groups, our <a href="/tempo-traveller/delhi-to-chardham-yatra-tempo-traveller" class="text-orange-600 hover:underline font-semibold">Delhi to Chardham Yatra by Tempo Traveller</a> is the most comfortable and economical option. 12-26 seater AC tempo with pushback seats, starting from ₹84,000.</p>
         <a href="/tempo-traveller/delhi-to-chardham-yatra-tempo-traveller" class="inline-block bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-orange-700 transition-colors">View Tempo Traveller Packages →</a>
       </div>
@@ -1388,42 +1388,42 @@ export const travelBlogPosts = [
 
       <div class="benefits-grid">
         <div class="benefit-box">
-          <h4>🚗 Comfortable Journey</h4>
+          <h3>🚗 Comfortable Journey</h3>
           <p>Clean AC cars (Sedan/SUV/Tempo Traveller) with experienced drivers who know the best routes.</p>
         </div>
 
         <div class="benefit-box">
-          <h4>⏰ Flexible Timing</h4>
+          <h3>⏰ Flexible Timing</h3>
           <p>Start when YOU want. Early morning for sunrise or relaxed 9 AM start - your choice!</p>
         </div>
 
         <div class="benefit-box">
-          <h4>🎯 Skip-the-Line</h4>
+          <h3>🎯 Skip-the-Line</h3>
           <p>We help you skip long ticket queues. More time at Taj Mahal, less time waiting!</p>
         </div>
 
         <div class="benefit-box">
-          <h4>👨‍🏫 Expert Guides</h4>
+          <h3>👨‍🏫 Expert Guides</h3>
           <p>English-speaking certified guides who bring history to life (optional add-on).</p>
         </div>
 
         <div class="benefit-box">
-          <h4>💰 Best Price Guarantee</h4>
+          <h3>💰 Best Price Guarantee</h3>
           <p>Transparent pricing, no hidden charges. Best value for your money!</p>
         </div>
 
         <div class="benefit-box">
-          <h4>⭐ 10,000+ Happy Customers</h4>
+          <h3>⭐ 10,000+ Happy Customers</h3>
           <p>4.9-star rating. Read our reviews and see why tourists love our tours!</p>
         </div>
 
         <div class="benefit-box">
-          <h4>📱 24/7 Support</h4>
+          <h3>📱 24/7 Support</h3>
           <p>WhatsApp support before, during, and after your tour. We're always here!</p>
         </div>
 
         <div class="benefit-box">
-          <h4>✅ Safe & Reliable</h4>
+          <h3>✅ Safe & Reliable</h3>
           <p>Verified drivers, well-maintained vehicles, complete insurance coverage.</p>
         </div>
       </div>
@@ -1432,52 +1432,52 @@ export const travelBlogPosts = [
 
       <div class="faq-section">
         <div class="faq-item">
-          <h4>Q: How far is Taj Mahal from Delhi?</h4>
+          <h3>Q: How far is Taj Mahal from Delhi?</h3>
           <p>A: 233 km (145 miles). Takes 3-4 hours by car via Yamuna Expressway.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: Can I visit Taj Mahal and come back same day?</h4>
+          <h3>Q: Can I visit Taj Mahal and come back same day?</h3>
           <p>A: Yes! Our <a href="/same-day-agra-tour-from-delhi" class="text-blue-600 hover:underline">Same Day Agra Tour</a> is perfect for this. You'll be back in Delhi by 9 PM.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: Is private car better than train?</h4>
+          <h3>Q: Is private car better than train?</h3>
           <p>A: Yes, for comfort and flexibility. With our car tour, you have flexible timing, comfortable journey, and can visit multiple sites. Train has fixed timings and you need local transport in Agra.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: What is the best time to visit Taj Mahal?</h4>
+          <h3>Q: What is the best time to visit Taj Mahal?</h3>
           <p>A: October to March (weather). Sunrise timing (6-8 AM) for best experience and photos.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: How much does Taj Mahal tour from Delhi cost?</h4>
+          <h3>Q: How much does Taj Mahal tour from Delhi cost?</h3>
           <p>A: Our complete tour starts at ₹3,500 (for Sedan carrying 4 people). This includes AC car, driver, fuel, parking, and tolls. Entry tickets (₹1,700 per person) are additional.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: Is Taj Mahal open every day?</h4>
+          <h3>Q: Is Taj Mahal open every day?</h3>
           <p>A: Open sunrise to sunset (6 AM - 6:30 PM). Closed every Friday.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: Can I take photos inside Taj Mahal?</h4>
+          <h3>Q: Can I take photos inside Taj Mahal?</h3>
           <p>A: Yes, photography allowed everywhere except inside the main tomb chamber. No tripods inside mausoleum.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: Is it safe to travel to Agra?</h4>
+          <h3>Q: Is it safe to travel to Agra?</h3>
           <p>A: Absolutely! Agra is a major tourist destination. With our tour, you have an experienced driver, maintained vehicle, and 24/7 support. Completely safe for families, solo travelers, and women travelers.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: Can I customize the itinerary?</h4>
+          <h3>Q: Can I customize the itinerary?</h3>
           <p>A: Yes! Our tours are flexible. Want to skip Agra Fort? Want to add Fatehpur Sikri? Just let us know when booking. <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20a%20quote%20for%20a%20trip." class="text-blue-600 hover:underline" target="_blank">WhatsApp us</a> to discuss.</p>
         </div>
 
         <div class="faq-item">
-          <h4>Q: Do you provide tour guide?</h4>
+          <h3>Q: Do you provide tour guide?</h3>
           <p>A: Yes, English-speaking certified guides available at ₹1,500 extra. Highly recommended - they explain history, architecture, and show best photo spots!</p>
         </div>
       </div>
@@ -1508,7 +1508,7 @@ export const travelBlogPosts = [
 
       <div class="related-tours-grid">
         <div class="tour-card">
-          <h4><a href="/sunrise-taj-mahal-tour-from-delhi">Sunrise Taj Mahal Tour</a></h4>
+          <h3><a href="/sunrise-taj-mahal-tour-from-delhi">Sunrise Taj Mahal Tour</a></h3>
           <p>Experience magical sunrise at Taj Mahal. Early morning start from Delhi.</p>
           <p class="price">₹4,500/car</p>
           <p class="duration">14 hours</p>
@@ -1516,7 +1516,7 @@ export const travelBlogPosts = [
         </div>
 
         <div class="tour-card">
-          <h4><a href="/sightseeing/agra">Overnight Agra Tour</a></h4>
+          <h3><a href="/sightseeing/agra">Overnight Agra Tour</a></h3>
           <p>Relaxed 2-day tour with sunset + sunrise at Taj Mahal. Includes hotel.</p>
           <p class="price">₹8,000/person</p>
           <p class="duration">2 Days</p>
@@ -1524,7 +1524,7 @@ export const travelBlogPosts = [
         </div>
 
         <div class="tour-card">
-          <h4><a href="/sightseeing/golden-triangle-tour-3-days">Golden Triangle 3 Days</a></h4>
+          <h3><a href="/sightseeing/golden-triangle-tour-3-days">Golden Triangle 3 Days</a></h3>
           <p>Delhi → Agra → Jaipur. Complete North India experience.</p>
           <p class="price">₹15,000/person</p>
           <p class="duration">3 Days</p>
@@ -1532,7 +1532,7 @@ export const travelBlogPosts = [
         </div>
 
         <div class="tour-card">
-          <h4><a href="/sightseeing/golden-triangle-tour-4-days">Golden Triangle 4 Days Extended</a></h4>
+          <h3><a href="/sightseeing/golden-triangle-tour-4-days">Golden Triangle 4 Days Extended</a></h3>
           <p>Includes Fatehpur Sikri & more time at each city.</p>
           <p class="price">₹22,000/person</p>
           <p class="duration">4 Days</p>
@@ -1684,7 +1684,7 @@ export const travelBlogPosts = [
         <p>In this comprehensive guide, we will walk you through the ultimate 7-day Golden Triangle itinerary for 2026. From the bustling streets of Old Delhi to the eternal beauty of the Taj Mahal and the royal palaces of Jaipur, get ready for an unforgettable journey.</p>
 
         <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-xl my-6 border-l-4 border-amber-500">
-            <h3 class="text-xl font-bold mb-3">🌟 Top Pick: Golden Triangle 6 Days Tour</h3>
+            <h2 class="text-xl font-bold mb-3">🌟 Top Pick: Golden Triangle 6 Days Tour</h2>
             <p class="mb-4">Short on time? Our <strong>6-day package</strong> covers all major highlights with comfortable AC transport and expert guides.</p>
             <a href="/sightseeing/golden-triangle-tour-5-days" class="inline-block bg-amber-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-amber-700 transition-colors">View Itinerary & Price →</a>
         </div>
@@ -2527,12 +2527,12 @@ export const travelBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-4 my-6">
         <div class="p-4 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
-          <h4 class="font-bold text-orange-800">🕉️ Ayodhya + Varanasi (3 Days)</h4>
+          <h3 class="font-bold text-orange-800">🕉️ Ayodhya + Varanasi (3 Days)</h3>
           <p class="text-sm text-gray-700">Visit Ram Mandir and experience the spiritual energy of <a href="/sightseeing/varanasi" class="text-blue-600 hover:underline">Varanasi's ghats</a> and Kashi Vishwanath Temple.</p>
           <p class="font-semibold mt-2">Starting: ₹12,000 per person</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-          <h4 class="font-bold text-blue-800">🙏 Ayodhya + Prayagraj + Varanasi (5 Days)</h4>
+          <h3 class="font-bold text-blue-800">🙏 Ayodhya + Prayagraj + Varanasi (5 Days)</h3>
           <p class="text-sm text-gray-700">Complete spiritual circuit covering Triveni Sangam at <a href="/sightseeing/prayagraj" class="text-blue-600 hover:underline">Prayagraj</a>.</p>
           <p class="font-semibold mt-2">Starting: ₹18,000 per person</p>
         </div>
@@ -2794,22 +2794,22 @@ export const travelBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-4 my-6">
         <div class="p-4 bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg border border-orange-200">
-          <h4 class="font-bold text-orange-800">🙏 Varanasi + Ayodhya (3 Days)</h4>
+          <h3 class="font-bold text-orange-800">🙏 Varanasi + Ayodhya (3 Days)</h3>
           <p class="text-sm text-gray-700">Combine Kashi Vishwanath with <a href="/sightseeing/ayodhya" class="text-blue-600 hover:underline">Ram Mandir darshan</a>.</p>
           <p class="font-semibold mt-2">Starting: ₹15,000 per person</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-          <h4 class="font-bold text-blue-800">🕉️ Varanasi + Prayagraj + Ayodhya (5 Days)</h4>
+          <h3 class="font-bold text-blue-800">🕉️ Varanasi + Prayagraj + Ayodhya (5 Days)</h3>
           <p class="text-sm text-gray-700">Complete UP spiritual circuit with Triveni Sangam.</p>
           <p class="font-semibold mt-2">Starting: ₹22,000 per person</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg border border-green-200">
-          <h4 class="font-bold text-green-800">☸️ Varanasi + Bodhgaya (4 Days)</h4>
+          <h3 class="font-bold text-green-800">☸️ Varanasi + Bodhgaya (4 Days)</h3>
           <p class="text-sm text-gray-700">Hindu-Buddhist pilgrimage covering Sarnath and Mahabodhi Temple.</p>
           <p class="font-semibold mt-2">Starting: ₹18,000 per person</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
-          <h4 class="font-bold text-purple-800">🛕 Complete UP Darshan (7 Days)</h4>
+          <h3 class="font-bold text-purple-800">🛕 Complete UP Darshan (7 Days)</h3>
           <p class="text-sm text-gray-700">Varanasi + Ayodhya + Prayagraj + Chitrakoot + Lucknow</p>
           <p class="font-semibold mt-2">Starting: ₹35,000 per person</p>
         </div>
@@ -3697,22 +3697,22 @@ export const travelBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-4 my-6">
         <div class="p-4 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border border-pink-200">
-          <h4 class="font-bold text-pink-800">🏰 Udaipur + Jodhpur + Jaisalmer (6 Days)</h4>
+          <h3 class="font-bold text-pink-800">🏰 Udaipur + Jodhpur + Jaisalmer (6 Days)</h3>
           <p class="text-sm text-gray-700">Complete Royal Rajasthan experience with desert safari.</p>
           <p class="font-semibold mt-2"><a href="/tempo-traveller/udaipur-to-jodhpur-jaisalmer" class="text-blue-600 hover:underline">Book Tempo →</a></p>
         </div>
         <div class="p-4 bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg border border-cyan-200">
-          <h4 class="font-bold text-cyan-800">⛰️ Udaipur + Mount Abu (4 Days)</h4>
+          <h3 class="font-bold text-cyan-800">⛰️ Udaipur + Mount Abu (4 Days)</h3>
           <p class="text-sm text-gray-700">Lakes + Hills combo, perfect honeymoon circuit.</p>
           <p class="font-semibold mt-2"><a href="/tempo-traveller/udaipur-to-mount-abu" class="text-blue-600 hover:underline">Book Tempo →</a></p>
         </div>
         <div class="p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-200">
-          <h4 class="font-bold text-amber-800">🏛️ Udaipur + Chittorgarh + Kumbhalgarh (4 Days)</h4>
+          <h3 class="font-bold text-amber-800">🏛️ Udaipur + Chittorgarh + Kumbhalgarh (4 Days)</h3>
           <p class="text-sm text-gray-700">Heritage fort circuit for history lovers.</p>
           <p class="font-semibold mt-2">Starting: ₹18,000 per person</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
-          <h4 class="font-bold text-purple-800">👑 Complete Rajasthan (10 Days)</h4>
+          <h3 class="font-bold text-purple-800">👑 Complete Rajasthan (10 Days)</h3>
           <p class="text-sm text-gray-700"><a href="/sightseeing/jaipur" class="text-blue-600 hover:underline">Jaipur</a> + Jodhpur + Jaisalmer + Udaipur</p>
           <p class="font-semibold mt-2">Starting: ₹45,000 per person</p>
         </div>
@@ -3779,7 +3779,7 @@ export const travelBlogPosts = [
       <p>In this comprehensive guide, we cover everything you need to know about undertaking the Char Dham Yatra by tempo traveller - from choosing the right vehicle to route planning, costs, and essential tips for a smooth pilgrimage.</p>
 
       <div class="my-6 p-6 bg-gradient-to-r from-orange-50 to-amber-50 border-l-4 border-orange-500 rounded-r-lg">
-        <h3 class="text-xl font-bold mb-2 text-gray-800">Quick Booking</h3>
+        <h2 class="text-xl font-bold mb-2 text-gray-800">Quick Booking</h2>
         <p class="mb-3 text-gray-700">12-26 seater AC tempo travellers with pushback seats, experienced hill drivers, and complete yatra assistance.</p>
         <a href="/tempo-traveller/delhi-to-chardham-yatra-tempo-traveller" class="inline-block bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-orange-700 transition-colors">Book Chardham Tempo Traveller →</a>
       </div>
@@ -4161,7 +4161,7 @@ export const travelBlogPosts = [
       <p>Planning your Kedarnath Yatra 2026? This comprehensive guide covers everything - from trek routes and helicopter options to accommodation, packing list, and essential safety tips. Whether you're undertaking the challenging 18 km trek or opting for helicopter, this guide will help you plan a smooth, blessed pilgrimage.</p>
 
       <div class="my-6 p-6 bg-gradient-to-r from-orange-50 to-amber-50 border-l-4 border-orange-500 rounded-r-lg">
-        <h3 class="text-xl font-bold mb-2 text-gray-800">Book Your Kedarnath Yatra</h3>
+        <h2 class="text-xl font-bold mb-2 text-gray-800">Book Your Kedarnath Yatra</h2>
         <p class="mb-3 text-gray-700">Complete pilgrimage packages including transport, accommodation assistance, and helicopter booking support.</p>
         <div class="flex flex-wrap gap-3">
           <a href="/religious-tours/char-dham-yatra" class="inline-block bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-orange-700 transition-colors">Kedarnath Packages →</a>
@@ -4423,22 +4423,22 @@ export const travelBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-4 my-6">
         <div class="p-4 bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg border border-orange-200">
-          <h4 class="font-bold text-orange-800">Do Dham Yatra (5-6 Days)</h4>
+          <h3 class="font-bold text-orange-800">Do Dham Yatra (5-6 Days)</h3>
           <p class="text-sm text-gray-700">Kedarnath + Badrinath - the most popular combination. <a href="/blog/do-dham-yatra-kedarnath-badrinath-guide-2026" class="text-blue-600 hover:underline">Read Do Dham Guide →</a></p>
           <p class="font-semibold mt-2">Starting: ₹28,000 per person</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-          <h4 class="font-bold text-blue-800">Char Dham Yatra (10-12 Days)</h4>
+          <h3 class="font-bold text-blue-800">Char Dham Yatra (10-12 Days)</h3>
           <p class="text-sm text-gray-700">Complete pilgrimage - Yamunotri, Gangotri, Kedarnath, Badrinath. <a href="/blog/char-dham-yatra-complete-guide-uttarakhand-2026" class="text-blue-600 hover:underline">Read Guide →</a></p>
           <p class="font-semibold mt-2">Starting: ₹45,000 per person</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg border border-green-200">
-          <h4 class="font-bold text-green-800">Panch Kedar (12-15 Days)</h4>
+          <h3 class="font-bold text-green-800">Panch Kedar (12-15 Days)</h3>
           <p class="text-sm text-gray-700">Five Shiva temples - Kedarnath, Tungnath, Rudranath, Madhyamaheshwar, Kalpeshwar</p>
           <p class="font-semibold mt-2">For advanced trekkers</p>
         </div>
         <div class="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
-          <h4 class="font-bold text-purple-800">Kedarnath + Tungnath (5-6 Days)</h4>
+          <h3 class="font-bold text-purple-800">Kedarnath + Tungnath (5-6 Days)</h3>
           <p class="text-sm text-gray-700">Two Jyotirlingas with Chandrashila peak (world's highest Shiva temple)</p>
           <p class="font-semibold mt-2">Starting: ₹22,000 per person</p>
         </div>
@@ -4517,7 +4517,7 @@ export const travelBlogPosts = [
       <p>In this comprehensive guide, we cover everything you need to know about Do Dham Yatra 2026 - from detailed itinerary and transport options to costs, best time, and essential tips.</p>
 
       <div class="my-6 p-6 bg-gradient-to-r from-orange-50 to-amber-50 border-l-4 border-orange-500 rounded-r-lg">
-        <h3 class="text-xl font-bold mb-2 text-gray-800">Book Your Do Dham Yatra</h3>
+        <h2 class="text-xl font-bold mb-2 text-gray-800">Book Your Do Dham Yatra</h2>
         <p class="mb-3 text-gray-700">Complete Kedarnath-Badrinath pilgrimage packages with comfortable transport and complete assistance.</p>
         <div class="flex flex-wrap gap-3">
           <a href="/religious-tours/char-dham-yatra" class="inline-block bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-orange-700 transition-colors">Do Dham Packages →</a>

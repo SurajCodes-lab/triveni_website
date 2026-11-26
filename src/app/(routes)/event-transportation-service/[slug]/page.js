@@ -303,7 +303,7 @@ export default async function EventTypePage({ params }) {
                         <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform text-2xl">
                           {feature.icon}
                         </div>
-                        <h3 className="text-lg font-bold text-white mb-1">{feature.title}</h3>
+                        <h2 className="text-lg font-bold text-white mb-1">{feature.title}</h2>
                         <p className="text-sm text-slate-400">{feature.description}</p>
                       </div>
                     ))}

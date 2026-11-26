@@ -39,7 +39,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Living in Delhi means dealing with pollution, traffic, and the never-ending hustle of metropolitan life. But here's the good news – some of India's most beautiful destinations are just a few hours away! Whether you're planning a trip with friends, family, or colleagues, a tempo traveller is the perfect way to travel together comfortably. In this comprehensive guide, we'll explore 15 incredible weekend getaways from Delhi that are perfect for group travel in 2026.</p>
 
       <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-blue-800 mb-2">Why Choose Tempo Traveller for Weekend Trips?</h3>
+        <h2 class="text-xl font-bold text-blue-800 mb-2">Why Choose Tempo Traveller for Weekend Trips?</h2>
         <p class="text-blue-700">A tempo traveller offers the perfect balance of comfort and economy for group travel. With seating for 9-17 passengers, ample luggage space, AC comfort, and the flexibility to stop wherever you want – it's the smartest way to travel with your group. Plus, splitting costs among friends makes it incredibly affordable!</p>
       </div>
 
@@ -286,19 +286,19 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Cost-Effective</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Cost-Effective</h3>
           <p class="text-blue-700">When you divide the cost among 9-12 passengers, tempo traveller becomes more economical than individual cabs or train tickets. Perfect for budget-conscious groups!</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Travel Together</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Travel Together</h3>
           <p class="text-green-700">No splitting up at traffic signals or waiting at meeting points. Everyone travels together, shares the journey, plays games, and creates memories!</p>
         </div>
         <div class="bg-purple-50 p-6 rounded-xl">
-          <h4 class="font-bold text-purple-800 text-lg mb-3">Luggage Space</h4>
+          <h3 class="font-bold text-purple-800 text-lg mb-3">Luggage Space</h3>
           <p class="text-purple-700">Ample boot space for everyone's luggage, camping gear, or shopping bags. No need to limit your packing!</p>
         </div>
         <div class="bg-orange-50 p-6 rounded-xl">
-          <h4 class="font-bold text-orange-800 text-lg mb-3">Flexible Stops</h4>
+          <h3 class="font-bold text-orange-800 text-lg mb-3">Flexible Stops</h3>
           <p class="text-orange-700">Want to stop at that scenic viewpoint? Or grab chai at that famous dhaba? Your tempo, your rules! Complete flexibility in your itinerary.</p>
         </div>
       </div>
@@ -377,22 +377,22 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 mb-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: How many people can fit in a tempo traveller?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: How many people can fit in a tempo traveller?</h3>
           <p>Tempo travellers come in different capacities – 9-seater, 12-seater, and 17-seater. For comfortable travel with luggage, we recommend keeping 1-2 seats free.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Is overnight travel safe in a tempo traveller?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Is overnight travel safe in a tempo traveller?</h3>
           <p>Yes, our vehicles are well-maintained and drivers are experienced. However, we recommend starting early morning rather than overnight travel for safety and comfort.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: What is included in the tempo traveller rental?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: What is included in the tempo traveller rental?</h3>
           <p>Our packages typically include AC vehicle, fuel, driver allowance, tolls, and parking. Meals and entry tickets are usually not included unless specified.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Can we customize our itinerary?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Can we customize our itinerary?</h3>
           <p>Absolutely! We offer fully customizable packages. Tell us your preferences, and we will create a tailor-made itinerary for your group.</p>
         </div>
       </div>
@@ -484,7 +484,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Shimla and Manali – two names that instantly evoke images of snow-capped mountains, lush green valleys, adventure sports, and romantic getaways. These twin jewels of Himachal Pradesh have been favorite destinations for generations of Indian travelers. Whether you are planning a honeymoon, family vacation, or an adventure trip with friends, a combined Shimla Manali tour offers the perfect mix of colonial charm, natural beauty, and thrilling experiences. This comprehensive guide covers everything you need to plan your perfect 2026 Himachal trip.</p>
 
       <div class="bg-gradient-to-r from-blue-50 to-cyan-50 border-l-4 border-blue-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-blue-800 mb-2">Why Shimla Manali Tour is So Popular?</h3>
+        <h2 class="text-xl font-bold text-blue-800 mb-2">Why Shimla Manali Tour is So Popular?</h2>
         <p class="text-blue-700">Over 10 million tourists visit Shimla and Manali every year! The combination of these two destinations offers everything – from the British colonial heritage of Shimla to the adventure playground of Manali. Plus, the scenic drive through Himachal's mountains is an experience in itself.</p>
       </div>
 
@@ -526,25 +526,25 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Summer (March - June)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Summer (March - June)</h3>
           <p class="text-green-700 mb-2"><strong>Temperature:</strong> 15-30 degrees C</p>
           <p class="text-green-700 mb-2"><strong>Best for:</strong> Families, honeymoon couples, first-time visitors</p>
           <p class="text-green-700"><strong>Highlights:</strong> Pleasant weather, all roads open, perfect for sightseeing. Peak season with higher prices and crowds.</p>
         </div>
         <div class="bg-orange-50 p-6 rounded-xl">
-          <h4 class="font-bold text-orange-800 text-lg mb-3">Monsoon (July - September)</h4>
+          <h3 class="font-bold text-orange-800 text-lg mb-3">Monsoon (July - September)</h3>
           <p class="text-orange-700 mb-2"><strong>Temperature:</strong> 15-25 degrees C</p>
           <p class="text-orange-700 mb-2"><strong>Best for:</strong> Budget travelers, nature lovers</p>
           <p class="text-orange-700"><strong>Highlights:</strong> Lush green valleys, fewer crowds, lower prices. Risk of landslides and road blocks.</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">Autumn (October - November)</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">Autumn (October - November)</h3>
           <p class="text-yellow-700 mb-2"><strong>Temperature:</strong> 10-20 degrees C</p>
           <p class="text-yellow-700 mb-2"><strong>Best for:</strong> Photography, trekking, peaceful trips</p>
           <p class="text-yellow-700"><strong>Highlights:</strong> Clear skies, golden foliage, moderate crowds. Best weather for mountain views.</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Winter (December - February)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Winter (December - February)</h3>
           <p class="text-blue-700 mb-2"><strong>Temperature:</strong> -5 to 10 degrees C</p>
           <p class="text-blue-700 mb-2"><strong>Best for:</strong> Snow lovers, skiing enthusiasts, couples</p>
           <p class="text-blue-700"><strong>Highlights:</strong> Fresh snowfall, skiing in Solang and Kufri. Rohtang closed, some roads may be blocked.</p>
@@ -708,7 +708,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 mb-3">Packing Essentials</h4>
+          <h3 class="font-bold text-green-800 mb-3">Packing Essentials</h3>
           <ul class="text-green-700 space-y-2">
             <li>Warm clothes (even in summer, nights are cold)</li>
             <li>Comfortable walking shoes</li>
@@ -719,7 +719,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 mb-3">Travel Tips</h4>
+          <h3 class="font-bold text-blue-800 mb-3">Travel Tips</h3>
           <ul class="text-blue-700 space-y-2">
             <li>Book hotels in advance during peak season</li>
             <li>Start early to avoid traffic</li>
@@ -757,22 +757,22 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 mb-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: How many days are enough for Shimla Manali?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: How many days are enough for Shimla Manali?</h3>
           <p>Minimum 5 days for a comfortable trip covering both destinations. 7 days if you want to include Kasol, Manikaran, or more relaxed sightseeing.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Is Shimla Manali trip suitable for elderly people?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Is Shimla Manali trip suitable for elderly people?</h3>
           <p>Yes, with proper planning. Avoid high-altitude areas like Rohtang Pass and reduce walking distances. Book hotels with elevator access.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Can we see snow in Shimla Manali?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Can we see snow in Shimla Manali?</h3>
           <p>Yes! December to February for fresh snowfall in both places. May-June at Rohtang Pass only. Solang Valley may have snow until April.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Which is better – Shimla or Manali?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Which is better – Shimla or Manali?</h3>
           <p>Both are different! Shimla is better for colonial heritage and relaxed sightseeing. Manali is better for adventure activities and younger crowd. Best to visit both!</p>
         </div>
       </div>
@@ -860,7 +860,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Amritsar – a city that touches your soul and stirs your patriotic spirit. Home to the magnificent Golden Temple (Sri Harmandir Sahib) and the electrifying Wagah Border ceremony, Amritsar offers an experience like no other city in India. Whether you seek spiritual solace, historical insights, or simply want to indulge in the legendary Punjabi cuisine, Amritsar delivers on all fronts. This comprehensive guide will help you plan the perfect Amritsar trip in 2026.</p>
 
       <div class="bg-gradient-to-r from-amber-50 to-yellow-50 border-l-4 border-amber-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-amber-800 mb-2">Why Visit Amritsar?</h3>
+        <h2 class="text-xl font-bold text-amber-800 mb-2">Why Visit Amritsar?</h2>
         <p class="text-amber-700">Amritsar welcomes over 100,000 visitors daily at the Golden Temple alone! It is the spiritual and cultural capital of Punjab, offering a unique blend of devotion, history, and the famous Punjabi warmth and hospitality. The free langar (community kitchen) at Golden Temple serves over 50,000 meals daily – the largest free kitchen in the world!</p>
       </div>
 
@@ -988,7 +988,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-orange-50 p-6 rounded-xl">
-          <h4 class="font-bold text-orange-800 text-lg mb-3">Must-Try Dishes</h4>
+          <h3 class="font-bold text-orange-800 text-lg mb-3">Must-Try Dishes</h3>
           <ul class="text-orange-700 space-y-2">
             <li><strong>Amritsari Kulcha:</strong> Stuffed bread with chole</li>
             <li><strong>Amritsari Fish:</strong> Crispy fried fish with spices</li>
@@ -999,7 +999,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Famous Eateries</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Famous Eateries</h3>
           <ul class="text-green-700 space-y-2">
             <li><strong>Bharawan Da Dhaba:</strong> Best kulchas in town</li>
             <li><strong>Kesar Da Dhaba:</strong> Operating since 1916</li>
@@ -1041,15 +1041,15 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Winter (Oct - Mar)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Winter (Oct - Mar)</h3>
           <p class="text-green-700"><strong>Best Season!</strong> Pleasant weather (5-20 degrees C). Perfect for sightseeing and enjoying hot Punjabi food. Baisakhi in April is special.</p>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">Summer (Apr - Jun)</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">Summer (Apr - Jun)</h3>
           <p class="text-red-700">Very hot (35-45 degrees C). Avoid if possible. Early morning and late evening visits recommended. Stay hydrated.</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Monsoon (Jul - Sep)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Monsoon (Jul - Sep)</h3>
           <p class="text-blue-700">Moderate rainfall. Temperatures drop but humidity is high. Golden Temple looks beautiful in rain. Carry umbrella.</p>
         </div>
       </div>
@@ -1121,22 +1121,22 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 mb-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: How much time is needed for Golden Temple?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: How much time is needed for Golden Temple?</h3>
           <p>Minimum 2-3 hours for a proper darshan. For the complete experience including langar and both Palki Sahib ceremonies, plan for 5-6 hours.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Is photography allowed at Golden Temple?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Is photography allowed at Golden Temple?</h3>
           <p>Yes, photography is allowed in the complex and parikrama, but not inside the main sanctum where Guru Granth Sahib is placed.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Can we visit both Golden Temple and Wagah Border in one day?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Can we visit both Golden Temple and Wagah Border in one day?</h3>
           <p>Yes, absolutely! Visit Golden Temple in the morning, leave for Wagah Border by 2-3 PM, and return to Golden Temple for night darshan.</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-lg mb-2">Q: Is Wagah Border ceremony held daily?</h4>
+          <h3 class="font-bold text-lg mb-2">Q: Is Wagah Border ceremony held daily?</h3>
           <p>Yes, the ceremony is held every day throughout the year, except during extreme weather or national security concerns.</p>
         </div>
       </div>
@@ -1227,7 +1227,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Kashmir – often called "Paradise on Earth" or "Heaven on Earth" – is not just a destination, it's a dream that millions carry in their hearts. From the serene Dal Lake with its iconic houseboats to the snow-capped peaks of Gulmarg, the lush meadows of Pahalgam to the pristine glaciers of Sonmarg, Kashmir offers experiences that stay with you forever. This comprehensive 2026 guide covers everything you need to plan your perfect Kashmir trip – from the best time to visit to detailed itineraries, costs, and insider tips that will make your journey truly memorable.</p>
 
       <div class="bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-purple-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-purple-800 mb-2">Why Visit Kashmir in 2026?</h3>
+        <h2 class="text-xl font-bold text-purple-800 mb-2">Why Visit Kashmir in 2026?</h2>
         <p class="text-purple-700">Kashmir is experiencing a golden era of tourism! With improved infrastructure, enhanced security, new flight connections, and the opening of previously restricted areas, 2026 is the perfect time to witness this paradise. Over 2 crore tourists visited Kashmir in 2024, and the numbers are only growing!</p>
       </div>
 
@@ -1239,19 +1239,19 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Srinagar - The Summer Capital</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Srinagar - The Summer Capital</h3>
           <p class="text-blue-700">Heart of Kashmir with Dal Lake, Mughal Gardens, and houseboats. The cultural and commercial hub of the valley.</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Gulmarg - The Meadow of Flowers</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Gulmarg - The Meadow of Flowers</h3>
           <p class="text-green-700">Asia's highest gondola, world-class skiing, and stunning alpine meadows. Adventure lover's paradise.</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">Pahalgam - Valley of Shepherds</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">Pahalgam - Valley of Shepherds</h3>
           <p class="text-yellow-700">Base camp for Amarnath Yatra, beautiful Betaab Valley, Aru, and Chandanwari. Perfect for nature lovers.</p>
         </div>
         <div class="bg-orange-50 p-6 rounded-xl">
-          <h4 class="font-bold text-orange-800 text-lg mb-3">Sonmarg - Meadow of Gold</h4>
+          <h3 class="font-bold text-orange-800 text-lg mb-3">Sonmarg - Meadow of Gold</h3>
           <p class="text-orange-700">Gateway to Ladakh, Thajiwas Glacier, and stunning mountain landscapes. Ultimate adventure destination.</p>
         </div>
       </div>
@@ -1408,25 +1408,25 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-pink-50 p-6 rounded-xl">
-          <h4 class="font-bold text-pink-800 text-lg mb-3">Spring (March - May)</h4>
+          <h3 class="font-bold text-pink-800 text-lg mb-3">Spring (March - May)</h3>
           <p class="text-pink-700 mb-2"><strong>Temperature:</strong> 10-20 degrees C</p>
           <p class="text-pink-700 mb-2"><strong>Highlights:</strong> Tulip Garden blooms, pleasant weather, snow at higher altitudes</p>
           <p class="text-pink-700"><strong>Best for:</strong> Sightseeing, gardens, Gulmarg skiing (early March)</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Summer (June - August)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Summer (June - August)</h3>
           <p class="text-green-700 mb-2"><strong>Temperature:</strong> 15-30 degrees C</p>
           <p class="text-green-700 mb-2"><strong>Highlights:</strong> All destinations accessible, Amarnath Yatra, pleasant escape from plains</p>
           <p class="text-green-700"><strong>Best for:</strong> Families, trekking, complete valley tour</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">Autumn (September - November)</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">Autumn (September - November)</h3>
           <p class="text-yellow-700 mb-2"><strong>Temperature:</strong> 5-15 degrees C</p>
           <p class="text-yellow-700 mb-2"><strong>Highlights:</strong> Chinar trees turn golden, clear skies, fewer crowds</p>
           <p class="text-yellow-700"><strong>Best for:</strong> Photography, peaceful trips, budget travel</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Winter (December - February)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Winter (December - February)</h3>
           <p class="text-blue-700 mb-2"><strong>Temperature:</strong> -5 to 5 degrees C</p>
           <p class="text-blue-700 mb-2"><strong>Highlights:</strong> Snow everywhere, Gulmarg skiing, frozen Dal Lake</p>
           <p class="text-blue-700"><strong>Best for:</strong> Snow lovers, skiing, honeymoon couples</p>
@@ -1591,7 +1591,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Safety Tips for Kashmir Travel</h2>
 
       <div class="bg-green-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-green-800 text-lg mb-3">Kashmir is Safe for Tourists</h4>
+        <h3 class="font-bold text-green-800 text-lg mb-3">Kashmir is Safe for Tourists</h3>
         <p class="text-green-700">Kashmir has been welcoming tourists for decades and is generally safe for travel. The tourism industry is the backbone of the local economy, and visitors are warmly welcomed. However, like any destination, it's wise to follow some basic precautions.</p>
       </div>
 
@@ -1610,27 +1610,27 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Kashmir safe for tourists in 2026?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Kashmir safe for tourists in 2026?</h3>
           <p class="text-gray-700">Yes, Kashmir is safe for tourists. The valley has seen record tourist arrivals in recent years. Stick to tourist areas, follow local advice, and you'll have a safe and memorable trip.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What is the best time to visit Kashmir for snow?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What is the best time to visit Kashmir for snow?</h3>
           <p class="text-gray-700">December to February is the best time for snow experiences. Gulmarg offers world-class skiing during this period, and even Srinagar receives snowfall. However, some higher altitude areas like Sonmarg remain closed.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Kashmir?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Kashmir?</h3>
           <p class="text-gray-700">A minimum of 5 days is recommended to cover Srinagar, Gulmarg, and Pahalgam comfortably. For a comprehensive experience including Sonmarg and offbeat places, plan for 7-8 days.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I visit Gulmarg and Pahalgam in the same day?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I visit Gulmarg and Pahalgam in the same day?</h3>
           <p class="text-gray-700">Technically possible but not recommended. Both destinations are in opposite directions from Srinagar and each deserves a full day to explore properly. Rushing through would mean missing the experience.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is it mandatory to stay in a houseboat?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is it mandatory to stay in a houseboat?</h3>
           <p class="text-gray-700">Not mandatory, but highly recommended for at least one night. The houseboat experience on Dal Lake is unique to Kashmir and should not be missed. Hotels in Srinagar are also excellent alternatives.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What should I pack for Kashmir?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What should I pack for Kashmir?</h3>
           <p class="text-gray-700">Pack in layers - warm clothes even in summer for high altitudes, comfortable walking shoes, sunscreen, sunglasses, medicines for altitude sickness, and rain protection. In winter, carry heavy woolens, snow boots, and thermal wear.</p>
         </div>
       </div>
@@ -1739,7 +1739,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Haridwar and Rishikesh – two sacred cities that have drawn spiritual seekers, yoga enthusiasts, and adventure lovers for centuries. Where the mighty Ganges emerges from the Himalayas into the plains, these twin cities offer an extraordinary blend of ancient spirituality, transformative yoga experiences, thrilling adventure sports, and natural beauty. This comprehensive 2026 guide covers everything from the mesmerizing Ganga Aarti to world-class river rafting, from ancient ashrams to modern cafes, helping you plan a journey that feeds both soul and spirit.</p>
 
       <div class="bg-gradient-to-r from-orange-50 to-yellow-50 border-l-4 border-orange-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-orange-800 mb-2">The Sacred Geography</h3>
+        <h2 class="text-xl font-bold text-orange-800 mb-2">The Sacred Geography</h2>
         <p class="text-orange-700">Haridwar means "Gateway to God" – it's where the Ganges leaves the Himalayan foothills and enters the plains. Just 25 km upstream, Rishikesh is known as the "Yoga Capital of the World" and "Gateway to the Char Dham." Together, they form India's most visited spiritual destination, attracting over 30 million visitors annually!</p>
       </div>
 
@@ -1961,25 +1961,25 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Peak Season (September - November)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Peak Season (September - November)</h3>
           <p class="text-green-700 mb-2"><strong>Weather:</strong> Pleasant, 20-30 degrees C</p>
           <p class="text-green-700 mb-2"><strong>Highlights:</strong> Post-monsoon beauty, clear skies, Diwali celebrations</p>
           <p class="text-green-700"><strong>Crowds:</strong> Moderate to high</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Winter (December - February)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Winter (December - February)</h3>
           <p class="text-blue-700 mb-2"><strong>Weather:</strong> Cold, 5-15 degrees C</p>
           <p class="text-blue-700 mb-2"><strong>Highlights:</strong> Fewer crowds, peaceful ashrams, best for yoga</p>
           <p class="text-blue-700"><strong>Note:</strong> Mornings can be very cold for holy dips</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">Spring (March - May)</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">Spring (March - May)</h3>
           <p class="text-yellow-700 mb-2"><strong>Weather:</strong> Warm, 25-40 degrees C</p>
           <p class="text-yellow-700 mb-2"><strong>Highlights:</strong> Rafting season begins, ideal for adventure</p>
           <p class="text-yellow-700"><strong>Events:</strong> International Yoga Festival (March)</p>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">Monsoon (July - August)</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">Monsoon (July - August)</h3>
           <p class="text-red-700 mb-2"><strong>Weather:</strong> Heavy rains, 25-35 degrees C</p>
           <p class="text-red-700 mb-2"><strong>Note:</strong> Rafting closed, Ganges in spate</p>
           <p class="text-red-700"><strong>Benefit:</strong> Lush green surroundings, fewer tourists</p>
@@ -2110,23 +2110,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I visit Haridwar and Rishikesh in one day?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I visit Haridwar and Rishikesh in one day?</h3>
           <p class="text-gray-700">Yes, one day is sufficient for a basic tour covering main attractions. However, 2 days allow for a more relaxed experience including rafting or yoga sessions.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is swimming in the Ganges safe?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is swimming in the Ganges safe?</h3>
           <p class="text-gray-700">Holy dips in designated areas like Har Ki Pauri are safe. However, the current is strong – never swim deep or in unmonitored areas. During monsoon, avoid the river completely.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What should I wear for the Ganga Aarti?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What should I wear for the Ganga Aarti?</h3>
           <p class="text-gray-700">Modest, traditional Indian clothing is best. Women should cover shoulders and wear long skirts or salwar kameez. Men can wear kurta pajama or simple casuals.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is advance booking required for rafting?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is advance booking required for rafting?</h3>
           <p class="text-gray-700">Not always, but highly recommended during weekends and peak season (September-November, March-May). Walk-in is possible on weekdays during off-season.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can beginners do yoga in Rishikesh?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can beginners do yoga in Rishikesh?</h3>
           <p class="text-gray-700">Absolutely! Many ashrams and studios offer beginner-friendly classes. Drop-in sessions are available daily at various locations.</p>
         </div>
       </div>
@@ -2228,7 +2228,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Jaipur – the Pink City, the jewel of Rajasthan, and a living museum of royal heritage. Founded in 1727 by Maharaja Sawai Jai Singh II, Jaipur was India's first planned city and remains one of its most captivating destinations. From the majestic Amber Fort perched on the Aravalli Hills to the iconic Hawa Mahal with its 953 windows, from bustling bazaars selling everything imaginable to royal palaces that still house the descendants of kings – Jaipur is where history comes alive. This comprehensive 2026 guide will help you explore every facet of this magnificent city.</p>
 
       <div class="bg-gradient-to-r from-pink-50 to-orange-50 border-l-4 border-pink-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-pink-800 mb-2">Why is Jaipur Called the Pink City?</h3>
+        <h2 class="text-xl font-bold text-pink-800 mb-2">Why is Jaipur Called the Pink City?</h2>
         <p class="text-pink-700">In 1876, Maharaja Ram Singh painted the entire old city pink to welcome Prince Albert, the husband of Queen Victoria. Pink, being the color of hospitality in Rajasthan, has remained the city's signature shade ever since. Today, it's a legal requirement for buildings in the old city to maintain this iconic terracotta-pink color!</p>
       </div>
 
@@ -2469,25 +2469,25 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Winter (October - March)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Winter (October - March)</h3>
           <p class="text-green-700 mb-2"><strong>Temperature:</strong> 10-25 degrees C</p>
           <p class="text-green-700 mb-2"><strong>Best for:</strong> Sightseeing, festivals (Diwali, Literature Festival)</p>
           <p class="text-green-700"><strong>Note:</strong> Peak tourist season, book hotels in advance</p>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">Summer (April - June)</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">Summer (April - June)</h3>
           <p class="text-red-700 mb-2"><strong>Temperature:</strong> 35-45 degrees C</p>
           <p class="text-red-700 mb-2"><strong>Best for:</strong> Budget travel, fewer crowds</p>
           <p class="text-red-700"><strong>Note:</strong> Very hot – start early, rest midday, explore evenings</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Monsoon (July - September)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Monsoon (July - September)</h3>
           <p class="text-blue-700 mb-2"><strong>Temperature:</strong> 25-35 degrees C</p>
           <p class="text-blue-700 mb-2"><strong>Best for:</strong> Photography, Teej festival</p>
           <p class="text-blue-700"><strong>Note:</strong> Occasional rain, lush surroundings</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">Festival Season</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">Festival Season</h3>
           <p class="text-yellow-700 mb-2"><strong>Jaipur Literature Festival:</strong> January</p>
           <p class="text-yellow-700 mb-2"><strong>Teej:</strong> July-August</p>
           <p class="text-yellow-700"><strong>Elephant Festival:</strong> Holi (March)</p>
@@ -2571,23 +2571,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Jaipur?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Jaipur?</h3>
           <p class="text-gray-700">2-3 days are ideal to explore major attractions comfortably. Add 1 day each for day trips to Ajmer-Pushkar or Ranthambore.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Jaipur safe for solo female travelers?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Jaipur safe for solo female travelers?</h3>
           <p class="text-gray-700">Yes, Jaipur is generally safe. Take normal precautions, dress modestly in traditional areas, and avoid isolated areas at night. Many solo women travelers visit Jaipur without issues.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What is the best way to get around Jaipur?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What is the best way to get around Jaipur?</h3>
           <p class="text-gray-700">Hiring a private car/cab for the day is the most comfortable option (₹1,500-3,000/day). Auto-rickshaws are cheaper but require negotiation. The Pink Line metro covers some tourist areas.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I do Golden Triangle (Delhi-Agra-Jaipur) by myself?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I do Golden Triangle (Delhi-Agra-Jaipur) by myself?</h3>
           <p class="text-gray-700">Yes, but hiring a car for the entire circuit is recommended. It's safer, more comfortable, and allows flexibility. The 3-4 day circuit is one of India's most popular tourist routes.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Should I skip the elephant ride at Amber Fort?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Should I skip the elephant ride at Amber Fort?</h3>
           <p class="text-gray-700">Many animal welfare organizations recommend avoiding elephant rides due to treatment concerns. Consider walking up (10-15 minutes) or taking a jeep instead.</p>
         </div>
       </div>
@@ -2689,7 +2689,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">The Golden Triangle – three cities, one incredible journey, and the quintessential introduction to India. This iconic tourist circuit connecting Delhi, Agra, and Jaipur showcases the very best of India's history, culture, and architectural magnificence. From the majestic Taj Mahal to the grand forts of Jaipur, from the bustling streets of Old Delhi to the serene beauty of Mughal gardens – the Golden Triangle offers a kaleidoscope of experiences that define incredible India. This comprehensive 2026 guide covers everything you need to plan your perfect Golden Triangle adventure.</p>
 
       <div class="bg-gradient-to-r from-yellow-50 to-orange-50 border-l-4 border-yellow-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-yellow-800 mb-2">Why is it Called the Golden Triangle?</h3>
+        <h2 class="text-xl font-bold text-yellow-800 mb-2">Why is it Called the Golden Triangle?</h2>
         <p class="text-yellow-700">The three cities – Delhi, Agra, and Jaipur – form a near-perfect triangle on the map, with each leg approximately 200-250 km. The "Golden" refers to the rich cultural and historical treasures these cities hold, including UNESCO World Heritage Sites, royal palaces, and centuries of history spanning multiple dynasties.</p>
       </div>
 
@@ -2697,19 +2697,19 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">Delhi - The Capital</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">Delhi - The Capital</h3>
           <p class="text-red-700 mb-2"><strong>Distance:</strong> Starting point</p>
           <p class="text-red-700 mb-2"><strong>Highlights:</strong> Red Fort, Qutub Minar, India Gate, Humayun's Tomb</p>
           <p class="text-red-700"><strong>Character:</strong> Ancient meets modern – 7 historic cities in one</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Agra - The City of Love</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Agra - The City of Love</h3>
           <p class="text-blue-700 mb-2"><strong>Distance:</strong> 233 km from Delhi</p>
           <p class="text-blue-700 mb-2"><strong>Highlights:</strong> Taj Mahal, Agra Fort, Fatehpur Sikri</p>
           <p class="text-blue-700"><strong>Character:</strong> Mughal magnificence and eternal love</p>
         </div>
         <div class="bg-pink-50 p-6 rounded-xl">
-          <h4 class="font-bold text-pink-800 text-lg mb-3">Jaipur - The Pink City</h4>
+          <h3 class="font-bold text-pink-800 text-lg mb-3">Jaipur - The Pink City</h3>
           <p class="text-pink-700 mb-2"><strong>Distance:</strong> 240 km from Agra</p>
           <p class="text-pink-700 mb-2"><strong>Highlights:</strong> Amber Fort, Hawa Mahal, City Palace</p>
           <p class="text-pink-700"><strong>Character:</strong> Rajput royalty and vibrant culture</p>
@@ -2916,25 +2916,25 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">October - March (Best)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">October - March (Best)</h3>
           <p class="text-green-700 mb-2"><strong>Temperature:</strong> 15-25 degrees C</p>
           <p class="text-green-700 mb-2"><strong>Best for:</strong> Sightseeing, comfortable weather</p>
           <p class="text-green-700"><strong>Note:</strong> Peak tourist season, book in advance</p>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">April - June (Hot)</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">April - June (Hot)</h3>
           <p class="text-red-700 mb-2"><strong>Temperature:</strong> 35-45 degrees C</p>
           <p class="text-red-700 mb-2"><strong>Best for:</strong> Budget travelers, fewer crowds</p>
           <p class="text-red-700"><strong>Tip:</strong> Start early, afternoon rest, evening sightseeing</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">July - September (Monsoon)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">July - September (Monsoon)</h3>
           <p class="text-blue-700 mb-2"><strong>Temperature:</strong> 25-35 degrees C</p>
           <p class="text-blue-700 mb-2"><strong>Best for:</strong> Photography, lush greenery</p>
           <p class="text-blue-700"><strong>Note:</strong> Occasional heavy rain, humidity high</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">Special Events</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">Special Events</h3>
           <p class="text-yellow-700 mb-2"><strong>Diwali:</strong> October/November</p>
           <p class="text-yellow-700 mb-2"><strong>Holi:</strong> March</p>
           <p class="text-yellow-700"><strong>Jaipur Lit Fest:</strong> January</p>
@@ -3036,23 +3036,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is 3 days enough for Golden Triangle?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is 3 days enough for Golden Triangle?</h3>
           <p class="text-gray-700">Technically yes, but very rushed. 4 days is comfortable, 5 days is ideal if you want to truly experience each city.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Should I hire a driver for the entire trip?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Should I hire a driver for the entire trip?</h3>
           <p class="text-gray-700">Yes, highly recommended. It's more comfortable than trains/buses, and having the same driver throughout is convenient. They often double as informal guides.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Which direction should I travel?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Which direction should I travel?</h3>
           <p class="text-gray-700">Most popular: Delhi → Agra → Jaipur → Delhi. This allows sunrise at Taj Mahal on day 2 before the crowds arrive.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is the Golden Triangle safe?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is the Golden Triangle safe?</h3>
           <p class="text-gray-700">Yes, it's India's most visited tourist route with well-established infrastructure. Take normal precautions against touts and scams.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I extend the Golden Triangle?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I extend the Golden Triangle?</h3>
           <p class="text-gray-700">Absolutely! Popular extensions include: Ranthambore (tigers), Udaipur (lakes), Varanasi (spiritual), Khajuraho (temples).</p>
         </div>
       </div>
@@ -3153,7 +3153,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Udaipur – the City of Lakes, the Venice of the East, and India's most romantic destination. Nestled in the Aravalli Hills, this jewel of Rajasthan has been enchanting travelers for centuries with its shimmering lakes, floating palaces, narrow winding lanes, and an unmistakable air of old-world romance. Founded in 1559 by Maharana Udai Singh II, Udaipur was built around a series of interconnected lakes and became the capital of the proud Mewar kingdom. This comprehensive 2026 guide will help you explore every magical corner of this unforgettable city.</p>
 
       <div class="bg-gradient-to-r from-blue-50 to-cyan-50 border-l-4 border-blue-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-blue-800 mb-2">Why Udaipur is Called the Venice of the East</h3>
+        <h2 class="text-xl font-bold text-blue-800 mb-2">Why Udaipur is Called the Venice of the East</h2>
         <p class="text-blue-700">Unlike Venice which was built on islands, Udaipur was thoughtfully constructed around natural and artificial lakes. The city has seven lakes, with Lake Pichola at its heart. The floating palaces, lakeside havelis, and sunset boat rides create a romantic atmosphere that rivals any European destination – earning it comparisons to Venice.</p>
       </div>
 
@@ -3383,25 +3383,25 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">Winter (October - March)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">Winter (October - March)</h3>
           <p class="text-green-700 mb-2"><strong>Temperature:</strong> 10-28 degrees C</p>
           <p class="text-green-700 mb-2"><strong>Best for:</strong> Sightseeing, outdoor activities, photography</p>
           <p class="text-green-700"><strong>Note:</strong> Peak season, book accommodations in advance</p>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">Summer (April - June)</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">Summer (April - June)</h3>
           <p class="text-red-700 mb-2"><strong>Temperature:</strong> 30-42 degrees C</p>
           <p class="text-red-700 mb-2"><strong>Best for:</strong> Budget travel, fewer crowds</p>
           <p class="text-red-700"><strong>Tip:</strong> Early morning and evening sightseeing only</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">Monsoon (July - September)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">Monsoon (July - September)</h3>
           <p class="text-blue-700 mb-2"><strong>Temperature:</strong> 25-35 degrees C</p>
           <p class="text-blue-700 mb-2"><strong>Best for:</strong> Lush landscapes, full lakes, fewer tourists</p>
           <p class="text-blue-700"><strong>Note:</strong> Lakes at their fullest, occasional rain</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">Festivals</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">Festivals</h3>
           <p class="text-yellow-700 mb-2"><strong>Mewar Festival:</strong> March (celebrates spring)</p>
           <p class="text-yellow-700 mb-2"><strong>World Music Festival:</strong> February</p>
           <p class="text-yellow-700"><strong>Diwali:</strong> Spectacular lakeside celebrations</p>
@@ -3484,19 +3484,19 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Udaipur?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Udaipur?</h3>
           <p class="text-gray-700">2-3 days for city exploration. Add 1 day each for Chittorgarh or Kumbhalgarh day trips. 4-5 days ideal for a complete experience including surrounding attractions.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I stay at Lake Palace without booking a room?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I stay at Lake Palace without booking a room?</h3>
           <p class="text-gray-700">Yes! You can book lunch or dinner at Neel Kamal restaurant (advance reservation required). This includes boat transfer and access to the palace.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Udaipur good for honeymoon?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Udaipur good for honeymoon?</h3>
           <p class="text-gray-700">Absolutely! Udaipur is India's top honeymoon destination. The romantic lakes, palatial hotels, sunset views, and old-world charm make it perfect for couples.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What is the best time for a boat ride?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What is the best time for a boat ride?</h3>
           <p class="text-gray-700">Sunset boat rides on Lake Pichola are magical – the palaces turn golden and lights start twinkling. Book the evening boat ride that includes Jag Mandir visit.</p>
         </div>
       </div>
@@ -3596,7 +3596,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8">Ranthambore National Park – where history meets wilderness in the heart of Rajasthan. Home to some of India's most famous tigers like Machli, Arrowhead, and Sultana, this 1,334 sq km reserve offers an unparalleled safari experience. The magnificent Ranthambore Fort rising above the jungle creates a backdrop unlike any other tiger reserve. This comprehensive 2026 guide covers everything you need to plan your Ranthambore adventure – from zone selection to famous tiger spotting locations.</p>
 
       <div class="bg-gradient-to-r from-orange-50 to-yellow-50 border-l-4 border-orange-500 p-6 rounded-r-lg mb-8">
-        <h3 class="text-xl font-bold text-orange-800 mb-2">Why Ranthambore is Special</h3>
+        <h2 class="text-xl font-bold text-orange-800 mb-2">Why Ranthambore is Special</h2>
         <p class="text-orange-700">Ranthambore is famous for its bold tigers that roam during daylight, making it one of the best places in India for tiger photography. The ancient 10th-century fort, Jogi Mahal, and three lakes within the park create stunning backdrops. Tigers here are habituated to vehicles, often walking alongside jeeps – an experience found nowhere else!</p>
       </div>
 
@@ -3765,25 +3765,25 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">October - March (Best)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">October - March (Best)</h3>
           <p class="text-green-700 mb-2"><strong>Weather:</strong> Cool and pleasant (10-25 C)</p>
           <p class="text-green-700 mb-2"><strong>Tiger Sighting:</strong> Good – comfortable weather for safaris</p>
           <p class="text-green-700"><strong>Note:</strong> Peak tourist season, book 90 days in advance</p>
         </div>
         <div class="bg-yellow-50 p-6 rounded-xl">
-          <h4 class="font-bold text-yellow-800 text-lg mb-3">April - June (Excellent)</h4>
+          <h3 class="font-bold text-yellow-800 text-lg mb-3">April - June (Excellent)</h3>
           <p class="text-yellow-700 mb-2"><strong>Weather:</strong> Hot (35-45 C)</p>
           <p class="text-yellow-700 mb-2"><strong>Tiger Sighting:</strong> Best – tigers frequently at water holes</p>
           <p class="text-yellow-700"><strong>Note:</strong> Highest tiger sighting probability despite heat</p>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">July - September (Closed)</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">July - September (Closed)</h3>
           <p class="text-red-700 mb-2"><strong>Status:</strong> Park closed for monsoon</p>
           <p class="text-red-700 mb-2"><strong>Reason:</strong> Heavy rains, roads impassable</p>
           <p class="text-red-700"><strong>Tip:</strong> Plan for October reopening</p>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">October (Reopening)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">October (Reopening)</h3>
           <p class="text-blue-700 mb-2"><strong>Status:</strong> Park reopens October 1</p>
           <p class="text-blue-700 mb-2"><strong>Weather:</strong> Post-monsoon freshness</p>
           <p class="text-blue-700"><strong>Note:</strong> Lush greenery, moderate crowds</p>
@@ -3924,23 +3924,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What are my chances of seeing a tiger?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What are my chances of seeing a tiger?</h3>
           <p class="text-gray-700">Ranthambore has excellent sighting rates. In peak season (April-June), expect 70-80% success rate with 4 safaris. In winter, around 50-60%. The bold nature of Ranthambore tigers makes sightings more rewarding.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I choose my safari zone?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I choose my safari zone?</h3>
           <p class="text-gray-700">No, zone allocation is random through the official booking system. However, booking through tour operators sometimes allows zone preferences based on availability.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Ranthambore good for families?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Ranthambore good for families?</h3>
           <p class="text-gray-700">Yes, it's one of the best parks for families. Children are allowed in all zones, and the relatively short 3.5-hour safari duration is manageable. Many resorts have child-friendly facilities.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I combine Ranthambore with Jaipur?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I combine Ranthambore with Jaipur?</h3>
           <p class="text-gray-700">Absolutely! This is the most popular itinerary. Jaipur is just 3 hours away. A typical trip is 2 nights in Jaipur + 2 nights in Ranthambore for the perfect Rajasthan wildlife and culture experience.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Gypsy or Canter – which is better?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Gypsy or Canter – which is better?</h3>
           <p class="text-gray-700">Gypsy is always better – smaller groups, more mobility, better photography angles, and can access narrow trails. Canter is large, noisy, and limited in movement. Pay extra for gypsy if budget allows.</p>
         </div>
       </div>
@@ -4067,7 +4067,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8 leading-relaxed">Rising from the Thar Desert like a sapphire mirage, Jodhpur is one of India's most visually stunning cities. Known as the "Blue City" for its distinctive indigo-washed houses and the "Sun City" for its year-round sunshine, this former capital of the Marwar kingdom offers travelers a heady mix of magnificent forts, royal palaces, vibrant bazaars, and authentic Rajasthani culture. Whether you're a history buff, architecture enthusiast, foodie, or photographer, Jodhpur in 2026 promises an unforgettable journey into royal Rajasthan.</p>
 
       <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-8 rounded-xl mb-10 shadow-lg">
-        <h3 class="text-2xl font-bold mb-4">Quick Jodhpur Facts 2026</h3>
+        <h2 class="text-2xl font-bold mb-4">Quick Jodhpur Facts 2026</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div><strong>📍 Location:</strong> Western Rajasthan (342 km from Jaipur)</div>
           <div><strong>🌡️ Best Time:</strong> October to March</div>
@@ -4083,7 +4083,7 @@ export const sightseeingBlogPosts = [
       <p>The azure hue of Jodhpur has fascinated travelers for centuries. Walk through the narrow lanes of the old city near Mehrangarh Fort, and you'll be surrounded by houses painted in various shades of blue – from deep indigo to pale sky blue. But why blue?</p>
 
       <div class="bg-blue-50 p-6 rounded-xl my-8 border-l-4 border-blue-500">
-        <h4 class="font-bold text-blue-800 text-lg mb-3">The Blue Mystery: Three Theories</h4>
+        <h3 class="font-bold text-blue-800 text-lg mb-3">The Blue Mystery: Three Theories</h3>
         <ul class="space-y-3 text-blue-900">
           <li><strong>Brahmin Identity:</strong> The most popular theory suggests Brahmins painted their houses blue to distinguish them from other castes. Over time, others followed.</li>
           <li><strong>Climate Control:</strong> Blue paint mixed with copper sulfate keeps houses cool in scorching summers and repels termites – practical genius!</li>
@@ -4240,35 +4240,35 @@ export const sightseeingBlogPosts = [
       <p>Jodhpur's cuisine is a spicy, flavorful celebration of desert cooking. The food here is designed to survive the harsh climate – rich, preserved, and absolutely delicious.</p>
 
       <div class="bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-xl my-8">
-        <h4 class="font-bold text-orange-800 text-xl mb-4">Must-Try Jodhpur Dishes</h4>
+        <h3 class="font-bold text-orange-800 text-xl mb-4">Must-Try Jodhpur Dishes</h3>
         <div class="grid md:grid-cols-2 gap-6">
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🌶️ Mirchi Vada</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🌶️ Mirchi Vada</h4>
             <p class="text-gray-600">Jodhpur's signature snack – large green chilies stuffed with spiced potato, battered and fried. Not too spicy, incredibly addictive!</p>
             <p class="text-sm text-orange-700 mt-1"><strong>Where:</strong> Shahi Samosa, Clock Tower</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🥟 Pyaaz Kachori</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🥟 Pyaaz Kachori</h4>
             <p class="text-gray-600">Flaky deep-fried pastry stuffed with spiced onions. Best enjoyed hot with tangy chutney!</p>
             <p class="text-sm text-orange-700 mt-1"><strong>Where:</strong> Surya Namkeen</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🍛 Dal Baati Churma</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🍛 Dal Baati Churma</h4>
             <p class="text-gray-600">Hard wheat balls (baati) with dal and sweet churma – Rajasthan's iconic dish. Dripping with ghee!</p>
             <p class="text-sm text-orange-700 mt-1"><strong>Where:</strong> On The Rocks restaurant</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🥛 Mawa Kachori</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🥛 Mawa Kachori</h4>
             <p class="text-gray-600">Sweet kachori filled with khoya and dry fruits, dipped in sugar syrup. Decadent!</p>
             <p class="text-sm text-orange-700 mt-1"><strong>Where:</strong> Janta Sweet Home</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🥘 Laal Maas</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🥘 Laal Maas</h4>
             <p class="text-gray-600">Fiery red meat curry with Mathania chilies – not for the faint-hearted! Royal Rajasthani non-veg.</p>
             <p class="text-sm text-orange-700 mt-1"><strong>Where:</strong> Pal Haveli</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🧊 Makhaniya Lassi</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🧊 Makhaniya Lassi</h4>
             <p class="text-gray-600">Thick, creamy lassi topped with malai and rose petals. Perfect after spicy food!</p>
             <p class="text-sm text-orange-700 mt-1"><strong>Where:</strong> Mishrilal Hotel</p>
           </div>
@@ -4311,7 +4311,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-purple-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-purple-800 text-lg mb-3">🎪 Festivals in Jodhpur</h4>
+        <h3 class="font-bold text-purple-800 text-lg mb-3">🎪 Festivals in Jodhpur</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Marwar Festival (October):</strong> 2-day music and dance festival celebrating Rajasthani folk culture</li>
           <li><strong>Jodhpur RIFF (October):</strong> Rajasthan International Folk Festival at Mehrangarh – world-class music!</li>
@@ -4324,19 +4324,19 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h3>
           <p class="text-gray-700 mb-3">Jodhpur Airport (JDH) has connections to Delhi, Mumbai, Jaipur, Udaipur.</p>
           <p class="text-blue-600 font-medium">Delhi: 1 hour flight</p>
           <p class="text-sm text-gray-600 mt-2">Airport is 5 km from city center</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h3>
           <p class="text-gray-700 mb-3">Jodhpur Junction is well-connected to all major cities.</p>
           <p class="text-green-600 font-medium">Delhi: 10-12 hours</p>
           <p class="text-sm text-gray-600 mt-2">Popular: Mandor Express, Suryanagri Express</p>
         </div>
         <div class="bg-amber-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h3>
           <p class="text-gray-700 mb-3">Excellent highways connect Jodhpur to major cities.</p>
           <p class="text-amber-600 font-medium">Delhi: 600 km (9-10 hours)</p>
           <p class="text-sm text-gray-600 mt-2">Jaipur: 342 km (5 hours)</p>
@@ -4413,7 +4413,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">💰 Budget</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">💰 Budget</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>Zostel Jodhpur</li>
             <li>Moustache Hostel</li>
@@ -4423,7 +4423,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-green-600 font-medium">₹500-1,500/night</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">⭐ Mid-Range</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">⭐ Mid-Range</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>RAAS Jodhpur</li>
             <li>Pal Haveli</li>
@@ -4433,7 +4433,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-blue-600 font-medium">₹3,000-8,000/night</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">👑 Luxury</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">👑 Luxury</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>Taj Umaid Bhawan Palace</li>
             <li>Ajit Bhawan Palace</li>
@@ -4447,7 +4447,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Essential Jodhpur Travel Tips</h2>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-6 border-l-4 border-yellow-500">
-        <h4 class="font-bold text-yellow-800 text-lg mb-4">Pro Tips for Your Visit</h4>
+        <h3 class="font-bold text-yellow-800 text-lg mb-4">Pro Tips for Your Visit</h3>
         <ul class="list-disc pl-6 space-y-3 text-gray-700">
           <li><strong>Start early at Mehrangarh:</strong> Opens at 9 AM – beat the crowds and heat</li>
           <li><strong>Get the audio guide:</strong> It brings the fort's history alive, worth every rupee</li>
@@ -4466,23 +4466,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Jodhpur?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Jodhpur?</h3>
           <p class="text-gray-700">2 full days are ideal to cover all major attractions comfortably. Add 1 more day if you want to explore surrounding areas or take it slow.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Jodhpur safe for solo travelers?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Jodhpur safe for solo travelers?</h3>
           <p class="text-gray-700">Yes, Jodhpur is very safe. The old city is busy and well-populated. Standard precautions apply – keep valuables secure and avoid deserted areas at night.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I visit Jodhpur in summer?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I visit Jodhpur in summer?</h3>
           <p class="text-gray-700">Not recommended. Temperatures can exceed 45°C. If you must, visit only early morning and evening, stay in AC spaces during the day.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Should I combine Jodhpur with other cities?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Should I combine Jodhpur with other cities?</h3>
           <p class="text-gray-700">Absolutely! Popular combos: Jodhpur-Jaisalmer (5-6 days), Jaipur-Jodhpur-Udaipur (7-8 days), or the full Rajasthan triangle including all four.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What's the best way to explore the Blue City?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What's the best way to explore the Blue City?</h3>
           <p class="text-gray-700">On foot! The lanes are too narrow for vehicles. Hire a local guide or join a walking tour for the best experience. Start from Toorji Ka Jhalra or Clock Tower.</p>
         </div>
       </div>
@@ -4610,7 +4610,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8 leading-relaxed">The consecration of Ram Mandir in January 2024 marked the culmination of a 500-year wait for millions of devotees. Today, Ayodhya stands transformed – from a quiet pilgrimage town to India's most visited religious destination. The magnificent temple, built in traditional Nagara style, now welcomes over 5 lakh devotees daily. This comprehensive 2026 guide covers everything you need to know for a meaningful Ram Mandir darshan – from booking procedures and timings to nearby attractions and travel tips.</p>
 
       <div class="bg-gradient-to-r from-orange-500 to-red-500 text-white p-8 rounded-xl mb-10 shadow-lg">
-        <h3 class="text-2xl font-bold mb-4">Quick Ayodhya Facts 2026</h3>
+        <h2 class="text-2xl font-bold mb-4">Quick Ayodhya Facts 2026</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div><strong>📍 Location:</strong> Uttar Pradesh (130 km from Lucknow)</div>
           <div><strong>🕐 Temple Hours:</strong> 7:00 AM - 11:00 PM</div>
@@ -4626,7 +4626,7 @@ export const sightseeingBlogPosts = [
       <p>The Ram Mandir stands on the sacred spot believed to be the birthplace of Lord Ram. This architectural marvel, built in the Nagara style of temple architecture, rises to 161 feet (equivalent to a 20-story building) and spans 70,000 square feet. The temple took 3 years to construct and was built using pink sandstone from Bansi Paharpur in Rajasthan – the same stone used in Ayodhya's ancient temples.</p>
 
       <div class="bg-orange-50 p-6 rounded-xl my-8 border-l-4 border-orange-500">
-        <h4 class="font-bold text-orange-800 text-lg mb-3">Temple Architecture Highlights</h4>
+        <h3 class="font-bold text-orange-800 text-lg mb-3">Temple Architecture Highlights</h3>
         <ul class="space-y-3 text-orange-900">
           <li><strong>Three Floors:</strong> Ground floor houses Ram Lalla idol, upper floors for other deities</li>
           <li><strong>Five Mandapas:</strong> Nritya Mandapa, Rang Mandapa, Sabha Mandapa, Prarthana Mandapa, Kirtan Mandapa</li>
@@ -4643,7 +4643,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">📱 Online Booking</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">📱 Online Booking</h3>
           <ol class="list-decimal pl-6 space-y-2 text-gray-700">
             <li>Visit <strong>srjbtkshetra.org</strong></li>
             <li>Click on 'Darshan Booking'</li>
@@ -4654,7 +4654,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-4 text-orange-600 font-medium">Book 3-7 days in advance</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">🚶 Walk-in Darshan</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">🚶 Walk-in Darshan</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Available throughout the day</li>
             <li>Longer waiting times (1-3 hours)</li>
@@ -4667,7 +4667,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-6 border-l-4 border-yellow-500">
-        <h4 class="font-bold text-yellow-800 text-lg mb-3">⚠️ Important Booking Tips</h4>
+        <h3 class="font-bold text-yellow-800 text-lg mb-3">⚠️ Important Booking Tips</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li>Bookings open 3-7 days in advance depending on demand</li>
           <li>VIP/Special darshan may be available through authorized agents</li>
@@ -4704,26 +4704,26 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">What to Expect During Darshan</h2>
 
       <div class="bg-gradient-to-br from-orange-50 to-yellow-50 p-8 rounded-xl my-8">
-        <h4 class="font-bold text-orange-800 text-xl mb-4">Your Darshan Experience</h4>
+        <h3 class="font-bold text-orange-800 text-xl mb-4">Your Darshan Experience</h3>
 
         <div class="space-y-6">
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">1. Entry Point</h5>
+            <h4 class="font-bold text-gray-800 mb-2">1. Entry Point</h4>
             <p class="text-gray-700">Enter through designated gates based on your booking slot. Security check involves metal detectors and bag scanning. Mobile phones, cameras, and bags must be deposited at lockers (₹20-50).</p>
           </div>
 
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">2. Parikrama (Circumambulation)</h5>
+            <h4 class="font-bold text-gray-800 mb-2">2. Parikrama (Circumambulation)</h4>
             <p class="text-gray-700">Walk around the temple complex following the marked path. Beautiful carvings and panels depicting Ramayana scenes line the parikrama path.</p>
           </div>
 
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">3. Main Temple Darshan</h5>
+            <h4 class="font-bold text-gray-800 mb-2">3. Main Temple Darshan</h4>
             <p class="text-gray-700">Enter the sanctum sanctorum through the grand entrance. The 51-inch Ram Lalla idol, carved from Krishna Shila (black stone), sits on a golden throne. Darshan time: 15-30 seconds during peak hours.</p>
           </div>
 
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">4. Prasad Distribution</h5>
+            <h4 class="font-bold text-gray-800 mb-2">4. Prasad Distribution</h4>
             <p class="text-gray-700">Receive prasad (sacred offering) as you exit. Special prasad boxes available for purchase at designated counters.</p>
           </div>
         </div>
@@ -4733,7 +4733,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">✅ Allowed</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">✅ Allowed</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Traditional Indian attire (preferred)</li>
             <li>Saree, salwar kameez, kurta pajama</li>
@@ -4743,7 +4743,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">❌ Not Allowed</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">❌ Not Allowed</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Mobile phones, cameras, electronic devices</li>
             <li>Shorts, sleeveless tops, mini skirts</li>
@@ -4760,29 +4760,29 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">Hanuman Garhi</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">Hanuman Garhi</h3>
           <p class="text-gray-600 mb-3">10th-century temple dedicated to Lord Hanuman. Located on a hill with 76 steps leading to the main shrine. Powerful deity – many believe darshan here first makes Ram Mandir darshan more fruitful.</p>
           <p><strong>Timings:</strong> 5 AM - 10 PM | <strong>Distance:</strong> 1 km from Ram Mandir</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">Kanak Bhawan</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">Kanak Bhawan</h3>
           <p class="text-gray-600 mb-3">Beautiful temple housing Ram-Sita idols wearing golden crowns. Gifted by Kaikeyi to Sita. Known for exquisite gold work and serene atmosphere.</p>
           <p><strong>Timings:</strong> 8 AM - 12 PM, 5 PM - 9 PM | <strong>Distance:</strong> 600m</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">Nageshwarnath Temple</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">Nageshwarnath Temple</h3>
           <p class="text-gray-600 mb-3">Ancient Shiva temple believed to be established by Lord Ram's son Kush. Only temple to survive after Ayodhya was abandoned.</p>
           <p><strong>Timings:</strong> 5 AM - 11 PM | <strong>Distance:</strong> 1.5 km</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">Dashrath Mahal</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">Dashrath Mahal</h3>
           <p class="text-gray-600 mb-3">Palace of King Dashrath, Lord Ram's father. Houses idols of the entire royal family. Beautiful architecture and peaceful ambiance.</p>
           <p><strong>Timings:</strong> 8 AM - 8 PM | <strong>Distance:</strong> 500m</p>
         </div>
       </div>
 
       <div class="bg-blue-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-blue-800 text-lg mb-3">📍 Additional Sacred Sites</h4>
+        <h3 class="font-bold text-blue-800 text-lg mb-3">📍 Additional Sacred Sites</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Saryu Ghat:</strong> Holy river where Ram took jal samadhi. Evening aarti is mesmerizing</li>
           <li><strong>Ram Ki Paidi:</strong> Series of ghats along Saryu for ritual bathing</li>
@@ -4828,7 +4828,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-purple-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-purple-800 text-lg mb-3">🎉 Special Occasions in Ayodhya</h4>
+        <h3 class="font-bold text-purple-800 text-lg mb-3">🎉 Special Occasions in Ayodhya</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Ram Navami (March/April):</strong> Lord Ram's birthday – grandest celebration, expect massive crowds</li>
           <li><strong>Diwali:</strong> Deepotsav with millions of diyas – Ayodhya becomes City of Lights</li>
@@ -4843,19 +4843,19 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h3>
           <p class="text-gray-700 mb-3">Ayodhya Dham Airport (Maharishi Valmiki International Airport) now operational.</p>
           <p class="text-blue-600 font-medium">Delhi: 1.5 hour flight</p>
           <p class="text-sm text-gray-600 mt-2">Airport is 5 km from Ram Mandir</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h3>
           <p class="text-gray-700 mb-3">Ayodhya Junction & Ayodhya Cantt well-connected to major cities.</p>
           <p class="text-green-600 font-medium">Delhi: 10-12 hours</p>
           <p class="text-sm text-gray-600 mt-2">New trains added post temple inauguration</p>
         </div>
         <div class="bg-amber-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h3>
           <p class="text-gray-700 mb-3">Excellent highways connect Ayodhya. New expressway makes travel faster.</p>
           <p class="text-amber-600 font-medium">Delhi: 650 km (9-10 hours)</p>
           <p class="text-sm text-gray-600 mt-2">Lucknow: 130 km (2.5 hours)</p>
@@ -4936,7 +4936,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Where to Stay in Ayodhya</h2>
 
       <div class="bg-amber-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-amber-800 text-lg mb-4">Accommodation Options</h4>
+        <h3 class="font-bold text-amber-800 text-lg mb-4">Accommodation Options</h3>
         <p class="mb-4">Ayodhya has seen rapid hotel development since 2024. Options range from dharamshalas to luxury hotels.</p>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Budget (₹500-1,500):</strong> Dharamshalas, lodges near railway station</li>
@@ -4950,7 +4950,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Essential Tips for Ayodhya Visit</h2>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-6 border-l-4 border-yellow-500">
-        <h4 class="font-bold text-yellow-800 text-lg mb-4">Pro Tips for Pilgrims</h4>
+        <h3 class="font-bold text-yellow-800 text-lg mb-4">Pro Tips for Pilgrims</h3>
         <ul class="list-disc pl-6 space-y-3 text-gray-700">
           <li><strong>Arrive early:</strong> Gates open at 7 AM – be there by 6:30 AM for shortest wait</li>
           <li><strong>Wear comfortable footwear:</strong> Lots of walking, hot surfaces in summer</li>
@@ -4969,23 +4969,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Ram Mandir darshan free?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Ram Mandir darshan free?</h3>
           <p class="text-gray-700">Yes, darshan is completely free. There are no tickets. Special prasad and offerings can be purchased separately.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How long does darshan take?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How long does darshan take?</h3>
           <p class="text-gray-700">With pre-booking: 1-2 hours including queue. Walk-in: 2-4 hours depending on crowd. During festivals: 6-10 hours.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I take mobile phone inside?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I take mobile phone inside?</h3>
           <p class="text-gray-700">No. All electronic devices must be deposited at the locker facility before entry. Charges: ₹20-50 per item.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is there accommodation inside temple complex?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is there accommodation inside temple complex?</h3>
           <p class="text-gray-700">No. You need to stay at hotels/dharamshalas in Ayodhya city. Many options within 2-3 km radius of temple.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What is the best time for darshan?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What is the best time for darshan?</h3>
           <p class="text-gray-700">Early morning (7-9 AM) and late evening (after 8 PM) have shorter queues. Weekdays are less crowded than weekends.</p>
         </div>
       </div>
@@ -5113,7 +5113,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8 leading-relaxed">Nestled in the Kumaon Hills at an elevation of 2,084 meters, Nainital is Uttarakhand's crown jewel – a picture-perfect hill station wrapped around the emerald Naini Lake. Discovered by the British in 1841, this "Lake District of India" captivates visitors with its colonial charm, boating adventures, panoramic Himalayan views, and refreshingly cool climate. Whether you're seeking a romantic getaway, family vacation, or peaceful retreat from city chaos, Nainital in 2026 offers the perfect mountain escape.</p>
 
       <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-8 rounded-xl mb-10 shadow-lg">
-        <h3 class="text-2xl font-bold mb-4">Quick Nainital Facts 2026</h3>
+        <h2 class="text-2xl font-bold mb-4">Quick Nainital Facts 2026</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div><strong>📍 Location:</strong> Kumaon, Uttarakhand (285 km from Delhi)</div>
           <div><strong>🏔️ Altitude:</strong> 2,084 meters (6,837 feet)</div>
@@ -5129,7 +5129,7 @@ export const sightseeingBlogPosts = [
       <p>The heart and soul of Nainital, Naini Lake is a natural freshwater lake shaped like an eye (or mango, depending on who you ask!). Legend has it that when Goddess Sati's eyes fell here during Lord Shiva's cosmic dance of destruction, this sacred lake was formed. The emerald waters, surrounded by seven hills, create one of India's most photographed landscapes.</p>
 
       <div class="bg-teal-50 p-6 rounded-xl my-8 border-l-4 border-teal-500">
-        <h4 class="font-bold text-teal-800 text-lg mb-3">Naini Lake Quick Facts</h4>
+        <h3 class="font-bold text-teal-800 text-lg mb-3">Naini Lake Quick Facts</h3>
         <ul class="space-y-2 text-teal-900">
           <li><strong>Length:</strong> 1.43 km (1,432 meters)</li>
           <li><strong>Width:</strong> 465 meters at widest point</li>
@@ -5310,7 +5310,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🌸 Summer (March-June)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🌸 Summer (March-June)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: 15°C - 27°C</li>
             <li>Perfect escape from plains' heat</li>
@@ -5321,7 +5321,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-green-700 font-medium">⭐ Best for families</p>
         </div>
         <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">🍂 Autumn (Sept-Nov)</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">🍂 Autumn (Sept-Nov)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: 10°C - 22°C</li>
             <li>Clear skies, best Himalayan views</li>
@@ -5332,7 +5332,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-amber-700 font-medium">⭐ Best for photographers</p>
         </div>
         <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">❄️ Winter (Dec-Feb)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">❄️ Winter (Dec-Feb)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: -2°C - 10°C</li>
             <li>Snowfall possible (Jan-Feb)</li>
@@ -5343,7 +5343,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-blue-700 font-medium">⭐ Best for snow experience</p>
         </div>
         <div class="bg-gradient-to-br from-gray-50 to-slate-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">🌧️ Monsoon (Jul-Aug)</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">🌧️ Monsoon (Jul-Aug)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: 15°C - 22°C</li>
             <li>Heavy rainfall, landslide risk</li>
@@ -5359,18 +5359,18 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h3>
           <p class="text-gray-700 mb-3">Nearest airport is Pantnagar (65 km). Limited connectivity – most fly to Delhi and drive.</p>
           <p class="text-blue-600 font-medium">Pantnagar: 1.5 hours drive</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h3>
           <p class="text-gray-700 mb-3">Kathgodam (34 km) is the nearest railhead. Trains from Delhi, Lucknow, Kolkata.</p>
           <p class="text-green-600 font-medium">Delhi: 6-7 hours</p>
           <p class="text-sm text-gray-600 mt-2">Shatabdi Express recommended</p>
         </div>
         <div class="bg-amber-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h3>
           <p class="text-gray-700 mb-3">Well-connected via highways. Scenic mountain drive from Kathgodam.</p>
           <p class="text-amber-600 font-medium">Delhi: 285 km (6-7 hours)</p>
           <p class="text-sm text-gray-600 mt-2">Via Hapur, Moradabad, Haldwani</p>
@@ -5435,7 +5435,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">💰 Budget</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">💰 Budget</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>Hotel City Heart</li>
             <li>Hotel Vikram</li>
@@ -5445,7 +5445,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-green-600 font-medium">₹800-1,500/night</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">⭐ Mid-Range</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">⭐ Mid-Range</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>Manu Maharani</li>
             <li>Shervani Hilltop</li>
@@ -5455,7 +5455,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-blue-600 font-medium">₹2,500-5,000/night</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">👑 Luxury</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">👑 Luxury</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>The Pavilion Nainital</li>
             <li>Welcome Heritage Earl's Court</li>
@@ -5467,7 +5467,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-6 border-l-4 border-yellow-500">
-        <h4 class="font-bold text-yellow-800 text-lg mb-3">🏨 Accommodation Tips</h4>
+        <h3 class="font-bold text-yellow-800 text-lg mb-3">🏨 Accommodation Tips</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Lake-facing rooms:</strong> Worth the premium – views are spectacular</li>
           <li><strong>Mallital area:</strong> Closer to attractions, more upmarket</li>
@@ -5480,7 +5480,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Essential Nainital Travel Tips</h2>
 
       <div class="bg-teal-50 p-6 rounded-xl my-6 border-l-4 border-teal-500">
-        <h4 class="font-bold text-teal-800 text-lg mb-4">Pro Tips for Your Visit</h4>
+        <h3 class="font-bold text-teal-800 text-lg mb-4">Pro Tips for Your Visit</h3>
         <ul class="list-disc pl-6 space-y-3 text-gray-700">
           <li><strong>Carry layers:</strong> Temperature drops significantly in evenings</li>
           <li><strong>Start early:</strong> Himalayan views are clearest before noon</li>
@@ -5499,19 +5499,19 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Does it snow in Nainital?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Does it snow in Nainital?</h3>
           <p class="text-gray-700">Yes! Nainital receives snowfall typically in January-February. Snow View and Naina Peak see the most snow. However, snowfall is not guaranteed every year.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Nainital good for families with kids?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Nainital good for families with kids?</h3>
           <p class="text-gray-700">Excellent! Boating, cable car, Eco Caves, and Zoo are perfect for children. The town is safe and walkable. Just be careful on steep paths.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I visit Nainital and Jim Corbett together?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I visit Nainital and Jim Corbett together?</h3>
           <p class="text-gray-700">Absolutely! They're just 65 km apart. A 4-5 day trip combining both is very popular. Enjoy hills and lakes in Nainital, then safari adventure in Corbett.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How crowded does Nainital get?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How crowded does Nainital get?</h3>
           <p class="text-gray-700">Very crowded during May-June and long weekends. For a peaceful experience, visit on weekdays or during September-November. Winter is quiet except around Christmas/New Year.</p>
         </div>
       </div>
@@ -5641,7 +5641,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8 leading-relaxed">Perched on the Garhwal Himalayan foothills at 2,000 meters, Mussoorie has enchanted travelers since British times with its misty mornings, colonial architecture, and stunning Himalayan vistas. Known as the "Queen of Hills," this beloved hill station offers the perfect blend of natural beauty, adventure, and old-world charm. From cascading waterfalls and mountain treks to charming cafes and bustling bazaars, Mussoorie in 2026 remains one of India's most romantic and family-friendly getaways.</p>
 
       <div class="bg-gradient-to-r from-cyan-600 to-blue-600 text-white p-8 rounded-xl mb-10 shadow-lg">
-        <h3 class="text-2xl font-bold mb-4">Quick Mussoorie Facts 2026</h3>
+        <h2 class="text-2xl font-bold mb-4">Quick Mussoorie Facts 2026</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div><strong>📍 Location:</strong> Uttarakhand (290 km from Delhi)</div>
           <div><strong>🏔️ Altitude:</strong> 2,005 meters (6,578 feet)</div>
@@ -5657,7 +5657,7 @@ export const sightseeingBlogPosts = [
       <p>The title "Queen of Hills" was bestowed upon Mussoorie by the British, who sought refuge from India's scorching plains in this cool mountain retreat. Its regal charm lies in the sweeping views of Doon Valley on one side and the snow-capped Himalayas on the other, combined with its pristine climate and Victorian-era elegance.</p>
 
       <div class="bg-cyan-50 p-6 rounded-xl my-8 border-l-4 border-cyan-500">
-        <h4 class="font-bold text-cyan-800 text-lg mb-3">What Makes Mussoorie Special</h4>
+        <h3 class="font-bold text-cyan-800 text-lg mb-3">What Makes Mussoorie Special</h3>
         <ul class="space-y-2 text-cyan-900">
           <li><strong>Year-Round Charm:</strong> Pleasant weather from spring to autumn, magical snowfall in winter</li>
           <li><strong>Literary Legacy:</strong> Ruskin Bond's home – his stories bring the town alive</li>
@@ -5786,22 +5786,22 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Adventure Activities in Mussoorie</h2>
 
       <div class="bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-xl my-8">
-        <h4 class="font-bold text-orange-800 text-xl mb-4">Thrilling Experiences</h4>
+        <h3 class="font-bold text-orange-800 text-xl mb-4">Thrilling Experiences</h3>
         <div class="grid md:grid-cols-2 gap-6">
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🧗 Trekking</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🧗 Trekking</h4>
             <p class="text-gray-600">Nag Tibba Trek (3-day), George Everest Peak, Benog Hill – multiple options for all levels.</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🏔️ Camping</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🏔️ Camping</h4>
             <p class="text-gray-600">Overnight camps at Dhanaulti (25 km) with bonfire, stargazing, and mountain views.</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🚡 Zip-lining</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🚡 Zip-lining</h4>
             <p class="text-gray-600">Adventure Park near Kempty Falls offers zip lines and rope activities. ₹500-1,000.</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">🏇 Horse Riding</h5>
+            <h4 class="font-bold text-gray-800 mb-2">🏇 Horse Riding</h4>
             <p class="text-gray-600">Available on Camel's Back Road and near Gun Hill. ₹200-500 per ride.</p>
           </div>
         </div>
@@ -5844,7 +5844,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🌸 Summer (March-June)</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🌸 Summer (March-June)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: 15°C - 30°C</li>
             <li>Peak season – escape from heat</li>
@@ -5855,7 +5855,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-green-700 font-medium">⭐ Best for families</p>
         </div>
         <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">🍂 Autumn (Sept-Nov)</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">🍂 Autumn (Sept-Nov)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: 12°C - 22°C</li>
             <li>Clear skies post-monsoon</li>
@@ -5866,7 +5866,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-amber-700 font-medium">⭐ Best for photography & trekking</p>
         </div>
         <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">❄️ Winter (Dec-Feb)</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">❄️ Winter (Dec-Feb)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: -2°C - 10°C</li>
             <li>Snowfall (Dec-Jan)</li>
@@ -5877,7 +5877,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-blue-700 font-medium">⭐ Best for snow lovers</p>
         </div>
         <div class="bg-gradient-to-br from-gray-50 to-slate-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">🌧️ Monsoon (Jul-Aug)</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">🌧️ Monsoon (Jul-Aug)</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Temperature: 15°C - 22°C</li>
             <li>Heavy rainfall</li>
@@ -5893,18 +5893,18 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h3>
           <p class="text-gray-700 mb-3">Jolly Grant Airport (Dehradun) is 60 km away. Daily flights from Delhi, Mumbai, and other cities.</p>
           <p class="text-blue-600 font-medium">Delhi: 1 hour flight + 1.5 hr drive</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h3>
           <p class="text-gray-700 mb-3">Dehradun Railway Station (35 km). Well-connected to Delhi, Lucknow, Kolkata.</p>
           <p class="text-green-600 font-medium">Delhi: 5-6 hours</p>
           <p class="text-sm text-gray-600 mt-2">Shatabdi Express recommended</p>
         </div>
         <div class="bg-amber-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h3>
           <p class="text-gray-700 mb-3">Excellent highway via Meerut and Roorkee. Scenic mountain road from Dehradun.</p>
           <p class="text-amber-600 font-medium">Delhi: 290 km (6-7 hours)</p>
         </div>
@@ -5967,7 +5967,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">💰 Budget</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">💰 Budget</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>Hotel Padmini Nivas</li>
             <li>GMVN Tourist Bungalow</li>
@@ -5977,7 +5977,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-green-600 font-medium">₹800-1,500/night</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">⭐ Mid-Range</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">⭐ Mid-Range</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>Jaypee Residency Manor</li>
             <li>Hotel Madhuban</li>
@@ -5987,7 +5987,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-3 text-blue-600 font-medium">₹2,500-5,000/night</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">👑 Luxury</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">👑 Luxury</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>JW Marriott Mussoorie</li>
             <li>Sterling Mussoorie</li>
@@ -6001,7 +6001,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Essential Mussoorie Travel Tips</h2>
 
       <div class="bg-cyan-50 p-6 rounded-xl my-6 border-l-4 border-cyan-500">
-        <h4 class="font-bold text-cyan-800 text-lg mb-4">Pro Tips for Your Visit</h4>
+        <h3 class="font-bold text-cyan-800 text-lg mb-4">Pro Tips for Your Visit</h3>
         <ul class="list-disc pl-6 space-y-3 text-gray-700">
           <li><strong>Avoid weekends:</strong> Delhi crowd makes it extremely packed</li>
           <li><strong>Explore Landour:</strong> The real charm is in this quieter area</li>
@@ -6020,19 +6020,19 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Mussoorie?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How many days are enough for Mussoorie?</h3>
           <p class="text-gray-700">2 days are sufficient to cover main attractions. Add a 3rd day if you want to explore Landour, trek to George Everest, or visit Dhanaulti.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Does Mussoorie get snow?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Does Mussoorie get snow?</h3>
           <p class="text-gray-700">Yes! Mussoorie receives snowfall typically in December-January. Snow stays for a few days after fresh fall. Roads to Dhanaulti may close.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I combine Mussoorie with Haridwar/Rishikesh?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I combine Mussoorie with Haridwar/Rishikesh?</h3>
           <p class="text-gray-700">Absolutely! Haridwar (75 km) and Rishikesh (85 km) are easy additions. A 3-4 day trip covering all three is very popular.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">What is the difference between Mussoorie and Landour?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">What is the difference between Mussoorie and Landour?</h3>
           <p class="text-gray-700">Landour is the upper, quieter part of the hill – more residential, colonial, and authentic. Mussoorie's Mall Road is the touristy commercial area. Both are worth exploring!</p>
         </div>
       </div>
@@ -6162,7 +6162,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8 leading-relaxed">In the sacred lands of Braj, where Lord Krishna took his first breath, played his enchanting flute, and performed divine leelas, lies an eternal pilgrimage destination. Mathura, the birthplace of Krishna, and Vrindavan, where he spent his childhood, together form India's most important Krishna pilgrimage circuit. With over 5,000 temples, ancient ghats, and centuries of devotional tradition, Mathura-Vrindavan in 2026 offers pilgrims and travelers an unforgettable spiritual experience.</p>
 
       <div class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white p-8 rounded-xl mb-10 shadow-lg">
-        <h3 class="text-2xl font-bold mb-4">Quick Mathura Vrindavan Facts 2026</h3>
+        <h2 class="text-2xl font-bold mb-4">Quick Mathura Vrindavan Facts 2026</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div><strong>📍 Location:</strong> Uttar Pradesh (145 km from Delhi)</div>
           <div><strong>🛕 Major Temples:</strong> 5,000+ in both cities</div>
@@ -6178,7 +6178,7 @@ export const sightseeingBlogPosts = [
       <p>Mathura is where Lord Krishna was born in a prison cell to Devaki and Vasudev over 5,000 years ago. Vrindavan, 15 km away, is where young Krishna grew up with foster parents Yashoda and Nanda, herded cows, played with gopas and gopis, and performed countless divine pastimes. Together, these twin holy cities form the sacred Braj Bhoomi – one of India's seven most holy places.</p>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-8 border-l-4 border-yellow-500">
-        <h4 class="font-bold text-yellow-800 text-lg mb-3">Understanding Braj</h4>
+        <h3 class="font-bold text-yellow-800 text-lg mb-3">Understanding Braj</h3>
         <ul class="space-y-2 text-yellow-900">
           <li><strong>Mathura:</strong> Krishna's birthplace, commercial hub, ancient temples</li>
           <li><strong>Vrindavan:</strong> Krishna's childhood playground, center of devotion, thousands of ashrams</li>
@@ -6307,22 +6307,22 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Famous Festivals in Mathura Vrindavan</h2>
 
       <div class="bg-gradient-to-r from-pink-50 to-purple-50 p-8 rounded-xl my-8">
-        <h4 class="font-bold text-purple-800 text-xl mb-4">🎉 Experience Divine Celebrations</h4>
+        <h3 class="font-bold text-purple-800 text-xl mb-4">🎉 Experience Divine Celebrations</h3>
         <div class="grid md:grid-cols-2 gap-6">
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">Janmashtami (August/September)</h5>
+            <h4 class="font-bold text-gray-800 mb-2">Janmashtami (August/September)</h4>
             <p class="text-gray-600">Krishna's birthday – the biggest celebration. Midnight darshan, jhankis, bhajans, and processions. Book months in advance!</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">Holi (March)</h5>
+            <h4 class="font-bold text-gray-800 mb-2">Holi (March)</h4>
             <p class="text-gray-600">Week-long celebrations! Lathmar Holi in Barsana, Widow's Holi at Vrindavan, colors, flowers, and joy everywhere.</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">Radhashtami (August/September)</h5>
+            <h4 class="font-bold text-gray-800 mb-2">Radhashtami (August/September)</h4>
             <p class="text-gray-600">Radha's birthday, 15 days after Janmashtami. Special celebrations at Radha temples.</p>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">Kartik Purnima (November)</h5>
+            <h4 class="font-bold text-gray-800 mb-2">Kartik Purnima (November)</h4>
             <p class="text-gray-600">Holy month of Kartik. Deep daan, parikramas, and spiritual practices intensify.</p>
           </div>
         </div>
@@ -6438,7 +6438,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Essential Tips for Visitors</h2>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-6 border-l-4 border-yellow-500">
-        <h4 class="font-bold text-yellow-800 text-lg mb-4">Important Tips</h4>
+        <h3 class="font-bold text-yellow-800 text-lg mb-4">Important Tips</h3>
         <ul class="list-disc pl-6 space-y-3 text-gray-700">
           <li><strong>Dress modestly:</strong> Traditional Indian attire recommended for temples</li>
           <li><strong>Remove footwear:</strong> Well before entering temple precincts</li>
@@ -6457,17 +6457,17 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">🚂 By Train</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">🚂 By Train</h3>
           <p class="text-gray-700 mb-3">Mathura Junction is well-connected. Vrindavan doesn't have a station.</p>
           <p class="text-blue-600 font-medium">Delhi: 2-3 hours</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🚗 By Road</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🚗 By Road</h3>
           <p class="text-gray-700 mb-3">Yamuna Expressway from Delhi. Best option for flexibility.</p>
           <p class="text-green-600 font-medium">Delhi: 145 km (3 hours)</p>
         </div>
         <div class="bg-amber-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">✈️ By Air</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">✈️ By Air</h3>
           <p class="text-gray-700 mb-3">Nearest airport is Agra (60 km) or Delhi (145 km).</p>
           <p class="text-amber-600 font-medium">Fly to Delhi, drive down</p>
         </div>
@@ -6477,19 +6477,19 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is one day enough for Mathura Vrindavan?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is one day enough for Mathura Vrindavan?</h3>
           <p class="text-gray-700">For key temples, yes. But to truly absorb the spiritual atmosphere and visit more temples, 2 days are recommended.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Which is better - Mathura or Vrindavan?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Which is better - Mathura or Vrindavan?</h3>
           <p class="text-gray-700">Both have different experiences. Mathura has Krishna Janmabhoomi and ghats. Vrindavan has more temples and ashrams. Visit both!</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I combine with Agra?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I combine with Agra?</h3>
           <p class="text-gray-700">Yes! Agra is just 60 km from Mathura. A 2-day trip covering both is very popular – devotion and heritage together.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Holi safe for tourists?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Holi safe for tourists?</h3>
           <p class="text-gray-700">Yes, but it's extremely crowded and colorful! Wear clothes you don't mind ruining. The experience is unforgettable but chaotic.</p>
         </div>
       </div>
@@ -6611,7 +6611,7 @@ export const sightseeingBlogPosts = [
       <p class="lead text-xl text-gray-700 mb-8 leading-relaxed">Nestled in the Trikuta Mountains at 5,200 feet, the holy cave shrine of Mata Vaishno Devi is one of India's most visited pilgrimage destinations. Over 80 lakh devotees annually undertake the sacred 13-km trek from Katra to seek the blessings of the three divine manifestations – Maha Kali, Maha Lakshmi, and Maha Saraswati. This comprehensive 2026 guide covers everything you need for a successful yatra – from registration and routes to helicopter booking and darshan tips.</p>
 
       <div class="bg-gradient-to-r from-red-600 to-pink-600 text-white p-8 rounded-xl mb-10 shadow-lg">
-        <h3 class="text-2xl font-bold mb-4">Quick Vaishno Devi Facts 2026</h3>
+        <h2 class="text-2xl font-bold mb-4">Quick Vaishno Devi Facts 2026</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div><strong>📍 Location:</strong> Katra, Jammu & Kashmir</div>
           <div><strong>🏔️ Altitude:</strong> 5,200 feet (1,585 meters)</div>
@@ -6627,7 +6627,7 @@ export const sightseeingBlogPosts = [
       <p>According to Hindu mythology, Vaishno Devi was a devotee of Lord Vishnu who took refuge in the Trikuta hills while fleeing from a demon named Bhairon Nath. After meditating in the cave for nine months, she emerged as Maha Kali and slayed Bhairon Nath. The demon repented at death, and Mata granted him a boon that devotees visiting her shrine would also visit his temple (Bhairon Temple). Today, the yatra is considered incomplete without visiting both shrines.</p>
 
       <div class="bg-red-50 p-6 rounded-xl my-8 border-l-4 border-red-500">
-        <h4 class="font-bold text-red-800 text-lg mb-3">The Three Divine Forms (Pindis)</h4>
+        <h3 class="font-bold text-red-800 text-lg mb-3">The Three Divine Forms (Pindis)</h3>
         <ul class="space-y-2 text-red-900">
           <li><strong>Maha Kali:</strong> Right pindi – Goddess of power and destruction</li>
           <li><strong>Maha Lakshmi:</strong> Middle pindi – Goddess of wealth and prosperity</li>
@@ -6642,7 +6642,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">Online Registration</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">Online Registration</h3>
           <ol class="list-decimal pl-6 space-y-2 text-gray-600">
             <li>Visit <strong>maavaishnodevi.org</strong></li>
             <li>Click on 'Yatra Registration'</li>
@@ -6653,7 +6653,7 @@ export const sightseeingBlogPosts = [
           <p class="mt-4 text-green-600 font-medium">Recommended: Book 1-2 weeks in advance</p>
         </div>
         <div class="bg-white p-6 rounded-xl border shadow-sm">
-          <h4 class="font-bold text-gray-800 text-lg mb-3">Offline Registration</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-3">Offline Registration</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-600">
             <li>Yatri Registration Counter (YRC) at Katra</li>
             <li>24x7 availability</li>
@@ -6710,7 +6710,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">🐴 Pony/Horse</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">🐴 Pony/Horse</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li><strong>Cost:</strong> ₹1,500-2,500 (one way)</li>
             <li><strong>Available:</strong> Katra to Bhawan</li>
@@ -6719,7 +6719,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl">
-          <h4 class="font-bold text-purple-800 text-lg mb-3">🛏️ Palki/Doli</h4>
+          <h3 class="font-bold text-purple-800 text-lg mb-3">🛏️ Palki/Doli</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li><strong>Cost:</strong> ₹4,000-6,000 (one way)</li>
             <li><strong>Carriers:</strong> 4 persons carry you</li>
@@ -6728,7 +6728,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-gradient-to-br from-green-50 to-teal-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🔋 Battery Car</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🔋 Battery Car</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li><strong>Cost:</strong> ₹50-100 per section</li>
             <li><strong>Route:</strong> Katra-Ardhkuwari (partial)</li>
@@ -6737,7 +6737,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-gradient-to-br from-orange-50 to-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-orange-800 text-lg mb-3">🚁 Helicopter</h4>
+          <h3 class="font-bold text-orange-800 text-lg mb-3">🚁 Helicopter</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li><strong>Cost:</strong> ₹1,800 per person (one way)</li>
             <li><strong>Duration:</strong> 8-10 minutes</li>
@@ -6748,7 +6748,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-6 border-l-4 border-yellow-500">
-        <h4 class="font-bold text-yellow-800 text-lg mb-3">🚁 Helicopter Booking Tips</h4>
+        <h3 class="font-bold text-yellow-800 text-lg mb-3">🚁 Helicopter Booking Tips</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li>Book at least 1 week in advance during peak season</li>
           <li>Flights operate 6:00 AM - 5:00 PM (weather dependent)</li>
@@ -6761,13 +6761,13 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">The Yatra Route: Detailed Breakdown</h2>
 
       <div class="bg-gray-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-gray-800 text-lg mb-4">Katra to Bhawan (13 km)</h4>
+        <h3 class="font-bold text-gray-800 text-lg mb-4">Katra to Bhawan (13 km)</h3>
 
         <div class="space-y-4">
           <div class="flex items-start gap-4">
             <div class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">1</div>
             <div>
-              <h5 class="font-bold">Katra to Banganga (1.5 km)</h5>
+              <h4 class="font-bold">Katra to Banganga (1.5 km)</h4>
               <p class="text-gray-600">Easy start, shops and facilities available. Check-post for registration verification.</p>
             </div>
           </div>
@@ -6775,7 +6775,7 @@ export const sightseeingBlogPosts = [
           <div class="flex items-start gap-4">
             <div class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
             <div>
-              <h5 class="font-bold">Banganga to Ardhkuwari (4.5 km)</h5>
+              <h4 class="font-bold">Banganga to Ardhkuwari (4.5 km)</h4>
               <p class="text-gray-600">Steeper climb begins. Ardhkuwari has Garbh Joon cave – crawl through for blessings.</p>
             </div>
           </div>
@@ -6783,7 +6783,7 @@ export const sightseeingBlogPosts = [
           <div class="flex items-start gap-4">
             <div class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">3</div>
             <div>
-              <h5 class="font-bold">Ardhkuwari to Sanjichhat (4 km)</h5>
+              <h4 class="font-bold">Ardhkuwari to Sanjichhat (4 km)</h4>
               <p class="text-gray-600">Most challenging section. Helicopter landing point at Sanjichhat.</p>
             </div>
           </div>
@@ -6791,7 +6791,7 @@ export const sightseeingBlogPosts = [
           <div class="flex items-start gap-4">
             <div class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">4</div>
             <div>
-              <h5 class="font-bold">Sanjichhat to Bhawan (3 km)</h5>
+              <h4 class="font-bold">Sanjichhat to Bhawan (3 km)</h4>
               <p class="text-gray-600">Final stretch to the holy cave. Energy boost knowing destination is near!</p>
             </div>
           </div>
@@ -6803,7 +6803,7 @@ export const sightseeingBlogPosts = [
       <p>After reaching Bhawan, join the queue for darshan. During peak times, wait can be 3-6 hours. The actual darshan inside the holy cave takes 2-3 minutes as you pass by the three sacred pindis.</p>
 
       <div class="bg-pink-50 p-6 rounded-xl my-6 border-l-4 border-pink-500">
-        <h4 class="font-bold text-pink-800 text-lg mb-3">Darshan Tips</h4>
+        <h3 class="font-bold text-pink-800 text-lg mb-3">Darshan Tips</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Queue Time:</strong> 1-6 hours depending on crowd</li>
           <li><strong>Inside Cave:</strong> Crawl through – not suitable for claustrophobic</li>
@@ -6879,7 +6879,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-purple-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-purple-800 text-lg mb-3">🎉 Peak Pilgrimage Times</h4>
+        <h3 class="font-bold text-purple-800 text-lg mb-3">🎉 Peak Pilgrimage Times</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Chaitra Navratri (March/April):</strong> Extremely crowded, 10-12 hour wait</li>
           <li><strong>Sharad Navratri (September/October):</strong> Peak rush, book months ahead</li>
@@ -6892,17 +6892,17 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-blue-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h4>
+          <h3 class="font-bold text-blue-800 text-lg mb-3">✈️ By Air</h3>
           <p class="text-gray-700 mb-3">Jammu Airport (50 km from Katra). Flights from Delhi, Mumbai, and other cities.</p>
           <p class="text-blue-600 font-medium">Delhi: 1.5 hour flight</p>
         </div>
         <div class="bg-green-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">🚂 By Train</h3>
           <p class="text-gray-700 mb-3">Shri Mata Vaishno Devi Katra Station. Direct trains from Delhi, Mumbai.</p>
           <p class="text-green-600 font-medium">Delhi: 10-12 hours</p>
         </div>
         <div class="bg-amber-50 p-6 rounded-xl text-center">
-          <h4 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h4>
+          <h3 class="font-bold text-amber-800 text-lg mb-3">🚗 By Road</h3>
           <p class="text-gray-700 mb-3">Well-connected via Jammu. Comfortable highway journey.</p>
           <p class="text-amber-600 font-medium">Delhi: 630 km (10-12 hours)</p>
         </div>
@@ -6911,10 +6911,10 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Accommodation Options</h2>
 
       <div class="bg-amber-50 p-6 rounded-xl my-6">
-        <h4 class="font-bold text-amber-800 text-lg mb-4">Where to Stay</h4>
+        <h3 class="font-bold text-amber-800 text-lg mb-4">Where to Stay</h3>
         <div class="grid md:grid-cols-2 gap-6">
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">At Katra (Base)</h5>
+            <h4 class="font-bold text-gray-800 mb-2">At Katra (Base)</h4>
             <ul class="list-disc pl-6 space-y-1 text-gray-600">
               <li>Shrine Board Bhawans (₹500-2,000)</li>
               <li>Private hotels (₹1,000-5,000)</li>
@@ -6923,7 +6923,7 @@ export const sightseeingBlogPosts = [
             </ul>
           </div>
           <div>
-            <h5 class="font-bold text-gray-800 mb-2">On Route</h5>
+            <h4 class="font-bold text-gray-800 mb-2">On Route</h4>
             <ul class="list-disc pl-6 space-y-1 text-gray-600">
               <li>Ardhkuwari Bhawan</li>
               <li>Sanjichhat dormitories</li>
@@ -6939,7 +6939,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl">
-          <h4 class="font-bold text-green-800 text-lg mb-3">✅ Essential Items</h4>
+          <h3 class="font-bold text-green-800 text-lg mb-3">✅ Essential Items</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Comfortable walking shoes (most important!)</li>
             <li>Light, layered clothing</li>
@@ -6953,7 +6953,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-red-50 p-6 rounded-xl">
-          <h4 class="font-bold text-red-800 text-lg mb-3">❌ What NOT to Carry</h4>
+          <h3 class="font-bold text-red-800 text-lg mb-3">❌ What NOT to Carry</h3>
           <ul class="list-disc pl-6 space-y-2 text-gray-700">
             <li>Heavy luggage (leave at hotel)</li>
             <li>Valuables and jewelry</li>
@@ -6990,7 +6990,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Essential Tips for Successful Yatra</h2>
 
       <div class="bg-red-50 p-6 rounded-xl my-6 border-l-4 border-red-500">
-        <h4 class="font-bold text-red-800 text-lg mb-4">Pro Tips</h4>
+        <h3 class="font-bold text-red-800 text-lg mb-4">Pro Tips</h3>
         <ul class="list-disc pl-6 space-y-3 text-gray-700">
           <li><strong>Register online:</strong> Saves hours of waiting at Katra</li>
           <li><strong>Start early:</strong> Begin trek by 4-5 AM to avoid heat and crowds</li>
@@ -7009,19 +7009,19 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can elderly people do Vaishno Devi yatra?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can elderly people do Vaishno Devi yatra?</h3>
           <p class="text-gray-700">Yes! Options include pony, palki, helicopter, and battery cars. Many senior citizens complete the yatra comfortably.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">How long does the complete yatra take?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">How long does the complete yatra take?</h3>
           <p class="text-gray-700">Plan for 2 days: Day 1 – reach Katra, rest. Day 2 – yatra and return. Add buffer for queue time during peak season.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Is Vaishno Devi open year-round?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Is Vaishno Devi open year-round?</h3>
           <p class="text-gray-700">Yes, the shrine is open 365 days. However, path may be disrupted briefly during heavy snowfall in winter.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 text-lg mb-2">Can I complete yatra in one day from Delhi?</h4>
+          <h3 class="font-bold text-gray-800 text-lg mb-2">Can I complete yatra in one day from Delhi?</h3>
           <p class="text-gray-700">Technically possible but extremely exhausting. Recommended: minimum 2-3 days for comfortable yatra.</p>
         </div>
       </div>
@@ -7155,7 +7155,7 @@ export const sightseeingBlogPosts = [
       <p class="lead">Group travel transforms ordinary trips into extraordinary memories. Whether you're planning a family reunion, corporate retreat, college excursion, or pilgrimage with friends, choosing the right transport can make or break your experience. In 2026, tempo travellers have emerged as the most popular choice for group travel across India, offering the perfect blend of comfort, convenience, and cost-effectiveness. This comprehensive guide covers everything you need to know about tempo traveller rentals, from vehicle types and pricing to route planning and booking tips.</p>
 
       <div class="info-box bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl my-8 border-l-4 border-blue-500">
-        <h4 class="font-bold text-blue-800 mb-2">Why Choose Tempo Traveller for Group Travel?</h4>
+        <h2 class="font-bold text-blue-800 mb-2">Why Choose Tempo Traveller for Group Travel?</h2>
         <p class="text-blue-900">With everyone traveling together in one vehicle, you save money on multiple cabs, create lasting bonds during the journey, make impromptu stops, and ensure no one gets lost. Our 2026 fleet features AC vehicles with push-back seats, music systems, and ample luggage space.</p>
       </div>
 
@@ -7165,7 +7165,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">9-Seater Luxury (Force Urbania)</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">9-Seater Luxury (Force Urbania)</h3>
           <ul class="space-y-2 text-gray-700">
             <li>✓ Best for: Small families, friends</li>
             <li>✓ Seating: 9 push-back seats</li>
@@ -7176,7 +7176,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">12-Seater Standard</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">12-Seater Standard</h3>
           <ul class="space-y-2 text-gray-700">
             <li>✓ Best for: Medium groups</li>
             <li>✓ Seating: 12 comfortable seats</li>
@@ -7187,7 +7187,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">17-Seater Tempo Traveller</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">17-Seater Tempo Traveller</h3>
           <ul class="space-y-2 text-gray-700">
             <li>✓ Best for: Large families, tours</li>
             <li>✓ Seating: 17 reclining seats</li>
@@ -7198,7 +7198,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">20-26 Seater Coach</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">20-26 Seater Coach</h3>
           <ul class="space-y-2 text-gray-700">
             <li>✓ Best for: Corporate, pilgrimages</li>
             <li>✓ Seating: 20-26 push-back seats</li>
@@ -7467,7 +7467,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-red-50 p-6 rounded-xl my-6 border border-red-200">
-        <h4 class="font-bold text-red-800 mb-3">What's Typically Included:</h4>
+        <h3 class="font-bold text-red-800 mb-3">What's Typically Included:</h3>
         <div class="grid md:grid-cols-2 gap-4 text-red-900">
           <ul class="space-y-2">
             <li>✓ Vehicle with AC</li>
@@ -7482,7 +7482,7 @@ export const sightseeingBlogPosts = [
             <li>✓ Charging points</li>
           </ul>
         </div>
-        <h4 class="font-bold text-red-800 mt-4 mb-3">Usually Extra:</h4>
+        <h3 class="font-bold text-red-800 mt-4 mb-3">Usually Extra:</h3>
         <ul class="space-y-2 text-red-900">
           <li>• Toll taxes (actual)</li>
           <li>• State permits (if applicable)</li>
@@ -7593,7 +7593,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-red-50 p-6 rounded-xl border border-red-200">
-          <h4 class="font-bold text-red-800 mb-4">Safety First</h4>
+          <h3 class="font-bold text-red-800 mb-4">Safety First</h3>
           <ul class="space-y-2 text-red-900">
             <li>• Always wear seatbelts when available</li>
             <li>• Don't distract the driver</li>
@@ -7604,7 +7604,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-green-50 p-6 rounded-xl border border-green-200">
-          <h4 class="font-bold text-green-800 mb-4">Comfort Essentials</h4>
+          <h3 class="font-bold text-green-800 mb-4">Comfort Essentials</h3>
           <ul class="space-y-2 text-green-900">
             <li>• Neck pillows for long journeys</li>
             <li>• Light blanket (AC can be cold)</li>
@@ -7621,32 +7621,32 @@ export const sightseeingBlogPosts = [
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl shadow-lg text-center">
           <div class="text-4xl mb-4">🚐</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Maintained Fleet</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Maintained Fleet</h3>
           <p class="text-gray-600">Well-maintained, regularly serviced vehicles with backup available</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center">
           <div class="text-4xl mb-4">👨‍✈️</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Expert Drivers</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Expert Drivers</h3>
           <p class="text-gray-600">Experienced, courteous drivers familiar with all routes</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center">
           <div class="text-4xl mb-4">💰</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Transparent Pricing</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Transparent Pricing</h3>
           <p class="text-gray-600">No hidden charges, all-inclusive quotes upfront</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center">
           <div class="text-4xl mb-4">📞</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">24/7 Support</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">24/7 Support</h3>
           <p class="text-gray-600">Round-the-clock assistance throughout your journey</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center">
           <div class="text-4xl mb-4">✨</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Customization</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Customization</h3>
           <p class="text-gray-600">Tailored itineraries based on your group's preferences</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center">
           <div class="text-4xl mb-4">🎯</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Group Discounts</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Group Discounts</h3>
           <p class="text-gray-600">Special rates for repeat customers and large groups</p>
         </div>
       </div>
@@ -7655,27 +7655,27 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">How far in advance should I book a tempo traveller?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">How far in advance should I book a tempo traveller?</h3>
           <p class="text-gray-700">For peak season (October-March) and pilgrimage periods, book 2-3 weeks in advance. Off-season bookings can be made 3-5 days ahead. Last-minute bookings subject to availability.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Can we make stops not in the original itinerary?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Can we make stops not in the original itinerary?</h3>
           <p class="text-gray-700">Yes, reasonable stops for photos, meals, or sightseeing are allowed. Significant route changes may incur additional km charges. Discuss flexibility with the driver beforehand.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What happens if the vehicle breaks down?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What happens if the vehicle breaks down?</h3>
           <p class="text-gray-700">We provide a replacement vehicle within 2-4 hours depending on location. All our vehicles carry basic tools and spare parts. 24/7 support ensures quick resolution.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Can I choose a specific driver or vehicle?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Can I choose a specific driver or vehicle?</h3>
           <p class="text-gray-700">Yes, if you've traveled with us before and prefer a specific driver, request them at booking. Vehicle type (not specific vehicle) is guaranteed; exact vehicle assigned based on availability.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What's the cancellation policy for group bookings?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What's the cancellation policy for group bookings?</h3>
           <p class="text-gray-700">Full refund if cancelled 7+ days before. 50% refund for 3-7 days. No refund for less than 72 hours. Modifications subject to availability.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Is it cheaper to book two sedans or one tempo traveller?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Is it cheaper to book two sedans or one tempo traveller?</h3>
           <p class="text-gray-700">For 6-8 people, tempo traveller is usually 20-30% cheaper than two sedans. Added benefits include everyone traveling together and single driver to coordinate with.</p>
         </div>
       </div>
@@ -7807,7 +7807,7 @@ export const sightseeingBlogPosts = [
       <p class="lead">Your wedding day marks the beginning of a beautiful journey together, and your honeymoon is the first chapter of this story. North India, with its diverse landscapes ranging from snow-kissed mountains to serene lakes and royal heritage cities, offers some of the most romantic honeymoon destinations in the world. Whether you dream of snuggling by a fireplace in a Himalayan cottage, cruising on a Dal Lake shikara under the stars, or experiencing royal treatment in a heritage palace, this comprehensive guide will help you plan the perfect honeymoon in North India for 2026.</p>
 
       <div class="info-box bg-gradient-to-r from-pink-50 to-rose-50 p-6 rounded-xl my-8 border-l-4 border-pink-500">
-        <h4 class="font-bold text-pink-800 mb-2">Why North India for Honeymoon?</h4>
+        <h2 class="font-bold text-pink-800 mb-2">Why North India for Honeymoon?</h2>
         <p class="text-pink-900">From the romantic houseboats of Kashmir to the lake palaces of Udaipur, North India offers diverse honeymoon experiences at every budget. Private cab services ensure intimate transfers, while off-season travel can save you up to 40% on packages. Plus, most destinations are within a day's drive from Delhi!</p>
       </div>
 
@@ -7998,7 +7998,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-500">
-          <h4 class="text-xl font-bold text-green-800 mb-4">Budget Honeymoon</h4>
+          <h3 class="text-xl font-bold text-green-800 mb-4">Budget Honeymoon</h3>
           <p class="text-2xl font-bold text-green-600 mb-4">₹25,000 - ₹45,000</p>
           <ul class="space-y-2 text-green-900 text-sm">
             <li>✓ 4-5 days duration</li>
@@ -8009,7 +8009,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500">
-          <h4 class="text-xl font-bold text-blue-800 mb-4">Mid-Range Honeymoon</h4>
+          <h3 class="text-xl font-bold text-blue-800 mb-4">Mid-Range Honeymoon</h3>
           <p class="text-2xl font-bold text-blue-600 mb-4">₹50,000 - ₹85,000</p>
           <ul class="space-y-2 text-blue-900 text-sm">
             <li>✓ 5-7 days duration</li>
@@ -8020,7 +8020,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
-          <h4 class="text-xl font-bold text-purple-800 mb-4">Luxury Honeymoon</h4>
+          <h3 class="text-xl font-bold text-purple-800 mb-4">Luxury Honeymoon</h3>
           <p class="text-2xl font-bold text-purple-600 mb-4">₹1,00,000+</p>
           <ul class="space-y-2 text-purple-900 text-sm">
             <li>✓ 7-10 days duration</li>
@@ -8125,7 +8125,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-pink-50 p-6 rounded-xl border border-pink-200">
-          <h4 class="font-bold text-pink-800 mb-4">For Hill Stations</h4>
+          <h3 class="font-bold text-pink-800 mb-4">For Hill Stations</h3>
           <ul class="space-y-2 text-pink-900">
             <li>→ Warm layers (sweaters, jackets)</li>
             <li>→ Comfortable walking shoes</li>
@@ -8137,7 +8137,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-amber-50 p-6 rounded-xl border border-amber-200">
-          <h4 class="font-bold text-amber-800 mb-4">For Rajasthan</h4>
+          <h3 class="font-bold text-amber-800 mb-4">For Rajasthan</h3>
           <ul class="space-y-2 text-amber-900">
             <li>→ Light cotton clothes</li>
             <li>→ Comfortable footwear for palaces</li>
@@ -8203,32 +8203,32 @@ export const sightseeingBlogPosts = [
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-pink-100">
           <div class="text-4xl mb-4">💕</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Privacy Guaranteed</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Privacy Guaranteed</h3>
           <p class="text-gray-600">Private cabs with discreet, professional drivers who understand honeymoon couples need space</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-pink-100">
           <div class="text-4xl mb-4">🚗</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Flexible Itineraries</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Flexible Itineraries</h3>
           <p class="text-gray-600">Stop anywhere, change plans on the go - your honeymoon, your rules</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-pink-100">
           <div class="text-4xl mb-4">💎</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Premium Vehicles</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Premium Vehicles</h3>
           <p class="text-gray-600">Well-maintained, clean, comfortable cars for those long scenic drives</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-pink-100">
           <div class="text-4xl mb-4">🎁</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Honeymoon Specials</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Honeymoon Specials</h3>
           <p class="text-gray-600">Complimentary decorations, cake arrangements, photography stops</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-pink-100">
           <div class="text-4xl mb-4">📍</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Local Expertise</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Local Expertise</h3>
           <p class="text-gray-600">Drivers who know romantic spots, best restaurants, and hidden gems</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-pink-100">
           <div class="text-4xl mb-4">📞</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">24/7 Support</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">24/7 Support</h3>
           <p class="text-gray-600">Any issue, any time - we're just a call away throughout your trip</p>
         </div>
       </div>
@@ -8237,23 +8237,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What's the ideal honeymoon duration for North India?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What's the ideal honeymoon duration for North India?</h3>
           <p class="text-gray-700">5-7 days is ideal for single-destination honeymoons (Kashmir, Shimla-Manali). For multi-destination trips (Rajasthan circuit), plan 8-10 days. Don't rush - quality over quantity.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Should we book a package or plan independently?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Should we book a package or plan independently?</h3>
           <p class="text-gray-700">Packages offer convenience and often better rates. Independent planning offers flexibility. We recommend a hybrid - book cab and hotels through us, plan activities yourself.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Is December a good time for honeymoon in hills?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Is December a good time for honeymoon in hills?</h3>
           <p class="text-gray-700">December-January offers snow in Shimla, Manali, and Kashmir. Very romantic but cold (sub-zero in some areas). Book hotels with heating. Roads may close occasionally.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">How far in advance should we book?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">How far in advance should we book?</h3>
           <p class="text-gray-700">For peak season (March-June, Oct-Dec), book 4-6 weeks ahead. Popular properties get booked 2-3 months in advance. Off-season can be booked 1-2 weeks before.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Are there any honeymoon discounts?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Are there any honeymoon discounts?</h3>
           <p class="text-gray-700">Yes! Many hotels offer honeymoon packages with complimentary room upgrades, candle-lit dinners, and spa sessions. Mention it's your honeymoon when booking with us.</p>
         </div>
       </div>
@@ -8385,7 +8385,7 @@ export const sightseeingBlogPosts = [
       <p class="lead">In the fast-paced corporate world of 2026, team outings have evolved from simple picnics to strategic investments in employee wellbeing and team cohesion. A well-planned corporate outing can break down silos, spark creativity, reduce burnout, and significantly boost productivity. Whether you're an HR manager planning your company's annual offsite, a startup founder looking to reward your team, or a project manager seeking to strengthen team dynamics, this comprehensive guide covers everything you need to organize the perfect corporate team outing near Delhi NCR.</p>
 
       <div class="info-box bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl my-8 border-l-4 border-blue-500">
-        <h4 class="font-bold text-blue-800 mb-2">Why Corporate Outings Matter in 2026</h4>
+        <h2 class="font-bold text-blue-800 mb-2">Why Corporate Outings Matter in 2026</h2>
         <p class="text-blue-900">Studies show that companies investing in team retreats see 25% higher employee retention, 40% improvement in cross-team collaboration, and measurable increases in innovation. With hybrid work becoming the norm, in-person team experiences are more valuable than ever for building genuine connections.</p>
       </div>
 
@@ -8501,7 +8501,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-500">
-          <h4 class="text-xl font-bold text-red-800 mb-4">Adventure Activities</h4>
+          <h3 class="text-xl font-bold text-red-800 mb-4">Adventure Activities</h3>
           <ul class="space-y-2 text-red-900 text-sm">
             <li>✓ White water rafting</li>
             <li>✓ Zip-lining courses</li>
@@ -8513,7 +8513,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500">
-          <h4 class="text-xl font-bold text-blue-800 mb-4">Indoor Team Building</h4>
+          <h3 class="text-xl font-bold text-blue-800 mb-4">Indoor Team Building</h3>
           <ul class="space-y-2 text-blue-900 text-sm">
             <li>✓ Escape room challenges</li>
             <li>✓ Murder mystery games</li>
@@ -8525,7 +8525,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-500">
-          <h4 class="text-xl font-bold text-green-800 mb-4">Outdoor Games</h4>
+          <h3 class="text-xl font-bold text-green-800 mb-4">Outdoor Games</h3>
           <ul class="space-y-2 text-green-900 text-sm">
             <li>✓ Cricket/Football matches</li>
             <li>✓ Relay races</li>
@@ -8656,7 +8656,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">12-Seater Tempo Traveller</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">12-Seater Tempo Traveller</h3>
           <ul class="space-y-2 text-gray-700">
             <li><strong>Best For:</strong> Teams of 8-10 people</li>
             <li><strong>Features:</strong> AC, push-back seats, music</li>
@@ -8665,7 +8665,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">17-Seater Tempo Traveller</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">17-Seater Tempo Traveller</h3>
           <ul class="space-y-2 text-gray-700">
             <li><strong>Best For:</strong> Teams of 12-15 people</li>
             <li><strong>Features:</strong> AC, reclining seats, LED TV</li>
@@ -8674,7 +8674,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">26-Seater Mini Bus</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">26-Seater Mini Bus</h3>
           <ul class="space-y-2 text-gray-700">
             <li><strong>Best For:</strong> Teams of 20-24 people</li>
             <li><strong>Features:</strong> AC, TV, mic system</li>
@@ -8683,7 +8683,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-          <h4 class="text-xl font-bold text-gray-800 mb-3">40-45 Seater Volvo/Luxury Bus</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">40-45 Seater Volvo/Luxury Bus</h3>
           <ul class="space-y-2 text-gray-700">
             <li><strong>Best For:</strong> Teams of 35-42 people</li>
             <li><strong>Features:</strong> AC, push-back, entertainment</li>
@@ -8694,7 +8694,7 @@ export const sightseeingBlogPosts = [
       </div>
 
       <div class="bg-yellow-50 p-6 rounded-xl my-6 border border-yellow-200">
-        <h4 class="font-bold text-yellow-800 mb-3">Corporate Transport Benefits with Triveni Cabs™:</h4>
+        <h3 class="font-bold text-yellow-800 mb-3">Corporate Transport Benefits with Triveni Cabs™:</h3>
         <ul class="space-y-2 text-yellow-900">
           <li>→ GST-compliant invoicing for company expenses</li>
           <li>→ Experienced drivers with corporate outing experience</li>
@@ -8761,7 +8761,7 @@ export const sightseeingBlogPosts = [
 
       <div class="grid md:grid-cols-2 gap-6 my-8">
         <div class="bg-green-50 p-6 rounded-xl border border-green-200">
-          <h4 class="font-bold text-green-800 mb-4">Do's</h4>
+          <h3 class="font-bold text-green-800 mb-4">Do's</h3>
           <ul class="space-y-2 text-green-900">
             <li>✓ Include everyone - plan for diverse fitness levels</li>
             <li>✓ Mix fun with meaningful team activities</li>
@@ -8773,7 +8773,7 @@ export const sightseeingBlogPosts = [
           </ul>
         </div>
         <div class="bg-red-50 p-6 rounded-xl border border-red-200">
-          <h4 class="font-bold text-red-800 mb-4">Don'ts</h4>
+          <h3 class="font-bold text-red-800 mb-4">Don'ts</h3>
           <ul class="space-y-2 text-red-900">
             <li>✗ Force participation in all activities</li>
             <li>✗ Over-schedule the itinerary</li>
@@ -8790,23 +8790,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">How far in advance should we plan a corporate outing?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">How far in advance should we plan a corporate outing?</h3>
           <p class="text-gray-700">For groups over 30, start planning 6-8 weeks ahead. Smaller groups (10-20) can manage with 3-4 weeks. Peak season (Oct-Feb) requires earlier booking.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Can we get GST invoices for all expenses?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Can we get GST invoices for all expenses?</h3>
           <p class="text-gray-700">Yes, we provide proper GST invoices for transport. Most resorts and activity providers also offer GST billing for corporate bookings.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What about team members with physical limitations?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What about team members with physical limitations?</h3>
           <p class="text-gray-700">Always plan alternative activities. Most destinations offer both adventure and leisure options. Communicate limitations in advance to customize the experience.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">How do you handle groups larger than 50 people?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">How do you handle groups larger than 50 people?</h3>
           <p class="text-gray-700">We arrange multiple vehicles with coordinated departure and arrival. Dedicated coordinators are assigned for each vehicle. Activities are managed in rotations.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What's included in your corporate packages?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What's included in your corporate packages?</h3>
           <p class="text-gray-700">Transport, accommodation, meals, pre-planned activities, and 24/7 support. Customization available for specific team-building programs or special requirements.</p>
         </div>
       </div>
@@ -8938,7 +8938,7 @@ export const sightseeingBlogPosts = [
       <p class="lead">India is a budget traveler's paradise - where else can you explore ancient monuments, trek through Himalayan peaks, savor world-famous cuisine, and experience diverse cultures, all without breaking the bank? In 2026, with inflation affecting travel costs globally, knowing how to travel smart in India can stretch your rupee incredibly far. This comprehensive guide shares 50+ actionable tips, hacks, and strategies to help you travel more while spending less, whether you're a student backpacker, a young professional, or a family looking to make memories on a budget.</p>
 
       <div class="info-box bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl my-8 border-l-4 border-green-500">
-        <h4 class="font-bold text-green-800 mb-2">The Budget Traveler's Mindset</h4>
+        <h2 class="font-bold text-green-800 mb-2">The Budget Traveler's Mindset</h2>
         <p class="text-green-900">Budget travel isn't about being cheap - it's about being smart. It means spending money on experiences that matter and cutting costs on things that don't. A ₹500 roadside meal can be more memorable than a ₹5,000 restaurant dinner. The goal is maximizing value, not just minimizing spending.</p>
       </div>
 
@@ -9352,7 +9352,7 @@ export const sightseeingBlogPosts = [
       <h2 class="text-3xl font-bold mt-12 mb-6">Money Management Tips</h2>
 
       <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-6 rounded-xl my-6 border border-indigo-200">
-        <h4 class="font-bold text-indigo-800 mb-3">Financial Tips for Budget Travel:</h4>
+        <h3 class="font-bold text-indigo-800 mb-3">Financial Tips for Budget Travel:</h3>
         <ul class="space-y-2 text-indigo-900">
           <li>→ <strong>Carry Multiple Cards:</strong> Some ATMs charge less (SBI, HDFC)</li>
           <li>→ <strong>UPI is King:</strong> Works almost everywhere, no cash withdrawal fees</li>
@@ -9367,19 +9367,19 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What's the minimum daily budget for traveling in India?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What's the minimum daily budget for traveling in India?</h3>
           <p class="text-gray-700">Backpackers can manage with ₹1,500-2,000/day (hostel + street food + local transport). Comfortable budget travel costs ₹3,000-4,000/day including decent hotels and restaurants.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Is it safe to eat street food on a budget trip?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Is it safe to eat street food on a budget trip?</h3>
           <p class="text-gray-700">Yes, if you choose wisely! Look for high-turnover stalls (food is fresh), places where locals eat, and freshly cooked items. Avoid pre-cut fruits and drinks with ice in questionable areas.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">How do I find travel buddies to share costs?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">How do I find travel buddies to share costs?</h3>
           <p class="text-gray-700">Use Facebook groups like "Backpacking India," hostels are great for meeting people, and apps like Couchsurfing Hangouts. Many travelers look for cab-share partners at hostels.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Are budget hotels safe for solo women travelers?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Are budget hotels safe for solo women travelers?</h3>
           <p class="text-gray-700">Stick to well-reviewed properties (4.0+ on Google), choose women-only dorms in hostels, inform someone of your itinerary, and trust your instincts. Hostels like Zostel have excellent safety records.</p>
         </div>
       </div>
@@ -9511,7 +9511,7 @@ export const sightseeingBlogPosts = [
       <p class="lead">India's road network spans over 6.3 million kilometers, connecting bustling cities, remote villages, and breathtaking destinations. While road trips offer unparalleled freedom to explore, they also require awareness of safety protocols, especially given India's diverse road conditions - from modern expressways to challenging mountain passes. This comprehensive guide covers everything you need for safe highway travel in 2026, whether you're driving yourself or hiring a cab for your journey.</p>
 
       <div class="info-box bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-xl my-8 border-l-4 border-red-500">
-        <h4 class="font-bold text-red-800 mb-2">Road Safety Statistics India</h4>
+        <h2 class="font-bold text-red-800 mb-2">Road Safety Statistics India</h2>
         <p class="text-red-900">India accounts for nearly 11% of global road accident deaths. Most accidents occur due to preventable causes: overspeeding (31%), wrong-side driving (18%), and distracted driving (15%). Being prepared and aware can significantly reduce risks.</p>
       </div>
 
@@ -9917,32 +9917,32 @@ export const sightseeingBlogPosts = [
       <div class="grid md:grid-cols-3 gap-6 my-8">
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100">
           <div class="text-4xl mb-4">🛡️</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Verified Drivers</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Verified Drivers</h3>
           <p class="text-gray-600">Background-checked, licensed drivers with years of highway experience</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100">
           <div class="text-4xl mb-4">🚗</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Maintained Vehicles</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Maintained Vehicles</h3>
           <p class="text-gray-600">Regularly serviced cars with safety checks before every trip</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100">
           <div class="text-4xl mb-4">📞</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">24/7 Support</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">24/7 Support</h3>
           <p class="text-gray-600">Round-the-clock assistance for any emergencies during travel</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100">
           <div class="text-4xl mb-4">🗺️</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Route Knowledge</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Route Knowledge</h3>
           <p class="text-gray-600">Drivers familiar with routes, rest stops, and local conditions</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100">
           <div class="text-4xl mb-4">💤</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">No Fatigue Risk</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">No Fatigue Risk</h3>
           <p class="text-gray-600">Arrive refreshed - let professionals handle the driving</p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100">
           <div class="text-4xl mb-4">📋</div>
-          <h4 class="text-xl font-bold text-gray-800 mb-2">Full Insurance</h4>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Full Insurance</h3>
           <p class="text-gray-600">Comprehensive coverage for passengers and luggage</p>
         </div>
       </div>
@@ -9951,23 +9951,23 @@ export const sightseeingBlogPosts = [
 
       <div class="space-y-6 my-8">
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Is it safe to travel on Indian highways at night?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Is it safe to travel on Indian highways at night?</h3>
           <p class="text-gray-700">Major highways like Delhi-Jaipur Expressway are relatively safe at night. Avoid single-lane state highways after dark. If necessary, travel in groups or use trusted cab services with experienced night drivers.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What should I do if my car breaks down on a highway?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What should I do if my car breaks down on a highway?</h3>
           <p class="text-gray-700">Pull to the left shoulder, turn on hazards, place warning triangle 50m behind. Call 1033 (Highway Helpline) or your insurance roadside assistance. Stay inside the car if in an unsafe area.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">Are hill station roads safe during monsoon?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">Are hill station roads safe during monsoon?</h3>
           <p class="text-gray-700">Risk increases due to landslides and fog. Check weather and road conditions before travel. Avoid travel during heavy rain warnings. Routes to Shimla, Manali often face temporary closures.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">How do I check road conditions before travel?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">How do I check road conditions before travel?</h3>
           <p class="text-gray-700">Use Google Maps for real-time traffic. Check Twitter handles of state police and NHAI. Apps like MapMyIndia and BRO (for border roads) provide updates. For hills, check HP PWD and UK PWD websites.</p>
         </div>
         <div class="bg-gray-50 p-6 rounded-xl">
-          <h4 class="font-bold text-gray-800 mb-2">What's the safest seating position in a car?</h4>
+          <h3 class="font-bold text-gray-800 mb-2">What's the safest seating position in a car?</h3>
           <p class="text-gray-700">Statistically, the middle rear seat is safest. Always wear seatbelts regardless of position. Children under 12 should be in the rear, with appropriate car seats for younger kids.</p>
         </div>
       </div>

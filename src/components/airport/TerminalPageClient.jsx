@@ -121,7 +121,7 @@ export default function TerminalPageClient({ t }) {
               </div>
               {/* Pickup point — glass stat tiles, gold icon chips, missing facts omitted */}
               <div className="rounded-2xl border border-[color:var(--air-accent)]/15 bg-[color:var(--air-accent)]/[0.05] p-6 backdrop-blur-md">
-                <h3 className="flex items-center gap-2 font-bold text-white"><MapPin className="h-5 w-5 text-[color:var(--air-accent)]" /> {t.terminalCode} Pickup Point</h3>
+                <h2 className="flex items-center gap-2 font-bold text-white"><MapPin className="h-5 w-5 text-[color:var(--air-accent)]" /> {t.terminalCode} Pickup Point</h2>
                 <div className="mt-4 grid gap-3">
                   {[
                     { icon: Navigation, l: 'Gate', v: t.pickupPoint },

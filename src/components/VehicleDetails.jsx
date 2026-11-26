@@ -827,9 +827,9 @@ const VehicleDetails = ({ slug }) => {
                                       <Clock className="w-5 h-5 text-yellow-600" />
                                     </div>
                                     <div>
-                                      <h5 className="font-semibold text-lg">
+                                      <h4 className="font-semibold text-lg">
                                         {pkg.duration} Package
-                                      </h5>
+                                      </h4>
                                       <p className="text-gray-600 text-sm">
                                         Distance: {pkg.distance}
                                       </p>

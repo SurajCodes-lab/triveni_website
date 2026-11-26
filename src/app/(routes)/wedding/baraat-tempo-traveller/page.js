@@ -149,7 +149,7 @@ export default function BaraatTempoPage() {
                     idx === 0 ? 'col-span-2' : ''
                   }`}>
                     <item.icon className={`w-8 h-8 mb-3 ${idx === 0 ? 'text-amber-300' : 'text-slate-300 group-hover:text-amber-300'} transition-colors`} />
-                    <h3 className="text-white font-bold text-lg mb-1">{item.label}</h3>
+                    <h2 className="text-white font-bold text-lg mb-1">{item.label}</h2>
                     <p className="text-slate-300 text-sm">{item.desc}</p>
                   </div>
                 ))}

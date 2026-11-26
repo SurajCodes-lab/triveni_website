@@ -249,7 +249,7 @@ export default function AboutClient() {
                         <GraduationCap className="w-12 h-12 text-gray-800" />
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold text-gray-900">Pankaj Singh Gaur</h3>
+                        <h2 className="text-2xl font-bold text-gray-900">Pankaj Singh Gaur</h2>
                         <p className="text-amber-700 font-semibold">Founder & CEO</p>
                         <p className="text-gray-600 text-sm">Law Graduate | Entrepreneur</p>
                       </div>
