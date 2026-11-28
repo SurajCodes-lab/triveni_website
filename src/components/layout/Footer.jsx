@@ -143,6 +143,17 @@ const NCR_AREAS = [
   { name: "Tempo Traveller Indirapuram", href: "/tempo-traveller/indirapuram" },
   { name: "Tempo Traveller Noida", href: "/tempo-traveller/noida" },
   { name: "Greater Noida taxi", href: "/greater-noida" },
+  { name: "Raj Nagar Extension taxi", href: "/local-taxi/raj-nagar-extension" },
+  { name: "Crossings Republik taxi", href: "/local-taxi/crossings-republik" },
+  { name: "Anand Vihar taxi", href: "/local-taxi/anand-vihar" },
+  { name: "Preet Vihar taxi", href: "/local-taxi/preet-vihar" },
+  { name: "Laxmi Nagar taxi", href: "/local-taxi/laxmi-nagar" },
+  { name: "Mayur Vihar taxi", href: "/local-taxi/mayur-vihar" },
+  { name: "Greater Noida West taxi", href: "/local-taxi/greater-noida-west" },
+  { name: "Modinagar taxi", href: "/local-taxi/modinagar" },
+  { name: "Muradnagar taxi", href: "/local-taxi/muradnagar" },
+  { name: "Hapur taxi", href: "/local-taxi/hapur" },
+  { name: "Meerut taxi", href: "/local-taxi/meerut" },
 ];
 
 const PLAN = [
