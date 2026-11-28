@@ -406,7 +406,7 @@ export default function PricingPage() {
           </p>
           <p className="text-gray-700 leading-relaxed">
             For group travel, our <Link href="/tempo-traveller" className="text-blue-600 hover:underline">tempo traveller fleet</Link> ranges
-            from 12-seater to 26-seater Maharaja models at <strong>₹20–28/km</strong>, making them the most affordable option for
+            from 12-seater to 26-seater at <strong>₹25–40/km</strong>, with the luxury Maharaja models from ₹28/km, making them the most affordable option for
             pilgrimages, corporate outings, and family reunions. Large groups can book our{' '}
             <Link href="/bus-routes" className="text-blue-600 hover:underline">AC buses (22–56 seater)</Link> starting
             at <strong>₹30/km</strong> for events, weddings, and tour operators.

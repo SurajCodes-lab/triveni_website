@@ -49,7 +49,7 @@ export const metadata = {
 
 const COMPARISON_ROWS = [
   { feature: 'Seating capacity', v1: '12-17 passengers', v2: '20-27 passengers' },
-  { feature: 'Price per km', v1: '₹20-28/km', v2: '₹32-38/km' },
+  { feature: 'Price per km', v1: '₹25-30/km', v2: '₹32-38/km' },
   { feature: 'Minimum charge', v1: '₹6,000 (250 km/day)', v2: '₹8,000 (250 km/day)' },
   { feature: 'Hill-road access', v1: 'Excellent — narrow roads OK', v2: 'Limited — not for steep hills' },
   { feature: 'Seat comfort', v1: 'Push-back reclining seats', v2: 'Standard coach seats' },
