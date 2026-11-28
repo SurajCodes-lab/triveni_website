@@ -127,31 +127,10 @@ export default async function BusStandPage({ params }) {
     "name": `Triveni Cabs - ${stand.name} Taxi Service`,
     "brand": { "@type": "Brand", "name": "Triveni Cabs" },
     "description": stand.description,
-    "provider": {
-      "@type": "LocalBusiness",
-      "@id": "https://www.trivenicabs.in/#organization",
-      "name": "Triveni Cabs",
-      "telephone": "+91-7668570551",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad",
-        "addressLocality": "Ghaziabad",
-        "postalCode": "201007",
-        "addressCountry": "IN",
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "27.1751",
-        "longitude": "78.0421"
-      },
-      "priceRange": "₹₹",
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
-      }
-    },
+    // One business, declared once in the root layout. Restating its address
+    // here is how this page ended up publishing the Ghaziabad street address
+    // with Agra's coordinates; a reference cannot drift.
+    "provider": { "@id": "https://www.trivenicabs.in/#localbusiness" },
     "areaServed": {
       "@type": "Place",
       "name": `${stand.name}, ${stand.city}`
@@ -180,21 +159,19 @@ export default async function BusStandPage({ params }) {
     }))
   };
 
+  // We serve this bus stand; we are not located inside it. A LocalBusiness
+  // node here would claim staffed premises at the stand, which is both untrue
+  // and the usual reason a taxi listing gets suspended.
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": `Triveni Cabs - ${stand.name}`,
+    "@type": "Service",
+    "name": `Taxi Service at ${stand.name}`,
+    "serviceType": "Bus stand taxi service",
     "description": `Reliable taxi and cab service from ${stand.name}, ${stand.city}. 24/7 availability, fixed fares, AC cabs.`,
-    "telephone": "+91-7668570551",
     "url": `https://www.trivenicabs.in/bus-stand-taxi/${slug}`,
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": stand.city,
-      "addressCountry": "IN"
-    },
-    "areaServed": stand.city,
-    "priceRange": "₹₹",
-    "openingHoursSpecification": {
+    "areaServed": { "@type": "Place", "name": `${stand.name}, ${stand.city}` },
+    "provider": { "@id": "https://www.trivenicabs.in/#localbusiness" },
+    "hoursAvailable": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       "opens": "00:00",

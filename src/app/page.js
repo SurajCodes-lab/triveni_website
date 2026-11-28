@@ -9,14 +9,18 @@ import { getSeasonalNavItems } from '@/utilis/seasonalNav';
 import { generateEntityDefinitionSchema, generateServiceAreaBusinessSchema } from '@/lib/seo/aeo-generators';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
+import { COMPANY_INFO } from '@/lib/seo/constants';
 
 // Company info - consistent NAP across all pages
 const companyName = "Triveni Cabs™";
 const companyEmail = "cabstriveni@gmail.com";
-const companyAddress = "Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad";
-const companyCity = "Agra";
-const companyState = "Uttar Pradesh";
-const companyZip = "201007";
+// Read from COMPANY_INFO rather than copied. A local copy is how this page
+// came to publish a Sahibabad street address with "Agra" as the locality
+// and Agra's coordinates, after the office moved in Week 57.
+const companyAddress = COMPANY_INFO.address.streetAddress;
+const companyCity = COMPANY_INFO.address.addressLocality;
+const companyState = COMPANY_INFO.address.addressRegion;
+const companyZip = COMPANY_INFO.address.postalCode;
 
 // Server-side metadata for SEO
 export const metadata = {
@@ -94,8 +98,8 @@ function generateStructuredData() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "27.1767",
-      longitude: "78.0081"
+      latitude: String(COMPANY_INFO.geo.latitude),
+      longitude: String(COMPANY_INFO.geo.longitude)
     },
     image: "https://www.trivenicabs.in/images/HERO_SECTION_MAIN_PAGE.jpg",
     priceRange: "₹₹",

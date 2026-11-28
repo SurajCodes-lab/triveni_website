@@ -60,21 +60,10 @@ export default function CityWeddingPage({ params }) {
     "name": `${city.name} Wedding Car Rental — Triveni Cabs`,
     "brand": { "@type": "Brand", "name": "Triveni Cabs" },
     "description": city.description,
-    "provider": {
-      "@type": "LocalBusiness",
-      "@id": "https://www.trivenicabs.in/#organization",
-      "name": "Triveni Cabs",
-      "telephone": "+91-7668570551",
-      "email": "cabstriveni@gmail.com",
-      "url": "https://www.trivenicabs.in",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": city.name,
-        "addressCountry": "IN"
-      },
-      "priceRange": city.priceRange,
-      "image": "https://www.trivenicabs.in/images/wedding/luxury_car.jpg"
-    },
+    // The provider is the one registered business in Ghaziabad, referenced by
+    // @id. It was previously restated here with addressLocality set to the
+    // wedding city, which told Google the company is based in each of 28 cities.
+    "provider": { "@id": "https://www.trivenicabs.in/#localbusiness" },
     "areaServed": {
       "@type": "City",
       "name": city.name,
@@ -159,26 +148,20 @@ export default function CityWeddingPage({ params }) {
     }
   };
 
-  // LocalBusiness Schema
+  // We supply wedding cars in this city; we are not registered in it. A
+  // LocalBusiness per city claims 28 sets of premises, which is the usual
+  // reason a listing is suspended. The geo node here was also malformed —
+  // GeoCoordinates with an addressCountry and no latitude or longitude.
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": `Triveni Cabs - ${city.name} Wedding Car Rental`,
+    "@type": "Service",
+    "name": `Wedding Car Rental in ${city.name}`,
+    "serviceType": "Wedding car rental",
     "image": "https://www.trivenicabs.in/images/wedding/luxury_car.jpg",
-    "telephone": "+91-7668570551",
-    "email": "cabstriveni@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": city.name,
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "addressCountry": "IN"
-    },
     "url": `https://www.trivenicabs.in/wedding/${params.city}`,
-    "priceRange": city.priceRange,
-    "openingHoursSpecification": {
+    "areaServed": { "@type": "Place", "name": city.name },
+    "provider": { "@id": "https://www.trivenicabs.in/#localbusiness" },
+    "hoursAvailable": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       "opens": "00:00",

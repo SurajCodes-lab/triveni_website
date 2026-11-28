@@ -55,45 +55,47 @@ const OfficeCard = ({ office, cityName, isOrigin = false, index }) => {
     window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
   }, [office.fullAddress]);
 
-  const generateOfficeStructuredData = () => ({
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": office.name,
-    "description": `Taxi service office in ${cityName} for cab booking, outstation trips and local tours.`,
-    // Matches COMPANY_INFO.phone.primary. Concatenating without the separator
-    // produced a second telephone format in the markup (343 nodes), which is
-    // exactly the inconsistency a local listing is matched on.
-    "telephone": `+91-${office.contact.phone}`,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": office.address,
-      "addressLocality": cityName,
-      "postalCode": office.pincode,
-      "addressCountry": "IN"
-    },
-    // openingHours must be a schema.org opening-hours string. The previous
-    // ternary only recognised the exact text "24/7 Open", so every other value
-    // in the office data went out verbatim: 343 nodes shipped
-    // "openingHours": "24/7 Available", which is free text, not a time spec.
-    // Anything unrecognised is now omitted rather than emitted invalid.
-    ...(scheduleFor(office.timings) ? { "openingHours": scheduleFor(office.timings) } : {}),
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": office.coordinates?.lat,
-      "longitude": office.coordinates?.lng
-    }
-  });
+  // What this office card is allowed to claim.
+  //
+  // It used to emit a full LocalBusiness per card: its own name, street
+  // address, phone, opening hours and geo coordinates. Rendered on the city
+  // pages, that published nine separate business premises across roughly 1,100
+  // pages — one for Agra, Jaipur, Shimla, Manali and the rest.
+  //
+  // Google's guidelines allow a listing only where there is a real, staffed
+  // address. A LocalBusiness node asserting premises that are not staffed is
+  // the single most common cause of a profile suspension, and it also competes
+  // with the one genuine entity declared in the root layout.
+  //
+  // So the registered office emits nothing here — the root layout already
+  // declares it, and a second copy would be a duplicate entity — and every
+  // city office emits a Service instead: we serve this city, provided by the
+  // one business, with no address and no coordinates of its own. The card on
+  // the page is unchanged; only what the markup claims has changed.
+  const isRegisteredOffice = /registered office/i.test(office.name || '');
+
+  const generateOfficeStructuredData = () => {
+    if (isRegisteredOffice) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": `Taxi Service in ${cityName}`,
+      "serviceType": "Taxi service",
+      "description": `Cab booking, outstation trips and local sightseeing in ${cityName}.`,
+      "areaServed": { "@type": "Place", "name": cityName },
+      "provider": { "@id": "https://www.trivenicabs.in/#localbusiness" }
+    };
+  };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateOfficeStructuredData()) }}
-      />
-      <article
- className="group h-full reveal-up"
- itemScope
- itemType="https://schema.org/LocalBusiness">
+      {!isRegisteredOffice && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(generateOfficeStructuredData()) }}
+        />
+      )}
+      <article className="group h-full reveal-up">
         <div className="relative bg-white rounded-2xl border-2 border-slate-100 overflow-hidden transition-all duration-500 hover:border-[#FACF2D] hover:shadow-2xl hover:shadow-[#FACF2D]/20 hover:-translate-y-1 h-full flex flex-col">
           {/* Top Gradient Bar */}
           <div className={`h-1.5 bg-gradient-to-r ${isOrigin ? 'from-blue-400 via-blue-500 to-blue-600' : 'from-green-400 via-emerald-400 to-green-500'}`} />
@@ -109,7 +111,7 @@ const OfficeCard = ({ office, cityName, isOrigin = false, index }) => {
                 <Building2 className={`w-7 h-7 transition-colors ${isOrigin ? 'text-blue-600 group-hover:text-white' : 'text-green-600 group-hover:text-white'}`} />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-bold text-slate-900 mb-2 leading-tight" itemProp="name">
+                <h3 className="text-lg font-bold text-slate-900 mb-2 leading-tight">
                   {office.name}
                 </h3>
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full ${
@@ -123,17 +125,16 @@ const OfficeCard = ({ office, cityName, isOrigin = false, index }) => {
             </div>
 
             {/* Address */}
-            <div className="flex-1" itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+            <div className="flex-1">
               <div className="bg-gradient-to-r from-slate-50 to-slate-100/50 rounded-xl p-4 mb-4">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-[#D4A017] mt-0.5 flex-shrink-0" />
                   <div className="flex-1">
-                    <p className="text-slate-700 font-medium text-sm leading-relaxed" itemProp="streetAddress">
+                    <p className="text-slate-700 font-medium text-sm leading-relaxed">
                       {office.address}
                     </p>
                     <p className="text-sm text-slate-500 mt-1">
-                      <span itemProp="addressLocality">{cityName}</span> - <span itemProp="postalCode">{office.pincode}</span>
-                      <meta itemProp="addressCountry" content="IN" />
+                      <span>{cityName}</span> - <span>{office.pincode}</span>
                     </p>
                     {office.landmark && (
                       <p className="text-sm text-slate-500 mt-1">
@@ -147,13 +148,13 @@ const OfficeCard = ({ office, cityName, isOrigin = false, index }) => {
               {/* Timing & Contact */}
               <div className="grid grid-cols-2 gap-3 mb-5">
                 <div className="bg-gradient-to-r from-green-50 to-emerald-50/50 rounded-xl p-3 border border-green-100">
-                  <div className="flex items-center gap-2" itemProp="openingHours">
+                  <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-green-600" />
                     <span className="text-sm font-bold text-green-700">{office.timings}</span>
                   </div>
                 </div>
                 <div className="bg-gradient-to-r from-slate-50 to-slate-100/50 rounded-xl p-3 border border-slate-100">
-                  <div className="flex items-center gap-2" itemProp="telephone">
+                  <div className="flex items-center gap-2">
                     <Phone className="w-4 h-4 text-slate-600" />
                     <span className="text-sm font-bold text-slate-700">+91-{office.contact.phone}</span>
                   </div>
@@ -225,18 +226,20 @@ const OfficeLocations = ({ originCity, destinationCity, offices }) => {
         "@type": "ListItem",
         "position": 1,
         "item": {
-          "@type": "LocalBusiness",
-          "name": offices.origin.name,
-          "address": { "@type": "PostalAddress", "addressLocality": originCity }
+          "@type": "Service",
+          "name": `Taxi Service in ${originCity}`,
+          "areaServed": { "@type": "Place", "name": originCity },
+          "provider": { "@id": "https://www.trivenicabs.in/#localbusiness" }
         }
       },
       offices.destination && {
         "@type": "ListItem",
         "position": 2,
         "item": {
-          "@type": "LocalBusiness",
-          "name": offices.destination.name,
-          "address": { "@type": "PostalAddress", "addressLocality": destinationCity }
+          "@type": "Service",
+          "name": `Taxi Service in ${destinationCity}`,
+          "areaServed": { "@type": "Place", "name": destinationCity },
+          "provider": { "@id": "https://www.trivenicabs.in/#localbusiness" }
         }
       }
     ].filter(Boolean)

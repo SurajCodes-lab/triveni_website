@@ -10,6 +10,7 @@ import {
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { getPageHero } from '@/utilis/pageHeroImages';
+import { COMPANY_INFO } from '@/lib/seo/constants';
 
 export const revalidate = 3600;
 
@@ -326,8 +327,8 @@ export default function TourGuidePage() {
             },
             "geo": {
               "@type": "GeoCoordinates",
-              "latitude": "27.1767",
-              "longitude": "78.0081"
+              "latitude": String(COMPANY_INFO.geo.latitude),
+              "longitude": String(COMPANY_INFO.geo.longitude)
             },
             "openingHoursSpecification": {
               "@type": "OpeningHoursSpecification",

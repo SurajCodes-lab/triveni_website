@@ -65,6 +65,7 @@ import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "@/components/
 import { blurDataURL } from "@/utilis/imageUtils";
 import TrackedLink from "@/components/ui/TrackedLink";
 import { bookingCanonicalRedirects } from '@/lib/seo/booking-canonical-redirects.mjs';
+import { COMPANY_INFO } from '@/lib/seo/constants';
 
 // Module scope, not component scope: the link arrays are initialised inside the
 // component body, and a helper declared after them fails at prerender with
@@ -336,6 +337,17 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
                   className="text-amber-300/90 underline underline-offset-2 hover:text-amber-200"
                 >
                   View on Google Maps (4.9★ · 365 reviews)
+                </a>
+              </p>
+              <p className="pl-[26px] mt-1 text-xs text-slate-500">
+                Travelled with us?{" "}
+                <a
+                  href={COMPANY_INFO.gbp.reviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-300/90 underline underline-offset-2 hover:text-amber-200"
+                >
+                  Review us on Google
                 </a>
               </p>
             </div>
