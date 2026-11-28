@@ -13,7 +13,7 @@ import "@/styles/globals.css";
 // @vercel/analytics removed — site runs on Lightsail; the injected
 // /_vercel/insights/script.js 404'd on every page (console error sitewide).
 import { ratingAndReviews } from '@/lib/seo/business-rating';
-import { PER_KM } from '@/utilis/pricing';
+import { offerCatalogSchema } from '@/lib/seo/service-catalog';
 import { StickyCtaProvider } from '@/components/ui/StickyCtaContext';
 import ResponsiveTables from '@/components/ui/ResponsiveTables';
 
@@ -357,23 +357,12 @@ const structuredData = {
     // written to remove as schema spam, still going out from here — alongside
     // eight Review nodes whose authors and text were written in a source file.
     ...ratingAndReviews(),
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Car Rental and Tour Packages",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sedan Car Rental", "description": "4 passenger sedan rental starting ₹11/km" }, "price": "11", "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "11", "priceCurrency": "INR", "unitText": "per kilometer" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SUV Car Rental", "description": "6-7 passenger SUV rental starting ₹15/km" }, "price": "15", "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "15", "priceCurrency": "INR", "unitText": "per kilometer" } },
-        // Week 54: this declared price "20" twice while its own description said
-        // "starting ₹24/km", in the sitewide LocalBusiness node — so every page
-        // on the site published a tempo rate that contradicts the rate card and
-        // the sentence beside it. The sedan and SUV offers above were already
-        // correct at 11 and 15; only this one had drifted.
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tempo Traveller Rental", "description": `12-26 passenger tempo traveller starting ₹${PER_KM.tempo}/km` }, "price": String(PER_KM.tempo), "priceCurrency": "INR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": String(PER_KM.tempo), "priceCurrency": "INR", "unitText": "per kilometer" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manali Tour Package", "description": "5 Days 4 Nights Manali tour from Delhi" }, "price": "9999", "priceCurrency": "INR" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kashmir Tour Package", "description": "5 Days 4 Nights Kashmir tour from Delhi" }, "price": "16999", "priceCurrency": "INR" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rajasthan Tour Package", "description": "7 Days 6 Nights Rajasthan tour from Jaipur" }, "price": "19999", "priceCurrency": "INR" }
-      ]
-    },
+    // The service catalogue now lives in one file and is read by the GMB
+    // listing's service list as well as by this node, so the two cannot drift.
+    // It previously held six offers against the listing's fourteen, and the
+    // tempo offer had at one point declared a price that contradicted its own
+    // description on every page of the site.
+    "hasOfferCatalog": offerCatalogSchema(),
   }
   ]
 };
