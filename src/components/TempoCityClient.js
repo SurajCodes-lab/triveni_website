@@ -26,6 +26,7 @@ import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 
 import OtherVehicleStrip from '@/components/tempo/OtherVehicleStrip';
+import { TEMPO_DEFAULT_PER_KM } from '@/utilis/groupVehicleRates';
 
 export default function TempoCityClient({ data, planningGuide = null }) {
   const [mounted, setMounted] = useState(false);
@@ -410,7 +411,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                         <div className="flex items-center justify-between mb-4">
                           <div>
                             <span className="text-sm text-gray-500">Starting from</span>
-                            <p className="text-2xl font-black text-gray-900">₹23<span className="text-sm font-medium text-gray-500">/km</span></p>
+                            <p className="text-2xl font-black text-gray-900">₹{TEMPO_DEFAULT_PER_KM}<span className="text-sm font-medium text-gray-500">/km</span></p>
                           </div>
                           <div className="flex items-center gap-1 text-amber-500">
                             <Star className="w-4 h-4 fill-current" />

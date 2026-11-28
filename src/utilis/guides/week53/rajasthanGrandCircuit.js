@@ -136,7 +136,7 @@ export const guide = {
       paras: [
         'For two people, a sedan. The roads on this circuit are good — NH-48, NH-25 and NH-125 are four-lane or better for almost all of it — and the only rough stretches are the approach roads to a few desert camps. A sedan at ₹11 per km is the sensible choice and bills ₹33,000 for the ten days.',
         'For a family of four with luggage, an Ertiga or an Innova Crysta. Ten days means real luggage, and the difference between arriving comfortable and arriving cramped over 2,400 km is worth the ₹12,000 to ₹21,000. The Innova is what most of our ten-day Rajasthan bookings take.',
-        'For six or more, the 12-seater Tempo Traveller at ₹23 per km. It is the only vehicle that carries that group with luggage, and at ₹69,000 split six ways it is cheaper per head than two sedans.',
+        'For six or more, the 12-seater Tempo Traveller at ₹25 per km. It is the only vehicle that carries that group with luggage, and at ₹69,000 split six ways it is cheaper per head than two sedans.',
       ],
       link: { label: 'The published rate card', href: '/routes' },
     },

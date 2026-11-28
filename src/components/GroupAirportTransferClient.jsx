@@ -20,6 +20,7 @@ import {
 import { WhatsAppIcon } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
+import { rateFrom } from '@/utilis/groupVehicleRates';
 
 const PHONE = '+917668570551';
 const ACCENT = '#0F766E';
@@ -155,7 +156,7 @@ export default function GroupAirportTransferClient({ ladder = [], coaches = [] }
               Triveni Cabs™ runs group airport transfers at Delhi IGI for{' '}
               <strong className="text-slate-900">12 to 56 passengers</strong> in a single vehicle — tempo
               travellers and Force Urbania up to 26 seats, coaches from 22 to 56. Fares start at{' '}
-              <strong className="text-slate-900">₹23 per kilometre</strong> including driver and fuel.
+              <strong className="text-slate-900">₹{rateFrom('deluxe', 12)} per kilometre</strong> including driver and fuel.
               Flights are tracked from the actual arrival time and{' '}
               <strong className="text-slate-900">sixty minutes of free waiting</strong> is included on every
               pickup.
