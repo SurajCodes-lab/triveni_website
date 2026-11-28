@@ -525,6 +525,130 @@ export const rootPageAnswers = {
       { label: 'Markets', value: 'Vishwanath Gali, Thatheri Bazaar, Chowk' },
     ],
   },
+
+  // The twelve month pages. Generated from monthlyCalendarData rather than
+  // written beside it, so each answer names the destinations that page
+  // actually recommends at the fare it actually quotes.
+  'where-to-go/january': {
+    heading: 'Where should I go from Delhi in January?',
+    lead: 'Manali, Shimla and Gulmarg are the destinations worth the drive from Delhi in January. Manali in particular: snow-covered paradise with fresh snowfall across Solang and Rohtang. A return cab from Delhi starts at ₹1,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in January', value: 'Manali, Shimla and Gulmarg' },
+      { label: 'Cab from Delhi', value: 'from ₹1,999 return' },
+      { label: 'Manali weather', value: '-5°C to 5°C' },
+      { label: 'The month in short', value: 'Start the New Year with Snow & Warmth' },
+    ],
+  },
+  'where-to-go/february': {
+    heading: 'Where should I go from Delhi in February?',
+    lead: 'Agra, Udaipur and Shimla are the destinations worth the drive from Delhi in February. Agra in particular: valentine’s special — Taj Mahal, the ultimate monument of love. A return cab from Delhi starts at ₹1,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in February', value: 'Agra, Udaipur and Shimla' },
+      { label: 'Cab from Delhi', value: 'from ₹1,999 return' },
+      { label: 'Agra weather', value: '9°C to 25°C' },
+      { label: 'The month in short', value: 'Romance, Festivals & the Last of the Snow' },
+    ],
+  },
+  'where-to-go/march': {
+    heading: 'Where should I go from Delhi in March?',
+    lead: 'Mathura & Vrindavan, Rishikesh and Dharamshala are the destinations worth the drive from Delhi in March. Mathura & Vrindavan in particular: lathmar Holi — the most iconic Holi celebration in India. A return cab from Delhi starts at ₹1,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in March', value: 'Mathura & Vrindavan, Rishikesh and Dharamshala' },
+      { label: 'Cab from Delhi', value: 'from ₹1,999 return' },
+      { label: 'Mathura & Vrindavan weather', value: '14°C to 30°C' },
+      { label: 'The month in short', value: 'Spring Colours, Holi Festivities & Blossoming Trails' },
+    ],
+  },
+  'where-to-go/april': {
+    heading: 'Where should I go from Delhi in April?',
+    lead: 'Mussoorie, Nainital and Dharamshala are the destinations worth the drive from Delhi in April. Mussoorie in particular: queen of Hills at its most pleasant before monsoon. A return cab from Delhi starts at ₹3,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in April', value: 'Mussoorie, Nainital and Dharamshala' },
+      { label: 'Cab from Delhi', value: 'from ₹3,999 return' },
+      { label: 'Mussoorie weather', value: '10°C to 22°C' },
+      { label: 'The month in short', value: 'Escape the Heat — Hill Stations Awaken' },
+    ],
+  },
+  'where-to-go/may': {
+    heading: 'Where should I go from Delhi in May?',
+    lead: 'Manali, Shimla and Mussoorie are the destinations worth the drive from Delhi in May. Manali in particular: every North Indian’s summer escape — Rohtang Pass opens for the season. A return cab from Delhi starts at ₹3,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in May', value: 'Manali, Shimla and Mussoorie' },
+      { label: 'Cab from Delhi', value: 'from ₹3,999 return' },
+      { label: 'Manali weather', value: '5°C to 20°C' },
+      { label: 'The month in short', value: 'Summer Rush — Hill Stations at Their Busiest' },
+    ],
+  },
+  'where-to-go/june': {
+    heading: 'Where should I go from Delhi in June?',
+    lead: 'Ladakh, Spiti Valley and Manali are the destinations worth the drive from Delhi in June. Ladakh in particular: season opens — crystal-clear skies, open passes, and magical landscapes. A return cab from Delhi starts at ₹3,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in June', value: 'Ladakh, Spiti Valley and Manali' },
+      { label: 'Cab from Delhi', value: 'from ₹3,999 return' },
+      { label: 'Ladakh weather', value: '5°C to 20°C' },
+      { label: 'The month in short', value: 'Chase the Mountains Before the Monsoon' },
+    ],
+  },
+  'where-to-go/july': {
+    heading: 'Where should I go from Delhi in July?',
+    lead: 'Ladakh, Spiti Valley and Valley of Flowers are the destinations worth the drive from Delhi in July. Ladakh in particular: rain shadow region stays dry while rest of India is drenched. A return cab from Delhi starts at ₹3,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in July', value: 'Ladakh, Spiti Valley and Valley of Flowers' },
+      { label: 'Cab from Delhi', value: 'from ₹3,999 return' },
+      { label: 'Ladakh weather', value: '8°C to 25°C' },
+      { label: 'The month in short', value: 'Monsoon Magic — Green Landscapes & Offbeat Adventures' },
+    ],
+  },
+  'where-to-go/august': {
+    heading: 'Where should I go from Delhi in August?',
+    lead: 'Ladakh, Valley of Flowers and Spiti Valley are the destinations worth the drive from Delhi in August. Ladakh in particular: peak season continues — longest daylight hours and warmest temperatures. A return cab from Delhi starts at ₹3,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in August', value: 'Ladakh, Valley of Flowers and Spiti Valley' },
+      { label: 'Cab from Delhi', value: 'from ₹3,999 return' },
+      { label: 'Ladakh weather', value: '10°C to 27°C' },
+      { label: 'The month in short', value: 'Green India, Monsoon Retreats & Independence Day Escapes' },
+    ],
+  },
+  'where-to-go/september': {
+    heading: 'Where should I go from Delhi in September?',
+    lead: 'Spiti Valley, Ladakh and Rishikesh are the destinations worth the drive from Delhi in September. Spiti Valley in particular: last window before winter closes the roads — crystal clear skies. A return cab from Delhi starts at ₹1,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in September', value: 'Spiti Valley, Ladakh and Rishikesh' },
+      { label: 'Cab from Delhi', value: 'from ₹1,999 return' },
+      { label: 'Spiti Valley weather', value: '0°C to 16°C' },
+      { label: 'The month in short', value: 'Post-Monsoon Freshness — Crystal Clear Skies Return' },
+    ],
+  },
+  'where-to-go/october': {
+    heading: 'Where should I go from Delhi in October?',
+    lead: 'Jaipur, Udaipur and Varanasi are the destinations worth the drive from Delhi in October. Jaipur in particular: ideal weather for the Pink City — Dussehra adds festive magic. A return cab from Delhi starts at ₹1,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in October', value: 'Jaipur, Udaipur and Varanasi' },
+      { label: 'Cab from Delhi', value: 'from ₹1,999 return' },
+      { label: 'Jaipur weather', value: '18°C to 32°C' },
+      { label: 'The month in short', value: 'Festival Season — Perfect Weather Returns Everywhere' },
+    ],
+  },
+  'where-to-go/november': {
+    heading: 'Where should I go from Delhi in November?',
+    lead: 'Jaisalmer, Varanasi and Jaipur are the destinations worth the drive from Delhi in November. Jaisalmer in particular: the Golden City at its most golden — perfect desert weather begins. A return cab from Delhi starts at ₹1,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in November', value: 'Jaisalmer, Varanasi and Jaipur' },
+      { label: 'Cab from Delhi', value: 'from ₹1,999 return' },
+      { label: 'Jaisalmer weather', value: '12°C to 28°C' },
+      { label: 'The month in short', value: 'Golden Autumn, Diwali Glow & Winter Whispers' },
+    ],
+  },
+  'where-to-go/december': {
+    heading: 'Where should I go from Delhi in December?',
+    lead: 'Jaisalmer, Shimla and Manali are the destinations worth the drive from Delhi in December. Jaisalmer in particular: desert winter is magical — starry skies, bonfire nights, Sam Dunes camps. A return cab from Delhi starts at ₹2,999, and the list below gives the weather, the crowd level and the fare for each.',
+    facts: [
+      { label: 'Best in December', value: 'Jaisalmer, Shimla and Manali' },
+      { label: 'Cab from Delhi', value: 'from ₹2,999 return' },
+      { label: 'Jaisalmer weather', value: '5°C to 24°C' },
+      { label: 'The month in short', value: 'Winter Getaways, Christmas Cheer & New Year Countdowns' },
+    ],
+  },
 };
 
 export function getRootPageAnswer(slug) {
