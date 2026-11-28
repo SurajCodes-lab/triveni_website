@@ -731,7 +731,7 @@ const TourCard = memo(function TourCard({ tour, isFavorite, onToggleFavorite, fe
             </span>
 
             <div className="absolute bottom-4 left-4 right-4 z-10">
-              <h4 className="text-lg font-black text-white drop-shadow-lg">{tour.name}</h4>
+              <h3 className="text-lg font-black text-white drop-shadow-lg">{tour.name}</h3>
               <p className="mt-1 flex items-center gap-1 text-xs text-emerald-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                 {urgency.viewingNow} viewing · last booked {urgency.lastBooked} ago

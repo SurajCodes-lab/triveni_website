@@ -195,7 +195,7 @@ export default function DoliCarPage() {
                   {doliPromises.map((item, idx) => (
                     <div key={idx} className="group bg-white/[0.03] rounded-xl p-4 border border-white/[0.06] hover:border-pink-500/20 hover:bg-white/[0.05] transition-all duration-300">
                       <item.icon className="w-6 h-6 text-pink-400/70 mb-2 group-hover:text-pink-400 transition-colors" />
-                      <h4 className="text-sm font-bold text-white mb-0.5">{item.label}</h4>
+                      <h3 className="text-sm font-bold text-white mb-0.5">{item.label}</h3>
                       <p className="text-xs text-slate-500">{item.desc}</p>
                     </div>
                   ))}

@@ -266,7 +266,7 @@ export default function TempoVsBusPage() {
             <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-100">
               {/* Feature Column */}
               <div className="p-6 bg-gray-50">
-                <h3 className="font-bold text-lg mb-6 text-gray-400">Feature</h3>
+                <h2 className="font-bold text-lg mb-6 text-gray-400">Feature</h2>
                 <div className="space-y-4">
                   {["Starting Price", "Passengers", "Luggage", "Fuel Efficiency", "Comfort Level"].map((feature) => (
                     <div key={feature} className="py-3 border-b border-gray-100 font-medium text-gray-700">

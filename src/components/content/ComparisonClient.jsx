@@ -106,9 +106,9 @@ export default function ComparisonClient({ data, media, heroImage = null }) {
                     </span>
                   </div>
                   <figcaption className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className={`text-xl md:text-2xl font-bold ${accent === 'amber' ? 'text-amber-300' : 'text-cyan-300'}`}>
+                    <h2 className={`text-xl md:text-2xl font-bold ${accent === 'amber' ? 'text-amber-300' : 'text-cyan-300'}`}>
                       {v.name}
-                    </h3>
+                    </h2>
                     {m.caption && <p className="text-slate-300 text-sm mt-1 leading-snug">{m.caption}</p>}
                   </figcaption>
                 </figure>

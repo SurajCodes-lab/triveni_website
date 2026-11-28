@@ -152,9 +152,9 @@ export default function GoldenTriangleEnglishDriverPage() {
                 <div className="relative">
                   <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-3xl blur-3xl" />
                   <div className="relative bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10">
-                    <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                       <MapPin className="w-5 h-5 text-amber-400" /> The Golden Triangle Route
-                    </h3>
+                    </h2>
                     <div className="space-y-4">
                       {[
                         { city: 'Delhi', highlights: 'India Gate, Red Fort, Qutub Minar, Chandni Chowk', icon: '1' },

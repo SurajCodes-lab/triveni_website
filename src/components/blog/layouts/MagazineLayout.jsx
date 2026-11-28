@@ -164,7 +164,7 @@ export default function MagazineLayout({ post, relatedLinks }) {
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">Written by</p>
-                  <h4 className="font-bold text-slate-900">Triveni Cabs™ Editorial</h4>
+                  <p className="font-bold text-slate-900">Triveni Cabs™ Editorial</p>
                   <p className="text-sm text-gray-500">Your trusted travel companion across India</p>
                 </div>
               </div>

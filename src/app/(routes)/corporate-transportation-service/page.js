@@ -512,7 +512,7 @@ export default function CorporateTransportationPage() {
                     <div className="absolute inset-0 bg-cyan-500/0 group-hover:bg-cyan-500/20 transition-colors duration-500" />
                     <div className="absolute bottom-0 left-0 right-0 p-5">
                       <div className="text-cyan-400 text-sm font-semibold mb-1">{item.price}</div>
-                      <h3 className="text-xl font-bold text-white mb-1">{item.title}</h3>
+                      <h2 className="text-xl font-bold text-white mb-1">{item.title}</h2>
                       <p className="text-slate-300 text-sm">{item.desc}</p>
                     </div>
                     <div className="absolute top-4 right-4 w-10 h-10 bg-white/10 backdrop-blur-xl rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/20">

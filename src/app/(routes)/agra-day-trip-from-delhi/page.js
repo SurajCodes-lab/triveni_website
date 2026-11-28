@@ -146,7 +146,7 @@ export default function AgraDayTripFromDelhiPage() {
 
               {/* Budget Summary Card */}
               <div className="bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10">
-                <h3 className="text-emerald-300 font-bold text-sm mb-4 tracking-wider uppercase">Quick Budget (2 People, Indian)</h3>
+                <h2 className="text-emerald-300 font-bold text-sm mb-4 tracking-wider uppercase">Quick Budget (2 People, Indian)</h2>
                 <div className="space-y-3">
                   {[
                     { item: "Private AC Sedan", cost: "₹4,500", split: "(₹2,250 each)" },

@@ -558,7 +558,7 @@ export default function EventTransportationPage() {
                         <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform">
                           <item.icon className="w-6 h-6 text-white" />
                         </div>
-                        <h3 className="text-lg font-bold text-white mb-1">{item.title}</h3>
+                        <h2 className="text-lg font-bold text-white mb-1">{item.title}</h2>
                         <p className="text-sm text-slate-400">{item.desc}</p>
                       </div>
                     ))}

@@ -372,10 +372,10 @@ export default function CityRoutesMainClient({ data }) {
  className="lg:col-span-5 xl:col-span-4 flex flex-col gap-4 md:gap-6 reveal-up">
               {/* Search Card */}
               <div className="bg-white/5 backdrop-blur-2xl rounded-[2rem] p-6 border border-white/10">
-                <h3 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                <h2 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
                   <Search className="w-5 h-5 text-[#FACF2D]" />
                   Find Your City
-                </h3>
+                </h2>
                 <div className="relative">
                   <input
                     type="text"

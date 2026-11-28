@@ -154,7 +154,7 @@ export default function CarDecorationPage() {
                     <div className="w-14 h-14 bg-gradient-to-br from-rose-100 to-pink-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                       <item.icon className="w-7 h-7 text-rose-500" />
                     </div>
-                    <h3 className="font-bold text-stone-800 text-lg mb-1">{item.label}</h3>
+                    <h2 className="font-bold text-stone-800 text-lg mb-1">{item.label}</h2>
                     <p className="text-stone-400 text-sm">{item.desc}</p>
                   </div>
                 ))}

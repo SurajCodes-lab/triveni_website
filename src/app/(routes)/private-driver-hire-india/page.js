@@ -141,7 +141,7 @@ export default function PrivateDriverHirePage() {
                 <div className="relative">
                   <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-3xl blur-3xl" />
                   <div className="relative bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10">
-                    <h3 className="text-xl font-bold text-white mb-6">Our Global Track Record</h3>
+                    <h2 className="text-xl font-bold text-white mb-6">Our Global Track Record</h2>
                     <div className="grid grid-cols-2 gap-6 mb-8">
                       {[
                         { value: '2,000+', label: 'International Tourists' },

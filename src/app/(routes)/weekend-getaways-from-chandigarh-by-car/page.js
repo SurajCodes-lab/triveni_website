@@ -198,7 +198,7 @@ export default function WeekendGetawaysFromChandigarhPage() {
               {/* Right side - Glass stat panel */}
               <div className="lg:col-span-2">
                 <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 space-y-6">
-                  <h3 className="text-sm text-cyan-300 uppercase tracking-widest font-medium">At a Glance</h3>
+                  <h2 className="text-sm text-cyan-300 uppercase tracking-widest font-medium">At a Glance</h2>
                   {[
                     { value: '18+', label: 'Himalayan Destinations', color: 'from-cyan-400 to-sky-400' },
                     { value: '₹800', label: 'Starting From', color: 'from-sky-400 to-blue-400' },
