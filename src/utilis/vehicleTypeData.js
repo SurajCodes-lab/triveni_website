@@ -182,9 +182,9 @@ export const vehicleTypeData = {
     routes: VEHICLE_TYPE_ROUTES,
 
     tagline:
-      "The most-booked AC group vehicle in North India — 12 to 26 seater with driver, from ₹24/km.",
+      "The most-booked AC group vehicle in North India — 12 to 26 seater with driver, from ₹25/km.",
     intro:
-      "The Tempo Traveller is the backbone of Indian group travel. Force Motors' proven Traveller platform seats 12 to 26 passengers in air-conditioned comfort, with push-back seats, a music system, charging points and an experienced driver included. Whether it is a Delhi–Manali family holiday, a Haridwar pilgrimage, a Rajasthan wedding baraat or a corporate offsite, the right seater tempo keeps the whole group together for a fraction of what multiple cars would cost. Outstation trips start at ₹24/km with transparent, itemised pricing — no surge, no hidden charges.",
+      "The Tempo Traveller is the backbone of Indian group travel. Force Motors' proven Traveller platform seats 12 to 26 passengers in air-conditioned comfort, with push-back seats, a music system, charging points and an experienced driver included. Whether it is a Delhi–Manali family holiday, a Haridwar pilgrimage, a Rajasthan wedding baraat or a corporate offsite, the right seater tempo keeps the whole group together for a fraction of what multiple cars would cost. Outstation trips start at ₹25/km with transparent, itemised pricing — no surge, no hidden charges.",
     idealFor: [
       "Family & friend groups of 8 to 25",
       "Wedding baraat & guest shuttles",
@@ -219,7 +219,7 @@ export const vehicleTypeData = {
     ],
 
     meta: {
-      title: "Tempo Traveller on Rent — 12 to 26 Seater AC from ₹24/km",
+      title: "Tempo Traveller on Rent — 12 to 26 Seater AC from ₹25/km",
       description:
         "Book AC Tempo Travellers (12, 16, 17, 20, 26 seater) with experienced drivers across Delhi, Agra, Jaipur, Manali & 50+ cities. Transparent ₹/km pricing, 4.9★ rated, 24/7 booking. Call 7668570551.",
       keywords:

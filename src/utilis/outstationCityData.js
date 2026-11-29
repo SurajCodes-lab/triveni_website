@@ -752,12 +752,12 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
     faqs: [
-      { question: "What is the outstation cab fare from Ghaziabad?", answer: "Outstation cabs from Ghaziabad start at ₹11/km for AC Sedan (Swift Dzire/Etios), ₹15/km for SUV (Ertiga/Innova Crysta), and from ₹24/km for 12-26 seater Tempo Traveller. Because our registered office and main dispatch hub sit in Mohan Nagar, Sahibabad (Ghaziabad 201007), there is zero dead-mileage pickup charge across Ghaziabad." },
+      { question: "What is the outstation cab fare from Ghaziabad?", answer: "Outstation cabs from Ghaziabad start at ₹11/km for AC Sedan (Swift Dzire/Etios), ₹15/km for SUV (Ertiga/Innova Crysta), and from ₹25/km for 12-26 seater Tempo Traveller. Because our registered office and main dispatch hub sit in Mohan Nagar, Sahibabad (Ghaziabad 201007), there is zero dead-mileage pickup charge across Ghaziabad." },
       { question: "Which Ghaziabad localities do you pick up from for outstation trips?", answer: "We provide doorstep pickup across all Ghaziabad localities including Sahibabad, Mohan Nagar, Indirapuram, Vaishali, Vasundhara, Kaushambi, Raj Nagar Extension, Crossings Republik, Kavi Nagar, Shastri Nagar, Lal Kuan, and Loni — within 20 to 30 minutes of booking." },
       { question: "Why is Ghaziabad faster for Haridwar, Rishikesh, Nainital and Jim Corbett trips?", answer: "Starting from Ghaziabad lets you join the Delhi-Meerut Expressway (NH-34) or NH-9 (Hapur Highway) directly without crossing Delhi city traffic, saving 45 to 75 minutes on every trip to Haridwar, Rishikesh, Dehradun, Mussoorie, Nainital, and Jim Corbett." },
       { question: "Are one-way cabs available from Ghaziabad to Agra, Haridwar and Jaipur?", answer: "Yes, one-way drops and round-trip outstation packages are available 24/7 from every Ghaziabad sector and society to Agra (via Noida & Yamuna Expressway), Haridwar, Rishikesh, Dehradun, Jaipur, Shimla, Manali, and 50+ North India destinations." },
@@ -783,12 +783,12 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
     faqs: [
-      { question: "What is the outstation cab fare from Indirapuram?", answer: "Outstation cabs from Indirapuram start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹24/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
+      { question: "What is the outstation cab fare from Indirapuram?", answer: "Outstation cabs from Indirapuram start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹25/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
       { question: "Do you provide one-way outstation cabs from Indirapuram?", answer: "Yes. A one-way drop from Indirapuram is charged for the distance travelled with the same 300 km per day minimum, so you are not paying for the return leg on a one-way journey." },
       { question: "How early can a cab reach Indirapuram for a morning departure?", answer: "Indirapuram sits at the NH-9 and Noida Sector 62 junction, so an outstation car is on the highway within minutes of your society gate. For a departure before six in the morning we position the car the previous evening at no extra charge." },
       { question: "Which destinations are most booked from Indirapuram?", answer: "The most frequent are Haridwar, Rishikesh, Agra, Dehradun, Mussoorie. Char Dham, Rajasthan and Himachal circuits are also run as multi-day trips with the same vehicle and driver throughout." },
@@ -814,12 +814,12 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
     faqs: [
-      { question: "What is the outstation cab fare from Vaishali?", answer: "Outstation cabs from Vaishali start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹24/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
+      { question: "What is the outstation cab fare from Vaishali?", answer: "Outstation cabs from Vaishali start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹25/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
       { question: "Do you provide one-way outstation cabs from Vaishali?", answer: "Yes. A one-way drop from Vaishali is charged for the distance travelled with the same 300 km per day minimum, so you are not paying for the return leg on a one-way journey." },
       { question: "How early can a cab reach Vaishali for a morning departure?", answer: "Vaishali is minutes from the Anand Vihar terminal and the NH-9 entry, which makes an early-morning departure straightforward from here. For a departure before six in the morning we position the car the previous evening at no extra charge." },
       { question: "Which destinations are most booked from Vaishali?", answer: "The most frequent are Haridwar, Rishikesh, Agra, Dehradun, Mussoorie. Char Dham, Rajasthan and Himachal circuits are also run as multi-day trips with the same vehicle and driver throughout." },
@@ -845,12 +845,12 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
     faqs: [
-      { question: "What is the outstation cab fare from Sahibabad?", answer: "Outstation cabs from Sahibabad start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹24/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
+      { question: "What is the outstation cab fare from Sahibabad?", answer: "Outstation cabs from Sahibabad start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹25/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
       { question: "Do you provide one-way outstation cabs from Sahibabad?", answer: "Yes. A one-way drop from Sahibabad is charged for the distance travelled with the same 300 km per day minimum, so you are not paying for the return leg on a one-way journey." },
       { question: "How early can a cab reach Sahibabad for a morning departure?", answer: "Our dispatch hub is in Mohan Nagar, Sahibabad, so a car for an early start is placed the night before without a positioning charge. For a departure before six in the morning we position the car the previous evening at no extra charge." },
       { question: "Which destinations are most booked from Sahibabad?", answer: "The most frequent are Haridwar, Rishikesh, Agra, Dehradun, Mussoorie. Char Dham, Rajasthan and Himachal circuits are also run as multi-day trips with the same vehicle and driver throughout." },
@@ -876,12 +876,12 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
     faqs: [
-      { question: "What is the outstation cab fare from Meerut?", answer: "Outstation cabs from Meerut start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹24/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
+      { question: "What is the outstation cab fare from Meerut?", answer: "Outstation cabs from Meerut start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹25/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
       { question: "Do you provide one-way outstation cabs from Meerut?", answer: "Yes. A one-way drop from Meerut is charged for the distance travelled with the same 300 km per day minimum, so you are not paying for the return leg on a one-way journey." },
       { question: "How early can a cab reach Meerut for a morning departure?", answer: "Meerut is already up the NH-58 corridor, so Haridwar, Rishikesh and Dehradun are materially shorter from here than from Delhi. For a departure before six in the morning we position the car the previous evening at no extra charge." },
       { question: "Which destinations are most booked from Meerut?", answer: "The most frequent are Haridwar, Rishikesh, Dehradun, Mussoorie, Jim Corbett. Char Dham, Rajasthan and Himachal circuits are also run as multi-day trips with the same vehicle and driver throughout." },
@@ -907,12 +907,12 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
     faqs: [
-      { question: "What is the outstation cab fare from Greater Noida?", answer: "Outstation cabs from Greater Noida start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹24/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
+      { question: "What is the outstation cab fare from Greater Noida?", answer: "Outstation cabs from Greater Noida start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹25/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
       { question: "Do you provide one-way outstation cabs from Greater Noida?", answer: "Yes. A one-way drop from Greater Noida is charged for the distance travelled with the same 300 km per day minimum, so you are not paying for the return leg on a one-way journey." },
       { question: "How early can a cab reach Greater Noida for a morning departure?", answer: "Greater Noida opens straight onto the Yamuna Expressway, which makes Agra, Mathura and Vrindavan quicker from here than from almost anywhere in the NCR. For a departure before six in the morning we position the car the previous evening at no extra charge." },
       { question: "Which destinations are most booked from Greater Noida?", answer: "The most frequent are Agra, Mathura, Vrindavan, Jaipur, Haridwar. Char Dham, Rajasthan and Himachal circuits are also run as multi-day trips with the same vehicle and driver throughout." },
@@ -938,12 +938,12 @@ const outstationCityData = {
     vehicleOptions: [
       { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: 11, minKm: 300, image: "/images/car/swift_dzire.jpg" },
       { type: "SUV", model: "Innova Crysta / Ertiga", seats: 6, perKm: 15, minKm: 300, image: "/images/car/innova_crysta.jpg" },
-      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 24, minKm: 300, image: "/images/tempo/17_seater.jpg" },
+      { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: 25, minKm: 300, image: "/images/tempo/17_seater.jpg" },
     ],
     oneWayAvailable: true,
     roundTripDiscount: "15% off return fare",
     faqs: [
-      { question: "What is the outstation cab fare from Faridabad?", answer: "Outstation cabs from Faridabad start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹24/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
+      { question: "What is the outstation cab fare from Faridabad?", answer: "Outstation cabs from Faridabad start at ₹11/km for an AC sedan (Swift Dzire or Etios), ₹15/km for an SUV (Ertiga or Innova Crysta) and from ₹25/km for a 12 to 26 seater Tempo Traveller. A 300 km per day minimum applies, and tolls, state taxes and the driver allowance are billed at actual." },
       { question: "Do you provide one-way outstation cabs from Faridabad?", answer: "Yes. A one-way drop from Faridabad is charged for the distance travelled with the same 300 km per day minimum, so you are not paying for the return leg on a one-way journey." },
       { question: "How early can a cab reach Faridabad for a morning departure?", answer: "Faridabad sits on NH-19 south of Delhi, so Agra, Mathura and the Rajasthan routes start without crossing the city. For a departure before six in the morning we position the car the previous evening at no extra charge." },
       { question: "Which destinations are most booked from Faridabad?", answer: "The most frequent are Agra, Mathura, Vrindavan, Jaipur, Haridwar. Char Dham, Rajasthan and Himachal circuits are also run as multi-day trips with the same vehicle and driver throughout." },

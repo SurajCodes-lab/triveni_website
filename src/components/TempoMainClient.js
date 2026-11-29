@@ -276,7 +276,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 <span className="text-gradient-gold">Tempo Traveller</span> on Rent{' '}
                 <span className="mt-2 block text-lg font-bold text-white/75 sm:text-2xl">
-                  12–26 Seater AC · Driver &amp; Fuel Included · From ₹24/km
+                  12–26 Seater AC · Driver &amp; Fuel Included · From ₹25/km
                 </span>
               </h1>
               <p className="speakable-lead mt-5 max-w-xl text-base leading-relaxed text-slate-300/90 sm:text-lg">

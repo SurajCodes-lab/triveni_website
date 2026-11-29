@@ -934,7 +934,7 @@ const localTaxiCities = {
       { question: 'Do you provide corporate and factory visit cabs in Sahibabad Industrial Area?', answer: 'Yes. Factories and offices in Sahibabad Site 4, Loni Industrial Area, and Mohan Nagar use our 4-hour, 8-hour, and monthly corporate cab plans with full GST invoicing and dedicated account support.' },
       { question: 'Are cabs available for Hindon Airport (Ghaziabad Civil Terminal) pickups?', answer: 'Yes, Hindon Civil Terminal in Sikanderpur, Sahibabad is just 10 minutes from our Mohan Nagar hub. We provide punctual pickups and drops for all regional flights as well as IGI Airport transfers.' },
       { question: 'What is the local taxi fare in Sahibabad?', answer: 'Our 4 Hours / 40 km local package is ₹1,599 (Sedan) and ₹2,249 (SUV), and the 8 Hours / 80 km package is ₹2,599 (Sedan) and ₹3,649 (SUV), covering movement across Ghaziabad, Delhi, and Noida.' },
-      { question: 'Can I book an outstation cab or Tempo Traveller from Sahibabad?', answer: 'Yes, our entire outstation fleet — Sedans (₹11/km), SUVs (₹15/km), and 12–26 seater Tempo Travellers (from ₹24/km) — starts from Sahibabad with zero dead-km charges.' },
+      { question: 'Can I book an outstation cab or Tempo Traveller from Sahibabad?', answer: 'Yes, our entire outstation fleet — Sedans (₹11/km), SUVs (₹15/km), and 12–26 seater Tempo Travellers (from ₹25/km) — starts from Sahibabad with zero dead-km charges.' },
     ],
     relatedCities: ['ghaziabad', 'vasundhara', 'vaishali', 'indirapuram'],
   },

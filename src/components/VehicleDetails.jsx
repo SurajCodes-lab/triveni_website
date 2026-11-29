@@ -69,7 +69,7 @@ const VehicleDetails = ({ slug }) => {
       }
     },
     "tempo-traveller": {
-      title: "Tempo Traveller Rental India | 12-26 Seater | ₹24/km Onwards",
+      title: "Tempo Traveller Rental India | 12-26 Seater | ₹25/km Onwards",
       description: "Book 12, 16, 17, 20 & 26 seater tempo traveller for group travel in India. AC tempo traveller with pushback seats, GPS tracking. Best rates from ₹36/km for pilgrimage, wedding, corporate tours.",
       keywords: "tempo traveller rental india, 12 seater tempo traveller, 17 seater tempo, 20 seater luxury tempo, 26 seater maharaja tempo, group travel india, tempo traveller hire delhi, pilgrimage tour vehicle",
       schema: {

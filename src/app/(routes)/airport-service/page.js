@@ -199,7 +199,7 @@ export default function AirportServicePage() {
     },
     {
       question: "What vehicles are available for airport transfer?",
-      answer: "We offer Sedan (Swift Dzire, Etios) from ₹11/km, SUV (Innova, Ertiga) from ₹15/km, and Tempo Traveller (12-26 seater) from ₹24/km for group airport transfers."
+      answer: "We offer Sedan (Swift Dzire, Etios) from ₹11/km, SUV (Innova, Ertiga) from ₹15/km, and Tempo Traveller (12-26 seater) from ₹25/km for group airport transfers."
     },
     {
       question: "How much in advance should I book airport taxi?",

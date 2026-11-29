@@ -60,7 +60,7 @@ export const corporateIndustries = {
       { type: 'Sedan', capacity: '4 pax', useCase: 'Individual executives, leads', price: '₹11/km' },
       { type: 'SUV', capacity: '6-7 pax', useCase: 'Small teams, managers', price: '₹15–18/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'Client visits, offshore team pickups', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Team transport', price: '₹24/km' },
+      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Team transport', price: '₹25/km' },
       { type: 'Bus', capacity: '32-56 pax', useCase: 'Large team shuttles', price: '₹55-85/km' }
     ],
 
@@ -159,7 +159,7 @@ export const corporateIndustries = {
       { type: 'Sedan', capacity: '4 pax', useCase: 'Team leads, individual drops', price: '₹11/km' },
       { type: 'SUV', capacity: '6-7 pax', useCase: 'Small groups, managers', price: '₹15–18/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'Client audits, management visits', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Team transport', price: '₹24/km' },
+      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Team transport', price: '₹25/km' },
       { type: 'Bus', capacity: '32-56 pax', useCase: 'Large shift batches', price: '₹55-85/km' }
     ],
 
@@ -243,7 +243,7 @@ export const corporateIndustries = {
       { type: 'Sedan', capacity: '4 pax', useCase: 'Managers, QA executives', price: '₹11/km' },
       { type: 'SUV', capacity: '6-7 pax', useCase: 'Plant heads, senior staff', price: '₹15–18/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'MR conferences, principal visits', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Staff transport', price: '₹24/km' },
+      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Staff transport', price: '₹25/km' },
       { type: 'Bus', capacity: '32-56 pax', useCase: 'Worker transport', price: '₹55-85/km' }
     ],
 
@@ -327,7 +327,7 @@ export const corporateIndustries = {
       { type: 'Sedan', capacity: '4 pax', useCase: 'Plant managers, executives', price: '₹11/km' },
       { type: 'SUV', capacity: '6-7 pax', useCase: 'Senior staff, supervisors', price: '₹15–18/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'Client plant audits, delegations', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Staff, operators', price: '₹24/km' },
+      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Staff, operators', price: '₹25/km' },
       { type: 'Bus', capacity: '32-56 pax', useCase: 'Workers, large teams', price: '₹55-85/km' }
     ],
 
@@ -504,7 +504,7 @@ export const corporateIndustries = {
       { type: 'Sedan', capacity: '4 pax', useCase: 'Doctors, specialists', price: '₹11/km' },
       { type: 'SUV', capacity: '6-7 pax', useCase: 'Medical teams, HODs', price: '₹15–18/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'Visiting consultants, conference panels', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Nursing staff, technicians', price: '₹24/km' },
+      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Nursing staff, technicians', price: '₹25/km' },
       { type: 'Bus', capacity: '32-56 pax', useCase: 'Large hospital staff', price: '₹55-85/km' }
     ],
 
@@ -588,7 +588,7 @@ export const corporateIndustries = {
       { type: 'Sedan', capacity: '4 pax', useCase: 'Principals, HODs', price: '₹11/km' },
       { type: 'SUV', capacity: '6-7 pax', useCase: 'Senior faculty', price: '₹15–18/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'Accreditation panels, guest faculty', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Teaching staff groups', price: '₹24/km' },
+      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Teaching staff groups', price: '₹25/km' },
       { type: 'Bus', capacity: '32-56 pax', useCase: 'Large staff transport', price: '₹55-85/km' }
     ],
 
@@ -755,7 +755,7 @@ export const corporateIndustries = {
       { type: 'Sedan', capacity: '4 pax', useCase: 'Managers, supervisors', price: '₹11/km' },
       { type: 'SUV', capacity: '6-7 pax', useCase: 'Senior staff, team leads', price: '₹15–18/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'Vendor delegations, leadership visits', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Staff transport', price: '₹24/km' },
+      { type: 'Tempo Traveller', capacity: '12-26 pax', useCase: 'Staff transport', price: '₹25/km' },
       { type: 'Bus', capacity: '32-56 pax', useCase: 'Warehouse workers', price: '₹55-85/km' }
     ],
 

@@ -486,7 +486,7 @@ export default function BlogPostPageClient({ post, tripCTA = null, relatedLinks 
                 <Bus className="h-5 w-5 text-amber-600" />
               </span>
               <p className="text-sm font-semibold text-slate-900">Tempo Traveller</p>
-              <p className="text-xs text-slate-500 mt-1">12–26 seater from ₹24/km</p>
+              <p className="text-xs text-slate-500 mt-1">12–26 seater from ₹25/km</p>
             </Link>
             <Link
               href="/pricing"

@@ -140,7 +140,7 @@ export default function RoundTripCabPage() {
     },
     {
       question: "Which vehicles are available for a round trip cab and what do they seat?",
-      answer: "We offer a Sedan (Swift Dzire/Etios, 4 seats) at ₹11/km, an SUV (Innova/Ertiga, 6-7 seats) at ₹15/km, and a Tempo Traveller (12-26 seats) from ₹24/km. Sedans suit couples and small families, SUVs suit families with luggage or hill routes, and Tempo Travellers suit large groups and multi-family trips."
+      answer: "We offer a Sedan (Swift Dzire/Etios, 4 seats) at ₹11/km, an SUV (Innova/Ertiga, 6-7 seats) at ₹15/km, and a Tempo Traveller (12-26 seats) from ₹25/km. Sedans suit couples and small families, SUVs suit families with luggage or hill routes, and Tempo Travellers suit large groups and multi-family trips."
     },
     {
       question: "Can I book a round trip cab for a one-way distance with same-day return?",
