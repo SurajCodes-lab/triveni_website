@@ -30,16 +30,39 @@ import { useMemo } from 'react';
  * No external data — pattern-based mapping that covers every page category.
  */
 
+// Each hub carries several true ways to name it, and a page picks one from its
+// own path. The block is slot-injected on ~3,590 pages, so a single hardcoded
+// label meant /wedding collected 3,590 identical "Wedding Cars" anchors while
+// the searches it ranks 13th to 20th for say "booking", "marriage" and
+// "rental". Variants are honest descriptions of the same page, not keyword
+// padding — the first entry in each list is the original label.
 const ALWAYS_PRESENT = [
-  { label: 'Outstation Cabs', href: '/outstation-cabs' },
-  { label: 'Airport Taxi', href: '/airport-service' },
-  { label: 'One-Way Cab', href: '/one-way-cab' },
-  { label: 'Round Trip Cab', href: '/round-trip-cab' },
-  { label: 'Tempo Traveller', href: '/tempo-traveller' },
-  { label: 'Sightseeing Tours', href: '/sightseeing' },
-  { label: 'Wedding Cars', href: '/wedding' },
-  { label: 'Corporate Transport', href: '/corporate-transportation-service' },
+  { href: '/outstation-cabs', labels: ['Outstation Cabs', 'Outstation taxi service', 'Outstation cab booking'] },
+  { href: '/airport-service', labels: ['Airport Taxi', 'Airport cab service', 'Airport pickup & drop'] },
+  { href: '/one-way-cab', labels: ['One-Way Cab', 'One-way taxi service', 'One-way cab booking'] },
+  { href: '/round-trip-cab', labels: ['Round Trip Cab', 'Round-trip taxi service', 'Return cab booking'] },
+  { href: '/tempo-traveller', labels: ['Tempo Traveller', 'Tempo traveller on rent', 'Tempo traveller booking'] },
+  { href: '/sightseeing', labels: ['Sightseeing Tours', 'Sightseeing taxi packages', 'City sightseeing by cab'] },
+  { href: '/wedding', labels: ['Wedding Cars', 'Wedding car booking', 'Car rental for marriage', 'Wedding car rental'] },
+  { href: '/corporate-transportation-service', labels: ['Corporate Transport', 'Corporate cab service', 'Employee transport'] },
+  // Added Week 60. Two in-content inbound links in the whole build, at position
+  // 11.3 for "cab fare calculator" — and on a route page it is the natural
+  // next step for a reader comparing what a journey costs.
+  { href: '/fare-calculator', labels: ['Fare Calculator', 'Cab fare calculator', 'Taxi fare calculator'] },
+  // Added Week 60. Thirteen in-content inbound links, at position 18.0. Anchors
+  // stay specific to this page: there are eight near-me pages, one per service.
+  { href: '/cab-service-near-me', labels: ['Cab Service Near Me', 'Cab service nearby', 'Cabs near you'] },
 ];
+
+// Deterministic per-path pick, so the choice is stable across rebuilds and the
+// same page always renders the same anchor. Deliberately a different shape from
+// distanceTitleTestGroup and routeTitleFareTestGroup in src/lib/seo/serp-ctr.js
+// so the three do not split the estate along the same seam.
+function pathSeed(pathname) {
+  let h = 11;
+  for (let i = 0; i < pathname.length; i += 1) h = ((h << 5) - h + pathname.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
 
 // Cities used in slug patterns
 const CITY_KEYWORDS = ['delhi', 'agra', 'jaipur', 'shimla', 'manali', 'amritsar', 'haridwar', 'rishikesh', 'dehradun', 'mussoorie', 'nainital', 'jodhpur', 'jaisalmer', 'udaipur', 'pushkar', 'ajmer', 'chandigarh', 'lucknow', 'varanasi', 'ayodhya', 'mathura', 'vrindavan', 'dharamshala', 'noida', 'gurgaon', 'kashmir'];
@@ -161,10 +184,15 @@ function getContextualLinks(pathname) {
     add(`How to Reach ${C}`, `/how-to-reach-${city}`);
   }
 
-  // Pad with always-present money-page links to reach 8-10 minimum
-  for (const item of ALWAYS_PRESENT) {
+  // Pad with always-present money-page links to reach 8-10 minimum.
+  // Rotated by path: with a fixed order the last entries were the ones always
+  // dropped on pages that already had contextual links, so two hubs collected
+  // the padding of the whole estate and two collected almost none.
+  const seed = pathSeed(pathname);
+  for (let i = 0; i < ALWAYS_PRESENT.length; i += 1) {
     if (links.length >= 12) break;
-    add(item.label, item.href);
+    const item = ALWAYS_PRESENT[(seed + i) % ALWAYS_PRESENT.length];
+    add(item.labels[seed % item.labels.length], item.href);
   }
 
   return links.slice(0, 12);
