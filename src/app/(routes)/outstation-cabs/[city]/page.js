@@ -9,7 +9,39 @@ import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getHowToSchema, getCityPlaceSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
-import { groupDigits } from '@/utilis/pricing';
+import { groupDigits, fareFor } from '@/utilis/pricing';
+
+/**
+ * The cheapest of a city's listed routes, priced by the fare engine.
+ *
+ * Week 60. This was Math.min over the recorded `fare` field, and 33 of those
+ * records apply the 300 km outstation minimum to a local hop — Manali to Solang
+ * Valley, 14 km, recorded at Rs 3,300, an implied Rs 236/km. pricing.js names
+ * that exact case as the thing the 4 hr / 40 km local package was introduced to
+ * fix, and fareFor() has priced it from the package ever since; the recorded
+ * figures never followed.
+ *
+ * Because this is a minimum, one wrongly-high short route raises it. 13 of the
+ * 29 city titles read "Routes from Rs 3,300" when the cheapest route on the
+ * page prices at Rs 2,200 to Rs 2,695 — an entry price overstated by up to 50%
+ * on a price-sensitive search, and the same figure fed the Offer schema's
+ * lowPrice and the OG title.
+ *
+ * Computed rather than corrected in the data, matching normalizeCityRoutePrices()
+ * in the corridor family, so the page and the engine cannot drift apart again.
+ * A route with no usable distance keeps whatever fare was recorded for it.
+ */
+function lowestRouteFare(cityData) {
+  const routes = cityData.popularRoutes || [];
+  const fares = routes
+    .map((r) => {
+      const km = parseInt(String(r.distance ?? ''), 10);
+      return Number.isFinite(km) && km > 0 ? fareFor(km, 'sedan').amount : r.fare;
+    })
+    .filter((n) => Number.isFinite(n));
+  return fares.length ? Math.min(...fares) : Math.min(...routes.map((r) => r.fare));
+}
+
 export const revalidate = 3600;
 export const dynamicParams = false;
 
@@ -26,7 +58,7 @@ export async function generateMetadata({ params }) {
     return { title: 'Outstation Cabs - City Not Found' };
   }
 
-  const lowestFare = Math.min(...cityData.popularRoutes.map((r) => r.fare));
+  const lowestFare = lowestRouteFare(cityData);
   const routeCount = cityData.popularRoutes.length;
 
   const title = tightenTitle(`Outstation Cabs from ${cityData.city} | ${routeCount}0+ Routes from \u20B9${lowestFare.toLocaleString('en-IN')} \u2014 4.9\u2605`);
@@ -87,7 +119,7 @@ export default async function OutstationCityCabPage({ params }) {
   }
 
   const relatedCities = getRelatedOutstationCities(slug);
-  const lowestFare = Math.min(...cityData.popularRoutes.map((r) => r.fare));
+  const lowestFare = lowestRouteFare(cityData);
   const ratingAndReviews = getRatingAndReviews(slug, 'outstation');
   const ogImage = getOgImageForSlug(slug);
   const topRoutes = cityData.popularRoutes.slice(0, 3).map((r) => `${cityData.city} to ${r.destination}`).join(', ');
