@@ -35,10 +35,10 @@ const rawBrokenLinkRedirects = [
   { source: '/airport-service/nainital', destination: '/nainital', permanent: true }, // 15 links
   { source: '/places-to-visit-near-nainital', destination: '/nainital', permanent: true }, // 15 links
   { source: '/best-time-to-visit/mathura', destination: '/mathura', permanent: true }, // 14 links
-  { source: '/delhi-to-kedarnath', destination: '/delhi', permanent: true }, // 13 links
-  { source: '/delhi-to-badrinath', destination: '/delhi', permanent: true }, // 13 links
-  { source: '/delhi-to-char-dham', destination: '/delhi', permanent: true }, // 13 links
-  { source: '/delhi-to-vaishno-devi', destination: '/delhi', permanent: true }, // 13 links
+  { source: '/delhi-to-kedarnath', destination: '/tempo-traveller/delhi-to-kedarnath', permanent: true }, // 13 links
+  { source: '/delhi-to-badrinath', destination: '/one-way-cab/delhi-to-badrinath', permanent: true }, // 13 links
+  { source: '/delhi-to-char-dham', destination: '/tempo-traveller/delhi-to-char-dham', permanent: true }, // 13 links
+  { source: '/delhi-to-vaishno-devi', destination: '/tempo-traveller/delhi-to-vaishno-devi', permanent: true }, // 13 links
   { source: '/sightseeing/mathura', destination: '/mathura', permanent: true }, // 13 links
   { source: '/airport-service/mussoorie', destination: '/mussoorie', permanent: true }, // 13 links
   { source: '/airport-service/mathura', destination: '/mathura', permanent: true }, // 12 links
@@ -102,15 +102,15 @@ const rawBrokenLinkRedirects = [
   { source: '/blog/golden-triangle-complete-guide-2026', destination: '/blog', permanent: true }, // 4 links
   { source: '/sightseeing/bharatpur', destination: '/bharatpur', permanent: true }, // 3 links
   { source: '/sightseeing/kasauli', destination: '/kasauli', permanent: true }, // 3 links
-  { source: '/dehradun-to-mussoorie', destination: '/dehradun', permanent: true }, // 3 links
+  { source: '/dehradun-to-mussoorie', destination: '/one-way-cab/dehradun-to-mussoorie', permanent: true }, // 3 links
   { source: '/event-transportation-service/city/dharamshala', destination: '/event-transportation-service', permanent: true }, // 3 links
   { source: '/places-to-visit-near-jim-corbett', destination: '/jim-corbett', permanent: true }, // 3 links
   { source: '/kasol-travel-guide', destination: '/kasol', permanent: true }, // 3 links
   { source: '/best-time-to-visit/gurgaon', destination: '/gurgaon', permanent: true }, // 3 links
   { source: '/how-to-reach-gurgaon', destination: '/gurgaon', permanent: true }, // 3 links
   { source: '/event-transportation-service/city/kasol', destination: '/event-transportation-service', permanent: true }, // 3 links
-  { source: '/mathura-to-vrindavan', destination: '/mathura', permanent: true }, // 3 links
-  { source: '/rishikesh-to-badrinath', destination: '/rishikesh', permanent: true }, // 3 links
+  { source: '/mathura-to-vrindavan', destination: '/tempo-traveller/mathura-to-vrindavan', permanent: true }, // 3 links
+  { source: '/rishikesh-to-badrinath', destination: '/tempo-traveller/rishikesh-to-badrinath', permanent: true }, // 3 links
   { source: '/varanasi-to-sarnath', destination: '/varanasi', permanent: true }, // 3 links
   { source: '/blog/family-trip-jaipur-with-kids', destination: '/blog', permanent: true }, // 3 links
   { source: '/best-time-to-visit/dalhousie', destination: '/dalhousie', permanent: true }, // 3 links
@@ -128,23 +128,23 @@ const rawBrokenLinkRedirects = [
   { source: '/sightseeing/spiti-valley', destination: '/sightseeing', permanent: true }, // 2 links
   { source: '/event-transportation-service/city/gulmarg', destination: '/event-transportation-service', permanent: true }, // 2 links
   { source: '/gwalior-to-agra', destination: '/gwalior', permanent: true }, // 2 links
-  { source: '/haridwar-to-kedarnath', destination: '/haridwar', permanent: true }, // 2 links
-  { source: '/haridwar-to-badrinath', destination: '/haridwar', permanent: true }, // 2 links
+  { source: '/haridwar-to-kedarnath', destination: '/tempo-traveller/haridwar-to-kedarnath', permanent: true }, // 2 links
+  { source: '/haridwar-to-badrinath', destination: '/tempo-traveller/haridwar-to-badrinath', permanent: true }, // 2 links
   { source: '/wedding/jaisalmer', destination: '/jaisalmer', permanent: true }, // 2 links
   { source: '/event-transportation-service/city/jim-corbett', destination: '/event-transportation-service', permanent: true }, // 2 links
   { source: '/event-transportation-service/city/leh-ladakh', destination: '/event-transportation-service', permanent: true }, // 2 links
   { source: '/event-transportation-service/city/mathura', destination: '/event-transportation-service', permanent: true }, // 2 links
-  { source: '/mathura-to-govardhan', destination: '/mathura', permanent: true }, // 2 links
+  { source: '/mathura-to-govardhan', destination: '/tempo-traveller/mathura-to-govardhan', permanent: true }, // 2 links
   { source: '/event-transportation-service/city/mount-abu', destination: '/event-transportation-service', permanent: true }, // 2 links
   { source: '/nainital-to-bhimtal', destination: '/nainital', permanent: true }, // 2 links
-  { source: '/nainital-to-ranikhet', destination: '/nainital', permanent: true }, // 2 links
+  { source: '/nainital-to-ranikhet', destination: '/tempo-traveller/nainital-to-ranikhet', permanent: true }, // 2 links
   { source: '/event-transportation-service/city/pahalgam', destination: '/event-transportation-service', permanent: true }, // 2 links
-  { source: '/agra-to-gwalior', destination: '/agra', permanent: true }, // 2 links
+  { source: '/agra-to-gwalior', destination: '/tempo-traveller/agra-to-gwalior', permanent: true }, // 2 links
   { source: '/amritsar-to-pathankot', destination: '/amritsar', permanent: true }, // 2 links
-  { source: '/lucknow-to-kanpur', destination: '/lucknow', permanent: true }, // 2 links
-  { source: '/lucknow-to-prayagraj', destination: '/lucknow', permanent: true }, // 2 links
+  { source: '/lucknow-to-kanpur', destination: '/one-way-cab/lucknow-to-kanpur', permanent: true }, // 2 links
+  { source: '/lucknow-to-prayagraj', destination: '/one-way-cab/lucknow-to-prayagraj', permanent: true }, // 2 links
   { source: '/sightseeing/noida', destination: '/noida', permanent: true }, // 2 links
-  { source: '/rishikesh-to-kedarnath', destination: '/rishikesh', permanent: true }, // 2 links
+  { source: '/rishikesh-to-kedarnath', destination: '/tempo-traveller/rishikesh-to-kedarnath', permanent: true }, // 2 links
   { source: '/shimla-to-dharamshala', destination: '/shimla', permanent: true }, // 2 links
   { source: '/shimla-to-kufri', destination: '/shimla', permanent: true }, // 2 links
   { source: '/wedding/rajasthan', destination: '/wedding', permanent: true }, // 2 links
@@ -215,22 +215,22 @@ const rawBrokenLinkRedirects = [
   { source: '/sightseeing/delhi/haridwar', destination: '/delhi', permanent: true }, // 1 link
   { source: '/dalhousie-to-jaipur', destination: '/dalhousie', permanent: true }, // 1 link
   { source: '/dalhousie-to-agra', destination: '/dalhousie', permanent: true }, // 1 link
-  { source: '/dalhousie-to-delhi', destination: '/dalhousie', permanent: true }, // 1 link
+  { source: '/dalhousie-to-delhi', destination: '/one-way-cab/dalhousie-to-delhi', permanent: true }, // 1 link
   { source: '/places-to-visit-near-dalhousie', destination: '/dalhousie', permanent: true }, // 1 link
-  { source: '/dharamshala-to-dalhousie', destination: '/dharamshala', permanent: true }, // 1 link
-  { source: '/dharamshala-to-mcleodganj', destination: '/dharamshala', permanent: true }, // 1 link
+  { source: '/dharamshala-to-dalhousie', destination: '/tempo-traveller/dharamshala-to-dalhousie', permanent: true }, // 1 link
+  { source: '/dharamshala-to-mcleodganj', destination: '/tempo-traveller/dharamshala-to-mcleodganj', permanent: true }, // 1 link
   { source: '/ayodhya-food-tour', destination: '/ayodhya', permanent: true }, // 1 link
   { source: '/airport-service/auli', destination: '/airport-service', permanent: true }, // 1 link
   { source: '/sightseeing/auli', destination: '/sightseeing', permanent: true }, // 1 link
   { source: '/wedding/auli', destination: '/wedding', permanent: true }, // 1 link
   { source: '/wedding/chopta', destination: '/wedding', permanent: true }, // 1 link
   { source: '/airport-service/chopta', destination: '/airport-service', permanent: true }, // 1 link
-  { source: '/faridabad-to-delhi', destination: '/faridabad', permanent: true }, // 1 link
+  { source: '/faridabad-to-delhi', destination: '/travel-by-car/faridabad-to-delhi', permanent: true }, // 1 link
   { source: '/event-transportation-service/city/faridabad', destination: '/event-transportation-service', permanent: true }, // 1 link
   { source: '/sightseeing/goa', destination: '/sightseeing', permanent: true }, // 1 link
   { source: '/sightseeing/jibhi', destination: '/sightseeing', permanent: true }, // 1 link
   { source: '/sightseeing/tirthan-valley', destination: '/sightseeing', permanent: true }, // 1 link
-  { source: '/ghaziabad-to-delhi', destination: '/ghaziabad', permanent: true }, // 1 link
+  { source: '/ghaziabad-to-delhi', destination: '/travel-by-car/ghaziabad-to-delhi', permanent: true }, // 1 link
   { source: '/event-transportation-service/city/ghaziabad', destination: '/event-transportation-service', permanent: true }, // 1 link
   { source: '/greater-noida-to-delhi', destination: '/greater-noida', permanent: true }, // 1 link
   { source: '/greater-noida-to-jaipur', destination: '/greater-noida', permanent: true }, // 1 link
@@ -241,7 +241,7 @@ const rawBrokenLinkRedirects = [
   { source: '/gulmarg-to-agra', destination: '/gulmarg', permanent: true }, // 1 link
   { source: '/gulmarg-to-jaipur', destination: '/gulmarg', permanent: true }, // 1 link
   { source: '/gulmarg-to-delhi', destination: '/gulmarg', permanent: true }, // 1 link
-  { source: '/gurgaon-to-delhi', destination: '/gurgaon', permanent: true }, // 1 link
+  { source: '/gurgaon-to-delhi', destination: '/travel-by-car/gurgaon-to-delhi', permanent: true }, // 1 link
   { source: '/event-transportation-service/city/gurgaon', destination: '/event-transportation-service', permanent: true }, // 1 link
   { source: '/gwalior-to-jaipur', destination: '/gwalior', permanent: true }, // 1 link
   { source: '/gwalior-to-delhi', destination: '/gwalior', permanent: true }, // 1 link
@@ -264,22 +264,22 @@ const rawBrokenLinkRedirects = [
   { source: '/leh-ladakh-to-delhi', destination: '/leh-ladakh', permanent: true }, // 1 link
   { source: '/leh-ladakh-to-agra', destination: '/leh-ladakh', permanent: true }, // 1 link
   { source: '/leh-ladakh-to-jaipur', destination: '/leh-ladakh', permanent: true }, // 1 link
-  { source: '/manali-to-leh', destination: '/manali', permanent: true }, // 1 link
+  { source: '/manali-to-leh', destination: '/one-way-cab/manali-to-leh', permanent: true }, // 1 link
   { source: '/manali-to-rohtang', destination: '/manali', permanent: true }, // 1 link
   { source: '/airport-service/mathura-vrindavan', destination: '/airport-service', permanent: true }, // 1 link
   { source: '/wedding/mathura-vrindavan', destination: '/wedding', permanent: true }, // 1 link
   { source: '/sightseeing/mathura-vrindavan', destination: '/sightseeing', permanent: true }, // 1 link
   { source: '/mcleodganj-to-agra', destination: '/mcleodganj', permanent: true }, // 1 link
-  { source: '/mcleodganj-to-delhi', destination: '/mcleodganj', permanent: true }, // 1 link
+  { source: '/mcleodganj-to-delhi', destination: '/one-way-cab/mcleodganj-to-delhi', permanent: true }, // 1 link
   { source: '/event-transportation-service/city/mcleodganj', destination: '/event-transportation-service', permanent: true }, // 1 link
   { source: '/mcleodganj-to-jaipur', destination: '/mcleodganj', permanent: true }, // 1 link
-  { source: '/meerut-to-delhi', destination: '/meerut', permanent: true }, // 1 link
+  { source: '/meerut-to-delhi', destination: '/travel-by-car/meerut-to-delhi', permanent: true }, // 1 link
   { source: '/meerut-to-jaipur', destination: '/meerut', permanent: true }, // 1 link
   { source: '/meerut-to-agra', destination: '/meerut', permanent: true }, // 1 link
   { source: '/event-transportation-service/city/meerut', destination: '/event-transportation-service', permanent: true }, // 1 link
-  { source: '/nainital-to-jim-corbett', destination: '/nainital', permanent: true }, // 1 link
+  { source: '/nainital-to-jim-corbett', destination: '/tempo-traveller/nainital-to-jim-corbett', permanent: true }, // 1 link
   { source: '/event-transportation-service/city/noida', destination: '/event-transportation-service', permanent: true }, // 1 link
-  { source: '/noida-to-delhi', destination: '/noida', permanent: true }, // 1 link
+  { source: '/noida-to-delhi', destination: '/travel-by-car/noida-to-delhi', permanent: true }, // 1 link
   { source: '/pahalgam-to-jaipur', destination: '/pahalgam', permanent: true }, // 1 link
   { source: '/pahalgam-to-delhi', destination: '/pahalgam', permanent: true }, // 1 link
   { source: '/pahalgam-to-agra', destination: '/pahalgam', permanent: true }, // 1 link
@@ -301,7 +301,7 @@ const rawBrokenLinkRedirects = [
   { source: '/chandigarh-to-anandpur-sahib', destination: '/chandigarh', permanent: true }, // 1 link
   { source: '/chandigarh-to-patiala', destination: '/chandigarh', permanent: true }, // 1 link
   { source: '/chandigarh-to-pinjore', destination: '/chandigarh', permanent: true }, // 1 link
-  { source: '/chandigarh-to-chail', destination: '/chandigarh', permanent: true }, // 1 link
+  { source: '/chandigarh-to-chail', destination: '/one-way-cab/chandigarh-to-chail', permanent: true }, // 1 link
   { source: '/chandigarh-to-parwanoo', destination: '/chandigarh', permanent: true }, // 1 link
   { source: '/chandigarh-to-kufri', destination: '/chandigarh', permanent: true }, // 1 link
   { source: '/chandigarh-to-morni-hills', destination: '/chandigarh', permanent: true }, // 1 link
@@ -311,32 +311,32 @@ const rawBrokenLinkRedirects = [
   { source: '/dehradun-to-sahastradhara', destination: '/dehradun', permanent: true }, // 1 link
   { source: '/dehradun-to-kanatal', destination: '/dehradun', permanent: true }, // 1 link
   { source: '/dehradun-to-auli', destination: '/dehradun', permanent: true }, // 1 link
-  { source: '/dehradun-to-nainital', destination: '/dehradun', permanent: true }, // 1 link
+  { source: '/dehradun-to-nainital', destination: '/one-way-cab/dehradun-to-nainital', permanent: true }, // 1 link
   { source: '/dehradun-to-tehri', destination: '/dehradun', permanent: true }, // 1 link
   { source: '/dehradun-to-chopta', destination: '/dehradun', permanent: true }, // 1 link
   { source: '/dehradun-to-rajaji', destination: '/dehradun', permanent: true }, // 1 link
   { source: '/dehradun-to-chakrata', destination: '/dehradun', permanent: true }, // 1 link
   { source: '/dehradun-to-dhanaulti', destination: '/dehradun', permanent: true }, // 1 link
-  { source: '/delhi-to-kurukshetra', destination: '/delhi', permanent: true }, // 1 link
+  { source: '/delhi-to-kurukshetra', destination: '/one-way-cab/delhi-to-kurukshetra', permanent: true }, // 1 link
   { source: '/delhi-to-sariska', destination: '/delhi', permanent: true }, // 1 link
-  { source: '/delhi-to-lansdowne', destination: '/delhi', permanent: true }, // 1 link
-  { source: '/delhi-to-neemrana', destination: '/delhi', permanent: true }, // 1 link
-  { source: '/delhi-to-alwar', destination: '/delhi', permanent: true }, // 1 link
-  { source: '/delhi-to-bharatpur', destination: '/delhi', permanent: true }, // 1 link
+  { source: '/delhi-to-lansdowne', destination: '/one-way-cab/delhi-to-lansdowne', permanent: true }, // 1 link
+  { source: '/delhi-to-neemrana', destination: '/one-way-cab/delhi-to-neemrana', permanent: true }, // 1 link
+  { source: '/delhi-to-alwar', destination: '/one-way-cab/delhi-to-alwar', permanent: true }, // 1 link
+  { source: '/delhi-to-bharatpur', destination: '/one-way-cab/delhi-to-bharatpur', permanent: true }, // 1 link
   { source: '/corporate-transportation-service/ghaziabad', destination: '/ghaziabad', permanent: true }, // 1 link
   { source: '/sightseeing/ghaziabad', destination: '/ghaziabad', permanent: true }, // 1 link
   { source: '/airport-service/ghaziabad', destination: '/ghaziabad', permanent: true }, // 1 link
   { source: '/wedding/ghaziabad', destination: '/ghaziabad', permanent: true }, // 1 link
-  { source: '/gurgaon-to-neemrana', destination: '/gurgaon', permanent: true }, // 1 link
+  { source: '/gurgaon-to-neemrana', destination: '/tempo-traveller/gurgaon-to-neemrana', permanent: true }, // 1 link
   { source: '/gurgaon-to-sohna', destination: '/gurgaon', permanent: true }, // 1 link
   { source: '/gurgaon-to-alwar', destination: '/gurgaon', permanent: true }, // 1 link
-  { source: '/gurgaon-to-bharatpur', destination: '/gurgaon', permanent: true }, // 1 link
+  { source: '/gurgaon-to-bharatpur', destination: '/tempo-traveller/gurgaon-to-bharatpur', permanent: true }, // 1 link
   { source: '/wedding/gurgaon', destination: '/gurgaon', permanent: true }, // 1 link
   { source: '/sightseeing/gurgaon', destination: '/gurgaon', permanent: true }, // 1 link
-  { source: '/haridwar-to-auli', destination: '/haridwar', permanent: true }, // 1 link
+  { source: '/haridwar-to-auli', destination: '/bus-routes/haridwar-to-auli', permanent: true }, // 1 link
   { source: '/haridwar-to-neelkanth', destination: '/haridwar', permanent: true }, // 1 link
   { source: '/haridwar-to-rajaji', destination: '/haridwar', permanent: true }, // 1 link
-  { source: '/haridwar-to-chopta', destination: '/haridwar', permanent: true }, // 1 link
+  { source: '/haridwar-to-chopta', destination: '/bus-routes/haridwar-to-chopta', permanent: true }, // 1 link
   { source: '/haridwar-to-dhanaulti', destination: '/haridwar', permanent: true }, // 1 link
   { source: '/haridwar-to-lansdowne', destination: '/haridwar', permanent: true }, // 1 link
   { source: '/jaipur-to-bundi', destination: '/jaipur', permanent: true }, // 1 link
@@ -364,20 +364,20 @@ const rawBrokenLinkRedirects = [
   { source: '/mathura-to-lucknow', destination: '/mathura', permanent: true }, // 1 link
   { source: '/mathura-to-bateshwar', destination: '/mathura', permanent: true }, // 1 link
   { source: '/mathura-to-chambal', destination: '/mathura', permanent: true }, // 1 link
-  { source: '/noida-to-vrindavan', destination: '/noida', permanent: true }, // 1 link
+  { source: '/noida-to-vrindavan', destination: '/tempo-traveller/noida-to-vrindavan', permanent: true }, // 1 link
   { source: '/noida-to-bharatpur', destination: '/noida', permanent: true }, // 1 link
-  { source: '/noida-to-neemrana', destination: '/noida', permanent: true }, // 1 link
+  { source: '/noida-to-neemrana', destination: '/tempo-traveller/noida-to-neemrana', permanent: true }, // 1 link
   { source: '/noida-to-lansdowne', destination: '/noida', permanent: true }, // 1 link
   { source: '/noida-to-alwar', destination: '/noida', permanent: true }, // 1 link
   { source: '/wedding/noida', destination: '/noida', permanent: true }, // 1 link
   { source: '/rishikesh-to-mussoorie', destination: '/rishikesh', permanent: true }, // 1 link
-  { source: '/rishikesh-to-chopta', destination: '/rishikesh', permanent: true }, // 1 link
+  { source: '/rishikesh-to-chopta', destination: '/tempo-traveller/rishikesh-to-chopta', permanent: true }, // 1 link
   { source: '/rishikesh-to-neelkanth', destination: '/rishikesh', permanent: true }, // 1 link
   { source: '/rishikesh-to-tehri', destination: '/rishikesh', permanent: true }, // 1 link
   { source: '/rishikesh-to-kanatal', destination: '/rishikesh', permanent: true }, // 1 link
   { source: '/rishikesh-to-jim-corbett', destination: '/rishikesh', permanent: true }, // 1 link
   { source: '/corporate-transportation-service/rishikesh', destination: '/rishikesh', permanent: true }, // 1 link
-  { source: '/rishikesh-to-auli', destination: '/rishikesh', permanent: true }, // 1 link
+  { source: '/rishikesh-to-auli', destination: '/tempo-traveller/rishikesh-to-auli', permanent: true }, // 1 link
   { source: '/rishikesh-to-dhanaulti', destination: '/rishikesh', permanent: true }, // 1 link
   { source: '/rishikesh-to-rajaji', destination: '/rishikesh', permanent: true }, // 1 link
   { source: '/rishikesh-to-nainital', destination: '/rishikesh', permanent: true }, // 1 link
@@ -393,7 +393,7 @@ const rawBrokenLinkRedirects = [
   { source: '/shimla-to-tattapani', destination: '/shimla', permanent: true }, // 1 link
   { source: '/shimla-to-sangla', destination: '/shimla', permanent: true }, // 1 link
   { source: '/udaipur-to-haldighati', destination: '/udaipur', permanent: true }, // 1 link
-  { source: '/udaipur-to-chittorgarh', destination: '/udaipur', permanent: true }, // 1 link
+  { source: '/udaipur-to-chittorgarh', destination: '/one-way-cab/udaipur-to-chittorgarh', permanent: true }, // 1 link
   { source: '/udaipur-to-nathdwara', destination: '/udaipur', permanent: true }, // 1 link
   { source: '/udaipur-to-jawai', destination: '/udaipur', permanent: true }, // 1 link
   { source: '/udaipur-to-kumbhalgarh', destination: '/udaipur', permanent: true }, // 1 link
@@ -440,20 +440,20 @@ const rawBrokenLinkRedirects = [
   { source: '/wedding/neemrana', destination: '/wedding', permanent: true }, // 1 link
   { source: '/wedding/spiti-valley', destination: '/wedding', permanent: true }, // 1 link
   { source: '/airport-service/spiti-valley', destination: '/airport-service', permanent: true }, // 1 link
-  { source: '/srinagar-to-delhi', destination: '/srinagar', permanent: true }, // 1 link
+  { source: '/srinagar-to-delhi', destination: '/travel-by-car/srinagar-to-delhi', permanent: true }, // 1 link
   { source: '/srinagar-to-agra', destination: '/srinagar', permanent: true }, // 1 link
   { source: '/srinagar-to-jaipur', destination: '/srinagar', permanent: true }, // 1 link
   { source: '/tempo-traveller/vrindavan', destination: '/vrindavan', permanent: true }, // 1 link
   { source: '/vrindavan-to-agra', destination: '/vrindavan', permanent: true }, // 1 link
   { source: '/event-transportation-service/city/vrindavan', destination: '/event-transportation-service', permanent: true }, // 1 link
-  { source: '/vrindavan-to-delhi', destination: '/vrindavan', permanent: true }, // 1 link
+  { source: '/vrindavan-to-delhi', destination: '/one-way-cab/vrindavan-to-delhi', permanent: true }, // 1 link
   { source: '/how-to-reach-vrindavan', destination: '/vrindavan', permanent: true }, // 1 link
   { source: '/vrindavan-to-jaipur', destination: '/vrindavan', permanent: true }, // 1 link
   { source: '/airport-service/vrindavan', destination: '/vrindavan', permanent: true }, // 1 link
   { source: '/outstation-cabs/vrindavan', destination: '/vrindavan', permanent: true }, // 1 link
   { source: '/places-to-visit-near-vrindavan', destination: '/vrindavan', permanent: true }, // 1 link
   { source: '/sightseeing/golden-triangle-tour', destination: '/sightseeing', permanent: true }, // 1 link
-  { source: '/ahmedabad-to-statue-of-unity', destination: '/ahmedabad', permanent: true }, // 1 link
+  { source: '/ahmedabad-to-statue-of-unity', destination: '/travel-by-car/ahmedabad-to-statue-of-unity', permanent: true }, // 1 link
   { source: '/ayodhya-to-lucknow-airport', destination: '/ayodhya', permanent: true }, // 1 link
   { source: '/ayodhya-to-delhi-airport', destination: '/ayodhya', permanent: true }, // 1 link
   { source: '/bikaner-to-mandawa', destination: '/bikaner', permanent: true }, // 1 link
@@ -463,20 +463,20 @@ const rawBrokenLinkRedirects = [
   { source: '/gwalior-to-datia', destination: '/gwalior', permanent: true }, // 1 link
   { source: '/gwalior-to-jhansi', destination: '/gwalior', permanent: true }, // 1 link
   { source: '/haridwar-to-delhi-airport', destination: '/haridwar', permanent: true }, // 1 link
-  { source: '/jaisalmer-to-sam-sand-dunes', destination: '/jaisalmer', permanent: true }, // 1 link
+  { source: '/jaisalmer-to-sam-sand-dunes', destination: '/tempo-traveller/jaisalmer-to-sam-sand-dunes', permanent: true }, // 1 link
   { source: '/manali-to-chandigarh-airport', destination: '/manali', permanent: true }, // 1 link
   { source: '/manali-to-delhi-airport', destination: '/manali', permanent: true }, // 1 link
-  { source: '/prayagraj-to-varanasi', destination: '/prayagraj', permanent: true }, // 1 link
-  { source: '/prayagraj-to-lucknow', destination: '/prayagraj', permanent: true }, // 1 link
+  { source: '/prayagraj-to-varanasi', destination: '/travel-by-car/prayagraj-to-varanasi', permanent: true }, // 1 link
+  { source: '/prayagraj-to-lucknow', destination: '/one-way-cab/prayagraj-to-lucknow', permanent: true }, // 1 link
   { source: '/prayagraj-to-ayodhya', destination: '/prayagraj', permanent: true }, // 1 link
   { source: '/prayagraj-to-chitrakoot', destination: '/prayagraj', permanent: true }, // 1 link
   { source: '/prayagraj-to-kanpur', destination: '/prayagraj', permanent: true }, // 1 link
   { source: '/rishikesh-to-delhi-airport', destination: '/rishikesh', permanent: true }, // 1 link
   { source: '/shimla-to-delhi-airport', destination: '/shimla', permanent: true }, // 1 link
   { source: '/shimla-to-chandigarh-airport', destination: '/shimla', permanent: true }, // 1 link
-  { source: '/srinagar-to-leh', destination: '/srinagar', permanent: true }, // 1 link
-  { source: '/srinagar-to-pahalgam', destination: '/srinagar', permanent: true }, // 1 link
-  { source: '/srinagar-to-gulmarg', destination: '/srinagar', permanent: true }, // 1 link
+  { source: '/srinagar-to-leh', destination: '/travel-by-car/srinagar-to-leh', permanent: true }, // 1 link
+  { source: '/srinagar-to-pahalgam', destination: '/one-way-cab/srinagar-to-pahalgam', permanent: true }, // 1 link
+  { source: '/srinagar-to-gulmarg', destination: '/one-way-cab/srinagar-to-gulmarg', permanent: true }, // 1 link
   { source: '/srinagar-to-sonmarg', destination: '/srinagar', permanent: true }, // 1 link
   { source: '/varanasi-to-bodh-gaya', destination: '/varanasi', permanent: true }, // 1 link
   { source: '/sightseeing/leh', destination: '/sightseeing', permanent: true }, // 1 link
