@@ -125,6 +125,10 @@ function createTravelRoute({
   // record and the renderer picks the block it has data for.
   highway, roadCondition, bestTime, localTip, description,
   routeNotes, routeLine, namedStops, canonicalSlug,
+  // An optional per-route title, for the few journeys searched with words
+  // the generated title does not produce. Undefined on all but a handful,
+  // and buildTravelByCarMeta falls back to the generator when it is.
+  metaTitle,
 }) {
   const fares = calcFares(totalDistance);
   // Resolved once per record rather than per field. Null for a corridor
@@ -133,6 +137,7 @@ function createTravelRoute({
   const corridor = getCorridorNotes(slug) || {};
   const record = {
     slug,
+    metaTitle,
     origin,
     destination,
     totalDistance,

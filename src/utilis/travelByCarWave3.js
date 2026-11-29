@@ -2500,6 +2500,7 @@ export const travelByCarWave3 = (createTravelRoute) => ({
   }),
   'manali-to-rohtang-pass': createTravelRoute({
     slug: 'manali-to-rohtang-pass', origin: 'Manali', destination: 'Rohtang Pass',
+    metaTitle: 'Manali to Rohtang Pass Taxi Fare, Permit & Road Guide',
     totalDistance: 52, drivingTime: '2-3 hours',
     roadMap: [],
     seasonalWarnings: null,

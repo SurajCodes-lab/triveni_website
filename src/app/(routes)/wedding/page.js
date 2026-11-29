@@ -7,8 +7,8 @@ import { tightenTitle } from '@/lib/seo/serp-ctr';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: tightenTitle('Wedding Car Rental 2026 | BMW ₹15K, Audi ₹18K | Triveni'),
-  description: 'Wedding cars: BMW ₹15K, Audi ₹18K, Mercedes ₹20K. Baraat tempo ₹8K+. 500+ weddings, decor included. Get free quote.',
+  title: tightenTitle('Wedding & Marriage Car Rental: BMW ₹15K, Audi ₹18K'),
+  description: 'Car booking for a marriage or wedding: BMW ₹15K, Audi ₹18K, Mercedes ₹20K. Baraat tempo ₹8K+. Decoration included. Get a free quote.',
   keywords: 'wedding car rental, luxury wedding car, BMW wedding car, Audi wedding car, Mercedes wedding car, baraat tempo traveller, bridal car rental, wedding car Delhi, wedding car Jaipur, destination wedding car, vintage wedding car, shaadi car rental, wedding car decoration, wedding transportation India, book wedding car online',
   alternates: {
     canonical: "https://www.trivenicabs.in/wedding"

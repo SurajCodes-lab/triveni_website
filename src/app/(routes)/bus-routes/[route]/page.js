@@ -589,7 +589,7 @@ export default async function BusRoutePage({ params }) {
       <div className="container mx-auto px-4 pb-12">
         <RelatedLinks
           heading="Related services"
-          links={getSiloHubLinks('bus', 6)}
+          links={getSiloHubLinks('bus', 6, route)}
           ariaLabel="Other Triveni Cabs™ services"
           tone="slate"
         />

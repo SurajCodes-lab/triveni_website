@@ -30,7 +30,7 @@ import AdventureActivities from '@/components/content/AdventureActivities';
 import ChardhamTempoClient from '@/components/ChardhamTempoClient';
 import AEOHead from '@/components/seo/AEOHead';
 import RelatedLinks from '@/components/seo/RelatedLinks';
-import { getMoneyPageLinks, getSiloHubLinks } from '@/lib/seo/linkingHelper';
+import { getMoneyPageLinks } from '@/lib/seo/linkingHelper';
 // Server-only: pulls in the large blog dataset, never import from a client component.
 import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';

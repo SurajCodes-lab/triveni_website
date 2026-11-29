@@ -1470,11 +1470,20 @@ export function buildTravelByCarMeta(route) {
   const time = String(route.drivingTime || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
   const price = fare ? `Cab from ${fare}` : 'Cab at ₹11/km';
 
-  const title = pickTitle([
-    `${pair} by Car: ${price}, Road & Stops`,
-    `${pair} by Car: ${price} & Road Guide`,
-    `${pair} by Car: ${price}`,
-  ], DISPLAY_BUDGET);
+  // A route may override the generated title. The generator serves all 265
+  // pages of this family well, but a handful of journeys are searched with
+  // words it does not produce — "manali to rohtang pass taxi" and the same
+  // with "fare" both sit on the second page of results, and no page in any
+  // family carries "taxi" or "fare" in its title for that journey. The
+  // alternative was retitling 265 pages to chase two searches, or editing the
+  // distance family, which is not to be touched.
+  const title = route.metaTitle
+    ? pickTitle([route.metaTitle], DISPLAY_BUDGET)
+    : pickTitle([
+      `${pair} by Car: ${price}, Road & Stops`,
+      `${pair} by Car: ${price} & Road Guide`,
+      `${pair} by Car: ${price}`,
+    ], DISPLAY_BUDGET);
 
   // Week 57: the exclusion sat in a parenthetical immediately after the fare —
   // the earliest and most-read position in the snippet — on all 265 pages of

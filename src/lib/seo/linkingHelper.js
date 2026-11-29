@@ -378,6 +378,18 @@ const SILO_HUBS = {
   sightseeing: { href: '/sightseeing', anchor: 'Sightseeing tours' },
   chardham: { href: '/chardham-yatra', anchor: 'Char Dham Yatra' },
   'tours-with-guide': { href: '/tours-with-guide', anchor: 'Tours with guide' },
+  // Added after measuring in-content inbound links per page across the estate,
+  // with the header, footer and nav stripped out. These four families were the
+  // least reachable on the site: tour packages at 2.1 links per page, the
+  // vehicle pages at 2.5, trip cost at 2.9 and religious tours at 4.7, against
+  // 103 for airport service and 67 for outstation. The vehicle pages matter
+  // most of the four — they are where the GMB products now send people, so they
+  // were about to receive external traffic while being nearly unreachable from
+  // the site itself.
+  vehicles: { href: '/vehicles', anchor: 'Our vehicles and seating' },
+  'tour-package': { href: '/tour-package', anchor: 'Multi-day tour packages' },
+  'religious-tours': { href: '/religious-tours', anchor: 'Pilgrimage tours' },
+  'trip-cost': { href: '/trip-cost', anchor: 'What a trip actually costs' },
 };
 
 /**
@@ -446,11 +458,31 @@ function getRelatedRoutes__raw(slug, limit = 6) {
  * Silo hub links — used on category pages to cross-link sibling categories.
  * `exclude` is the slug of the current silo (so you don't link to yourself).
  */
-function getSiloHubLinks__raw(exclude = null, limit = 6) {
-  return Object.entries(SILO_HUBS)
-    .filter(([k]) => k !== exclude)
-    .slice(0, limit)
-    .map(([, v]) => v);
+function getSiloHubLinks__raw(exclude = null, limit = 6, seed = '') {
+  // Taking the first `limit` entries after filtering out one key meant the hubs
+  // below position seven could never appear: with 11 hubs and a limit of 6, the
+  // event, sightseeing, Char Dham and tours-with-guide hubs were unreachable
+  // from every caller, and adding more to the end would have been dead weight.
+  //
+  // The window now starts at an offset derived from the calling page's own silo,
+  // so every hub is reachable and the links spread across families instead of
+  // concentrating on the same six. Derived rather than random: a static build
+  // must produce the same markup every time it runs.
+  const entries = Object.entries(SILO_HUBS).filter(([k]) => k !== exclude);
+  if (entries.length <= limit) return entries.map(([, v]) => v);
+  // Seeded on the PAGE, not the silo. Seeding on `exclude` was the first
+  // attempt and achieved nothing: only two values are ever passed — 'bus'
+  // and 'tempo' — so it picked a different fixed six and left seven hubs,
+  // including every one added for the starved families, still unreachable.
+  const rotor = String(seed || exclude || '');
+  let h = 0;
+  for (let i = 0; i < rotor.length; i += 1) h = (h * 31 + rotor.charCodeAt(i)) % 9973;
+  const start = h % entries.length;
+  const out = [];
+  for (let i = 0; i < limit; i += 1) {
+    out.push(entries[(start + i) % entries.length][1]);
+  }
+  return out;
 }
 
 /**

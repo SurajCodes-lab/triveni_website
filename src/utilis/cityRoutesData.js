@@ -28,7 +28,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹16,560", roundTrip: "₹16,560", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹18,400", roundTrip: "₹18,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹20,700", roundTrip: "₹20,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹26,680", roundTrip: "₹26,680", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹22,080", roundTrip: "₹22,080", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹25,300", roundTrip: "₹25,300", capacity: "56 guests" }
       ]
     },
@@ -57,7 +57,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹20,160", roundTrip: "₹20,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,400", roundTrip: "₹22,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹32,480", roundTrip: "₹32,480", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹26,880", roundTrip: "₹26,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹30,800", roundTrip: "₹30,800", capacity: "56 guests" }
       ]
     },
@@ -86,7 +86,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -115,7 +115,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,720", roundTrip: "₹18,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,800", roundTrip: "₹20,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,400", roundTrip: "₹23,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,160", roundTrip: "₹30,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,960", roundTrip: "₹24,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹28,600", roundTrip: "₹28,600", capacity: "56 guests" }
       ]
     },
@@ -144,7 +144,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹25,200", roundTrip: "₹25,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹28,000", roundTrip: "₹28,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹31,500", roundTrip: "₹31,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹40,600", roundTrip: "₹40,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹38,500", roundTrip: "₹38,500", capacity: "56 guests" }
       ]
     },
@@ -173,7 +173,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹38,880", roundTrip: "₹38,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹48,600", roundTrip: "₹48,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹62,640", roundTrip: "₹62,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹51,840", roundTrip: "₹51,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "56 guests" }
       ]
     },
@@ -202,7 +202,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹32,400", roundTrip: "₹32,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,500", roundTrip: "₹40,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "56 guests" }
       ]
     },
@@ -231,7 +231,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -260,7 +260,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -285,7 +285,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹44,640", roundTrip: "₹44,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹49,600", roundTrip: "₹49,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹55,800", roundTrip: "₹55,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹71,920", roundTrip: "₹71,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹59,520", roundTrip: "₹59,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹68,200", roundTrip: "₹68,200", capacity: "56 guests" }
       ]
     },
@@ -310,7 +310,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹47,520", roundTrip: "₹47,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹76,560", roundTrip: "₹76,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹63,360", roundTrip: "₹63,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹72,600", roundTrip: "₹72,600", capacity: "56 guests" }
       ]
     },
@@ -335,7 +335,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹49,680", roundTrip: "₹49,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹55,200", roundTrip: "₹55,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹62,100", roundTrip: "₹62,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹80,040", roundTrip: "₹80,040", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹66,240", roundTrip: "₹66,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹75,900", roundTrip: "₹75,900", capacity: "56 guests" }
       ]
     },
@@ -360,7 +360,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹68,400", roundTrip: "₹68,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹76,000", roundTrip: "₹76,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹85,500", roundTrip: "₹85,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,10,200", roundTrip: "₹1,10,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹91,200", roundTrip: "₹91,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹104,500", roundTrip: "₹104,500", capacity: "56 guests" }
       ]
     },
@@ -389,7 +389,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹59,040", roundTrip: "₹59,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹65,600", roundTrip: "₹65,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹73,800", roundTrip: "₹73,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹95,120", roundTrip: "₹95,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹78,720", roundTrip: "₹78,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹90,200", roundTrip: "₹90,200", capacity: "56 guests" }
       ]
     },
@@ -414,7 +414,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹39,960", roundTrip: "₹39,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹44,400", roundTrip: "₹44,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹49,950", roundTrip: "₹49,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹64,380", roundTrip: "₹64,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹53,280", roundTrip: "₹53,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹61,050", roundTrip: "₹61,050", capacity: "56 guests" }
       ]
     },
@@ -443,7 +443,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹10,800", roundTrip: "₹10,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹12,000", roundTrip: "₹12,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹13,500", roundTrip: "₹13,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹17,400", roundTrip: "₹17,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹16,500", roundTrip: "₹16,500", capacity: "56 guests" }
       ]
     },
@@ -468,7 +468,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹11,520", roundTrip: "₹11,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹12,800", roundTrip: "₹12,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹18,560", roundTrip: "₹18,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹15,360", roundTrip: "₹15,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹17,600", roundTrip: "₹17,600", capacity: "56 guests" }
       ]
     },
@@ -497,7 +497,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹20,880", roundTrip: "₹20,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹26,100", roundTrip: "₹26,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹33,640", roundTrip: "₹33,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹31,900", roundTrip: "₹31,900", capacity: "56 guests" }
       ]
     },
@@ -522,7 +522,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -551,7 +551,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹23,040", roundTrip: "₹23,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,600", roundTrip: "₹25,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹37,120", roundTrip: "₹37,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,720", roundTrip: "₹30,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "56 guests" }
       ]
     },
@@ -576,7 +576,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹29,520", roundTrip: "₹29,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,800", roundTrip: "₹32,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,900", roundTrip: "₹36,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹47,560", roundTrip: "₹47,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹39,360", roundTrip: "₹39,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹45,100", roundTrip: "₹45,100", capacity: "56 guests" }
       ]
     },
@@ -601,7 +601,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹29,160", roundTrip: "₹29,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,400", roundTrip: "₹32,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,450", roundTrip: "₹36,450", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹46,980", roundTrip: "₹46,980", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹38,880", roundTrip: "₹38,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹44,550", roundTrip: "₹44,550", capacity: "56 guests" }
       ]
     },
@@ -626,7 +626,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹32,040", roundTrip: "₹32,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹35,600", roundTrip: "₹35,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,050", roundTrip: "₹40,050", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹51,620", roundTrip: "₹51,620", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹42,720", roundTrip: "₹42,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹48,950", roundTrip: "₹48,950", capacity: "56 guests" }
       ]
     },
@@ -651,7 +651,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹53,280", roundTrip: "₹53,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹59,200", roundTrip: "₹59,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹66,600", roundTrip: "₹66,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹85,840", roundTrip: "₹85,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹71,040", roundTrip: "₹71,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹81,400", roundTrip: "₹81,400", capacity: "56 guests" }
       ]
     },
@@ -676,7 +676,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹57,600", roundTrip: "₹57,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹64,000", roundTrip: "₹64,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹92,800", roundTrip: "₹92,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹76,800", roundTrip: "₹76,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹88,000", roundTrip: "₹88,000", capacity: "56 guests" }
       ]
     },
@@ -701,7 +701,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹26,640", roundTrip: "₹26,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹29,600", roundTrip: "₹29,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹33,300", roundTrip: "₹33,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹42,920", roundTrip: "₹42,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹35,520", roundTrip: "₹35,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹40,700", roundTrip: "₹40,700", capacity: "56 guests" }
       ]
     },
@@ -726,7 +726,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹34,200", roundTrip: "₹34,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹38,000", roundTrip: "₹38,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹42,750", roundTrip: "₹42,750", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹55,100", roundTrip: "₹55,100", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹45,600", roundTrip: "₹45,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹52,250", roundTrip: "₹52,250", capacity: "56 guests" }
       ]
     },
@@ -751,7 +751,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹22,320", roundTrip: "₹22,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,800", roundTrip: "₹24,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,900", roundTrip: "₹27,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹35,960", roundTrip: "₹35,960", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹29,760", roundTrip: "₹29,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹34,100", roundTrip: "₹34,100", capacity: "56 guests" }
       ]
     }
@@ -779,7 +779,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹20,880", roundTrip: "₹20,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹26,100", roundTrip: "₹26,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹33,640", roundTrip: "₹33,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹31,900", roundTrip: "₹31,900", capacity: "56 guests" }
       ]
     },
@@ -808,7 +808,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -833,7 +833,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹30,960", roundTrip: "₹30,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹34,400", roundTrip: "₹34,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹38,700", roundTrip: "₹38,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹49,880", roundTrip: "₹49,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹41,280", roundTrip: "₹41,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹47,300", roundTrip: "₹47,300", capacity: "56 guests" }
       ]
     },
@@ -858,7 +858,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹37,440", roundTrip: "₹37,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹41,600", roundTrip: "₹41,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹46,800", roundTrip: "₹46,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹60,320", roundTrip: "₹60,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹49,920", roundTrip: "₹49,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹57,200", roundTrip: "₹57,200", capacity: "56 guests" }
       ]
     },
@@ -883,7 +883,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹41,760", roundTrip: "₹41,760", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹46,400", roundTrip: "₹46,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹67,280", roundTrip: "₹67,280", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹55,680", roundTrip: "₹55,680", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹63,800", roundTrip: "₹63,800", capacity: "56 guests" }
       ]
     },
@@ -908,7 +908,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹54,000", roundTrip: "₹54,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹60,000", roundTrip: "₹60,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹67,500", roundTrip: "₹67,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹87,000", roundTrip: "₹87,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹82,500", roundTrip: "₹82,500", capacity: "56 guests" }
       ]
     },
@@ -933,7 +933,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹45,360", roundTrip: "₹45,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹50,400", roundTrip: "₹50,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹56,700", roundTrip: "₹56,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹73,080", roundTrip: "₹73,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹60,480", roundTrip: "₹60,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹69,300", roundTrip: "₹69,300", capacity: "56 guests" }
       ]
     },
@@ -958,7 +958,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹33,120", roundTrip: "₹33,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,800", roundTrip: "₹36,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹41,400", roundTrip: "₹41,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹53,360", roundTrip: "₹53,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹44,160", roundTrip: "₹44,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹50,600", roundTrip: "₹50,600", capacity: "56 guests" }
       ]
     },
@@ -983,7 +983,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹31,680", roundTrip: "₹31,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹39,600", roundTrip: "₹39,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹51,040", roundTrip: "₹51,040", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹42,240", roundTrip: "₹42,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹48,400", roundTrip: "₹48,400", capacity: "56 guests" }
       ]
     },
@@ -1008,7 +1008,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹24,480", roundTrip: "₹24,480", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹27,200", roundTrip: "₹27,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹30,600", roundTrip: "₹30,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹39,440", roundTrip: "₹39,440", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹32,640", roundTrip: "₹32,640", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹37,400", roundTrip: "₹37,400", capacity: "56 guests" }
       ]
     },
@@ -1037,7 +1037,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹27,360", roundTrip: "₹27,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹30,400", roundTrip: "₹30,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹34,200", roundTrip: "₹34,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹44,080", roundTrip: "₹44,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹36,480", roundTrip: "₹36,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹41,800", roundTrip: "₹41,800", capacity: "56 guests" }
       ]
     },
@@ -1062,7 +1062,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹45,360", roundTrip: "₹45,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹50,400", roundTrip: "₹50,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹56,700", roundTrip: "₹56,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹73,080", roundTrip: "₹73,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹60,480", roundTrip: "₹60,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹69,300", roundTrip: "₹69,300", capacity: "56 guests" }
       ]
     },
@@ -1087,7 +1087,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹46,800", roundTrip: "₹46,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹52,000", roundTrip: "₹52,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹58,500", roundTrip: "₹58,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹75,400", roundTrip: "₹75,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹62,400", roundTrip: "₹62,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹71,500", roundTrip: "₹71,500", capacity: "56 guests" }
       ]
     },
@@ -1112,7 +1112,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹10,440", roundTrip: "₹10,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹11,600", roundTrip: "₹11,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹13,050", roundTrip: "₹13,050", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹16,820", roundTrip: "₹16,820", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹13,920", roundTrip: "₹13,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹15,950", roundTrip: "₹15,950", capacity: "56 guests" }
       ]
     },
@@ -1137,7 +1137,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹9,720", roundTrip: "₹9,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹12,150", roundTrip: "₹12,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹15,660", roundTrip: "₹15,660", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹12,960", roundTrip: "₹12,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹14,850", roundTrip: "₹14,850", capacity: "56 guests" }
       ]
     },
@@ -1162,7 +1162,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹23,760", roundTrip: "₹23,760", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹29,700", roundTrip: "₹29,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹38,280", roundTrip: "₹38,280", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹31,680", roundTrip: "₹31,680", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹36,300", roundTrip: "₹36,300", capacity: "56 guests" }
       ]
     },
@@ -1187,7 +1187,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹34,920", roundTrip: "₹34,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹38,800", roundTrip: "₹38,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹43,650", roundTrip: "₹43,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹56,260", roundTrip: "₹56,260", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹46,560", roundTrip: "₹46,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹53,350", roundTrip: "₹53,350", capacity: "56 guests" }
       ]
     },
@@ -1212,7 +1212,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹12,960", roundTrip: "₹12,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹16,200", roundTrip: "₹16,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹20,880", roundTrip: "₹20,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹17,280", roundTrip: "₹17,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "56 guests" }
       ]
     },
@@ -1237,7 +1237,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹17,640", roundTrip: "₹17,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,600", roundTrip: "₹19,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,050", roundTrip: "₹22,050", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹28,420", roundTrip: "₹28,420", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,520", roundTrip: "₹23,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,950", roundTrip: "₹26,950", capacity: "56 guests" }
       ]
     },
@@ -1262,7 +1262,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹64,800", roundTrip: "₹64,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹81,000", roundTrip: "₹81,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,04,400", roundTrip: "₹1,04,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹86,400", roundTrip: "₹86,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹99,000", roundTrip: "₹99,000", capacity: "56 guests" }
       ]
     },
@@ -1287,7 +1287,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹48,240", roundTrip: "₹48,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹53,600", roundTrip: "₹53,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹60,300", roundTrip: "₹60,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹77,720", roundTrip: "₹77,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹64,320", roundTrip: "₹64,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹73,700", roundTrip: "₹73,700", capacity: "56 guests" }
       ]
     },
@@ -1312,7 +1312,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹43,200", roundTrip: "₹43,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹48,000", roundTrip: "₹48,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹54,000", roundTrip: "₹54,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹69,600", roundTrip: "₹69,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹57,600", roundTrip: "₹57,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹66,000", roundTrip: "₹66,000", capacity: "56 guests" }
       ]
     }
@@ -1340,7 +1340,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -1365,7 +1365,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹29,520", roundTrip: "₹29,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,800", roundTrip: "₹32,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,900", roundTrip: "₹36,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹47,560", roundTrip: "₹47,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹39,360", roundTrip: "₹39,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹45,100", roundTrip: "₹45,100", capacity: "56 guests" }
       ]
     },
@@ -1390,7 +1390,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹37,440", roundTrip: "₹37,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹41,600", roundTrip: "₹41,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹46,800", roundTrip: "₹46,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹60,320", roundTrip: "₹60,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹49,920", roundTrip: "₹49,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹57,200", roundTrip: "₹57,200", capacity: "56 guests" }
       ]
     },
@@ -1415,7 +1415,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹13,680", roundTrip: "₹13,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹15,200", roundTrip: "₹15,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹17,100", roundTrip: "₹17,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹22,040", roundTrip: "₹22,040", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹18,240", roundTrip: "₹18,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹20,900", roundTrip: "₹20,900", capacity: "56 guests" }
       ]
     },
@@ -1444,7 +1444,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹8,640", roundTrip: "₹8,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹9,600", roundTrip: "₹9,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹13,920", roundTrip: "₹13,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹11,520", roundTrip: "₹11,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "56 guests" }
       ]
     },
@@ -1473,7 +1473,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹22,320", roundTrip: "₹22,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,800", roundTrip: "₹24,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,900", roundTrip: "₹27,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹35,960", roundTrip: "₹35,960", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹29,760", roundTrip: "₹29,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹34,100", roundTrip: "₹34,100", capacity: "56 guests" }
       ]
     },
@@ -1498,7 +1498,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹16,560", roundTrip: "₹16,560", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹18,400", roundTrip: "₹18,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹20,700", roundTrip: "₹20,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹26,680", roundTrip: "₹26,680", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹22,080", roundTrip: "₹22,080", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹25,300", roundTrip: "₹25,300", capacity: "56 guests" }
       ]
     },
@@ -1523,7 +1523,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹12,240", roundTrip: "₹12,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹13,600", roundTrip: "₹13,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹15,300", roundTrip: "₹15,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹19,720", roundTrip: "₹19,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹16,320", roundTrip: "₹16,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹18,700", roundTrip: "₹18,700", capacity: "56 guests" }
       ]
     },
@@ -1548,7 +1548,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -1573,7 +1573,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹46,080", roundTrip: "₹46,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹51,200", roundTrip: "₹51,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹57,600", roundTrip: "₹57,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹74,240", roundTrip: "₹74,240", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹61,440", roundTrip: "₹61,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹70,400", roundTrip: "₹70,400", capacity: "56 guests" }
       ]
     },
@@ -1598,7 +1598,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹48,960", roundTrip: "₹48,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹54,400", roundTrip: "₹54,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹61,200", roundTrip: "₹61,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹78,880", roundTrip: "₹78,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹65,280", roundTrip: "₹65,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹74,800", roundTrip: "₹74,800", capacity: "56 guests" }
       ]
     },
@@ -1623,7 +1623,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹56,880", roundTrip: "₹56,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹63,200", roundTrip: "₹63,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹71,100", roundTrip: "₹71,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹91,640", roundTrip: "₹91,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹75,840", roundTrip: "₹75,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹86,900", roundTrip: "₹86,900", capacity: "56 guests" }
       ]
     },
@@ -1648,7 +1648,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹68,400", roundTrip: "₹68,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹76,000", roundTrip: "₹76,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹85,500", roundTrip: "₹85,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,10,200", roundTrip: "₹1,10,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹91,200", roundTrip: "₹91,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹104,500", roundTrip: "₹104,500", capacity: "56 guests" }
       ]
     },
@@ -1673,7 +1673,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹4,680", roundTrip: "₹4,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹5,200", roundTrip: "₹5,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹5,850", roundTrip: "₹5,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹7,540", roundTrip: "₹7,540", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹6,240", roundTrip: "₹6,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹7,150", roundTrip: "₹7,150", capacity: "56 guests" }
       ]
     },
@@ -1698,7 +1698,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -1723,7 +1723,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -1748,7 +1748,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹23,040", roundTrip: "₹23,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,600", roundTrip: "₹25,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹37,120", roundTrip: "₹37,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,720", roundTrip: "₹30,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "56 guests" }
       ]
     },
@@ -1773,7 +1773,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹12,240", roundTrip: "₹12,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹13,600", roundTrip: "₹13,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹15,300", roundTrip: "₹15,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹19,720", roundTrip: "₹19,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹16,320", roundTrip: "₹16,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹18,700", roundTrip: "₹18,700", capacity: "56 guests" }
       ]
     },
@@ -1798,7 +1798,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹19,440", roundTrip: "₹19,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹24,300", roundTrip: "₹24,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹31,320", roundTrip: "₹31,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹25,920", roundTrip: "₹25,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹29,700", roundTrip: "₹29,700", capacity: "56 guests" }
       ]
     },
@@ -1823,7 +1823,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹20,160", roundTrip: "₹20,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,400", roundTrip: "₹22,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹32,480", roundTrip: "₹32,480", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹26,880", roundTrip: "₹26,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹30,800", roundTrip: "₹30,800", capacity: "56 guests" }
       ]
     }
@@ -1855,7 +1855,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹16,560", roundTrip: "₹16,560", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹18,400", roundTrip: "₹18,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹20,700", roundTrip: "₹20,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹26,680", roundTrip: "₹26,680", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹22,080", roundTrip: "₹22,080", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹25,300", roundTrip: "₹25,300", capacity: "56 guests" }
       ]
     },
@@ -1884,7 +1884,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -1909,7 +1909,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹20,160", roundTrip: "₹20,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,400", roundTrip: "₹22,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹32,480", roundTrip: "₹32,480", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹26,880", roundTrip: "₹26,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹30,800", roundTrip: "₹30,800", capacity: "56 guests" }
       ]
     },
@@ -1934,7 +1934,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹29,520", roundTrip: "₹29,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,800", roundTrip: "₹32,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,900", roundTrip: "₹36,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹47,560", roundTrip: "₹47,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹39,360", roundTrip: "₹39,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹45,100", roundTrip: "₹45,100", capacity: "56 guests" }
       ]
     },
@@ -1959,7 +1959,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹33,120", roundTrip: "₹33,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,800", roundTrip: "₹36,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹41,400", roundTrip: "₹41,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹53,360", roundTrip: "₹53,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹44,160", roundTrip: "₹44,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹50,600", roundTrip: "₹50,600", capacity: "56 guests" }
       ]
     },
@@ -1984,7 +1984,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹45,360", roundTrip: "₹45,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹50,400", roundTrip: "₹50,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹56,700", roundTrip: "₹56,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹73,080", roundTrip: "₹73,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹60,480", roundTrip: "₹60,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹69,300", roundTrip: "₹69,300", capacity: "56 guests" }
       ]
     },
@@ -2009,7 +2009,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹44,640", roundTrip: "₹44,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹49,600", roundTrip: "₹49,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹55,800", roundTrip: "₹55,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹71,920", roundTrip: "₹71,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹59,520", roundTrip: "₹59,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹68,200", roundTrip: "₹68,200", capacity: "56 guests" }
       ]
     },
@@ -2034,7 +2034,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -2059,7 +2059,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹20,880", roundTrip: "₹20,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹26,100", roundTrip: "₹26,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹33,640", roundTrip: "₹33,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹31,900", roundTrip: "₹31,900", capacity: "56 guests" }
       ]
     },
@@ -2084,7 +2084,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹30,240", roundTrip: "₹30,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹37,800", roundTrip: "₹37,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹48,720", roundTrip: "₹48,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹40,320", roundTrip: "₹40,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹46,200", roundTrip: "₹46,200", capacity: "56 guests" }
       ]
     },
@@ -2109,7 +2109,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹33,120", roundTrip: "₹33,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,800", roundTrip: "₹36,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹41,400", roundTrip: "₹41,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹53,360", roundTrip: "₹53,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹44,160", roundTrip: "₹44,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹50,600", roundTrip: "₹50,600", capacity: "56 guests" }
       ]
     },
@@ -2134,7 +2134,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹35,280", roundTrip: "₹35,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹39,200", roundTrip: "₹39,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹44,100", roundTrip: "₹44,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹56,840", roundTrip: "₹56,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹47,040", roundTrip: "₹47,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹53,900", roundTrip: "₹53,900", capacity: "56 guests" }
       ]
     },
@@ -2159,7 +2159,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹54,000", roundTrip: "₹54,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹60,000", roundTrip: "₹60,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹67,500", roundTrip: "₹67,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹87,000", roundTrip: "₹87,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹82,500", roundTrip: "₹82,500", capacity: "56 guests" }
       ]
     },
@@ -2184,7 +2184,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹3,960", roundTrip: "₹3,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹4,950", roundTrip: "₹4,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹6,380", roundTrip: "₹6,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹5,280", roundTrip: "₹5,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹6,050", roundTrip: "₹6,050", capacity: "56 guests" }
       ]
     },
@@ -2209,7 +2209,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹4,680", roundTrip: "₹4,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹5,200", roundTrip: "₹5,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹5,850", roundTrip: "₹5,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹7,540", roundTrip: "₹7,540", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹6,240", roundTrip: "₹6,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹7,150", roundTrip: "₹7,150", capacity: "56 guests" }
       ]
     },
@@ -2234,7 +2234,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹2,880", roundTrip: "₹2,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹3,200", roundTrip: "₹3,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹3,600", roundTrip: "₹3,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹4,640", roundTrip: "₹4,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹3,840", roundTrip: "₹3,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "56 guests" }
       ]
     },
@@ -2259,7 +2259,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹3,960", roundTrip: "₹3,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹4,950", roundTrip: "₹4,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹6,380", roundTrip: "₹6,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹5,280", roundTrip: "₹5,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹6,050", roundTrip: "₹6,050", capacity: "56 guests" }
       ]
     },
@@ -2284,7 +2284,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹24,120", roundTrip: "₹24,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹26,800", roundTrip: "₹26,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹30,150", roundTrip: "₹30,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹38,860", roundTrip: "₹38,860", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹32,160", roundTrip: "₹32,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹36,850", roundTrip: "₹36,850", capacity: "56 guests" }
       ]
     },
@@ -2309,7 +2309,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹43,920", roundTrip: "₹43,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹48,800", roundTrip: "₹48,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹54,900", roundTrip: "₹54,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹70,760", roundTrip: "₹70,760", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹58,560", roundTrip: "₹58,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹67,100", roundTrip: "₹67,100", capacity: "56 guests" }
       ]
     },
@@ -2334,7 +2334,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,720", roundTrip: "₹18,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,800", roundTrip: "₹20,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,400", roundTrip: "₹23,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,160", roundTrip: "₹30,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,960", roundTrip: "₹24,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹28,600", roundTrip: "₹28,600", capacity: "56 guests" }
       ]
     }
@@ -2362,7 +2362,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹25,920", roundTrip: "₹25,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹32,400", roundTrip: "₹32,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹41,760", roundTrip: "₹41,760", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹34,560", roundTrip: "₹34,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹39,600", roundTrip: "₹39,600", capacity: "56 guests" }
       ]
     },
@@ -2387,7 +2387,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹33,120", roundTrip: "₹33,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,800", roundTrip: "₹36,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹41,400", roundTrip: "₹41,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹53,360", roundTrip: "₹53,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹44,160", roundTrip: "₹44,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹50,600", roundTrip: "₹50,600", capacity: "56 guests" }
       ]
     },
@@ -2412,7 +2412,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹41,760", roundTrip: "₹41,760", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹46,400", roundTrip: "₹46,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹67,280", roundTrip: "₹67,280", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹55,680", roundTrip: "₹55,680", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹63,800", roundTrip: "₹63,800", capacity: "56 guests" }
       ]
     },
@@ -2437,7 +2437,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹15,120", roundTrip: "₹15,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,800", roundTrip: "₹16,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,900", roundTrip: "₹18,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹24,360", roundTrip: "₹24,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹20,160", roundTrip: "₹20,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹23,100", roundTrip: "₹23,100", capacity: "56 guests" }
       ]
     },
@@ -2462,7 +2462,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹8,640", roundTrip: "₹8,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹9,600", roundTrip: "₹9,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹13,920", roundTrip: "₹13,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹11,520", roundTrip: "₹11,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "56 guests" }
       ]
     },
@@ -2487,7 +2487,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -2512,7 +2512,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹25,200", roundTrip: "₹25,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹28,000", roundTrip: "₹28,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹31,500", roundTrip: "₹31,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹40,600", roundTrip: "₹40,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹38,500", roundTrip: "₹38,500", capacity: "56 guests" }
       ]
     },
@@ -2537,7 +2537,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹12,960", roundTrip: "₹12,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹16,200", roundTrip: "₹16,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹20,880", roundTrip: "₹20,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹17,280", roundTrip: "₹17,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "56 guests" }
       ]
     },
@@ -2562,7 +2562,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -2587,7 +2587,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹50,400", roundTrip: "₹50,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹56,000", roundTrip: "₹56,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹63,000", roundTrip: "₹63,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹81,200", roundTrip: "₹81,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹67,200", roundTrip: "₹67,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹77,000", roundTrip: "₹77,000", capacity: "56 guests" }
       ]
     },
@@ -2612,7 +2612,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹53,280", roundTrip: "₹53,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹59,200", roundTrip: "₹59,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹66,600", roundTrip: "₹66,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹85,840", roundTrip: "₹85,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹71,040", roundTrip: "₹71,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹81,400", roundTrip: "₹81,400", capacity: "56 guests" }
       ]
     },
@@ -2637,7 +2637,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹61,200", roundTrip: "₹61,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹68,000", roundTrip: "₹68,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹76,500", roundTrip: "₹76,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹98,600", roundTrip: "₹98,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹81,600", roundTrip: "₹81,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹93,500", roundTrip: "₹93,500", capacity: "56 guests" }
       ]
     },
@@ -2662,7 +2662,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹72,720", roundTrip: "₹72,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹80,800", roundTrip: "₹80,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹90,900", roundTrip: "₹90,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,17,160", roundTrip: "₹1,17,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹96,960", roundTrip: "₹96,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹111,100", roundTrip: "₹111,100", capacity: "56 guests" }
       ]
     }
@@ -2690,7 +2690,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -2715,7 +2715,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -2740,7 +2740,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹33,120", roundTrip: "₹33,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,800", roundTrip: "₹36,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹41,400", roundTrip: "₹41,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹53,360", roundTrip: "₹53,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹44,160", roundTrip: "₹44,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹50,600", roundTrip: "₹50,600", capacity: "56 guests" }
       ]
     },
@@ -2765,7 +2765,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹3,960", roundTrip: "₹3,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹4,950", roundTrip: "₹4,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹6,380", roundTrip: "₹6,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹5,280", roundTrip: "₹5,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹6,050", roundTrip: "₹6,050", capacity: "56 guests" }
       ]
     },
@@ -2790,7 +2790,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹12,240", roundTrip: "₹12,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹13,600", roundTrip: "₹13,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹15,300", roundTrip: "₹15,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹19,720", roundTrip: "₹19,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹16,320", roundTrip: "₹16,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹18,700", roundTrip: "₹18,700", capacity: "56 guests" }
       ]
     },
@@ -2815,7 +2815,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹12,960", roundTrip: "₹12,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹16,200", roundTrip: "₹16,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹20,880", roundTrip: "₹20,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹17,280", roundTrip: "₹17,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "56 guests" }
       ]
     },
@@ -2840,7 +2840,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹30,960", roundTrip: "₹30,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹34,400", roundTrip: "₹34,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹38,700", roundTrip: "₹38,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹49,880", roundTrip: "₹49,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹41,280", roundTrip: "₹41,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹47,300", roundTrip: "₹47,300", capacity: "56 guests" }
       ]
     },
@@ -2865,7 +2865,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹28,800", roundTrip: "₹28,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,000", roundTrip: "₹32,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹46,400", roundTrip: "₹46,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹38,400", roundTrip: "₹38,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹44,000", roundTrip: "₹44,000", capacity: "56 guests" }
       ]
     },
@@ -2890,7 +2890,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹2,880", roundTrip: "₹2,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹3,200", roundTrip: "₹3,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹3,600", roundTrip: "₹3,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹4,640", roundTrip: "₹4,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹3,840", roundTrip: "₹3,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "56 guests" }
       ]
     },
@@ -2915,7 +2915,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹44,640", roundTrip: "₹44,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹49,600", roundTrip: "₹49,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹55,800", roundTrip: "₹55,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹71,920", roundTrip: "₹71,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹59,520", roundTrip: "₹59,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹68,200", roundTrip: "₹68,200", capacity: "56 guests" }
       ]
     },
@@ -2940,7 +2940,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹47,520", roundTrip: "₹47,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹76,560", roundTrip: "₹76,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹63,360", roundTrip: "₹63,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹72,600", roundTrip: "₹72,600", capacity: "56 guests" }
       ]
     },
@@ -2965,7 +2965,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹54,000", roundTrip: "₹54,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹60,000", roundTrip: "₹60,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹67,500", roundTrip: "₹67,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹87,000", roundTrip: "₹87,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹82,500", roundTrip: "₹82,500", capacity: "56 guests" }
       ]
     },
@@ -2990,10 +2990,414 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹66,960", roundTrip: "₹66,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹74,400", roundTrip: "₹74,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹83,700", roundTrip: "₹83,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,07,880", roundTrip: "₹1,07,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹89,280", roundTrip: "₹89,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹102,300", roundTrip: "₹102,300", capacity: "56 guests" }
       ]
     }
+  ],
+  'Greater Noida': [
+    {
+      destination: "Agra",
+      distance: "170 km",
+      time: "2-3 hours",
+      description: "Straight onto the Yamuna Expressway from Greater Noida for the Taj Mahal, without crossing Delhi at all.",
+      tags: ["Taj Mahal", "Yamuna Expressway"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Mathura",
+      distance: "130 km",
+      time: "2 hours",
+      description: "Greater Noida to Mathura for Krishna Janmabhoomi, the shortest expressway run from this side of the NCR.",
+      tags: ["Pilgrimage", "Same Day Return"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Vrindavan",
+      distance: "135 km",
+      time: "2-3 hours",
+      description: "Banke Bihari darshan from Greater Noida, an easy same-day return on the expressway.",
+      tags: ["Pilgrimage", "Same Day Return"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Jaipur",
+      distance: "230 km",
+      time: "4-5 hours",
+      description: "Greater Noida to Jaipur by road for the Pink City, joining the Delhi-Jaipur highway past Gurugram.",
+      tags: ["Pink City", "Heritage"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Haridwar",
+      distance: "250 km",
+      time: "4-5 hours",
+      description: "Greater Noida to Haridwar for Ganga aarti at Har Ki Pauri, out through Ghaziabad and onto NH-58.",
+      tags: ["Pilgrimage", "Ganga Aarti"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Rishikesh",
+      distance: "270 km",
+      time: "5-6 hours",
+      description: "Greater Noida to Rishikesh for rafting and the ashrams, a comfortable weekend run.",
+      tags: ["Adventure", "Yoga Capital"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Jim Corbett",
+      distance: "290 km",
+      time: "5-6 hours",
+      description: "Greater Noida to Jim Corbett for a safari weekend, reaching Ramnagar without entering Delhi.",
+      tags: ["Wildlife", "Weekend Trip"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Dehradun",
+      distance: "295 km",
+      time: "5-6 hours",
+      description: "Greater Noida to Dehradun and the Doon valley, up NH-58 past Ghaziabad and Muzaffarnagar.",
+      tags: ["Doon Valley", "Hill Gateway"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+  ],
+  Meerut: [
+    {
+      destination: "Haridwar",
+      distance: "150 km",
+      time: "2-3 hours",
+      description: "Meerut is already up the NH-58 corridor, so Haridwar is under three hours — materially shorter than the same trip from Delhi.",
+      tags: ["Pilgrimage", "Ganga Aarti"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Rishikesh",
+      distance: "170 km",
+      time: "3-4 hours",
+      description: "Meerut to Rishikesh for rafting and the ashrams, close enough from here to be a comfortable day out.",
+      tags: ["Adventure", "Yoga Capital"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Dehradun",
+      distance: "190 km",
+      time: "3-4 hours",
+      description: "Meerut to Dehradun on NH-58, the straight run up to the Doon valley with no city to cross first.",
+      tags: ["Doon Valley", "NH-58 Direct"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Mussoorie",
+      distance: "225 km",
+      time: "4-5 hours",
+      description: "Meerut to Mussoorie, up through Dehradun and the ghat road to the Queen of the Hills.",
+      tags: ["Hill Station", "Queen of the Hills"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Jim Corbett",
+      distance: "215 km",
+      time: "4-5 hours",
+      description: "Meerut to Jim Corbett for a safari weekend, out on the Moradabad road to Ramnagar.",
+      tags: ["Wildlife", "Weekend Trip"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Nainital",
+      distance: "265 km",
+      time: "5-6 hours",
+      description: "Meerut to Nainital and the Kumaon lakes, a shorter run from here than from anywhere in Delhi.",
+      tags: ["Hill Station", "Lake District"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Agra",
+      distance: "290 km",
+      time: "4-5 hours",
+      description: "Meerut to Agra for the Taj Mahal, down through Ghaziabad and onto the Yamuna Expressway.",
+      tags: ["Taj Mahal", "Same Day Return"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
+    {
+      destination: "Mathura",
+      distance: "250 km",
+      time: "4-5 hours",
+      description: "Meerut to Mathura and Vrindavan for Krishna darshan, a full-day pilgrimage run.",
+      tags: ["Pilgrimage", "Temples"],
+      prices: [
+        { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
+        { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
+        { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
+        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
+      ]
+    },
   ],
 
   Rishikesh: [
@@ -3018,7 +3422,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -3043,7 +3447,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹20,880", roundTrip: "₹20,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹26,100", roundTrip: "₹26,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹33,640", roundTrip: "₹33,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹31,900", roundTrip: "₹31,900", capacity: "56 guests" }
       ]
     },
@@ -3068,7 +3472,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹31,680", roundTrip: "₹31,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹39,600", roundTrip: "₹39,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹51,040", roundTrip: "₹51,040", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹42,240", roundTrip: "₹42,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹48,400", roundTrip: "₹48,400", capacity: "56 guests" }
       ]
     },
@@ -3093,7 +3497,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹1,800", roundTrip: "₹1,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹2,000", roundTrip: "₹2,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹2,250", roundTrip: "₹2,250", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹2,900", roundTrip: "₹2,900", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹2,400", roundTrip: "₹2,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹2,750", roundTrip: "₹2,750", capacity: "56 guests" }
       ]
     },
@@ -3118,7 +3522,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -3143,7 +3547,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -3168,7 +3572,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹29,520", roundTrip: "₹29,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,800", roundTrip: "₹32,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,900", roundTrip: "₹36,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹47,560", roundTrip: "₹47,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹39,360", roundTrip: "₹39,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹45,100", roundTrip: "₹45,100", capacity: "56 guests" }
       ]
     },
@@ -3193,7 +3597,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹27,360", roundTrip: "₹27,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹30,400", roundTrip: "₹30,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹34,200", roundTrip: "₹34,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹44,080", roundTrip: "₹44,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹36,480", roundTrip: "₹36,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹41,800", roundTrip: "₹41,800", capacity: "56 guests" }
       ]
     },
@@ -3218,7 +3622,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹2,880", roundTrip: "₹2,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹3,200", roundTrip: "₹3,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹3,600", roundTrip: "₹3,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹4,640", roundTrip: "₹4,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹3,840", roundTrip: "₹3,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "56 guests" }
       ]
     },
@@ -3243,7 +3647,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹43,200", roundTrip: "₹43,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹48,000", roundTrip: "₹48,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹54,000", roundTrip: "₹54,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹69,600", roundTrip: "₹69,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹57,600", roundTrip: "₹57,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹66,000", roundTrip: "₹66,000", capacity: "56 guests" }
       ]
     },
@@ -3268,7 +3672,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹46,080", roundTrip: "₹46,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹51,200", roundTrip: "₹51,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹57,600", roundTrip: "₹57,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹74,240", roundTrip: "₹74,240", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹61,440", roundTrip: "₹61,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹70,400", roundTrip: "₹70,400", capacity: "56 guests" }
       ]
     },
@@ -3293,7 +3697,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹52,560", roundTrip: "₹52,560", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹58,400", roundTrip: "₹58,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹65,700", roundTrip: "₹65,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹84,680", roundTrip: "₹84,680", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹70,080", roundTrip: "₹70,080", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹80,300", roundTrip: "₹80,300", capacity: "56 guests" }
       ]
     },
@@ -3318,7 +3722,7 @@ const recordedCityRoutesData = {
         { vehicle: "35 Seater Coach", price: "₹65,520", roundTrip: "₹65,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹72,800", roundTrip: "₹72,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹81,900", roundTrip: "₹81,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,05,560", roundTrip: "₹1,05,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹87,360", roundTrip: "₹87,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹100,100", roundTrip: "₹100,100", capacity: "56 guests" }
       ]
     }
@@ -3349,7 +3753,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -3374,7 +3778,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹3,960", roundTrip: "₹3,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹4,950", roundTrip: "₹4,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹6,380", roundTrip: "₹6,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹5,280", roundTrip: "₹5,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹6,050", roundTrip: "₹6,050", capacity: "56 guests" }
       ]
     },
@@ -3399,7 +3803,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹6,120", roundTrip: "₹6,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹6,800", roundTrip: "₹6,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹7,650", roundTrip: "₹7,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹9,860", roundTrip: "₹9,860", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹8,160", roundTrip: "₹8,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹9,350", roundTrip: "₹9,350", capacity: "56 guests" }
       ]
     },
@@ -3424,7 +3828,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹10,800", roundTrip: "₹10,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹12,000", roundTrip: "₹12,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹13,500", roundTrip: "₹13,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹17,400", roundTrip: "₹17,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹16,500", roundTrip: "₹16,500", capacity: "56 guests" }
       ]
     },
@@ -3449,7 +3853,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹13,320", roundTrip: "₹13,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹14,800", roundTrip: "₹14,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹16,650", roundTrip: "₹16,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹21,460", roundTrip: "₹21,460", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹17,760", roundTrip: "₹17,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹20,350", roundTrip: "₹20,350", capacity: "56 guests" }
       ]
     },
@@ -3474,7 +3878,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹28,800", roundTrip: "₹28,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,000", roundTrip: "₹32,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹46,400", roundTrip: "₹46,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹38,400", roundTrip: "₹38,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹44,000", roundTrip: "₹44,000", capacity: "56 guests" }
       ]
     },
@@ -3499,7 +3903,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹37,440", roundTrip: "₹37,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹41,600", roundTrip: "₹41,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹46,800", roundTrip: "₹46,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹60,320", roundTrip: "₹60,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹49,920", roundTrip: "₹49,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹57,200", roundTrip: "₹57,200", capacity: "56 guests" }
       ]
     },
@@ -3524,7 +3928,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -3549,7 +3953,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹23,040", roundTrip: "₹23,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,600", roundTrip: "₹25,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹37,120", roundTrip: "₹37,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,720", roundTrip: "₹30,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "56 guests" }
       ]
     },
@@ -3574,7 +3978,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹61,200", roundTrip: "₹61,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹68,000", roundTrip: "₹68,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹76,500", roundTrip: "₹76,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹98,600", roundTrip: "₹98,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹81,600", roundTrip: "₹81,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹93,500", roundTrip: "₹93,500", capacity: "56 guests" }
       ]
     },
@@ -3599,7 +4003,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹44,640", roundTrip: "₹44,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹49,600", roundTrip: "₹49,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹55,800", roundTrip: "₹55,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹71,920", roundTrip: "₹71,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹59,520", roundTrip: "₹59,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹68,200", roundTrip: "₹68,200", capacity: "56 guests" }
       ]
     },
@@ -3628,7 +4032,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹3,000", roundTrip: "₹3,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹3,330", roundTrip: "₹3,330", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹3,750", roundTrip: "₹3,750", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹4,830", roundTrip: "₹4,830", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹4,000", roundTrip: "₹4,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹4,590", roundTrip: "₹4,590", capacity: "56 guests" }
       ]
     }
@@ -3655,7 +4059,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹38,880", roundTrip: "₹38,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹48,600", roundTrip: "₹48,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹62,640", roundTrip: "₹62,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹51,840", roundTrip: "₹51,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "56 guests" }
       ]
     },
@@ -3680,7 +4084,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -3705,7 +4109,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹22,320", roundTrip: "₹22,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,800", roundTrip: "₹24,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,900", roundTrip: "₹27,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹35,960", roundTrip: "₹35,960", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹29,760", roundTrip: "₹29,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹34,100", roundTrip: "₹34,100", capacity: "56 guests" }
       ]
     },
@@ -3730,7 +4134,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹16,920", roundTrip: "₹16,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹18,800", roundTrip: "₹18,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,150", roundTrip: "₹21,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,260", roundTrip: "₹27,260", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹22,560", roundTrip: "₹22,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹25,850", roundTrip: "₹25,850", capacity: "56 guests" }
       ]
     },
@@ -3755,7 +4159,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹30,240", roundTrip: "₹30,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹37,800", roundTrip: "₹37,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹48,720", roundTrip: "₹48,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹40,320", roundTrip: "₹40,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹46,200", roundTrip: "₹46,200", capacity: "56 guests" }
       ]
     },
@@ -3780,7 +4184,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹32,400", roundTrip: "₹32,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,500", roundTrip: "₹40,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "56 guests" }
       ]
     },
@@ -3805,7 +4209,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹63,360", roundTrip: "₹63,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹70,400", roundTrip: "₹70,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹79,200", roundTrip: "₹79,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,02,080", roundTrip: "₹1,02,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹84,480", roundTrip: "₹84,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹96,800", roundTrip: "₹96,800", capacity: "56 guests" }
       ]
     },
@@ -3830,7 +4234,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹59,040", roundTrip: "₹59,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹65,600", roundTrip: "₹65,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹73,800", roundTrip: "₹73,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹95,120", roundTrip: "₹95,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹78,720", roundTrip: "₹78,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹90,200", roundTrip: "₹90,200", capacity: "56 guests" }
       ]
     }
@@ -3857,7 +4261,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹32,400", roundTrip: "₹32,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,500", roundTrip: "₹40,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "56 guests" }
       ]
     },
@@ -3882,7 +4286,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹16,560", roundTrip: "₹16,560", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹18,400", roundTrip: "₹18,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹20,700", roundTrip: "₹20,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹26,680", roundTrip: "₹26,680", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹22,080", roundTrip: "₹22,080", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹25,300", roundTrip: "₹25,300", capacity: "56 guests" }
       ]
     },
@@ -3907,7 +4311,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -3932,7 +4336,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -3957,7 +4361,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹25,200", roundTrip: "₹25,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹28,000", roundTrip: "₹28,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹31,500", roundTrip: "₹31,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹40,600", roundTrip: "₹40,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹38,500", roundTrip: "₹38,500", capacity: "56 guests" }
       ]
     },
@@ -3982,7 +4386,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹30,240", roundTrip: "₹30,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹37,800", roundTrip: "₹37,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹48,720", roundTrip: "₹48,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹40,320", roundTrip: "₹40,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹46,200", roundTrip: "₹46,200", capacity: "56 guests" }
       ]
     },
@@ -4007,7 +4411,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹48,960", roundTrip: "₹48,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹54,400", roundTrip: "₹54,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹61,200", roundTrip: "₹61,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹78,880", roundTrip: "₹78,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹65,280", roundTrip: "₹65,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹74,800", roundTrip: "₹74,800", capacity: "56 guests" }
       ]
     },
@@ -4032,7 +4436,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹46,080", roundTrip: "₹46,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹51,200", roundTrip: "₹51,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹57,600", roundTrip: "₹57,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹74,240", roundTrip: "₹74,240", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹61,440", roundTrip: "₹61,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹70,400", roundTrip: "₹70,400", capacity: "56 guests" }
       ]
     },
@@ -4057,7 +4461,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹48,960", roundTrip: "₹48,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹54,400", roundTrip: "₹54,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹61,200", roundTrip: "₹61,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹78,880", roundTrip: "₹78,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹65,280", roundTrip: "₹65,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹74,800", roundTrip: "₹74,800", capacity: "56 guests" }
       ]
     }
@@ -4084,7 +4488,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹44,640", roundTrip: "₹44,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹49,600", roundTrip: "₹49,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹55,800", roundTrip: "₹55,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹71,920", roundTrip: "₹71,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹59,520", roundTrip: "₹59,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹68,200", roundTrip: "₹68,200", capacity: "56 guests" }
       ]
     },
@@ -4109,7 +4513,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹24,480", roundTrip: "₹24,480", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹27,200", roundTrip: "₹27,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹30,600", roundTrip: "₹30,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹39,440", roundTrip: "₹39,440", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹32,640", roundTrip: "₹32,640", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹37,400", roundTrip: "₹37,400", capacity: "56 guests" }
       ]
     },
@@ -4134,7 +4538,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,720", roundTrip: "₹18,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,800", roundTrip: "₹20,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,400", roundTrip: "₹23,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,160", roundTrip: "₹30,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,960", roundTrip: "₹24,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹28,600", roundTrip: "₹28,600", capacity: "56 guests" }
       ]
     },
@@ -4159,7 +4563,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹20,520", roundTrip: "₹20,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,800", roundTrip: "₹22,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,650", roundTrip: "₹25,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹33,060", roundTrip: "₹33,060", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹27,360", roundTrip: "₹27,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹31,350", roundTrip: "₹31,350", capacity: "56 guests" }
       ]
     },
@@ -4184,7 +4588,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -4209,7 +4613,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹19,440", roundTrip: "₹19,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹24,300", roundTrip: "₹24,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹31,320", roundTrip: "₹31,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹25,920", roundTrip: "₹25,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹29,700", roundTrip: "₹29,700", capacity: "56 guests" }
       ]
     },
@@ -4234,7 +4638,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -4259,7 +4663,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹15,120", roundTrip: "₹15,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,800", roundTrip: "₹16,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,900", roundTrip: "₹18,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹24,360", roundTrip: "₹24,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹20,160", roundTrip: "₹20,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹23,100", roundTrip: "₹23,100", capacity: "56 guests" }
       ]
     },
@@ -4284,7 +4688,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹41,760", roundTrip: "₹41,760", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹46,400", roundTrip: "₹46,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹67,280", roundTrip: "₹67,280", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹55,680", roundTrip: "₹55,680", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹63,800", roundTrip: "₹63,800", capacity: "56 guests" }
       ]
     },
@@ -4309,7 +4713,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹32,400", roundTrip: "₹32,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,500", roundTrip: "₹40,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "56 guests" }
       ]
     }
@@ -4336,7 +4740,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹47,520", roundTrip: "₹47,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹76,560", roundTrip: "₹76,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹63,360", roundTrip: "₹63,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹72,600", roundTrip: "₹72,600", capacity: "56 guests" }
       ]
     },
@@ -4361,7 +4765,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹28,440", roundTrip: "₹28,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹31,600", roundTrip: "₹31,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹35,550", roundTrip: "₹35,550", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹45,820", roundTrip: "₹45,820", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹37,920", roundTrip: "₹37,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹43,450", roundTrip: "₹43,450", capacity: "56 guests" }
       ]
     },
@@ -4386,7 +4790,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,720", roundTrip: "₹18,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,800", roundTrip: "₹20,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,400", roundTrip: "₹23,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,160", roundTrip: "₹30,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,960", roundTrip: "₹24,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹28,600", roundTrip: "₹28,600", capacity: "56 guests" }
       ]
     },
@@ -4411,7 +4815,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹11,880", roundTrip: "₹11,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹14,850", roundTrip: "₹14,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹19,140", roundTrip: "₹19,140", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹15,840", roundTrip: "₹15,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹18,150", roundTrip: "₹18,150", capacity: "56 guests" }
       ]
     },
@@ -4436,7 +4840,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹19,080", roundTrip: "₹19,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹21,200", roundTrip: "₹21,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,850", roundTrip: "₹23,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,740", roundTrip: "₹30,740", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹25,440", roundTrip: "₹25,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹29,150", roundTrip: "₹29,150", capacity: "56 guests" }
       ]
     },
@@ -4461,7 +4865,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹20,160", roundTrip: "₹20,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,400", roundTrip: "₹22,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹32,480", roundTrip: "₹32,480", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹26,880", roundTrip: "₹26,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹30,800", roundTrip: "₹30,800", capacity: "56 guests" }
       ]
     },
@@ -4486,7 +4890,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹45,000", roundTrip: "₹45,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹50,000", roundTrip: "₹50,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹56,250", roundTrip: "₹56,250", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹72,500", roundTrip: "₹72,500", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹60,000", roundTrip: "₹60,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹68,750", roundTrip: "₹68,750", capacity: "56 guests" }
       ]
     },
@@ -4511,7 +4915,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,720", roundTrip: "₹18,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,800", roundTrip: "₹20,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,400", roundTrip: "₹23,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,160", roundTrip: "₹30,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,960", roundTrip: "₹24,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹28,600", roundTrip: "₹28,600", capacity: "56 guests" }
       ]
     },
@@ -4536,7 +4940,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹35,280", roundTrip: "₹35,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹39,200", roundTrip: "₹39,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹44,100", roundTrip: "₹44,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹56,840", roundTrip: "₹56,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹47,040", roundTrip: "₹47,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹53,900", roundTrip: "₹53,900", capacity: "56 guests" }
       ]
     }
@@ -4563,7 +4967,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹49,680", roundTrip: "₹49,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹55,200", roundTrip: "₹55,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹62,100", roundTrip: "₹62,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹80,040", roundTrip: "₹80,040", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹66,240", roundTrip: "₹66,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹75,900", roundTrip: "₹75,900", capacity: "56 guests" }
       ]
     },
@@ -4588,7 +4992,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -4613,7 +5017,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹9,720", roundTrip: "₹9,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹12,150", roundTrip: "₹12,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹15,660", roundTrip: "₹15,660", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹12,960", roundTrip: "₹12,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹14,850", roundTrip: "₹14,850", capacity: "56 guests" }
       ]
     },
@@ -4638,7 +5042,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹11,880", roundTrip: "₹11,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹14,850", roundTrip: "₹14,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹19,140", roundTrip: "₹19,140", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹15,840", roundTrip: "₹15,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹18,150", roundTrip: "₹18,150", capacity: "56 guests" }
       ]
     },
@@ -4663,7 +5067,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹39,960", roundTrip: "₹39,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹44,400", roundTrip: "₹44,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹49,950", roundTrip: "₹49,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹64,380", roundTrip: "₹64,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹53,280", roundTrip: "₹53,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹61,050", roundTrip: "₹61,050", capacity: "56 guests" }
       ]
     },
@@ -4688,7 +5092,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹54,720", roundTrip: "₹54,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹60,800", roundTrip: "₹60,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹68,400", roundTrip: "₹68,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹88,160", roundTrip: "₹88,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹72,960", roundTrip: "₹72,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹83,600", roundTrip: "₹83,600", capacity: "56 guests" }
       ]
     },
@@ -4713,7 +5117,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹64,800", roundTrip: "₹64,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹81,000", roundTrip: "₹81,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,04,400", roundTrip: "₹1,04,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹86,400", roundTrip: "₹86,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹99,000", roundTrip: "₹99,000", capacity: "56 guests" }
       ]
     },
@@ -4738,7 +5142,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹32,400", roundTrip: "₹32,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,500", roundTrip: "₹40,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "56 guests" }
       ]
     }
@@ -4765,7 +5169,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹68,400", roundTrip: "₹68,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹76,000", roundTrip: "₹76,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹85,500", roundTrip: "₹85,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,10,200", roundTrip: "₹1,10,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹91,200", roundTrip: "₹91,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹104,500", roundTrip: "₹104,500", capacity: "56 guests" }
       ]
     },
@@ -4790,7 +5194,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,720", roundTrip: "₹18,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,800", roundTrip: "₹20,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,400", roundTrip: "₹23,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,160", roundTrip: "₹30,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,960", roundTrip: "₹24,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹28,600", roundTrip: "₹28,600", capacity: "56 guests" }
       ]
     },
@@ -4815,7 +5219,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹47,520", roundTrip: "₹47,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹76,560", roundTrip: "₹76,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹63,360", roundTrip: "₹63,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹72,600", roundTrip: "₹72,600", capacity: "56 guests" }
       ]
     },
@@ -4840,7 +5244,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹32,400", roundTrip: "₹32,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,500", roundTrip: "₹40,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "56 guests" }
       ]
     },
@@ -4865,7 +5269,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹15,840", roundTrip: "₹15,840", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹17,600", roundTrip: "₹17,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹25,520", roundTrip: "₹25,520", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹21,120", roundTrip: "₹21,120", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹24,200", roundTrip: "₹24,200", capacity: "56 guests" }
       ]
     }
@@ -4892,7 +5296,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹59,040", roundTrip: "₹59,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹65,600", roundTrip: "₹65,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹73,800", roundTrip: "₹73,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹95,120", roundTrip: "₹95,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹78,720", roundTrip: "₹78,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹90,200", roundTrip: "₹90,200", capacity: "56 guests" }
       ]
     },
@@ -4917,7 +5321,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹43,920", roundTrip: "₹43,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹48,800", roundTrip: "₹48,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹54,900", roundTrip: "₹54,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹70,760", roundTrip: "₹70,760", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹58,560", roundTrip: "₹58,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹67,100", roundTrip: "₹67,100", capacity: "56 guests" }
       ]
     },
@@ -4942,7 +5346,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -4967,7 +5371,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹23,040", roundTrip: "₹23,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,600", roundTrip: "₹25,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹37,120", roundTrip: "₹37,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,720", roundTrip: "₹30,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "56 guests" }
       ]
     },
@@ -4992,7 +5396,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹8,640", roundTrip: "₹8,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹9,600", roundTrip: "₹9,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹13,920", roundTrip: "₹13,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹11,520", roundTrip: "₹11,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "56 guests" }
       ]
     },
@@ -5017,7 +5421,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -5042,7 +5446,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹61,200", roundTrip: "₹61,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹68,000", roundTrip: "₹68,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹76,500", roundTrip: "₹76,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹98,600", roundTrip: "₹98,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹81,600", roundTrip: "₹81,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹93,500", roundTrip: "₹93,500", capacity: "56 guests" }
       ]
     },
@@ -5067,7 +5471,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹63,360", roundTrip: "₹63,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹70,400", roundTrip: "₹70,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹79,200", roundTrip: "₹79,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,02,080", roundTrip: "₹1,02,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹84,480", roundTrip: "₹84,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹96,800", roundTrip: "₹96,800", capacity: "56 guests" }
       ]
     },
@@ -5092,7 +5496,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹64,800", roundTrip: "₹64,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹81,000", roundTrip: "₹81,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,04,400", roundTrip: "₹1,04,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹86,400", roundTrip: "₹86,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹99,000", roundTrip: "₹99,000", capacity: "56 guests" }
       ]
     }
@@ -5119,7 +5523,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹39,960", roundTrip: "₹39,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹44,400", roundTrip: "₹44,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹49,950", roundTrip: "₹49,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹64,380", roundTrip: "₹64,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹53,280", roundTrip: "₹53,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹61,050", roundTrip: "₹61,050", capacity: "56 guests" }
       ]
     },
@@ -5144,7 +5548,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹24,120", roundTrip: "₹24,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹26,800", roundTrip: "₹26,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹30,150", roundTrip: "₹30,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹38,860", roundTrip: "₹38,860", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹32,160", roundTrip: "₹32,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹36,850", roundTrip: "₹36,850", capacity: "56 guests" }
       ]
     },
@@ -5169,7 +5573,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹23,040", roundTrip: "₹23,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,600", roundTrip: "₹25,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹37,120", roundTrip: "₹37,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,720", roundTrip: "₹30,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "56 guests" }
       ]
     },
@@ -5194,7 +5598,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹9,720", roundTrip: "₹9,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹12,150", roundTrip: "₹12,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹15,660", roundTrip: "₹15,660", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹12,960", roundTrip: "₹12,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹14,850", roundTrip: "₹14,850", capacity: "56 guests" }
       ]
     },
@@ -5219,7 +5623,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹48,240", roundTrip: "₹48,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹53,600", roundTrip: "₹53,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹60,300", roundTrip: "₹60,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹77,720", roundTrip: "₹77,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹64,320", roundTrip: "₹64,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹73,700", roundTrip: "₹73,700", capacity: "56 guests" }
       ]
     },
@@ -5244,7 +5648,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹46,800", roundTrip: "₹46,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹52,000", roundTrip: "₹52,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹58,500", roundTrip: "₹58,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹75,400", roundTrip: "₹75,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹62,400", roundTrip: "₹62,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹71,500", roundTrip: "₹71,500", capacity: "56 guests" }
       ]
     },
@@ -5269,7 +5673,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹39,600", roundTrip: "₹39,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹44,000", roundTrip: "₹44,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹63,800", roundTrip: "₹63,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹60,500", roundTrip: "₹60,500", capacity: "56 guests" }
       ]
     },
@@ -5294,7 +5698,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹44,640", roundTrip: "₹44,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹49,600", roundTrip: "₹49,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹55,800", roundTrip: "₹55,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹71,920", roundTrip: "₹71,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹59,520", roundTrip: "₹59,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹68,200", roundTrip: "₹68,200", capacity: "56 guests" }
       ]
     },
@@ -5319,7 +5723,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹46,080", roundTrip: "₹46,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹51,200", roundTrip: "₹51,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹57,600", roundTrip: "₹57,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹74,240", roundTrip: "₹74,240", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹61,440", roundTrip: "₹61,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹70,400", roundTrip: "₹70,400", capacity: "56 guests" }
       ]
     }
@@ -5346,7 +5750,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹10,800", roundTrip: "₹10,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹12,000", roundTrip: "₹12,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹13,500", roundTrip: "₹13,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹17,400", roundTrip: "₹17,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹16,500", roundTrip: "₹16,500", capacity: "56 guests" }
       ]
     },
@@ -5371,7 +5775,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹3,960", roundTrip: "₹3,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹4,400", roundTrip: "₹4,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹4,950", roundTrip: "₹4,950", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹6,380", roundTrip: "₹6,380", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹5,280", roundTrip: "₹5,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹6,050", roundTrip: "₹6,050", capacity: "56 guests" }
       ]
     },
@@ -5396,7 +5800,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹17,640", roundTrip: "₹17,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,600", roundTrip: "₹19,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,050", roundTrip: "₹22,050", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹28,420", roundTrip: "₹28,420", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,520", roundTrip: "₹23,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,950", roundTrip: "₹26,950", capacity: "56 guests" }
       ]
     },
@@ -5421,7 +5825,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹20,160", roundTrip: "₹20,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,400", roundTrip: "₹22,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹32,480", roundTrip: "₹32,480", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹26,880", roundTrip: "₹26,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹30,800", roundTrip: "₹30,800", capacity: "56 guests" }
       ]
     },
@@ -5446,7 +5850,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹32,400", roundTrip: "₹32,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,500", roundTrip: "₹40,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹52,200", roundTrip: "₹52,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "56 guests" }
       ]
     },
@@ -5471,7 +5875,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹48,960", roundTrip: "₹48,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹54,400", roundTrip: "₹54,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹61,200", roundTrip: "₹61,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹78,880", roundTrip: "₹78,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹65,280", roundTrip: "₹65,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹74,800", roundTrip: "₹74,800", capacity: "56 guests" }
       ]
     }
@@ -5498,7 +5902,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹23,040", roundTrip: "₹23,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,600", roundTrip: "₹25,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹37,120", roundTrip: "₹37,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,720", roundTrip: "₹30,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "56 guests" }
       ]
     },
@@ -5523,7 +5927,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹26,640", roundTrip: "₹26,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹29,600", roundTrip: "₹29,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹33,300", roundTrip: "₹33,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹42,920", roundTrip: "₹42,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹35,520", roundTrip: "₹35,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹40,700", roundTrip: "₹40,700", capacity: "56 guests" }
       ]
     },
@@ -5548,7 +5952,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹37,440", roundTrip: "₹37,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹41,600", roundTrip: "₹41,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹46,800", roundTrip: "₹46,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹60,320", roundTrip: "₹60,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹49,920", roundTrip: "₹49,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹57,200", roundTrip: "₹57,200", capacity: "56 guests" }
       ]
     },
@@ -5573,7 +5977,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹20,160", roundTrip: "₹20,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,400", roundTrip: "₹22,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹32,480", roundTrip: "₹32,480", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹26,880", roundTrip: "₹26,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹30,800", roundTrip: "₹30,800", capacity: "56 guests" }
       ]
     },
@@ -5598,7 +6002,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹13,320", roundTrip: "₹13,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹14,800", roundTrip: "₹14,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹16,650", roundTrip: "₹16,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹21,460", roundTrip: "₹21,460", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹17,760", roundTrip: "₹17,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹20,350", roundTrip: "₹20,350", capacity: "56 guests" }
       ]
     },
@@ -5623,7 +6027,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -5648,7 +6052,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹30,240", roundTrip: "₹30,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹37,800", roundTrip: "₹37,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹48,720", roundTrip: "₹48,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹40,320", roundTrip: "₹40,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹46,200", roundTrip: "₹46,200", capacity: "56 guests" }
       ]
     }
@@ -5675,7 +6079,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹20,880", roundTrip: "₹20,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹26,100", roundTrip: "₹26,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹33,640", roundTrip: "₹33,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹31,900", roundTrip: "₹31,900", capacity: "56 guests" }
       ]
     },
@@ -5700,7 +6104,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹2,520", roundTrip: "₹2,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹2,800", roundTrip: "₹2,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹3,150", roundTrip: "₹3,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹4,060", roundTrip: "₹4,060", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹3,360", roundTrip: "₹3,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹3,850", roundTrip: "₹3,850", capacity: "56 guests" }
       ]
     },
@@ -5725,7 +6129,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹6,120", roundTrip: "₹6,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹6,800", roundTrip: "₹6,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹7,650", roundTrip: "₹7,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹9,860", roundTrip: "₹9,860", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹8,160", roundTrip: "₹8,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹9,350", roundTrip: "₹9,350", capacity: "56 guests" }
       ]
     },
@@ -5750,7 +6154,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹5,400", roundTrip: "₹5,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹6,000", roundTrip: "₹6,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹6,750", roundTrip: "₹6,750", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹8,700", roundTrip: "₹8,700", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹7,200", roundTrip: "₹7,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹8,250", roundTrip: "₹8,250", capacity: "56 guests" }
       ]
     },
@@ -5775,7 +6179,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹12,240", roundTrip: "₹12,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹13,600", roundTrip: "₹13,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹15,300", roundTrip: "₹15,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹19,720", roundTrip: "₹19,720", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹16,320", roundTrip: "₹16,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹18,700", roundTrip: "₹18,700", capacity: "56 guests" }
       ]
     },
@@ -5800,7 +6204,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹27,360", roundTrip: "₹27,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹30,400", roundTrip: "₹30,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹34,200", roundTrip: "₹34,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹44,080", roundTrip: "₹44,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹36,480", roundTrip: "₹36,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹41,800", roundTrip: "₹41,800", capacity: "56 guests" }
       ]
     }
@@ -5827,7 +6231,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -5852,7 +6256,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹10,800", roundTrip: "₹10,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹12,000", roundTrip: "₹12,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹13,500", roundTrip: "₹13,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹17,400", roundTrip: "₹17,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹16,500", roundTrip: "₹16,500", capacity: "56 guests" }
       ]
     },
@@ -5877,7 +6281,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹12,960", roundTrip: "₹12,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹16,200", roundTrip: "₹16,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹20,880", roundTrip: "₹20,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹17,280", roundTrip: "₹17,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "56 guests" }
       ]
     },
@@ -5902,7 +6306,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -5927,7 +6331,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹8,640", roundTrip: "₹8,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹9,600", roundTrip: "₹9,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹13,920", roundTrip: "₹13,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹11,520", roundTrip: "₹11,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "56 guests" }
       ]
     },
@@ -5952,7 +6356,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹25,200", roundTrip: "₹25,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹28,000", roundTrip: "₹28,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹31,500", roundTrip: "₹31,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹40,600", roundTrip: "₹40,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹33,600", roundTrip: "₹33,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹38,500", roundTrip: "₹38,500", capacity: "56 guests" }
       ]
     }
@@ -5979,7 +6383,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹10,440", roundTrip: "₹10,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹11,600", roundTrip: "₹11,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹13,050", roundTrip: "₹13,050", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹16,820", roundTrip: "₹16,820", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹13,920", roundTrip: "₹13,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹15,950", roundTrip: "₹15,950", capacity: "56 guests" }
       ]
     },
@@ -6004,7 +6408,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹29,520", roundTrip: "₹29,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,800", roundTrip: "₹32,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,900", roundTrip: "₹36,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹47,560", roundTrip: "₹47,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹39,360", roundTrip: "₹39,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹45,100", roundTrip: "₹45,100", capacity: "56 guests" }
       ]
     },
@@ -6029,7 +6433,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹1,080", roundTrip: "₹1,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹1,200", roundTrip: "₹1,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹1,350", roundTrip: "₹1,350", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,740", roundTrip: "₹1,740", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹1,440", roundTrip: "₹1,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹1,650", roundTrip: "₹1,650", capacity: "56 guests" }
       ]
     },
@@ -6054,7 +6458,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹20,160", roundTrip: "₹20,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,400", roundTrip: "₹22,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹32,480", roundTrip: "₹32,480", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹26,880", roundTrip: "₹26,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹30,800", roundTrip: "₹30,800", capacity: "56 guests" }
       ]
     },
@@ -6079,7 +6483,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -6104,7 +6508,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹27,360", roundTrip: "₹27,360", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹30,400", roundTrip: "₹30,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹34,200", roundTrip: "₹34,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹44,080", roundTrip: "₹44,080", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹36,480", roundTrip: "₹36,480", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹41,800", roundTrip: "₹41,800", capacity: "56 guests" }
       ]
     }
@@ -6131,7 +6535,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹9,720", roundTrip: "₹9,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹10,800", roundTrip: "₹10,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹12,150", roundTrip: "₹12,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹15,660", roundTrip: "₹15,660", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹12,960", roundTrip: "₹12,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹14,850", roundTrip: "₹14,850", capacity: "56 guests" }
       ]
     },
@@ -6156,7 +6560,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹29,160", roundTrip: "₹29,160", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,400", roundTrip: "₹32,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,450", roundTrip: "₹36,450", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹46,980", roundTrip: "₹46,980", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹38,880", roundTrip: "₹38,880", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹44,550", roundTrip: "₹44,550", capacity: "56 guests" }
       ]
     },
@@ -6181,7 +6585,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹1,080", roundTrip: "₹1,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹1,200", roundTrip: "₹1,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹1,350", roundTrip: "₹1,350", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹1,740", roundTrip: "₹1,740", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹1,440", roundTrip: "₹1,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹1,650", roundTrip: "₹1,650", capacity: "56 guests" }
       ]
     },
@@ -6206,7 +6610,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹19,080", roundTrip: "₹19,080", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹21,200", roundTrip: "₹21,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,850", roundTrip: "₹23,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,740", roundTrip: "₹30,740", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹25,440", roundTrip: "₹25,440", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹29,150", roundTrip: "₹29,150", capacity: "56 guests" }
       ]
     },
@@ -6231,7 +6635,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹15,120", roundTrip: "₹15,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,800", roundTrip: "₹16,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,900", roundTrip: "₹18,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹24,360", roundTrip: "₹24,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹20,160", roundTrip: "₹20,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹23,100", roundTrip: "₹23,100", capacity: "56 guests" }
       ]
     },
@@ -6256,7 +6660,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹27,000", roundTrip: "₹27,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹30,000", roundTrip: "₹30,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹33,750", roundTrip: "₹33,750", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹43,500", roundTrip: "₹43,500", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹41,250", roundTrip: "₹41,250", capacity: "56 guests" }
       ]
     },
@@ -6281,7 +6685,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹34,560", roundTrip: "₹34,560", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹38,400", roundTrip: "₹38,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹55,680", roundTrip: "₹55,680", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹46,080", roundTrip: "₹46,080", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "56 guests" }
       ]
     }
@@ -6308,7 +6712,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹11,880", roundTrip: "₹11,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹14,850", roundTrip: "₹14,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹19,140", roundTrip: "₹19,140", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹15,840", roundTrip: "₹15,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹18,150", roundTrip: "₹18,150", capacity: "56 guests" }
       ]
     },
@@ -6333,7 +6737,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹19,440", roundTrip: "₹19,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹24,300", roundTrip: "₹24,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹31,320", roundTrip: "₹31,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹25,920", roundTrip: "₹25,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹29,700", roundTrip: "₹29,700", capacity: "56 guests" }
       ]
     },
@@ -6358,7 +6762,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹34,920", roundTrip: "₹34,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹38,800", roundTrip: "₹38,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹43,650", roundTrip: "₹43,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹56,260", roundTrip: "₹56,260", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹46,560", roundTrip: "₹46,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹53,350", roundTrip: "₹53,350", capacity: "56 guests" }
       ]
     },
@@ -6383,7 +6787,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹15,840", roundTrip: "₹15,840", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹17,600", roundTrip: "₹17,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹25,520", roundTrip: "₹25,520", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹21,120", roundTrip: "₹21,120", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹24,200", roundTrip: "₹24,200", capacity: "56 guests" }
       ]
     },
@@ -6408,7 +6812,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹53,280", roundTrip: "₹53,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹59,200", roundTrip: "₹59,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹66,600", roundTrip: "₹66,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹85,840", roundTrip: "₹85,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹71,040", roundTrip: "₹71,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹81,400", roundTrip: "₹81,400", capacity: "56 guests" }
       ]
     }
@@ -6435,7 +6839,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹23,760", roundTrip: "₹23,760", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹29,700", roundTrip: "₹29,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹38,280", roundTrip: "₹38,280", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹31,680", roundTrip: "₹31,680", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹36,300", roundTrip: "₹36,300", capacity: "56 guests" }
       ]
     },
@@ -6460,7 +6864,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -6485,7 +6889,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹23,760", roundTrip: "₹23,760", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹29,700", roundTrip: "₹29,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹38,280", roundTrip: "₹38,280", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹31,680", roundTrip: "₹31,680", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹36,300", roundTrip: "₹36,300", capacity: "56 guests" }
       ]
     },
@@ -6510,7 +6914,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹32,040", roundTrip: "₹32,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹35,600", roundTrip: "₹35,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹40,050", roundTrip: "₹40,050", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹51,620", roundTrip: "₹51,620", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹42,720", roundTrip: "₹42,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹48,950", roundTrip: "₹48,950", capacity: "56 guests" }
       ]
     }
@@ -6537,7 +6941,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹20,520", roundTrip: "₹20,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹22,800", roundTrip: "₹22,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹25,650", roundTrip: "₹25,650", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹33,060", roundTrip: "₹33,060", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹27,360", roundTrip: "₹27,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹31,350", roundTrip: "₹31,350", capacity: "56 guests" }
       ]
     },
@@ -6562,7 +6966,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹43,200", roundTrip: "₹43,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹48,000", roundTrip: "₹48,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹54,000", roundTrip: "₹54,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹69,600", roundTrip: "₹69,600", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹57,600", roundTrip: "₹57,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹66,000", roundTrip: "₹66,000", capacity: "56 guests" }
       ]
     },
@@ -6587,7 +6991,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹23,760", roundTrip: "₹23,760", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹29,700", roundTrip: "₹29,700", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹38,280", roundTrip: "₹38,280", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹31,680", roundTrip: "₹31,680", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹36,300", roundTrip: "₹36,300", capacity: "56 guests" }
       ]
     },
@@ -6612,7 +7016,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹57,600", roundTrip: "₹57,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹64,000", roundTrip: "₹64,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹92,800", roundTrip: "₹92,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹76,800", roundTrip: "₹76,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹88,000", roundTrip: "₹88,000", capacity: "56 guests" }
       ]
     },
@@ -6637,7 +7041,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹35,280", roundTrip: "₹35,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹39,200", roundTrip: "₹39,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹44,100", roundTrip: "₹44,100", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹56,840", roundTrip: "₹56,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹47,040", roundTrip: "₹47,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹53,900", roundTrip: "₹53,900", capacity: "56 guests" }
       ]
     }
@@ -6664,7 +7068,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹12,960", roundTrip: "₹12,960", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹14,400", roundTrip: "₹14,400", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹16,200", roundTrip: "₹16,200", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹20,880", roundTrip: "₹20,880", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹17,280", roundTrip: "₹17,280", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "56 guests" }
       ]
     },
@@ -6689,7 +7093,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹26,640", roundTrip: "₹26,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹29,600", roundTrip: "₹29,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹33,300", roundTrip: "₹33,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹42,920", roundTrip: "₹42,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹35,520", roundTrip: "₹35,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹40,700", roundTrip: "₹40,700", capacity: "56 guests" }
       ]
     },
@@ -6714,7 +7118,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹18,720", roundTrip: "₹18,720", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,800", roundTrip: "₹20,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹23,400", roundTrip: "₹23,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹30,160", roundTrip: "₹30,160", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,960", roundTrip: "₹24,960", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹28,600", roundTrip: "₹28,600", capacity: "56 guests" }
       ]
     },
@@ -6739,7 +7143,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹15,120", roundTrip: "₹15,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,800", roundTrip: "₹16,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,900", roundTrip: "₹18,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹24,360", roundTrip: "₹24,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹20,160", roundTrip: "₹20,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹23,100", roundTrip: "₹23,100", capacity: "56 guests" }
       ]
     }
@@ -6766,7 +7170,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹34,200", roundTrip: "₹34,200", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹38,000", roundTrip: "₹38,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹42,750", roundTrip: "₹42,750", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹55,100", roundTrip: "₹55,100", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹45,600", roundTrip: "₹45,600", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹52,250", roundTrip: "₹52,250", capacity: "56 guests" }
       ]
     },
@@ -6791,7 +7195,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -6816,7 +7220,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹14,400", roundTrip: "₹14,400", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹16,000", roundTrip: "₹16,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹23,200", roundTrip: "₹23,200", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹22,000", roundTrip: "₹22,000", capacity: "56 guests" }
       ]
     },
@@ -6841,7 +7245,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹22,320", roundTrip: "₹22,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,800", roundTrip: "₹24,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,900", roundTrip: "₹27,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹35,960", roundTrip: "₹35,960", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹29,760", roundTrip: "₹29,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹34,100", roundTrip: "₹34,100", capacity: "56 guests" }
       ]
     },
@@ -6866,7 +7270,7 @@ const recordedBasicCityRoutes = {
         { vehicle: "35 Seater Coach", price: "₹16,920", roundTrip: "₹16,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹18,800", roundTrip: "₹18,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,150", roundTrip: "₹21,150", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,260", roundTrip: "₹27,260", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹22,560", roundTrip: "₹22,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹25,850", roundTrip: "₹25,850", capacity: "56 guests" }
       ]
     }
@@ -6893,7 +7297,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -6918,7 +7322,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -6943,7 +7347,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -6968,7 +7372,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -6993,7 +7397,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹26,640", roundTrip: "₹26,640", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹29,600", roundTrip: "₹29,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹33,300", roundTrip: "₹33,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹42,920", roundTrip: "₹42,920", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹35,520", roundTrip: "₹35,520", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹40,700", roundTrip: "₹40,700", capacity: "56 guests" }
       ]
     },
@@ -7018,7 +7422,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹39,600", roundTrip: "₹39,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹44,000", roundTrip: "₹44,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹63,800", roundTrip: "₹63,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹60,500", roundTrip: "₹60,500", capacity: "56 guests" }
       ]
     },
@@ -7043,7 +7447,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7068,7 +7472,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7093,7 +7497,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹33,840", roundTrip: "₹33,840", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹37,600", roundTrip: "₹37,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹42,300", roundTrip: "₹42,300", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹54,520", roundTrip: "₹54,520", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹45,120", roundTrip: "₹45,120", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹51,700", roundTrip: "₹51,700", capacity: "56 guests" }
       ]
     },
@@ -7118,7 +7522,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7143,7 +7547,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹22,320", roundTrip: "₹22,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,800", roundTrip: "₹24,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,900", roundTrip: "₹27,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹35,960", roundTrip: "₹35,960", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹29,760", roundTrip: "₹29,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹34,100", roundTrip: "₹34,100", capacity: "56 guests" }
       ]
     },
@@ -7168,7 +7572,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7193,7 +7597,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7218,7 +7622,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹57,600", roundTrip: "₹57,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹64,000", roundTrip: "₹64,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹92,800", roundTrip: "₹92,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹76,800", roundTrip: "₹76,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹88,000", roundTrip: "₹88,000", capacity: "56 guests" }
       ]
     },
@@ -7243,7 +7647,7 @@ Noida: [
         { vehicle: "35 Seater Coach", price: "₹39,600", roundTrip: "₹39,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹44,000", roundTrip: "₹44,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹49,500", roundTrip: "₹49,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹63,800", roundTrip: "₹63,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹60,500", roundTrip: "₹60,500", capacity: "56 guests" }
       ]
     }
@@ -7270,7 +7674,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7295,7 +7699,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7320,7 +7724,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7345,7 +7749,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹25,920", roundTrip: "₹25,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹32,400", roundTrip: "₹32,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹41,760", roundTrip: "₹41,760", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹34,560", roundTrip: "₹34,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹39,600", roundTrip: "₹39,600", capacity: "56 guests" }
       ]
     },
@@ -7370,7 +7774,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹38,880", roundTrip: "₹38,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹48,600", roundTrip: "₹48,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹62,640", roundTrip: "₹62,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹51,840", roundTrip: "₹51,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "56 guests" }
       ]
     },
@@ -7395,7 +7799,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7420,7 +7824,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7445,7 +7849,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7470,7 +7874,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹33,120", roundTrip: "₹33,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,800", roundTrip: "₹36,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹41,400", roundTrip: "₹41,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹53,360", roundTrip: "₹53,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹44,160", roundTrip: "₹44,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹50,600", roundTrip: "₹50,600", capacity: "56 guests" }
       ]
     },
@@ -7495,7 +7899,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7520,7 +7924,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹23,040", roundTrip: "₹23,040", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,600", roundTrip: "₹25,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹37,120", roundTrip: "₹37,120", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,720", roundTrip: "₹30,720", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹35,200", roundTrip: "₹35,200", capacity: "56 guests" }
       ]
     },
@@ -7545,7 +7949,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7570,7 +7974,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹47,520", roundTrip: "₹47,520", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹52,800", roundTrip: "₹52,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹76,560", roundTrip: "₹76,560", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹63,360", roundTrip: "₹63,360", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹72,600", roundTrip: "₹72,600", capacity: "56 guests" }
       ]
     },
@@ -7595,7 +7999,7 @@ Gurgaon: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     }
@@ -7622,7 +8026,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7647,7 +8051,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7672,7 +8076,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7697,7 +8101,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹26,280", roundTrip: "₹26,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹29,200", roundTrip: "₹29,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹32,850", roundTrip: "₹32,850", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹42,340", roundTrip: "₹42,340", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹35,040", roundTrip: "₹35,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹40,150", roundTrip: "₹40,150", capacity: "56 guests" }
       ]
     },
@@ -7722,7 +8126,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹39,240", roundTrip: "₹39,240", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹43,600", roundTrip: "₹43,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹49,050", roundTrip: "₹49,050", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹63,220", roundTrip: "₹63,220", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹52,320", roundTrip: "₹52,320", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹59,950", roundTrip: "₹59,950", capacity: "56 guests" }
       ]
     },
@@ -7747,7 +8151,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7772,7 +8176,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7797,7 +8201,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹22,680", roundTrip: "₹22,680", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹25,200", roundTrip: "₹25,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹28,350", roundTrip: "₹28,350", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹36,540", roundTrip: "₹36,540", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹30,240", roundTrip: "₹30,240", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹34,650", roundTrip: "₹34,650", capacity: "56 guests" }
       ]
     }
@@ -7824,7 +8228,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7849,7 +8253,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7874,7 +8278,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7899,7 +8303,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹25,920", roundTrip: "₹25,920", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹32,400", roundTrip: "₹32,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹41,760", roundTrip: "₹41,760", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹34,560", roundTrip: "₹34,560", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹39,600", roundTrip: "₹39,600", capacity: "56 guests" }
       ]
     },
@@ -7924,7 +8328,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹38,880", roundTrip: "₹38,880", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹43,200", roundTrip: "₹43,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹48,600", roundTrip: "₹48,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹62,640", roundTrip: "₹62,640", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹51,840", roundTrip: "₹51,840", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹59,400", roundTrip: "₹59,400", capacity: "56 guests" }
       ]
     },
@@ -7949,7 +8353,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7974,7 +8378,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -7999,7 +8403,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     },
@@ -8024,7 +8428,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
       ]
     },
@@ -8049,7 +8453,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
       ]
     },
@@ -8074,7 +8478,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
       ]
     },
@@ -8099,7 +8503,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
       ]
     },
@@ -8124,7 +8528,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
       ]
     },
@@ -8149,7 +8553,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
       ]
     },
@@ -8174,7 +8578,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹34,800", roundTrip: "₹34,800", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" },
       ]
     },
@@ -8201,7 +8605,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹37,440", roundTrip: "₹37,440", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹41,600", roundTrip: "₹41,600", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹46,800", roundTrip: "₹46,800", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹60,320", roundTrip: "₹60,320", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹49,920", roundTrip: "₹49,920", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹57,200", roundTrip: "₹57,200", capacity: "56 guests" }
       ]
     },
@@ -8226,7 +8630,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹22,320", roundTrip: "₹22,320", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹24,800", roundTrip: "₹24,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹27,900", roundTrip: "₹27,900", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹35,960", roundTrip: "₹35,960", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹29,760", roundTrip: "₹29,760", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹34,100", roundTrip: "₹34,100", capacity: "56 guests" }
       ]
     },
@@ -8251,7 +8655,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹17,280", roundTrip: "₹17,280", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,600", roundTrip: "₹21,600", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,840", roundTrip: "₹27,840", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹23,040", roundTrip: "₹23,040", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹26,400", roundTrip: "₹26,400", capacity: "56 guests" }
       ]
     },
@@ -8276,7 +8680,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹18,000", roundTrip: "₹18,000", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹20,000", roundTrip: "₹20,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹22,500", roundTrip: "₹22,500", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹29,000", roundTrip: "₹29,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹27,500", roundTrip: "₹27,500", capacity: "56 guests" }
       ]
     },
@@ -8301,7 +8705,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹15,540", roundTrip: "₹15,540", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹17,240", roundTrip: "₹17,240", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹19,380", roundTrip: "₹19,380", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹25,000", roundTrip: "₹25,000", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹20,690", roundTrip: "₹20,690", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹23,690", roundTrip: "₹23,690", capacity: "56 guests" }
       ]
     },
@@ -8326,7 +8730,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹16,840", roundTrip: "₹16,840", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹18,720", roundTrip: "₹18,720", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹21,060", roundTrip: "₹21,060", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹27,140", roundTrip: "₹27,140", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹22,460", roundTrip: "₹22,460", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹25,740", roundTrip: "₹25,740", capacity: "56 guests" }
       ]
     },
@@ -8351,7 +8755,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹28,800", roundTrip: "₹28,800", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹32,000", roundTrip: "₹32,000", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹36,000", roundTrip: "₹36,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹46,400", roundTrip: "₹46,400", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹38,400", roundTrip: "₹38,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹44,000", roundTrip: "₹44,000", capacity: "56 guests" }
       ]
     },
@@ -8376,7 +8780,7 @@ Faridabad: [
         { vehicle: "35 Seater Coach", price: "₹33,120", roundTrip: "₹33,120", capacity: "35 guests" },
         { vehicle: "41 Seater Bus", price: "₹36,800", roundTrip: "₹36,800", capacity: "41 guests" },
         { vehicle: "45 Seater Luxury Bus", price: "₹41,400", roundTrip: "₹41,400", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹53,360", roundTrip: "₹53,360", capacity: "52 guests" },
+        { vehicle: "52 Seater Bus", price: "₹44,160", roundTrip: "₹44,160", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹50,600", roundTrip: "₹50,600", capacity: "56 guests" }
       ]
     }
