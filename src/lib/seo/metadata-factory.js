@@ -30,7 +30,8 @@ import {
   formatINR,
   tightenDescription,
   DISPLAY_BUDGET,
-  DESC_BUDGET
+  DESC_BUDGET,
+  routeTitleFareTestGroup
 } from './serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 
@@ -112,7 +113,33 @@ export function generateRouteMetadata({ origin, destination, price, prices, dist
   const oneWay = formatINR(sedanOneWay);
   const roundTrip = formatINR(sedanRoundTrip);
 
+  // The word "fare", and why it leads these variants now.
+  //
+  // Six of the 45 booking searches sitting at positions 11 to 20 ask for a
+  // corridor FARE — "chandigarh to kasauli taxi fare", "delhi to agra taxi
+  // fare", "chandigarh to manali taxi fare" and three more. 413 titles in this
+  // family carried the word "Taxi" and the figure itself but never the word
+  // "fare", which appeared only in the last-resort variant that has no price.
+  //
+  // pickTitle returns the FIRST variant that fits, so this list is preference
+  // order rather than length order. "Fare" is preferred wherever it fits, and
+  // the one-way figure survives in every variant but the final fallback —
+  // losing the fare from this family's titles has happened three times and is
+  // the one outcome to design against.
+  //
+  // What is given up is the words "Round Trip" on the longer city pairs, where
+  // both will not fit. The round-trip figure stays in the description and on
+  // the page, and no search in the striking-distance set asks for it.
   const titleVariants = [];
+  // Only a deterministic quarter lead with the fare wording. See
+  // routeTitleFareTestGroup for why this is a test rather than a sweep.
+  if (routeTitleFareTestGroup(slug)) {
+    if (oneWay && roundTrip) titleVariants.push(`${pair} Taxi Fare ${oneWay} One Way, ${roundTrip} Round Trip`);
+    if (oneWay) {
+      titleVariants.push(`${pair} Taxi Fare ${oneWay} One Way, AC Sedan`);
+      titleVariants.push(`${pair} Taxi Fare ${oneWay} One Way`);
+    }
+  }
   if (oneWay && roundTrip) titleVariants.push(`${pair} Taxi ${oneWay} One Way, ${roundTrip} Round Trip`);
   if (oneWay) {
     titleVariants.push(`${pair} Taxi ${oneWay} One Way, AC Sedan`);

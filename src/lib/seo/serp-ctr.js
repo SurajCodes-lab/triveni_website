@@ -522,6 +522,37 @@ export function distanceTitleTestGroup(slug) {
   return Math.abs(h) % 4 === 0;
 }
 
+/**
+ * Split-test group for the root corridor family's title.
+ *
+ * Six of the booking searches at positions 11 to 20 ask for a corridor FARE,
+ * and 413 titles in this family carried the figure but never the word. Leading
+ * with "Taxi Fare" costs five characters, which on all but the shortest city
+ * pairs pushes the round-trip figure out of the 58-character budget — so the
+ * choice is the word or the second price, and nobody knows which converts
+ * better here.
+ *
+ * Changing 400 ranking pages to find out is the mistake the distance family's
+ * own comment warns about, so this follows that family's precedent instead: a
+ * deterministic quarter lead with the fare wording and the rest are left
+ * exactly as they were. Same build, same crawl cycle, one variable.
+ *
+ * A different multiplier from distanceTitleTestGroup on purpose. Sharing the
+ * hash would correlate membership across two live tests and neither could then
+ * be read on its own.
+ *
+ * Exported so the analysis can split the export's rows the way the site split
+ * the titles, rather than by eye.
+ */
+export function routeTitleFareTestGroup(slug) {
+  let h = 7;
+  const s = String(slug || '');
+  for (let i = 0; i < s.length; i += 1) {
+    h = ((h << 4) + h + s.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h) % 4 === 0;
+}
+
 export function buildDistanceMeta(route, slug) {
   const { origin, destination, duration, highway } = route;
   const km = route.distance ? route.distance.km : null;
