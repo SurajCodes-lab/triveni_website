@@ -147,7 +147,7 @@ function generateStructuredData() {
 
 // FAQ data for the fleet page (AEO/featured snippet capture)
 const vehicleFaqs = [
-  { q: "Which vehicle types can I rent from Triveni Cabs™?", a: "Triveni Cabs™ offers sedans (from ₹11/km), SUVs (from ₹15/km), 12-26 seater tempo travellers (from ₹36/km), and 22-56 seater buses (from ₹30/km). All vehicles are AC, well-maintained, and come with a professional driver." },
+  { q: "Which vehicle types can I rent from Triveni Cabs™?", a: "Triveni Cabs™ offers sedans (from ₹11/km), SUVs (from ₹15/km), 12-26 seater tempo travellers (from ₹25/km), and 22-56 seater buses (from ₹30/km). All vehicles are AC, well-maintained, and come with a professional driver." },
   { q: "Which car is best for a family trip?", a: "For a family of 4 a sedan like the Swift Dzire is comfortable and economical. For families of 5-7 or those with heavy luggage, a Toyota Innova or Ertiga SUV offers more space. Groups of 8 or more should choose a tempo traveller." },
   { q: "Do all Triveni Cabs™ vehicles have AC and a driver?", a: "Yes. Every vehicle in the Triveni Cabs™ fleet is air-conditioned, regularly sanitized, GPS-tracked, and comes with an experienced, background-verified driver included in the fare." },
   { q: "How much does a tempo traveller or bus cost?", a: "Tempo travellers (12-26 seater) start at ₹25/km and buses (22-56 seater) start at ₹30/km. Exact pricing depends on the route, duration, and vehicle. Call 7668570551 or WhatsApp for an all-inclusive quote." },

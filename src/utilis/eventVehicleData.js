@@ -71,7 +71,7 @@ export const eventVehicles = {
     accent: "#2563eb", // blue-600
     image: "/images/tempo/17_seater.jpg",
     fallbackImage: "/images/tempo/17_seater.jpg",
-    priceFrom: "₹36/km",
+    priceFrom: "₹25/km",
     tagline: "12–26 seater AC tempos for mid-size event groups",
     intro:
       "Tempo travellers are the workhorse of event transport — perfect for mid-size groups that need to travel together in AC comfort. From wedding family and guest movement to corporate team offsites, sangeet and mehendi transfers, and small pilgrimage or college groups, our 12 to 26 seater AC tempo travellers with pushback seats and experienced drivers keep your group together without the cost of a full coach.",

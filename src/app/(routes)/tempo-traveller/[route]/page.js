@@ -602,7 +602,7 @@ export default async function TempoTravellerRoutePage({ params }) {
       "serviceType": "Tempo Traveller Rental",
       "name": `Tempo Traveller on Rent in ${cityData.name} — Triveni Cabs`,
       "brand": { "@type": "Brand", "name": "Triveni Cabs" },
-      "description": `Book 12-26 seater AC tempo traveller in ${cityData.name}. ${cityRoutes.length}+ routes to ${cityData.popularDestinations.join(', ')} and more. From ₹36/km all-inclusive.`,
+      "description": `Book 12-26 seater AC tempo traveller in ${cityData.name}. ${cityRoutes.length}+ routes to ${cityData.popularDestinations.join(', ')} and more. From ₹25/km all-inclusive.`,
       "provider": {
         "@type": "LocalBusiness",
         "@id": "https://www.trivenicabs.in/#organization",
@@ -719,7 +719,7 @@ export default async function TempoTravellerRoutePage({ params }) {
     const cityArticleSchema = getArticleSchema({
       slug: `tempo-traveller/${route}`,
       headline: `Tempo Traveller in ${cityData.name} (2026) — Fares, Seater Options, Routes & Booking Guide`,
-      description: `Complete guide to hiring a 12-26 seater AC tempo traveller in ${cityData.name}: per-km fares from ₹36/km, local day packages, ${cityRoutes.length}+ outstation routes, wedding and corporate options.`,
+      description: `Complete guide to hiring a 12-26 seater AC tempo traveller in ${cityData.name}: per-km fares from ₹25/km, local day packages, ${cityRoutes.length}+ outstation routes, wedding and corporate options.`,
       image: '/images/tempo_hero_section.jpg',
       authorName: 'editorial',
       speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
@@ -1042,7 +1042,7 @@ export default async function TempoTravellerRoutePage({ params }) {
   const routeArticleSchema = getArticleSchema({
     slug: `tempo-traveller/${route}`,
     headline: `${originFormatted} to ${destinationFormatted} Tempo Traveller (2026) — Fare, Seater Options & Booking Guide`,
-    description: `Complete guide to booking a 12-26 seater AC tempo traveller from ${originFormatted} to ${destinationFormatted}${routeDesc?.distance ? ` (${routeDesc.distance})` : ''}. Fares from ₹36/km, all-inclusive of fuel, driver and tolls.`,
+    description: `Complete guide to booking a 12-26 seater AC tempo traveller from ${originFormatted} to ${destinationFormatted}${routeDesc?.distance ? ` (${routeDesc.distance})` : ''}. Fares from ₹25/km, all-inclusive of fuel, driver and tolls.`,
     image: '/images/tempo_hero_section.jpg',
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']

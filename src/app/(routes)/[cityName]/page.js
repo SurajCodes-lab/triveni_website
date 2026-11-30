@@ -883,7 +883,7 @@ export default function CityNamePage({ params }) {
     const cityExtraFAQs = [
       {
         question: `What types of vehicles can I book in ${formattedCityName}?`,
-        answer: `In ${formattedCityName} you can book a Sedan (₹11/km, 4 seats), SUV Ertiga (6 seats, ₹15/km) and SUV Innova (7 seats, ₹18/km), 12-26 seater Tempo Travellers (from ₹36/km) and 22-56 seater buses (from ₹30/km). Every vehicle is AC, GPS-tracked, sanitised and driven by a verified professional.`
+        answer: `In ${formattedCityName} you can book a Sedan (₹11/km, 4 seats), SUV Ertiga (6 seats, ₹15/km) and SUV Innova (7 seats, ₹18/km), 12-26 seater Tempo Travellers (from ₹25/km) and 22-56 seater buses (from ₹30/km). Every vehicle is AC, GPS-tracked, sanitised and driven by a verified professional.`
       },
       {
         question: `What is the difference between local and outstation taxi in ${formattedCityName}?`,
