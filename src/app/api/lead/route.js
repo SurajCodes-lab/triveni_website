@@ -73,15 +73,48 @@ export async function POST(req) {
     return Response.json({ ok: false, error: 'no_webhook' }, { status: 200 });
   }
 
+  // Week 60. The CRM at backoffice.trivenicabs.in has been down for several
+  // days. With both forwards awaited together, every submit waited the full
+  // six-second CRM timeout before the customer saw anything: 191 submissions
+  // on 1 Dec, 10 of them abandoned mid-request, and 6,069 CRM timeouts in the
+  // error log. The office reads the Google Sheet, so the CRM forward is now
+  // opt-in: set CRM_FORWARD=on in the server environment and restart to turn
+  // it back on. Nothing else about the payload or the sheet changes.
+  const crmOn = process.env.CRM_FORWARD === 'on';
   const [sheet, crm] = await Promise.allSettled([
     forwardToSheet(url, payload),
-    forwardToCrm(payload),
+    crmOn ? forwardToCrm(payload) : Promise.resolve(false),
   ]);
+  const sheetOk = sheet.status === 'fulfilled' && sheet.value === true;
+
+  // 76 sheet forwards failed in the same log window, and a lead that misses the
+  // sheet used to exist nowhere. Keep it on disk so it can be put back by hand.
+  if (!sheetOk) await keepLocally(payload);
 
   return Response.json({
-    ok: sheet.status === 'fulfilled' && sheet.value,
+    ok: sheetOk,
     crm: crm.status === 'fulfilled' ? crm.value : false,
   });
+}
+
+/**
+ * Last-resort copy of a lead the sheet did not accept. One JSON object per
+ * line, one file per day, under LEAD_FALLBACK_DIR (default
+ * /home/ubuntu/triveni-leads). Never read by the site; it exists so a sheet
+ * outage costs a manual paste rather than the enquiry. Failures here are logged
+ * and swallowed - this path must never turn a slow sheet into a 500.
+ */
+async function keepLocally(payload) {
+  try {
+    const { mkdir, appendFile } = await import('node:fs/promises');
+    const dir = process.env.LEAD_FALLBACK_DIR || '/home/ubuntu/triveni-leads';
+    await mkdir(dir, { recursive: true });
+    const day = new Date().toISOString().slice(0, 10);
+    await appendFile(`${dir}/missed-${day}.jsonl`, JSON.stringify(payload) + '\n', 'utf8');
+    console.error('[lead] sheet missed; kept locally:', payload.phone, payload.source);
+  } catch (e) {
+    console.error('[lead] local fallback failed:', e?.name || 'error');
+  }
 }
 
 /** Appends the row to the Google Sheet the office watches. */
