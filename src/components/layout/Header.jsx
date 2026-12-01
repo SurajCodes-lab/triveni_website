@@ -56,7 +56,7 @@ export default function Header({ seasonalNav = [] }) {
           </Link>
 
           {/* desktop nav */}
-          <nav aria-label="Main" className="ml-4 hidden flex-1 items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="ml-4 hidden min-w-0 flex-1 items-center gap-0.5 xl:flex">
             {NAV_GROUPS.map((g) => (
               <MegaMenu key={g.key} group={g} />
             ))}
@@ -64,7 +64,7 @@ export default function Header({ seasonalNav = [] }) {
               <Link
                 key={l.href}
                 href={l.href}
-                className="inline-flex h-10 items-center rounded-lg px-3 text-[15px] font-semibold text-ink-secondary transition-colors duration-150 hover:bg-canvas-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold text-ink-secondary transition-colors duration-150 hover:bg-canvas-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 {l.label}
               </Link>

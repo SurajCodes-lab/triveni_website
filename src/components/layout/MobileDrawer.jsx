@@ -65,7 +65,7 @@ export default function MobileDrawer({ seasonalNav = [] }) {
         aria-controls={id}
         aria-label={open ? 'Close menu' : 'Open menu'}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink hover:bg-canvas-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus lg:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink hover:bg-canvas-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus xl:hidden"
       >
         {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
       </button>
@@ -74,7 +74,7 @@ export default function MobileDrawer({ seasonalNav = [] }) {
       <div
         hidden={!open}
         onClick={() => setOpen(false)}
-        className="fixed inset-0 z-modal-backdrop bg-ink/40 motion-safe:animate-[fade-in_200ms_ease-out] lg:hidden"
+        className="fixed inset-0 z-modal-backdrop bg-ink/40 motion-safe:animate-[fade-in_200ms_ease-out] xl:hidden"
         aria-hidden="true"
       />
 
@@ -85,7 +85,7 @@ export default function MobileDrawer({ seasonalNav = [] }) {
         aria-modal="true"
         aria-labelledby={`${id}-title`}
         hidden={!open}
-        className="fixed inset-y-0 right-0 z-modal flex w-[min(22rem,88vw)] flex-col bg-canvas shadow-[var(--elev-3)] motion-safe:animate-[slide-in-right_240ms_var(--ease-out)] lg:hidden"
+        className="fixed inset-y-0 right-0 z-modal flex w-[min(22rem,88vw)] flex-col bg-canvas shadow-[var(--elev-3)] motion-safe:animate-[slide-in-right_240ms_var(--ease-out)] xl:hidden"
       >
         <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line px-4">
           <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1} className="font-display text-lg font-bold text-ink outline-none">
