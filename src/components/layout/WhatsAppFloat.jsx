@@ -38,7 +38,7 @@ const WhatsAppFloat = ({ phoneNumber = "1234567890" }) => {
       >
         {/* Outer pulse ring - CSS animation for better performance */}
         <div
-          className="absolute inset-0 rounded-full animate-whatsapp-pulse"
+          className="absolute inset-0 rounded-full"
           style={{
             background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
             filter: 'blur(6px)'
@@ -74,7 +74,7 @@ const WhatsAppFloat = ({ phoneNumber = "1234567890" }) => {
           />
 
           {/* Icon - CSS animation instead of framer-motion */}
-          <div className="relative z-10 animate-whatsapp-wiggle">
+          <div className="relative z-10">
             <MessageCircle
               className="w-6 h-6 md:w-7 md:h-7 text-white drop-shadow-lg group-hover:drop-shadow-2xl transition-all duration-300"
               strokeWidth={2.5}
@@ -96,7 +96,7 @@ const WhatsAppFloat = ({ phoneNumber = "1234567890" }) => {
             aria-hidden="true"
           >
             <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-green-400 rounded-full animate-pulse"></span>
+              <span className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-green-400 rounded-full"></span>
               Chat with us on WhatsApp
             </span>
             <span

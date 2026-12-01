@@ -42,7 +42,7 @@ export default function MobileStickyBar() {
     // itself cannot be server-rendered without threading it through every template
     // that sets it.
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-canvas md:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="flex items-stretch w-full">
@@ -51,7 +51,7 @@ export default function MobileStickyBar() {
           href="tel:+917668570551" data-keep-call
           onClick={() => trackPhoneCall('mobile_sticky_bar')}
           aria-label="Call Triveni Cabs"
-          className="flex min-w-0 items-center justify-center gap-1 px-1 bg-[#FACF2D] text-black font-bold py-3.5 min-h-[62px] text-[11px] sm:text-xs"
+          className="flex min-w-0 items-center justify-center gap-1 px-1 bg-brand text-brand-on font-bold py-3.5 min-h-[62px] text-[11px] sm:text-xs"
           style={{ flex: '0 0 25%' }}
         >
           <Phone className="w-4 h-4 flex-shrink-0" />
@@ -63,7 +63,7 @@ export default function MobileStickyBar() {
           type="button"
           onClick={() => openQuote()}
           aria-label={hasPrice ? `Book ${config.label || 'cab'}` : 'Get a free cab quote'}
-          className="flex min-w-0 items-center justify-center gap-1.5 px-1 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold py-3.5 min-h-[62px] text-xs sm:text-sm shadow-[0_-2px_12px_rgba(245,158,11,0.35)]"
+          className="flex min-w-0 items-center justify-center gap-1.5 px-1 bg-brand-strong text-brand-on font-bold py-3.5 min-h-[62px] text-xs sm:text-sm"
           style={{ flex: '0 0 50%' }}
         >
           <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -82,7 +82,7 @@ export default function MobileStickyBar() {
             <span className="truncate max-w-full">
               {hasPrice ? bookLabel(config.label) : 'FREE QUOTE'}
             </span>
-            <span aria-hidden={!hasPrice} className="text-[11px] font-semibold text-slate-800 truncate max-w-full">
+            <span aria-hidden={!hasPrice} className="text-[11px] font-semibold text-ink-secondary truncate max-w-full">
               {hasPrice ? `from ${String(config.price).replace(/^from\s+/i, '')}` : ' '}
             </span>
           </span>
