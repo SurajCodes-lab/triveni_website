@@ -60,11 +60,11 @@ export default function Header({ seasonalNav = [] }) {
             {NAV_GROUPS.map((g) => (
               <MegaMenu key={g.key} group={g} />
             ))}
-            {NAV_LINKS.map((l) => (
+            {NAV_LINKS.map((l, i) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold text-ink-secondary transition-colors duration-150 hover:bg-canvas-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                className={`${i === 0 ? 'inline-flex' : 'hidden 2xl:inline-flex'} h-10 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold text-ink-secondary transition-colors duration-150 hover:bg-canvas-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus`}
               >
                 {l.label}
               </Link>

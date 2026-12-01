@@ -32,10 +32,10 @@ export default function HeaderActions() {
         data-keep-call
         onClick={() => trackPhoneCall('header', number)}
         aria-label={`Call ${CONTACT.phoneDisplay}`}
-        className="inline-flex h-11 items-center gap-2 rounded-xl px-2.5 text-[15px] font-semibold text-ink hover:bg-canvas-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus xl:px-3"
+        className="inline-flex h-11 items-center gap-2 rounded-xl px-2.5 text-[15px] font-semibold text-ink hover:bg-canvas-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus 2xl:px-3"
       >
         <Phone className="h-[18px] w-[18px]" aria-hidden="true" strokeWidth={2} />
-        <span className="hidden whitespace-nowrap xl:inline tabular-nums">{CONTACT.phoneDisplay}</span>
+        <span className="hidden whitespace-nowrap 2xl:inline tabular-nums">{CONTACT.phoneDisplay}</span>
       </a>
       <button
         type="button"
