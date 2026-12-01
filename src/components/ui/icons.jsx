@@ -14,6 +14,9 @@
 // Most frequently used icons (used in 10+ files)
 export {
   Phone,
+  Train,
+  Flag,
+  KeyRound,
   Clock,
   MapPin,
   Star,

@@ -219,13 +219,13 @@ const SOCIAL = [
 const CHIP =
   "inline-flex min-h-[44px] items-center rounded-md border border-white/10 bg-white/[0.04] px-2.5 " +
   "text-[13px] leading-none text-slate-300 transition-colors hover:border-amber-400/40 hover:bg-white/[0.08] " +
-  "hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-amber-400 sm:min-h-0 sm:py-1.5";
 
 function Group({ title, links, children }) {
   return (
     <div className="min-w-0">
-      <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">{title}</h3>
+      <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-brand">{title}</h3>
       {links && (
         <ul className="flex flex-wrap gap-1.5">
           {links.map((l) => (
@@ -258,7 +258,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
         ];
 
   return (
-    <footer className="border-t border-white/10 bg-slate-950 text-slate-300" role="contentinfo">
+    <footer className="border-t border-white/10 bg-canvas-ink text-slate-300" role="contentinfo">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
         <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <Group title="Book a cab" links={BOOK} />
@@ -305,7 +305,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
                   track="social"
                   args={[key, 'footer']}
                   aria-label={`${name} (opens in a new tab)`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-amber-400/40 hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-amber-400/40 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </TrackedLink>
@@ -314,29 +314,29 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
           </div>
 
           <address className="not-italic">
-            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">Talk to us</h3>
+            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-brand">Talk to us</h3>
             <div className="flex flex-col gap-2.5 text-sm">
               <TrackedLink
                 href="tel:+917668570551"
                 track="phone"
                 args={['footer']}
-                className="inline-flex items-center gap-2.5 font-semibold text-white hover:text-amber-200"
+                className="inline-flex items-center gap-2.5 font-semibold text-white hover:text-brand"
                 aria-label="Call +91 76685 70551"
               >
-                <Phone className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                 +91 76685 70551
               </TrackedLink>
               <TrackedLink
                 href="mailto:cabstriveni@gmail.com"
                 track="button"
                 args={['email_contact', 'footer', 'mailto:cabstriveni@gmail.com']}
-                className="inline-flex items-center gap-2.5 text-slate-300 hover:text-amber-200"
+                className="inline-flex items-center gap-2.5 text-slate-300 hover:text-brand"
               >
-                <Mail className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                 cabstriveni@gmail.com
               </TrackedLink>
               <p className="flex items-start gap-2.5 text-slate-400">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                 Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201007
               </p>
               <p className="pl-[26px] text-xs text-slate-500">
@@ -345,7 +345,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
                   href="https://www.google.com/maps?cid=12208988950485332730"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-amber-300/90 underline underline-offset-2 hover:text-amber-200"
+                  className="text-brand/90 underline underline-offset-2 hover:text-brand"
                 >
                   View on Google Maps (4.9★ · 365 reviews)
                 </a>
@@ -356,7 +356,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
                   href={COMPANY_INFO.gbp.reviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-amber-300/90 underline underline-offset-2 hover:text-amber-200"
+                  className="text-brand/90 underline underline-offset-2 hover:text-brand"
                 >
                   Review us on Google
                 </a>
@@ -365,7 +365,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
           </address>
 
           <nav aria-label="Company links">
-            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">Company</h3>
+            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-brand">Company</h3>
             <ul className="flex flex-wrap gap-1.5 md:flex-col md:gap-1">
               {COMPANY.map((l) => (
                 <li key={l.href}>
@@ -393,7 +393,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
                 as={Link}
                 key={l.href}
                 href={l.href}
-                className="hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                className="hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                 track="navigation"
                 args={[l.name, l.href, 'footer']}
               >
