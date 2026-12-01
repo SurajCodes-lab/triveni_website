@@ -21,8 +21,18 @@
 // screen readers announce "menu, 8 items" for what is a list of pages.
 //
 // Rendering: the panel is in the DOM when closed (hidden with `hidden`), so
-// the links are in the server HTML for crawlers and the open is instant. The
-// motion is a 180ms opacity + 4px rise, and nothing else moves.
+// the links are in the server HTML for crawlers and the open is instant.
+//
+// No entrance animation on the wrapper - deliberately. A keyframe animation
+// promoted it to its own compositor layer, and Chrome then ordered that layer
+// BELOW the hero's composited layers (the hero text runs the scroll-driven
+// `reveal-up` animation, which keeps it on a layer), so the homepage hero
+// painted through an opaque, hit-testable panel. Computed styles said white,
+// opacity 1, on top; the pixels disagreed. z-index 9999 on the header changed
+// nothing; animation-fill-mode: both changed nothing; animation: none fixed
+// it - proven by screenshot in both headless modes. An instant open is also
+// what the platforms the brief names do. The drawer keeps its slide: it is a
+// fixed overlay above everything, and its end state was checked the same way.
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -89,7 +99,7 @@ export default function MegaMenu({ group }) {
         id={id}
         ref={panelRef}
         hidden={!open}
-        className={`absolute left-0 top-full z-popover pt-2 ${open ? 'motion-safe:animate-[fade-in-up_180ms_var(--ease-out)]' : ''}`}
+        className="absolute left-0 top-full z-popover pt-2"
       >
         <div className="w-[min(56rem,calc(100vw-2rem))] overflow-hidden rounded-panel border border-line bg-canvas shadow-[var(--elev-3)]">
           <div className="grid lg:grid-cols-[15rem_1fr]">
