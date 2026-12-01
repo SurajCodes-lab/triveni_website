@@ -19,6 +19,7 @@ import DynamicTempoRoutesClient from '@/components/DynamicTempoRoutes';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
 import { resolveRouteMetrics } from '@/utilis/routeMetrics';
 import TempoCityClient from '@/components/TempoCityClient';
+import TempoCityAnswer from '@/components/tempo/TempoCityAnswer';
 // Week 55: per-city group-hire detail. This route predates the shared
 // vehicle-page factory and renders its own client, which is why it needed
 // wiring separately from force-urbania and maharaja.
@@ -761,7 +762,26 @@ export default async function TempoTravellerRoutePage({ params }) {
         )}
         <AEOHead pageType="tempo" data={{ url: `/tempo-traveller/${route}`, title: `${cityData.name} Tempo Traveller`, city: cityData.name }} />
         <AdventureActivities path={`/tempo-traveller/${route}`} />
-        <TempoCityClient data={cityPageData} planningGuide={<PriorityPageGuide path={`/tempo-traveller/${route}`} />} />
+        {/* Week 60: the visible direct answer. The 26 NCR locality pages open
+            with an "In short" block; the 24 outstation city pages - Lucknow at
+            position 10.6, Jodhpur at 12.9 among them - had the answer only in
+            JSON-LD. The planningGuide slot renders immediately after the hero,
+            so the answer goes in ahead of the guide. Rates are read from the
+            card inside the component; the route count and destinations are the
+            city's own. */}
+        <TempoCityClient
+          data={cityPageData}
+          planningGuide={(
+            <>
+              <TempoCityAnswer
+                city={cityData.name}
+                routeCount={cityRoutes.length}
+                destinations={cityData.popularDestinations || []}
+              />
+              <PriorityPageGuide path={`/tempo-traveller/${route}`} />
+            </>
+          )}
+        />
       </>
     );
   }
