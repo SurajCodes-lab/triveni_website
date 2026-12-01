@@ -40,7 +40,11 @@ export default function Header({ seasonalNav = [] }) {
       </a>
 
       <header className="sticky top-0 z-sticky w-full border-b border-line bg-canvas">
-        <div className="mx-auto flex h-[var(--header-h)] max-w-[var(--container-wide)] items-center gap-3 px-4 sm:px-6 md:h-[var(--header-h-md)]">
+        {/* The row is capped at the wide container (80rem). From 2xl, where Blog,
+            About, Contact and the phone digits join the row, it widens to 90rem:
+            measured on the served page, that leaves 24px between the last link
+            and the actions at both 1536 and 1920; at 80rem they collided. */}
+        <div className="mx-auto flex h-[var(--header-h)] max-w-[var(--container-wide)] items-center gap-3 px-4 sm:px-6 md:h-[var(--header-h-md)] 2xl:max-w-[90rem]">
           {/* logo */}
           <Link href="/" className="flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" aria-label="Triveni Cabs home">
             <Image
