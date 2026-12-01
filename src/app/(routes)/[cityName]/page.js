@@ -59,6 +59,20 @@ import WeekGuidesForCity from '@/components/seo/WeekGuidesForCity';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { tightenDescription } from '@/lib/seo/serp-ctr';
 
+// Week 60. Four render paths derive the city name FROM THE URL SLUG by
+// capitalising each word, then index allCityRoutes / cityDetails / touristSpots
+// with it. That silently misses any city whose real name has a capital inside a
+// word: "mcleodganj" became "Mcleodganj", allCityRoutes["Mcleodganj"] was
+// undefined, and /mcleodganj-to-agra rendered a fallback record with no
+// distance - a title reading "Rs 3,300 One Way, Rs 0 Round Trip". The params
+// pass uses city.name directly and was never affected, which is why the pages
+// existed at all. Resolve the derived string to the real city.name; identity
+// for every other city, so nothing else changes.
+const canonicalCityName = (derived) => {
+  const hit = cities.find((c) => c && c.name && c.name.toLowerCase() === String(derived).toLowerCase());
+  return hit ? hit.name : derived;
+};
+
 const allCityRoutes = {
   ...cityRoutesData,
   ...basicCityRoutes
@@ -143,7 +157,7 @@ export async function generateMetadata({ params }) {
   if (routeData) {
     // ROUTE PAGE METADATA — using factory
     const { cityName: originCity, destination } = routeData;
-    const formattedCityName = originCity.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    const formattedCityName = canonicalCityName(originCity.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '));
     const formattedDestination = destination.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
     const routes = allCityRoutes[formattedCityName] || defaultRoutes[formattedCityName] || [];
     const route = Array.isArray(routes) ? routes.find(r => r && r.destination && r.destination.toLowerCase() === formattedDestination.toLowerCase()) : null;
@@ -164,7 +178,7 @@ export async function generateMetadata({ params }) {
     });
   } else {
     // CITY PAGE METADATA — using factory
-    const formattedCityName = cityName.replace(/-/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    const formattedCityName = canonicalCityName(cityName.replace(/-/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '));
 
     // Week 49: the city's own facts for the search snippet — its loudest
     // corridors with distances, the published local package, and the other
@@ -201,7 +215,7 @@ export default function CityNamePage({ params }) {
   if (routeData) {
     const { cityName: originCity, destination} = routeData;
     // Properly capitalize multi-word city names (e.g., "jim corbett" -> "Jim Corbett")
-    const formattedCityName = originCity.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    const formattedCityName = canonicalCityName(originCity.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '));
     const formattedDestination = destination.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
     
     const cityExists = cities.some(city => city.name.toLowerCase() === originCity.toLowerCase());
@@ -618,7 +632,7 @@ export default function CityNamePage({ params }) {
     );
   } else {
     // Convert hyphenated URL slug to properly capitalized city name (e.g., "jim-corbett" -> "Jim Corbett")
-    const formattedCityName = cityName.replace(/-/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    const formattedCityName = canonicalCityName(cityName.replace(/-/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '));
     const cityExists = cities.some(city => city.name.toLowerCase() === formattedCityName.toLowerCase());
     if (!cityExists) { notFound(); }
     
