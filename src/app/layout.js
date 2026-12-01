@@ -1,7 +1,7 @@
 import { tightenDescription } from '@/lib/seo/serp-ctr';
 import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
-import { Fraunces } from 'next/font/google';
+import { Fraunces, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -49,6 +49,33 @@ const fraunces = Fraunces({
   // this is a decorative display serif and next/font already generates a
   // metric-matched fallback, a first-time visitor occasionally seeing the fallback
   // is a far better trade than a visible shift on every page.
+  display: 'optional',
+  variable: '--font-serif',
+  preload: false,
+});
+
+// Phase 2 (Week 60). The body font had been the system stack - nothing loaded
+// Inter, despite comments that assumed it. Inter is the interface and body
+// face; Plus Jakarta Sans is the display face for headings; Fraunces stays as
+// an opt-in serif (--font-serif) for the places a serif was deliberate.
+//
+// Neither is preloaded, for the reason recorded above on Fraunces: a preloaded
+// font sits in front of the hero image in the critical chain, and LCP is the
+// metric this estate misses. Inter uses display:swap because next/font's
+// metric-matched fallback for a humanist sans is close enough that the swap
+// does not measurably shift; the display face uses 'optional' exactly as
+// Fraunces does, because headings are where a swap shows. Phase 9 measures
+// both; if CLS appears on Inter it moves to 'optional'.
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+  preload: false,
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
   display: 'optional',
   variable: '--font-display',
   preload: false,
@@ -369,7 +396,7 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={fraunces.variable}>
+    <html lang="en-IN" className={`${fraunces.variable} ${inter.variable} ${jakarta.variable}`}>
       <head>
         {/* Resource Hints for Performance */}
         <link rel="dns-prefetch" href="//www.googletagmanager.com" />

@@ -11,6 +11,15 @@ module.exports = {
       // COLOR SYSTEM - Unified Brand Colors
       // ============================================
       colors: {
+        // ---- Phase 2 tokens (src/styles/tokens.css) ------------------------
+        // New work uses these. The scales below are kept so nothing existing
+        // breaks; primary.400/500 and brand are the same #FACF2D.
+        brand: { DEFAULT: 'var(--color-brand)', strong: 'var(--color-brand-strong)', soft: 'var(--color-brand-soft)', tint: 'var(--color-brand-tint)', on: 'var(--color-on-brand)' },
+        ink: { DEFAULT: 'var(--color-ink)', secondary: 'var(--color-ink-secondary)', muted: 'var(--color-ink-muted)', faint: 'var(--color-ink-faint)' },
+        canvas: { DEFAULT: 'var(--color-surface)', 2: 'var(--color-surface-2)', 3: 'var(--color-surface-3)', ink: 'var(--color-surface-ink)' },
+        line: { DEFAULT: 'var(--color-line)', strong: 'var(--color-line-strong)' },
+        status: { success: 'var(--color-success)', 'success-soft': 'var(--color-success-soft)', warning: 'var(--color-warning)', 'warning-soft': 'var(--color-warning-soft)', danger: 'var(--color-danger)', 'danger-soft': 'var(--color-danger-soft)', info: 'var(--color-info)', 'info-soft': 'var(--color-info-soft)' },
+        focus: 'var(--color-focus)',
         // Primary Brand Colors
         primary: {
           DEFAULT: '#FACF2D',
@@ -71,7 +80,11 @@ module.exports = {
       // request on every one of the site's generated pages.
       // ============================================
       fontFamily: {
-        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        // Phase 2: families come from next/font via CSS variables set on <html>
+        // in layout.js. Fallback stacks are metric-matched by next/font.
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'Times New Roman', 'serif'],
       },
 
       // ============================================
@@ -145,6 +158,7 @@ module.exports = {
       // BORDER RADIUS - Consistent Rounding
       // ============================================
       borderRadius: {
+        'panel': 'var(--radius-xl)',   // 20px - Phase 2 token; xl=12px and 2xl=16px are Tailwind defaults
         'button': '0.5rem',     // 8px
         'card': '0.75rem',      // 12px
         'card-lg': '1rem',      // 16px

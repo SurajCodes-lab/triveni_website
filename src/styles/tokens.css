@@ -1,0 +1,149 @@
+/* src/styles/tokens.css
+ *
+ * The design tokens. One source of truth for colour, type, space, radius and
+ * elevation; Tailwind's theme reads these, so a class like `bg-brand` and a
+ * hand-written `var(--color-brand)` can never disagree.
+ *
+ * Redesign Phase 2 (Week 60). Measured before anything here was chosen:
+ *
+ *   - the codebase used 182 distinct background colour classes, 173 text
+ *     colour classes, 166 gradient start colours and 301 arbitrary hex values;
+ *   - the brand yellow existed as #FACF2D in 1,550 places and as amber-400 /
+ *     amber-500 in 841 more;
+ *   - the logo's yellow, measured from the files in public/images/logo, is
+ *     #F8D028 after quantisation - which is #FACF2D. The brief proposed
+ *     #FFC400 and said to defer to the logo; #FACF2D is kept.
+ *
+ * Light theme only. The site has never had a dark theme and the brief does
+ * not ask for one; every token is defined once, on :root.
+ *
+ * Naming: `--color-*` for colour, `--text-*` for the type scale, `--space-*`
+ * for spacing, `--radius-*`, and the existing `--elev-*` shadows are kept
+ * exactly as they were (they predate this file and 400+ pages use them).
+ */
+
+:root {
+  /* ---- Colour ------------------------------------------------------------ */
+
+  /* Brand. The logo yellow and its working range. `brand` is for primary
+     actions, selected states and meaningful highlights; it is not a
+     background colour for whole sections. */
+  --color-brand: #FACF2D;
+  --color-brand-strong: #E5B91A;   /* hover / pressed on a yellow control      */
+  --color-brand-soft: #FFF8DF;     /* the brief's subtle yellow surface        */
+  --color-brand-tint: #FFFBEB;     /* lighter still: a row highlight, a focus  */
+  --color-on-brand: #111827;       /* text on yellow is always ink, never white */
+
+  /* Ink. Text and strong UI. */
+  --color-ink: #111827;            /* headings, primary text, the dark brand    */
+  --color-ink-secondary: #334155;  /* body copy on white                        */
+  --color-ink-muted: #64748B;      /* the brief's secondary text                */
+  --color-ink-faint: #94A3B8;      /* placeholders, disabled, captions          */
+
+  /* Surfaces. */
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F6F7F9;      /* the brief's secondary background          */
+  --color-surface-3: #EEF0F3;      /* pressed / nested on surface-2             */
+  --color-surface-ink: #111827;    /* the one dark surface: footer, a hero band */
+
+  /* Lines. */
+  --color-line: #E2E8F0;           /* the brief's border                        */
+  --color-line-strong: #CBD5E1;    /* inputs on hover, table rules              */
+
+  /* Status. */
+  --color-success: #15803D;
+  --color-success-soft: #ECFDF5;
+  --color-warning: #B45309;
+  --color-warning-soft: #FFFBEB;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEF2F2;
+  --color-info: #1D4ED8;
+  --color-info-soft: #EFF6FF;
+
+  /* Focus ring: ink on light surfaces, so it is visible on yellow too. */
+  --color-focus: #111827;
+
+  /* ---- Type -------------------------------------------------------------- */
+
+  /* Families are set by next/font in layout.js, which writes --font-sans,
+     --font-display and --font-serif onto <html>. The fallbacks here are what
+     renders if a font file has not arrived yet. */
+  --font-sans-stack: var(--font-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display-stack: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif-stack: var(--font-serif), Georgia, 'Times New Roman', serif;
+
+  /* Scale. Mobile sizes; the larger steps grow at md: in Tailwind usage.
+     Named by role, not by size, so a heading can be re-rated without a
+     find-and-replace across 1,400 files. */
+  --text-hero: 2.25rem;       /* 36px  mobile hero; 3rem at md                 */
+  --text-page: 1.875rem;      /* 30px  page H1; 2.25rem at md                  */
+  --text-section: 1.5rem;     /* 24px  section H2; 1.875rem at md              */
+  --text-title: 1.125rem;     /* 18px  card / vehicle / destination title      */
+  --text-body: 1rem;          /* 16px  body - never smaller on inputs (iOS zoom)*/
+  --text-small: 0.875rem;     /* 14px  supporting copy, table cells            */
+  --text-caption: 0.75rem;    /* 12px  captions, eyebrows, legal               */
+  --text-price: 1.5rem;       /* 24px  a price figure, tabular numerals        */
+  --text-price-lg: 2rem;      /* 32px  the one price that matters on a page    */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.015em;
+  --tracking-eyebrow: 0.14em;
+
+  /* ---- Space ------------------------------------------------------------- */
+
+  /* 4px base. Section rhythm uses --space-section; components use the rest. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-section: 3.5rem;    /* vertical gap between page sections, mobile    */
+  --space-section-md: 5rem;   /* and at md                                     */
+
+  /* Containers. */
+  --container-text: 44rem;    /* long-form copy                                */
+  --container-page: 72rem;    /* 1152px - the commercial page column           */
+  --container-wide: 80rem;    /* 1280px - header, footer, full-bleed grids     */
+
+  /* ---- Shape ------------------------------------------------------------- */
+
+  /* The brief: 12-20px, refined. `pill` exists for the few things that are
+     genuinely pills (a filter chip, an avatar), not as a default. */
+  --radius-sm: 0.5rem;        /* 8px   inputs, small chips                     */
+  --radius-md: 0.75rem;       /* 12px  buttons, list rows                      */
+  --radius-lg: 1rem;          /* 16px  cards                                   */
+  --radius-xl: 1.25rem;       /* 20px  panels, sheets, the booking composer    */
+  --radius-pill: 9999px;
+
+  /* ---- Elevation --------------------------------------------------------- */
+
+  /* Kept byte-for-byte from the previous :root block; .elev-1/2/3 and
+     .hairline below are used across the estate. */
+  --elev-1: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --elev-2: 0 2px 4px rgb(15 23 42 / 0.04), 0 4px 12px rgb(15 23 42 / 0.07);
+  --elev-3: 0 4px 8px rgb(15 23 42 / 0.05), 0 12px 28px rgb(15 23 42 / 0.09);
+  --hairline: 1px solid rgb(15 23 42 / 0.08);
+
+  /* ---- Motion ------------------------------------------------------------ */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+
+  /* ---- Layout constants -------------------------------------------------- */
+
+  --header-h: 3.75rem;        /* 60px  mobile header                           */
+  --header-h-md: 4.5rem;      /* 72px  desktop header                          */
+  --bottom-bar-h: 4rem;       /* 64px  the mobile sticky enquiry bar           */
+}
