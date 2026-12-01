@@ -18,6 +18,11 @@
 //     render as a short chip row, so the drawer carries the same seasonal
 //     links the old header did
 //
+// The open/closed state is a CLASS swap, not the hidden attribute: Tailwind's
+// `flex` utility outranks preflight's [hidden]{display:none}, and the first
+// build rendered the drawer open on every page. Width is an inline style for
+// the same reason - nothing here depends on an arbitrary class being emitted.
+//
 // Width is min(22rem, 88vw); the panel slides 100% -> 0 over 240ms with the
 // token ease, and nothing else animates. prefers-reduced-motion removes the
 // slide via the global rule in globals.css.
@@ -72,9 +77,8 @@ export default function MobileDrawer({ seasonalNav = [] }) {
 
       {/* scrim */}
       <div
-        hidden={!open}
         onClick={() => setOpen(false)}
-        className="fixed inset-0 z-modal-backdrop bg-ink/40 motion-safe:animate-[fade-in_200ms_ease-out] xl:hidden"
+        className={open ? 'fixed inset-0 z-modal-backdrop bg-ink/40 motion-safe:animate-[fade-in_200ms_ease-out] xl:hidden' : 'hidden'}
         aria-hidden="true"
       />
 
@@ -84,8 +88,8 @@ export default function MobileDrawer({ seasonalNav = [] }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${id}-title`}
-        hidden={!open}
-        className="fixed inset-y-0 right-0 z-modal flex w-[min(22rem,88vw)] flex-col bg-canvas shadow-[var(--elev-3)] motion-safe:animate-[slide-in-right_240ms_var(--ease-out)] xl:hidden"
+        className={open ? 'fixed inset-y-0 right-0 z-modal flex flex-col bg-canvas shadow-[var(--elev-3)] motion-safe:animate-[slide-in-right_240ms_var(--ease-out)] xl:hidden' : 'hidden'}
+        style={{ width: 'min(22rem, 88vw)' }}
       >
         <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line px-4">
           <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1} className="font-display text-lg font-bold text-ink outline-none">
