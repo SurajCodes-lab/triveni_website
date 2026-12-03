@@ -32,7 +32,7 @@ export default function HeaderActions() {
         data-keep-call
         onClick={() => trackPhoneCall('header', number)}
         aria-label={`Call ${CONTACT.phoneDisplay}`}
-        className="inline-flex h-11 items-center gap-2 rounded-xl px-2.5 text-[15px] font-semibold text-ink hover:bg-canvas-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus 2xl:px-3"
+        className="inline-flex h-11 items-center gap-2 rounded-xl px-2.5 text-[15px] font-semibold text-ink hover:bg-brand-strong/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus 2xl:px-3"
       >
         <Phone className="h-[18px] w-[18px]" aria-hidden="true" strokeWidth={2} />
         <span className="hidden whitespace-nowrap 2xl:inline tabular-nums">{CONTACT.phoneDisplay}</span>
@@ -40,7 +40,7 @@ export default function HeaderActions() {
       <button
         type="button"
         onClick={() => { trackButtonClick('get_quote', 'header'); openQuote?.(); }}
-        className="hidden min-h-[44px] items-center justify-center rounded-xl bg-brand px-5 text-[15px] font-semibold text-brand-on shadow-[var(--elev-1)] transition-[background-color,box-shadow] duration-150 hover:bg-brand-strong hover:shadow-[var(--elev-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 md:inline-flex"
+        className="hidden min-h-[44px] items-center justify-center rounded-xl bg-ink px-5 text-[15px] font-semibold text-white shadow-[var(--elev-1)] transition-[background-color,box-shadow] duration-150 hover:bg-slate-800 hover:shadow-[var(--elev-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 md:inline-flex"
       >
         Get a quote
       </button>

@@ -70,7 +70,7 @@ export default function MobileDrawer({ seasonalNav = [] }) {
         aria-controls={id}
         aria-label={open ? 'Close menu' : 'Open menu'}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink hover:bg-canvas-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus xl:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink hover:bg-brand-strong/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus xl:hidden"
       >
         {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
       </button>

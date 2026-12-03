@@ -89,7 +89,7 @@ export default function MegaMenu({ group }) {
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
         onKeyDown={onTriggerKey}
-        className={`inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${open ? 'bg-canvas-2 text-ink' : 'text-ink-secondary hover:bg-canvas-2 hover:text-ink'}`}
+        className={`inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${open ? 'bg-brand-strong/60 text-ink' : 'text-ink hover:bg-brand-strong/60'}`}
       >
         {group.label}
         <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />

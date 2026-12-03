@@ -46,7 +46,7 @@ export function Price({ amount, qualifier = 'exact', unit, size = 'md', tone = '
       : 'text-[length:var(--text-price)]';
   const color = tone === 'light' ? 'text-white' : 'text-ink';
   return (
-    <span className={`inline-flex items-baseline gap-1.5 ${color} ${className}`.trim()}>
+    <span className={`inline-flex items-baseline gap-1.5 whitespace-nowrap ${color} ${className}`.trim()}>
       {qualifier === 'from' && <span className="text-sm font-medium text-ink-muted">from</span>}
       {/* One text node. An earlier version split the rupee sign from the
           digits and added an sr-only "Rupees" - but sr-only text still copies,

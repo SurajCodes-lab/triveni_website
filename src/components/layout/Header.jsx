@@ -39,7 +39,7 @@ export default function Header({ seasonalNav = [] }) {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-sticky w-full border-b border-line bg-canvas">
+      <header className="sticky top-0 z-sticky w-full border-b border-brand-strong/40 bg-brand">
         {/* The row is capped at the wide container (80rem). From 2xl, where Blog,
             About, Contact and the phone digits join the row, it widens to 90rem:
             measured on the served page, that leaves 24px between the last link
@@ -68,7 +68,7 @@ export default function Header({ seasonalNav = [] }) {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`${i === 0 ? 'inline-flex' : 'hidden 2xl:inline-flex'} h-10 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold text-ink-secondary transition-colors duration-150 hover:bg-canvas-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus`}
+                className={`${i === 0 ? 'inline-flex' : 'hidden 2xl:inline-flex'} h-10 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold text-ink transition-colors duration-150 hover:bg-brand-strong/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus`}
               >
                 {l.label}
               </Link>

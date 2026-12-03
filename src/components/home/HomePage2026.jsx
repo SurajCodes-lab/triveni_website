@@ -214,9 +214,12 @@ function PopularRoutes({ popularRoutes }) {
                     {r.to}
                   </p>
                   <p className="mt-1 text-[13px] text-ink-muted">{r.distance} · {r.time}</p>
-                  <div className="mt-4 flex items-end justify-between gap-3">
+                  {/* The fare gets its own line. In a four-column grid the card is
+                      267px wide, and "from ₹3,300 one way" beside "Sedan · SUV · Tempo"
+                      wrapped the figure itself into "₹3,3 / 00" at every desktop width. */}
+                  <div className="mt-4">
                     {fare ? <Price amount={fare} qualifier="from" unit="one way" size="md" /> : <span className="text-sm text-ink-muted">Fare on the route page</span>}
-                    <span className="text-xs font-semibold text-ink-muted">Sedan · SUV · Tempo</span>
+                    <p className="mt-1 text-xs font-semibold text-ink-muted">Sedan · SUV · Tempo</p>
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink">Check fare<ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
                 </Link>
