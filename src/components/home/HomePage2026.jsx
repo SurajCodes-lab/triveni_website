@@ -70,10 +70,18 @@ function Hero({ cities }) {
       <Container width="wide" className="pb-8 pt-10 md:pb-14 md:pt-16">
         <div className="max-w-2xl">
           <Eyebrow tone="brand">North India by road, since 2015</Eyebrow>
-          <h1 className="mt-3 font-display text-[length:var(--text-hero)] font-extrabold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] md:text-5xl">
+          {/* The brand line is the visual lead; the H1 stays the commercial
+              sentence the page ranked with ("Outstation cabs ... ₹11/km"),
+              because the brief asks for the headline AND for heading relevance
+              to be preserved, and only one of those can be the H1. The sedan
+              rate in it is read from the card, not typed. */}
+          <p className="mt-3 font-display text-[length:var(--text-hero)] font-extrabold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] md:text-5xl">
             Every journey starts with Triveni.
+          </p>
+          <h1 className="mt-3 text-xl font-semibold leading-snug text-slate-100 md:text-2xl">
+            Outstation cabs. Your next trip starts at <span className="text-brand">₹{PER_KM.sedan}/km.</span>
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200">
             Chauffeur-driven cars, tempo travellers and coaches across North India, at published per-kilometre fares. Tell us the trip; we confirm the fare and what it includes.
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-200">
