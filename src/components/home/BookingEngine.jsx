@@ -210,9 +210,23 @@ export default function BookingEngine({ cities = [] }) {
     <section aria-labelledby={`${id}-title`} className="rounded-panel border border-line bg-canvas shadow-[var(--elev-3)]">
       <h2 id={`${id}-title`} className="sr-only">Book a cab, group vehicle or tour</h2>
 
-      {/* service tabs */}
-      <div role="tablist" aria-label="Service" className="flex gap-1 overflow-x-auto border-b border-line px-2 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {SERVICES.map(({ key, label, icon: Icon }) => {
+      {/* service tabs. On a phone only three of the eight fit, and a row that
+          simply stops gives no sign that it scrolls. Two cues, both passive:
+          the row ends in a soft fade with a small chevron (hidden once scrolled
+          to the end), and the row keeps its native horizontal scroll with
+          momentum. Desktop fits all eight, so the cue is not shown there. */}
+      <div className="relative border-b border-line">
+        <div
+          role="tablist"
+          aria-label="Service"
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+            el.parentElement.dataset.atEnd = atEnd ? '1' : '0';
+          }}
+          className="flex gap-1 overflow-x-auto px-2 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-overflow-scrolling:touch]"
+        >
+          {SERVICES.map(({ key, label, icon: Icon }) => {
           const on = key === service;
           return (
             <button key={key} role="tab" type="button" aria-selected={on} aria-controls={`${id}-panel`} id={`${id}-tab-${key}`}
@@ -224,6 +238,16 @@ export default function BookingEngine({ cities = [] }) {
             </button>
           );
         })}
+        </div>
+        {/* the "more to the right" cue: fade + chevron, phones only, gone at the end */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 flex w-16 items-center justify-end bg-gradient-to-l from-canvas via-canvas/90 to-transparent pr-2 transition-opacity duration-200 md:hidden [[data-at-end='1']>&]:opacity-0"
+        >
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line bg-canvas text-ink-muted shadow-[var(--elev-1)]">
+            <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </div>
       </div>
 
       <form id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${service}`} onSubmit={onSubmit} noValidate className="p-4 sm:p-5">
