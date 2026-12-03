@@ -192,21 +192,21 @@ export default function SeasonalBanner() {
   return (
     <div className="h-10" role="region" aria-label="Seasonal offer">
       {active && (
-        <div className="border-b border-amber-500/40 bg-amber-400 text-slate-900">
+        <div className="border-b border-white/10 bg-canvas-ink text-white">
           {/* The whole strip is the link. It used to be a truncated paragraph
               with the link at the end, and on a 390px phone that link rendered
               past x 527 -- off-screen and untappable -- while the strip still
               took 40px from every mobile fold. */}
           <Link
             href={active.href}
-            className="mx-auto flex h-10 max-w-5xl items-center justify-center gap-2 px-4 hover:bg-amber-300"
+            className="mx-auto flex h-10 max-w-5xl items-center justify-center gap-2 px-4 hover:bg-slate-800"
           >
             <Hourglass className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="truncate text-[0.78rem] font-semibold leading-tight sm:text-sm">
               <span className="font-black">{active.label}</span>
               <span className="hidden sm:inline">
                 {' — '}
-                <span className="underline decoration-slate-900/40 underline-offset-2">{active.cta}</span>
+                <span className="underline decoration-brand/70 underline-offset-2">{active.cta}</span>
               </span>
             </span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:hidden" aria-hidden="true" />
