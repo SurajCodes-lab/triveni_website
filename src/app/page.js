@@ -1,6 +1,8 @@
 import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
-import HomeRedesign from "@/components/home/HomeRedesign";
+// Phase 4 of the redesign: the new homepage. HomeRedesign stays in the tree
+// untouched for the moment so a one-line swap restores it if needed.
+import HomePage2026 from "@/components/home/HomePage2026";
 // Resolved here rather than in the client components that use them: both read
 // cityRoutesData.js (470 KiB), which has no reason to reach the browser.
 import { getAllCities, getPopularRoutes } from "@/lib/searchUtils";
@@ -324,7 +326,7 @@ export default function HomePage() {
       />
 
       {/* Client-side interactive content */}
-      <HomeRedesign
+      <HomePage2026
         cities={getAllCities()}
         popularRoutes={getPopularRoutes()}
         seasonalContent={<SeasonSpecials />}
