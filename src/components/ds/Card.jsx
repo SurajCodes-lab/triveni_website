@@ -53,10 +53,12 @@ export default function Card({
  * read best at 4/3, and a square is for logos and avatars only.
  */
 export function CardMedia({ ratio = '16 / 9', className = '', children }) {
+  // ratio={null} skips the inline aspect-ratio so a caller can size the slot
+  // by flex instead (a tile that spans grid rows wants the photo to fill it).
   return (
     <div
       className={`relative w-full overflow-hidden bg-canvas-2 ${className}`.trim()}
-      style={{ aspectRatio: ratio }}
+      style={ratio ? { aspectRatio: ratio } : undefined}
     >
       {children}
     </div>

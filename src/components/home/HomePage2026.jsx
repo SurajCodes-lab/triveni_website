@@ -159,10 +159,14 @@ function Services() {
           <li key={href} className={span}>
             <Card as="article" padding="none" interactive className="h-full">
               <Link href={canonical(href)} className="flex h-full flex-col focus-visible:outline-none">
-                <CardMedia ratio={ratio}>
-                  <Image src={img} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" />
+                {/* A spanning tile is taller than its fixed-ratio image, which
+                    left the outstation card as a photo over 300px of white with
+                    "Explore" stranded at the foot. The media area on those two
+                    grows to fill the card; the single tiles keep the ratio. */}
+                <CardMedia ratio={span ? null : ratio} className={span ? 'flex-1 min-h-[14rem] md:min-h-[12rem]' : ''}>
+                  <Image src={img} alt="" fill sizes={span ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'} className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" />
                 </CardMedia>
-                <div className="flex flex-1 flex-col p-4">
+                <div className={`flex flex-col p-4 ${span ? 'md:flex-none' : 'flex-1'}`}>
                   <div className="flex items-center gap-2">
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-ink"><Icon className="h-4 w-4" aria-hidden="true" strokeWidth={1.75} /></span>
                     <h3 className="font-display text-[17px] font-bold text-ink">{title}</h3>
