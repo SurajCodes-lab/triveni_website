@@ -55,44 +55,53 @@ const busFloor = (seats) => {
 
 /* ------------------------------------------------------------------ 1. hero */
 
+// The redBus pattern, as the client asked for it: the search card IS the first
+// screen. The photograph is a band behind a short headline; the booking engine
+// sits on that band and runs past its bottom edge onto the white page, so the
+// whole card - tabs, fields, button - is inside the first viewport on a phone
+// and on a laptop. The previous hero stacked eyebrow, brand line, ranking H1,
+// a paragraph and three trust lines above the engine, which pushed the engine
+// to 536px on a 390px-wide phone: the top of the form, nothing else.
+//
+// What survives from the SEO side: the H1 is still the ranking sentence
+// ("Outstation cabs ... ₹11/km", rate from the card), kept as a short line.
+// The brand headline the brief gives is the one display line above it. The
+// trust points move to the strip immediately under the engine, where they
+// read as "why trust this form" rather than as hero copy - the Trust strip
+// directly beneath the hero carries them, so the hero does not repeat them.
+
 function Hero({ cities }) {
   return (
-    <section className="relative isolate overflow-hidden bg-canvas-ink text-white">
-      <Image
-        src="/images/HERO_SECTION_MAIN_PAGE.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-[center_40%]"
-      />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/70 via-slate-950/55 to-slate-950/85" />
-      <Container width="wide" className="pb-8 pt-10 md:pb-14 md:pt-16">
-        <div className="max-w-2xl">
-          <Eyebrow tone="brand">North India by road, since 2015</Eyebrow>
-          {/* The brand line is the visual lead; the H1 stays the commercial
-              sentence the page ranked with ("Outstation cabs ... ₹11/km"),
-              because the brief asks for the headline AND for heading relevance
-              to be preserved, and only one of those can be the H1. The sedan
-              rate in it is read from the card, not typed. */}
-          <p className="mt-3 font-display text-[length:var(--text-hero)] font-extrabold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] md:text-5xl">
+    <section className="relative isolate bg-canvas">
+      {/* photo band - fixed height so the engine's position is predictable */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-[300px] overflow-hidden bg-canvas-ink md:h-[380px]">
+        <Image
+          src="/images/HERO_SECTION_MAIN_PAGE.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_45%]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/55 to-slate-950/80" />
+      </div>
+
+      <Container width="wide" className="pt-7 md:pt-12">
+        <div className="max-w-3xl text-white">
+          <p className="font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[var(--tracking-tight)] md:text-[2.75rem]">
             Every journey starts with Triveni.
           </p>
-          <h1 className="mt-3 text-xl font-semibold leading-snug text-slate-100 md:text-2xl">
-            Outstation cabs. Your next trip starts at <span className="text-brand">₹{PER_KM.sedan}/km.</span>
+          <h1 className="mt-2 text-[15px] font-semibold leading-snug text-slate-100 md:text-lg">
+            Outstation cabs across North India. Your next trip starts at{' '}
+            <span className="text-brand">₹{PER_KM.sedan}/km</span>, published, no surge.
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200">
-            Chauffeur-driven cars, tempo travellers and coaches across North India, at published per-kilometre fares. Tell us the trip; we confirm the fare and what it includes.
-          </p>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-200">
-            <li className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-brand" aria-hidden="true" />{VERIFIED.ratingValue} on Google, {VERIFIED.reviewCount} reviews</li>
-            <li className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-brand" aria-hidden="true" />Verified drivers</li>
-            <li className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-brand" aria-hidden="true" />Dispatch answers 24x7</li>
-          </ul>
         </div>
-        <div className="mt-8 md:mt-10">
+
+        {/* the card runs past the band's bottom edge onto the page */}
+        <div className="mt-5 md:mt-8">
           <BookingEngine cities={cities} />
         </div>
+
       </Container>
     </section>
   );
