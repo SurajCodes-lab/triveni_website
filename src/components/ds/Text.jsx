@@ -48,10 +48,16 @@ export function Price({ amount, qualifier = 'exact', unit, size = 'md', tone = '
   return (
     <span className={`inline-flex items-baseline gap-1.5 ${color} ${className}`.trim()}>
       {qualifier === 'from' && <span className="text-sm font-medium text-ink-muted">from</span>}
-      <span className={`font-display font-bold tabular-nums tracking-[var(--tracking-tight)] leading-none ${figure}`}>
-        <span aria-hidden="true">₹</span>
-        <span className="sr-only">Rupees </span>
-        {groupDigits(amount)}
+      {/* One text node. An earlier version split the rupee sign from the
+          digits and added an sr-only "Rupees" - but sr-only text still copies,
+          so plain-text extraction read "₹ / Rupees / 3,300" on three lines.
+          The label speaks the amount for assistive tech; the copied text is
+          exactly what the eye sees. */}
+      <span
+        className={`font-display font-bold tabular-nums tracking-[var(--tracking-tight)] leading-none ${figure}`}
+        aria-label={`${groupDigits(amount)} rupees`}
+      >
+        {`₹${groupDigits(amount)}`}
       </span>
       {unit && <span className="text-sm font-medium text-ink-muted">{unit}</span>}
     </span>

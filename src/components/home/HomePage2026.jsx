@@ -199,7 +199,10 @@ function PopularRoutes({ popularRoutes }) {
               <Card as="article" interactive padding="md" className="h-full">
                 <Link href={canonical(slug)} className="flex h-full flex-col focus-visible:outline-none">
                   <p className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-                    {r.from}<ArrowRight className="h-4 w-4 text-ink-faint" aria-hidden="true" />{r.to}
+                    {r.from}
+                    <ArrowRight className="h-4 w-4 text-ink-faint" aria-hidden="true" />
+                    <span className="sr-only"> to </span>
+                    {r.to}
                   </p>
                   <p className="mt-1 text-[13px] text-ink-muted">{r.distance} · {r.time}</p>
                   <div className="mt-4 flex items-end justify-between gap-3">
