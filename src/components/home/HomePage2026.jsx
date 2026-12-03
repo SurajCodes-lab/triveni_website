@@ -274,7 +274,7 @@ const DESTINATION_GROUPS = [
     { name: 'Shimla', href: '/shimla', img: '/images/sightseeing/Shimla/shimla_hero_section.jpg' },
     { name: 'Manali', href: '/manali', img: '/images/sightseeing/Manali/Manali_hero_section.jpg' },
     { name: 'Nainital', href: '/nainital', img: '/images/sightseeing/Nainital/Nainital_hero_section.jpg' },
-    { name: 'Mussoorie', href: '/mussoorie', img: '/images/sightseeing/Mussoorie/Mussoorie_hero_section.jpg' },
+    { name: 'Mussoorie', href: '/mussoorie', img: '/images/sightseeing/Mussoorie/Mussoorie_Hero_section.jpg' },
   ] },
   { label: 'Heritage', icon: Landmark, items: [
     { name: 'Agra', href: '/agra', img: '/images/sightseeing/Agra/Agra_Hero_section.jpg' },
