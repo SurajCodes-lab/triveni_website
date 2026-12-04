@@ -50,11 +50,13 @@ export default function TourPackagePage2026({ slug, packageInfo, content, faqs =
   return (
     <TrackingProvider slug={slug} packageTitle={packageInfo.title}>
       <main className="bg-canvas">
-        <SetStickyCta price={packageInfo.price ? `${packageInfo.price} pp` : undefined} label={packageInfo.title} whatsappText={whatsappText} />
+        <SetStickyCta price={packageInfo.price ? `${packageInfo.price} per person` : undefined} label={packageInfo.title} whatsappText={whatsappText} />
 
         {/* ----------------------------------------------------------- hero */}
-        <header className="relative isolate bg-canvas">
-          <div className="absolute inset-x-0 top-0 -z-10 h-[340px] overflow-hidden bg-canvas-ink md:h-[420px]">
+        <header className="bg-canvas">
+          {/* the photo band grows with its text, so a long intro never runs past the photograph; the card below overlaps it */}
+          <div className="relative isolate bg-canvas-ink pb-28 md:pb-32">
+          <div className="absolute inset-0 -z-10 overflow-hidden">
             <Image src={packageInfo.image} alt={content.h1} fill priority sizes="100vw" className="object-cover object-center" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/55 to-slate-950/85" />
           </div>
@@ -84,8 +86,11 @@ export default function TourPackagePage2026({ slug, packageInfo, content, faqs =
               </ul>
             </div>
 
+          </Container>
+          </div>
+          <Container width="wide" className="relative z-10 -mt-20 md:-mt-24">
             {/* the booking card overhangs the band */}
-            <div className="mt-6 md:mt-8">
+            <div>
               <div className="rounded-panel border border-line bg-canvas p-4 shadow-[var(--elev-3)] sm:p-5">
                 <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
                   <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
@@ -216,7 +221,7 @@ export default function TourPackagePage2026({ slug, packageInfo, content, faqs =
                 <h2 className="font-display text-2xl font-bold text-ink">Why Book {packageInfo.title} with Triveni Cabs™?</h2>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                   {[
-                    [Star, 'Published rates', `The price on this page is the price for all ${packageInfo.destination} tour packages`],
+                    [Star, 'Published rates', 'The per-person price is printed on this page and confirmed in writing before you pay'],
                     [CheckCircle, 'Instant Confirmation', 'Book online and get immediate confirmation'],
                     [Users, 'Experienced Guides', 'Local expert guides for authentic experiences'],
                     [Car, 'Comfortable Travel', 'AC vehicles with experienced drivers'],

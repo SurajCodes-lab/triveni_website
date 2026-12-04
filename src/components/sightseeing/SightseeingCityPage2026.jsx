@@ -127,8 +127,10 @@ export default function SightseeingCityPage2026({ city, initialTours = [], nearb
       <SetStickyCta price={fromFare ? `From ₹${fromFare.toLocaleString('en-IN')}` : undefined} label={`${cityName} sightseeing`} whatsappText={cityWhatsappText} />
 
       {/* ----------------------------------------------------------- hero */}
-      <header className="relative isolate bg-canvas">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[300px] overflow-hidden bg-canvas-ink md:h-[380px]">
+      <header className="bg-canvas">
+        {/* the photo band grows with its text, so a long intro never runs past the photograph; the card below overlaps it */}
+        <div className="relative isolate bg-canvas-ink pb-28 md:pb-32">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
           <Image src={heroImage} alt={`${cityName} Sightseeing Tours`} fill priority quality={80} sizes="100vw" className="object-cover object-center" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/55 to-slate-950/85" />
         </div>
@@ -153,7 +155,10 @@ export default function SightseeingCityPage2026({ city, initialTours = [], nearb
             </p>
           </div>
 
-          <div className="mt-6 md:mt-8">
+        </Container>
+        </div>
+        <Container width="wide" className="relative z-10 -mt-20 md:-mt-24">
+          <div>
             <SightseeingEnquiry
               subject={`${cityName} sightseeing`}
               heading={`Plan a ${cityName} day with a driver`}

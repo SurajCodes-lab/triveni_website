@@ -113,8 +113,10 @@ export default function SightseeingTourPage2026({ tour, cityLabel = null, citySl
       <SetStickyCta price={fromFare ? `From ₹${fromFare.toLocaleString('en-IN')}` : undefined} label={tour.name} whatsappText={bookingMessage} />
 
       {/* ----------------------------------------------------------- hero */}
-      <header className="relative isolate bg-canvas">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[320px] overflow-hidden bg-canvas-ink md:h-[400px]">
+      <header className="bg-canvas">
+        {/* the photo band grows with its text, so a long intro never runs past the photograph; the card below overlaps it */}
+        <div className="relative isolate bg-canvas-ink pb-28 md:pb-32">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
           {tour.heroImage && <Image src={tour.heroImage} alt={tour.name} fill priority fetchPriority="high" quality={75} sizes="100vw" className="object-cover object-center" />}
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/55 to-slate-950/85" />
         </div>
@@ -146,7 +148,10 @@ export default function SightseeingTourPage2026({ tour, cityLabel = null, citySl
             </ul>
           </div>
 
-          <div className="mt-6 md:mt-8">
+        </Container>
+        </div>
+        <Container width="wide" className="relative z-10 -mt-20 md:-mt-24">
+          <div>
             <SightseeingEnquiry
               subject={tour.name}
               heading={`Get a written fare for the ${tour.name}`}
