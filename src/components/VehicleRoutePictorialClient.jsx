@@ -60,7 +60,7 @@ export default function VehicleRoutePictorialClient({ data }) {
   ].filter(Boolean);
 
   return (
-    <div className="bg-white text-slate-900">
+    <main className="bg-canvas text-ink">
       <SetStickyCta
         price={`From ₹${groupDigits(v.lowPrice)}/km`}
         label={`${origin} → ${destination}`}
@@ -123,7 +123,7 @@ export default function VehicleRoutePictorialClient({ data }) {
 
       {/* ── Route stops timeline ── */}
       {Array.isArray(routeDescription?.stops) && routeDescription.stops.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <section className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
           <SectionHead
             eyebrow="On the way"
             title={`Where the vehicle stops between ${origin} and ${destination}`}
@@ -132,9 +132,9 @@ export default function VehicleRoutePictorialClient({ data }) {
           />
           <RouteStepper origin={origin} destination={destination} stops={routeDescription.stops} accent={accent} />
           {routeDescription.roadConditions && (
-            <div className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <div className="mt-7 rounded-2xl border border-line bg-canvas-2 p-5">
               <Eyebrow accent={accent}>Road conditions</Eyebrow>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-slate-700">{routeDescription.roadConditions}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-secondary">{routeDescription.roadConditions}</p>
             </div>
           )}
         </section>
@@ -162,7 +162,7 @@ export default function VehicleRoutePictorialClient({ data }) {
 
       {/* ── The fleet, in photographs ── */}
       {fleet.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">
+        <section className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 pt-[var(--space-section)] md:pt-[var(--space-section-md)]">
           <SectionHead
             eyebrow="The fleet"
             title={`Which ${v.heroLabel.toLowerCase()} seater suits your group for ${destination}`}
@@ -191,8 +191,8 @@ export default function VehicleRoutePictorialClient({ data }) {
 
       {/* ── Sightseeing at the destination ── */}
       {sightseeing.length > 0 && (
-        <section className="border-y border-slate-200 bg-slate-50">
-          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <section className="border-y border-line bg-canvas-2">
+          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
             <SectionHead
               eyebrow={`In ${destination}`}
               title="What the vehicle covers once you arrive"
@@ -214,7 +214,7 @@ export default function VehicleRoutePictorialClient({ data }) {
 
       {/* ── Related routes ── */}
       {relatedRoutes.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <section className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
           <SectionHead
             eyebrow="Other routes"
             title={`More trips from ${origin}`}
@@ -260,6 +260,6 @@ export default function VehicleRoutePictorialClient({ data }) {
       >
         <QuickEnquiryForm fromCity={origin} toCity={destination} pageType="route" />
       </CtaBand>
-    </div>
+    </main>
   );
 }

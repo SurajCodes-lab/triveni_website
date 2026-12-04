@@ -12,9 +12,10 @@
  * in five places cannot drift that way.
  *
  * Self-contained styling for the same reason: it has to look the same on a
- * pictorial page and a tempo page, and the tempo clients cannot reach the kit.
- * `accent` is the raw colour string the kit passes around, used only for the
- * eyebrow rule, and it falls back to a neutral so a caller may omit it.
+ * pictorial page and a tempo page. Phase 7 of the redesign moved the classes
+ * onto the design tokens (which are global), so it now matches the redesigned
+ * templates and the older ones alike. `accent` is still accepted so callers
+ * compile; it no longer paints anything.
  *
  * Every string rendered here comes from vehicleTypeData.js via
  * getGroupVehicleProfile. Nothing is composed or inferred in this file.
@@ -50,22 +51,19 @@ export default function GroupVehicleProfileSection({
   ].filter(Boolean);
 
   return (
-    <section className="border-y border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <p
-          className="text-[11px] font-semibold uppercase tracking-[0.18em]"
-          style={{ color: accent }}
-        >
+    <section className="border-y border-line bg-canvas">
+      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-[var(--space-section)] sm:px-6 md:py-[var(--space-section-md)]">
+        <p className="text-xs font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
           The vehicle
         </p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h2 className="mt-2 font-display text-[length:var(--text-section)] font-bold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-ink md:text-3xl">
           {where
             ? `What a ${name} is, and who hires one ${/ to /i.test(where) ? 'on the' : 'in'} ${where}${/ to /i.test(where) ? ' route' : ''}`
             : `What a ${name} is, and who books one`}
         </h2>
 
         {profile.intro && (
-          <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-slate-700">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-secondary">
             {profile.intro}
           </p>
         )}
@@ -75,13 +73,13 @@ export default function GroupVehicleProfileSection({
             {specs.map((s) => (
               <div
                 key={s.label}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                className="rounded-2xl border border-line bg-canvas-2 p-5"
               >
-                <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <dt className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
                   <s.icon className="h-4 w-4" aria-hidden="true" />
                   {s.label}
                 </dt>
-                <dd className="mt-2 text-[15px] font-semibold text-slate-900">{s.value}</dd>
+                <dd className="mt-2 font-display text-base font-bold text-ink">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -89,14 +87,14 @@ export default function GroupVehicleProfileSection({
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {Array.isArray(profile.idealFor) && profile.idealFor.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+            <div className="rounded-2xl border border-line bg-canvas-2 p-6">
+              <h3 className="text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
                 {where ? `Booked most often in ${where} for` : 'Booked most often for'}
               </h3>
               <ul className="mt-4 space-y-2">
                 {profile.idealFor.map((use) => (
-                  <li key={use} className="flex gap-2 text-[15px] leading-relaxed text-slate-700">
-                    <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                  <li key={use} className="flex gap-2 text-[15px] leading-relaxed text-ink-secondary">
+                    <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-strong" />
                     <span>{use}</span>
                   </li>
                 ))}
@@ -110,12 +108,12 @@ export default function GroupVehicleProfileSection({
               the question somebody weighing an Urbania against a Maharaja for
               the same city came to answer. */}
           {profile.comparison && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
-              <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
+            <div className="rounded-2xl border border-line bg-brand-soft p-6">
+              <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink">
                 <GitCompare className="h-4 w-4" aria-hidden="true" />
                 Tempo, Urbania or Maharaja?
               </h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-slate-700">
+              <p className="mt-4 text-[15px] leading-relaxed text-ink-secondary">
                 {profile.comparison}
               </p>
             </div>

@@ -8,12 +8,10 @@
  * of the same JSX drifting apart, and the last two times content was added to
  * a family here the mistake was a client that got missed.
  *
- * Self-contained styling, because the families that need this look nothing
- * like each other — the hire pages, the one-way cab pages, the trip-cost pages
- * and the group-vehicle pictorial pages have four different visual languages
- * and three different UI kits between them. `accent` is the raw colour string
- * the pictorial kit passes around and falls back to a neutral, so a caller may
- * ignore it.
+ * Self-contained styling, on the design tokens since Phase 7 of the redesign
+ * (the tokens are global, so this reads the same on a redesigned page and an
+ * older one). `accent` is still accepted so callers compile; it no longer
+ * paints anything.
  *
  * Every string rendered here is read from distanceData.js via
  * getCorridorNotes. Nothing is composed, inferred or reworded in this file,
@@ -77,21 +75,18 @@ export default function CorridorNotesSection({
     .join(' — ');
 
   return (
-    <section className="border-y border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <p
-          className="text-[11px] font-semibold uppercase tracking-[0.18em]"
-          style={{ color: accent }}
-        >
+    <section className="border-y border-line bg-canvas-2">
+      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-[var(--space-section)] sm:px-6 md:py-[var(--space-section-md)]">
+        <p className="text-xs font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
           The drive
         </p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h2 className="mt-2 font-display text-[length:var(--text-section)] font-bold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-ink md:text-3xl">
           {title}
         </h2>
 
         {routeLine && (
-          <p className="mt-4 flex items-start gap-2 text-[15px] leading-relaxed text-slate-600">
-            <Route className="mt-[3px] h-4 w-4 shrink-0" aria-hidden="true" />
+          <p className="mt-4 flex items-start gap-2 text-base leading-relaxed text-ink-secondary">
+            <Route className="mt-[3px] h-4 w-4 shrink-0 text-brand-strong" aria-hidden="true" />
             <span>{routeLine}</span>
           </p>
         )}
@@ -102,20 +97,15 @@ export default function CorridorNotesSection({
               key={b.label}
               className={
                 b.tone === 'amber'
-                  ? 'rounded-2xl border border-amber-200 bg-amber-50/60 p-6'
-                  : 'rounded-2xl border border-slate-200 bg-slate-50 p-6'
+                  ? 'rounded-2xl border border-line bg-brand-soft p-6'
+                  : 'rounded-2xl border border-line bg-canvas p-6'
               }
             >
-              <h3
-                className={
-                  'flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] ' +
-                  (b.tone === 'amber' ? 'text-amber-700' : 'text-slate-500')
-                }
-              >
+              <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
                 <b.icon className="h-4 w-4" aria-hidden="true" />
                 {b.label}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{b.body}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{b.body}</p>
             </div>
           ))}
         </div>

@@ -45,7 +45,7 @@ export default function VehicleCityPictorialClient({ data }) {
   const trackKey = `city_${v.slug}_${cityData.slug}`;
 
   return (
-    <div className="bg-white text-slate-900">
+    <main className="bg-canvas text-ink">
       <SetStickyCta
         price={`From ₹${groupDigits(v.lowPrice)}/km`}
         label={`${v.heroLabel} · ${cityData.name}`}
@@ -86,7 +86,7 @@ export default function VehicleCityPictorialClient({ data }) {
       </QuickAnswer>
 
       {/* ── Why this city ── */}
-      <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <section className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
         <div className="grid gap-8 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12">
           <div>
             <SectionHead
@@ -94,12 +94,12 @@ export default function VehicleCityPictorialClient({ data }) {
               title={`Group travel from ${cityData.name}`}
               accent={accent}
             />
-            <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-4 text-base leading-relaxed text-ink-secondary">
               {cityData.description} For a group, the practical advantage of one {v.type.toLowerCase()} over
               several cars is that everybody arrives together, the luggage travels in one place, and there is
               a single fare rather than four to reconcile at the end.
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-3 text-base leading-relaxed text-ink-secondary">
               The same vehicle and driver stay with you for the whole itinerary, including sightseeing once
               you arrive. On a hill route that matters more than it sounds — arranging local transport at the
               destination at short notice is both dearer and less reliable.
@@ -111,17 +111,17 @@ export default function VehicleCityPictorialClient({ data }) {
                 { label: 'Fleet range', value: v.capacity, icon: 'Users' },
                 { label: 'Local package', value: v.localKm, icon: 'Clock' },
               ].map((f) => (
-                <div key={f.label} className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                  <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <div key={f.label} className="rounded-xl border border-line bg-canvas-2 p-3.5">
+                  <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
                     <Icon name={f.icon} className="h-3.5 w-3.5" />
                     {f.label}
                   </dt>
-                  <dd className="mt-1 text-sm font-bold text-slate-900">{f.value}</dd>
+                  <dd className="mt-1 font-display text-sm font-bold text-ink">{f.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl ring-1 ring-slate-200">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line shadow-[var(--elev-2)]">
             <Image
               src={fleet[0]?.image || cityData.image}
               alt={`${v.type} interior`}
@@ -153,8 +153,8 @@ export default function VehicleCityPictorialClient({ data }) {
           collect, and whether the road takes the length, decide the booking
           before the rate does. */}
       {cityLocal && (
-        <section className="border-y border-slate-200 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <section className="border-y border-line bg-canvas-2">
+          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
             <SectionHead
               eyebrow="On the ground"
               title={`Hiring a group vehicle in ${cityData.name}`}
@@ -163,38 +163,38 @@ export default function VehicleCityPictorialClient({ data }) {
 
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {cityLocal.boarding && (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <div className="rounded-2xl border border-line bg-canvas p-6">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
                     Where the group gets on
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.boarding}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{cityLocal.boarding}</p>
                 </div>
               )}
 
               {cityLocal.terrain && (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <div className="rounded-2xl border border-line bg-canvas p-6">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
                     What the roads out allow
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.terrain}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{cityLocal.terrain}</p>
                 </div>
               )}
 
               {cityLocal.groupMix && (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <div className="rounded-2xl border border-line bg-canvas p-6">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
                     What groups here travel for
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.groupMix}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{cityLocal.groupMix}</p>
                 </div>
               )}
 
               {cityLocal.localNote && (
-                <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
+                <div className="rounded-2xl border border-line bg-brand-soft p-6">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink">
                     Worth knowing before you book
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{cityLocal.localNote}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{cityLocal.localNote}</p>
                 </div>
               )}
             </div>
@@ -211,8 +211,8 @@ export default function VehicleCityPictorialClient({ data }) {
 
       {/* ── Top routes from this city ── */}
       {topDestinations.length > 0 && (
-        <section className="border-y border-slate-200 bg-slate-50">
-          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <section className="border-y border-line bg-canvas-2">
+          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
             <SectionHead
               eyebrow="Popular trips"
               title={`Where groups go from ${cityData.name}`}
@@ -229,7 +229,7 @@ export default function VehicleCityPictorialClient({ data }) {
               }))}
             />
             {routes.length > 9 && (
-              <p className="mt-6 text-sm text-slate-600">
+              <p className="mt-6 text-sm text-ink-secondary">
                 Plus {routes.length - 9} more routes from {cityData.name} — call us for anything not listed.
               </p>
             )}
@@ -238,7 +238,7 @@ export default function VehicleCityPictorialClient({ data }) {
       )}
 
       {/* ── Fleet gallery ── */}
-      <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <section className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
         <SectionHead
           eyebrow="The fleet"
           title={`Which ${v.heroLabel.toLowerCase()} suits your group`}
@@ -259,14 +259,13 @@ export default function VehicleCityPictorialClient({ data }) {
 
       {/* ── Editorial gallery: the fleet in context, plus where it goes ── */}
       {(fleet.length > 0 || topDestinations.length > 0) && (
-        <section className="border-y border-slate-200 bg-slate-900 text-white">
-          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <section className="border-y border-line bg-canvas-2">
+          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
             <SectionHead
               eyebrow="In pictures"
               title="What you are actually booking"
               sub={`The vehicles we run in ${cityData.name} and the places they most often go.`}
               accent={accent}
-              onDark
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -275,7 +274,7 @@ export default function VehicleCityPictorialClient({ data }) {
                   img: d.img, title: d.name, caption: `${d.type} · from ${cityData.name}`,
                 })),
               ].slice(0, 12).map((g, i) => (
-                <figure key={`${g.title}-${i}`} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                <figure key={`${g.title}-${i}`} className="group overflow-hidden rounded-2xl border border-line bg-canvas">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
                       src={g.img}
@@ -286,8 +285,8 @@ export default function VehicleCityPictorialClient({ data }) {
                     />
                   </div>
                   <figcaption className="p-4">
-                    <p className="text-sm font-bold" style={{ color: accent }}>{g.title}</p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-white/70">{g.caption}</p>
+                    <p className="font-display text-sm font-bold text-ink">{g.title}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{g.caption}</p>
                   </figcaption>
                 </figure>
               ))}
@@ -324,8 +323,8 @@ export default function VehicleCityPictorialClient({ data }) {
 
       {/* ── Other cities ── */}
       {allCities.length > 1 && (
-        <section className="border-t border-slate-200 bg-slate-50">
-          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <section className="border-t border-line bg-canvas">
+          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 sm:px-6 py-[var(--space-section)] md:py-[var(--space-section-md)]">
             <SectionHead
               eyebrow="Other cities"
               title={`${v.heroLabel} elsewhere in North India`}
@@ -366,6 +365,6 @@ export default function VehicleCityPictorialClient({ data }) {
       >
         <QuickEnquiryForm fromCity={cityData.name} pageType="city" />
       </CtaBand>
-    </div>
+    </main>
   );
 }
