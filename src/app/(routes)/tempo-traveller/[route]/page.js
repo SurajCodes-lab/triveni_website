@@ -15,7 +15,9 @@ import { generateTempoServiceSchema } from '@/lib/seo/schema-generators';
 import { VERIFIED } from '@/lib/seo/business-rating';
 import { getRatingAndReviews, getYatraReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
-import DynamicTempoRoutesClient from '@/components/DynamicTempoRoutes';
+// Phase 8 of the redesign: the route template is TempoRoutePage2026 (same props).
+// DynamicTempoRoutes stays in the tree unused; a one-line swap restores it.
+import TempoRoutePage2026 from '@/components/tempo/TempoRoutePage2026';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
 import { resolveRouteMetrics } from '@/utilis/routeMetrics';
 // Phase 5 of the redesign: the city page renders through TempoCityPage2026.
@@ -939,8 +941,8 @@ export default async function TempoTravellerRoutePage({ params }) {
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "INR",
-      "lowPrice": "23",
-      "highPrice": "35",
+      "lowPrice": String(rateFrom('deluxe', 9)),
+      "highPrice": String(rateFrom('deluxe', 26)),
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
         "priceCurrency": "INR",
@@ -1064,7 +1066,7 @@ export default async function TempoTravellerRoutePage({ params }) {
   const routeArticleSchema = getArticleSchema({
     slug: `tempo-traveller/${route}`,
     headline: `${originFormatted} to ${destinationFormatted} Tempo Traveller (2026) — Fare, Seater Options & Booking Guide`,
-    description: `Complete guide to booking a 12-26 seater AC tempo traveller from ${originFormatted} to ${destinationFormatted}${routeDesc?.distance ? ` (${routeDesc.distance})` : ''}. Fares from ₹25/km, all-inclusive of fuel, driver and tolls.`,
+    description: `Complete guide to booking a 12-26 seater AC tempo traveller from ${originFormatted} to ${destinationFormatted}${routeDesc?.distance ? ` (${routeDesc.distance})` : ''}. Fares from ₹${rateFrom('deluxe', 9)}/km, all-inclusive of fuel and driver.`,
     image: '/images/tempo_hero_section.jpg',
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
@@ -1089,7 +1091,7 @@ export default async function TempoTravellerRoutePage({ params }) {
     },
     "offers": {
       "@type": "Offer",
-      "price": "23",
+      "price": String(rateFrom('deluxe', 9)),
       "priceCurrency": "INR",
       "url": `https://www.trivenicabs.in/tempo-traveller/${route}`,
       "availability": "https://schema.org/InStock"
@@ -1130,7 +1132,7 @@ export default async function TempoTravellerRoutePage({ params }) {
         id="tempo-service"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          ...generateTempoServiceSchema(originFormatted, destinationFormatted, '23', '12-26'),
+          ...generateTempoServiceSchema(originFormatted, destinationFormatted, String(rateFrom('deluxe', 9)), '12-26'),
           brand: { "@type": "Brand", "name": "Triveni Cabs™" },
           ...getRatingAndReviews(route, 'tempo')
         }) }}
@@ -1142,7 +1144,7 @@ export default async function TempoTravellerRoutePage({ params }) {
 
       {/* routeDescription is looked up here rather than in the client, so the
           265 KB tempoTravellerData module stays out of the browser bundle. */}
-      <DynamicTempoRoutesClient
+      <TempoRoutePage2026
         data={{
           ...pageData,
           routeDescription: routeDescriptions[route] || null,
