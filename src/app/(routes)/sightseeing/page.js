@@ -1,6 +1,8 @@
 // src/app/sightseeing/page.js
 
-import SightseeingMainClient from './SightseeingMainClient';
+// Phase 9 of the redesign: the hub renders SightseeingHubPage2026 (same props).
+// SightseeingMainClient stays in the tree unused; a one-line swap restores it.
+import SightseeingHubPage2026 from '@/components/sightseeing/SightseeingHubPage2026';
 import { getAllTours, tourCategories, featuredTours } from '@/utilis/sightseeingData';
 import AEOHead from '@/components/seo/AEOHead';
 // May 2026 SEO overhaul: real reviews + brand entity
@@ -119,7 +121,7 @@ export default function SightseeingPage() {
           hidden text. It was also redundant: this page's client component is
           server-rendered, and every string the block contained was verified
           present in the visible HTML without it. */}
-      <SightseeingMainClient data={pageData} faqData={faqData} />
+      <SightseeingHubPage2026 data={pageData} faqData={faqData} />
     </>
   );
 }

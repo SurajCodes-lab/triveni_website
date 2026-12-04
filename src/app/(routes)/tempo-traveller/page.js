@@ -1,5 +1,7 @@
 // app/tempo-traveller/page.js
-import TempoMainClient from "@/components/TempoMainClient";
+// Phase 9 of the redesign: the hub renders TempoHubPage2026 (same props).
+// TempoMainClient stays in the tree unused; a one-line swap restores it.
+import TempoHubPage2026 from "@/components/tempo/TempoHubPage2026";
 import { getRatingAndReviews } from "@/lib/seo/review-helpers";
 import {
   getSpeakableSchema,
@@ -342,5 +344,5 @@ export default function TempoTravellerPage() {
     ],
   };
 
-  return <TempoMainClient faqData={faqData} jsonLd={jsonLd} />;
+  return <TempoHubPage2026 faqData={faqData} jsonLd={jsonLd} />;
 }

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { User, Phone, Calendar, Users, Mail, ChevronDown, Lock, Shield } from '@/components/ui/icons';
 import { trackFormSubmission, trackFormInteraction } from '@/utilis/analytics';
+import { VERIFIED } from '@/lib/seo/business-rating';
 
 const STORAGE_KEY = 'triveni_enquiry_draft';
 
@@ -219,8 +220,11 @@ export default function QuickEnquiryForm({ fromCity = '', toCity = '', pageType 
   const inputBase =
     'w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 pl-11 text-white placeholder-white/50 focus:outline-none focus:border-[#FACF2D]/60 focus:ring-1 focus:ring-[#FACF2D]/30 transition-colors text-sm';
 
+  // Phase 9 of the redesign: a solid ink ground of its own. The form is styled for a dark surface (white text on
+  // translucent white) and had relied on every host page being dark; the redesigned pages are light, and the
+  // form sat invisible inside their white cards.
   return (
-    <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-5 sm:p-6 w-full max-w-md">
+    <div className="bg-canvas-ink rounded-2xl border border-white/10 p-5 sm:p-6 w-full max-w-md">
       {/* Returning visitor nudge */}
       {isReturning && (
         <div className="mb-3 px-3 py-2 bg-[#FACF2D]/10 border border-[#FACF2D]/20 rounded-lg">
@@ -415,7 +419,7 @@ export default function QuickEnquiryForm({ fromCity = '', toCity = '', pageType 
 
       {/* Trust Line */}
       <p className="text-center text-white/50 text-xs mt-3">
-        4.9&#9733; Rated &middot; 10,000+ Trips &middot; Instant Confirmation
+        {VERIFIED.ratingValue}&#9733; on {VERIFIED.source} &middot; {VERIFIED.reviewCount.toLocaleString('en-IN')} reviews
       </p>
     </div>
   );

@@ -7449,7 +7449,7 @@ export const sightseeingTours = {
                 "/images/sightseeing/Manali/Atal tunnel ,.jpg",
                 "/images/sightseeing/Manali/Mall_Road.jpg",
                 "/images/sightseeing/Manali/Kullu Valley.jpg",
-                "/images/sightseeing/Manali/Rohtang Pass_13,050 ft elevation with panoramic Himalayan views.jpg"
+                "/images/sightseeing/Manali/Rohtang_Pass_13050_ft_elevation_with_panoramic_Himalayan_views.jpg"
           ],
           "tips": [
                 "Carry warm clothing year-round as Solang and the tunnel area stay cold",
@@ -10509,10 +10509,10 @@ export const sightseeingTours = {
         "/images/sightseeing/Manali/Hidimba Temple.jpg",
         "/images/sightseeing/Manali/Old Manali.jpg",
         "/images/sightseeing/Manali/Vashisht , manali.jpg",
-        "/images/sightseeing/Manali/Rohtang Pass_13,050 ft elevation with panoramic Himalayan views.jpg",
+        "/images/sightseeing/Manali/Rohtang_Pass_13050_ft_elevation_with_panoramic_Himalayan_views.jpg",
         "/images/sightseeing/Manali/Gulaba_Snow point with adventure activities.jpg",
         "/images/sightseeing/Manali/Solang Valley_Paragliding, zorbing, skiing, ropeway.jpg",
-        "/images/sightseeing/Manali/Snow activities_Skiing, snowboarding, sledding at Rohtang.jpg",
+        "/images/sightseeing/Manali/Snow_activities_Skiing_snowboarding_sledding_at_Rohtang.jpg",
         "/images/sightseeing/Manali/Atal tunnel ,.jpg",
         "/images/sightseeing/Manali/Kullu Valley.jpg",
         "/images/sightseeing/Manali/nagar castle.jpeg",
@@ -10742,11 +10742,11 @@ export const sightseeingTours = {
       bestTimeToVisit: "May-November (Rohtang Pass closed December-April due to heavy snowfall)",
       difficulty: "Moderate to Challenging",
       category: "Adventure & High Altitude",
-      heroImage: "/images/sightseeing/Manali/Rohtang Pass_13,050 ft elevation with panoramic Himalayan views.jpg",
-      images: ["/images/sightseeing/Manali/Rohtang Pass_13,050 ft elevation with panoramic Himalayan views.jpg",
+      heroImage: "/images/sightseeing/Manali/Rohtang_Pass_13050_ft_elevation_with_panoramic_Himalayan_views.jpg",
+      images: ["/images/sightseeing/Manali/Rohtang_Pass_13050_ft_elevation_with_panoramic_Himalayan_views.jpg",
         "/images/sightseeing/Manali/Atal tunnel ,.jpg",
         "/images/sightseeing/Manali/Gulaba_Snow point with adventure activities.jpg",
-        "/images/sightseeing/Manali/Snow activities_Skiing, snowboarding, sledding at Rohtang.jpg",
+        "/images/sightseeing/Manali/Snow_activities_Skiing_snowboarding_sledding_at_Rohtang.jpg",
         "/images/sightseeing/Manali/Rahala Falls.jpg"
       ],
       tips: [
