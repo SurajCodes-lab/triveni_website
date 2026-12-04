@@ -96,9 +96,6 @@ function TourCard({ tour, featured = false }) {
 export default function SightseeingHubPage2026({ data, faqData = [] }) {
   const allTours = data.allTours || [];
   const featuredTours = data.featuredTours || [];
-  // the lowest SEDAN fare: the figure every tour card already shows, so the hero introduces no new number
-  const fares = allTours.map((t) => t.price?.sedan).filter((n) => typeof n === 'number' && n > 0);
-  const fromFare = fares.length ? Math.min(...fares) : null;
 
   return (
     <main className="bg-canvas text-ink" itemScope itemType="https://schema.org/CollectionPage">
@@ -135,7 +132,9 @@ export default function SightseeingHubPage2026({ data, faqData = [] }) {
         <Container width="wide" className="relative z-10 -mt-20 md:-mt-24">
           <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div className="rounded-panel border border-line bg-canvas p-4 shadow-[var(--elev-3)] sm:p-5">
-              {typeof fromFare === 'number' && <p className="font-display text-2xl font-bold tabular-nums text-ink md:text-3xl">Day tours from ₹{fromFare.toLocaleString('en-IN')}</p>}
+              {/* no headline figure: the lowest sedan fare in the data is a short transfer, not a day tour, and the
+                  old hub promised no number here either - the count is the honest headline */}
+              <p className="font-display text-2xl font-bold text-ink md:text-3xl">{`${allTours.length} tours, one private car and driver`}</p>
               <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink-secondary">
                 <li className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-brand-strong" aria-hidden="true" />{VERIFIED.ratingValue} on {VERIFIED.source}, {VERIFIED.reviewCount.toLocaleString('en-IN')} reviews</li>
                 <li className="inline-flex items-center gap-1.5"><CheckCircle className="h-4 w-4 text-brand-strong" aria-hidden="true" />Car, fuel, driver, tolls and parking in the fare</li>
