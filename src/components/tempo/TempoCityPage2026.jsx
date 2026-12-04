@@ -230,6 +230,21 @@ export default function TempoCityPage2026({ data, planningGuide = null }) {
 
       <OtherVehicleStrip slug={cityData.slug} current="tempo-traveller" place="city" />
 
+      {/* -------------------------------------------------- other cities */}
+      {Array.isArray(data.allCities) && data.allCities.length > 0 && (
+        <Section tone="muted" eyebrow="Elsewhere" title="Tempo traveller in other cities" lede="The same fleet table and the same dispatch desk, with each city's own routes and pickup notes." width="wide">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
+            {data.allCities.filter((c) => c.slug && c.slug !== cityData.slug).map((c) => (
+              <li key={c.slug}>
+                <Link href={`/tempo-traveller/${c.slug}`} className="inline-flex items-center gap-1.5 text-[15px] text-ink-secondary underline-offset-4 hover:text-ink hover:underline">
+                  {c.name}{c.routeCount ? <span className="text-xs text-ink-faint">{c.routeCount} routes</span> : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {/* -------------------------------------------------------------- FAQ */}
       {cityFaqs.length > 0 && (
         <Section eyebrow="Before you book" title={`Tempo traveller in ${city}: your questions`} width="wide">

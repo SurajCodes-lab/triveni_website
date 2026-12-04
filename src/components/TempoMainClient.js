@@ -32,6 +32,7 @@ import AuroraHeading from "@/components/ui/AuroraHeading";
 import DataTable from "@/components/ui/DataTable";
 import { trackPhoneCall, trackWhatsAppClick } from "@/utilis/analytics";
 import { groupDigits } from '@/utilis/pricing';
+import { rateFrom } from '@/utilis/groupVehicleRates';
 
 const PHONE = "7668570551";
 const WHATSAPP = "917668570551";
@@ -72,7 +73,7 @@ const fleet = [
   },
   {
     seats: "26 Seater",
-    price: "₹36–₹40/km",
+    price: `₹${rateFrom('deluxe', 26)}/km`,
     image: "/images/tempo/26_seater.jpg",
     best: "Very large groups & events",
     features: ["Push-back seats", "AC", "Music system", "Maximum capacity"],
@@ -432,7 +433,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
             </h2>
             <p className="mb-4 leading-relaxed text-slate-300/90">
               A tempo traveller on rent in North India costs between{" "}
-              <strong className="text-amber-400">₹24/km and ₹40/km</strong> depending on the seater size: a
+              <strong className="text-amber-400">₹{rateFrom('deluxe', 9)}/km and ₹{rateFrom('deluxe', 26)}/km</strong> depending on the seater size: a
               12-seater starts at ₹25/km, a 17-seater at ₹28/km, a 20-seater at
               ₹32/km, and a 26-seater at ₹36/km. These rates include the vehicle,
               fuel, air conditioning, and an experienced driver. For outstation

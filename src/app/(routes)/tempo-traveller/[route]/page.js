@@ -977,7 +977,7 @@ export default async function TempoTravellerRoutePage({ params }) {
         "name": `What is the fare for ${originFormatted} to ${destinationFormatted} tempo traveller?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Tempo traveller fare from ${originFormatted} to ${destinationFormatted} starts at ₹25/km for 12 seater and goes up to ₹40/km for 26 seater AC tempo. ${routeDesc?.distance ? `The total distance is approximately ${routeDesc.distance}.` : ''} Price includes driver, fuel, and AC. Toll and parking extra. Call 7668570551 for exact quote.`
+          "text": `Tempo traveller fare from ${originFormatted} to ${destinationFormatted} starts at ₹${rateFrom('deluxe', 12)}/km for 12 seater and goes up to ₹${rateFrom('deluxe', 26)}/km for 26 seater AC tempo. ${routeDesc?.distance ? `The total distance is approximately ${routeDesc.distance}.` : ''} Price includes driver, fuel, and AC. Toll and parking extra. Call 7668570551 for exact quote.`
         }
       },
       {
