@@ -7,18 +7,19 @@
 // it; none of it reached the hub page.
 //
 // These components exist so the six render a real table built from their own
-// children's data without each page reinventing the markup. Styling matches
-// the light CategoryHubClient shell (#f8f7f4 / slate / amber), not the dark
-// theme used by the standalone hubs rebuilt in Phase 14.
+// children's data without each page reinventing the markup. Phase 9 of the
+// redesign moved the classes onto the design tokens; the markup - the H2s, the
+// real <table>, the direct-answer block with its speakable class, the FAQ
+// <details> with the first question's speakable class - is as it was.
 import Link from '@/components/ui/CanonicalLink';
 
 export function HubSection({ title, lead, children, id, tone = 'light' }) {
-  const bg = tone === 'tint' ? 'bg-white' : 'bg-[#f8f7f4]';
+  const bg = tone === 'tint' ? 'bg-canvas' : 'bg-canvas-2';
   return (
-    <section id={id} className={`${bg} border-t border-slate-200/70`}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <h2 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">{title}</h2>
-        {lead && <p className="mt-3 max-w-3xl text-sm sm:text-base text-slate-600 leading-relaxed">{lead}</p>}
+    <section id={id} className={`${bg} border-t border-line`}>
+      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-[var(--space-section)] sm:px-6 md:py-[var(--space-section-md)]">
+        <h2 className="font-display text-[length:var(--text-section)] font-bold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-ink md:text-3xl">{title}</h2>
+        {lead && <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-secondary">{lead}</p>}
         <div className="mt-6">{children}</div>
       </div>
     </section>
@@ -36,41 +37,43 @@ export function HubTable({ caption, headings, rows, minWidth = 640, note }) {
   if (!rows?.length) return null;
   return (
     <>
-      <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
-        <table className="w-full border-collapse text-sm" style={{ minWidth }}>
-          <caption className="sr-only">{caption}</caption>
-          <thead>
-            <tr className="text-left">
-              {headings.map((h) => (
-                <th
-                  key={h}
-                  scope="col"
-                  className="bg-slate-900 text-white font-semibold px-3 py-3 border border-slate-700 align-top"
-                  style={{ minWidth: 92, wordBreak: 'normal', overflowWrap: 'normal' }}
-                >
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, i) => (
-              <tr key={i} className={i % 2 ? 'bg-white' : 'bg-slate-50/70'}>
-                {row.map((cell, j) => (
-                  <td
-                    key={j}
-                    className="px-3 py-3 border border-slate-200 align-top text-slate-700"
+      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        <div className="overflow-hidden rounded-2xl border border-line">
+          <table className="w-full border-collapse text-[15px]" style={{ minWidth }}>
+            <caption className="sr-only">{caption}</caption>
+            <thead>
+              <tr className="text-left">
+                {headings.map((h) => (
+                  <th
+                    key={h}
+                    scope="col"
+                    className="bg-canvas-2 px-3 py-3 align-top text-xs font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted"
                     style={{ minWidth: 92, wordBreak: 'normal', overflowWrap: 'normal' }}
                   >
-                    {cell}
-                  </td>
+                    {h}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {rows.map((row, i) => (
+                <tr key={i} className="bg-canvas hover:bg-canvas-2">
+                  {row.map((cell, j) => (
+                    <td
+                      key={j}
+                      className="px-3 py-3 align-top text-ink-secondary [&_a]:text-ink [&_strong]:text-ink"
+                      style={{ minWidth: 92, wordBreak: 'normal', overflowWrap: 'normal' }}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-      {note && <p className="mt-3 text-xs text-slate-500">{note}</p>}
+      {note && <p className="mt-3 text-xs text-ink-muted">{note}</p>}
     </>
   );
 }
@@ -79,7 +82,7 @@ export function HubTable({ caption, headings, rows, minWidth = 640, note }) {
 export function HubAnswer({ children }) {
   return (
     <div
-      className="speakable-lead direct-answer rounded-2xl border border-amber-300/70 bg-amber-50 px-5 py-5 text-sm sm:text-base leading-relaxed text-slate-800"
+      className="speakable-lead direct-answer rounded-2xl border border-line bg-brand-soft px-5 py-5 text-[15px] leading-relaxed text-ink-secondary sm:text-base [&_strong]:text-ink"
       data-snippet-type="direct-answer"
     >
       {children}
@@ -90,29 +93,29 @@ export function HubAnswer({ children }) {
 export function HubCards({ cards }) {
   if (!cards?.length) return null;
   return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {cards.map((c) => (
         <Link
           key={c.href}
           href={c.href}
-          className="group rounded-2xl overflow-hidden border border-slate-200 bg-white hover:border-amber-300 hover:shadow-md transition-all"
+          className="group overflow-hidden rounded-2xl border border-line bg-canvas shadow-[var(--elev-1)] transition-[box-shadow,border-color] duration-200 hover:border-line-strong hover:shadow-[var(--elev-3)]"
         >
           {c.img && (
-            <div className="relative h-40 overflow-hidden bg-slate-100">
+            <div className="relative h-40 overflow-hidden bg-canvas-2">
               <img
                 src={c.img}
                 alt={c.alt || c.title}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
           )}
           <div className="p-4">
-            <div className="font-bold text-slate-900 group-hover:text-amber-700">{c.title}</div>
-            {c.sub && <div className="text-xs text-slate-500 mt-0.5">{c.sub}</div>}
-            {c.body && <p className="mt-2 text-sm text-slate-600 leading-relaxed">{c.body}</p>}
-            {c.price && <div className="mt-3 font-bold text-amber-700">{c.price}</div>}
+            <div className="font-display text-base font-bold text-ink">{c.title}</div>
+            {c.sub && <div className="mt-0.5 text-xs text-ink-muted">{c.sub}</div>}
+            {c.body && <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{c.body}</p>}
+            {c.price && <div className="mt-3 font-display font-bold tabular-nums text-ink">{c.price}</div>}
           </div>
         </Link>
       ))}
@@ -124,21 +127,21 @@ export function HubCards({ cards }) {
 export function HubFaq({ items, title = 'Questions people ask' }) {
   if (!items?.length) return null;
   return (
-    <section className="faq-section bg-white border-t border-slate-200/70">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <h2 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight mb-6">{title}</h2>
-        <div className="space-y-3">
+    <section className="faq-section border-t border-line bg-canvas">
+      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-[var(--space-section)] sm:px-6 md:py-[var(--space-section-md)]">
+        <h2 className="mb-6 font-display text-[length:var(--text-section)] font-bold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-ink md:text-3xl">{title}</h2>
+        <div className="grid items-start gap-3 lg:grid-cols-2">
           {items.map((f, i) => (
             <details
               key={f.question}
-              className="group rounded-2xl border border-slate-200 bg-[#f8f7f4] overflow-hidden"
+              className="group overflow-hidden rounded-2xl border border-line bg-canvas"
               open={i === 0}
             >
-              <summary className="cursor-pointer list-none px-5 py-4 font-bold text-slate-900 flex items-start justify-between gap-4 hover:bg-slate-50">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-base font-bold leading-relaxed text-ink marker:content-none hover:bg-canvas-2 [&::-webkit-details-marker]:hidden">
                 <span className={i === 0 ? 'speakable-faq-first' : ''}>{f.question}</span>
-                <span className="text-amber-600 shrink-0 transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                <span className="shrink-0 text-xl leading-none text-ink-muted transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <div className="px-5 pb-5 text-sm text-slate-600 leading-relaxed">{f.answer}</div>
+              <div className="px-5 pb-5 text-[15px] leading-relaxed text-ink-secondary">{f.answer}</div>
             </details>
           ))}
         </div>
