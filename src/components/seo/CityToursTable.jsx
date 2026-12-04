@@ -24,7 +24,8 @@ const fareOf = (t) => {
   return f.length ? Math.min(...f) : null;
 };
 
-export default function CityToursTable({ city, tours, limit = 12, className = '' }) {
+export default function CityToursTable({ city, tours, limit = 12, className = '', tone = 'dark' }) {
+  const light = tone === 'light';
   const rows = (tours || [])
     .map((t) => ({ name: t.name, slug: t.slug, duration: t.duration, fare: fareOf(t), stops: (t.highlights || []).length }))
     .filter((r) => r.fare)
@@ -36,12 +37,12 @@ export default function CityToursTable({ city, tours, limit = 12, className = ''
   const cityLabel = city ? city.charAt(0).toUpperCase() + city.slice(1) : 'this city';
 
   return (
-    <section className={`bg-slate-900 px-4 py-10 ${className}`} aria-labelledby="city-tours-table-heading">
-      <div className="mx-auto max-w-5xl rounded-3xl border border-emerald-500/20 bg-white/5 p-5 backdrop-blur-xl md:p-8">
-        <h2 id="city-tours-table-heading" className="mb-1 text-xl font-black text-white md:text-2xl">
+    <section className={`${light ? 'bg-canvas px-4 pb-6 sm:px-6' : 'bg-slate-900 px-4 py-10'} ${className}`} aria-labelledby="city-tours-table-heading">
+      <div className={light ? 'mx-auto max-w-[var(--container-wide)] rounded-2xl border border-line bg-canvas p-5 md:p-8' : 'mx-auto max-w-5xl rounded-3xl border border-emerald-500/20 bg-white/5 p-5 backdrop-blur-xl md:p-8'}>
+        <h2 id="city-tours-table-heading" className={light ? 'mb-1 font-display text-xl font-bold text-ink md:text-2xl' : 'mb-1 text-xl font-black text-white md:text-2xl'}>
           {cityLabel} sightseeing tours — duration and price compared
         </h2>
-        <p className="mb-5 text-sm text-slate-400">
+        <p className={light ? 'mb-5 text-sm text-ink-secondary' : 'mb-5 text-sm text-slate-400'}>
           Private tours with a driver. Each fare is for the complete tour and includes
           fuel, tolls, parking and the driver. Lowest-priced first.
         </p>
@@ -54,21 +55,21 @@ export default function CityToursTable({ city, tours, limit = 12, className = ''
             </caption>
             <thead>
               <tr>
-                <th scope="col" className="rounded-l-xl border-y border-l border-white/10 bg-white/[0.06] px-4 py-3 font-semibold text-slate-300">Tour</th>
-                <th scope="col" className="border-y border-white/10 bg-white/[0.06] px-4 py-3 font-semibold text-slate-300">Duration</th>
-                <th scope="col" className="border-y border-white/10 bg-white/[0.06] px-4 py-3 font-semibold text-slate-300">Stops</th>
-                <th scope="col" className="rounded-r-xl border-y border-r border-white/10 bg-white/[0.06] px-4 py-3 text-right font-semibold text-slate-300">From</th>
+                <th scope="col" className={light ? 'rounded-l-xl border-y border-l border-line bg-canvas-2 px-4 py-3 font-semibold text-ink-muted' : 'rounded-l-xl border-y border-l border-white/10 bg-white/[0.06] px-4 py-3 font-semibold text-slate-300'}>Tour</th>
+                <th scope="col" className={light ? 'border-y border-line bg-canvas-2 px-4 py-3 font-semibold text-ink-muted' : 'border-y border-white/10 bg-white/[0.06] px-4 py-3 font-semibold text-slate-300'}>Duration</th>
+                <th scope="col" className={light ? 'border-y border-line bg-canvas-2 px-4 py-3 font-semibold text-ink-muted' : 'border-y border-white/10 bg-white/[0.06] px-4 py-3 font-semibold text-slate-300'}>Stops</th>
+                <th scope="col" className={light ? 'rounded-r-xl border-y border-r border-line bg-canvas-2 px-4 py-3 text-right font-semibold text-ink-muted' : 'rounded-r-xl border-y border-r border-white/10 bg-white/[0.06] px-4 py-3 text-right font-semibold text-slate-300'}>From</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.slug} className="border-b border-white/10">
-                  <th scope="row" className="px-4 py-3 font-bold text-white">
-                    <a href={`/sightseeing/${r.slug}`} className="hover:text-emerald-300">{r.name}</a>
+                <tr key={r.slug} className={light ? 'border-b border-line' : 'border-b border-white/10'}>
+                  <th scope="row" className={light ? 'px-4 py-3 font-bold text-ink' : 'px-4 py-3 font-bold text-white'}>
+                    <a href={`/sightseeing/${r.slug}`} className={light ? 'underline-offset-4 hover:underline' : 'hover:text-emerald-300'}>{r.name}</a>
                   </th>
-                  <td className="px-4 py-3 text-slate-300">{r.duration}</td>
-                  <td className="px-4 py-3 text-slate-300">{r.stops ? `${r.stops}+` : '—'}</td>
-                  <td className="px-4 py-3 text-right text-base font-black text-amber-300">{rupees(r.fare)}</td>
+                  <td className={light ? 'px-4 py-3 text-ink-secondary' : 'px-4 py-3 text-slate-300'}>{r.duration}</td>
+                  <td className={light ? 'px-4 py-3 text-ink-secondary' : 'px-4 py-3 text-slate-300'}>{r.stops ? `${r.stops}+` : '—'}</td>
+                  <td className={light ? 'px-4 py-3 text-right font-display text-base font-bold tabular-nums text-ink' : 'px-4 py-3 text-right text-base font-black text-amber-300'}>{rupees(r.fare)}</td>
                 </tr>
               ))}
             </tbody>

@@ -12,8 +12,10 @@ import { cities as serviceCities } from '@/utilis/data';
 // ISR - Revalidate every hour (3600 seconds) for fresh content
 export const revalidate = 3600;
 export const dynamicParams = false;
-import SightseeingDetailClient from './SightseeingDetailClient';
-import CityToursPage from './CityToursPage';
+// Phase 6 of the redesign: the city and tour templates are server components on
+// the design system. The old client templates stay in the tree, unused.
+import SightseeingCityPage2026 from '@/components/sightseeing/SightseeingCityPage2026';
+import SightseeingTourPage2026 from '@/components/sightseeing/SightseeingTourPage2026';
 import { notFound } from 'next/navigation';
 import Link from '@/components/ui/CanonicalLink';
 import { generateTourMetadata, generateSightseeingCityMetadata } from '@/lib/seo/metadata-factory';
@@ -157,29 +159,30 @@ function buildMoneyLinks(citySlug, { excludeSightseeingHub = false } = {}) {
   return links.slice(0, 8);
 }
 
-/** Emerald/teal link band matching the sightseeing design language. */
+/** The booking-page link band, on the redesign's surface (Phase 6). */
 function MoneyLinksBand({ cityLabel, links }) {
   if (!links || links.length === 0) return null;
   return (
-    <section className="bg-slate-950 px-4 py-12">
+    <section className="bg-canvas px-4 py-12 sm:px-6">
       <nav
         aria-label={`${cityLabel} cab booking pages`}
-        className="max-w-5xl mx-auto rounded-3xl border border-emerald-500/25 bg-white/5 backdrop-blur-xl p-6 sm:p-8"
+        className="mx-auto max-w-[var(--container-wide)] rounded-2xl border border-line bg-canvas-2 p-6 sm:p-8"
       >
-        <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
+        <p className="mb-2 text-xs font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">Book the cab</p>
+        <h2 className="mb-2 font-display text-2xl font-bold text-ink sm:text-3xl">
           Book your {cityLabel} cab
         </h2>
-        <p className="text-slate-400 mb-6 text-sm sm:text-base">
+        <p className="mb-6 text-sm text-ink-secondary sm:text-base">
           Fixed fares, no surge, and the same driver all day — pick the service you need.
         </p>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 list-none">
+        <ul className="grid list-none grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2">
           {links.map(({ href, anchor }) => (
             <li key={href}>
               <Link
                 href={canonicalHref(href)}
-                className="group inline-flex items-center gap-2 text-emerald-300 hover:text-emerald-200 hover:underline py-1"
+                className="inline-flex items-center gap-2 py-1 text-[15px] font-medium text-ink underline-offset-4 hover:underline"
               >
-                <span aria-hidden="true" className="text-teal-400 transition-transform group-hover:translate-x-0.5">→</span>
+                <span aria-hidden="true" className="text-brand-strong">→</span>
                 <span>{anchor}</span>
               </Link>
             </li>
@@ -624,7 +627,7 @@ export default async function SightseeingDetailPage({ params }) {
         <AEOHead pageType="tour" data={{ url: `/sightseeing/${slug}`, title: `${cityName} Sightseeing Tours`, city: cityName }} />
         {/* Tours resolved here so the 1.24 MB sightseeing dataset stays
             out of the browser bundle. */}
-        <CityToursPage
+        <SightseeingCityPage2026
           city={slug}
           initialTours={getToursByCity(slug)}
           nearbyDestinations={getNearbyDestinations(slug, 6)}
@@ -1169,9 +1172,10 @@ export default async function SightseeingDetailPage({ params }) {
 
       {/* Related tours and content resolved here so the 1.24 MB sightseeing
           dataset stays out of the browser bundle on all 170 tour pages. */}
-      <SightseeingDetailClient
+      <SightseeingTourPage2026
         tour={tour}
         cityLabel={tourCityLabel}
+        citySlug={tourCitySlug}
         richContent={<SightseeingFacts tour={tour} city={tourCitySlug} />}
         relatedTours={getRelatedToursByCity(tourCitySlug || tour.name.split(' ')[0], tour.slug, 4)}
         relatedContent={getRelatedContent(tourCitySlug || tour.name.split(' ')[0])}
