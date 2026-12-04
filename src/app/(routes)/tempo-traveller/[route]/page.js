@@ -18,7 +18,9 @@ import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, get
 import DynamicTempoRoutesClient from '@/components/DynamicTempoRoutes';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
 import { resolveRouteMetrics } from '@/utilis/routeMetrics';
-import TempoCityClient from '@/components/TempoCityClient';
+// Phase 5 of the redesign: the city page renders through TempoCityPage2026.
+// TempoCityClient stays in the tree, unused, so a one-line swap restores it.
+import TempoCityPage2026 from '@/components/tempo/TempoCityPage2026';
 import TempoCityAnswer from '@/components/tempo/TempoCityAnswer';
 // Week 55: per-city group-hire detail. This route predates the shared
 // vehicle-page factory and renders its own client, which is why it needed
@@ -769,7 +771,7 @@ export default async function TempoTravellerRoutePage({ params }) {
             so the answer goes in ahead of the guide. Rates are read from the
             card inside the component; the route count and destinations are the
             city's own. */}
-        <TempoCityClient
+        <TempoCityPage2026
           data={cityPageData}
           planningGuide={(
             <>

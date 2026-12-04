@@ -37,7 +37,7 @@ import { useRouter } from 'next/navigation';
 import CityAutocomplete from './CityAutocomplete';
 import { Search, ArrowRight, Plane, Clock, Users, Bus, Sparkles, Compass, Map, Car, RefreshCw } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
-import { waHref } from '@/utilis/whatsapp';
+import { openWhatsApp } from '@/utilis/whatsapp';
 import { trackButtonClick } from '@/utilis/analytics';
 
 const SERVICES = [
@@ -134,7 +134,9 @@ export default function BookingEngine({ cities = [] }) {
       return;
     }
     trackButtonClick(`booking_enquiry_${service}`, 'home_booking_engine');
-    window.open(waHref(compose(service, f)), '_blank', 'noopener,noreferrer');
+    // openWhatsApp fires the gate event so the lead is captured to the sheet
+    // before the handoff; a raw window.open would skip the gate entirely.
+    openWhatsApp(compose(service, f));
   };
 
   const cta = {
