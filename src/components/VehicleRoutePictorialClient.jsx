@@ -23,6 +23,7 @@ import {
 import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 import { groupDigits } from '@/utilis/pricing';
 import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
+import CorridorLinks from '@/components/seo/CorridorLinks';
 
 export default function VehicleRoutePictorialClient({ data }) {
   const [openFaq, setOpenFaq] = useState(0);
@@ -36,6 +37,7 @@ export default function VehicleRoutePictorialClient({ data }) {
     routeDescription = null,
     vehicleProfile,
     corridorNotes,
+    corridorLinks = [],
     heroImage,
     fleet = [],
     relatedRoutes = [],
@@ -159,6 +161,13 @@ export default function VehicleRoutePictorialClient({ data }) {
         destination={destination}
         accent={accent}
       />
+
+      {/* Week 61: the other formats for this exact corridor, the booking page first. */}
+      {corridorLinks.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 py-8">
+          <CorridorLinks links={corridorLinks} fromLabel={origin} toLabel={destination} theme="light" />
+        </section>
+      )}
 
       {/* ── The fleet, in photographs ── */}
       {fleet.length > 0 && (

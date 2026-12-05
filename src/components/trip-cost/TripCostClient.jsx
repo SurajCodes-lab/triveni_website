@@ -12,11 +12,12 @@ import {
 } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
+import CorridorLinks from '@/components/seo/CorridorLinks';
 
 const PHONE = '7668570551';
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
-export default function TripCostClient({ data, shortAnswer = null, links = [], corridorNotes = null, media = null }) {
+export default function TripCostClient({ data, shortAnswer = null, links = [], corridorNotes = null, corridorLinks = [], media = null }) {
   const { origin, destination, km, duration, highway, vehicles, toll, fuel, crossing } = data;
   const msg = `Hi, I'd like the all-in cost for a ${origin} to ${destination} trip.`;
   const hero = media?.hero;
@@ -306,6 +307,15 @@ export default function TripCostClient({ data, shortAnswer = null, links = [], c
       <CorridorNotesSection
         notes={corridorNotes}
       />
+
+      {/* Week 61: the other formats for this exact corridor, the booking page first. */}
+      {corridorLinks.length > 0 && (
+        <section className="px-4 py-8 sm:px-6">
+          <div className="mx-auto max-w-4xl">
+            <CorridorLinks links={corridorLinks} fromLabel={data.origin} toLabel={data.destination} theme="light" />
+          </div>
+        </section>
+      )}
 
       {links.length > 0 && (
         <section className="border-t border-slate-200 px-4 py-12 sm:px-6">

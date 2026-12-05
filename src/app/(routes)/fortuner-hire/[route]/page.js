@@ -3,6 +3,7 @@ import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import { getVehicleHireRoute, getAllVehicleHireRoutes, getVehicleSpec } from '@/utilis/vehicleRouteHireData';
 import VehicleHireClient from '@/components/vehicle-hire/VehicleHireClient';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
+import { getCorridorLinks } from '@/utilis/corridorLinks';
 import AEOHead from '@/components/seo/AEOHead';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
@@ -186,6 +187,7 @@ export default async function VehicleHirePage({ params }) {
         vehicleSpec={vehicleSpec}
         routeData={routeData}
         corridorNotes={getCorridorNotes(slug)}
+        corridorLinks={getCorridorLinks(slug, VEHICLE_SLUG).filter((l) => l.kind !== 'city')}
       />
     </>
   );

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getCorridorTripCost, getAllCorridorTripCostSlugs } from '@/utilis/corridorTripCostData';
 import TripCostClient from '@/components/trip-cost/TripCostClient';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
+import { getCorridorLinks } from '@/utilis/corridorLinks';
 // All 44 pages in this family rendered no photograph. TripCostClient has
 // always accepted a media prop; this page never passed one.
 import { getCorridorTripCostMedia } from '@/utilis/tripCostMedia';
@@ -272,6 +273,7 @@ export default async function TripCostPage({ params }) {
         data={t}
         media={getCorridorTripCostMedia(route, { origin: t.origin, destination: t.destination })}
         corridorNotes={getCorridorNotes(route)}
+        corridorLinks={getCorridorLinks(route, 'trip-cost').filter((l) => l.kind !== 'city')}
         links={links}
         shortAnswer={answer ? (
           <DirectAnswer heading={answer.heading} lead={answer.lead} facts={answer.facts} note={answer.note} />

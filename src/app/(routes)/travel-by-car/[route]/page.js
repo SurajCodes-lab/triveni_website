@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTravelByCarRoute, getAllTravelByCarSlugs, getRelatedTravelByCarRoutes, cityNameToGeoSlug, canonicalTravelByCarSlug } from '@/utilis/travelByCarData';
 import TravelByCarClient from '@/components/travel-by-car/TravelByCarClient';
 import { servedHref } from '@/lib/seo/route-exists';
-import { getCorridorCityLinks } from '@/utilis/corridorLinks';
+import { getCorridorCityLinks, getCorridorLinks } from '@/utilis/corridorLinks';
 import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
@@ -293,6 +293,7 @@ export default async function TravelByCarPage({ params }) {
         oneWayHref={servedHref(`/one-way-cab/${route.slug}`)}
         tollHref={servedHref(`/toll-cost/${route.slug}`)}
         cityLinks={getCorridorCityLinks(route.slug)}
+        corridorLinks={getCorridorLinks(route.slug, 'travel-by-car').filter((l) => l.kind !== 'city')}
       />
     </>
   );

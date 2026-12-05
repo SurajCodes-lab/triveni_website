@@ -16,6 +16,7 @@ import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { getCityImage, heroBlurDataURL } from '@/utilis/imageUtils';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import FaqAccordion from '@/components/shared/FaqAccordion';
+import CorridorLinks from '@/components/seo/CorridorLinks';
 import CTASection from '@/components/shared/CTASection';
 // Rich UI + ranking-lift components added May 2026
 import InfographicPanel from '@/components/seo/InfographicPanel';
@@ -57,6 +58,7 @@ export default function TravelByCarClient({
   oneWayHref = null,
   tollHref = null,
   cityLinks = [],
+  corridorLinks = [],
 }) {
   const [expandedSeg, setExpandedSeg] = useState(0);
   const [activeSeason, setActiveSeason] = useState('winter');
@@ -699,6 +701,18 @@ export default function TravelByCarClient({
         </section>
       )}
       <FaqAccordion heading={`${route.origin} to ${route.destination} Road Trip FAQs`} faqs={route.faqs} />
+
+      {/* Week 61: the other formats for this exact corridor, the booking page
+          first and named as such, so the guide hands the cab search to the page
+          that answers it instead of competing for it. Same block as the
+          one-way, round-trip, distance, toll, tempo and bus pages. */}
+      {corridorLinks.length > 0 && (
+        <section className="px-4 sm:px-6 py-8 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <CorridorLinks links={corridorLinks} fromLabel={route.origin} toLabel={route.destination} theme="light" />
+          </div>
+        </section>
+      )}
 
       {/* ━━━ RELATED ━━━ */}
       {relatedRoutes.length > 0 && (

@@ -425,6 +425,8 @@ export function makeVehicleRoutePage(vehicleSlug) {
       // vehicle that distanceData carries; null for the rest, which still
       // need per-corridor writing.
       corridorNotes: getCorridorNotes(route),
+      // Week 61: the other formats for this corridor, the booking page first.
+      corridorLinks: getCorridorLinks(route, vehicleSlug).filter((l) => l.kind !== 'city'),
       fleet: vehicle.fleet,
       // Photography for the pictorial template, all resolved here rather than
       // in the client so destinationImage's 265 KB dependency stays server-side.
