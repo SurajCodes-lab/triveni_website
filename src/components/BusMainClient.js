@@ -28,6 +28,7 @@ import Section from '@/components/ui/Section';
 import AuroraHeading from '@/components/ui/AuroraHeading';
 import DataTable from '@/components/ui/DataTable';
 import { trackPhoneCall, trackWhatsAppClick } from '@/utilis/analytics';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 const PHONE = '7668570551';
 const WHATSAPP = '917668570551';
@@ -573,6 +574,9 @@ export default function BusMainClient({ data }) {
           ))}
         </div>
       </Section>
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="group" luggage />
 
       {/* ================= FAQ — two per row on md+, stacked on mobile ================= */}
       <Section tone="light" className="bg-slate-50">

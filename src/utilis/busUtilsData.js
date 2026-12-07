@@ -1,3 +1,5 @@
+import { OUTSTATION_MIN_KM } from './pricing';
+
 // Small utility data extracted from busRoutesData.js to reduce bundle size
 // This file contains only static info used by client components
 
@@ -38,7 +40,7 @@ export const whyChooseUs = [
 export const additionalInfo = {
   outstationTrips: {
     label: "Outstation Trips",
-    value: "Minimum billing 250 km per day"
+    value: `Minimum billing ${OUTSTATION_MIN_KM} km per day`
   },
   driverNightCharge: {
     label: "Driver Night Charge",

@@ -40,6 +40,8 @@ import {
   Calendar,
   Award
 } from '@/components/ui/icons';
+import PublishedTerms from '@/components/seo/PublishedTerms';
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 
 export async function generateStaticParams() {
   const slugs = getAllEventSlugs();
@@ -524,6 +526,9 @@ export default async function EventCityPage({ params }) {
             </div>
           </div>
         </section>
+
+        {/* Week 61: the published terms behind the fare, before the FAQ */}
+        <PublishedTerms hire="outstation" luggage basis={{ text: `Event vehicles are quoted per vehicle per day, in writing, from the published rate cards. A group vehicle sent one way is billed both ways, because it returns empty; an outstation day carries the ${OUTSTATION_MIN_KM} km minimum; tolls, parking and permits are at actual.`, href: "/tempo-traveller-or-two-sedans", label: "Tempo traveller or two sedans" }} />
 
         {/* FAQ Section — warm band */}
         <section className="py-16 md:py-24 px-4 bg-[#FFF6DC] relative overflow-hidden">

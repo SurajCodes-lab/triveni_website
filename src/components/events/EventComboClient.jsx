@@ -23,6 +23,8 @@ import {
 import QuickEnquiryForm from "@/components/ui/QuickEnquiryForm";
 import { SetStickyCta } from "@/components/ui/StickyCtaContext";
 import { trackPhoneCall, trackWhatsAppClick } from "@/utilis/analytics";
+import PublishedTerms from '@/components/seo/PublishedTerms';
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 
 const PHONE = "7668570551";
 const WHATSAPP = "917668570551";
@@ -377,6 +379,9 @@ export default function EventComboClient({ data, jsonLd }) {
           </div>
         </section>
       )}
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="outstation" luggage basis={{ text: `Event vehicles are quoted per vehicle per day, in writing, from the published rate cards. A group vehicle sent one way is billed both ways, because it returns empty; an outstation day carries the ${OUTSTATION_MIN_KM} km minimum; tolls, parking and permits are at actual.`, href: "/tempo-traveller-or-two-sedans", label: "Tempo traveller or two sedans" }} />
 
       {/* FAQ — dark, 2-col */}
       <section className="max-w-5xl mx-auto px-4 py-16 md:py-24">

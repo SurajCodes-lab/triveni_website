@@ -49,6 +49,7 @@ import RouteLine from '@/components/ui/RouteLine';
 import clientSlugs from '@/generated/client-slugs.json';
 import { groupDigits } from '@/utilis/pricing';
 import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 const TRUST_ROW = '4.9★ · Since 2015 · No hidden charges · Pay after trip';
 
@@ -988,6 +989,9 @@ export default function DynamicBusRoutesClient({ data }) {
       </Section>
 
       <InclusionBadges preset="tour" theme="dark" />
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="group" luggage />
 
       {/* ============================================ */}
       {/* FAQ — two per row on md+, stacked on mobile   */}
