@@ -19,7 +19,7 @@ import { useId, useState } from 'react';
 import { Car, CalendarDays, MapPin, MessageSquare } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
 import { openWhatsApp } from '@/utilis/whatsapp';
-import { trackButtonClick } from '@/utilis/analytics';
+import { trackButtonClick, trackQuoteStart } from '@/utilis/analytics';
 
 export default function RentalEnquiry({ title, context, vehicles = [], cities = [], placeLabel = 'Pickup city', trackKey = 'rental_enquiry', submitLabel = 'Get a written quote' }) {
   const id = useId();
@@ -43,7 +43,7 @@ export default function RentalEnquiry({ title, context, vehicles = [], cities = 
   const label = 'mb-1 block text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted';
 
   return (
-    <form onSubmit={submit} noValidate aria-labelledby={`${id}-t`} className="rounded-panel border border-line bg-canvas p-4 shadow-[var(--elev-3)] sm:p-5">
+    <form onSubmit={submit} onFocusCapture={() => trackQuoteStart(context)} noValidate aria-labelledby={`${id}-t`} className="rounded-panel border border-line bg-canvas p-4 shadow-[var(--elev-3)] sm:p-5">
       <h2 id={`${id}-t`} className="font-display text-lg font-bold text-ink">{title}</h2>
       <div className="mt-4 grid gap-3 md:grid-cols-[1.2fr_1fr_1fr_1.2fr_auto] md:items-end">
         <div>

@@ -12,6 +12,7 @@
 // of 555 of them.
 
 import { phoneNumber } from './contact';
+import { trackWhatsAppClick, whatsAppIntentRecentlyRecorded } from './analytics';
 
 /** The office number in the form wa.me expects: country code, no punctuation. */
 export const WA_NUMBER = `91${phoneNumber}`;
@@ -109,6 +110,16 @@ export function openWhatsApp(message) {
   const event = new CustomEvent(GATE_EVENT, { detail: { url }, cancelable: true });
   const handled = !window.dispatchEvent(event) || window.__triveniWaGate === true;
   if (!handled) window.open(url, '_blank', 'noopener,noreferrer');
+
+  // Week 61: a button that opens WhatsApp in code is a WhatsApp intent like any
+  // link, but no click reaches the site-wide fallback that counts untracked
+  // links. Record it here, after the caller's own handler (if any) has run, and
+  // only if nothing recorded one in the same gesture.
+  setTimeout(() => {
+    if (whatsAppIntentRecentlyRecorded()) return;
+    const family = window.location.pathname.split('/').filter(Boolean)[0] || 'home';
+    try { trackWhatsAppClick(`wa_code_${family}`, message, 'openWhatsApp'); } catch { /* never block the handoff */ }
+  }, 0);
 }
 
 export default waHref;

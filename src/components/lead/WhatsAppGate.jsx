@@ -19,6 +19,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { captureLead } from '@/utilis/captureLead';
+import { trackQuoteStart } from '@/utilis/analytics';
 import { GATE_MODE, GATE_EVENT } from '@/utilis/whatsapp';
 
 /** Remembered for the visit, so nobody is asked twice in one session. */
@@ -139,6 +140,7 @@ export default function WhatsAppGate() {
       setPhone('');
       setName('');
       setError('');
+      trackQuoteStart('whatsapp_gate');
       setTarget(url);
     },
     [pathname, proceed],

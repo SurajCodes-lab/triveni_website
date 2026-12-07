@@ -269,6 +269,11 @@ export const trackPhoneCall = (location, phoneNumber = '') => {
     value: 300,
     currency: 'INR'
   });
+  // Week 61: the same tap as an engagement event under the name the weekly
+  // table uses, once per page per session.
+  if (typeof window !== 'undefined' && !hasFiredThisSession(`cc_${window.location.pathname}_${location}`)) {
+    trackEvent('call_click', { event_category: 'engagement', button_location: location, ...familyAndRoute() });
+  }
   // Log the call to the Sheet as a "call placed" event (page + time) so the
   // Sheet shows the full enquiry picture alongside form leads + WhatsApp.
   // Not posted: a tel: tap has no number attached either, and the call
@@ -786,4 +791,40 @@ export default {
   trackQuoteRequest,
   fireGAdsConversion,
   GOOGLE_ADS_EVENTS
+};
+
+// ---------------------------------------------------------------------------
+// Week 61: the four enquiry events the weekly table is built from.
+//
+//   quote_start    a visitor opens the enquiry engine (first focus on an
+//                  enquiry form, or the WhatsApp capture sheet opening)
+//   whatsapp_click the WhatsApp tap (trackWhatsAppClick above; the capture
+//                  sheet records it for buttons that have no handler of their own)
+//   call_click     the call tap (fired alongside the phone_call conversion)
+//   generate_lead  a lead actually captured (a successful post to /api/lead)
+//
+// Each fires once per page per session, carries the page, the service family
+// and the route, and never a name or a phone number.
+// ---------------------------------------------------------------------------
+const familyAndRoute = () => {
+  if (typeof window === 'undefined') return {};
+  const path = window.location.pathname;
+  const parts = path.split('/').filter(Boolean);
+  return {
+    page_path: path,
+    service_family: parts[0] || 'home',
+    route_slug: parts.length > 1 ? parts[parts.length - 1] : (parts[0] || 'home'),
+  };
+};
+
+export const trackQuoteStart = (source = 'form') => {
+  if (typeof window === 'undefined' || isBot()) return;
+  if (hasFiredThisSession(`qs_${window.location.pathname}`)) return;
+  trackEvent('quote_start', { event_category: 'engagement', quote_source: source, ...familyAndRoute() });
+};
+
+export const trackLead = (method = 'form_lead') => {
+  if (typeof window === 'undefined' || isBot()) return;
+  if (hasFiredThisSession(`gl_${window.location.pathname}_${method}`)) return;
+  trackEvent('generate_lead', { event_category: 'conversion', lead_method: method, ...familyAndRoute(), value: 500, currency: 'INR' });
 };

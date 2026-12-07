@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { User, Phone, Calendar, Users, Mail, ChevronDown, Lock, Shield } from '@/components/ui/icons';
-import { trackFormSubmission, trackFormInteraction } from '@/utilis/analytics';
+import { trackFormSubmission, trackFormInteraction, trackQuoteStart, trackLead } from '@/utilis/analytics';
 import { VERIFIED } from '@/lib/seo/business-rating';
 
 const STORAGE_KEY = 'triveni_enquiry_draft';
@@ -170,7 +170,7 @@ export default function QuickEnquiryForm({ fromCity = '', toCity = '', pageType 
           pageType,
           source: typeof window !== 'undefined' ? window.location.pathname : '',
         }),
-      }).catch(() => {});
+      }).then((r) => { if (r && r.ok) trackLead('quick_enquiry'); }).catch(() => {});
     } catch { /* never block the WhatsApp handoff */ }
 
     trackFormSubmission('quick_enquiry', {
@@ -261,7 +261,7 @@ export default function QuickEnquiryForm({ fromCity = '', toCity = '', pageType 
         <p className="text-lg font-bold text-white">Get Instant Quote</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-3" noValidate aria-label="Get an instant quote">
+      <form onSubmit={handleSubmit} onFocusCapture={() => trackQuoteStart('quick_enquiry')} className="space-y-3" noValidate aria-label="Get an instant quote">
         {/* Phase 1: Name + Phone (always visible) */}
         <div className="relative">
           <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />

@@ -5,6 +5,8 @@
 //
 // Columns written: Timestamp | Type | Name | Phone | Email | From | To |
 //                  Page Type | Passengers | Date | Source
+import { trackLead } from './analytics';
+
 export function captureLead(data = {}) {
   if (typeof window === 'undefined') return;
   // A phone is what makes a lead followable; skip obviously empty calls.
@@ -20,7 +22,7 @@ export function captureLead(data = {}) {
         source: window.location.pathname,
         ...data,
       }),
-    }).catch(() => {});
+    }).then((r) => { if (r && r.ok) trackLead(data.type || 'form_lead'); }).catch(() => {});
   } catch { /* never block the form */ }
 }
 
