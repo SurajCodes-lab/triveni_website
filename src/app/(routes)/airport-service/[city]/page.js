@@ -3,7 +3,7 @@ import { getDistanceRoute } from '@/utilis/distanceData';
 import { routeExists } from '@/lib/seo/route-exists';
 import { airportOnwardLinks } from '@/lib/seo/airport-onward-links';
 import { notFound } from "next/navigation";
-import CityAirportServiceClient from "@/components/airport/CityAirportServiceClient";
+import CityAirportPage2026 from "@/components/airport/CityAirportPage2026";
 import { getCityData, getAllCitySlugs } from "@/utilis/airportCityData";
 import { sightseeingTours } from '@/utilis/sightseeingData';
 import { generateAirportMetadata } from "@/lib/seo/metadata-factory";
@@ -156,7 +156,14 @@ export default function CityAirportPage({ params }) {
       />
       <AEOHead pageType="airport" data={{ url: `/airport-service/${params.city}`, title: `${city.name} Airport Taxi Service`, city: city.name }} />
 
-      <CityAirportServiceClient
+      <CityAirportPage2026
+        group={
+          params.city === 'delhi'
+            ? { href: '/group-airport-transfer-delhi', label: 'Group airport transfer in Delhi, 12 to 56 seats' }
+            : routeExists(`/tempo-traveller/${params.city}`)
+              ? { href: `/tempo-traveller/${params.city}`, label: `Tempo traveller in ${city.name}` }
+              : null
+        }
         shortAnswer={(() => {
           const a = deriveAirportCityAnswer(city, fareFor);
           return a ? (

@@ -51,6 +51,16 @@ const BASIS = {
     href: null,
     label: null,
   },
+  airport: {
+    text: 'An airport transfer is a fixed fare, quoted in writing before you land and worked from the published per-kilometre rate card, with no surge at any hour. Airport parking and entry charges are at actual.',
+    href: '/airport-pickup-vs-prepaid-taxi',
+    label: 'Pre-booked pickup or the prepaid counter',
+  },
+  oneway: {
+    text: `A one-way drop is one fixed fare for the journey, billed per kilometre on a minimum of ${OUTSTATION_MIN_KM} km. It costs more than half of a round trip because the car returns empty, and sits between half and the full round-trip figure depending on the corridor.`,
+    href: '/one-way-drop-charges-explained',
+    label: 'Why a one-way drop is not half a round trip',
+  },
 };
 
 const WAITING = {
@@ -63,6 +73,16 @@ const WAITING = {
   group: DAY_HIRE_WAITING,
   station: {
     text: 'A point-to-point fare does not include waiting. Share the train number: a late train, a cancelled train or a platform change is handled on WhatsApp at no charge.',
+    href: '/cab-waiting-charges-explained',
+    label: 'How waiting is charged',
+  },
+  airport: {
+    text: 'Up to 60 minutes of waiting after landing is free on an airport pickup. The flight is tracked by its number, so the clock starts at the actual landing, not the scheduled one.',
+    href: '/cab-waiting-charges-explained',
+    label: 'How waiting is charged',
+  },
+  oneway: {
+    text: 'A one-way drop is point to point, so waiting is not included. A stop on the way is fine when it is agreed before the trip; a wait of hours at a destination is a day hire, which is the cheaper way to book it.',
     href: '/cab-waiting-charges-explained',
     label: 'How waiting is charged',
   },
