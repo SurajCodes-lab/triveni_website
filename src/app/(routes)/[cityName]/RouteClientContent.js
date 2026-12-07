@@ -11,6 +11,7 @@
 // ============================================================================
 
 import React, { useState, useMemo, useCallback } from "react";
+import { openWhatsApp } from '@/utilis/whatsapp';
 import SeasonalCorridorCallout from '@/components/seasonal/SeasonalCorridorCallout';
 import { getRegionTheme } from '@/utilis/regionThemes';
 import RegionNotesStrip from '@/components/seo/RegionNotesStrip';
@@ -35,7 +36,6 @@ import dynamic from 'next/dynamic';
 
 // Dynamically import FareCalculator (client-only, below fold)
 const FareCalculator = dynamic(() => import('@/components/calculator/FareCalculator'), { ssr: false });
-import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import CityRouteVehicles from '@/components/cityroute/CityRouteVehicles';
 import RouteLine from '@/components/ui/RouteLine';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
@@ -187,14 +187,15 @@ export default function RouteClientContent({
     [formattedCityName, formattedDestination, tripType]
   );
 
+  // Week 61: through the capture sheet (phone, optional name), then WhatsApp.
   const handleWhatsApp = useCallback(() => {
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener,noreferrer');
+    openWhatsApp(whatsappMessage);
   }, [whatsappMessage]);
 
   // Vehicle-specific booking — richer lead than the generic route message.
   const handleVehicleBook = useCallback((v) => {
     const msg = `Hi, I want to book a ${v?.name || 'cab'} from ${formattedCityName} to ${formattedDestination} (${tripType === 'roundTrip' ? 'round trip' : 'one way'})${v?.price ? ` — ${v.price}` : ''}. Please share availability.`;
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    openWhatsApp(msg);
   }, [formattedCityName, formattedDestination, tripType]);
 
   // Cinematic hero photo — destination first, origin as fallback.
@@ -564,16 +565,10 @@ export default function RouteClientContent({
           </div>
         </div>
 
-        {/* Inline lead form (preserved) + trust badges */}
+        {/* Trust badges. Week 61: the second quote form that sat here is gone; the hero card's
+            "Get Instant Quote" opens the capture sheet and then WhatsApp. */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-          <div className="mx-auto max-w-xl">
-            <QuickEnquiryForm
-              fromCity={formattedCityName}
-              toCity={formattedDestination}
-              pageType="route"
-            />
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-10">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-10">
             {[
               { icon: BadgeCheck, label: 'Verified Drivers' },
               { icon: Shield, label: 'GPS Tracking' },
