@@ -23,7 +23,7 @@ export const guide = {
   metaTitle: 'Inner Line Permit Kinnaur and Spiti: Who Needs One',
   metaDescription: 'The inner line permit for the Kinnaur and Spiti border belt: who needs one, where it is checked, which stretch it covers, why it is not the Rohtang permit, and what foreign nationals must do differently.',
   keywords: ['inner line permit spiti', 'inner line permit kinnaur', 'spiti permit for indians', 'do i need permit for kalpa', 'nako sumdo permit', 'spiti foreign national permit', 'hindustan tibet road permit'],
-  heroImage: '/images/sightseeing/Spiti_Valley/Key Monastery (Kye Gompa) in Spiti Valley.jpg',
+  heroImage: '/images/sightseeing/Spiti_Valley/key_monastery.jpg',
   heroAlt: 'Key monastery in the Spiti valley, reached through the Kinnaur border belt or over Kunzum La',
 
   lead: 'The inner line permit is a border-area document, not a tourist one, and it is a different thing entirely from the Rohtang permit — different authority, different reason, different stretch of road. It is required for the belt of Kinnaur and Spiti that runs close to the Tibet border, roughly between Jangi and Sumdo, and it is checked at posts on that stretch. Indian nationals travelling in a group get it readily; foreign nationals face a stricter process and cannot travel alone on it. If your route stops short of that belt — Sarahan, Sangla, Chitkul, Kalpa — you do not need one at all.',
