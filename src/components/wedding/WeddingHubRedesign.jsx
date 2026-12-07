@@ -13,6 +13,7 @@ import { phoneNumber } from '@/utilis/contact';
 import { trackPhoneCall, trackWhatsAppClick } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 const WA = '917668570551';
 
@@ -313,6 +314,28 @@ export default function WeddingHubRedesign({ faqs = [] }) {
             </p>
           </div>
 
+          {/* Week 61: fare early as a table, the same five starting prices as the cards */}
+          <div className="mb-10 overflow-x-auto rounded-2xl border border-amber-200 bg-white/80">
+            <table className="w-full min-w-[520px] text-left text-sm">
+              <caption className="sr-only">Wedding car rental: starting price per day by vehicle</caption>
+              <thead className="bg-[#FFF6DC] text-xs font-bold uppercase tracking-wider text-[#9b6a78]">
+                <tr>
+                  <th scope="col" className="px-4 py-3">Vehicle</th>
+                  <th scope="col" className="px-4 py-3">Models</th>
+                  <th scope="col" className="px-4 py-3">Starting price</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-amber-100">
+                {FLEET.map((car) => (
+                  <tr key={car.name}>
+                    <th scope="row" className="px-4 py-3 font-semibold text-[#5b1228]">{car.name}</th>
+                    <td className="px-4 py-3 text-[#6b3a4a]">{car.sub}</td>
+                    <td className="px-4 py-3 font-bold text-[#5b1228]">{car.price} <span className="font-normal text-[#9b6a78]">{car.unit}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {FLEET.map((car) => (
               <article
@@ -540,6 +563,9 @@ export default function WeddingHubRedesign({ faqs = [] }) {
           </div>
         </div>
       </section>
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="outstation" luggage basis="Wedding cars are quoted per day, decorated, with the fare fixed in writing before the date. The day is the vehicle's, so the hours between the baraat and the vidaai are inside it, not billed as waiting." />
 
       {/* ============================ FAQ — warm light band, 2-col ============================ */}
       <section className="py-16 md:py-24 px-4 sm:px-6 bg-gradient-to-b from-[#FFF6DC] to-[#FFF1CE]">

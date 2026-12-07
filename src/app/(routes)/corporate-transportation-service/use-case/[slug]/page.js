@@ -36,6 +36,9 @@ import {
 } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import PublishedTerms from '@/components/seo/PublishedTerms';
+import { corporateFleet } from '@/utilis/corporateTransportData';
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 
 // Generate static params for all use cases
 export async function generateStaticParams() {
@@ -225,6 +228,10 @@ export default async function UseCasePage({ params }) {
 
                 <p className="speakable-lead text-xl text-slate-300 max-w-lg leading-relaxed">
                   {useCase.description}
+                </p>
+                {/* Week 61: fare early, from the published corporate fleet table */}
+                <p className="text-base text-cyan-100/90 max-w-lg leading-relaxed">
+                  {`Executive sedans at ${corporateFleet[0].priceRange} and premium SUVs at ${corporateFleet[1].priceRange}, from the published corporate fleet table below.`}
                 </p>
 
                 {/* Stats Row */}
@@ -808,6 +815,9 @@ export default async function UseCasePage({ params }) {
             </div>
           </section>
         )}
+
+        {/* Week 61: the published terms behind the fare, before the FAQ */}
+        <PublishedTerms hire="outstation" luggage basis={{ text: `Corporate vehicles are priced per kilometre from the published corporate fleet table, with the route, timings and days agreed in writing before the first run. Outstation days carry the ${OUTSTATION_MIN_KM} km a day minimum.`, href: "/corporate-transportation-service", label: "The corporate fleet and rates" }} />
 
         {/* FAQ Section - Premium Cards Design */}
         {useCase.faqs && useCase.faqs.length > 0 && (

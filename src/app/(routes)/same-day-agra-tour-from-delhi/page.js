@@ -4,6 +4,8 @@ import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 import RootPageAnswer from '@/components/content/RootPageAnswer';
 import PageHeroImage from '@/components/content/PageHeroImage';
+import Image from 'next/image';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 export const revalidate = 3600;
 
@@ -162,6 +164,10 @@ export default function SameDayAgraTourFromDelhiPage() {
             <p className="text-lg md:text-xl text-stone-400 mb-8 max-w-2xl mx-auto leading-relaxed">
               Taj Mahal, Agra Fort, Baby Taj & Mehtab Bagh -- all in one magnificent day. Private AC cab via Yamuna Expressway.
             </p>
+            {/* Week 61: fare early, from the page's own package table */}
+            <p className="text-base md:text-lg text-amber-100/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+              {`Round trip from Delhi: sedan ₹${groupDigits(pricingData[0].price)}, SUV ₹${groupDigits(pricingData[1].price)}, tempo traveller ₹${groupDigits(pricingData[2].price)}, with the expressway toll and monument parking included.`}
+            </p>
 
             {/* Stats Bento */}
             <div className="grid grid-cols-3 gap-3 max-w-md mx-auto mb-10">
@@ -198,6 +204,21 @@ export default function SameDayAgraTourFromDelhiPage() {
         </section>
         {/* Week 56: the page's short answer, written from its own facts. */}
         <RootPageAnswer slug="same-day-agra-tour-from-delhi" tone="light" />
+        {/* Week 61: the monuments on the day, photographs from the site's own Agra set */}
+        <section aria-label="The monuments on this tour" className="bg-stone-50 px-4 pb-4 pt-10">
+          <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4">
+            {[
+              ['Taj_mahal.jpg', 'Taj Mahal, the first stop of the morning'],
+              ['agra_fort.jpg', 'Agra Fort'],
+              ['Baby_Taj.jpg', 'Itimad-ud-Daulah, the Baby Taj'],
+              ['Mehtab_Bagh.jpg', 'Mehtab Bagh, the Taj across the Yamuna'],
+            ].map(([file, alt]) => (
+              <li key={file} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone-200">
+                <Image src={`/images/sightseeing/Agra/${file}`} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* === TRUST BAR: Floating Glassmorphism Cards === */}
         <section className="relative -mt-6 z-20 px-4">
@@ -333,6 +354,30 @@ export default function SameDayAgraTourFromDelhiPage() {
               <p className="text-stone-500">All toll and parking included. No hidden charges.</p>
             </div>
 
+            {/* Week 61: the same three fares as a table, above the cards */}
+            <div className="mb-10 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <caption className="sr-only">Same day Agra tour from Delhi: round-trip fares by vehicle</caption>
+                <thead className="bg-stone-50 text-xs font-bold uppercase tracking-wider text-stone-500">
+                  <tr>
+                    <th scope="col" className="px-4 py-3">Vehicle</th>
+                    <th scope="col" className="px-4 py-3">Seats</th>
+                    <th scope="col" className="px-4 py-3">Round trip fare</th>
+                    <th scope="col" className="px-4 py-3">Included</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100">
+                  {pricingData.map((plan) => (
+                    <tr key={plan.vehicle}>
+                      <th scope="row" className="px-4 py-3 font-semibold text-stone-800">{plan.vehicle}</th>
+                      <td className="px-4 py-3 text-stone-600">{plan.capacity}</td>
+                      <td className="px-4 py-3 font-bold text-stone-900">₹{groupDigits(plan.price)}</td>
+                      <td className="px-4 py-3 text-stone-600">AC vehicle, driver, expressway toll, monument parking</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {pricingData.map((plan, idx) => (
                 <div key={idx} className="relative group">
@@ -459,6 +504,9 @@ export default function SameDayAgraTourFromDelhiPage() {
             </div>
           </div>
         </section>
+
+        {/* Week 61: the published terms behind the fare, before the FAQ */}
+        <PublishedTerms hire="outstation" basis="The fare on this page is a fixed round-trip package for the vehicle, the driver and the Delhi, Agra and back day, with the expressway toll and monument parking inside it. It is not billed per kilometre, and the hours at each monument are part of the day." className="bg-stone-50 py-12 sm:py-20" />
 
         {/* === FAQ: Stacked Cards with Ornamental Accent === */}
         <section className="py-12 sm:py-20 px-4 bg-gradient-to-b from-stone-50 to-amber-50/30">

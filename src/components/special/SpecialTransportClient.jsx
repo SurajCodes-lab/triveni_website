@@ -19,6 +19,7 @@ import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveSpecialTransportAnswer } from '@/utilis/week56TemplateAnswers';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 const SpecialTransportClient = ({ service, heroImage, fleetImages }) => {
   const [showAllFeatures, setShowAllFeatures] = useState(false);
@@ -331,6 +332,9 @@ const SpecialTransportClient = ({ service, heroImage, fleetImages }) => {
           </div>
         </div>
       </section>
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="outstation" luggage />
 
       {/* FAQ */}
       <section className="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white">

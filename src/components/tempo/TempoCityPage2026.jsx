@@ -47,6 +47,7 @@ import {
   ArrowRight, Users, Snowflake, MapPin, Clock, ShieldCheck, Star, Phone, ChevronRight, Mountain, Landmark, Compass, Route as RouteIcon,
 } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const TYPE_ICON = { Spiritual: Compass, Heritage: Landmark, Hill: Mountain, Metro: MapPin, Circuit: RouteIcon };
@@ -244,6 +245,9 @@ export default function TempoCityPage2026({ data, planningGuide = null }) {
           </ul>
         </Section>
       )}
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="group" />
 
       {/* -------------------------------------------------------------- FAQ */}
       {cityFaqs.length > 0 && (

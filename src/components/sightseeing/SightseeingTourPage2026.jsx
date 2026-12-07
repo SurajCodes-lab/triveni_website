@@ -43,6 +43,7 @@ import {
   ArrowRight, ChevronRight, Clock, MapPin, Star, Users, Calendar, CheckCircle, XCircle, Phone, Mail, Sparkles, Zap, SlidersHorizontal, Edit, Globe, User,
 } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 const VEHICLE_LABELS = { sedan: 'Sedan', suv: 'SUV', tempoTraveller: 'Tempo Traveller (12)', tempoTraveller17: 'Tempo Traveller (17)', carRental: 'Car rental' };
 const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
@@ -421,6 +422,9 @@ export default function SightseeingTourPage2026({ tour, cityLabel = null, citySl
       <Section tone="muted" id="fare-calculator" eyebrow="Plan your budget" title="Get an instant fare estimate" lede="Calculate the cost for your sightseeing trip" align="center" width="wide" className="scroll-mt-16">
         <FareCalculatorIsland className="mx-auto max-w-md" />
       </Section>
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="outstation" basis={`The fare on this page is a package for the vehicle, the driver and the stops listed for ${tour.name}, confirmed in writing before the day. Time at each stop is part of the day, not waiting.`} />
 
       {/* -------------------------------------------------------------- FAQ */}
       <FaqBlock faqs={faqs} title={`${tour.name}, answered`} lede="Everything you need to know before booking" headingId="tour-faq-heading" />

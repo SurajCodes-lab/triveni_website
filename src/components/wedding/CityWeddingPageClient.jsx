@@ -21,6 +21,7 @@ import { SEOBreadcrumb } from '@/components/seo/Breadcrumb';
 import dynamic from 'next/dynamic';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 // Dynamically import FareCalculator (client-only, below fold)
 const FareCalculator = dynamic(() => import('@/components/calculator/FareCalculator'), { ssr: false });
@@ -869,6 +870,9 @@ export default function CityWeddingPageClient({ city, citySlug, relatedRoutes = 
         <WeddingCarCollection />
         <NearbyDestinations city={city} citySlug={citySlug} />
         <WhyChooseUs city={city} />
+        {/* Week 61: the published terms behind the fare, before the FAQ */}
+        <PublishedTerms hire="outstation" luggage basis={`Wedding cars in ${city.name} are quoted per day${city.priceRange ? `, from ${city.priceRange}` : ""} depending on the vehicle, the hours and the decoration, and the fare is fixed in writing before the date.`} />
+
         <WeddingFAQ city={city} />
         {/* Fare Calculator */}
         <section className="py-16 md:py-24 bg-[#FFF6DC]" id="fare-calculator">

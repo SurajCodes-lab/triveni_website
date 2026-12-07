@@ -21,6 +21,7 @@ import InclusionBadges from '@/components/shared/InclusionBadges';
 import SocialProofStrip from '@/components/shared/SocialProofStrip';
 import SectionDivider from '@/components/shared/SectionDivider';
 import { groupDigits } from '@/utilis/pricing';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 // ─── Ultra-Premium v2 vocabulary ────────────────────────────────────────────
 const FOIL =
@@ -595,6 +596,9 @@ export default function RailwayStationClient({ station, slug, nearbyStations = [
 
       <InclusionBadges preset="outstation" theme="dark" />
       <SectionDivider color="violet" className="my-8" />
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="station" />
 
       {/* === FAQ — two-column accordion grid === */}
       <section className="px-4 py-16 md:py-24">

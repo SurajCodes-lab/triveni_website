@@ -23,6 +23,7 @@ import {
 } from '@/components/pictorial/PictorialKit';
 import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 import { groupDigits } from '@/utilis/pricing';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 export default function VehicleCityPictorialClient({ data }) {
   const [openFaq, setOpenFaq] = useState(0);
@@ -312,6 +313,9 @@ export default function VehicleCityPictorialClient({ data }) {
       />
 
       <TrustStrip accent={accent} />
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="group" />
 
       <FaqAccordion
         faqs={cityFaqs}
