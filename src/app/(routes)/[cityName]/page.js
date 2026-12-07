@@ -17,7 +17,7 @@ import { getRouteOffices } from "@/utilis/officeLocations";
 import { bestTimeToVisitData } from "@/utilis/bestTimeToVisitData";
 import { getCityLocalInfo } from "@/utilis/cityLocalInfo";
 import { generateRouteMetadata, generateCityHubMetadata } from "@/lib/seo/metadata-factory";
-import { generateRouteFAQs, generateCityFAQs } from "@/lib/seo/faq-generator";
+import { generateCityFAQs } from "@/lib/seo/faq-generator";
 import { COMPANY_INFO, AGGREGATE_RATING, BASE_URL, CITY_GEO_COORDS } from "@/lib/seo/constants";
 import CityServiceClient from "@/components/cities/CityServiceClient";
 import RouteClientContent from "./RouteClientContent";
@@ -410,32 +410,11 @@ export default function CityNamePage({ params }) {
       ]
     };
 
-    // FAQ schema from generator
-    const routeFAQs = generateRouteFAQs({
-      origin: formattedCityName,
-      destination: formattedDestination,
-      distance: estimatedDistance,
-      duration: estimatedTime,
-      price: priceNum,
-      vehicles: route?.prices?.map(p => p.vehicle).filter(Boolean) || []
-    });
-
-    // FAQPage — Speakable wired to the hero headline + direct-answer lead +
-    // first FAQ answer (DOM classes live in RouteClientContent) so voice
-    // assistants can read the fare/distance answer aloud.
-    const routeFAQSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "speakable": getSpeakableSchema(['.speakable-headline', '.speakable-lead', '.speakable-faq-first']),
-      "mainEntity": routeFAQs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    };
+    // Week 61: the generator's eight-question FAQPage block that used to be
+    // emitted here was never rendered on the page (RouteClientContent shows,
+    // and emits schema for, its own visible questions). Structured data says
+    // what the visible page says, so the unrendered block is gone; the
+    // speakable selectors it carried are also on the Article schema below.
 
     // Article schema — editorial guide entity for AEO/GEO + freshness signal,
     // Speakable-enabled, so the page can be cited as an authoritative answer
@@ -518,10 +497,6 @@ export default function CityNamePage({ params }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(routeHowToSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(routeFAQSchema) }}
         />
         <script
           type="application/ld+json"

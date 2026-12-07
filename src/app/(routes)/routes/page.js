@@ -7,6 +7,7 @@ import { busFleet } from '@/utilis/busRoutesData';
 import CityRoutesMainClient from '@/components/CityRoutesMainClient';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 export const revalidate = 3600;
 
 export const metadata = {
@@ -333,7 +334,7 @@ export default function RoutesPage() {
         "name": "Can I modify or cancel my booking?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, bookings can be modified up to 24 hours before the trip without charges. Cancellation policy: Free cancellation 48 hours before trip, 50% charge if cancelled 24-48 hours before, and 100% charge if cancelled within 24 hours of trip."
+          "text": `Yes. Tell us on WhatsApp or by phone and the booking is changed before the trip. ${cancellationAnswer('a booking')}`
         }
       }
     ]

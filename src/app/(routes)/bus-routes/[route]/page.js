@@ -14,6 +14,7 @@ import { getMoneyPageLinks, getSiloHubLinks } from '@/lib/seo/linkingHelper';
 import { generateBusMetadata } from '@/lib/seo/metadata-factory';
 import { generateBusServiceSchema } from '@/lib/seo/schema-generators';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 import { getArticleSchema, getSpeakableSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import AEOHead from '@/components/seo/AEOHead';
 // Server-only: pulls in the large blog dataset, never import from a client component.
@@ -462,7 +463,7 @@ export default async function BusRoutePage({ params }) {
       },
       {
         "@type": "Question",
-        "name": `Is advance booking required for ${originFormatted} to ${destinationFormatted} bus?`,
+        "name": `Is advance booking required for the ${originFormatted} to ${destinationFormatted} bus?`,
         "acceptedAnswer": {
           "@type": "Answer",
           "text": `We recommend booking 7-15 days in advance for ${originFormatted} to ${destinationFormatted} route, especially during peak season. However, same-day and next-day bookings are also accepted subject to availability.`
@@ -473,7 +474,7 @@ export default async function BusRoutePage({ params }) {
         "name": `What is the cancellation policy for ${originFormatted} to ${destinationFormatted} bus booking?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Cancellations made 48+ hours before departure receive full refund. 24-48 hours cancellations receive 50% refund. No refund for cancellations within 24 hours. Terms may vary during peak season.`
+          "text": cancellationAnswer(`a ${originFormatted} to ${destinationFormatted} bus booking`)
         }
       }
     ]

@@ -1,6 +1,7 @@
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 export const revalidate = 3600;
 
 const slug = 'long-weekend-getaway-packages-2026';
@@ -32,7 +33,7 @@ export const metadata = {
 const faqs = [
   { question: 'Which long weekends in 2026 are best for a cab trip?', answer: 'Key long weekends in 2026: Republic Day (Jan 24-26), Holi (Mar 14-16), Independence Day (Aug 14-16), Gandhi Jayanti (Oct 2-4), Diwali (Oct 19-22), Christmas (Dec 25-27). Book early as demand spikes on these dates.' },
   { question: 'Can I book a round-trip cab for a 2-day weekend trip?', answer: 'Yes! Our weekend packages are designed for 2-3 day round trips. The driver stays at the destination and takes you back. All tolls, parking, and driver accommodation are included in the package price.' },
-  { question: 'What is the cancellation policy for weekend packages?', answer: 'Free cancellation up to 48 hours before departure. 50% refund for cancellations within 24-48 hours. No refund for cancellations within 24 hours of departure.' },
+  { question: 'What is the cancellation policy for weekend packages?', answer: cancellationAnswer('a weekend package') },
   { question: 'Do you offer one-way cabs for weekend trips?', answer: 'Yes, one-way cabs are available for all weekend destinations. One-way rates are typically 40-50% less than round-trip rates. Check specific route pricing by calling 7668570551.' },
   { question: 'Can I extend my weekend trip by a day?', answer: 'Absolutely! You can extend your trip on the go. Additional day charges are communicated transparently. Just inform your driver or call our support team to arrange the extension.' },
 ];

@@ -285,22 +285,6 @@ export default function BusRoutesPage() {
       },
       {
         "@type": "Question",
-        "name": "What is the cancellation policy for bus bookings?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Cancellations made 48 hours before the trip receive full refund. Cancellations within 24-48 hours receive 50% refund. No refund for cancellations within 24 hours of trip. Terms may vary for peak season and special events."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are night charges applicable for bus rentals?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, night charges apply for travel between 10 PM to 6 AM. Driver allowance increases by ₹200-300 for overnight journeys. Multi-day trips include driver accommodation and meals as per standard industry practice."
-        }
-      },
-      {
-        "@type": "Question",
         "name": "How many people can fit in a 35 seater vs a 45 seater bus?",
         "acceptedAnswer": {
           "@type": "Answer",

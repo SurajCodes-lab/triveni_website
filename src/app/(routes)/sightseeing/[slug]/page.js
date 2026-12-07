@@ -552,50 +552,9 @@ export default async function SightseeingDetailPage({ params }) {
           }}
         />
 
-        {/* City FAQ Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": `What sightseeing tours are available in ${cityName}?`,
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": `We offer ${cityTours.length}+ sightseeing tours in ${cityName}, including ${cityTours.slice(0, 3).map(t => t.name).join(', ')}. Tours range from half-day to multi-day packages covering heritage sites, cultural landmarks, and local experiences.`
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": `How much does a ${cityName} sightseeing tour cost?`,
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": `Our ${cityName} tours start from ₹${cityLowestPrice.toLocaleString()} for sedan vehicles. Prices vary based on tour duration and vehicle type. SUV and Tempo Traveller options are available for larger groups.`
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": `What is the best time to visit ${cityName}?`,
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": `The best time for ${cityName} sightseeing is October to March when the weather is pleasant. However, we offer tours year-round with appropriate arrangements for comfort.`
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": `Are ${cityName} tour guides included?`,
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": `Yes, professional tour guides fluent in English, Hindi, and other languages can be arranged for all ${cityName} tours. They provide detailed insights about history, culture, and architecture.`
-                  }
-                }
-              ]
-            })
-          }}
-        />
+        {/* Week 61: the page file no longer emits its own FAQPage block. The
+            template's FaqBlock emits one from the same array it renders, so
+            the structured data says what the visible page says, once. */}
 
         {/* City CollectionPage Schema */}
         <script

@@ -1,3 +1,5 @@
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
+
 export const rentalPackageData = [
   {
     slug: "half-day-cab-rental",
@@ -197,7 +199,7 @@ export const rentalPackageData = [
       { question: "What vehicles are available for multi-day hire?", answer: "Sedan (Swift Dzire/Honda Amaze), SUV (Ertiga), Innova Crysta, and Tempo Traveller. For long multi-day trips, we recommend Innova Crysta for best comfort." },
       { question: "How do I pay for a multi-day trip?", answer: "Pay 20% advance at booking. Remaining amount payable at the end of the trip. We provide a detailed km log and billing at trip conclusion. UPI, cash, and bank transfer accepted." },
       { question: "Can the driver recommend places to stay?", answer: "Yes! Our drivers know budget and mid-range hotels along all popular routes. They can help with hotel negotiations too. However, hotel booking is the passenger's responsibility." },
-      { question: "What is the cancellation policy for multi-day hire?", answer: "Free cancellation up to 48 hours before trip start. 25% charge within 48 hours. 50% within 24 hours. We recommend confirming your itinerary before booking." }
+      { question: "What is the cancellation policy for multi-day hire?", answer: cancellationAnswer('a multi-day hire') }
     ]
   }
 ];

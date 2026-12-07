@@ -3,6 +3,7 @@ import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
+import { CANCELLATION_POLICY } from '@/lib/seo/cancellation-policy';
 export const revalidate = 3600;
 
 const slug = 'why-triveni-cabs';
@@ -93,7 +94,7 @@ export default function WhyTriveniCabsPage() {
               { title: '100+ Cities Covered', description: 'From Delhi to Amritsar, Agra to Manali. Deep expertise across North India with local route knowledge.' },
               { title: 'GPS-Tracked Fleet', description: 'Every vehicle is GPS-tracked in real-time. Share your live location with family for peace of mind.' },
               { title: 'Government Registered', description: 'Fully licensed, insured, and compliant. All permits and registrations in order.' },
-              { title: 'Flexible Cancellation', description: 'Free cancellation up to 48 hours before departure. Life changes, and we understand.' },
+              { title: 'Flexible Cancellation', description: `Cancel ${CANCELLATION_POLICY.fullRefundDays} or more days before the journey and the advance comes back in full, half at ${CANCELLATION_POLICY.halfRefundFrom} to ${CANCELLATION_POLICY.halfRefundTo} days. The full schedule is published.` },
             ],
           },
           {

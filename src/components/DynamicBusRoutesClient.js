@@ -50,6 +50,7 @@ import clientSlugs from '@/generated/client-slugs.json';
 import { groupDigits } from '@/utilis/pricing';
 import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
 import PublishedTerms from '@/components/seo/PublishedTerms';
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 
 const TRUST_ROW = '4.9★ · Since 2015 · No hidden charges · Pay after trip';
 
@@ -198,7 +199,9 @@ export default function DynamicBusRoutesClient({ data }) {
     },
     {
       question: `What is the cancellation policy for ${origin} to ${destination} bus booking?`,
-      answer: `Cancellations made 48 or more hours before departure receive a full refund. Cancellations within 24-48 hours receive a 50% refund, and there is no refund for cancellations within 24 hours of departure. Terms may vary during peak season and for special events.`
+      // Week 61: the published schedule, from the policy module, instead of a
+      // 48-hour schedule that contradicted the policy page and the terms block above.
+      answer: cancellationAnswer(`a ${origin} to ${destination} bus booking`)
     }
   ];
 
