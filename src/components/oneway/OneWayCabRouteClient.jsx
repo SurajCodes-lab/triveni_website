@@ -44,6 +44,7 @@ import { canonicalLink } from '@/lib/seo/canonical-link';
 import { clientRouteExists } from '@/lib/seo/client-route-exists';
 import { PER_KM } from '@/utilis/pricing';
 import CorridorNotesSection from '@/components/corridor/CorridorNotesSection';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 
 export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLinks = [], seasonalCallout = null, roadParagraph = null, planningGuide = null, corridorNotes = null }) {
   const region = getRegionTheme(route.to);
@@ -1186,6 +1187,9 @@ export default function OneWayCabRouteClient({ route, relatedRoutes, corridorLin
           </div>
         </section>
       )}
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="oneway" />
 
       <FaqAccordion
         heading={`Frequently asked questions about ${route.from} to ${route.to} taxi`}

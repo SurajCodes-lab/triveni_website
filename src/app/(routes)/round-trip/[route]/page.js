@@ -3,6 +3,7 @@ import { NOINDEX_ROBOTS } from '@/lib/seo/noindex-families.mjs';
 import Link from '@/components/ui/CanonicalLink';
 import { getRoundTripRoute, getAllRoundTripSlugs, getRelatedRoundTripRoutes, cityToGeoSlug } from '@/utilis/roundTripData';
 import RoundTripClient from '@/components/round-trip/RoundTripClient';
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
 import { getSeasonalCorridorCallout } from '@/utilis/seasonalCorridors';
 import AEOHead from '@/components/seo/AEOHead';
@@ -223,7 +224,7 @@ export default async function RoundTripPage({ params }) {
     totalTime: 'PT5M',
     estimatedCost: { currency: 'INR', value: String(route.sedanRaw) },
     steps: [
-      { name: 'Choose your vehicle', text: `Pick a Sedan, SUV or Tempo Traveller for your ${route.origin} to ${route.destination} round trip based on group size and luggage. The ${route.totalRoundTripKm} km round trip is billed with a 250 km/day minimum.` },
+      { name: 'Choose your vehicle', text: `Pick a Sedan, SUV or Tempo Traveller for your ${route.origin} to ${route.destination} round trip based on group size and luggage. The ${route.totalRoundTripKm} km round trip is billed with a ${OUTSTATION_MIN_KM} km/day minimum.` },
       { name: 'Call or WhatsApp for a quote', text: `Contact 7668570551 with your travel dates and group size. Get an instant round-trip quote from ₹${route.sedanRaw.toLocaleString('en-IN')} with the 10% round trip discount applied${route.nightHalt ? ' and the ₹300/night driver halt shown upfront' : ''}.` },
       { name: 'Confirm the itinerary', text: `Lock the ${sameDay ? 'same-day return' : `${tripDays}-day`} itinerary via ${route.highway}. We share the driver and vehicle details before the trip; the itinerary is fully customizable.` },
       { name: 'Travel and return with the same driver', text: `Your dedicated driver picks you up in ${route.origin}, stays through sightseeing${route.nightHalt ? ' and the overnight halt' : ''} at ${route.destination}, and drives you safely back. Pay only for kilometres driven plus tolls and taxes at actual.` },
