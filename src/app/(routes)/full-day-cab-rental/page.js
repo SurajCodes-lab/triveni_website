@@ -1,5 +1,5 @@
 import { getRentalBySlug } from '@/utilis/rentalPackageData';
-import RentalPackageClient from '@/components/rental/RentalPackageClient';
+import RentalPackagePage2026 from '@/components/rental/RentalPackagePage2026';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getHowToSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
@@ -54,7 +54,7 @@ export default function FullDayCabRentalPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      <RentalPackageClient heroImage={getPageHero("full-day-cab-rental")} rental={rental} />
+      <RentalPackagePage2026 heroImage={getPageHero("full-day-cab-rental")} rental={rental} />
     </>
   );
 }

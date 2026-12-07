@@ -1,5 +1,5 @@
 import { getRentalBySlug } from '@/utilis/rentalPackageData';
-import RentalPackageClient from '@/components/rental/RentalPackageClient';
+import RentalPackagePage2026 from '@/components/rental/RentalPackagePage2026';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveAirportComboAnswer } from '@/utilis/directAnswers';
@@ -45,7 +45,7 @@ export default function AirportCityTourComboPage() {
           leg and the sightseeing. That was stated in prose several screens
           down; the block says it, prices all three vehicles, and names what
           the package stops covering. */}
-      <RentalPackageClient
+      <RentalPackagePage2026
         rental={rental}
         heroImage={heroImage}
         fleetImages={fleetImages}

@@ -1,5 +1,5 @@
 import { getMonthlyRentalCity, otherMonthlyRentalCities, buildMonthlyFaqs, MONTHLY_PACKAGE } from '@/utilis/monthlyRentalCityData';
-import MonthlyRentalCityClient from '@/components/rental/MonthlyRentalCityClient';
+import MonthlyRentalCityPage2026 from '@/components/rental/MonthlyRentalCityPage2026';
 import DirectAnswer from '@/components/content/DirectAnswer';
 import { deriveMonthlyRentalAnswer } from '@/utilis/directAnswers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
@@ -104,7 +104,7 @@ export default function MonthlyCarRentalJaisalmerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <MonthlyRentalCityClient
+      <MonthlyRentalCityPage2026
         data={{ ...data, faqs }}
         pkg={MONTHLY_PACKAGE}
         otherCities={otherMonthlyRentalCities(SLUG)}
