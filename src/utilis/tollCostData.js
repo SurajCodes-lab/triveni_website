@@ -40,7 +40,7 @@ function generateTollFaqs(origin, dest, totalTollCar, totalTollSuv, totalDistanc
 // the whole journey is that road. The metadata leads with it, because the two
 // toll pages that lag the family are expressway corridors whose titles never
 // said so. Left null where the plazas are on ordinary national highway.
-function createTollRoute({ slug, origin, destination, totalDistance, tollPlazas, fastagInfo, tips, estimatedFuel, relatedRoutes, leadFaqs, corridorRoad, reverseOf }) {
+function createTollRoute({ slug, origin, destination, totalDistance, tollPlazas, fastagInfo, tips, estimatedFuel, relatedRoutes, leadFaqs, corridorRoad, reverseOf, expresswayReport }) {
   const totalTollCar = tollPlazas.reduce((sum, t) => sum + t.carCost, 0);
   const totalTollSuv = tollPlazas.reduce((sum, t) => sum + t.suvCost, 0);
   const cabFare = calcCabFare(totalDistance);
@@ -72,6 +72,10 @@ function createTollRoute({ slug, origin, destination, totalDistance, tollPlazas,
     // from the listed plazas, not a notified tariff.
     planningEstimateOnly: reviewedPlanningRoute,
     reverseOf: reverseOf || null,
+    // Week 61: a new road on the corridor whose toll the site has not researched
+    // plaza by plaza, carried as the figures independent reports agree on and
+    // labelled as reported. Null on every other corridor.
+    expresswayReport: expresswayReport || null,
     tollPlazas,
     totalTollCost: { car: totalTollCar, suv: totalTollSuv },
     fastagInfo,
@@ -260,9 +264,29 @@ const tollCostRoutesBase = {
       { name: "Delhi-Meerut Expressway Toll", location: 35, carCost: 120, suvCost: 195, commercialCost: 415, acceptsFASTag: true },
       { name: "Muzaffarnagar Toll Plaza", location: 130, carCost: 95, suvCost: 155, commercialCost: 325, acceptsFASTag: true },
     ],
-    fastagInfo: "The Delhi–Dehradun expressway run starts on the Delhi-Meerut Expressway, which is FASTag-only (no cash lanes). The Muzaffarnagar plaza further along accepts both FASTag and cash.",
+    // Week 61 (client's go, 9 Dec 2026): the Delhi–Dehradun Expressway opened in
+    // April 2026 as its own road. Four independent reports (Wikipedia; Travellers
+    // of India, 16 Apr 2026; Oneindia, 15 Apr 2026; a Uttarakhand cab operator's
+    // toll calculator; a DNP India plaza-revision report, 3 Dec 2026) agree on the
+    // figures below and disagree on per-plaza amounts, which are therefore not
+    // listed. The plaza table on this record stays the older NH itinerary.
+    expresswayReport: {
+      road: "Delhi–Dehradun Expressway",
+      lengthKm: 210,
+      from: "Akshardham, Delhi",
+      to: "Dehradun",
+      plazaCount: 5,
+      carOneWay: "₹670–675",
+      carReturn24h: "about ₹1,010",
+      payment: "FASTag only",
+      tollFreeStretch: "the first 18 km from Akshardham to the Loni border",
+      openedOn: "14 April 2026",
+      reportedOn: "April and December 2026 coverage, checked 9 December 2026",
+      status: "Reported figures, not a plaza schedule this site has verified; individual plaza tariffs are revised during the year, so the total moves.",
+    },
+    fastagInfo: "The two plazas listed here are on the older road, the Delhi-Meerut Expressway stretch (FASTag-only, no cash lanes) and the Muzaffarnagar plaza (FASTag and cash). The Delhi–Dehradun Expressway itself is FASTag-only throughout.",
     tips: [
-      "The two plazas listed in this guide total ₹215 in the car estimate. Verify the road and current tariff; this is not a confirmed toll total for every Delhi–Dehradun itinerary.",
+      "The two plazas listed in this guide are the older road via Meerut and Muzaffarnagar and total ₹215 in the car estimate. The Delhi–Dehradun Expressway is a different road with its own, higher toll, stated above from independent reports.",
       "Delhi-Meerut Expressway toll is FASTag-mandatory. Ensure your tag is active before entering.",
       "If you continue from Dehradun to Mussoorie, include that onward journey in the booking and confirm any additional road, parking or entry charges.",
     ],
@@ -271,7 +295,7 @@ const tollCostRoutesBase = {
     leadFaqs: [
       {
         question: "What is the toll on the Delhi–Dehradun Expressway?",
-        answer: "Check which Delhi–Dehradun road your vehicle will use before applying a toll total. This guide's two listed plazas relate to its Meerut–Muzaffarnagar itinerary and total ₹215 in the car estimate; they do not verify a tariff for a different expressway alignment. Confirm the current official plaza schedule, entry and exit points, and vehicle class before departure.",
+        answer: "Independent reports put the car toll on the Delhi–Dehradun Expressway at about ₹670–675 one way for the full 210 km from Akshardham, across five FASTag-only plazas, with the first 18 km to the Loni border toll-free and a return within 24 hours at about ₹1,010. These are reported figures, not a plaza schedule this site has verified, and plaza tariffs are revised during the year. The two plazas listed on this page are the older road via Meerut and Muzaffarnagar, which totals ₹215 in the car estimate. Tell us which road you want and the toll is billed at actual.",
       },
     ],
   }),
@@ -604,6 +628,15 @@ export const tollCostRoutes = {
   ...tollCostRoutesBase,
   ...tollReverseRoutes(createTollRoute),
 };
+
+// A reverse corridor (autogenerated, never hand-edited) inherits its parent's
+// reported expressway figures: the road and its toll are the same in both
+// directions, and the parent is the record that states them.
+for (const r of Object.values(tollCostRoutes)) {
+  if (r.reverseOf && !r.expresswayReport && tollCostRoutes[r.reverseOf]?.expresswayReport) {
+    r.expresswayReport = tollCostRoutes[r.reverseOf].expresswayReport;
+  }
+}
 
 // ═══════════════════════════════════════════
 // EXPORT FUNCTIONS

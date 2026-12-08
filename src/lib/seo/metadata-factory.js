@@ -131,15 +131,12 @@ export function generateRouteMetadata({ origin, destination, price, prices, dist
   // both will not fit. The round-trip figure stays in the description and on
   // the page, and no search in the striking-distance set asks for it.
   const titleVariants = [];
-  // Only a deterministic quarter lead with the fare wording. See
-  // routeTitleFareTestGroup for why this is a test rather than a sweep.
-  if (routeTitleFareTestGroup(slug)) {
-    if (oneWay && roundTrip) titleVariants.push(`${pair} Taxi Fare ${oneWay} One Way, ${roundTrip} Round Trip`);
-    if (oneWay) {
-      titleVariants.push(`${pair} Taxi Fare ${oneWay} One Way, AC Sedan`);
-      titleVariants.push(`${pair} Taxi Fare ${oneWay} One Way`);
-    }
-  }
+  // A deterministic quarter led with "Taxi Fare" from Week 57. Read on the
+  // 28-day export to 9 Dec 2026 (Week 61), split by routeTitleFareTestGroup:
+  // test 257 clicks / 26,442 impressions, CTR 0.97%, position 11.79; control
+  // 2,091 / 154,058, CTR 1.36%, position 8.79. The fare wording did not beat
+  // the control, so the test ends and every page carries the control wording.
+  // routeTitleFareTestGroup stays exported for reading the earlier exports.
   if (oneWay && roundTrip) titleVariants.push(`${pair} Taxi ${oneWay} One Way, ${roundTrip} Round Trip`);
   if (oneWay) {
     titleVariants.push(`${pair} Taxi ${oneWay} One Way, AC Sedan`);

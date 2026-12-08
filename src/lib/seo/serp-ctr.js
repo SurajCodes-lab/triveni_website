@@ -606,7 +606,13 @@ export function buildDistanceMeta(route, slug) {
   // Read the result by splitting this family's rows on the slug hash below.
   // If the fare-led quarter does not beat the control, the honest conclusion is
   // that this family's ceiling is structural and effort should stop here.
-  const fareLed = distanceTitleTestGroup(slug);
+  // Read on the 28-day export to 9 Dec 2026 (Week 61), split by the hash above:
+  // fare-led quarter 424 clicks / 291,565 impressions, CTR 0.15%, position 8.41,
+  // 11.5 clicks a page; control 2,562 / 1,435,230, CTR 0.18%, position 7.58,
+  // 19.7 clicks a page. The fare-led arm did not beat the control on any
+  // measure, so the test ends and every page carries the control wording.
+  // distanceTitleTestGroup stays exported for reading the earlier exports.
+  const fareLed = false;
 
   const title = tightenTitle(
     pickTitle(fareLed ? [

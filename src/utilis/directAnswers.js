@@ -158,7 +158,14 @@ export function deriveTollAnswer(route) {
     ? `works out to approximately ${money(car)} for a car as a planning estimate`
     : `totals about ${money(car)} for a car`;
 
+  // Week 61: a reported expressway toll leads the answer where the record carries one.
+  const er = route.expresswayReport;
+  const reportLead = er
+    ? `On the ${er.road}, reports put the car toll at about ${er.carOneWay} one way across ${er.plazaCount} ${er.payment} plazas over ${er.lengthKm} km. On the older road, `
+    : '';
+
   const lead =
+    reportLead +
     `${origin} to ${destination}${corridorRoad ? ` on the ${corridorRoad}` : ''} crosses ` +
     `${plural(plazas.length, 'toll plaza', 'toll plazas')}${dist ? ` over ${dist} km` : ''}, and the toll ` +
     `${verb}${suv !== null ? ` and ${money(suv)} for an SUV` : ''}, one way. ` +

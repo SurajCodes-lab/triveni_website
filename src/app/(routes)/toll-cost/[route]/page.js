@@ -14,7 +14,7 @@ import {
   getSpeakableSchema, getArticleSchema, getHowToSchema,
   getComparisonSchema, getCityPlaceSchema, getTodayDate,
 } from '@/lib/seo/speakable-helpers';
-import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription, pickTitle } from '@/lib/seo/serp-ctr';
 import { groupDigits } from '@/utilis/pricing';
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -53,9 +53,22 @@ export async function generateMetadata({ params }) {
   const reviewedTitle = `${route.origin} to ${route.destination} Toll & Route Guide`;
   const reviewedDescription = `Plan ${route.origin} to ${route.destination} toll expenses with the listed route estimates. Check current plaza rates, vehicle class, return conditions and cab inclusions.`;
 
+  // Week 61: a corridor with a reported expressway toll leads with it, in the
+  // searcher's words ("delhi dehradun expressway toll charges"); the figure is
+  // the reported range, the description says it is reported.
+  const er = route.expresswayReport;
+  const reportTitle = er ? pickTitle([
+    `${route.origin}–${route.destination} Expressway Toll Charges ${er.carOneWay}`,
+    `${route.origin}–${route.destination} Expressway Toll: Car ${er.carOneWay}`,
+    `${route.origin}–${route.destination} Expressway Toll Charges 2026`,
+  ]) : null;
+  const reportDescription = er
+    ? `${er.road} toll charges: about ${er.carOneWay} for a car one way, ${er.plazaCount} FASTag-only plazas, ${er.lengthKm} km, 18 km toll-free, as reported. Cab from ₹${groupDigits(route.cabFare)}.`
+    : null;
+
   return {
-    title: planningEstimate ? reviewedTitle : title,
-    description: tightenDescription(planningEstimate ? reviewedDescription : description),
+    title: reportTitle || (planningEstimate ? reviewedTitle : title),
+    description: tightenDescription(reportDescription || (planningEstimate ? reviewedDescription : description)),
     keywords: [
       `${o} to ${d} toll cost`,
       `${o} to ${d} toll tax`,

@@ -60,6 +60,7 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
   const plazaCount = route.tollPlazas.length;
   const allFastag = route.tollPlazas.every((t) => t.acceptsFASTag);
   const planningEstimate = route.planningEstimateOnly === true;
+  const er = route.expresswayReport || null;
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -148,6 +149,23 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
 
             {/* Hero ledger summary — the answer, glanceable */}
             <div className="w-full max-w-sm flex-shrink-0 rounded-3xl border border-amber-400/20 bg-white/[0.07] p-5 backdrop-blur-xl sm:p-6 lg:w-80">
+              {er ? (
+                <>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300/90">{er.road} · car, as reported</p>
+                  <p className={`mt-1 text-4xl font-black leading-none tabular-nums sm:text-5xl ${FOIL}`}>{er.carOneWay}</p>
+                  <p className="mt-1.5 text-xs text-white/50">one way · {er.plazaCount} plazas · {er.payment} · older NH route listed below ₹{groupDigits(fmt(route.totalTollCost.car))}</p>
+                  <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35">Return in 24 h</p>
+                      <p className="text-lg font-black text-white">{er.carReturn24h}</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35">Expressway</p>
+                      <p className="text-lg font-black text-white">{er.lengthKm} km</p>
+                    </div>
+                  </div>
+                </>
+              ) : (<>
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300/90">{planningEstimate ? 'Estimated toll · listed route' : 'Total toll · one-way'}</p>
               <p className={`mt-1 text-5xl font-black leading-none tabular-nums ${FOIL}`}>₹{groupDigits(fmt(route.totalTollCost.car))}</p>
               <p className="mt-1.5 text-xs text-white/50">Car / Sedan · {planningEstimate ? 'SUV planning estimate' : 'Listed SUV toll'} ₹{groupDigits(fmt(route.totalTollCost.suv))}</p>
@@ -167,10 +185,44 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
                   {allFastag ? 'Every plaza is FASTag enabled' : 'FASTag accepted at most plazas'}
                 </span>
               </div>
+              </>)}
             </div>
           </div>
         </div>
       </section>
+      {er && (
+        <section aria-labelledby="expressway-report" className="border-b border-amber-100 bg-[#FFF6DC] py-10 sm:py-12">
+          <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-700">Reported, not yet a verified plaza schedule</p>
+            <h2 id="expressway-report" className="font-display-serif mt-2 text-xl font-black text-slate-900 sm:text-2xl">
+              {er.road}: toll charges as reported
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+              The {er.road} opened on {er.openedOn} as its own road, {er.lengthKm} km between {er.from} and {er.to}, with {er.plazaCount} toll plazas,
+              {' '}{er.payment}. Independent reports put the car toll at <strong>{er.carOneWay} one way</strong> for the full run and {er.carReturn24h} for a return within 24 hours,
+              with {er.tollFreeStretch} toll-free. {er.status} Figures from {er.reportedOn}.
+            </p>
+            <dl className="mt-5 grid gap-3 sm:grid-cols-4">
+              {[
+                ['Car, one way', er.carOneWay],
+                ['Return within 24 h', er.carReturn24h],
+                ['Plazas', String(er.plazaCount)],
+                ['Payment', er.payment],
+              ].map(([k, v]) => (
+                <div key={k} className="rounded-2xl border border-amber-200/70 bg-white px-4 py-3">
+                  <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{k}</dt>
+                  <dd className="mt-1 text-base font-black text-slate-900">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              The plaza table further down is the older road via the {route.corridorRoad} and Muzaffarnagar, which this site has researched plaza by plaza and which totals ₹{groupDigits(fmt(route.totalTollCost.car))} for a car.
+              Tell us which road you want when you book; the driver pays the plazas and the toll is billed at actual.
+            </p>
+          </div>
+        </section>
+      )}
+
       {directAnswer && (
         <DirectAnswer
           heading={directAnswer.heading}
@@ -409,7 +461,10 @@ export default function TollCostClient({ route, relatedRoutes, corridorLinks = [
             What a car pays, and what an SUV pays
           </h2>
           <p className="speakable-lead text-sm leading-relaxed text-slate-600 sm:text-base">
-            The total toll from {route.origin} to {route.destination} is approximately
+            {er && (
+              <>On the {er.road} the car toll is reported at about {er.carOneWay} one way across {er.plazaCount} {er.payment} plazas over {er.lengthKm} km, with {er.tollFreeStretch} free. On the older road listed below, </>
+            )}
+            {er ? 'the' : 'The'} total toll from {route.origin} to {route.destination} is approximately
             {' '}<strong className="text-slate-900">{'₹'}{fmt(route.totalTollCost.car)} for a car/sedan</strong> and
             {' '}<strong className="text-slate-900">{'₹'}{fmt(route.totalTollCost.suv)} for an SUV</strong>, paid across
             {' '}{plazaCount} toll plaza{plazaCount === 1 ? '' : 's'} over the {route.totalDistance} km route.
