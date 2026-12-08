@@ -84,12 +84,26 @@ export function deriveNearCityAnswer({ city, destinations }) {
       ? `${nearest._km} to ${furthest._km} km by road`
       : `all within ${furthest._km} km by road`;
 
+  // Week 61: the list leads, by distance ring, each place with its distance, so
+  // the first screen answers "what is near X within N km" as well as "what is
+  // near X". The rings are the ones the searches use (50, 100, 200, 300 km).
+  const RINGS = [50, 100, 200, 300];
+  const ringText = [];
+  let lo = 0;
+  for (const hi of RINGS) {
+    const inRing = sorted.filter((d) => d._km > lo && d._km <= hi);
+    if (inRing.length) ringText.push(`${lo === 0 ? `Within ${hi} km` : `${lo} to ${hi} km`}: ${inRing.map((d) => `${d.name} (${d._km} km)`).join(', ')}.`);
+    lo = hi;
+  }
+  const beyond = sorted.filter((d) => d._km > RINGS[RINGS.length - 1]);
+  if (beyond.length) ringText.push(`Beyond ${RINGS[RINGS.length - 1]} km: ${beyond.map((d) => `${d.name} (${d._km} km)`).join(', ')}.`);
+
   const lead =
     `${city} has ${plural(sorted.length, 'destination', 'destinations')} worth a trip, ` +
-    `${range}, averaging ${avg} km. The closest is ${nearest.name}, ${nearest._km} km away` +
-    (nearest.time ? ` and about ${nearest.time} by car` : '') +
+    `${range}, averaging ${avg} km. ${ringText.join(' ')} The closest is ${nearest.name}` +
+    (nearest.time ? `, about ${nearest.time} by car` : '') +
     (nearestFare ? `, with a sedan from ${nearestFare}` : '') +
-    `. The furthest is ${furthest.name} at ${furthest._km} km. ` +
+    `. ` +
     (dayTrips === sorted.length
       ? `Every one of them is inside ${DAY_TRIP_KM} km, so any of them works as a single day's return trip with a chauffeur.`
       : `${dayTrips} of the ${sorted.length} are inside ${DAY_TRIP_KM} km and work as a day's return trip; the rest are better with a night at the far end.`);
