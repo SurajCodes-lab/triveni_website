@@ -417,8 +417,18 @@ export default function CityServiceClient({
     }
   ];
 
+  // Week 61: structured data says what the page says. The FAQPage block is built from
+  // the questions rendered below, with the same speakable selectors the page file used.
+  const hubFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.direct-answer .faq-answer', '.faq-answer'] },
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+
   return (
     <article className="min-h-screen bg-[#FAFAFA]" itemScope itemType="https://schema.org/TaxiService">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubFaqSchema) }} />
 
       {/* ==================== HERO SECTION ==================== */}
       <section className="relative min-h-[48svh] sm:min-h-[60svh] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">

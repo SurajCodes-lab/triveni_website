@@ -17,7 +17,6 @@ import { getRouteOffices } from "@/utilis/officeLocations";
 import { bestTimeToVisitData } from "@/utilis/bestTimeToVisitData";
 import { getCityLocalInfo } from "@/utilis/cityLocalInfo";
 import { generateRouteMetadata, generateCityHubMetadata } from "@/lib/seo/metadata-factory";
-import { generateCityFAQs } from "@/lib/seo/faq-generator";
 import { COMPANY_INFO, AGGREGATE_RATING, BASE_URL, CITY_GEO_COORDS } from "@/lib/seo/constants";
 import CityServiceClient from "@/components/cities/CityServiceClient";
 import RouteClientContent from "./RouteClientContent";
@@ -859,64 +858,9 @@ export default function CityNamePage({ params }) {
     const cityTopDestStr = cityTopRoutes.map(r => r.destination).join(', ')
       || (details.popularRoutes || []).slice(0, 4).join(', ');
 
-    // Use centralized FAQ generator for richer, more SEO-optimized FAQs (7 base),
-    // then append city-specific commercial-intent Q&A (vehicle types, local vs
-    // outstation, airport/railway pickup, night charge, GST, popular routes,
-    // safety) to reach a 12+ FAQPage for stronger AEO/featured-snippet coverage.
-    const cityBaseFAQs = generateCityFAQs({
-      city: formattedCityName,
-      services: ['Airport Transfer', 'Local Sightseeing', 'Outstation Trips', 'Wedding Car', 'Corporate Travel'],
-      tours: citySpots.slice(0, 3)
-    });
-
-    const cityExtraFAQs = [
-      {
-        question: `What types of vehicles can I book in ${formattedCityName}?`,
-        answer: `In ${formattedCityName} you can book a Sedan (₹11/km, 4 seats), SUV Ertiga (6 seats, ₹15/km) and SUV Innova (7 seats, ₹18/km), 12-26 seater Tempo Travellers (from ₹25/km) and 22-56 seater buses (from ₹30/km). Every vehicle is AC, GPS-tracked, sanitised and driven by a verified professional.`
-      },
-      {
-        question: `What is the difference between local and outstation taxi in ${formattedCityName}?`,
-        answer: `A local taxi in ${formattedCityName} is charged on an 8-hour/80-km day package (or hourly) and stays within the city for sightseeing and errands. An outstation taxi is charged per kilometre for trips to other cities, available as one-way (you pay only for the distance travelled) or round trip with a 10% saving.`
-      },
-      {
-        question: `Do you provide airport and railway station pickup in ${formattedCityName}?`,
-        answer: `Yes. We offer ${formattedCityName} airport and railway station pickup and drop with flight and train tracking, so the cab is ready when you arrive. Share your flight or PNR details and the driver waits with a name placard at the arrival point. Up to 45-60 minutes of free wait time is included.`
-      },
-      {
-        question: `Is there a night charge for taxis in ${formattedCityName}?`,
-        answer: `For local day trips in ${formattedCityName} the driver allowance is included in the package. For outstation and overnight journeys a driver night charge of ₹300-₹500 per night applies and is shown upfront. There are no hidden charges and the full fare is confirmed before pickup.`
-      },
-      {
-        question: `Do taxi fares in ${formattedCityName} include GST and tolls?`,
-        answer: `Base per-km fares in ${formattedCityName} cover fuel and driver. Tolls, parking and applicable state permits are billed at actuals. GST is added as per government rules, and we provide a proper GST invoice for corporate and business bookings on request.`
-      },
-      {
-        question: `What are the most popular taxi routes from ${formattedCityName}?`,
-        answer: `Popular outstation routes from ${formattedCityName} include ${cityTopDestStr || 'nearby tourist, hill-station and pilgrimage destinations'}. We cover all major cities for one-way and round-trip travel, plus local sightseeing, airport transfers, weddings and corporate trips.`
-      },
-      {
-        question: `Are taxis in ${formattedCityName} safe for women and family travel?`,
-        answer: `Absolutely. Every cab in ${formattedCityName} comes with a police-verified driver, live GPS tracking that can be shared with family, an SOS panic feature and 24/7 support on +91-7668570551. Female-friendly drivers can be requested for women-only or senior-citizen trips.`
-      }
-    ];
-
-    const cityFAQs = [...cityBaseFAQs, ...cityExtraFAQs];
-
-    // FAQPage — Speakable wired to the hero H1 + direct-answer lead + first FAQ
-    // answer (DOM classes already present in CityServiceClient: h1 / .faq-answer).
-    const cityFAQSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "speakable": getSpeakableSchema(['h1', '.direct-answer .faq-answer', '.faq-answer']),
-      "mainEntity": cityFAQs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    };
+    // Week 61: the FAQPage schema for a city hub is emitted by CityServiceClient from
+    // the list it renders. The generator's fourteen questions that used to be
+    // emitted here were not on the page (thirteen of fourteen hidden, live).
 
     // Article schema — editorial city guide entity for AEO/GEO + freshness,
     // Speakable-enabled so the page can be cited as the authoritative answer
@@ -999,10 +943,6 @@ export default function CityNamePage({ params }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(cityBreadcrumbSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(cityFAQSchema) }}
         />
         <script
           type="application/ld+json"
