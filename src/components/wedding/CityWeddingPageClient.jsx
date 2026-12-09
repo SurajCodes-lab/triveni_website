@@ -22,6 +22,26 @@ import dynamic from 'next/dynamic';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import PublishedTerms from '@/components/seo/PublishedTerms';
+import { weddingCarModels } from '@/utilis/weddingCarModels';
+import { rateText } from '@/utilis/groupVehicleRates';
+import { clientRouteExists } from '@/lib/seo/client-route-exists';
+
+// Week 61: what a popular car seats and costs per day, from the published car-model
+// records. A name with no record gets no figure; a tempo traveller gets the published
+// group rate card for its seat count. Nothing is typed here.
+const WEDDING_MODELS = Object.values(weddingCarModels || {}).flatMap((b) => (Array.isArray(b.models) ? b.models : []).map((m) => ({ ...m, brandSlug: b.slug })));
+const DECORATION_TIERS = (weddingCarModels?.['bmw-wedding-car']?.decorationOptions) || [];
+function popularCarDetail(name) {
+  const n = String(name || '').toLowerCase();
+  const tempo = /tempo/.test(n);
+  if (tempo) {
+    const seats = Number((n.match(/(\d{1,2})\s*-?\s*seater/) || [])[1]) || 12;
+    return { line: `${seats} seats · ${rateText('deluxe', seats)}, billed both ways on a one-way booking`, href: '/tempo-traveller' };
+  }
+  const m = WEDDING_MODELS.find((x) => x.name.toLowerCase() === n) || WEDDING_MODELS.find((x) => n.includes(x.name.toLowerCase()) || x.name.toLowerCase().includes(n));
+  if (!m) return null;
+  return { line: `${m.capacity} · ${m.pricePerDay} per day`, href: `/wedding/cars/${m.brandSlug}` };
+}
 
 // Dynamically import FareCalculator (client-only, below fold)
 const FareCalculator = dynamic(() => import('@/components/calculator/FareCalculator'), { ssr: false });
@@ -240,6 +260,13 @@ const PopularCars = ({ city }) => {
           <h2 className="font-display-serif text-3xl md:text-5xl font-bold mb-4 text-[#FFF9EC]">
             Popular <span className="text-gold-foil">Wedding Cars</span>
           </h2>
+          {/* Week 61: the published decoration tiers and the booking window, in the first screen of this section */}
+          {DECORATION_TIERS.length > 0 && (
+            <p className="mx-auto max-w-3xl text-sm leading-relaxed text-amber-100/80">
+              Decoration, as published on the car pages: {DECORATION_TIERS.map((d) => `${d.name} ${d.price}`).join(' · ')}.
+              {' '}Book two to four weeks ahead in the wedding season, October to March; a last-minute booking depends on the vehicle being free.
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -254,6 +281,12 @@ const PopularCars = ({ city }) => {
                 </div>
                 <h3 className="text-xl font-bold text-amber-50">{car}</h3>
               </div>
+              {(() => { const d = popularCarDetail(car); return d ? (
+                <p className="mb-4 text-sm text-amber-100/75">
+                  {d.line}
+                  {clientRouteExists(d.href) && (<>{' '}<Link href={d.href} className="text-amber-200 underline decoration-amber-400/50 underline-offset-4">Details</Link></>)}
+                </p>
+              ) : null; })()}
               <a
                 href={`https://wa.me/${phoneNumber}?text=Hi, I'm interested in ${car} for my wedding in ${city.name}. Please share details.`}
                 target="_blank"
@@ -868,6 +901,32 @@ export default function CityWeddingPageClient({ city, citySlug, relatedRoutes = 
           </div>
         </section>
         <WeddingCarCollection />
+        {/* Week 61: the city's popular cars, now with the published seats and per-day range per car;
+            the section was defined but not rendered before. */}
+        <PopularCars city={city} />
+        {/* Week 61: the guest shuttle plan, from the published group-vehicle rate card */}
+        <section className="py-16 md:py-24 bg-[#FFF6DC] text-[#5b1228]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display-serif text-3xl md:text-4xl font-bold mb-3">Guests and the baraat in {city.name}: who travels in what</h2>
+            <p className="max-w-3xl text-[#6b3a4a] leading-relaxed">
+              The couple's car is one vehicle; the guests are the plan. Tempo travellers are quoted per kilometre from the published rate card and, on a one-way booking, billed both ways because the vehicle returns empty; a day inside {city.name} is quoted as a day hire.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[[12, 'A family group, with luggage'], [17, 'The baraat party'], [26, 'Guests from the hotel to the venue, in one run']].map(([seats, use]) => (
+                <div key={seats} className="rounded-2xl border border-amber-200 bg-white p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#9b6a78]">{seats} seater tempo traveller</p>
+                  <p className="mt-1 font-display-serif text-2xl font-bold">{rateText('deluxe', seats)}</p>
+                  <p className="mt-2 text-sm text-[#6b3a4a]">{use}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-[#6b3a4a]">
+              {clientRouteExists(`/tempo-traveller/${citySlug}`) && (<><Link href={`/tempo-traveller/${citySlug}`} className="font-semibold underline decoration-amber-400 decoration-2 underline-offset-4">Tempo traveller in {city.name}</Link>{' · '}</>)}
+              <Link href="/bus-routes" className="font-semibold underline decoration-amber-400 decoration-2 underline-offset-4">Buses for larger guest lists</Link>
+              {clientRouteExists('/bus-vs-tempo-for-wedding') && (<>{' · '}<Link href="/bus-vs-tempo-for-wedding" className="font-semibold underline decoration-amber-400 decoration-2 underline-offset-4">Bus or tempo for a wedding</Link></>)}
+            </p>
+          </div>
+        </section>
         <NearbyDestinations city={city} citySlug={citySlug} />
         <WhyChooseUs city={city} />
         {/* Week 61: the published terms behind the fare, before the FAQ */}

@@ -19,7 +19,7 @@ const localTaxiCities = {
     faqs: [
       { question: 'What is the cheapest local taxi package in Delhi?', answer: 'Our 4 Hours / 40 km sedan package starts at just ₹1,799. This covers most short errands, shopping trips, and quick sightseeing within Central or South Delhi.' },
       { question: 'Are toll and parking charges included in Delhi local taxi fares?', answer: 'Toll charges and parking fees are not included and are payable at actual. However, our transparent billing means no hidden surprises — your driver will inform you of any extra charges upfront.' },
-      { question: 'Can I extend my Delhi local taxi booking beyond the package hours?', answer: 'Yes, you can extend your trip. Extra hours are charged at ₹200/hr for sedan and ₹280/hr for SUV, with additional km charges at ₹14/km (sedan) and ₹18/km (SUV).' },
+      { question: 'Can I extend my Delhi local taxi booking beyond the package hours?', answer: 'Yes. Beyond the package, extra kilometres are billed at the published per-kilometre rate for the vehicle and extra hours at the published extra-hour rate, both on the local package page; the driver tells you before the package runs out.' },
       { question: 'Which areas in Delhi does your local taxi service cover?', answer: 'We cover all of Delhi NCR including Central Delhi, South Delhi, North Delhi, East Delhi, West Delhi, Dwarka, Rohini, and areas up to the Delhi border.' },
       { question: 'Do you provide airport pickup as part of Delhi local taxi service?', answer: 'Airport pickup is a separate service. However, you can book a local taxi that starts from the airport — the meter begins when the driver reaches the terminal.' },
       { question: 'Is night-time local taxi available in Delhi?', answer: 'Yes, we operate 24/7 in Delhi. Night bookings (10 PM - 6 AM) may have a nominal night charge of ₹200 added to the package fare.' },
@@ -94,7 +94,7 @@ const localTaxiCities = {
       { question: 'Does the Chandigarh local taxi go to Panchkula and Mohali?', answer: 'Yes, our local taxi covers the entire Chandigarh Tricity — Chandigarh, Panchkula, and Mohali. All areas within the tricity are included in the km limit.' },
       { question: 'Is local taxi available from Chandigarh Railway Station?', answer: 'Yes, you can start your booking from Chandigarh Railway Station or Bus Stand. The driver will meet you at the exit with a name board.' },
       { question: 'Are your Chandigarh local taxis suitable for corporate meetings?', answer: 'Absolutely. Our sedan fleet includes well-maintained Dzire and Etios cars, and SUV options include Innova Crysta — all ideal for corporate travel within Chandigarh.' },
-      { question: 'What if I exceed the km limit on my Chandigarh local taxi package?', answer: 'Extra km are charged at ₹14/km for sedan and ₹18/km for SUV. Extra hours are ₹200/hr (sedan) and ₹280/hr (SUV). Your driver will inform you before overages occur.' },
+      { question: 'What if I exceed the km limit on my Chandigarh local taxi package?', answer: 'Yes. Beyond the package, extra kilometres are billed at the published per-kilometre rate for the vehicle and extra hours at the published extra-hour rate, both on the local package page; the driver tells you before the package runs out.' },
     ],
     relatedCities: ['delhi', 'shimla', 'amritsar', 'dehradun'],
   },
