@@ -22,6 +22,7 @@ import {
 } from '@/utilis/stationTaxiEnrichment';
 import { clientRouteExists } from '@/lib/seo/client-route-exists';
 import { groupDigits } from '@/utilis/pricing';
+import { answerLinkForRoot } from '@/lib/seo/station-answer-pages';
 
 // ─── Ultra-Premium v2 vocabulary ────────────────────────────────────────────
 const FOIL =
@@ -142,7 +143,7 @@ export default function StationTaxiClient({ data }) {
                 {stationName}{' '}
                 {/* Week 56 on-page audit: "Railway" was missing, and the short form made
                     all four Delhi station pages share one H1. */}
-                <span className={`block ${FOIL}`}>Railway Station Taxi</span>
+                <span className={`block ${FOIL}`}>{/railway station$/i.test(stationName) ? 'Taxi' : 'Railway Station Taxi'}</span>
               </h1>
 
               {/* Week 54: marked as the lead answer.
@@ -268,6 +269,14 @@ export default function StationTaxiClient({ data }) {
           ))}
         </div>
       </section>
+
+      {/* Week 61: where the engine shows this station's railway-family page higher, name it. */}
+      {(() => { const a = answerLinkForRoot(data.slug, stationName); return a ? (
+        <p className="mx-auto max-w-7xl px-4 pt-8 text-sm text-slate-400">
+          The full fare table by destination and the pickup point for this station:{' '}
+          <Link href={a.href} className="font-semibold text-amber-200 underline decoration-amber-400/60 decoration-2 underline-offset-4">{a.label}</Link>
+        </p>
+      ) : null; })()}
 
       {/* ====== POPULAR DESTINATIONS — dark band ====== */}
       <section className="relative px-4 py-16 md:py-24">

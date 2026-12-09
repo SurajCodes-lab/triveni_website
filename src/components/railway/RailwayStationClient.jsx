@@ -22,6 +22,8 @@ import SocialProofStrip from '@/components/shared/SocialProofStrip';
 import SectionDivider from '@/components/shared/SectionDivider';
 import { groupDigits } from '@/utilis/pricing';
 import PublishedTerms from '@/components/seo/PublishedTerms';
+import { answerLinkForRailway } from '@/lib/seo/station-answer-pages';
+import { guide as luggageGuide } from '@/utilis/guides/week53/luggageCapacityByVehicle';
 
 // ─── Ultra-Premium v2 vocabulary ────────────────────────────────────────────
 const FOIL =
@@ -107,14 +109,26 @@ export default function RailwayStationClient({ station, slug, nearbyStations = [
                 </span>
               </div>
 
-              <h1 className="font-display-serif text-balance text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                {station.city}{' '}
-                <span className={`block ${FOIL}`}>Station Taxi</span>
+              {/* Week 61: the station's own name. "{city} Station Taxi" gave the four
+                  Delhi stations one identical H1, and the searches name the station. */}
+              <h1 className="font-display-serif text-balance text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                {station.name}{' '}
+                <span className={`block ${FOIL}`}>Taxi</span>
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base md:text-lg">
                 {station.description.split('.').slice(0, 2).join('.')}.
               </p>
+
+              {/* Week 61: the pickup point in the first screen, with the published
+                  train-change rule, instead of four sections down. */}
+              {station.cabWaitingPoint && (
+                <div className="mt-5 max-w-xl rounded-2xl border border-amber-400/25 bg-slate-950/60 p-4 backdrop-blur-md">
+                  <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-amber-300/90">Where the driver waits</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/85">{station.cabWaitingPoint}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-white/55">Share your train number when you book. A cancelled train or a platform change is handled on WhatsApp at no charge.</p>
+                </div>
+              )}
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link onClick={() => trackPhoneCall('railway_station')} href="tel:+917668570551" className={`${GOLD_BTN} ${CTA_SIZE}`}>
@@ -193,6 +207,14 @@ export default function RailwayStationClient({ station, slug, nearbyStations = [
 
       <SocialProofStrip theme="dark" />
 
+      {/* Week 61: where the engine shows this station's root page higher, name it. */}
+      {(() => { const a = answerLinkForRailway(slug, station.name); return a ? (
+        <p className="mx-auto max-w-7xl px-4 pt-8 text-sm text-slate-400">
+          Looking for local drops and the day packages from this station?{' '}
+          <Link href={a.href} className="font-semibold text-amber-200 underline decoration-amber-400/60 decoration-2 underline-offset-4">{a.label}</Link>
+        </p>
+      ) : null; })()}
+
       {/* === TRUST BAR === */}
       <section className="border-b border-white/5 px-4 py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
@@ -226,6 +248,15 @@ export default function RailwayStationClient({ station, slug, nearbyStations = [
             subtitle="Transparent pricing. Tolls included. No hidden charges."
             tone="dark"
           />
+
+          {/* Week 61: what the two fare columns seat and carry, from the published luggage guide. */}
+          {Array.isArray(luggageGuide?.keyFacts) && luggageGuide.keyFacts.length > 0 && (
+            <p className="-mt-4 mb-8 text-center text-sm text-slate-400">
+              {luggageGuide.keyFacts.filter((k) => ['Sedan', 'Ertiga', 'Innova Crysta'].includes(k.label)).map((k) => `${k.label}: ${k.value}`).join(' · ')}
+              {' '}· the SUV fare is the Ertiga or the Innova Crysta.{' '}
+              <Link href="/luggage-capacity-by-vehicle" className="text-amber-200 underline decoration-amber-400/50 underline-offset-4">Luggage by vehicle</Link>
+            </p>
+          )}
 
           {/* Mobile — stacked label/value fare cards */}
           <div className="space-y-4 md:hidden">
