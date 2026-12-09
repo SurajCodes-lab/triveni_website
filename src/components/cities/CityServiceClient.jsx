@@ -35,6 +35,8 @@ import InclusionBadges from '@/components/shared/InclusionBadges';
 // and this is a client component, so the whole dataset shipped to the browser.
 // These values are computed on the server and arrive as props.
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
+import { openWhatsApp } from '@/utilis/whatsapp';
+import PublishedTerms from '@/components/seo/PublishedTerms';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 
 // City data with images
@@ -289,15 +291,18 @@ export default function CityServiceClient({
     popularRouteDests = cityRoutes.map((r) => r && r.destination).filter((d) => d && corridorExists(d)).slice(0, 4);
   }
 
+  // Week 61: through the capture sheet (phone, optional name), then WhatsApp; a
+  // raw window.open skipped the sheet and could be blocked as a popup.
   const handleWhatsAppClick = useCallback(() => {
     trackWhatsAppClick('city_service');
     const message = `Hi, I need taxi service from ${formattedCityName}. Please share rates and availability.`;
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    openWhatsApp(message);
   }, [formattedCityName]);
 
+  // A tel: link navigates in place; opening it in a new tab left a blank tab on desktop.
   const handleCallClick = useCallback(() => {
     trackPhoneCall('city_service');
-    window.open(`tel:+91${phoneNumber}`, '_blank');
+    window.location.href = `tel:+91${phoneNumber}`;
   }, []);
 
   useEffect(() => {
@@ -1228,6 +1233,9 @@ export default function CityServiceClient({
           </div>
         </div>
       </section>
+
+      {/* Week 61: the published terms behind the fare, before the FAQ */}
+      <PublishedTerms hire="outstation" />
 
       {/* ==================== FAQ SECTION ==================== */}
       <section className="py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
