@@ -13,6 +13,7 @@ import { blogPosts } from "@/utilis/blog";
 import { busRoutes } from "@/utilis/busRoutesData";
 import { getAllTours } from "@/utilis/sightseeingData";
 import { getAllCitySlugs } from "@/utilis/airportCityData";
+import { getAllCorporateSlugs, CORPORATE_SUB_CITIES } from "@/utilis/corporateTransportData";
 import { getAllWeddingCitySlugs } from "@/utilis/weddingCityData";
 import { getAllWeddingCarModelSlugs } from "@/utilis/weddingCarModels";
 import { getCitiesWithTours } from "@/utilis/sightseeingData";
@@ -94,7 +95,7 @@ const corporateUseCaseSlugs = [
   'monthly-car-rental-corporate'
 ];
 
-const corporateCitySlugs = ['delhi', 'agra', 'jaipur', 'chandigarh', 'dehradun', 'noida', 'gurgaon', 'lucknow', 'haridwar'];
+const corporateCitySlugs = CORPORATE_SUB_CITIES;
 
 const eventTypeSlugs = [
   'wedding-transportation',
@@ -852,7 +853,7 @@ export default function sitemap() {
   // carry no outstation route matrix, and only Noida, Gurgaon and the airport
   // are published for Force Urbania. Priority sits just above the route pages
   // because these are high commercial-intent landing pages.
-  ['tempo-traveller', 'force-urbania'].forEach((vSlug) => {
+  ['tempo-traveller', 'force-urbania', 'maharaja-tempo-traveller'].forEach((vSlug) => {
     getNcrSlugsForVehicle(vSlug).forEach((slug) => {
       urls.push({
         url: `${baseUrl}/${vSlug}/${slug}`,
@@ -959,7 +960,9 @@ export default function sitemap() {
   });
 
   // Add Corporate Transportation City Pages - B2B CONTENT
-  corporateCitySlugs.forEach(citySlug => {
+  // Week 61: every corporate city record, not the nine typed above; the
+  // typed list is kept for the sub-page loop below, which it still governs.
+  getAllCorporateSlugs().forEach(citySlug => {
     urls.push({
       url: `${baseUrl}/corporate-transportation-service/${citySlug}`,
       lastModified: lastContentUpdate,

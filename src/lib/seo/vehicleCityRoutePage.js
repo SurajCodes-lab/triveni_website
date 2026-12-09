@@ -690,9 +690,13 @@ export function renderNcrLocalityPage(vehicleSlug, route) {
     }))
     .filter((r, i, arr) => arr.findIndex((x) => x.href === r.href) === i && routeExists(r.href));
 
+  // Week 61: the getaway cards link to `${hubHref}/delhi-to-${dest}`, and not
+  // every family builds every Delhi route (Kasauli has none), so only the cards
+  // whose route page the manifest confirms are passed to the client.
+  const getaways = (place.getaways || []).filter((g) => routeExists(`${vehicle.hubHref}/delhi-to-${g.dest}`));
   const pageData = {
     vehicle: clientVehicle,
-    place,
+    place: { ...place, getaways },
     vehicleProfile: getGroupVehicleProfile(vehicleSlug),
     fleet: vehicle.fleet,
     faqs,

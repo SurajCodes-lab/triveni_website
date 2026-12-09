@@ -16,7 +16,7 @@ import FaqAccordion from '@/components/shared/FaqAccordion';
 import CTASection from '@/components/shared/CTASection';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import FleetShowcase from '@/components/shared/FleetShowcase';
-import { canonicalClientHref } from '@/lib/seo/client-route-exists';
+import { canonicalClientHref, clientRouteExists } from '@/lib/seo/client-route-exists';
 // getAllOneWayRouteSlugs is NOT imported here. It lives in oneWayCabData.js
 // (560 KB) and was only used to build a Set for membership checks — the whole
 // module shipped to the browser for that. The slugs arrive as a prop.
@@ -29,6 +29,10 @@ const WA = <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><pat
 export default function OutstationCityClient({ cityData, relatedCities, oneWaySlugs = [] }) {
   // Rebuilt from the prop rather than from a 560 KB import.
   const ONE_WAY_SLUGS = new Set(oneWaySlugs);
+  // Week 61: six phase-1 cities have corridors with no distance page yet, so a
+  // route links to its distance page only where one is built and otherwise to
+  // the corridor page, which every listed route has.
+  const guideHref = (slug) => (clientRouteExists(`/distance/${slug}`) ? `/distance/${slug}` : `/${slug}`);
   const [tripType, setTripType] = useState('oneWay');
   const lowestFare = Math.min(...cityData.popularRoutes.map((r) => r.fare));
   const heroImage = getCityImage(cityData.city);
@@ -80,7 +84,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
               </div>
 
               <p className="speakable-lead text-white/55 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">
-                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}0+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}25/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
+                Book an outstation cab from <strong className="text-white">{cityData.city}</strong> starting at <span className="text-[#FACF2D] font-bold">{'\u20B9'}{lowestFare.toLocaleString('en-IN')}</span>. One-way and round-trip taxis to {cityData.popularRoutes.length}+ destinations &mdash; Sedan {'\u20B9'}11/km, SUV {'\u20B9'}15/km, Tempo Traveller {'\u20B9'}25/km. Verified drivers, FASTag-equipped AC vehicles, and 24/7 support. Call 7668570551 for an instant quote.
               </p>
             </div>
 
@@ -88,7 +92,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Routes</p>
-                  <p className="text-3xl font-black text-white leading-tight">{cityData.popularRoutes.length}0<span className="text-lg text-white/70 ml-0.5">+</span></p>
+                  <p className="text-3xl font-black text-white leading-tight">{cityData.popularRoutes.length}<span className="text-lg text-white/70 ml-0.5">+</span></p>
                 </div>
                 <div>
                   <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Sedan Rate</p>
@@ -121,7 +125,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
           <p className="text-[11px] text-white/60 uppercase tracking-widest font-bold mb-4 text-center">Top Departures from {cityData.city}</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {cityData.popularRoutes.slice(0, 6).map((route, i) => (
-              <Link key={i} href={canonicalClientHref(ONE_WAY_SLUGS.has(route.slug) ? `/one-way-cab/${route.slug}` : `/distance/${route.slug}`)} className="group bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-3 hover:border-[#FACF2D]/30 transition-all text-center">
+              <Link key={i} href={canonicalClientHref(ONE_WAY_SLUGS.has(route.slug) ? `/one-way-cab/${route.slug}` : guideHref(route.slug))} className="group bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 p-3 hover:border-[#FACF2D]/30 transition-all text-center">
                 <p className="text-xs font-bold text-white truncate group-hover:text-[#FACF2D] transition-colors">{route.destination}</p>
                 <p className="text-[11px] text-white/60 mt-1">{route.distance} km &middot; {route.duration}</p>
                 <p className="text-sm font-black text-[#FACF2D] mt-1">{'\u20B9'}{route.fare.toLocaleString('en-IN')}</p>
@@ -145,7 +149,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {cityData.popularRoutes.map((route, i) => {
               const hasBooking = ONE_WAY_SLUGS.has(route.slug);
-              const bookingHref = hasBooking ? `/one-way-cab/${route.slug}` : `/distance/${route.slug}`;
+              const bookingHref = hasBooking ? `/one-way-cab/${route.slug}` : guideHref(route.slug);
               const routeWhatsapp = `https://wa.me/917668570551?text=${encodeURIComponent(`Hi, I want to book an outstation cab from ${cityData.city} to ${route.destination}. Please share rates.`)}`;
               return (
               <ScrollReveal key={i} delay={i * 50}>
@@ -179,7 +183,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
                     </a>
                   </div>
                   {hasBooking && (
-                    <Link href={`/distance/${route.slug}`} className="mt-2 text-center text-[11px] text-slate-400 hover:text-blue-500 transition-colors">Distance &amp; route guide</Link>
+                    <Link href={guideHref(route.slug)} className="mt-2 text-center text-[11px] text-slate-400 hover:text-blue-500 transition-colors">Distance &amp; route guide</Link>
                   )}
                 </div>
               </ScrollReveal>
@@ -322,7 +326,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
                 <ScrollReveal key={i} stagger={i * 40}>
                   <Link href={`/outstation-cabs/${rc.slug}`} className="group bg-white rounded-xl border border-slate-200 p-5 text-center hover:border-blue-300 hover:shadow-md transition-all block">
                     <h3 className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{rc.city}</h3>
-                    <p className="text-xs text-slate-400 mb-2">{rc.popularRoutes.length}0+ routes</p>
+                    <p className="text-xs text-slate-400 mb-2">{rc.popularRoutes.length}+ routes</p>
                     <span className="text-blue-600 text-sm font-semibold flex items-center justify-center gap-1">View Routes <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" /></span>
                   </Link>
                 </ScrollReveal>
@@ -343,7 +347,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
             {cityData.popularRoutes.map((route, i) => (
               <Link
                 key={i}
-                href={`/distance/${route.slug}`}
+                href={guideHref(route.slug)}
                 className="bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-600 hover:text-blue-600 px-4 py-2 rounded-full text-xs font-medium transition-all"
               >
                 {cityData.city} to {route.destination} Cab

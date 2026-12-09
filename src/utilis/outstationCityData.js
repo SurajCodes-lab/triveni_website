@@ -1,4 +1,13 @@
 import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
+import { fareFor, rupees, PER_KM, OUTSTATION_MIN_KM } from '@/utilis/pricing';
+
+// Week 61 (9 Dec 2026): the six phase-1 cities read the vehicle table from the
+// rate card instead of retyping it, and every fare in them is fareFor().
+const RATE_CARD_VEHICLES = [
+  { type: "Sedan", model: "Dzire / Etios", seats: 4, perKm: PER_KM.sedan, minKm: OUTSTATION_MIN_KM, image: "/images/car/swift_dzire.jpg" },
+  { type: "SUV", model: "Innova / Ertiga", seats: 6, perKm: PER_KM.suv, minKm: OUTSTATION_MIN_KM, image: "/images/car/innova_crysta.jpg" },
+  { type: "Tempo Traveller", model: "Force Traveller 12-26 Seater", seats: 12, perKm: PER_KM.tempo, minKm: OUTSTATION_MIN_KM, image: "/images/tempo/17_seater.jpg" },
+];
 // Outstation Cab City Data
 // Complete information for 15 city-specific outstation cab pages
 
@@ -952,6 +961,171 @@ const outstationCityData = {
     ],
     relatedCities: ["delhi", "gurgaon", "noida", "agra"],
   },
+  // Week 61, phase 1. Distances: cityRoutesData Ajmer; every slug is a live corridor page.
+  // Fares are expressions over the rate card. The vehicle rows read PER_KM.
+  "ajmer": {
+    slug: "ajmer",
+    city: "Ajmer",
+    tagline: "Dargah City to Rajasthan — Pushkar, Jaipur and the Mewar Road",
+    popularRoutes: [
+      { destination: "Pushkar", distance: 15, fare: fareFor(15, "sedan").amount, duration: "1-2 hours", slug: "ajmer-to-pushkar" },
+      { destination: "Jaipur", distance: 135, fare: fareFor(135, "sedan").amount, duration: "3-4 hours", slug: "ajmer-to-jaipur" },
+      { destination: "Jodhpur", distance: 210, fare: fareFor(210, "sedan").amount, duration: "4-5 hours", slug: "ajmer-to-jodhpur" },
+      { destination: "Udaipur", distance: 265, fare: fareFor(265, "sedan").amount, duration: "5-6 hours", slug: "ajmer-to-udaipur" },
+      { destination: "Agra", distance: 375, fare: fareFor(375, "sedan").amount, duration: "7-9 hours", slug: "ajmer-to-agra" },
+      { destination: "Delhi", distance: 405, fare: fareFor(405, "sedan").amount, duration: "7-9 hours", slug: "ajmer-to-delhi" },
+      { destination: "Ahmedabad", distance: 480, fare: fareFor(480, "sedan").amount, duration: "8-10 hours", slug: "ajmer-to-ahmedabad" },
+    ],
+    vehicleOptions: RATE_CARD_VEHICLES,
+    oneWayAvailable: true,
+    roundTripDiscount: "Billed at the published per-km rate in both directions",
+    faqs: [
+      { question: "What is the outstation cab fare from Ajmer?", answer: `Outstation cabs from Ajmer are billed per kilometre: ₹${PER_KM.sedan}/km for a sedan, ₹${PER_KM.suv}/km for an SUV and from ₹${PER_KM.tempo}/km for a tempo traveller, with a ${OUTSTATION_MIN_KM} km minimum a day. Ajmer to Jaipur, 135 km, comes to ${rupees(fareFor(135, 'sedan').amount)} for a sedan on that basis. Tolls, parking and state taxes are extra at actual.` },
+      { question: "Is Ajmer to Pushkar an outstation trip?", answer: `Pushkar is 15 km from Ajmer over the Nag Pahar road, so it is not billed as an outstation journey. A drop is a short local hire, and a day with the car held in Pushkar for the ghats and the Brahma temple is the local day package rather than a per-kilometre fare. Say which you need when you book and the quote is prepared on the right basis.` },
+      { question: "Can I book a one-way cab from Ajmer to Jaipur or Delhi?", answer: `Yes. One-way drops run from Ajmer to Jaipur, Delhi, Jodhpur, Udaipur and Agra, billed on the distance travelled with the ${OUTSTATION_MIN_KM} km daily minimum. Jaipur airport and station drops are the most common, timed to the train or flight.` },
+      { question: "Which vehicle should I take out of Ajmer?", answer: `A sedan for two to four people on the Jaipur or Delhi highway. An Ertiga or an Innova for a family with luggage, and the Innova if Udaipur or Jodhpur is on the plan because that is a full day in the car. Groups travelling for the dargah or the Pushkar fair take a tempo traveller, which is billed by seat size from the published rate card.` },
+      { question: "How early should I book around the Urs and the Pushkar fair?", answer: `Both bring the district's vehicles into use at the same time, so book several days ahead for those dates rather than on the morning. Outside those weeks a day's notice is normally enough for Ajmer pickups.` },
+      { question: "What is the cancellation policy for an Ajmer outstation booking?", answer: cancellationAnswer("an Ajmer outstation booking") },
+    ],
+    relatedCities: ["jaipur", "udaipur", "jodhpur", "delhi"],
+  },
+
+  // Week 61, phase 1. Distances: cityRoutesData Bikaner; every slug is a live corridor page.
+  // Fares are expressions over the rate card. The vehicle rows read PER_KM.
+  "bikaner": {
+    slug: "bikaner",
+    city: "Bikaner",
+    tagline: "Desert Gateway — Jaisalmer, Jodhpur and the Shekhawati Road",
+    popularRoutes: [
+      { destination: "Jodhpur", distance: 250, fare: fareFor(250, "sedan").amount, duration: "5-6 hours", slug: "bikaner-to-jodhpur" },
+      { destination: "Jaipur", distance: 330, fare: fareFor(330, "sedan").amount, duration: "6-8 hours", slug: "bikaner-to-jaipur" },
+      { destination: "Jaisalmer", distance: 330, fare: fareFor(330, "sedan").amount, duration: "6-8 hours", slug: "bikaner-to-jaisalmer" },
+      { destination: "Delhi", distance: 445, fare: fareFor(445, "sedan").amount, duration: "8-10 hours", slug: "bikaner-to-delhi" },
+    ],
+    vehicleOptions: RATE_CARD_VEHICLES,
+    oneWayAvailable: true,
+    roundTripDiscount: "Billed at the published per-km rate in both directions",
+    faqs: [
+      { question: "What does an outstation cab from Bikaner cost?", answer: `Sedans are ₹${PER_KM.sedan}/km, SUVs ₹${PER_KM.suv}/km and tempo travellers from ₹${PER_KM.tempo}/km, with a ${OUTSTATION_MIN_KM} km minimum per day. Bikaner to Jodhpur, 250 km, is ${rupees(fareFor(250, 'sedan').amount)} for a sedan; Bikaner to Jaisalmer, 330 km, is ${rupees(fareFor(330, 'sedan').amount)}. Tolls and parking are at actual.` },
+      { question: "Is Bikaner to Jaisalmer better as a one-way or a round trip?", answer: `Most people go one way and continue to Jodhpur or Jaipur from Jaisalmer, which keeps each leg on its own daily minimum. A round trip makes sense if the car is being held in Jaisalmer for the fort and the dunes and brought back the next day.` },
+      { question: "Can the car stop at Deshnok on the way out?", answer: `Yes. The Karni Mata temple at Deshnok is 30 km from Bikaner and sits on the Jodhpur road, so it adds very little to a Jodhpur run. Tell us at booking so the departure time allows for the stop.` },
+      { question: "Which vehicle is right for the desert roads from Bikaner?", answer: `The highway to Jodhpur and Jaipur is fine for a sedan. For Jaisalmer with luggage an Ertiga or an Innova is more comfortable over the longer, hotter run, and the Innova has the boot space for a family doing the full Rajasthan circuit.` },
+      { question: "Do Bikaner outstation cabs run overnight?", answer: `Yes, with the driver's night allowance shown in the quote before you confirm. Early departures are the norm in summer, when the first hours of the Jaisalmer road are the only cool ones.` },
+      { question: "What is the cancellation policy for a Bikaner outstation booking?", answer: cancellationAnswer("a Bikaner outstation booking") },
+    ],
+    relatedCities: ["jaisalmer", "jodhpur", "jaipur", "delhi"],
+  },
+
+  // Week 61, phase 1. Distances: cityRoutesData Dharamshala; every slug is a live corridor page.
+  // Fares are expressions over the rate card. The vehicle rows read PER_KM.
+  "dharamshala": {
+    slug: "dharamshala",
+    city: "Dharamshala",
+    tagline: "Kangra Valley Base — Amritsar, Chandigarh, Manali and the Delhi Run",
+    popularRoutes: [
+      { destination: "Amritsar", distance: 200, fare: fareFor(200, "sedan").amount, duration: "4-5 hours", slug: "dharamshala-to-amritsar" },
+      { destination: "Manali", distance: 235, fare: fareFor(235, "sedan").amount, duration: "4-5 hours", slug: "dharamshala-to-manali" },
+      { destination: "Chandigarh", distance: 240, fare: fareFor(240, "sedan").amount, duration: "4-5 hours", slug: "dharamshala-to-chandigarh" },
+      { destination: "Shimla", distance: 310, fare: fareFor(310, "sedan").amount, duration: "6-8 hours", slug: "dharamshala-to-shimla" },
+      { destination: "Delhi", distance: 475, fare: fareFor(475, "sedan").amount, duration: "8-10 hours", slug: "dharamshala-to-delhi" },
+    ],
+    vehicleOptions: RATE_CARD_VEHICLES,
+    oneWayAvailable: true,
+    roundTripDiscount: "Billed at the published per-km rate in both directions",
+    faqs: [
+      { question: "What is the outstation cab fare from Dharamshala?", answer: `Per kilometre from the rate card: ₹${PER_KM.sedan}/km for a sedan, ₹${PER_KM.suv}/km for an SUV and from ₹${PER_KM.tempo}/km for a tempo traveller, ${OUTSTATION_MIN_KM} km minimum a day. Dharamshala to Amritsar, 200 km, is ${rupees(fareFor(200, 'sedan').amount)} for a sedan; Dharamshala to Delhi, 475 km, is ${rupees(fareFor(475, 'sedan').amount)}. Tolls, parking and the driver's night allowance on overnight runs are extra at actual.` },
+      { question: "Dharamshala to Manali: is it a day's drive?", answer: `Yes, 235 km through Mandi, and it is a hill road for most of the way, so the time depends more on the Mandi stretch than on the distance. We start early so the Kullu valley section is driven in daylight.` },
+      { question: "Can I take a one-way cab from Dharamshala to Amritsar or Chandigarh airport?", answer: `Yes. Amritsar at 200 km and Chandigarh at 240 km are the two reliable airports for the Kangra valley, and one-way airport drops to both are routine. Share the flight time and the pickup is set to it with a margin for the Pathankot or Una stretch.` },
+      { question: "Does the pickup include McLeodganj and Dharamkot?", answer: `Yes. McLeodganj is part of Dharamshala for our purposes and pickups there cost nothing extra. Larger vehicles cannot get up every lane above the main square, so a tempo traveller may meet a group at the bus stand rather than at the door.` },
+      { question: "Which vehicle for the hill roads out of Dharamshala?", answer: `A sedan is fine on the Chandigarh and Amritsar highways. For Manali or Shimla with luggage, an Innova handles the climbs better and gives the back row more room over a long hill day.` },
+      { question: "What is the cancellation policy for a Dharamshala outstation booking?", answer: cancellationAnswer("a Dharamshala outstation booking") },
+    ],
+    relatedCities: ["amritsar", "manali", "shimla", "delhi"],
+  },
+
+  // Week 61, phase 1. Distances: cityRoutesData Mount Abu; every slug is a live corridor page.
+  // Fares are expressions over the rate card. The vehicle rows read PER_KM.
+  "mount-abu": {
+    slug: "mount-abu",
+    city: "Mount Abu",
+    tagline: "Rajasthan's Hill Station — Udaipur, Jodhpur and the Gujarat Side",
+    popularRoutes: [
+      { destination: "Udaipur", distance: 165, fare: fareFor(165, "sedan").amount, duration: "3-4 hours", slug: "mount-abu-to-udaipur" },
+      { destination: "Ahmedabad", distance: 220, fare: fareFor(220, "sedan").amount, duration: "4-5 hours", slug: "mount-abu-to-ahmedabad" },
+      { destination: "Jodhpur", distance: 270, fare: fareFor(270, "sedan").amount, duration: "5-6 hours", slug: "mount-abu-to-jodhpur" },
+      { destination: "Jaipur", distance: 485, fare: fareFor(485, "sedan").amount, duration: "9-11 hours", slug: "mount-abu-to-jaipur" },
+      { destination: "Delhi", distance: 740, fare: fareFor(740, "sedan").amount, duration: "13-16 hours", slug: "mount-abu-to-delhi" },
+    ],
+    vehicleOptions: RATE_CARD_VEHICLES,
+    oneWayAvailable: true,
+    roundTripDiscount: "Billed at the published per-km rate in both directions",
+    faqs: [
+      { question: "What is the outstation cab fare from Mount Abu?", answer: `₹${PER_KM.sedan}/km for a sedan, ₹${PER_KM.suv}/km for an SUV and from ₹${PER_KM.tempo}/km for a tempo traveller, with a ${OUTSTATION_MIN_KM} km minimum per day. Mount Abu to Udaipur, 165 km, is ${rupees(fareFor(165, 'sedan').amount)} for a sedan under that minimum; Mount Abu to Ahmedabad, 220 km, is ${rupees(fareFor(220, 'sedan').amount)}. Tolls and parking are at actual.` },
+      { question: "Is Mount Abu to Udaipur a one-way trip?", answer: `Usually, yes: Udaipur is the next stop on most Rajasthan itineraries and the airport most people fly out from. The road down the hill and across to Udaipur is 165 km, billed at the daily minimum, so a one-way drop and a day's hire cost the same and the drop is the simpler booking.` },
+      { question: "Can I get a cab from Mount Abu to Ahmedabad airport?", answer: `Yes. Ahmedabad is 220 km and the usual airport for the Gujarat side; the Abu Road descent is the only slow part. Share the flight time and the pickup from your hotel is set with a margin for it.` },
+      { question: "Which vehicle for the hill road down from Mount Abu?", answer: `Any of them manages the descent. For a family with luggage going on to Udaipur or Jodhpur, the Innova is the comfortable choice; a sedan is fine for a couple heading to Abu Road or Ahmedabad.` },
+      { question: "Do you pick up from hotels inside Mount Abu?", answer: `Yes, from any hotel or guesthouse in the town and from the Nakki Lake side. Larger vehicles are kept to the wider roads, so a group may be collected at the polo ground or the bus stand rather than a narrow lane.` },
+      { question: "What is the cancellation policy for a Mount Abu outstation booking?", answer: cancellationAnswer("a Mount Abu outstation booking") },
+    ],
+    relatedCities: ["udaipur", "jodhpur", "ahmedabad", "jaipur"],
+  },
+
+  // Week 61, phase 1. Distances: cityRoutesData Mussoorie; every slug is a live corridor page.
+  // Fares are expressions over the rate card. The vehicle rows read PER_KM.
+  "mussoorie": {
+    slug: "mussoorie",
+    city: "Mussoorie",
+    tagline: "Queen of Hills — Dehradun, Rishikesh, Haridwar and the Delhi Drop",
+    popularRoutes: [
+      { destination: "Dehradun", distance: 35, fare: fareFor(35, "sedan").amount, duration: "1-2 hours", slug: "mussoorie-to-dehradun" },
+      { destination: "Rishikesh", distance: 75, fare: fareFor(75, "sedan").amount, duration: "2-3 hours", slug: "mussoorie-to-rishikesh" },
+      { destination: "Haridwar", distance: 85, fare: fareFor(85, "sedan").amount, duration: "2-3 hours", slug: "mussoorie-to-haridwar" },
+      { destination: "Chandigarh", distance: 170, fare: fareFor(170, "sedan").amount, duration: "3-4 hours", slug: "mussoorie-to-chandigarh" },
+      { destination: "Delhi", distance: 290, fare: fareFor(290, "sedan").amount, duration: "5-6 hours", slug: "mussoorie-to-delhi" },
+      { destination: "Agra", distance: 380, fare: fareFor(380, "sedan").amount, duration: "7-9 hours", slug: "mussoorie-to-agra" },
+    ],
+    vehicleOptions: RATE_CARD_VEHICLES,
+    oneWayAvailable: true,
+    roundTripDiscount: "Billed at the published per-km rate in both directions",
+    faqs: [
+      { question: "What is the outstation cab fare from Mussoorie?", answer: `Per kilometre from the rate card: ₹${PER_KM.sedan}/km for a sedan, ₹${PER_KM.suv}/km for an SUV and from ₹${PER_KM.tempo}/km for a tempo traveller, with a ${OUTSTATION_MIN_KM} km minimum a day on outstation runs. Mussoorie to Delhi, 290 km, is ${rupees(fareFor(290, 'sedan').amount)} for a sedan. Tolls and parking are at actual.` },
+      { question: "How is Mussoorie to Dehradun billed?", answer: `Dehradun is 35 km down the hill, which is a local journey rather than an outstation one, so a drop to Dehradun station or Jolly Grant airport is priced as a short hire and not on the ${OUTSTATION_MIN_KM} km minimum. Haridwar at 85 km and Rishikesh at 75 km are also under the outstation threshold and are quoted the same way.` },
+      { question: "Can I book a one-way cab from Mussoorie to Delhi?", answer: `Yes, and it is the most common booking from the town: down through Dehradun and onto the highway, with a drop anywhere in Delhi or the NCR. Early departures avoid the Dehradun morning traffic and reach Delhi before the evening peak.` },
+      { question: "Which vehicle for the Mussoorie hill road?", answer: `A sedan is fine for a couple going to Dehradun or Delhi. For a family with luggage the Innova is the comfortable choice on the bends, and it is what we send for Chandigarh or Agra, which are long days.` },
+      { question: "Do you pick up from Landour and the Mall Road hotels?", answer: `Yes. Landour and the upper town have narrow lanes, so a larger vehicle may collect a group at the Picture Palace or Library end rather than at the hotel gate; cars reach most hotels directly.` },
+      { question: "What is the cancellation policy for a Mussoorie outstation booking?", answer: cancellationAnswer("a Mussoorie outstation booking") },
+    ],
+    relatedCities: ["dehradun", "rishikesh", "haridwar", "delhi"],
+  },
+
+  // Week 61, phase 1. Distances: cityRoutesData Pushkar; every slug is a live corridor page.
+  // Fares are expressions over the rate card. The vehicle rows read PER_KM.
+  "pushkar": {
+    slug: "pushkar",
+    city: "Pushkar",
+    tagline: "Pushkar Outstation Cabs — Ajmer, Jaipur, Jodhpur and Udaipur",
+    popularRoutes: [
+      { destination: "Ajmer", distance: 15, fare: fareFor(15, "sedan").amount, duration: "1-2 hours", slug: "pushkar-to-ajmer" },
+      { destination: "Jaipur", distance: 150, fare: fareFor(150, "sedan").amount, duration: "3-4 hours", slug: "pushkar-to-jaipur" },
+      { destination: "Jodhpur", distance: 200, fare: fareFor(200, "sedan").amount, duration: "4-5 hours", slug: "pushkar-to-jodhpur" },
+      { destination: "Udaipur", distance: 280, fare: fareFor(280, "sedan").amount, duration: "5-6 hours", slug: "pushkar-to-udaipur" },
+      { destination: "Agra", distance: 380, fare: fareFor(380, "sedan").amount, duration: "7-9 hours", slug: "pushkar-to-agra" },
+      { destination: "Delhi", distance: 410, fare: fareFor(410, "sedan").amount, duration: "7-9 hours", slug: "pushkar-to-delhi" },
+    ],
+    vehicleOptions: RATE_CARD_VEHICLES,
+    oneWayAvailable: true,
+    roundTripDiscount: "Billed at the published per-km rate in both directions",
+    faqs: [
+      { question: "What is the outstation cab fare from Pushkar?", answer: `₹${PER_KM.sedan}/km for a sedan, ₹${PER_KM.suv}/km for an SUV and from ₹${PER_KM.tempo}/km for a tempo traveller, with a ${OUTSTATION_MIN_KM} km minimum per day. Pushkar to Jaipur, 150 km, is ${rupees(fareFor(150, 'sedan').amount)} for a sedan on that minimum; Pushkar to Jodhpur, 200 km, is ${rupees(fareFor(200, 'sedan').amount)}. Tolls and parking are at actual.` },
+      { question: "Is Pushkar to Ajmer billed as outstation?", answer: `No. Ajmer is 15 km over the Nag Pahar road, a local drop, and a day with the car for the dargah and Ana Sagar is the local day package. The ${OUTSTATION_MIN_KM} km minimum applies to Jaipur, Jodhpur and the longer runs.` },
+      { question: "Can I book a one-way cab from Pushkar to Jaipur airport?", answer: `Yes. Jaipur is the airport for Pushkar and the one-way drop is the usual way out; share the flight time and the pickup from your guesthouse is set with a margin for the highway.` },
+      { question: "Which vehicle for a Pushkar to Udaipur or Jodhpur run?", answer: `A sedan for two people with light luggage; an Ertiga or an Innova for a family, and the Innova for Udaipur because it is a full day on the road.` },
+      { question: "How far ahead should I book during the Pushkar fair?", answer: `Well ahead. The fair fills the town and commits the district's vehicles for the whole fortnight, so an outstation car for those dates should be booked when the room is. The rest of the year a day's notice is usually enough.` },
+      { question: "What is the cancellation policy for a Pushkar outstation booking?", answer: cancellationAnswer("a Pushkar outstation booking") },
+    ],
+    relatedCities: ["ajmer", "jaipur", "jodhpur", "udaipur"],
+  },
+
 };
 
 /**

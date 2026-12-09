@@ -317,6 +317,157 @@ export const corporateCityLocal = {
       'closes and diverts major routes for weeks, not days. A transport plan for Haridwar that has ' +
       'not been built around that calendar will fail in exactly the months it is most needed.',
   },
+
+  // Week 61, phase 1 (9 December 2026): the four NCR satellites.
+  faridabad: {
+    industryMix:
+      'Manufacturing, and heavier manufacturing than anywhere else in the NCR: auto components, ' +
+      'tractors and agricultural machinery, engineering, switchgear and pharmaceuticals along the ' +
+      'Mathura Road belt and in the IMT. The hospitals and the private colleges add a professional ' +
+      'layer, but corporate demand here is plant-led, which means shift rosters rather than the ' +
+      'single general shift of an office city.',
+    commuteCorridors: [
+      'The Mathura Road industrial sectors, drawing from the NIT and Old Faridabad residential sectors and from Ballabgarh',
+      'IMT Faridabad at Sector 68 and 69, a long pull from the city sectors and from Palwal side',
+      'Badarpur border into South Delhi, for staff living in Sarita Vihar, Okhla and Kalkaji',
+      'The Faridabad–Gurgaon road through the Aravalli ridge, for executives working in Gurgaon',
+      'Kalindi Kunj into Noida, for the Noida offices that draw staff from Faridabad',
+    ],
+    shiftPattern:
+      'Three-shift rotations at the plants, with the shift change at night and in the early morning ' +
+      'the hardest to cover because the Mathura Road belt is long and the pick-up points are ' +
+      'spread. Offices and the hospitals run a general shift with extended evening cover. A ' +
+      'Faridabad roster usually mixes both and is built around the plant changes first.',
+    airportAccess: {
+      airport: 'Indira Gandhi International (IGI), Delhi, Terminal 3',
+      note:
+        '35 km and 60 to 80 minutes, by Mathura Road and the Ring Road or by the Faridabad–Gurgaon ' +
+        'road and NH-48 depending on the hour. Nizamuddin station is 25 km and New Delhi station ' +
+        '32; Faridabad\'s own railway station is 4 km from the centre.',
+    },
+    localNote:
+      'Faridabad sits in Haryana with Delhi to the north and Noida across the Yamuna, so a roster ' +
+      'that serves Gurgaon and Noida offices from Faridabad homes crosses into Delhi and Uttar ' +
+      'Pradesh in the same day and needs the permit position planned for all three. The Badarpur ' +
+      'crossing and the Faridabad–Gurgaon road behave very differently at different hours, and ' +
+      'the Surajkund crafts fair in February makes the roads around south Faridabad heavy for ' +
+      'about a fortnight. The Yamuna Expressway is reachable toward Agra, 180 km, without crossing ' +
+      'Delhi, which matters for a company with a Mathura or Agra plant.',
+  },
+
+  ghaziabad: {
+    industryMix:
+      'Engineering, electricals, steel fabrication, chemicals and food processing in the Sahibabad, ' +
+      'Site IV, Meerut Road and Bulandshahr Road industrial areas, alongside a large back-office ' +
+      'and small-enterprise base in Raj Nagar District Centre and Indirapuram. The hospitals and ' +
+      'the schools add a professional layer. Ghaziabad is also the city most Noida Sector 62 and ' +
+      '63 staff live in, so a Ghaziabad roster is as often an out-bound commute as a local one.',
+    commuteCorridors: [
+      'Sahibabad and Site IV industrial areas, drawing from Vaishali, Vasundhara and the Mohan Nagar side',
+      'Raj Nagar District Centre and Kavi Nagar, drawing from Raj Nagar Extension and the old city',
+      'Indirapuram and Vaishali into Noida Sector 62 and 63, 25 km each way',
+      'Meerut Road and Bulandshahr Road industrial estates, drawing from Govindpuram and the eastern wards',
+      'Anand Vihar and East Delhi at 15 km, which is where many Ghaziabad rosters start or end',
+    ],
+    shiftPattern:
+      'Three-shift rotations at the plants in Sahibabad and on the Meerut and Bulandshahr roads, ' +
+      'with a general shift in the district centre and Indirapuram offices. The Noida-bound IT and ' +
+      'BPO commute adds night rosters that run against the local shift pattern, so a Ghaziabad ' +
+      'supplier has to cover both at once, which is why dispatching from inside the city matters.',
+    airportAccess: {
+      airport: 'Hindon civil terminal (Ghaziabad) and Indira Gandhi International (IGI), Delhi',
+      note:
+        'Hindon\'s civil terminal is 8 km and 20 minutes from the centre and is the right choice ' +
+        'for the routes it serves. IGI Terminal 3 is 45 to 50 km and 75 to 95 minutes, with the ' +
+        'Anand Vihar and Ring Road stretches deciding it. New Delhi station is 30 km, Anand Vihar ' +
+        '15 and Kashmere Gate 25.',
+    },
+    localNote:
+      'Our own base is at Mohan Nagar in Sahibabad, so Ghaziabad vehicles start inside the city and ' +
+      'a plant shift change at Site IV is a short positioning run rather than a drive in from ' +
+      'Delhi. The city is in Uttar Pradesh and most rosters cross into Delhi at Anand Vihar or ' +
+      'UP Gate every day, so permits for Delhi are a daily matter. The Delhi–Meerut Expressway ' +
+      'reaches Meerut at 55 km and the Eastern Peripheral reaches the Yamuna Expressway without ' +
+      'entering Delhi, which makes Ghaziabad a better base for Meerut, Haridwar and Agra legs than ' +
+      'its position suggests, and the winter air-quality restrictions across the NCR can affect ' +
+      'which vehicles run on the worst days from late October.',
+  },
+
+  'greater-noida': {
+    industryMix:
+      'Electronics and mobile-phone assembly, auto components, engineering and packaging in the ' +
+      'Ecotech zones and along the Yamuna Expressway, a dense cluster of universities and ' +
+      'engineering colleges in Knowledge Park, and the exhibition economy of India Expo Mart, which ' +
+      'generates intense but short demand around each fair. The Jewar airport works have added ' +
+      'construction and engineering postings. Offices in the conventional sense are fewer than in ' +
+      'Noida; this is a campus and factory city.',
+    commuteCorridors: [
+      'Ecotech I to III and Surajpur, drawing from the Greek-lettered residential sectors and from Noida',
+      'Knowledge Park campuses, drawing from Greater Noida West, Noida and the Pari Chowk sectors',
+      'The Noida–Greater Noida Expressway into Noida Sector 18 and the Expressway offices, 22 km each way',
+      'Kasna and the Yamuna Expressway industrial sites, a long pull from the city and from Noida',
+      'Greater Noida West toward Ghaziabad, which behaves as a separate catchment with its own approach roads',
+    ],
+    shiftPattern:
+      'Three-shift rotations at the electronics and component plants, which run continuously, with ' +
+      'a general shift on the campuses and in the few office blocks. Fair weeks at the Expo Mart ' +
+      'are their own pattern: early starts, late finishes and a fleet held on standby for ' +
+      'delegates, for a fortnight, and then nothing until the next show.',
+    airportAccess: {
+      airport: 'Noida International (Jewar) and Indira Gandhi International (IGI), Delhi',
+      note:
+        'Jewar is 40 km and 45 to 55 minutes down the Yamuna Expressway and is the natural airport ' +
+        'for Greater Noida as its schedule builds. IGI Terminal 3 is 55 km and 80 to 100 minutes, ' +
+        'with the Noida Expressway and the DND or Kalindi Kunj crossing deciding the time. New ' +
+        'Delhi station is 45 km and Anand Vihar 35.',
+    },
+    localNote:
+      'Greater Noida is wide, and internal distances are the planning problem: a roster that looks ' +
+      'local on a map can run a long way between Ecotech, Knowledge Park and the Yamuna Expressway ' +
+      'sites, and driver duty hours become the constraint before anything else does. The Expo Mart ' +
+      'fairs close and divert the roads around Knowledge Park and Pari Chowk for their duration. ' +
+      'The city is in Uttar Pradesh and any Delhi leg crosses the state line, while the Eastern ' +
+      'Peripheral Expressway lets a vehicle reach Ghaziabad, Haryana and the Faridabad side ' +
+      'without entering Delhi at all.',
+  },
+
+  meerut: {
+    industryMix:
+      'Sports goods and their export houses, scissors and band instruments, publishing and ' +
+      'printing, and engineering and processing in the Partapur, Mohkampur and Udyog Puri ' +
+      'industrial areas, with the sugar mills of the surrounding belt running through the crushing ' +
+      'season. The medical college and the hospitals, the university and the agricultural ' +
+      'university at Modipuram add institutional demand, and the expressway has created a new class ' +
+      'of Delhi commuter who lives in Meerut and works in East Delhi, Noida or the capital.',
+    commuteCorridors: [
+      'Partapur and Mohkampur industrial areas on the Delhi road, drawing from Shastri Nagar and the southern wards',
+      'Suraj Kund Road and the sports goods complex, drawing from the old city and the cantonment side',
+      'Modipuram and the university belt on the Haridwar road, drawing from Pallavpuram and Ganga Nagar',
+      'The Delhi–Meerut Expressway into Anand Vihar at 65 km and Delhi at 70, for commuter cars',
+      'Mohan Nagar in Ghaziabad at 55 km and 60 to 80 minutes, which is where our vehicles are dispatched from',
+    ],
+    shiftPattern:
+      'Mostly a general shift. The factories and export houses run day shifts with seasonal ' +
+      'overtime before shipping dates, the hospitals run round the clock, and the Delhi commuter ' +
+      'cars leave early and return late to clear the expressway before and after the Ghaziabad ' +
+      'rush. Night rosters are the exception rather than the rule here.',
+    airportAccess: {
+      airport: 'Indira Gandhi International (IGI), Delhi, Terminal 3',
+      note:
+        '95 km and two to two and a half hours by the Delhi–Meerut Expressway and the Delhi ring ' +
+        'roads, with the Ghaziabad and Anand Vihar stretches deciding the time. Hindon\'s civil ' +
+        'terminal at Ghaziabad is on the way and is the nearer option where its schedule fits. ' +
+        'Meerut City railway station is 2 km from the centre.',
+    },
+    localNote:
+      'Meerut is in Uttar Pradesh and every Delhi leg crosses the state line, so commuter cars need ' +
+      'the Delhi permit position in order. The Kanwar Yatra in late July and early August closes or ' +
+      'diverts the Delhi to Haridwar road, which is also the city\'s main artery, for days, and a ' +
+      'roster for that fortnight has to be rebuilt around it. The Nauchandi fair after Holi fills ' +
+      'the fairground area for a month, the cane traffic of the crushing season slows the rural ' +
+      'roads from November to spring, and Haridwar at 150 km and 2h45 to 3h15 is close enough that ' +
+      'companies hosting visitors routinely add it to a Meerut itinerary.',
+  },
 };
 
 /** Local facts for a corporate city, or null when the city has none recorded. */

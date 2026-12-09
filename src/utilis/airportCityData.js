@@ -543,7 +543,237 @@ export const airportCityData = {
       "Khusro Bagh",
       "All Saints Cathedral"
     ]
-  }
+  },
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "noida": {
+    name: "Noida",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Noida: flight-tracked pickups and drops between IGI Airport and every Noida sector, through the DND or Kalindi Kunj. Noida International Airport at Jewar is served on the same basis for flights that use it. Fixed quote, terminal meeting point and free waiting confirmed before travel.",
+    keywords: "noida airport taxi, noida to delhi airport cab, igi airport to noida taxi, noida airport transfer, delhi airport to noida sector 62 cab, noida to jewar airport taxi, airport cab noida sector 18, noida airport pickup, noida airport drop, terminal 3 to noida taxi",
+    routes: ["Noida to Agra", "Noida to Jaipur", "Noida to Haridwar", "Noida to Chandigarh", "Noida to Dehradun"],
+    distance: "35–40 km from Noida (IGI Terminal 3); Jewar 55 km",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "Noida Sector 18", distance: "35–40 km", time: "60–80 min" },
+      { name: "Indirapuram", distance: "38 km", time: "65–85 min" },
+      { name: "Greater Noida", distance: "55 km", time: "80–100 min" },
+      { name: "Greater Noida West", distance: "57 km", time: "90–110 min" },
+    ],
+    nearbyAttractions: [
+      "DLF Mall of India",
+      "Worlds of Wonder",
+      "Okhla Bird Sanctuary",
+      "Akshardham Temple",
+      "ISKCON Noida",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "greater-noida": {
+    name: "Greater Noida",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Greater Noida: IGI Airport to Pari Chowk, Knowledge Park, Alpha, Beta, Gamma and the Expo Mart with flight tracking, and the shorter run to Noida International Airport at Jewar on the Yamuna Expressway. Fixed quote and meeting point confirmed before travel.",
+    keywords: "greater noida airport taxi, greater noida to delhi airport cab, igi to greater noida taxi, jewar airport to greater noida taxi, pari chowk airport cab, knowledge park airport taxi, expo mart airport transfer, greater noida airport pickup, greater noida airport drop",
+    routes: ["Greater Noida to Agra", "Greater Noida to Jaipur", "Greater Noida to Haridwar", "Greater Noida to Mathura", "Greater Noida to Dehradun"],
+    distance: "55 km from Greater Noida (IGI Terminal 3); Jewar 40 km",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "Greater Noida (Pari Chowk)", distance: "55 km", time: "80–100 min" },
+      { name: "Greater Noida West", distance: "57 km", time: "90–110 min" },
+      { name: "Crossings Republik", distance: "47 km", time: "75–95 min" },
+      { name: "Noida Sector 18", distance: "35–40 km", time: "60–80 min" },
+    ],
+    nearbyAttractions: [
+      "India Expo Mart",
+      "Pari Chowk",
+      "Jaypee Greens Golf Course",
+      "Akshardham Temple",
+      "Okhla Bird Sanctuary",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "ghaziabad": {
+    name: "Ghaziabad",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Ghaziabad: IGI Airport to Raj Nagar, Indirapuram, Vaishali, Vasundhara, Crossings Republik and Raj Nagar Extension with flight tracking, from our own base at Mohan Nagar. Hindon civil terminal, eight kilometres from the city, is served on the same basis.",
+    keywords: "ghaziabad airport taxi, ghaziabad to delhi airport cab, igi airport to ghaziabad taxi, hindon airport taxi ghaziabad, raj nagar airport cab, ghaziabad airport transfer, ghaziabad airport pickup, ghaziabad airport drop, terminal 3 to ghaziabad taxi",
+    routes: ["Ghaziabad to Haridwar", "Ghaziabad to Agra", "Ghaziabad to Jaipur", "Ghaziabad to Dehradun", "Ghaziabad to Rishikesh"],
+    distance: "45–50 km from Ghaziabad (IGI Terminal 3); Hindon civil terminal 8 km",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "Vaishali", distance: "32 km", time: "55–75 min" },
+      { name: "Indirapuram", distance: "38 km", time: "65–85 min" },
+      { name: "Ghaziabad (Raj Nagar)", distance: "45–50 km", time: "75–95 min" },
+      { name: "Crossings Republik", distance: "47 km", time: "75–95 min" },
+      { name: "Raj Nagar Extension", distance: "52 km", time: "85–105 min" },
+    ],
+    nearbyAttractions: [
+      "Akshardham Temple",
+      "Swarn Jayanti Park",
+      "Drizzling Land Water Park",
+      "Red Fort",
+      "ISKCON Noida",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "faridabad": {
+    name: "Faridabad",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Faridabad: IGI Airport to NIT, Sector 15, Old Faridabad, Ballabhgarh and the Surajkund side with flight tracking, a fixed quote and the terminal meeting point confirmed before travel. Nizamuddin and New Delhi station drops on the same basis.",
+    keywords: "faridabad airport taxi, faridabad to delhi airport cab, igi airport to faridabad taxi, faridabad airport transfer, ballabhgarh airport cab, faridabad airport pickup, faridabad airport drop, terminal 3 to faridabad taxi, faridabad to igi cab",
+    routes: ["Faridabad to Agra", "Faridabad to Mathura", "Faridabad to Jaipur", "Faridabad to Haridwar", "Faridabad to Rishikesh"],
+    distance: "35 km from Faridabad (IGI Terminal 3)",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "South Delhi", distance: "15 km", time: "30–45 min" },
+      { name: "Faridabad (NIT and Sector 15)", distance: "35 km", time: "60–80 min" },
+    ],
+    nearbyAttractions: [
+      "Surajkund",
+      "Badkhal Lake",
+      "Lotus Temple",
+      "Qutub Minar",
+      "Humayun’s Tomb",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "gurgaon": {
+    name: "Gurgaon",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Gurgaon: IGI Airport to Cyber City, DLF Phases 1 to 5, Golf Course Road, Sohna Road, Udyog Vihar and Manesar with flight tracking. The closest NCR city to the airport, so the quote is a short fixed one and the meeting point is confirmed before travel.",
+    keywords: "gurgaon airport taxi, gurgaon to delhi airport cab, igi airport to gurgaon taxi, cyber city airport cab, gurugram airport transfer, gurgaon airport pickup, gurgaon airport drop, terminal 3 to gurgaon taxi, dlf phase airport taxi, manesar airport cab",
+    routes: ["Gurgaon to Jaipur", "Gurgaon to Agra", "Gurgaon to Chandigarh", "Gurgaon to Haridwar", "Gurgaon to Dehradun"],
+    distance: "15 km from Gurgaon (IGI Terminal 3)",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "Dwarka", distance: "12 km", time: "20–30 min" },
+      { name: "Gurgaon (Cyber City)", distance: "15 km", time: "30–45 min" },
+      { name: "Janakpuri", distance: "15 km", time: "30–40 min" },
+      { name: "South Delhi", distance: "15 km", time: "30–45 min" },
+    ],
+    nearbyAttractions: [
+      "Cyber Hub",
+      "Kingdom of Dreams",
+      "Sultanpur Bird Sanctuary",
+      "Qutub Minar",
+      "Lotus Temple",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "meerut": {
+    name: "Meerut",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Meerut: IGI Airport to Meerut Cantt, Shastri Nagar, Modipuram and Partapur over the Delhi-Meerut Expressway with flight tracking, a fixed quote and the terminal meeting point confirmed before travel. Hindon civil terminal is served on the same basis.",
+    keywords: "meerut airport taxi, meerut to delhi airport cab, igi airport to meerut taxi, meerut airport transfer, meerut airport pickup, meerut airport drop, terminal 3 to meerut taxi, hindon airport to meerut cab, modipuram airport taxi",
+    routes: ["Meerut to Haridwar", "Meerut to Dehradun", "Meerut to Rishikesh", "Meerut to Nainital", "Meerut to Agra"],
+    distance: "95 km from Meerut (IGI Terminal 3)",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "Muradnagar", distance: "58 km", time: "95–115 min" },
+      { name: "Modinagar", distance: "72 km", time: "110–135 min" },
+      { name: "Hapur", distance: "88 km", time: "2h–2h 30m" },
+      { name: "Meerut", distance: "95 km", time: "2h–2h 30m" },
+    ],
+    nearbyAttractions: [
+      "Augharnath Temple",
+      "Shahid Smarak",
+      "Suraj Kund Park",
+      "Hastinapur",
+      "St. John’s Church",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "indirapuram": {
+    name: "Indirapuram",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Indirapuram: IGI Airport to Ahinsa Khand, Niti Khand, Shakti Khand, Vaibhav Khand and Gyan Khand with society-gate pickup, flight tracking and a fixed quote, from our base at Mohan Nagar a quarter of an hour away.",
+    keywords: "indirapuram airport taxi, indirapuram to delhi airport cab, igi airport to indirapuram taxi, ahinsa khand airport cab, indirapuram airport transfer, indirapuram airport pickup, indirapuram airport drop, terminal 3 to indirapuram taxi",
+    routes: ["Ghaziabad to Haridwar", "Ghaziabad to Agra", "Ghaziabad to Dehradun", "Ghaziabad to Rishikesh", "Ghaziabad to Mathura"],
+    distance: "38 km from Indirapuram (IGI Terminal 3)",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "Vaishali", distance: "32 km", time: "55–75 min" },
+      { name: "Vasundhara", distance: "35 km", time: "60–80 min" },
+      { name: "Sahibabad", distance: "35 km", time: "60–80 min" },
+      { name: "Indirapuram", distance: "38 km", time: "65–85 min" },
+    ],
+    nearbyAttractions: [
+      "Shipra Mall",
+      "Swarn Jayanti Park",
+      "Akshardham Temple",
+      "ISKCON Noida",
+      "Drizzling Land Water Park",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "vaishali": {
+    name: "Vaishali",
+    airport: "Indira Gandhi International Airport (IGI), Delhi",
+    airportCode: "DEL",
+    description: "Airport taxi for Vaishali and Kaushambi: IGI Airport to the Vaishali sectors, the Link Road and the Kaushambi side with flight tracking, society-gate pickup and a fixed quote. The Blue Line terminus is the landmark and Anand Vihar is minutes away for train connections.",
+    keywords: "vaishali airport taxi, vaishali ghaziabad to delhi airport cab, igi airport to vaishali taxi, kaushambi airport cab, vaishali airport transfer, vaishali airport pickup, vaishali airport drop, terminal 3 to vaishali taxi",
+    routes: ["Ghaziabad to Haridwar", "Ghaziabad to Agra", "Ghaziabad to Dehradun", "Ghaziabad to Rishikesh", "Ghaziabad to Mathura"],
+    distance: "32 km from Vaishali (IGI Terminal 3)",
+    terminals: "3 Terminals (T1, T2, T3)",
+    popularDestinations: [
+      { name: "Anand Vihar", distance: "27 km", time: "55–75 min" },
+      { name: "Vaishali", distance: "32 km", time: "55–75 min" },
+      { name: "Vasundhara", distance: "35 km", time: "60–80 min" },
+      { name: "Indirapuram", distance: "38 km", time: "65–85 min" },
+    ],
+    nearbyAttractions: [
+      "Akshardham Temple",
+      "Swarn Jayanti Park",
+      "Red Fort",
+      "Shipra Mall",
+      "ISKCON Noida",
+    ]
+  },
+
+  // Week 61, phase 1. Distances and times are the site's own records (ncrLocalityData
+  // connectivity; airportRouteWave2 for Gaggal). A row without a time has none on record.
+  "dharamshala": {
+    name: "Dharamshala",
+    airport: "Gaggal Airport (Kangra Airport), Dharamshala",
+    airportCode: "DHM",
+    description: "Airport taxi for Dharamshala: Gaggal Airport to lower Dharamshala, McLeodganj, Dharamkot, Bhagsu and Palampur with flight tracking, and a fixed quote confirmed before travel. Flights into Gaggal are weather-sensitive, so the same car is available from Amritsar or Chandigarh airport when a flight is cancelled.",
+    keywords: "dharamshala airport taxi, gaggal airport taxi, kangra airport cab, gaggal to mcleodganj taxi, dharamshala airport transfer, dharamshala airport pickup, dharamshala airport drop, DHM airport taxi, gaggal airport to dharamkot cab",
+    routes: ["Dharamshala to Delhi", "Dharamshala to Chandigarh", "Dharamshala to Amritsar", "Dharamshala to Manali", "Dharamshala to Shimla"],
+    distance: "13 km from lower Dharamshala",
+    terminals: "1 Terminal (Domestic)",
+    popularDestinations: [
+      { name: "Dharamshala (Kotwali Bazaar)", distance: "13 km" },
+    ],
+    nearbyAttractions: [
+      "McLeodganj",
+      "Dalai Lama Temple (Tsuglagkhang)",
+      "Bhagsunag Waterfall",
+      "HPCA Stadium",
+      "Namgyal Monastery",
+    ]
+  },
+
 };
 
 // Helper function to get city data

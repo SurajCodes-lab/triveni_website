@@ -23,8 +23,8 @@ export async function generateMetadata({ params }) {
   }
 
   const title = tightenTitle(`Taxi Fare in ${cityData.city} | ₹${groupDigits(cityData.baseFare.sedan)}/km | Fare Calculator 2026`);
-  const description = tightenDescription(`${cityData.city} taxi fare starts at ₹${groupDigits(cityData.baseFare.sedan)}/km for Sedan, ₹${groupDigits(cityData.baseFare.suv)}/km for SUV. Compare with Ola/Uber — save ${cityData.comparisonWithOla.savings}. No surge pricing. Popular route fares, surcharges & fare calculator. Call 7668570551.`);
-  const ogTitle = `${cityData.city} Taxi Fare Guide 2026 — ₹${groupDigits(cityData.baseFare.sedan)}/km Sedan | Save ${cityData.comparisonWithOla.savings} vs Ola/Uber | Triveni Cabs™`;
+  const description = tightenDescription(`${cityData.city} taxi fare starts at ₹${groupDigits(cityData.baseFare.sedan)}/km for Sedan, ₹${groupDigits(cityData.baseFare.suv)}/km for SUV. ${cityData.comparisonWithOla ? `Compare with Ola/Uber — save ${cityData.comparisonWithOla.savings}. ` : ''}No surge pricing. Popular route fares, surcharges & fare calculator. Call 7668570551.`);
+  const ogTitle = `${cityData.city} Taxi Fare Guide 2026 — ₹${groupDigits(cityData.baseFare.sedan)}/km Sedan${cityData.comparisonWithOla ? ` | Save ${cityData.comparisonWithOla.savings} vs Ola/Uber` : ''} | Triveni Cabs™`;
 
   return {
     title,

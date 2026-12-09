@@ -84,6 +84,10 @@ const clientSlugs = {
   'local-taxi': families['local-taxi'],
   'outstation-cabs': families['outstation-cabs'],
   'best-time-to-visit': families['best-time-to-visit'],
+  // Week 61: the outstation city template links each route to its distance
+  // page only where one is built, which the client can decide only if the
+  // family is enumerated here. ~130 slugs.
+  'distance': families['distance'],
   // root pages that link builders synthesise from a city name
   rootPatterns: families.root.filter((r) => /-travel-guide$|-shopping-guide$|-food-tour$|^places-to-visit-near-|^how-to-reach-|^weekend-getaways-from-|^things-to-do-in-/.test(r)),
   // Week 48: every other single-segment page except the corridors (/a-to-b), so

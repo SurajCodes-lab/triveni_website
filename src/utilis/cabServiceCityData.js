@@ -2,7 +2,7 @@ import { groupDigits } from '@/utilis/pricing';
 import { cabServiceFaqs } from './cabServiceFaqs';
 // SUV was ₹14/km here against the rate card's ₹15 — the same drift found in
 // four fare calculators this week. Read from pricing.js so it cannot recur.
-import { PER_KM } from './pricing';
+import { PER_KM, fareFor, rupees } from './pricing';
 // src/utilis/cabServiceCityData.js - Complete data for 15 Cab Service City Hub pages
 
 function createCity({ slug, city, tagline, serviceOverrides, fleetOverrides, popularRoutes, faqOverrides }) {
@@ -353,6 +353,84 @@ const cabServiceCities = {
       { to: 'Mathura', distance: '170 km', fare: '₹1,870', time: '3 hrs' },
     ],
   }),
+  // Week 61, phase 1. Distances: cityRoutesData Greater Noida. Fares from the fare engine, not typed.
+  "greater-noida": createCity({
+    slug: "greater-noida", city: "Greater Noida",
+    tagline: "Greater Noida Cab Service — Yamuna Expressway Pickups from Pari Chowk, Knowledge Park and the Expo Mart",
+    popularRoutes: [
+      { to: 'Agra', distance: '170 km', fare: rupees(fareFor(170, 'sedan').amount), time: '2-3 hrs' },
+      { to: 'Mathura', distance: '130 km', fare: rupees(fareFor(130, 'sedan').amount), time: '2 hrs' },
+      { to: 'Jaipur', distance: '230 km', fare: rupees(fareFor(230, 'sedan').amount), time: '4-5 hrs' },
+      { to: 'Haridwar', distance: '250 km', fare: rupees(fareFor(250, 'sedan').amount), time: '4-5 hrs' },
+      { to: 'Dehradun', distance: '295 km', fare: rupees(fareFor(295, 'sedan').amount), time: '5-6 hrs' },
+    ],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Gwalior. Fares from the fare engine, not typed.
+  "gwalior": createCity({
+    slug: "gwalior", city: "Gwalior",
+    tagline: "Gwalior Cab Service — Fort City Pickups, Agra and Orchha Runs, Outstation Across MP and UP",
+    popularRoutes: [
+      { to: 'Agra', distance: '120 km', fare: rupees(fareFor(120, 'sedan').amount), time: '2-3 hrs' },
+      { to: 'Jhansi', distance: '100 km', fare: rupees(fareFor(100, 'sedan').amount), time: '1-2 hrs' },
+      { to: 'Orchha', distance: '120 km', fare: rupees(fareFor(120, 'sedan').amount), time: '2-3 hrs' },
+      { to: 'Khajuraho', distance: '280 km', fare: rupees(fareFor(280, 'sedan').amount), time: '5-6 hrs' },
+      { to: 'Delhi', distance: '355 km', fare: rupees(fareFor(355, 'sedan').amount), time: '6-7 hrs' },
+    ],
+  }),
+
+  // Week 61, phase 1. Distances: outstationCityData indirapuram. Fares from the fare engine, not typed.
+  "indirapuram": createCity({
+    slug: "indirapuram", city: "Indirapuram",
+    tagline: "Indirapuram Cab Service — Society-Gate Pickups a Quarter Hour from Our Sahibabad Base",
+    popularRoutes: [
+      { to: 'Haridwar', distance: '200 km', fare: rupees(fareFor(200, 'sedan').amount), time: '3h 45m' },
+      { to: 'Agra', distance: '215 km', fare: rupees(fareFor(215, 'sedan').amount), time: '3h 30m' },
+      { to: 'Rishikesh', distance: '220 km', fare: rupees(fareFor(220, 'sedan').amount), time: '4h 15m' },
+      { to: 'Dehradun', distance: '240 km', fare: rupees(fareFor(240, 'sedan').amount), time: '4h 30m' },
+      { to: 'Mathura', distance: '175 km', fare: rupees(fareFor(175, 'sedan').amount), time: '3h' },
+    ],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Meerut. Fares from the fare engine, not typed.
+  "meerut": createCity({
+    slug: "meerut", city: "Meerut",
+    tagline: "Meerut Cab Service — Cantt to Modipuram, the Delhi-Meerut Expressway and NH-58 Outstation",
+    popularRoutes: [
+      { to: 'Haridwar', distance: '150 km', fare: rupees(fareFor(150, 'sedan').amount), time: '2-3 hrs' },
+      { to: 'Rishikesh', distance: '170 km', fare: rupees(fareFor(170, 'sedan').amount), time: '3-4 hrs' },
+      { to: 'Dehradun', distance: '190 km', fare: rupees(fareFor(190, 'sedan').amount), time: '3-4 hrs' },
+      { to: 'Nainital', distance: '265 km', fare: rupees(fareFor(265, 'sedan').amount), time: '5-6 hrs' },
+      { to: 'Agra', distance: '290 km', fare: rupees(fareFor(290, 'sedan').amount), time: '4-5 hrs' },
+    ],
+  }),
+
+  // Week 61, phase 1. Distances: outstationCityData sahibabad. Fares from the fare engine, not typed.
+  "sahibabad": createCity({
+    slug: "sahibabad", city: "Sahibabad",
+    tagline: "Sahibabad Cab Service — Our Own Base at Mohan Nagar, Cars Positioned Before You Need Them",
+    popularRoutes: [
+      { to: 'Haridwar', distance: '198 km', fare: rupees(fareFor(198, 'sedan').amount), time: '3h 40m' },
+      { to: 'Agra', distance: '218 km', fare: rupees(fareFor(218, 'sedan').amount), time: '3h 35m' },
+      { to: 'Rishikesh', distance: '218 km', fare: rupees(fareFor(218, 'sedan').amount), time: '4h 10m' },
+      { to: 'Dehradun', distance: '238 km', fare: rupees(fareFor(238, 'sedan').amount), time: '4h 25m' },
+      { to: 'Mathura', distance: '178 km', fare: rupees(fareFor(178, 'sedan').amount), time: '3h 05m' },
+    ],
+  }),
+
+  // Week 61, phase 1. Distances: outstationCityData vaishali. Fares from the fare engine, not typed.
+  "vaishali": createCity({
+    slug: "vaishali", city: "Vaishali",
+    tagline: "Vaishali Cab Service — Metro-Side Pickups for Vaishali, Kaushambi and the Link Road",
+    popularRoutes: [
+      { to: 'Haridwar', distance: '205 km', fare: rupees(fareFor(205, 'sedan').amount), time: '3h 45m' },
+      { to: 'Agra', distance: '210 km', fare: rupees(fareFor(210, 'sedan').amount), time: '3h 30m' },
+      { to: 'Rishikesh', distance: '225 km', fare: rupees(fareFor(225, 'sedan').amount), time: '4h 15m' },
+      { to: 'Dehradun', distance: '245 km', fare: rupees(fareFor(245, 'sedan').amount), time: '4h 30m' },
+      { to: 'Mathura', distance: '170 km', fare: rupees(fareFor(170, 'sedan').amount), time: '3h' },
+    ],
+  }),
+
 };
 
 export function getCabServiceCity(slug) {

@@ -39,6 +39,7 @@
  */
 
 import { articleFor } from './indefiniteArticle';
+import { OUTSTATION_MIN_KM } from './pricing';
 
 const clean = (s) => String(s ?? '').trim();
 
@@ -151,9 +152,15 @@ export function cabServiceFaqs(data, opts = {}) {
     () =>
       `${cheapest.to} at ${rupee(cheapest.fare)}${cheapest.km ? ` for ${cheapest.km} km` : ''}, ` +
       `up to ${dearest.to} at ${rupee(dearest.fare)}${dearest.km ? ` for ${dearest.km} km` : ''}. ` +
-      (perKmOf(cheapest) && perKmOf(dearest)
-        ? `Both work out at about ${rupee(perKmOf(cheapest))} a kilometre, because the fare is the distance times the rate rather than a figure per destination.`
-        : '')
+      // Week 61: a run shorter than the outstation minimum is billed at the
+      // minimum, so its fare divided by its distance is not the rate. Say that
+      // when it is the case; say "the same rate" only when the arithmetic shows
+      // it; otherwise say nothing rather than assert a falsehood.
+      (cheapest.km && cheapest.km < OUTSTATION_MIN_KM && sedan?.perKm && cheapest.fare === OUTSTATION_MIN_KM * sedan.perKm
+        ? `${cheapest.to} is under the ${OUTSTATION_MIN_KM} km a day that outstation billing is based on, so it is charged at that minimum rather than at ${cheapest.km} km; the longer runs are the distance times the per-km rate.`
+        : perKmOf(cheapest) && perKmOf(dearest) && Math.abs(perKmOf(cheapest) - perKmOf(dearest)) <= 0.05 * perKmOf(dearest)
+          ? `Both work out at about ${rupee(perKmOf(cheapest))} a kilometre, because the fare is the distance times the rate rather than a figure per destination.`
+          : '')
   );
 
   add(

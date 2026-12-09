@@ -92,7 +92,7 @@ export default function CityTaxiFareClient({ city, relatedCities }) {
               </h1>
               <FamilyFacts family="taxi-fare" data={city} />
               <p className="text-white/40 mt-4 text-sm sm:text-base max-w-lg">
-                No surge pricing. Save up to <span className="text-emerald-400 font-bold">{city.comparisonWithOla.savings}</span> vs Ola/Uber.
+                No surge pricing.{city.comparisonWithOla && <> Save up to <span className="text-emerald-400 font-bold">{city.comparisonWithOla.savings}</span> vs Ola/Uber.</>}
               </p>
 
               <div className="flex flex-wrap gap-3 mt-6">
@@ -256,7 +256,8 @@ export default function CityTaxiFareClient({ city, relatedCities }) {
         </div>
       </section>
 
-      {/* ━━━ COMPETITOR COMPARISON: Visual meter ━━━ */}
+      {/* Week 61: the block renders only for the cities that carry a comparison record. */}
+      {city.comparisonWithOla && (
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <ScrollReveal>
@@ -303,6 +304,7 @@ export default function CityTaxiFareClient({ city, relatedCities }) {
           </ScrollReveal>
         </div>
       </section>
+      )}
 
       {/* ━━━ SURCHARGES: Dark bento ━━━ */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-900">
@@ -391,7 +393,7 @@ export default function CityTaxiFareClient({ city, relatedCities }) {
         </section>
       )}
 
-      <CTASection heading={`Need a Taxi in ${city.city}?`} subheading={`Skip surge pricing. Book a Triveni cab at flat Rs ${city.baseFare.sedan}/km and save up to ${city.comparisonWithOla.savings} on every ride.`} />
+      <CTASection heading={`Need a Taxi in ${city.city}?`} subheading={`Skip surge pricing. Book a Triveni cab at flat Rs ${city.baseFare.sedan}/km${city.comparisonWithOla ? ` and save up to ${city.comparisonWithOla.savings} on every ride` : ''}.`} />
     </div>
   );
 }

@@ -15,6 +15,7 @@ import {
   corporateOnboardingSteps,
   corporateCompliance,
   getCorporateCityBySlug,
+  hasCorporateSubPages,
   getAllCorporateSlugs,
   getCorporateCityPlaceSchema
 } from '@/utilis/corporateTransportData';
@@ -636,7 +637,9 @@ export default async function CorporateCityPage({ params }) {
           </div>
         </section>
 
-        {/* Combo links — industry & use-case transport in this city */}
+        {/* Combo links — industry & use-case transport in this city. Week 61:
+            rendered only for the cities that carry the sub-pages. */}
+        {hasCorporateSubPages(city) && (
         <section className="bg-[#FFF6DC] border-y border-amber-900/10">
           <div className="max-w-7xl mx-auto px-4 py-16 md:py-24">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">By industry</p>
@@ -659,6 +662,7 @@ export default async function CorporateCityPage({ params }) {
             </div>
           </div>
         </section>
+        )}
 
         {/* CTA Section */}
         <section className="relative overflow-hidden">

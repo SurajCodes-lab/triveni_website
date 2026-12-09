@@ -359,6 +359,118 @@ export const corporateCities = {
       fleet: '500+'
     },
     keywords: ['corporate transport haridwar', 'BHEL cab service', 'SIDCUL employee transport', 'industrial cab haridwar', 'corporate car rental haridwar', 'pharma company transport haridwar']
+  },
+  // Week 61, phase 1 (9 December 2026): the four NCR satellites.
+  faridabad: {
+    name: 'Faridabad',
+    slug: 'faridabad',
+    title: 'Corporate Transportation Service in Faridabad',
+    metaTitle: 'Corporate Cab Service Faridabad | Employee Transport',
+    metaDescription: 'Corporate transportation in Faridabad: staff pick-up and drop for the Mathura Road industrial belt, IMT and NIT, airport transfers. Call 7668570551.',
+    heroImage: '/images/sightseeing/Delhi/Delhi_hero_section.jpg',
+    tagline: 'Haryana\'s Manufacturing Corridor',
+    subtitle: 'Shift Transport for the Mathura Road Industrial Belt',
+    description: 'Triveni Cabs™ runs corporate transportation in Faridabad for the manufacturing belt along Mathura Road, the IMT at Sector 68 and the commercial centre at NIT. The work here is shift transport for plants that run round the clock, executive travel to Gurgaon and Delhi, and airport transfers for visiting auditors and buyers. Our sedans, SUVs, tempo travellers and buses are dispatched from the NCR with drivers who know the Badarpur crossing and the Faridabad–Gurgaon road at every hour.',
+    highlights: [
+      'Serving the Mathura Road industrial sectors, IMT Faridabad and Ballabgarh',
+      'Faridabad–Gurgaon road and Badarpur corridor commuting',
+      'IGI Terminal 3 is 35 km and 60 to 80 minutes; Nizamuddin station 25 km',
+      'Three-shift plant rosters and single-shift office cover'
+    ],
+    businessAreas: [
+      { name: 'Mathura Road Industrial Belt', type: 'Manufacturing Hub' },
+      { name: 'IMT Faridabad', type: 'Industrial Model Township' },
+      { name: 'NIT Faridabad', type: 'Commercial Centre' },
+      { name: 'Ballabgarh', type: 'Industrial Area' }
+    ],
+    stats: {
+      fleet: '500+'
+    },
+    keywords: ['corporate cab service faridabad', 'employee transport faridabad', 'corporate car rental faridabad', 'office cab faridabad', 'industrial transport faridabad', 'staff cab service faridabad']
+  },
+
+  ghaziabad: {
+    name: 'Ghaziabad',
+    slug: 'ghaziabad',
+    title: 'Corporate Transportation Service in Ghaziabad',
+    metaTitle: 'Corporate Cab Service Ghaziabad | Staff Transport',
+    metaDescription: 'Corporate transportation in Ghaziabad from our Mohan Nagar base: staff cabs for Sahibabad, Site IV and RDC, Hindon and IGI transfers. Call 7668570551.',
+    heroImage: '/images/sightseeing/Delhi/Delhi_hero_section.jpg',
+    tagline: 'Our Home City in the NCR',
+    subtitle: 'Staff Transport Dispatched from Mohan Nagar',
+    description: 'Triveni Cabs™ is based at Mohan Nagar in Sahibabad, so corporate transportation in Ghaziabad is dispatched from inside the city rather than driven in from Delhi. We cover the Sahibabad and Site IV industrial areas, the Meerut Road and Bulandshahr Road estates, the offices at Raj Nagar District Centre and the residential pulls of Indirapuram and Vaishali. Sedans, SUVs, tempo travellers and buses run shift rosters, executive travel to Noida and Delhi, and transfers to Hindon and IGI.',
+    highlights: [
+      'Dispatched from our own base at Mohan Nagar, Sahibabad',
+      'Sahibabad Site IV, Meerut Road and Bulandshahr Road industrial areas',
+      'Hindon civil terminal 8 km and 20 minutes; IGI Terminal 3 in 75 to 95 minutes',
+      'Noida 25 km and Gurgaon 55 km each way for inter-city rosters'
+    ],
+    businessAreas: [
+      { name: 'Sahibabad Industrial Area', type: 'Manufacturing Hub' },
+      { name: 'Raj Nagar District Centre', type: 'Commercial Centre' },
+      { name: 'Meerut Road Industrial Area', type: 'Industrial Estate' },
+      { name: 'Indirapuram', type: 'Residential and Office Belt' }
+    ],
+    stats: {
+      fleet: '500+'
+    },
+    keywords: ['corporate cab service ghaziabad', 'employee transport ghaziabad', 'corporate car rental ghaziabad', 'office cab ghaziabad', 'staff cab sahibabad', 'corporate cab indirapuram']
+  },
+
+  'greater-noida': {
+    name: 'Greater Noida',
+    slug: 'greater-noida',
+    title: 'Corporate Transportation Service in Greater Noida',
+    metaTitle: 'Corporate Cab Service Greater Noida | Employee Cabs',
+    metaDescription: 'Corporate cabs in Greater Noida: staff transport for Ecotech, Knowledge Park and India Expo Mart, Jewar and IGI airport transfers. Call 7668570551.',
+    heroImage: '/images/sightseeing/Delhi/Delhi_hero_section.jpg',
+    tagline: 'Expressway City and Expo Mart',
+    subtitle: 'Factory Shifts, Campus Runs and Trade-Fair Fleets',
+    description: 'Triveni Cabs™ provides corporate transportation in Greater Noida for the Ecotech industrial zones, the universities and offices of Knowledge Park, and the exhibitors and delegates of India Expo Mart. The city is spread wide along the expressways, so rosters here are longer than in Noida and are planned around Pari Chowk, the Noida–Greater Noida Expressway and the Yamuna Expressway. Our sedans, SUVs, tempo travellers and buses cover shift transport, campus movement and airport transfers to both Jewar and IGI.',
+    highlights: [
+      'Ecotech I to III, Surajpur, Kasna and the Yamuna Expressway sites',
+      'Knowledge Park campuses and India Expo Mart, 3 km from the centre',
+      'Jewar airport 40 km and 45 to 55 minutes; IGI Terminal 3 55 km and 80 to 100 minutes',
+      'Noida Sector 18 at 22 km and New Delhi station at 45 km for commuter rosters'
+    ],
+    businessAreas: [
+      { name: 'Ecotech Industrial Zones', type: 'Manufacturing Hub' },
+      { name: 'Knowledge Park', type: 'Education and Office Hub' },
+      { name: 'India Expo Mart', type: 'Exhibition Centre' },
+      { name: 'Pari Chowk', type: 'Commercial Centre' }
+    ],
+    stats: {
+      fleet: '500+'
+    },
+    keywords: ['corporate cab service greater noida', 'employee transport greater noida', 'corporate car rental greater noida', 'office cab greater noida', 'expo mart cab service', 'knowledge park cab service']
+  },
+
+  meerut: {
+    name: 'Meerut',
+    slug: 'meerut',
+    title: 'Corporate Transportation Service in Meerut',
+    metaTitle: 'Corporate Cab Service Meerut | Employee Transport',
+    metaDescription: 'Corporate transportation in Meerut: staff cabs for Partapur, Mohkampur and the sports goods trade, Delhi commuter cars, IGI transfers. Call 7668570551.',
+    heroImage: '/images/corporate/corporate-hero.jpg',
+    tagline: 'Western UP\'s Industrial City',
+    subtitle: 'From Partapur to Delhi on the Expressway',
+    description: 'Triveni Cabs™ runs corporate transportation in Meerut for the industrial areas at Partapur, Mohkampur and Udyog Puri, the sports goods and export houses of Suraj Kund Road, and the hospitals and universities that anchor the city. The Delhi–Meerut Expressway has turned Delhi into a daily commute, and a growing part of the work is executive cars running to Delhi and the airport. Sedans, SUVs, tempo travellers and buses are dispatched from our base at Mohan Nagar in Ghaziabad, 55 km down the expressway.',
+    highlights: [
+      'Partapur, Mohkampur and Udyog Puri industrial areas',
+      'Suraj Kund Road sports goods and export houses',
+      'Delhi 70 km and Anand Vihar 65 km on the Delhi–Meerut Expressway',
+      'IGI Terminal 3 is 95 km and two to two and a half hours'
+    ],
+    businessAreas: [
+      { name: 'Partapur Industrial Area', type: 'Manufacturing Hub' },
+      { name: 'Suraj Kund Road', type: 'Sports Goods Trade' },
+      { name: 'Abu Lane and Begum Bridge', type: 'Commercial Centre' },
+      { name: 'Modipuram', type: 'Education and Research Belt' }
+    ],
+    stats: {
+      fleet: '500+'
+    },
+    keywords: ['corporate cab service meerut', 'employee transport meerut', 'corporate car rental meerut', 'office cab meerut', 'meerut to delhi corporate cab', 'industrial transport meerut']
   }
 };
 
@@ -656,6 +768,63 @@ export const corporateCityGeo = {
       { name: 'SIDCUL Industrial Area', type: 'Industrial Estate', lat: '29.9400', lng: '78.0700' },
       { name: 'Roshnabad', type: 'Commercial Area', lat: '29.9100', lng: '78.0600' }
     ]
+  },
+  // Week 61, phase 1: city-centre coordinates only; the business areas carry none.
+  faridabad: {
+    name: 'Faridabad',
+    region: 'Haryana',
+    postalCode: '121001',
+    lat: '28.4089',
+    lng: '77.3178',
+    districts: [
+      { name: 'Mathura Road Industrial Belt', type: 'Manufacturing Hub' },
+      { name: 'IMT Faridabad', type: 'Industrial Model Township' },
+      { name: 'NIT Faridabad', type: 'Commercial Centre' },
+      { name: 'Ballabgarh', type: 'Industrial Area' },
+      { name: 'Surajkund', type: 'Hospitality and Events' }
+    ]
+  },
+  ghaziabad: {
+    name: 'Ghaziabad',
+    region: 'Uttar Pradesh',
+    postalCode: '201001',
+    lat: '28.6692',
+    lng: '77.4538',
+    districts: [
+      { name: 'Sahibabad Industrial Area', type: 'Manufacturing Hub' },
+      { name: 'Mohan Nagar', type: 'Transport and Commercial Hub' },
+      { name: 'Raj Nagar District Centre', type: 'Commercial Centre' },
+      { name: 'Meerut Road Industrial Area', type: 'Industrial Estate' },
+      { name: 'Indirapuram', type: 'Residential and Office Belt' }
+    ]
+  },
+  'greater-noida': {
+    name: 'Greater Noida',
+    region: 'Uttar Pradesh',
+    postalCode: '201310',
+    lat: '28.4744',
+    lng: '77.5040',
+    districts: [
+      { name: 'Ecotech Industrial Zones', type: 'Manufacturing Hub' },
+      { name: 'Knowledge Park', type: 'Education and Office Hub' },
+      { name: 'India Expo Mart', type: 'Exhibition Centre' },
+      { name: 'Pari Chowk', type: 'Commercial Centre' },
+      { name: 'Surajpur', type: 'Industrial Area' }
+    ]
+  },
+  meerut: {
+    name: 'Meerut',
+    region: 'Uttar Pradesh',
+    postalCode: '250001',
+    lat: '28.9845',
+    lng: '77.7064',
+    districts: [
+      { name: 'Partapur Industrial Area', type: 'Manufacturing Hub' },
+      { name: 'Mohkampur Industrial Area', type: 'Industrial Estate' },
+      { name: 'Suraj Kund Road', type: 'Sports Goods Trade' },
+      { name: 'Abu Lane and Begum Bridge', type: 'Commercial Centre' },
+      { name: 'Modipuram', type: 'Education and Research Belt' }
+    ]
   }
 };
 
@@ -696,15 +865,20 @@ export const getCorporateCityPlaceSchema = (slug) => {
       "@type": "Place",
       "name": d.name,
       "additionalType": d.type,
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": d.lat,
-        "longitude": d.lng
-      },
+      // Week 61: the four NCR satellite records carry no coordinates for their
+      // business areas, so the geo node is emitted only where one is recorded.
+      ...(d.lat && d.lng ? { "geo": { "@type": "GeoCoordinates", "latitude": d.lat, "longitude": d.lng } } : {}),
       "containedInPlace": { "@id": cityId }
     }))
   };
 };
+
+// Week 61, phase 1 (9 December 2026). The corporate family builds fourteen
+// industry and use-case pages under every city. The four NCR satellite cities
+// added in phase 1 are on the build list as city pages only, so the sub-pages
+// are built for the original nine until the client adds them to the list.
+export const CORPORATE_SUB_CITIES = ['delhi', 'agra', 'jaipur', 'chandigarh', 'dehradun', 'noida', 'gurgaon', 'lucknow', 'haridwar'];
+export const hasCorporateSubPages = (slug) => CORPORATE_SUB_CITIES.includes(String(slug || '').toLowerCase());
 
 export const getAllCorporateCities = () => {
   return Object.values(corporateCities);

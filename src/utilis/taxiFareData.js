@@ -1,9 +1,17 @@
-import { groupDigits } from '@/utilis/pricing';
+import { groupDigits, fareFor, PER_KM, LOCAL_PACKAGE } from '@/utilis/pricing';
 import { taxiFareFaqs } from './taxiFareFaqs';
 // src/utilis/taxiFareData.js - Complete data for 18 city taxi fare pages
 // Base Rates: Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km | Minimum Fare: ₹300
 
 function generateFaqs(city, baseFare, comparisonWithOla) {
+  if (!comparisonWithOla) {
+    return [
+      { question: `What is the taxi fare per km in ${city}?`, answer: `Taxi fare in ${city} starts at ₹${groupDigits(baseFare.sedan)}/km for an AC Sedan, ₹${groupDigits(baseFare.suv)}/km for SUV (Innova/Ertiga), and ₹${groupDigits(baseFare.tempo)}/km for Tempo Traveller, with no surge pricing.` },
+      { question: `Are there any hidden charges in ${city} taxi fare?`, answer: `No hidden charges with Triveni Cabs™. Our fare includes driver allowance, fuel, and AC. Only toll charges and state tax (if applicable) are extra at actual. We don't charge booking fees, convenience fees, or peak-hour surcharges.` },
+      { question: `What types of cabs are available in ${city}?`, answer: `We offer three vehicle categories in ${city}: Sedan (Swift Dzire/Etios) at ₹${groupDigits(baseFare.sedan)}/km, SUV (Innova/Ertiga) at ₹${groupDigits(baseFare.suv)}/km, and Tempo Traveller (12-20 seater) at ₹${groupDigits(baseFare.tempo)}/km. All vehicles are AC, GPS-tracked, and well-maintained.` },
+      { question: `How do I book a taxi in ${city}?`, answer: `Call Triveni Cabs™ at 7668570551 or WhatsApp us. Book directly for a flat per-km rate with no surge pricing.` },
+    ];
+  }
   return [
     { question: `What is the taxi fare per km in ${city}?`, answer: `Taxi fare in ${city} starts at ₹${groupDigits(baseFare.sedan)}/km for an AC Sedan, ₹${groupDigits(baseFare.suv)}/km for SUV (Innova/Ertiga), and ₹${groupDigits(baseFare.tempo)}/km for Tempo Traveller. Triveni Cabs™ offers the most affordable rates with no surge pricing, unlike Ola/Uber that charge ${comparisonWithOla.ola}.` },
     { question: `How much does a cab cost for a full day in ${city}?`, answer: `A full-day cab (8 hrs/80 km) in ${city} costs approximately ₹2,000-2,500 for Sedan, ₹2,800-3,500 for SUV. Extra km is charged at ₹${groupDigits(baseFare.sedan)}/km (Sedan) or ₹${groupDigits(baseFare.suv)}/km (SUV). Toll and parking extra at actual.` },
@@ -13,6 +21,21 @@ function generateFaqs(city, baseFare, comparisonWithOla) {
     { question: `How do I book the cheapest taxi in ${city}?`, answer: `Call Triveni Cabs™ at 7668570551 or WhatsApp us for the cheapest taxi in ${city}. Book directly to avoid app commissions. We offer flat rates with no surge pricing, making us ${comparisonWithOla.savings} cheaper than ride-hailing apps on average.` },
   ];
 }
+
+// Week 61 (9 Dec 2026): the fifteen phase-1 cities carry no typed figure.
+//   RATE_CARD     the per-km rates read from pricing.js rather than retyped.
+//   MINIMUM_FARE  the minimum this family has always published (every earlier
+//                 record types it as 300); one constant so it cannot drift.
+//   SURCHARGES    the surcharge policy every earlier record carries verbatim.
+//   pointToPoint  a journey under the local threshold is priced on this page's
+//                 own terms (the sedan rate with the minimum); anything longer
+//                 goes through the fare engine, which applies the 300 km
+//                 outstation minimum. No competitor comparison is written for
+//                 these cities; the template hides that block when it is absent.
+const RATE_CARD = { sedan: PER_KM.sedan, suv: PER_KM.suv, tempo: PER_KM.tempo };
+const MINIMUM_FARE = 300;
+const SURCHARGES = { night: "25% after 11 PM", holiday: "10%", airport: "₹100 pickup fee" };
+const pointToPoint = (km) => (km < LOCAL_PACKAGE.thresholdKm ? Math.max(MINIMUM_FARE, km * PER_KM.sedan) : fareFor(km, 'sedan').amount);
 
 function createCity({ slug, city, baseFare, minimumFare, surcharges, popularFares, comparisonWithOla, relatedCities }) {
   return {
@@ -389,6 +412,286 @@ export const taxiFareCities = {
     comparisonWithOla: { ola: "₹14-18/km", triveni: "₹11/km", savings: "30%" },
     relatedCities: ["noida", "delhi", "gurgaon", "haridwar"],
   }),
+  // Week 61, phase 1. Distances: cityRoutesData Ajmer. Fares are not typed (see pointToPoint).
+  "ajmer": createCity({
+    slug: "ajmer", city: "Ajmer",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Ajmer", to: "Pushkar", distance: 15, fare: pointToPoint(15) },
+      { from: "Ajmer", to: "Kishangarh", distance: 27, fare: pointToPoint(27) },
+      { from: "Ajmer", to: "Bhilwara", distance: 130, fare: pointToPoint(130) },
+      { from: "Ajmer", to: "Jaipur", distance: 135, fare: pointToPoint(135) },
+      { from: "Ajmer", to: "Jodhpur", distance: 210, fare: pointToPoint(210) },
+      { from: "Ajmer", to: "Udaipur", distance: 265, fare: pointToPoint(265) },
+      { from: "Ajmer", to: "Agra", distance: 375, fare: pointToPoint(375) },
+      { from: "Ajmer", to: "Delhi", distance: 405, fare: pointToPoint(405) },
+    ],
+    relatedCities: ["jaipur", "pushkar", "udaipur", "jodhpur"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Ayodhya and outstationCityData ayodhya. Fares are not typed (see pointToPoint).
+  "ayodhya": createCity({
+    slug: "ayodhya", city: "Ayodhya",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Ayodhya", to: "Lucknow", distance: 135, fare: pointToPoint(135) },
+      { from: "Ayodhya", to: "Gorakhpur", distance: 140, fare: pointToPoint(140) },
+      { from: "Ayodhya", to: "Prayagraj", distance: 165, fare: pointToPoint(165) },
+      { from: "Ayodhya", to: "Naimisharanya", distance: 175, fare: pointToPoint(175) },
+      { from: "Ayodhya", to: "Varanasi", distance: 200, fare: pointToPoint(200) },
+      { from: "Ayodhya", to: "Kanpur", distance: 220, fare: pointToPoint(220) },
+      { from: "Ayodhya", to: "Agra", distance: 555, fare: pointToPoint(555) },
+      { from: "Ayodhya", to: "Delhi", distance: 690, fare: pointToPoint(690) },
+    ],
+    relatedCities: ["lucknow", "varanasi", "mathura", "delhi"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Bikaner and the Karni Mata and Mandawa route records. Fares are not typed (see pointToPoint).
+  "bikaner": createCity({
+    slug: "bikaner", city: "Bikaner",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Bikaner", to: "Deshnok (Karni Mata)", distance: 30, fare: pointToPoint(30) },
+      { from: "Bikaner", to: "Mandawa", distance: 190, fare: pointToPoint(190) },
+      { from: "Bikaner", to: "Jodhpur", distance: 250, fare: pointToPoint(250) },
+      { from: "Bikaner", to: "Jaipur", distance: 330, fare: pointToPoint(330) },
+      { from: "Bikaner", to: "Jaisalmer", distance: 330, fare: pointToPoint(330) },
+      { from: "Bikaner", to: "Delhi", distance: 445, fare: pointToPoint(445) },
+    ],
+    relatedCities: ["jaipur", "jodhpur", "jaisalmer", "delhi"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Dharamshala and the McLeodganj and Dalhousie route records. Fares are not typed (see pointToPoint).
+  "dharamshala": createCity({
+    slug: "dharamshala", city: "Dharamshala",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Dharamshala", to: "McLeodganj", distance: 9, fare: pointToPoint(9) },
+      { from: "Dharamshala", to: "Dalhousie", distance: 120, fare: pointToPoint(120) },
+      { from: "Dharamshala", to: "Amritsar", distance: 200, fare: pointToPoint(200) },
+      { from: "Dharamshala", to: "Manali", distance: 235, fare: pointToPoint(235) },
+      { from: "Dharamshala", to: "Chandigarh", distance: 240, fare: pointToPoint(240) },
+      { from: "Dharamshala", to: "Shimla", distance: 310, fare: pointToPoint(310) },
+      { from: "Dharamshala", to: "Delhi", distance: 475, fare: pointToPoint(475) },
+    ],
+    relatedCities: ["chandigarh", "amritsar", "manali", "shimla"],
+  }),
+
+  // Week 61, phase 1. Distances: ncrLocalityData faridabad connectivity and the Faridabad corridor records. Fares are not typed (see pointToPoint).
+  "faridabad": createCity({
+    slug: "faridabad", city: "Faridabad",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Faridabad", to: "Surajkund", distance: 10, fare: pointToPoint(10) },
+      { from: "Faridabad", to: "Nizamuddin Railway Station", distance: 25, fare: pointToPoint(25) },
+      { from: "Faridabad", to: "Connaught Place, Delhi", distance: 30, fare: pointToPoint(30) },
+      { from: "Faridabad", to: "New Delhi Railway Station", distance: 32, fare: pointToPoint(32) },
+      { from: "Faridabad", to: "IGI Airport Terminal 3", distance: 35, fare: pointToPoint(35) },
+      { from: "Faridabad", to: "Mathura", distance: 110, fare: pointToPoint(110) },
+      { from: "Faridabad", to: "Agra", distance: 180, fare: pointToPoint(180) },
+      { from: "Faridabad", to: "Jaipur", distance: 255, fare: pointToPoint(255) },
+    ],
+    relatedCities: ["delhi", "gurgaon", "noida", "ghaziabad"],
+  }),
+
+  // Week 61, phase 1. Distances: ncrLocalityData greater-noida connectivity and cityRoutesData Greater Noida. Fares are not typed (see pointToPoint).
+  "greater-noida": createCity({
+    slug: "greater-noida", city: "Greater Noida",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Greater Noida", to: "India Expo Mart", distance: 3, fare: pointToPoint(3) },
+      { from: "Greater Noida", to: "Noida Sector 18", distance: 22, fare: pointToPoint(22) },
+      { from: "Greater Noida", to: "Anand Vihar ISBT", distance: 35, fare: pointToPoint(35) },
+      { from: "Greater Noida", to: "Noida International Airport, Jewar", distance: 40, fare: pointToPoint(40) },
+      { from: "Greater Noida", to: "New Delhi Railway Station", distance: 45, fare: pointToPoint(45) },
+      { from: "Greater Noida", to: "IGI Airport Terminal 3", distance: 55, fare: pointToPoint(55) },
+      { from: "Greater Noida", to: "Agra", distance: 170, fare: pointToPoint(170) },
+      { from: "Greater Noida", to: "Jaipur", distance: 230, fare: pointToPoint(230) },
+    ],
+    relatedCities: ["noida", "ghaziabad", "delhi", "gurgaon"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Gwalior and outstationCityData gwalior. Fares are not typed (see pointToPoint).
+  "gwalior": createCity({
+    slug: "gwalior", city: "Gwalior",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Gwalior", to: "Datia", distance: 75, fare: pointToPoint(75) },
+      { from: "Gwalior", to: "Jhansi", distance: 100, fare: pointToPoint(100) },
+      { from: "Gwalior", to: "Shivpuri", distance: 115, fare: pointToPoint(115) },
+      { from: "Gwalior", to: "Agra", distance: 120, fare: pointToPoint(120) },
+      { from: "Gwalior", to: "Orchha", distance: 120, fare: pointToPoint(120) },
+      { from: "Gwalior", to: "Mathura", distance: 175, fare: pointToPoint(175) },
+      { from: "Gwalior", to: "Khajuraho", distance: 280, fare: pointToPoint(280) },
+      { from: "Gwalior", to: "Delhi", distance: 355, fare: pointToPoint(355) },
+    ],
+    relatedCities: ["agra", "mathura", "delhi", "jaipur"],
+  }),
+
+  // Week 61, phase 1. Distances: ncrLocalityData indirapuram connectivity and outstationCityData indirapuram. Fares are not typed (see pointToPoint).
+  "indirapuram": createCity({
+    slug: "indirapuram", city: "Indirapuram",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Indirapuram", to: "Vaishali Metro Station", distance: 4, fare: pointToPoint(4) },
+      { from: "Indirapuram", to: "Anand Vihar ISBT", distance: 8, fare: pointToPoint(8) },
+      { from: "Indirapuram", to: "Noida Sector 18", distance: 12, fare: pointToPoint(12) },
+      { from: "Indirapuram", to: "Ghaziabad (Raj Nagar)", distance: 15, fare: pointToPoint(15) },
+      { from: "Indirapuram", to: "New Delhi Railway Station", distance: 25, fare: pointToPoint(25) },
+      { from: "Indirapuram", to: "IGI Airport Terminal 3", distance: 38, fare: pointToPoint(38) },
+      { from: "Indirapuram", to: "Mathura", distance: 175, fare: pointToPoint(175) },
+      { from: "Indirapuram", to: "Haridwar", distance: 200, fare: pointToPoint(200) },
+    ],
+    relatedCities: ["ghaziabad", "vaishali", "sahibabad", "noida"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Jaisalmer and outstationCityData jaisalmer. Fares are not typed (see pointToPoint).
+  "jaisalmer": createCity({
+    slug: "jaisalmer", city: "Jaisalmer",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Jaisalmer", to: "Sam Sand Dunes", distance: 42, fare: pointToPoint(42) },
+      { from: "Jaisalmer", to: "Khuri", distance: 50, fare: pointToPoint(50) },
+      { from: "Jaisalmer", to: "Jodhpur", distance: 285, fare: pointToPoint(285) },
+      { from: "Jaisalmer", to: "Bikaner", distance: 330, fare: pointToPoint(330) },
+      { from: "Jaisalmer", to: "Mount Abu", distance: 470, fare: pointToPoint(470) },
+      { from: "Jaisalmer", to: "Udaipur", distance: 490, fare: pointToPoint(490) },
+      { from: "Jaisalmer", to: "Ajmer", distance: 490, fare: pointToPoint(490) },
+      { from: "Jaisalmer", to: "Jaipur", distance: 600, fare: pointToPoint(600) },
+    ],
+    relatedCities: ["jodhpur", "bikaner", "udaipur", "jaipur"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Mathura and outstationCityData mathura. Fares are not typed (see pointToPoint).
+  "mathura": createCity({
+    slug: "mathura", city: "Mathura",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Mathura", to: "Vrindavan", distance: 15, fare: pointToPoint(15) },
+      { from: "Mathura", to: "Gokul", distance: 15, fare: pointToPoint(15) },
+      { from: "Mathura", to: "Govardhan", distance: 25, fare: pointToPoint(25) },
+      { from: "Mathura", to: "Bharatpur", distance: 40, fare: pointToPoint(40) },
+      { from: "Mathura", to: "Agra", distance: 55, fare: pointToPoint(55) },
+      { from: "Mathura", to: "Noida", distance: 145, fare: pointToPoint(145) },
+      { from: "Mathura", to: "Gwalior", distance: 175, fare: pointToPoint(175) },
+      { from: "Mathura", to: "Delhi", distance: 180, fare: pointToPoint(180) },
+    ],
+    relatedCities: ["agra", "delhi", "noida", "ayodhya"],
+  }),
+
+  // Week 61, phase 1. Distances: ncrLocalityData meerut connectivity and cityRoutesData Meerut. Fares are not typed (see pointToPoint).
+  "meerut": createCity({
+    slug: "meerut", city: "Meerut",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Meerut", to: "Meerut City Railway Station", distance: 2, fare: pointToPoint(2) },
+      { from: "Meerut", to: "Mohan Nagar, Ghaziabad", distance: 55, fare: pointToPoint(55) },
+      { from: "Meerut", to: "Anand Vihar ISBT", distance: 65, fare: pointToPoint(65) },
+      { from: "Meerut", to: "Delhi", distance: 70, fare: pointToPoint(70) },
+      { from: "Meerut", to: "IGI Airport Terminal 3", distance: 95, fare: pointToPoint(95) },
+      { from: "Meerut", to: "Haridwar", distance: 150, fare: pointToPoint(150) },
+      { from: "Meerut", to: "Dehradun", distance: 190, fare: pointToPoint(190) },
+      { from: "Meerut", to: "Agra", distance: 290, fare: pointToPoint(290) },
+    ],
+    relatedCities: ["ghaziabad", "delhi", "haridwar", "dehradun"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Mount Abu and the Guru Shikhar and Abu Road route records. Fares are not typed (see pointToPoint).
+  "mount-abu": createCity({
+    slug: "mount-abu", city: "Mount Abu",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Mount Abu", to: "Guru Shikhar", distance: 15, fare: pointToPoint(15) },
+      { from: "Mount Abu", to: "Abu Road Railway Station", distance: 28, fare: pointToPoint(28) },
+      { from: "Mount Abu", to: "Udaipur", distance: 165, fare: pointToPoint(165) },
+      { from: "Mount Abu", to: "Ahmedabad", distance: 220, fare: pointToPoint(220) },
+      { from: "Mount Abu", to: "Jodhpur", distance: 270, fare: pointToPoint(270) },
+      { from: "Mount Abu", to: "Jaipur", distance: 485, fare: pointToPoint(485) },
+      { from: "Mount Abu", to: "Delhi", distance: 740, fare: pointToPoint(740) },
+    ],
+    relatedCities: ["udaipur", "jodhpur", "jaipur", "ajmer"],
+  }),
+
+  // Week 61, phase 1. Distances: cityRoutesData Pushkar. Fares are not typed (see pointToPoint).
+  "pushkar": createCity({
+    slug: "pushkar", city: "Pushkar",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Pushkar", to: "Ajmer", distance: 15, fare: pointToPoint(15) },
+      { from: "Pushkar", to: "Kishangarh", distance: 40, fare: pointToPoint(40) },
+      { from: "Pushkar", to: "Jaipur", distance: 150, fare: pointToPoint(150) },
+      { from: "Pushkar", to: "Jodhpur", distance: 200, fare: pointToPoint(200) },
+      { from: "Pushkar", to: "Udaipur", distance: 280, fare: pointToPoint(280) },
+      { from: "Pushkar", to: "Agra", distance: 380, fare: pointToPoint(380) },
+      { from: "Pushkar", to: "Delhi", distance: 410, fare: pointToPoint(410) },
+    ],
+    relatedCities: ["ajmer", "jaipur", "jodhpur", "udaipur"],
+  }),
+
+  // Week 61, phase 1. Distances: ncrLocalityData sahibabad connectivity and outstationCityData sahibabad. Fares are not typed (see pointToPoint).
+  "sahibabad": createCity({
+    slug: "sahibabad", city: "Sahibabad",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Sahibabad", to: "Mohan Nagar Metro", distance: 3, fare: pointToPoint(3) },
+      { from: "Sahibabad", to: "Anand Vihar ISBT", distance: 6, fare: pointToPoint(6) },
+      { from: "Sahibabad", to: "Noida Sector 18", distance: 16, fare: pointToPoint(16) },
+      { from: "Sahibabad", to: "New Delhi Railway Station", distance: 22, fare: pointToPoint(22) },
+      { from: "Sahibabad", to: "IGI Airport Terminal 3", distance: 35, fare: pointToPoint(35) },
+      { from: "Sahibabad", to: "Meerut", distance: 60, fare: pointToPoint(60) },
+      { from: "Sahibabad", to: "Haridwar", distance: 198, fare: pointToPoint(198) },
+      { from: "Sahibabad", to: "Agra", distance: 218, fare: pointToPoint(218) },
+    ],
+    relatedCities: ["ghaziabad", "indirapuram", "vaishali", "delhi"],
+  }),
+
+  // Week 61, phase 1. Distances: ncrLocalityData vaishali connectivity and outstationCityData vaishali. Fares are not typed (see pointToPoint).
+  "vaishali": createCity({
+    slug: "vaishali", city: "Vaishali",
+    baseFare: RATE_CARD,
+    minimumFare: MINIMUM_FARE,
+    surcharges: SURCHARGES,
+    popularFares: [
+      { from: "Vaishali", to: "Anand Vihar ISBT", distance: 5, fare: pointToPoint(5) },
+      { from: "Vaishali", to: "Noida Sector 18", distance: 14, fare: pointToPoint(14) },
+      { from: "Vaishali", to: "Ghaziabad (Raj Nagar)", distance: 16, fare: pointToPoint(16) },
+      { from: "Vaishali", to: "Connaught Place, Delhi", distance: 18, fare: pointToPoint(18) },
+      { from: "Vaishali", to: "New Delhi Railway Station", distance: 20, fare: pointToPoint(20) },
+      { from: "Vaishali", to: "IGI Airport Terminal 3", distance: 32, fare: pointToPoint(32) },
+      { from: "Vaishali", to: "Haridwar", distance: 205, fare: pointToPoint(205) },
+      { from: "Vaishali", to: "Agra", distance: 210, fare: pointToPoint(210) },
+    ],
+    relatedCities: ["ghaziabad", "indirapuram", "sahibabad", "delhi"],
+  }),
+
 };
 
 // Helper functions for taxi fare pages

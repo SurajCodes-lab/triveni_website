@@ -6,8 +6,7 @@
 // 9 cities × (9 industries + 5 use-cases) = 126 combo pages.
 import {
   getAllCorporateSlugs,
-  getCorporateCityBySlug,
-} from "@/utilis/corporateTransportData";
+  getCorporateCityBySlug, hasCorporateSubPages } from '@/utilis/corporateTransportData';
 import {
   getAllIndustrySlugs,
   getIndustryBySlug,
@@ -22,7 +21,8 @@ export function getCorporateSubSlugs() {
 }
 
 export function getCorporateComboParams() {
-  const cities = getAllCorporateSlugs();
+  // Week 61: only the cities that carry sub-pages (see CORPORATE_SUB_CITIES).
+  const cities = getAllCorporateSlugs().filter(hasCorporateSubPages);
   const subs = getCorporateSubSlugs();
   const params = [];
   for (const city of cities) {

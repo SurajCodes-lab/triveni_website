@@ -91,7 +91,7 @@ export default function CityAirportPage2026({ city, citySlug, cityTours = [], co
   const firstDrop = city.popularDestinations?.[0];
   const faqs = [
     ...[1, 3, 4, 6].map((i) => policyFaqs[i]),
-    ...(firstDrop ? [{ question: `How far is ${city.airport} from ${firstDrop.name}?`, answer: `${firstDrop.name} is ${firstDrop.distance} from ${city.airport}; the published driving estimate is ${firstDrop.time}. Traffic and your exact drop point can change this.` }] : []),
+    ...(firstDrop ? [{ question: `How far is ${city.airport} from ${firstDrop.name}?`, answer: `${firstDrop.name} is ${firstDrop.distance} from ${city.airport}${firstDrop.time ? `; the published driving estimate is ${firstDrop.time}` : ''}. Traffic and your exact drop point can change this.` }] : []),
     { question: `Which terminal should I book for my ${city.name} transfer?`, answer: `${city.airport}: ${city.terminals}. Share the terminal and flight number shown on your ticket so the meeting point can be confirmed.` },
     { question: `What can I visit after arriving in ${city.name}?`, answer: `Places listed in our ${city.name} guide include ${(city.nearbyAttractions || []).join(', ')}. Arrange sightseeing separately from your airport transfer.` },
   ];
@@ -287,7 +287,7 @@ export default function CityAirportPage2026({ city, citySlug, cityTours = [], co
                   <tr key={d.name} className="hover:bg-canvas-2">
                     <th scope="row" className="px-4 py-3 font-semibold text-ink"><span className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-brand-strong" aria-hidden="true" />{d.name}</span></th>
                     <td className="px-4 py-3 tabular-nums text-ink-secondary">{d.distance}</td>
-                    <td className="px-4 py-3 tabular-nums text-ink-secondary">{d.time}</td>
+                    <td className="px-4 py-3 tabular-nums text-ink-secondary">{d.time || '—'}</td>
                     <td className="px-4 py-3 text-right"><a href={waHref(`Hi, I need an airport taxi from ${city.airport} to ${d.name}. Please share the fare.`)} target="_blank" rel="noopener noreferrer" className={bookLink}>Book this drop</a></td>
                   </tr>
                 ))}
