@@ -41,6 +41,7 @@ import {
   Award
 } from '@/components/ui/icons';
 import PublishedTerms from '@/components/seo/PublishedTerms';
+import { eventPricingGuidance } from '@/utilis/eventTransportData';
 import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 
 export async function generateStaticParams() {
@@ -242,6 +243,12 @@ export default async function EventCityPage({ params }) {
                 <p className="text-lg text-slate-400 max-w-lg leading-relaxed">
                   {city.description}
                 </p>
+                {/* Week 61: fare early, from the published pricing guidance (the hub's own table) */}
+                {eventPricingGuidance.length >= 2 && (
+                  <p className="text-base text-cyan-100/90 max-w-lg leading-relaxed">
+                    {`Indicative in ${city.name}: ${eventPricingGuidance[0].vehicle} guest shuttle ${eventPricingGuidance[0].indicative} per bus per day, decorated baraat tempo traveller ${eventPricingGuidance[1].indicative}; every quote is fixed at booking.`}
+                  </p>
+                )}
 
                 {/* Stats Row */}
                 <div className="flex flex-wrap gap-8 pt-4">
@@ -333,6 +340,50 @@ export default async function EventCityPage({ params }) {
 
         {/* Trust Bar */}
         <CorporateFleetTable city={city.name} context="event transport" />
+
+        {/* Week 61: the published pricing guidance (the hub's table), on the city page too;
+            the city pages carried no fare at all while the pages above them lead with one. */}
+        <section className="py-16 md:py-24 px-4 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-3">How much does event transport cost in {city.name}?</h2>
+              <p className="text-slate-600 max-w-3xl mx-auto">Indicative ranges from the published guidance, so you can budget before the brief. Every quote is fixed at booking, with no surge pricing.</p>
+            </div>
+            <div className="space-y-3 md:hidden">
+              {eventPricingGuidance.map((row) => (
+                <div key={row.useCase} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-semibold text-slate-800">{row.useCase}</span>
+                    <span className="font-black text-gold-foil whitespace-nowrap">{row.indicative}</span>
+                  </div>
+                  <div className="mt-2 text-sm text-slate-600">{row.vehicle}</div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden md:block overflow-hidden rounded-3xl border border-slate-200 shadow-xl">
+              <table className="w-full text-left border-collapse">
+                <caption className="sr-only">Indicative event transport prices in {city.name}</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-6 py-4 font-semibold">Use case</th>
+                    <th scope="col" className="px-6 py-4 font-semibold">Recommended vehicle</th>
+                    <th scope="col" className="px-6 py-4 font-semibold">Indicative price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {eventPricingGuidance.map((row, idx) => (
+                    <tr key={row.useCase} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
+                      <td className="px-6 py-4 font-semibold text-slate-800">{row.useCase}</td>
+                      <td className="px-6 py-4 text-slate-600">{row.vehicle}</td>
+                      <td className="px-6 py-4 font-semibold text-gold-foil whitespace-nowrap">{row.indicative}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-500 mt-4 text-center">Prices are indicative for North India and depend on route, trips, season and decoration. Share your brief for an exact, all-inclusive quote.</p>
+          </div>
+        </section>
 
         <section className="py-6 bg-slate-900 border-y border-slate-800">
           <div className="max-w-7xl mx-auto px-4">
