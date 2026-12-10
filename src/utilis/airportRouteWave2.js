@@ -159,6 +159,10 @@ const makeAr = (baseRoutes, POINTS) => ({
   relatedRoutes: related,
 });
 
+// Week 61: the phase-2 wave (airportRouteWave3.js) reuses the same helpers, so a
+// fare on a new page is computed the way every other new page's was.
+export { publishedPoints, faresFor, terminalsFor, makeAr };
+
 export function buildAirportRoutesWave2(baseRoutes) {
   const POINTS = publishedPoints(baseRoutes);
   const ar = makeAr(baseRoutes, POINTS);

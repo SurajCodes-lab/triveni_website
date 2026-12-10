@@ -4,7 +4,8 @@ import AirportOutstationClient from './AirportOutstationClient';
 
 export default function AirportRoutePage({ slug }) {
   const original = airportRoutes[slug];
-  const corridorSlug = `${original.airportCity}-to-${original.destination}`.toLowerCase().replace(/\s+/g, '-');
+  // Week 61: a leg INTO the airport (toAirport) reads the corridor the other way round.
+  const corridorSlug = (original.toAirport ? `${original.origin}-to-${original.airportCity}` : `${original.airportCity}-to-${original.destination}`).toLowerCase().replace(/\s+/g, '-');
   // City-to-city distances are reference facts, never substituted for airport distances or fares.
   const road = getDistanceRoute(corridorSlug);
   const sibling = Object.values(airportRoutes).find(r => r.airportCity === original.airportCity && r.terminals?.length);
@@ -22,13 +23,13 @@ export default function AirportRoutePage({ slug }) {
     '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: data.faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
   }, {
     '@context': 'https://schema.org', '@type': 'WebPage', url: `https://www.trivenicabs.in/${slug}`,
-    name: `${data.airportCity} Airport to ${data.destination} Taxi`, dateModified: data.updatedOn,
+    name: data.toAirport ? `${data.origin} to ${data.airportCity} Airport Taxi` : `${data.airportCity} Airport to ${data.destination} Taxi`, dateModified: data.updatedOn,
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.direct-answer', '.key-facts'] },
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.trivenicabs.in' },
       { '@type': 'ListItem', position: 2, name: 'Airport Service', item: 'https://www.trivenicabs.in/airport-service' },
-      { '@type': 'ListItem', position: 3, name: `${data.airportCity} Airport to ${data.destination}`, item: `https://www.trivenicabs.in/${slug}` },
+      { '@type': 'ListItem', position: 3, name: data.toAirport ? `${data.origin} to ${data.airportCity} Airport` : `${data.airportCity} Airport to ${data.destination}`, item: `https://www.trivenicabs.in/${slug}` },
     ],
   }];
   const corridor = road ? { highway: road.highway, bestRoute: road.bestRoute, majorStops: road.majorStops, roadCondition: road.roadCondition, bestTime: road.bestTime, localTip: road.localTip, tollPlazas: road.tollPlazas, href: `/distance/${corridorSlug}` } : null;

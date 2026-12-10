@@ -11,6 +11,7 @@ import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { groupDigits } from '@/utilis/pricing';
+import { clientRouteExists, canonicalClientHref } from '@/lib/seo/client-route-exists';
 
 const iconMap = {
   car: Car,
@@ -717,7 +718,13 @@ export default function SameDayTourClient({ tour, related = [] }) {
               { href: `/${tour.origin.toLowerCase().replace(/\s+/g, '-')}`, label: `${tour.origin} Cab Service` },
               { href: '/tour-package', label: 'Tour Packages' },
               { href: '/outstation-cabs', label: 'Outstation Cabs' },
-            ].map((link) => (
+            ]
+              // Week 61: the city links are synthesised from the place names, and a tour to
+              // "Haridwar and Rishikesh" or to Khatu Shyam has no city hub, wedding or airport page
+              // under that name. Only links the manifest confirms are rendered.
+              .map((link) => ({ ...link, href: canonicalClientHref(link.href) }))
+              .filter((link) => clientRouteExists(link.href))
+              .map((link) => (
               <Link key={link.href} href={link.href} className="group p-4 bg-white rounded-xl border-2 border-dashed border-amber-200/50 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-100/50 hover:-translate-y-0.5 transition-all duration-300 text-center">
                 <span className="text-stone-700 group-hover:text-amber-700 text-sm font-semibold">{link.label}</span>
               </Link>

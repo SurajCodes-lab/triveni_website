@@ -1,6 +1,10 @@
 // src/utilis/sameDayTourData.js - All 18 same-day tour data entries
 
-export const sameDayTours = {
+// New pages, phase 2 (December 2026): the 25 competitor-list tours live in
+// sameDayToursPhase2.js and are merged below, so every helper here sees them.
+import { sameDayToursPhase2 } from './sameDayToursPhase2';
+
+const sameDayToursBase = {
   "same-day-agra-tour-from-jaipur": {
     slug: "same-day-agra-tour-from-jaipur",
     heroImage: "/images/sightseeing/Agra/Agra_Hero_section.jpg",
@@ -1168,6 +1172,8 @@ Our drivers are at home on these winding forest roads, so you can simply relax a
     ]
   },
 };
+
+export const sameDayTours = { ...sameDayToursBase, ...sameDayToursPhase2 };
 
 // Helper function to get all tour slugs
 export function getAllSameDayTourSlugs() {

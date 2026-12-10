@@ -94,7 +94,7 @@ export const airportLegacyRoutes = {
       },
       {
         "question": "Can I book a return trip from Agra to Delhi Airport?",
-        "answer": "Yes! We offer both one-way and round-trip transfers. Agra to Delhi Airport: same pricing. For round trips, we offer a 10% discount. The driver will time the departure based on your flight schedule, ensuring you reach 3 hours before departure."
+        "answer": "Yes! We offer both one-way and round-trip transfers. Agra to Delhi Airport: same pricing. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge. The driver will time the departure based on your flight schedule, ensuring you reach 3 hours before departure."
       }
     ],
     "relatedRoutes": [
@@ -185,7 +185,7 @@ export const airportLegacyRoutes = {
       },
       {
         "question": "Do you provide outstation return trips from Bareilly to Delhi Airport?",
-        "answer": "Yes, we offer one-way and round-trip options. For a round trip, you get discounted rates. Contact us on WhatsApp for a customized quote based on your travel dates."
+        "answer": "Yes, we offer one-way and round-trip options. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge. Contact us on WhatsApp for a quote for your travel dates."
       }
     ],
     "meetAndGreet": true,
@@ -289,7 +289,7 @@ export const airportLegacyRoutes = {
       },
       {
         "question": "Can I book a round trip from Ghaziabad to Delhi Airport?",
-        "answer": "Absolutely. You can book a one-way or round-trip transfer. For round trips, you get a discounted return fare. Contact us on WhatsApp for a custom quote."
+        "answer": "Absolutely. You can book a one-way or round-trip transfer. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge. Contact us on WhatsApp for a quote."
       }
     ],
     "meetAndGreet": true,
@@ -653,7 +653,7 @@ export const airportLegacyRoutes = {
       },
       {
         "question": "Do you provide a return cab from Jodhpur to Jaipur Airport?",
-        "answer": "Yes, we offer round-trip and one-way options. For round trips from Jaipur Airport to Jodhpur and back, you get discounted rates. Contact us for a custom quote."
+        "answer": "Yes, we offer round-trip and one-way options. For a round trip from Jaipur Airport to Jodhpur and back, the fare is the published per-kilometre rate in both directions, with no discount and no surcharge. Contact us for a quote."
       }
     ],
     "meetAndGreet": true,
@@ -861,7 +861,7 @@ export const airportLegacyRoutes = {
       },
       {
         "question": "Do you provide return cab from Ayodhya to Varanasi Airport?",
-        "answer": "Yes, we offer both one-way and round-trip transfers. For round trips, you get discounted rates. Our drivers are familiar with the route and can suggest the best timing for your return flight."
+        "answer": "Yes, we offer both one-way and round-trip transfers. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge. Our drivers are familiar with the route and can suggest the best timing for your return flight."
       }
     ],
     "meetAndGreet": true,

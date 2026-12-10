@@ -3,6 +3,7 @@ import { airportLegacyRoutes } from './airportLegacyRoutes';
 import { airportFareOffers } from '@/lib/seo/airport-offers';
 import { groupDigits } from '@/utilis/pricing';
 import { buildAirportRoutesWave2 } from './airportRouteWave2';
+import { buildAirportRoutesWave3 } from './airportRouteWave3';
 /**
  * Airport-to-Outstation Route Data
  * 66 routes covering Delhi IGI, Jewar, Jaipur, Chandigarh, Dehradun, Srinagar,
@@ -125,7 +126,7 @@ const airportRoutesBase = {
       { question: "Can I book for a late night flight arriving at Delhi Airport?", answer: "Yes, we operate 24/7. Whether your flight lands at 2 AM or 11 PM, your driver will be waiting. Night charges are already included in the fare." },
       { question: "What if my flight is delayed?", answer: "We track your flight in real-time. If delayed, the driver adjusts accordingly. No extra waiting charges for flight delays up to 3 hours." },
       { question: "Which terminal will my driver be at?", answer: "Your driver will be at whichever terminal your flight arrives at -- T1, T2, or T3. We confirm the terminal before your arrival and the driver waits at the designated pickup zone." },
-      { question: "Is there a return trip from Jaipur to Delhi Airport?", answer: "Yes, we offer both one-way and round trips. For round trips, we offer a 10% discount. The driver times the departure based on your flight schedule." },
+      { question: "Is there a return trip from Jaipur to Delhi Airport?", answer: "Yes, we offer both one-way and round trips. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge. The driver times the departure based on your flight schedule." },
       { question: "Can I make a stop on the way to Jaipur?", answer: "Yes, you can request a stop at Neemrana Fort or any highway restaurant. A brief stop of 20-30 minutes is complimentary. Extended detours may have additional charges." },
       { question: "Do you provide child seats?", answer: "Child and baby seats are available on request at no extra charge. Please mention this at the time of booking so we can arrange it in advance." },
     ],
@@ -290,7 +291,7 @@ const airportRoutesBase = {
       { question: "How long is the drive from Delhi Airport to Chandigarh?", answer: "The drive takes 4.5 to 5 hours via the Delhi-Chandigarh Expressway (NH44). Late night drives can be as quick as 4 hours." },
       { question: "Can I continue to Shimla or Manali from Chandigarh?", answer: "Yes, we offer extended transfers from Delhi Airport to Shimla (via Chandigarh) or to Manali. The driver can continue to your final destination." },
       { question: "Which expressway is used?", answer: "We use the Delhi-Chandigarh Expressway (NH44), one of India's best highways. The road is well-maintained with regular service stops." },
-      { question: "Is there a return trip available?", answer: "Yes, we offer both one-way and round trips. Round trip bookings get a 10% discount." },
+      { question: "Is there a return trip available?", answer: "Yes, we offer both one-way and round trips. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge." },
       { question: "What if my flight arrives late at night?", answer: "We operate 24/7. Night charges are included in the fare. Your driver tracks the flight and adjusts timing accordingly." },
     ],
     relatedRoutes: ["delhi-airport-to-shimla-taxi", "delhi-airport-to-manali-taxi", "chandigarh-airport-to-shimla-taxi", "chandigarh-airport-to-manali-taxi"],
@@ -332,7 +333,7 @@ const airportRoutesBase = {
       { question: "Can the driver continue to Mussoorie?", answer: "Yes, Mussoorie is 35 km from Dehradun. We can drop you directly in Mussoorie for an additional Rs 800." },
       { question: "Is it better to fly to Dehradun instead?", answer: "Dehradun has Jolly Grant Airport, but Delhi offers more flights and often cheaper fares. Our road transfer is comfortable and you avoid the small Dehradun airport hassle." },
       { question: "What about luggage for hill station trips?", answer: "Sedans accommodate 2 large suitcases + 2 cabin bags. For more luggage, choose our SUV. Tempo Travellers have a large luggage compartment." },
-      { question: "Can I book for a round trip?", answer: "Yes, round trips get a 10% discount. We also offer Dehradun + Mussoorie packages for tourists." },
+      { question: "Can I book for a round trip?", answer: "Yes. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge. We also offer Dehradun + Mussoorie packages for tourists." },
     ],
     relatedRoutes: ["delhi-airport-to-haridwar-taxi", "delhi-airport-to-rishikesh-taxi", "dehradun-airport-to-mussoorie-taxi", "dehradun-airport-to-haridwar-taxi"],
   },
@@ -414,7 +415,7 @@ const airportRoutesBase = {
       { question: "Can you also take me to Vrindavan?", answer: "Yes, Vrindavan is just 15 km from Mathura. We can include Vrindavan drop for Rs 300 extra." },
       { question: "Can I continue to Agra from Mathura?", answer: "Agra is 60 km from Mathura. We offer combined Mathura-Agra transfers. Ask for our package pricing." },
       { question: "Is the service available during Holi?", answer: "Yes, we operate during all festivals including Holi. Advance booking is recommended during festival seasons as demand is high." },
-      { question: "What about return trips?", answer: "We offer one-way and round trips. Round trips include a 10% discount." },
+      { question: "What about return trips?", answer: "We offer one-way and round trips. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge." },
     ],
     relatedRoutes: ["delhi-airport-to-agra-taxi", "delhi-airport-to-jaipur-taxi", "delhi-airport-to-lucknow-taxi"],
   },
@@ -619,7 +620,7 @@ const airportRoutesBase = {
       { question: "How long is the drive?", answer: "6-7 hours via NH48 through Ajmer and Chittorgarh. The route is scenic with good road conditions." },
       { question: "Can we stop at Chittorgarh Fort?", answer: "Yes, Chittorgarh is on the route. A 1-hour stop at the fort is available. Please inform at booking time." },
       { question: "Is this route popular for weddings?", answer: "Very popular. Udaipur is India's top wedding destination. We provide decorated vehicles and group transfers for wedding parties." },
-      { question: "Can I book a return trip?", answer: "Yes, round trips get a 10% discount. We also offer multi-day Rajasthan tour packages." },
+      { question: "Can I book a return trip?", answer: "Yes. Round trips are billed at the published per-kilometre rate in both directions, with no discount and no surcharge. We also offer multi-day Rajasthan tour packages." },
       { question: "What about luggage for families?", answer: "Sedans fit 2 large bags + 2 cabin bags. Choose SUV for families with more luggage. Tempo Traveller for large groups." },
     ],
     relatedRoutes: ["jaipur-airport-to-pushkar-taxi", "jaipur-airport-to-agra-taxi", "delhi-airport-to-jaipur-taxi"],
@@ -1194,14 +1195,17 @@ const airportRoutesBase = {
 export const airportRoutes = {
   ...airportRoutesBase,
   ...buildAirportRoutesWave2(airportRoutesBase),
+  // Week 61, new pages phase 2: 41 routes and the 8 city-to-airport legs.
+  ...buildAirportRoutesWave3(airportRoutesBase),
 };
 
 /**
  * Get all routes from a specific airport
  */
 export function getRoutesByAirport(airportCity) {
+  // Week 61: the legs into an airport are not onward journeys from it.
   return Object.values(airportRoutes).filter(
-    (route) => route.airportCity.toLowerCase() === airportCity.toLowerCase()
+    (route) => !route.toAirport && route.airportCity.toLowerCase() === airportCity.toLowerCase()
   );
 }
 
@@ -1425,9 +1429,9 @@ export function getAirportRouteServiceSchema(slug) {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Airport Transfer",
-    "name": `${route.airportCity} Airport to ${route.destination} Taxi by Triveni Cabs`,
+    "name": route.toAirport ? `${route.origin} to ${route.airportCity} Airport Taxi by Triveni Cabs` : `${route.airportCity} Airport to ${route.destination} Taxi by Triveni Cabs`,
     "brand": { "@type": "Brand", "name": "Triveni Cabs™" },
-    "description": `Reliable airport transfer from ${route.airport} to ${route.destination} by Triveni Cabs™. Fixed fare from Rs ${route.fares.sedan.price}, flight tracking, meet & greet at arrival gate.`,
+    "description": route.toAirport ? `Reliable airport transfer from ${route.origin} to ${route.airport} by Triveni Cabs™. Fixed fare from Rs ${route.fares.sedan.price}, pickup timed to the flight, drop at the departure terminal.` : `Reliable airport transfer from ${route.airport} to ${route.destination} by Triveni Cabs™. Fixed fare from Rs ${route.fares.sedan.price}, flight tracking, meet & greet at arrival gate.`,
     "provider": {
       "@type": "LocalBusiness",
       "@id": "https://www.trivenicabs.in/#organization",
@@ -1437,7 +1441,7 @@ export function getAirportRouteServiceSchema(slug) {
       "address": { "@type": "PostalAddress", "addressLocality": "Agra", "postalCode": "201007", "addressCountry": "IN" }
     },
     "offers": airportFareOffers(route),
-    "areaServed": { "@type": "Place", "name": `${route.airport} to ${route.destination}` }
+    "areaServed": { "@type": "Place", "name": route.toAirport ? `${route.origin} to ${route.airport}` : `${route.airport} to ${route.destination}` }
   };
 }
 
@@ -1507,10 +1511,20 @@ export function getAirportRouteMetadata(slug) {
   // The long destination names overflow it - "Delhi Airport to Jim Corbett
   // National Park Taxi ₹4,200 | No Surge" is 65. tightenTitle keeps the fare
   // while it is still visible and drops the trailing clause when it is not.
-  const title = tightenTitle(`${airportShort} Airport to ${dest} Taxi ₹${groupDigits(sedanPrice)} | No Surge`);
-  const description = `${airportShort} airport to ${dest} taxi — Sedan ₹${groupDigits(sedanPrice)}, SUV ₹${groupDigits(suvPrice)}. ${distance} in ${time}. ${freeWait} free wait, fixed fare. Call 7668570551.`;
-  const ogTitle = `${airportShort} Airport to ${dest} Taxi from ₹${groupDigits(sedanPrice)} | ${freeWait} Free Wait, Flight-Tracked`;
-  const ogDescription = `Landing at ${airportShort}? Verified cab waiting at Arrival with your name. Fixed ₹${groupDigits(sedanPrice)} Sedan / ₹${groupDigits(suvPrice)} SUV to ${dest}. ${time} drive. No surge pricing.`;
+  // Week 61: the city-to-airport legs read the other way round.
+  const leg = Boolean(route.toAirport);
+  const title = tightenTitle(leg
+    ? `${route.origin} to ${airportShort} Airport Taxi ₹${groupDigits(sedanPrice)} | No Surge`
+    : `${airportShort} Airport to ${dest} Taxi ₹${groupDigits(sedanPrice)} | No Surge`);
+  const description = leg
+    ? `${route.origin} to ${airportShort} airport taxi — Sedan ₹${groupDigits(sedanPrice)}, SUV ₹${groupDigits(suvPrice)}. ${distance} in ${time}. Pickup timed to your flight, drop at the terminal, fixed fare. Call 7668570551.`
+    : `${airportShort} airport to ${dest} taxi — Sedan ₹${groupDigits(sedanPrice)}, SUV ₹${groupDigits(suvPrice)}. ${distance} in ${time}. ${freeWait} free wait, fixed fare. Call 7668570551.`;
+  const ogTitle = leg
+    ? `${route.origin} to ${airportShort} Airport Taxi from ₹${groupDigits(sedanPrice)} | Flight-Timed Pickup`
+    : `${airportShort} Airport to ${dest} Taxi from ₹${groupDigits(sedanPrice)} | ${freeWait} Free Wait, Flight-Tracked`;
+  const ogDescription = leg
+    ? `Flying from ${airportShort}? Pickup at your door in ${route.origin}, timed to the flight. Fixed ₹${groupDigits(sedanPrice)} Sedan / ₹${groupDigits(suvPrice)} SUV to the terminal. ${time} drive. No surge pricing.`
+    : `Landing at ${airportShort}? Verified cab waiting at Arrival with your name. Fixed ₹${groupDigits(sedanPrice)} Sedan / ₹${groupDigits(suvPrice)} SUV to ${dest}. ${time} drive. No surge pricing.`;
 
   return {
     title,

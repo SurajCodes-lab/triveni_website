@@ -36,7 +36,16 @@ const slugToLabel = (slug) =>
 export default function AirportOutstationClient({ data, relatedRoutes, corridor }) {
   const [openFaq, setOpenFaq] = useState(0);
   const accent = getAccent(data.destination);
-  const heroWa = `Hi, I need a taxi from ${data.airport} to ${data.destination}. Please share availability and fare.`;
+  // Week 61: the eight city-to-airport legs (Shimla to Delhi Airport and the like)
+  // render on this template with the two ends swapped. `place` is the town end,
+  // `from`/`to` are the two ends in travelling order.
+  const leg = Boolean(data.toAirport);
+  const place = leg ? data.origin : data.destination;
+  const from = leg ? data.origin : `${data.airportCity} Airport`;
+  const to = leg ? `${data.airportCity} Airport` : data.destination;
+  const heroWa = leg
+    ? `Hi, I need a taxi from ${data.origin} to ${data.airport} for my flight. Please share availability and fare.`
+    : `Hi, I need a taxi from ${data.airport} to ${data.destination}. Please share availability and fare.`;
 
   const fares = [
     { key: 'sedan', label: 'Sedan', ...data.fares.sedan, tag: null, img: '/images/car/swift_dzire.jpg' },
@@ -46,31 +55,31 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
 
   return (
     <AirportShell accent={accent}>
-      <SetStickyCta price={`₹${groupDigits(data.fares.sedan.price)}`} label={`${data.airportCity} Airport → ${data.destination}`} whatsappText={heroWa} />
+      <SetStickyCta price={`₹${groupDigits(data.fares.sedan.price)}`} label={`${from} → ${to}`} whatsappText={heroWa} />
 
       {/* ══ HERO ══ */}
       <section className="relative overflow-hidden px-4 pt-14 sm:pt-24 pb-16 md:pb-24">
-        <HeroPhoto src={getCityImage(data.destination)} />
+        <HeroPhoto src={getCityImage(place)} />
         <AirportBackdrop variant="full" />
         <div className="relative z-10 mx-auto max-w-7xl">
           <AirportCrumb trail={[
             { label: 'Home', href: '/' },
             { label: 'Airport Service', href: '/airport-service' },
-            { label: `${data.airportCode} → ${data.destination}` },
+            { label: leg ? `${data.origin} → ${data.airportCode}` : `${data.airportCode} → ${data.destination}` },
           ]} />
 
           <div className="grid items-start gap-10 lg:grid-cols-5">
             <div className="lg:col-span-3">
               <div className="flex flex-wrap items-center gap-3">
-                <TerminalBadge code={data.airportCode} sub="From" accentName={`${data.terminals.length} TERM`} />
+                <TerminalBadge code={data.airportCode} sub={leg ? "To" : "From"} accentName={`${data.terminals.length} TERM`} />
                 <FlightStatusPill label="Outstation Transfer" />
               </div>
 
               <h1 className="mt-7 text-3xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-7xl">
-                <span className="block bg-gradient-to-r from-[var(--air-accent)] via-[var(--air-accent2)] to-[var(--air-accent)] bg-clip-text text-transparent">{data.airportCity} Airport</span>{' '}
-                <span className="block text-white">to {data.destination} {data.serviceWord || 'Taxi'}</span>
+                <span className="block bg-gradient-to-r from-[var(--air-accent)] via-[var(--air-accent2)] to-[var(--air-accent)] bg-clip-text text-transparent">{leg ? data.origin : `${data.airportCity} Airport`}</span>{' '}
+                <span className="block text-white">to {leg ? `${data.airportCity} Airport` : data.destination} {data.serviceWord || 'Taxi'}</span>
               </h1>
-              <p className="mt-2 font-mono text-sm tracking-wide text-slate-400">{data.airport} · {data.destinationState}</p>
+              <p className="mt-2 font-mono text-sm tracking-wide text-slate-400">{data.airport} · {leg ? data.originState : data.destinationState}</p>
 
               {/* Week 54: `question` was never passed here, so this family's answer
                   box had no heading above it while every other family that
@@ -78,9 +87,9 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
                   has its own <h2> over the fare cards below, so this asks the
                   distance question instead of competing with it. */}
               <AirportAnswerBox updatedOn={data.updatedOn}
-                question={`How far is ${data.destination} from ${data.airportCity} Airport?`}
-                answer={`A taxi from ${data.airport} to ${data.destination} costs ₹${groupDigits(data.fares.sedan.price)} for a sedan, ₹${groupDigits(data.fares.suv.price)} for an SUV and ₹${groupDigits(data.fares.tempo.price)} for a Tempo Traveller. The ${data.distance} airport transfer takes ${data.time}${data.highway ? ` via ${data.highway}` : ''}. Flight tracking and meet-and-greet are included.`}
-                facts={[{ label: 'Distance', value: data.distance }, { label: 'Drive time', value: data.time }, { label: 'Sedan fare', value: `₹${groupDigits(data.fares.sedan.price)}` }, { label: 'Pickup', value: data.terminals[0]?.pickup || 'Confirm the meeting point when booking' }]} />
+                question={leg ? `How far is ${data.airportCity} Airport from ${data.origin}?` : `How far is ${data.destination} from ${data.airportCity} Airport?`}
+                answer={leg ? `A taxi from ${data.origin} to ${data.airport} costs ₹${groupDigits(data.fares.sedan.price)} for a sedan, ₹${groupDigits(data.fares.suv.price)} for an SUV and ₹${groupDigits(data.fares.tempo.price)} for a Tempo Traveller. The ${data.distance} drive takes ${data.time}${data.highway ? ` via ${data.highway}` : ''}. The pickup is timed to your flight and the drop is at your departure terminal.` : `A taxi from ${data.airport} to ${data.destination} costs ₹${groupDigits(data.fares.sedan.price)} for a sedan, ₹${groupDigits(data.fares.suv.price)} for an SUV and ₹${groupDigits(data.fares.tempo.price)} for a Tempo Traveller. The ${data.distance} airport transfer takes ${data.time}${data.highway ? ` via ${data.highway}` : ''}. Flight tracking and meet-and-greet are included.`}
+                facts={[{ label: 'Distance', value: data.distance }, { label: 'Drive time', value: data.time }, { label: 'Sedan fare', value: `₹${groupDigits(data.fares.sedan.price)}` }, { label: 'Pickup', value: leg ? `Your hotel or home in ${data.origin}` : (data.terminals[0]?.pickup || 'Confirm the meeting point when booking') }]} />
 
               <div className="mt-7 flex flex-wrap gap-3">
                 {[
@@ -107,7 +116,7 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
                 </a>
               </div>
 
-              <RouteArc from={data.airportCode} to={data.destination.toUpperCase()} className="mt-10 max-w-md" />
+              <RouteArc from={leg ? data.origin.toUpperCase() : data.airportCode} to={leg ? data.airportCode : data.destination.toUpperCase()} className="mt-10 max-w-md" />
             </div>
 
             <div className="lg:col-span-2">
@@ -116,7 +125,7 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
                   <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--air-accent)]">Booking Desk</span>
                   <FlightStatusPill label="Open" />
                 </div>
-                <QuickEnquiryForm fromCity={`${data.airportCity} Airport`} toCity={data.destination} pageType="airport_transfer" />
+                <QuickEnquiryForm fromCity={from} toCity={to} pageType="airport_transfer" />
               </div>
             </div>
           </div>
@@ -141,14 +150,14 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
         <div className="mx-auto max-w-6xl">
           <div className="mb-12 text-center">
             <SectionKicker center>Fixed Fares</SectionKicker>
-            <h2 className="mt-4 text-3xl font-black text-white md:text-5xl">How much is a taxi to {data.destination}?</h2>
+            <h2 className="mt-4 text-3xl font-black text-white md:text-5xl">How much is a taxi to {to}?</h2>
             <p className="mt-3 text-slate-400">Tolls, parking &amp; meet-and-greet included — what you see is what you pay.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {fares.map((v) => (
               <div key={v.key} className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.02] transition-all duration-300 hover:-translate-y-1.5 hover:border-[color:var(--air-accent)]/40">
                 <div className="relative h-36 w-full overflow-hidden">
-                  <Image src={v.img} alt={`${v.label} — ${data.airportCity} airport to ${data.destination}`} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={v.img} alt={`${v.label} — ${from} to ${to}`} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--air-deep)] via-transparent to-transparent" />
                 </div>
                 <div className="flex items-center justify-between border-b border-dashed border-white/10 px-5 py-4">
@@ -166,7 +175,7 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
                     <div><div className="text-[10px] uppercase tracking-widest text-slate-500">Fixed fare</div><div className="font-mono text-2xl font-black text-[color:var(--air-accent)]">₹{groupDigits(v.price)}</div></div>
                     <Barcode />
                   </div>
-                  <a href={wa(`Hi, I want to book a ${v.label} from ${data.airport} to ${data.destination}. Please confirm.`)} target="_blank" rel="noopener noreferrer"
+                  <a href={wa(`Hi, I want to book a ${v.label} from ${leg ? data.origin : data.airport} to ${leg ? data.airport : data.destination}. Please confirm.`)} target="_blank" rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick(`airport_outstation_${v.key}`)}
                     className="mt-5 block rounded-xl border border-[color:var(--air-accent)]/30 bg-[color:var(--air-accent)]/[0.1] py-2.5 text-center text-sm font-semibold text-[color:var(--air-accent)] transition-colors hover:bg-[color:var(--air-accent)]/20">
                     Book {v.label}
@@ -184,8 +193,8 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
           <AirportBackdrop variant="grid" />
           <div className="relative z-10 mx-auto max-w-6xl">
             <div className="mb-12 text-center">
-              <SectionKicker center>Pickup From Every Gate</SectionKicker>
-              <h2 className="mt-4 text-3xl font-black text-white md:text-5xl">Where does the driver meet you at {data.airportCity} Airport?</h2>
+              <SectionKicker center>{leg ? 'Drop At Every Gate' : 'Pickup From Every Gate'}</SectionKicker>
+              <h2 className="mt-4 text-3xl font-black text-white md:text-5xl">{leg ? `Which terminal does the driver drop you at ${data.airportCity} Airport?` : `Where does the driver meet you at ${data.airportCity} Airport?`}</h2>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
               {data.terminals.map((t, i) => (
@@ -212,7 +221,7 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
           <div className="mx-auto max-w-4xl">
             <div className="mb-8 text-center">
               <SectionKicker center>The Journey</SectionKicker>
-              <h2 className="mt-4 text-3xl font-black text-white md:text-5xl">How long is the drive to {data.destination}?</h2>
+              <h2 className="mt-4 text-3xl font-black text-white md:text-5xl">How long is the drive to {to}?</h2>
             </div>
             <div className="space-y-5 text-lg leading-relaxed text-slate-300">
               {data.description.map((p, i) => <p key={i}>{p}</p>)}
@@ -222,7 +231,7 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
       )}
 
       {/* ══ ATTRACTIONS ══ */}
-      {Array.isArray(data.destinationAttractions) && data.destinationAttractions.length > 0 && (
+      {!leg && Array.isArray(data.destinationAttractions) && data.destinationAttractions.length > 0 && (
         <section className="relative overflow-hidden px-4 py-10 sm:py-16">
           <AirportBackdrop variant="grid" />
           <div className="relative z-10 mx-auto max-w-6xl">
@@ -267,24 +276,24 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
         </section>
       )}
 
-      <DataTable tone="dark" title={`Which vehicle fits your ${data.destination} transfer?`}
+      <DataTable tone="dark" title={`Which vehicle fits your ${to} transfer?`}
         caption="Published airport transfer fares" intro="Fixed airport-transfer fares; these are separate from the outstation per-kilometre rate card."
         columns={[{key:'label',label:'Vehicle'},{key:'vehicle',label:'Model'},{key:'seats',label:'Seats'},{key:'fare',label:'Fixed fare'}]}
         rows={fares.map(f => ({...f, fare: `₹${groupDigits(f.price)}`}))} />
-      <DataTable tone="dark" title={`Which terminal handles your ${data.airportCity} arrival?`}
+      <DataTable tone="dark" title={`Which terminal handles your ${data.airportCity} ${leg ? 'departure' : 'arrival'}?`}
         columns={[{key:'name',label:'Terminal'},{key:'type',label:'Traffic'},{key:'airlines',label:'Airlines'},{key:'pickup',label:'Meeting point'}]} rows={data.terminals} />
       {corridor && <section className="mx-auto max-w-5xl px-4 py-12 text-slate-300">
-        <h2 className="text-2xl font-bold text-white">What should you know about the road to {data.destination}?</h2>
-        <p className="mt-3 text-sm">These notes describe the {data.airportCity}–{data.destination} city corridor. Your airport approach and final drop can change the route; the transfer distance and fare are shown above.</p>
+        <h2 className="text-2xl font-bold text-white">What should you know about the road to {to}?</h2>
+        <p className="mt-3 text-sm">These notes describe the {leg ? `${data.origin}–${data.airportCity}` : `${data.airportCity}–${data.destination}`} city corridor. Your airport approach and final drop can change the route; the transfer distance and fare are shown above.</p>
         {[corridor.bestRoute, corridor.roadCondition, corridor.bestTime, corridor.localTip].filter(Boolean).map((p,i) => <p className="mt-4 leading-relaxed" key={i}>{p}</p>)}
         {corridor.majorStops?.length > 0 && <p className="mt-4">Places along the corridor: {corridor.majorStops.join(', ')}.</p>}
-        <Link className="mt-4 inline-block text-amber-300 underline" href={corridor.href}>Read the {data.airportCity} to {data.destination} road guide</Link>
+        <Link className="mt-4 inline-block text-amber-300 underline" href={corridor.href}>Read the {leg ? `${data.origin} to ${data.airportCity}` : `${data.airportCity} to ${data.destination}`} road guide</Link>
       </section>}
-      {corridor?.tollPlazas?.length > 1 && <DataTable tone="dark" title={`Which toll plazas are listed on the ${data.destination} corridor?`}
+      {corridor?.tollPlazas?.length > 1 && <DataTable tone="dark" title={`Which toll plazas are listed on the ${place} corridor?`}
         columns={[{key:'name',label:'Plaza'},{key:'km',label:'Corridor kilometre'},{key:'cost',label:'Published toll (₹)'}]} rows={corridor.tollPlazas}
         footnote="City-corridor reference only. Your airport approach may use different plazas; confirm toll inclusions in your fixed transfer quote." />}
-      {corridor && <RegionNotesStrip theme={getRegionTheme(data.destination)} origin={data.airportCity} destination={data.destination} />}
-      <DestinationPhotos city={data.destination.replace(/ City$/, '')} />
+      {corridor && <RegionNotesStrip theme={getRegionTheme(place)} origin={leg ? data.origin : data.airportCity} destination={leg ? data.airportCity : data.destination} />}
+      <DestinationPhotos city={place.replace(/ City$/, '')} />
       {/* ══ RELATED ROUTES ══ */}
       {Array.isArray(relatedRoutes) && relatedRoutes.length > 0 && (
         <section className="relative px-4 py-10 sm:py-16">
@@ -315,7 +324,7 @@ export default function AirportOutstationClient({ data, relatedRoutes, corridor 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <FlightStatusPill label="Now Boarding" className="mx-auto" />
           <h2 className="mt-6 text-4xl font-black leading-tight text-white md:text-5xl">
-            Book your <span className="bg-gradient-to-r from-[var(--air-accent)] to-[var(--air-accent2)] bg-clip-text text-transparent">{data.airportCity} → {data.destination}</span> taxi
+            Book your <span className="bg-gradient-to-r from-[var(--air-accent)] to-[var(--air-accent2)] bg-clip-text text-transparent">{from} → {to}</span> taxi
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-slate-300">Fixed fare from ₹{groupDigits(data.fares.sedan.price)} · flight tracking · meet &amp; greet · 24/7.</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
