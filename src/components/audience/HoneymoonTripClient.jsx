@@ -20,6 +20,13 @@ const HERO_IMAGES = {
   'Jaipur & Udaipur': '/images/sightseeing/Jaipur/jaipur_hero_section_image.jpg',
   'Agra - Taj Mahal': '/images/sightseeing/Agra/Taj_mahal.jpg',
   Dharamshala: '/images/sightseeing/Dharamshala/Dharamshala_hero_section.jpg',
+  // Week 61, phase 2. Rajasthan shows the circuit's package photograph.
+  'Jaisalmer': '/images/sightseeing/Jaisalmer/Jaisalmer_hero_section.jpg',
+  'Kasol': '/images/sightseeing/Kasol/Kasol_hero_section.jpg',
+  'Leh-Ladakh': '/images/sightseeing/Ladakh/Pangong_Lake.jpg',
+  'Rajasthan': '/images/packages/rajasthan.webp',
+  'Rishikesh': '/images/sightseeing/Rishikesh/Rishikesh_hero_section.jpg',
+  'Spiti Valley': '/images/sightseeing/Spiti_Valley/Spiti_Valley_hero_section.jpg',
 };
 const HUB_HERO_IMAGE = '/images/sightseeing/Agra/Taj_mahal.jpg';
 

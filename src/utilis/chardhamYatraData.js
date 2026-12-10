@@ -277,6 +277,209 @@ const origins = {
     description: 'Rishikesh, the Yoga Capital of the World, is the spiritual launchpad for Char Dham Yatra. Situated at the confluence of the Ganga, this holy city offers the shortest route to the sacred four Dhams of Uttarakhand.',
     highlights: ['Yoga Capital of World', 'Laxman Jhula & Ram Jhula', 'Shortest to All Dhams', 'Spiritual Atmosphere'],
   },
+
+  // Week 61, phase 2: ten more origins. The circuit figures are the gateway record
+  // (Haridwar; Rishikesh for Amritsar) plus the recorded approach both ways.
+  agra: {
+    name: 'Agra',
+    distances: {
+      chardham: { km: 1630, totalKm: 3260, days: '11N/12D' },
+      kedarnath: { km: 530, totalKm: 1060, days: '5N/6D' },
+      badrinath: { km: 600, totalKm: 1200, days: '5N/6D' },
+      doDham: { km: 600, totalKm: 1660, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Ganga_Aarti.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Badrinath_Temple.jpg',
+      '/images/sightseeing/Rishikesh/Laxman_Jhula.jpg',
+    ],
+    description: 'Pilgrims from Agra reach the circuit by the Yamuna Expressway and Delhi\'s eastern bypass, so the car never enters the capital. The first day ends at Haridwar with the evening aarti at Har Ki Pauri, and the climb into Garhwal begins the next morning.',
+    highlights: ['Har Ki Pauri aarti on the first evening', 'The Yamuna and Eastern Peripheral expressways', 'Devprayag Sangam', 'Kedarnath and Badrinath darshan'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 280, time: '5-6 hrs', via: 'the Yamuna Expressway, the Eastern Peripheral Expressway and NH334', start: 'Haridwar' },
+  },
+  amritsar: {
+    name: 'Amritsar',
+    distances: {
+      chardham: { km: 1680, totalKm: 3360, days: '11N/12D' },
+      kedarnath: { km: 608, totalKm: 1216, days: '5N/6D' },
+      badrinath: { km: 678, totalKm: 1356, days: '5N/6D' },
+      doDham: { km: 678, totalKm: 1810, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Rishikesh/Triveni_Ghat.jpg',
+      '/images/sightseeing/Char_Dham/Gangotri_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Badrinath_Temple.jpg',
+    ],
+    description: 'From Amritsar the yatra begins at Rishikesh rather than Haridwar: the road runs down NH44 to Ambala, across Saharanpur to the Dehradun side and down to the Ganga. From there the circuit follows the Alaknanda and Bhagirathi valleys as it does from any gateway.',
+    highlights: ['Triveni Ghat aarti at Rishikesh', 'Ambala and Saharanpur by highway', 'Devprayag Sangam', 'The four dhams in one circuit'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 380, time: '7-8 hrs', via: 'NH44 to Ambala, then Saharanpur and the Dehradun road', start: 'Rishikesh' },
+  },
+  chandigarh: {
+    name: 'Chandigarh',
+    distances: {
+      chardham: { km: 1540, totalKm: 3080, days: '11N/12D' },
+      kedarnath: { km: 440, totalKm: 880, days: '5N/6D' },
+      badrinath: { km: 510, totalKm: 1020, days: '5N/6D' },
+      doDham: { km: 510, totalKm: 1480, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Har_Ki_Pauri.jpg',
+      '/images/sightseeing/Char_Dham/Yamunotri_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Gangotri_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+    ],
+    description: 'Chandigarh is the closest large city to the circuit after the Uttarakhand gateways themselves, and the drive to Haridwar is a morning\'s work on NH7 through Saharanpur and Roorkee. Most groups reach Har Ki Pauri in time for the aarti and start the climb the next day.',
+    highlights: ['A half-day approach to Haridwar', 'NH7 through Saharanpur and Roorkee', 'Har Ki Pauri aarti', 'Kedarnath and Badrinath darshan'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 190, time: '3-4 hrs', via: 'NH7 through Saharanpur and Roorkee', start: 'Haridwar' },
+  },
+  faridabad: {
+    name: 'Faridabad',
+    distances: {
+      chardham: { km: 1590, totalKm: 3180, days: '11N/12D' },
+      kedarnath: { km: 490, totalKm: 980, days: '5N/6D' },
+      badrinath: { km: 560, totalKm: 1120, days: '5N/6D' },
+      doDham: { km: 560, totalKm: 1580, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Mansa_Devi_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Badrinath_Temple.jpg',
+      '/images/sightseeing/Rishikesh/Ram_Jhula.jpg',
+    ],
+    description: 'Faridabad groups join the Eastern Peripheral Expressway without crossing Delhi and reach Haridwar on NH334. The car collects from the sector or society gate, which matters for a party travelling with elderly pilgrims and luggage for ten days.',
+    highlights: ['Pickup from the sector gate', 'The Eastern Peripheral Expressway, no Delhi crossing', 'Har Ki Pauri aarti', 'The Alaknanda valley to Badrinath'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 240, time: '5 hrs', via: 'the Eastern Peripheral Expressway and NH334', start: 'Haridwar' },
+  },
+  ghaziabad: {
+    name: 'Ghaziabad',
+    distances: {
+      chardham: { km: 1570, totalKm: 3140, days: '11N/12D' },
+      kedarnath: { km: 470, totalKm: 940, days: '5N/6D' },
+      badrinath: { km: 540, totalKm: 1080, days: '5N/6D' },
+      doDham: { km: 540, totalKm: 1540, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Ganga_Aarti.jpg',
+      '/images/sightseeing/Char_Dham/Gangotri_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Badrinath_Temple.jpg',
+      '/images/sightseeing/Rishikesh/Laxman_Jhula.jpg',
+    ],
+    description: 'Ghaziabad is where Triveni\'s own vehicles are based, so a Char Dham car from here starts from the company\'s yard at Mohan Nagar rather than being positioned from elsewhere. The approach is the Delhi-Meerut Expressway and NH334 straight to Haridwar.',
+    highlights: ['The car starts from our Mohan Nagar base', 'Delhi-Meerut Expressway and NH334', 'Har Ki Pauri aarti', 'Kedarnath and Badrinath darshan'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 220, time: '4-5 hrs', via: 'the Delhi-Meerut Expressway and NH334', start: 'Haridwar' },
+  },
+  gurgaon: {
+    name: 'Gurgaon',
+    distances: {
+      chardham: { km: 1590, totalKm: 3180, days: '11N/12D' },
+      kedarnath: { km: 490, totalKm: 980, days: '5N/6D' },
+      badrinath: { km: 560, totalKm: 1120, days: '5N/6D' },
+      doDham: { km: 560, totalKm: 1580, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Chandi_Devi_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Yamunotri_Temple.jpg',
+      '/images/sightseeing/Rishikesh/Triveni_Ghat.jpg',
+    ],
+    description: 'From Gurgaon the car crosses Delhi on the ring roads to the Delhi-Meerut Expressway, then runs up NH334 to Haridwar. An early start clears the city before the morning build-up and puts the group at Har Ki Pauri for the evening aarti.',
+    highlights: ['An early start to clear Delhi', 'Delhi-Meerut Expressway and NH334', 'Har Ki Pauri aarti', 'The four dhams with one driver'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 240, time: '5 hrs', via: 'the Delhi ring roads to the Delhi-Meerut Expressway and NH334', start: 'Haridwar' },
+  },
+  jaipur: {
+    name: 'Jaipur',
+    distances: {
+      chardham: { km: 1780, totalKm: 3560, days: '11N/12D' },
+      kedarnath: { km: 680, totalKm: 1360, days: '5N/6D' },
+      badrinath: { km: 750, totalKm: 1500, days: '5N/6D' },
+      doDham: { km: 750, totalKm: 1960, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Har_Ki_Pauri.jpg',
+      '/images/sightseeing/Char_Dham/Badrinath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Rishikesh/River_Rafting.jpg',
+    ],
+    description: 'Jaipur pilgrims have a full day\'s drive before the circuit begins: NH48 to Delhi, then the Meerut expressway and NH334 to Haridwar. The itinerary keeps a night at Haridwar before the hills, which is the right way to begin after a day on the highway.',
+    highlights: ['NH48 to Delhi, then NH334', 'A night at Haridwar before the climb', 'Devprayag Sangam', 'Kedarnath and Badrinath darshan'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 430, time: '7-8 hrs', via: 'NH48 to Delhi, then the Delhi-Meerut Expressway and NH334', start: 'Haridwar' },
+  },
+  lucknow: {
+    name: 'Lucknow',
+    distances: {
+      chardham: { km: 1970, totalKm: 3940, days: '13N/14D' },
+      kedarnath: { km: 870, totalKm: 1740, days: '7N/8D' },
+      badrinath: { km: 940, totalKm: 1880, days: '7N/8D' },
+      doDham: { km: 940, totalKm: 2340, days: '9N/10D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Ganga_Aarti.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Badrinath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Gangotri_Temple.jpg',
+    ],
+    description: 'Lucknow is the longest approach on this list: NH30 and NH9 through Bareilly, Moradabad and Najibabad to Haridwar is a full day from a very early start. The itinerary gives the approach its own day each way so the hill days are not shortened.',
+    highlights: ['Bareilly, Moradabad and Najibabad by highway', 'A full day each way for the approach', 'Har Ki Pauri aarti', 'The four dhams in one circuit'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 620, time: '11-14 hrs', via: 'NH30 and NH9 through Bareilly, Moradabad and Najibabad', start: 'Haridwar' },
+  },
+  meerut: {
+    name: 'Meerut',
+    distances: {
+      chardham: { km: 1500, totalKm: 3000, days: '11N/12D' },
+      kedarnath: { km: 400, totalKm: 800, days: '5N/6D' },
+      badrinath: { km: 470, totalKm: 940, days: '5N/6D' },
+      doDham: { km: 470, totalKm: 1400, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Mansa_Devi_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Yamunotri_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Rishikesh/Ram_Jhula.jpg',
+    ],
+    description: 'Meerut is the nearest of the plains cities to Haridwar, a short run up NH334 through Muzaffarnagar and Roorkee. Groups from here usually leave after breakfast and still have the afternoon at Har Ki Pauri.',
+    highlights: ['The shortest plains approach', 'NH334 through Muzaffarnagar and Roorkee', 'Har Ki Pauri aarti', 'Kedarnath and Badrinath darshan'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 150, time: '2-3 hrs', via: 'NH334 through Muzaffarnagar and Roorkee', start: 'Haridwar' },
+  },
+  noida: {
+    name: 'Noida',
+    distances: {
+      chardham: { km: 1575, totalKm: 3150, days: '11N/12D' },
+      kedarnath: { km: 475, totalKm: 950, days: '5N/6D' },
+      badrinath: { km: 545, totalKm: 1090, days: '5N/6D' },
+      doDham: { km: 545, totalKm: 1550, days: '7N/8D' },
+    },
+    heroImage: '/images/sightseeing/Char_Dham/Chardham_hero_section.jpg',
+    galleryImages: [
+      '/images/sightseeing/Haridwar/Har_Ki_Pauri.jpg',
+      '/images/sightseeing/Char_Dham/Kedarnath_Temple.jpg',
+      '/images/sightseeing/Char_Dham/Badrinath_Temple.jpg',
+      '/images/sightseeing/Rishikesh/Beatles_Ashram.jpg',
+    ],
+    description: 'Noida joins the Delhi-Meerut Expressway at its eastern end and runs up NH334 to Haridwar without crossing central Delhi. Pickup is from the sector or society gate, with the luggage for a ten-day circuit loaded at the door.',
+    highlights: ['Pickup from the sector gate', 'Delhi-Meerut Expressway and NH334', 'Har Ki Pauri aarti', 'The Alaknanda valley to Badrinath'],
+    // Week 61: the recorded road from this city to the circuit's start; the itinerary adapter reads it.
+    approach: { km: 225, time: '4h 30m', via: 'the Delhi-Meerut Expressway and NH334', start: 'Haridwar' },
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -426,9 +629,27 @@ function getItinerary(origin, destination) {
   const delhiKey = `delhi-${destination}`;
   if (itineraries[delhiKey]) {
     const adapted = [...itineraries[delhiKey]];
-    adapted[0] = { ...adapted[0], title: `${origins[origin.toLowerCase()]?.name || origin} to ${adapted[0].title.split(' to ')[1] || 'Haridwar'}`, desc: adapted[0].desc.replace(/Delhi/g, origins[origin.toLowerCase()]?.name || origin) };
+    const originRec = origins[origin.toLowerCase()];
+    const originName = originRec?.name || origin;
+    adapted[0] = { ...adapted[0], title: `${originName} to ${adapted[0].title.split(' to ')[1] || 'Haridwar'}`, desc: adapted[0].desc.replace(/Delhi/g, originName) };
     const last = adapted[adapted.length - 1];
-    adapted[adapted.length - 1] = { ...last, title: last.title.replace(/Delhi/g, origins[origin.toLowerCase()]?.name || origin), desc: last.desc.replace(/Delhi/g, origins[origin.toLowerCase()]?.name || origin) };
+    adapted[adapted.length - 1] = { ...last, title: last.title.replace(/Delhi/g, originName), desc: last.desc.replace(/Delhi/g, originName) };
+    // Week 61: the Delhi template states Delhi's approach (230 km, 5-6 hrs, NH-58).
+    // An origin that records its own approach has it printed instead, and an
+    // origin whose circuit starts at Rishikesh begins there.
+    const a = originRec?.approach;
+    if (a) {
+      const leg = `(${a.km} km, ${a.time})`;
+      let first = adapted[0].desc.replace(/\(230 km, 5-6 hrs\)/g, leg).replace(/through scenic NH-58 /, `${a.via} `);
+      let firstTitle = adapted[0].title;
+      if (a.start === 'Rishikesh') {
+        first = first.replace(/to Haridwar\b/g, 'to Rishikesh').replace(/Evening Ganga Aarti at Har Ki Pauri\. Overnight stay in Haridwar\./, 'Evening Ganga aarti at Triveni Ghat. Overnight stay in Rishikesh.').replace(/Visit Har Ki Pauri for Ganga Aarti\. Overnight at Haridwar\./, 'Evening aarti at Triveni Ghat. Overnight at Rishikesh.');
+        firstTitle = firstTitle.replace(/Haridwar(\/Rishikesh)?$/, 'Rishikesh');
+      }
+      adapted[0] = { ...adapted[0], title: firstTitle, desc: first };
+      const l = adapted[adapted.length - 1];
+      adapted[adapted.length - 1] = { ...l, desc: l.desc.replace(/\(230 km, 5-6 hrs\)/g, leg) };
+    }
     return adapted;
   }
 
@@ -1287,6 +1508,230 @@ packagePages[3].images = {
   ],
 };
 
+// ===== F. WEEK 61 ORIGINS (20): ten more cities, Char Dham and Kedarnath by car =====
+const week61OriginRoutePages = [
+  generateRoute({
+    slug: 'agra-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'agra',
+    destination: 'chardham',
+    title: 'Agra to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Agra to Char Dham Yatra by Car 2026 | ${origins.agra.distances.chardham.days} | From ${calculatePrice('agra', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Agra for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.agra.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['agra to chardham by car', 'car from agra to chardham', 'agra chardham car package', 'chardham from agra by car'],
+  }),
+  generateRoute({
+    slug: 'agra-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'agra',
+    destination: 'kedarnath',
+    title: 'Agra to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Agra to Kedarnath by Car 2026 | ${origins.agra.distances.kedarnath.days} | From ${calculatePrice('agra', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Agra for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.agra.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['agra to kedarnath by car', 'car from agra to kedarnath', 'agra kedarnath car package', 'kedarnath from agra by car'],
+  }),
+  generateRoute({
+    slug: 'amritsar-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'amritsar',
+    destination: 'chardham',
+    title: 'Amritsar to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Amritsar to Char Dham Yatra by Car 2026 | ${origins.amritsar.distances.chardham.days} | From ${calculatePrice('amritsar', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Amritsar for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.amritsar.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['amritsar to chardham by car', 'car from amritsar to chardham', 'amritsar chardham car package', 'chardham from amritsar by car'],
+  }),
+  generateRoute({
+    slug: 'amritsar-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'amritsar',
+    destination: 'kedarnath',
+    title: 'Amritsar to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Amritsar to Kedarnath by Car 2026 | ${origins.amritsar.distances.kedarnath.days} | From ${calculatePrice('amritsar', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Amritsar for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.amritsar.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['amritsar to kedarnath by car', 'car from amritsar to kedarnath', 'amritsar kedarnath car package', 'kedarnath from amritsar by car'],
+  }),
+  generateRoute({
+    slug: 'chandigarh-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'chandigarh',
+    destination: 'chardham',
+    title: 'Chandigarh to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Chandigarh to Char Dham Yatra by Car 2026 | ${origins.chandigarh.distances.chardham.days} | From ${calculatePrice('chandigarh', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Chandigarh for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.chandigarh.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['chandigarh to chardham by car', 'car from chandigarh to chardham', 'chandigarh chardham car package', 'chardham from chandigarh by car'],
+  }),
+  generateRoute({
+    slug: 'chandigarh-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'chandigarh',
+    destination: 'kedarnath',
+    title: 'Chandigarh to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Chandigarh to Kedarnath by Car 2026 | ${origins.chandigarh.distances.kedarnath.days} | From ${calculatePrice('chandigarh', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Chandigarh for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.chandigarh.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['chandigarh to kedarnath by car', 'car from chandigarh to kedarnath', 'chandigarh kedarnath car package', 'kedarnath from chandigarh by car'],
+  }),
+  generateRoute({
+    slug: 'faridabad-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'faridabad',
+    destination: 'chardham',
+    title: 'Faridabad to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Faridabad to Char Dham Yatra by Car 2026 | ${origins.faridabad.distances.chardham.days} | From ${calculatePrice('faridabad', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Faridabad for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.faridabad.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['faridabad to chardham by car', 'car from faridabad to chardham', 'faridabad chardham car package', 'chardham from faridabad by car'],
+  }),
+  generateRoute({
+    slug: 'faridabad-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'faridabad',
+    destination: 'kedarnath',
+    title: 'Faridabad to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Faridabad to Kedarnath by Car 2026 | ${origins.faridabad.distances.kedarnath.days} | From ${calculatePrice('faridabad', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Faridabad for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.faridabad.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['faridabad to kedarnath by car', 'car from faridabad to kedarnath', 'faridabad kedarnath car package', 'kedarnath from faridabad by car'],
+  }),
+  generateRoute({
+    slug: 'ghaziabad-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'ghaziabad',
+    destination: 'chardham',
+    title: 'Ghaziabad to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Ghaziabad to Char Dham Yatra by Car 2026 | ${origins.ghaziabad.distances.chardham.days} | From ${calculatePrice('ghaziabad', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Ghaziabad for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.ghaziabad.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['ghaziabad to chardham by car', 'car from ghaziabad to chardham', 'ghaziabad chardham car package', 'chardham from ghaziabad by car'],
+  }),
+  generateRoute({
+    slug: 'ghaziabad-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'ghaziabad',
+    destination: 'kedarnath',
+    title: 'Ghaziabad to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Ghaziabad to Kedarnath by Car 2026 | ${origins.ghaziabad.distances.kedarnath.days} | From ${calculatePrice('ghaziabad', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Ghaziabad for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.ghaziabad.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['ghaziabad to kedarnath by car', 'car from ghaziabad to kedarnath', 'ghaziabad kedarnath car package', 'kedarnath from ghaziabad by car'],
+  }),
+  generateRoute({
+    slug: 'gurgaon-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'gurgaon',
+    destination: 'chardham',
+    title: 'Gurgaon to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Gurgaon to Char Dham Yatra by Car 2026 | ${origins.gurgaon.distances.chardham.days} | From ${calculatePrice('gurgaon', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Gurgaon for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.gurgaon.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['gurgaon to chardham by car', 'car from gurgaon to chardham', 'gurgaon chardham car package', 'chardham from gurgaon by car'],
+  }),
+  generateRoute({
+    slug: 'gurgaon-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'gurgaon',
+    destination: 'kedarnath',
+    title: 'Gurgaon to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Gurgaon to Kedarnath by Car 2026 | ${origins.gurgaon.distances.kedarnath.days} | From ${calculatePrice('gurgaon', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Gurgaon for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.gurgaon.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['gurgaon to kedarnath by car', 'car from gurgaon to kedarnath', 'gurgaon kedarnath car package', 'kedarnath from gurgaon by car'],
+  }),
+  generateRoute({
+    slug: 'jaipur-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'jaipur',
+    destination: 'chardham',
+    title: 'Jaipur to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Jaipur to Char Dham Yatra by Car 2026 | ${origins.jaipur.distances.chardham.days} | From ${calculatePrice('jaipur', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Jaipur for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.jaipur.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['jaipur to chardham by car', 'car from jaipur to chardham', 'jaipur chardham car package', 'chardham from jaipur by car'],
+  }),
+  generateRoute({
+    slug: 'jaipur-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'jaipur',
+    destination: 'kedarnath',
+    title: 'Jaipur to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Jaipur to Kedarnath by Car 2026 | ${origins.jaipur.distances.kedarnath.days} | From ${calculatePrice('jaipur', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Jaipur for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.jaipur.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['jaipur to kedarnath by car', 'car from jaipur to kedarnath', 'jaipur kedarnath car package', 'kedarnath from jaipur by car'],
+  }),
+  generateRoute({
+    slug: 'lucknow-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'lucknow',
+    destination: 'chardham',
+    title: 'Lucknow to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Lucknow to Char Dham Yatra by Car 2026 | ${origins.lucknow.distances.chardham.days} | From ${calculatePrice('lucknow', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Lucknow for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.lucknow.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['lucknow to chardham by car', 'car from lucknow to chardham', 'lucknow chardham car package', 'chardham from lucknow by car'],
+  }),
+  generateRoute({
+    slug: 'lucknow-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'lucknow',
+    destination: 'kedarnath',
+    title: 'Lucknow to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Lucknow to Kedarnath by Car 2026 | ${origins.lucknow.distances.kedarnath.days} | From ${calculatePrice('lucknow', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Lucknow for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.lucknow.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['lucknow to kedarnath by car', 'car from lucknow to kedarnath', 'lucknow kedarnath car package', 'kedarnath from lucknow by car'],
+  }),
+  generateRoute({
+    slug: 'meerut-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'meerut',
+    destination: 'chardham',
+    title: 'Meerut to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Meerut to Char Dham Yatra by Car 2026 | ${origins.meerut.distances.chardham.days} | From ${calculatePrice('meerut', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Meerut for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.meerut.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['meerut to chardham by car', 'car from meerut to chardham', 'meerut chardham car package', 'chardham from meerut by car'],
+  }),
+  generateRoute({
+    slug: 'meerut-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'meerut',
+    destination: 'kedarnath',
+    title: 'Meerut to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Meerut to Kedarnath by Car 2026 | ${origins.meerut.distances.kedarnath.days} | From ${calculatePrice('meerut', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Meerut for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.meerut.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['meerut to kedarnath by car', 'car from meerut to kedarnath', 'meerut kedarnath car package', 'kedarnath from meerut by car'],
+  }),
+  generateRoute({
+    slug: 'noida-to-chardham-yatra-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'noida',
+    destination: 'chardham',
+    title: 'Noida to Char Dham Yatra by Car — All Vehicle Options',
+    seoTitle: `Noida to Char Dham Yatra by Car 2026 | ${origins.noida.distances.chardham.days} | From ${calculatePrice('noida', 'chardham', 'sedan')}`,
+    seoDesc: `Book a car from Noida for the Char Dham Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.noida.distances.chardham.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['noida to chardham by car', 'car from noida to chardham', 'noida chardham car package', 'chardham from noida by car'],
+  }),
+  generateRoute({
+    slug: 'noida-to-kedarnath-by-car',
+    pageType: 'route',
+    vehicleType: 'innova',
+    origin: 'noida',
+    destination: 'kedarnath',
+    title: 'Noida to Kedarnath by Car — All Vehicle Options',
+    seoTitle: `Noida to Kedarnath by Car 2026 | ${origins.noida.distances.kedarnath.days} | From ${calculatePrice('noida', 'kedarnath', 'sedan')}`,
+    seoDesc: `Book a car from Noida for the Kedarnath Yatra: sedan, Ertiga, Innova Crysta or Fortuner with a hill driver on a ${origins.noida.distances.kedarnath.days} itinerary, fares from the published per-km rate card. Call 7668570551.`,
+    seoKeywords: ['noida to kedarnath by car', 'car from noida to kedarnath', 'noida kedarnath car package', 'kedarnath from noida by car'],
+  }),
+];
+
 // ---------------------------------------------------------------------------
 // 12. COMBINE ALL ROUTES & ADD RELATED ROUTES
 // ---------------------------------------------------------------------------
@@ -1296,6 +1741,7 @@ const allRoutes = [
   ...haridwarRoutePages,
   ...dehradunRoutePages,
   ...rishikeshRoutePages,
+  ...week61OriginRoutePages,
   ...dhamPages,
   ...packagePages,
 ];
@@ -1326,7 +1772,7 @@ allRoutes.forEach(route => {
 // ---------------------------------------------------------------------------
 // 13. EXPORTS
 // ---------------------------------------------------------------------------
-export { allRoutes, vehicleHubPages, delhiRoutePages, haridwarRoutePages, dehradunRoutePages, rishikeshRoutePages, dhamPages, packagePages, allBusOptions, allCarOptions, tempoOptions, imageBank, vehicles, origins, destinations };
+export { allRoutes, vehicleHubPages, delhiRoutePages, haridwarRoutePages, dehradunRoutePages, rishikeshRoutePages, week61OriginRoutePages, dhamPages, packagePages, allBusOptions, allCarOptions, tempoOptions, imageBank, vehicles, origins, destinations };
 
 export function getRouteBySlug(slug) {
   return allRoutes.find(r => r.slug === slug) || null;
