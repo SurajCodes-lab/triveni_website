@@ -301,7 +301,7 @@ const FestivalTripClient = ({ festival }) => {
             <h2 className="font-display-serif text-balance text-3xl font-black text-white sm:text-4xl lg:text-5xl">
               Choose your <span className="text-gradient-gold">vehicle</span>
             </h2>
-            <p className="mt-4 text-base text-white/50 sm:text-lg">One-way fares from Delhi. Round-trip packages at discounted rates.</p>
+            <p className="mt-4 text-base text-white/50 sm:text-lg">One-way fares from Delhi. A round trip is billed at the published per-kilometre rate in both directions, with no discount and no surcharge.</p>
           </div>
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
             {[
