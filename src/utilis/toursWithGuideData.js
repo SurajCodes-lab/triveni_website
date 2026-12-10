@@ -1,3 +1,4 @@
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 // src/utilis/toursWithGuideData.js
 // Single canonical data file for the Tours-With-Guide section.
 // 80 production records keyed by slug + 3 hub records.
@@ -958,7 +959,7 @@ function langLandingRecord(slug, langKey, headlineExtra) {
       `Ministry-of-Tourism licensed ${lang.name}-speaking tour guide`,
       'Photo of guide license sent to you on confirmation',
       'Per-day rate is fixed; no per-language surcharge after booking',
-      'Cancellation up to 48 hrs before tour — full refund',
+      cancellationShort(),
     ],
     excludes: [
       'Vehicle (book separately or as a bundle)',

@@ -1,3 +1,4 @@
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import CompetitorCompareClient from '@/components/competitor/CompetitorCompareClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
@@ -51,7 +52,7 @@ const comparisonData = {
     { feature: 'Customer Support', triveni: '24/7 dedicated line', competitor: 'In-app chat', winner: 'triveni', note: 'Response time' },
     { feature: 'Fleet Condition', triveni: 'Well-maintained fleet', competitor: 'Varies by driver', winner: 'triveni', note: 'Vehicle quality' },
     { feature: 'Google Rating', triveni: '4.9★ (354 reviews)', competitor: '3.8★ (mixed)', winner: 'triveni', note: 'Customer satisfaction' },
-    { feature: 'Cancellation Fee', triveni: 'Free (48 hrs)', competitor: 'Charges apply', winner: 'triveni', note: 'Flexibility' },
+    { feature: 'Cancellation Fee', triveni: cancellationShort(), competitor: 'Charges apply', winner: 'triveni', note: 'Flexibility' },
     { feature: 'Airport Service', triveni: 'Flight tracking included', competitor: 'Basic pickup', winner: 'triveni', note: 'Premium experience' },
   ],
   advantages: [

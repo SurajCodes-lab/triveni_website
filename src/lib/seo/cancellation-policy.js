@@ -86,4 +86,25 @@ export const STATION_TRANSFER_WINDOWS = Object.freeze([
   { window: 'Train cancelled, or a platform change', charge: 'No charge — send us the new ETA on WhatsApp' },
 ]);
 
+/**
+ * Short forms for the places that state the terms in a badge, a chip or a
+ * clause rather than a paragraph, and the schedule as rows for the pages that
+ * show it as a table. All read the same constants, so a change on the policy
+ * page is a change here and nowhere else.
+ */
+export function cancellationShort() {
+  return `Full refund ${P.fullRefundDays}+ days before travel`;
+}
+
+export function cancellationClause() {
+  return `a full refund if you cancel ${P.fullRefundDays} or more days before the journey`;
+}
+
+export const CANCELLATION_SCHEDULE = Object.freeze([
+  { window: `${P.fullRefundDays} or more days before the journey`, charge: 'Full refund of the advance' },
+  { window: `${P.halfRefundFrom} to ${P.halfRefundTo} days before`, charge: 'Half the advance refunded' },
+  { window: `Within ${P.noRefundHours} hours of the journey`, charge: 'No refund' },
+  { window: 'No-show', charge: 'No refund' },
+]);
+
 export default CANCELLATION_POLICY;

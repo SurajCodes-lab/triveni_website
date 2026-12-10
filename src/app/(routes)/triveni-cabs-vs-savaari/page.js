@@ -1,3 +1,4 @@
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import CompetitorCompareClient from '@/components/competitor/CompetitorCompareClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getArticleSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
@@ -52,7 +53,7 @@ const comparisonData = {
     { feature: 'Google Rating', triveni: '4.9★ (354 reviews)', competitor: '4.2★', winner: 'triveni', note: 'Customer satisfaction' },
     { feature: 'Same-Day Booking', triveni: 'Available', competitor: '6-hour advance needed', winner: 'triveni', note: 'Flexibility' },
     { feature: 'Multi-Day Packages', triveni: 'Custom, all-inclusive', competitor: 'Per-day billing', winner: 'triveni', note: 'Package structure' },
-    { feature: 'Cancellation', triveni: 'Free (48 hrs)', competitor: 'Partial charges', winner: 'triveni', note: 'Flexibility' },
+    { feature: 'Cancellation', triveni: cancellationShort(), competitor: 'Partial charges', winner: 'triveni', note: 'Flexibility' },
   ],
   advantages: [
     { title: 'Truly All-Inclusive Pricing', description: 'Savaari quotes often exclude toll, night charges, and state permits. Triveni Cabs™ includes everything in the upfront quote — zero surprises on your bill.' },

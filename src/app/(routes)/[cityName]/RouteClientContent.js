@@ -10,6 +10,7 @@
 // All AEO/speakable markup, FAQs, links and data-driven content preserved.
 // ============================================================================
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import React, { useState, useMemo, useCallback } from "react";
 import { openWhatsApp } from '@/utilis/whatsapp';
 import SeasonalCorridorCallout from '@/components/seasonal/SeasonalCorridorCallout';
@@ -557,7 +558,7 @@ export default function RouteClientContent({
                 {/* mini trust row */}
                 <div className="mt-4 flex items-center justify-between text-[0.7rem] text-white/50">
                   <span>✓ No advance</span>
-                  <span>✓ Free cancellation</span>
+                  <span>✓ {cancellationShort()}</span>
                   <span>✓ 24×7</span>
                 </div>
               </div>

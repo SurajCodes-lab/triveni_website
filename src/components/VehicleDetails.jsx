@@ -1,5 +1,6 @@
 'use client';
 
+import { cancellationAnswer, cancellationShort } from '@/lib/seo/cancellation-policy';
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Head from "next/head";
@@ -388,7 +389,7 @@ const VehicleDetails = ({ slug }) => {
             <ul className="space-y-2">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
-                <span className="text-sm">Free cancellation 24 hours before</span>
+                <span className="text-sm">{cancellationShort()}</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
@@ -959,7 +960,7 @@ const VehicleDetails = ({ slug }) => {
                 },
                 {
                   question: `What is the cancellation policy?`,
-                  answer: `You can cancel your booking with a cancellation fee of ${selectedVehicles.cancellationCharge}. Free cancellation available 24 hours before the trip.`
+                  answer: cancellationAnswer(`a ${selectedVehicles.type} booking`)
                 },
                 {
                   question: `Are tolls and parking included?`,

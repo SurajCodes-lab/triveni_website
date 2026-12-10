@@ -1,3 +1,4 @@
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 // src/components/cityroute/CityRouteHero.jsx
 //
 // Premium "Aurora" hero for the city-route page (/[cityName]). Replaces the
@@ -123,7 +124,7 @@ export default function CityRouteHero({
               {/* mini trust row */}
               <div className="mt-4 flex items-center justify-between text-[0.7rem] text-white/50">
                 <span>✓ No advance</span>
-                <span>✓ Free cancellation</span>
+                <span>✓ {cancellationShort()}</span>
                 <span>✓ 24×7</span>
               </div>
             </div>

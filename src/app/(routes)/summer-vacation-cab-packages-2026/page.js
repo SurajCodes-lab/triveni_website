@@ -1,3 +1,4 @@
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
@@ -78,7 +79,7 @@ export default function SummerVacationPage() {
         ]}
         packages={[
           { name: 'Summer Family Shimla Package', duration: '2N/3D', description: 'Delhi-Shimla-Kufri round trip with all sightseeing, ideal for families with kids.', includes: ['AC Sedan or SUV', 'Experienced hill driver', 'All tolls & parking', 'Flexible stops', '24/7 phone support'], price: '\u20B96,999', popular: true },
-          { name: 'Manali Adventure Package', duration: '3N/4D', description: 'Delhi-Manali covering Solang Valley, Rohtang (permit based), Old Manali, and river rafting spots.', includes: ['AC SUV (Innova/Ertiga)', 'Driver stay included', 'Rohtang permit assistance', 'All tolls & fuel', 'Free cancellation (48 hrs)'], price: '\u20B911,999', popular: false },
+          { name: 'Manali Adventure Package', duration: '3N/4D', description: 'Delhi-Manali covering Solang Valley, Rohtang (permit based), Old Manali, and river rafting spots.', includes: ['AC SUV (Innova/Ertiga)', 'Driver stay included', 'Rohtang permit assistance', 'All tolls & fuel', cancellationShort()], price: '\u20B911,999', popular: false },
           { name: 'Mussoorie-Dhanaulti Combo', duration: '2N/3D', description: 'Twin hill station delight — Mussoorie sightseeing + Dhanaulti eco park and Surkanda Devi temple.', includes: ['AC Sedan', 'All local sightseeing', 'Toll & parking', 'Flexible departure', 'No hidden charges'], price: '\u20B95,999', popular: false },
           { name: 'Group Hill Station Tour', duration: 'Custom', description: 'Tempo traveller packages for groups of 12-20. Shimla, Manali, Kasol, or any custom destination.', includes: ['12-20 seater AC tempo', 'Music system on board', 'Experienced mountain driver', 'All permits included', 'Custom itinerary planning'], price: '\u20B914,999', popular: false },
         ]}

@@ -1,5 +1,6 @@
 'use client';
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import { useState } from 'react';
 import Link from '@/components/ui/JourneyLink';
 import { Phone, MapPin, Shield, Users, Star, ChevronRight, Car, CheckCircle2, Calendar, IndianRupee, Baby, Hotel, Route, Compass, HelpCircle } from '@/components/ui/icons';
@@ -469,7 +470,7 @@ export default function FamilyTripClient({ data, heroImage = null }) {
             </a>
           </div>
           <p className="mt-8 text-sm text-amber-100/45">
-            Free cancellation up to 24 hours before departure | Child seat available on request
+            {cancellationShort()} | Child seat available on request
           </p>
         </div>
       </section>

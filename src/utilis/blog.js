@@ -1,4 +1,5 @@
 // Import attraction blog posts
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import { attractionBlogPosts } from './attractionBlogs';
 // Import sightseeing blog posts
 import { sightseeingBlogPosts } from './sightseeingBlogs';
@@ -1213,7 +1214,7 @@ export const travelBlogPosts = [
         <a href="/same-day-agra-tour-from-delhi" class="cta-button-large">
           Book Same Day Agra Tour - ₹3,500 →
         </a>
-        <p class="text-sm mt-2">✅ Free Cancellation | ✅ Instant Confirmation | ✅ 24/7 Support</p>
+        <p class="text-sm mt-2">✅ ${cancellationShort()} | ✅ Instant Confirmation | ✅ 24/7 Support</p>
       </div>
 
       <h2>Cost Breakdown: Taj Mahal Trip from Delhi</h2>
@@ -1492,7 +1493,7 @@ export const travelBlogPosts = [
         <h3>🎉 Special Offer: Book Now & Save!</h3>
         <p class="text-lg">Book your Taj Mahal tour today and get:</p>
         <ul>
-          <li>✅ Free cancellation up to 24 hours</li>
+          <li>✅ ${cancellationShort()}</li>
           <li>✅ Instant WhatsApp confirmation</li>
           <li>✅ Skip-the-line assistance at Taj Mahal</li>
           <li>✅ Best price guarantee</li>

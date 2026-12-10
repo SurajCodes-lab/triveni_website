@@ -1,5 +1,6 @@
 "use client";
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import React, { useState, useEffect, useRef } from "react";
 import Link from '@/components/ui/CanonicalLink';
 import {
@@ -312,7 +313,7 @@ const BookingForm = ({ slug, packageInfo }) => {
                   {/* Trust signals */}
                   <div className="flex items-center gap-4 text-xs text-gray-400 flex-wrap">
                     <span className="flex items-center gap-1"><Shield className="w-3.5 h-3.5" /> No payment now</span>
-                    <span className="flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Free cancellation</span>
+                    <span className="flex items-center gap-1"><Check className="w-3.5 h-3.5" /> {cancellationShort()}</span>
                     <span className="flex items-center gap-1"><Lock className="w-3.5 h-3.5" /> Price lock guarantee</span>
                   </div>
                 </div>
@@ -565,7 +566,7 @@ const BookingForm = ({ slug, packageInfo }) => {
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-400">
                   <Check className="w-3.5 h-3.5" />
-                  <span>Free cancellation</span>
+                  <span>{cancellationShort()}</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-400">
                   <MessageCircleMore className="w-3.5 h-3.5" />

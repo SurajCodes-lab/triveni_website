@@ -1,3 +1,4 @@
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import SeasonalPageClient from '@/components/seasonal/SeasonalPageClient';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 
@@ -79,7 +80,7 @@ export default function ChristmasNewYearPage() {
         packages={[
           { name: 'Christmas Weekend Special', duration: '2 Nights / 3 Days', description: 'Delhi to Shimla-Kufri round trip with hotel recommendations and sightseeing stops.', includes: ['AC Sedan or SUV', 'Experienced driver', 'Toll & parking included', 'Flexible itinerary', '24/7 support'], price: '\u20B96,999', popular: true },
           { name: 'New Year Manali Blast', duration: '3 Nights / 4 Days', description: 'Delhi-Manali round trip covering Solang Valley, Old Manali, and Rohtang (seasonal).', includes: ['AC SUV (Innova/Ertiga)', 'Driver accommodation included', 'All tolls & permits', 'Airport/station pickup', 'No hidden charges'], price: '\u20B911,999', popular: false },
-          { name: 'Golden Triangle Holiday', duration: '3 Nights / 4 Days', description: 'Delhi-Agra-Jaipur festive circuit with all sightseeing and comfortable travel.', includes: ['AC Sedan', 'All sightseeing transfers', 'Toll & parking', 'Flexible timing', 'Free cancellation (48 hrs)'], price: '\u20B98,499', popular: false },
+          { name: 'Golden Triangle Holiday', duration: '3 Nights / 4 Days', description: 'Delhi-Agra-Jaipur festive circuit with all sightseeing and comfortable travel.', includes: ['AC Sedan', 'All sightseeing transfers', 'Toll & parking', 'Flexible timing', cancellationShort()], price: '\u20B98,499', popular: false },
           { name: 'Group New Year Getaway', duration: 'Custom Duration', description: 'Tempo traveller packages for groups of 12-20 people. Perfect for New Year parties at hill stations.', includes: ['12-20 seater tempo traveller', 'Music system', 'Experienced hill driver', 'All permits & tolls', 'Custom itinerary'], price: '\u20B914,999', popular: false },
         ]}
         faqs={faqs}

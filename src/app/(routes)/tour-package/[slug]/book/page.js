@@ -357,45 +357,6 @@ export default function BookingPage({ params }) {
     }
   };
 
-  // FAQ structured data for booking page
-  const bookingFAQData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": `How do I book ${packageInfo.title}?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `You can book ${packageInfo.title} by filling out our online booking form or calling us at 7668570551. We provide instant confirmation and secure payment options.`
-        }
-      },
-      {
-        "@type": "Question", 
-        "name": "What payment methods do you accept?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We accept all major payment methods including credit cards, debit cards, UPI, net banking, and digital wallets for secure online booking."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is my booking confirmed immediately?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, you will receive instant booking confirmation via email and SMS with all tour details and contact information."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": `What is included in ${packageInfo.title}?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `${packageInfo.title} includes ${packageInfo.inclusions?.slice(0,3).join(', ')} and many more services. Check the complete inclusions list on our package page.`
-        }
-      }
-    ]
-  };
   
   // Week 54: the eighteen tour-package booking pages had no direct answer.
   //
@@ -429,13 +390,6 @@ export default function BookingPage({ params }) {
         }}
       />
       
-      {/* FAQ Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(bookingFAQData)
-        }}
-      />
 
       {/* Enhanced Analytics tracking script */}
       <script

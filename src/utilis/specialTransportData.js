@@ -1,3 +1,4 @@
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 export const specialTransportData = [
   {
     slug: "school-trip-bus-rental",
@@ -90,7 +91,7 @@ export const specialTransportData = [
       { question: "Is music system available in the vehicle?", answer: "Yes, Tempo Travellers and buses come with music systems. Bluetooth/AUX connectivity available. Charging points for phones provided in most vehicles." },
       { question: "How do we split the cost among group members?", answer: "We provide one bill to the group organizer. You can split the total among members. For example, a 3-day Manali trip in 17-seater costs approximately \u20B92,000-3,000 per person." },
       { question: "Can we customize pickup from multiple college hostels?", answer: "Yes! We can coordinate pickup from multiple points within a city. Additional pickup locations may add to the km, but we optimize the route for minimum cost." },
-      { question: "What is the cancellation policy for group bookings?", answer: "Free cancellation 72 hours before trip. 25% charge within 72 hours. 50% within 24 hours. Group bookings are non-refundable within 12 hours of departure." },
+      { question: "What is the cancellation policy for group bookings?", answer: cancellationAnswer('a group booking') },
       { question: "Do you provide vehicles for college fests and events?", answer: "Yes! We provide shuttle services for college fests, guest pickup from airports/stations, and event transport logistics. Annual fest contracts available with special rates." }
     ]
   },

@@ -1,3 +1,4 @@
+import { cancellationClause } from '@/lib/seo/cancellation-policy';
 // Best Time to Visit data for all city pages
 // Month-by-month weather, seasons, festivals, and travel tips
 
@@ -841,7 +842,7 @@ const defaultFaqs = (dest, data = {}) => {
     },
     {
       question: `How far in advance should I book a cab for ${dest}?`,
-      answer: `For ${peak}, book 2-3 weeks in advance to guarantee your preferred vehicle type. For off-season, 3-5 days is enough. Festival weeks (like ${firstFestival || 'local festivals'}) — book 30+ days ahead. Triveni Cabs™ allows free cancellation up to 2 hours before pickup, so early booking carries no risk.`,
+      answer: `For ${peak}, book 2-3 weeks in advance to guarantee your preferred vehicle type. For off-season, 3-5 days is enough. Festival weeks (like ${firstFestival || 'local festivals'}) — book 30+ days ahead. Early booking carries little risk, with ${cancellationClause()}.`,
     },
   ];
 };

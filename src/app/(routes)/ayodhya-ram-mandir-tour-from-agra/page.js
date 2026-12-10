@@ -1,3 +1,4 @@
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, Calendar, Heart, Sparkles, Award, Route } from '@/components/ui/icons';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
@@ -326,7 +327,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
 
               <h3 className="text-xl font-bold text-stone-800 mt-8 mb-3">Booking and Cancellation</h3>
               <p>
-                Book your Agra to Ayodhya Ram Mandir cab by calling <strong>7668570551</strong> or WhatsApp us anytime. We accept bookings 24/7 and can arrange same-day departure from Agra if vehicles are available. Free cancellation up to 24 hours before pickup. Read our <Link href="/reviews" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">customer reviews</Link> — we are rated 4.9/5 across 354 verified reviews by pilgrims who trusted us with their sacred journey.
+                Book your Agra to Ayodhya Ram Mandir cab by calling <strong>7668570551</strong> or WhatsApp us anytime. We accept bookings 24/7 and can arrange same-day departure from Agra if vehicles are available. {cancellationAnswer('an Ayodhya tour booking')} Read our <Link href="/reviews" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">customer reviews</Link> — we are rated 4.9/5 across 354 verified reviews by pilgrims who trusted us with their sacred journey.
               </p>
             </div>
           </div>

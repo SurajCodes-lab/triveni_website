@@ -1,5 +1,6 @@
 'use client';
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import Link from '@/components/ui/JourneyLink';
 import { Phone, MapPin, Shield, Star, ChevronRight, Car, CheckCircle2, Calendar, ArrowRight, IndianRupee, Heart, Camera, Hotel, Compass, HelpCircle, Gift, Sparkles } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
@@ -473,7 +474,7 @@ export default function HoneymoonTripClient({ data }) {
             </a>
           </div>
           <p className="mt-8 text-sm text-rose-100/50">
-            Decorated car Rs 2,000 extra | Free cancellation up to 48 hours
+            Decorated car Rs 2,000 extra | {cancellationShort()}
           </p>
         </div>
       </section>

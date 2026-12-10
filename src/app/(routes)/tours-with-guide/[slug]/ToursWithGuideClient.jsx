@@ -1,4 +1,5 @@
 'use client';
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 
 // ToursWithGuideClient — premium editorial gold-on-dark design system.
 // Magazine-style hero, floating polaroid stack, gold-trimmed price card with
@@ -1508,7 +1509,7 @@ function TrustMarquee() {
     'GST Registered',
     'No surprise fees',
     '24×7 WhatsApp support',
-    'Cancel up to 24 hrs',
+    cancellationShort(),
   ];
   // Duplicate for seamless loop
   const doubled = [...items, ...items];

@@ -1,6 +1,7 @@
 // src/app/(routes)/tours-with-guide/page.js
 // H1 — Main hub. Lists all 40 Group A vehicle/itinerary children + links to sub-hubs.
 
+import { cancellationAnswer, cancellationClause, cancellationShort } from '@/lib/seo/cancellation-policy';
 import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
@@ -56,7 +57,7 @@ const TWG_FAQS = [
   { question: 'Are monument entry tickets included in the bundle?', answer: 'No. The bundled fare covers the vehicle, driver and licensed guide. Monument entry tickets (Taj Mahal, Agra Fort, Amber Fort, etc.) are paid separately — your guide helps you buy the correct ticket and use skip-the-line counters where available.' },
   { question: 'How do I book a Tour With Guide?', answer: 'Pick a route and vehicle on this page, or use the Find Your Fit tool, then call +91 7668570551 or message on WhatsApp. We confirm vehicle and guide availability, share the guide’s licence, and lock your bundled fare within minutes.' },
   { question: 'Can I customise the itinerary?', answer: 'Yes. Tell us your interests, pace and must-see monuments and we build the day around you — sunrise at the Taj, an Old Delhi food walk, or an early Amber Fort start to beat the crowds. Custom itineraries are confirmed on WhatsApp before travel.' },
-  { question: 'What is the cancellation policy?', answer: 'Cancel up to 24 hours before the tour for a full refund. Same-day cancellations carry a partial fee. The bundled fare is fixed at booking and GST invoices are available for business travellers.' },
+  { question: 'What is the cancellation policy?', answer: `${cancellationAnswer('a guided tour')} The bundled fare is fixed at booking and GST invoices are available for business travellers.` },
   { question: 'Do you cover multi-city Golden Triangle tours?', answer: 'Yes. The Golden Triangle bundle covers Delhi, Agra and Jaipur over 5 days with the same vehicle and driver throughout and a region-licensed guide in each city — a Delhi guide in Delhi, an Agra guide at the Taj, and a Jaipur guide at Amber Fort.' },
   { question: 'Can the guide help with photography and shopping?', answer: 'Absolutely. Licensed guides know the best photo spots and timings, and give honest recommendations for authentic handicraft shops and restaurants — helping you avoid commission-driven touts.' },
 ];
@@ -273,7 +274,7 @@ export default function ToursWithGuideHub() {
                 <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.18em] text-slate-400">
                   <TrustChip>Ministry of Tourism · Approved</TrustChip>
                   <TrustChip>Photo ID + license on WhatsApp</TrustChip>
-                  <TrustChip>Cancel up to 24 hrs · Full refund</TrustChip>
+                  <TrustChip>{cancellationShort()}</TrustChip>
                 </div>
 
                 {/* Mobile hero visual — horizontal scroll strip */}
@@ -321,7 +322,7 @@ export default function ToursWithGuideHub() {
               Hindi guide. You pick the route (Agra, Delhi, Jaipur or the 5-day Golden Triangle), the vehicle by
               group size (sedan to 45-seater Volvo), and the guide language — and the licensed guide is always
               included. The guide&apos;s government licence and photo-ID are shared on WhatsApp before the tour begins,
-              with no surprise fees and free cancellation up to 24 hours ahead.
+              with no surprise fees and {cancellationClause()}.
             </p>
           </AnswerCard>
         </section>
@@ -533,7 +534,7 @@ function TrustMarquee() {
     'GST Registered',
     'No surprise fees',
     '24×7 WhatsApp support',
-    'Cancel up to 24 hrs',
+    cancellationShort(),
   ];
   const doubled = [...items, ...items];
   return (

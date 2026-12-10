@@ -1,3 +1,4 @@
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 // Centralized icon imports for better bundle optimization
 import {
     Car,
@@ -863,7 +864,7 @@ import {
       perKm: "₹11/km",
       driverCharges: "₹500 (Per Day)",
       perDayLimit: "250km",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       facilities: ["AC", "Music System", "Charging Point", "First Aid Kit"],
       bestFor: ["Small families", "Business trips", "Airport transfers"],
     },
@@ -877,7 +878,7 @@ import {
       reviews: "120",
       driverCharges: "₹500 (Per Day)",
       perDayLimit: "250km",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       facilities: [
         "AC",
         "Music System",
@@ -896,7 +897,7 @@ import {
       rating: "4.7",
       reviews: "110",
       driverCharges: "₹500 (Per Day)",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "250km",
       facilities: [
         "AC",
@@ -916,7 +917,7 @@ import {
       rating: "4.7",
       reviews: "102",
       driverCharges: "₹500 (Per Day)",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "250km",
       facilities: [
         "AC",
@@ -937,7 +938,7 @@ import {
       rating: "4.8",
       reviews: "95",
       driverCharges: "₹500 (Per Day)",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "250km",
       facilities: [
         "AC",
@@ -963,7 +964,7 @@ import {
       seating: "4 passengers",
       perKm: "₹11/km",
       driverCharges: "Included in the fare",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "300 km per day minimum",
       facilities: ["AC", "Music System", "Charging Point", "First Aid Kit"],
       description:
@@ -1002,7 +1003,7 @@ import {
       seating: "6-7 passengers",
       perKm: "₹15/km",
       driverCharges: "Included in the fare",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "300 km per day minimum",
   
       facilities: [
@@ -1046,7 +1047,7 @@ import {
       seating: "12-26 passengers",
       perKm: "₹25/km (12-seater)",
       driverCharges: "Included in the fare",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "300 km per day minimum",
       variants: [
         { name: "12 Seater", capacity: "11-12 Passengers", rate: "₹25/km", localRate: "₹6,000-7,500/Day" },
@@ -1100,7 +1101,7 @@ import {
       seating: "35-56 passengers",
       perKm: "₹45-65/km",
       driverCharges: "₹1,000-1,500 (Per Day)",
-      cancellationCharge: "₹1,000",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "300 km per day minimum",
       variants: [
         { name: "35 Seater Luxury Coach", capacity: "35 Passengers", rate: "₹36-40/km", minCharge: "₹7,500/day" },
@@ -1161,7 +1162,7 @@ import {
       seating: "22-41 passengers",
       perKm: "₹30-45/km",
       driverCharges: "₹800-1,000 (Per Day)",
-      cancellationCharge: "₹500",
+      cancellationCharge: cancellationShort(),
       perDayLimit: "300 km per day minimum",
       variants: [
         { name: "22 Seater Mini Bus", capacity: "22 Passengers", rate: "₹30-35/km", minCharge: "₹6,000/day", idealFor: "Small groups, family trips" },

@@ -1,6 +1,7 @@
 // src/app/(routes)/tours-with-guide/by-guide-language/page.js
 // H2 — Sub-hub: 10 spoken-language landings + per-language deep pages.
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import {
@@ -467,7 +468,7 @@ export default function ByGuideLanguageHub() {
           <InlineCTA
             theme="guide"
             headline="Lock in your language guide today"
-            sub="License proof on WhatsApp at confirmation · Day rate fixed at booking · Cancellation up to 48 hrs · No surcharge"
+            sub={`License proof on WhatsApp at confirmation · Day rate fixed at booking · ${cancellationShort()} · No surcharge`}
             context="tours-with-guide-language-final"
             waMessage="Hi Triveni Cabs™, I want to book a tour guide. Language preference: ___"
             variant="banner"

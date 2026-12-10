@@ -1,5 +1,6 @@
 'use client';
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import FamilyFacts from '@/components/seo/FamilyFacts';
 import { useState } from 'react';
 import Image from 'next/image';
@@ -272,7 +273,7 @@ export default function CityTaxiFareClient({ city, relatedCities }) {
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2"><span className="bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest px-4 py-1 rounded-full">Winner</span></div>
                 <h3 className="text-lg font-black text-slate-900 mb-1">Triveni Cabs™</h3>
                 <p className="text-4xl font-black text-slate-900 mb-4">{city.comparisonWithOla.triveni}</p>
-                {['No surge pricing ever', 'Flat rate, rain or shine', 'No booking fees', 'Free cancellation', 'Direct driver contact', 'AC guaranteed'].map((item, i) => (
+                {['No surge pricing ever', 'Flat rate, rain or shine', 'No booking fees', cancellationShort(), 'Direct driver contact', 'AC guaranteed'].map((item, i) => (
                   <div key={i} className="flex items-center gap-2 mb-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" /><span className="text-sm text-slate-700">{item}</span></div>
                 ))}
                 <a href="tel:+917668570551" onClick={() => trackPhoneCall('comparison_triveni')} className="w-full mt-4 flex items-center justify-center gap-2 bg-[#FACF2D] text-slate-900 font-bold py-3 rounded-xl hover:bg-amber-300 transition-all text-sm">

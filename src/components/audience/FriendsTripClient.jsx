@@ -1,5 +1,6 @@
 'use client';
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import { useState } from 'react';
 import Link from '@/components/ui/JourneyLink';
 import { Phone, MapPin, Shield, Users, Star, ChevronRight, ChevronDown, CheckCircle2, Calendar, ArrowRight, IndianRupee, Tent, Flame, Music, HelpCircle, Zap, UsersRound, Route } from '@/components/ui/icons';
@@ -615,7 +616,7 @@ export default function FriendsTripClient({ data, heroImage = null }) {
             </span>
             <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-xl">
               <Shield className="h-4 w-4" />
-              Free cancellation up to 48 hours
+              {cancellationShort()}
             </span>
             <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-xl">
               <Music className="h-4 w-4" />

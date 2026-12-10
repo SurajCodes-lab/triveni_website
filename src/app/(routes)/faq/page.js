@@ -1,3 +1,4 @@
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 import FAQClient from "./FAQClient";
 import { AGGREGATE_RATING, COMPANY_INFO, BASE_URL } from "@/lib/seo/constants";
 import { getSpeakableSchema, getArticleSchema } from "@/lib/seo/speakable-helpers";
@@ -91,7 +92,7 @@ const faqCategories = [
       },
       {
         q: "What if I need to cancel my booking?",
-        a: "We have a flexible cancellation policy. Cancel up to 24 hours before your trip for a full refund. Cancellations within 24 hours may incur a nominal fee depending on the booking type. For details, visit our cancellation and refund policy page or call us at 7668570551."
+        a: cancellationAnswer('a booking') + " For details, visit our cancellation and refund policy page or call us at 7668570551."
       },
       {
         q: "Do you provide GPS tracking for trips?",

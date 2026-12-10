@@ -1,3 +1,4 @@
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 import TourGuideClient from './TourGuideClient';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import {
@@ -93,7 +94,7 @@ export const TOUR_GUIDE_FAQS = [
   },
   {
     question: 'What are the payment and cancellation terms?',
-    answer: 'Pay the guide in cash or by online transfer; the rate is fixed at booking with no hidden charges. Cancel 24 hours ahead for a full refund. Same-day cancellations carry a 50% fee. GST invoices are available on request for business travellers.',
+    answer: 'Pay the guide in cash or by online transfer; the rate is fixed at booking with no hidden charges. ' + cancellationAnswer('a guide booking') + ' GST invoices are available on request for business travellers.',
   },
 ];
 

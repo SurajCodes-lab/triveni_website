@@ -211,12 +211,10 @@ export const STANDARD_EXCLUSIONS = [
 ];
 
 // ─── CANCELLATION POLICY ─────────────────────
-export const CANCELLATION_POLICY = [
-  { window: "24+ hours before pickup", charge: "100% refund — zero cancellation fee" },
-  { window: "6–24 hours before pickup", charge: "90% refund — only ₹300 admin fee" },
-  { window: "2–6 hours before pickup", charge: "50% of advance withheld" },
-  { window: "Less than 2 hours / No-show", charge: "Full advance forfeited" },
-];
+// The published schedule, from the policy module. This file once carried its
+// own four rows (free to 24 hours, a ₹300 fee to 6 hours), which 180 one-way
+// pages showed while the policy page said otherwise.
+export { CANCELLATION_SCHEDULE as CANCELLATION_POLICY } from '@/lib/seo/cancellation-policy';
 
 // The REVIEW_TEMPLATES array was removed in Week 54. See getReviews below.
 

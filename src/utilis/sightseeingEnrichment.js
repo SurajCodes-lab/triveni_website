@@ -4,6 +4,7 @@
 // Keeps sightseeingData.js lean while each tour page renders 1,500+ words of
 // unique, useful content + real reviews + urgency signals.
 
+import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 import { getSightseeingReviews, getDeterministicReviewCount } from '@/lib/seo/review-helpers';
 import { groupDigits } from '@/utilis/pricing';
 
@@ -186,7 +187,7 @@ export function getTourFaqs(tour) {
     },
     {
       q: `How do I book and what is the cancellation policy?`,
-      a: `Book online, via WhatsApp on 7668570551, or by phone. Free cancellation up to 24 hours before pickup. Within 24 hours: 25% charge. Same-day cancellation: 50%. No-show: full charge.`,
+      a: `Book online, via WhatsApp on 7668570551, or by phone. ${cancellationAnswer('a sightseeing booking')}`,
     },
     {
       q: `Is the vehicle hygiene-checked and safe for families?`,

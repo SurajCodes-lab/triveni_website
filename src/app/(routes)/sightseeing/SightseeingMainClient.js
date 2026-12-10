@@ -1,4 +1,5 @@
 'use client';
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 
 // ============================================================================
 // SightseeingMainClient — Ultra-Premium v2 (Aug 2026)
@@ -243,7 +244,7 @@ export default function SightseeingMainClient({ data, faqData }) {
                   </div>
                   <QuickEnquiryForm pageType="sightseeing" />
                   <div className="mt-3 flex items-center justify-center gap-4 border-t border-white/10 pt-3 text-xs text-slate-400">
-                    <span className="flex items-center gap-1"><CheckCircle className="h-4 w-4 text-emerald-400" /> Free cancellation</span>
+                    <span className="flex items-center gap-1"><CheckCircle className="h-4 w-4 text-emerald-400" /> {cancellationShort()}</span>
                     <span className="flex items-center gap-1"><CheckCircle className="h-4 w-4 text-emerald-400" /> No card needed</span>
                   </div>
                 </div>

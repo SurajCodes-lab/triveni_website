@@ -1,5 +1,6 @@
 'use client';
 
+import { cancellationShort } from '@/lib/seo/cancellation-policy';
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
@@ -528,7 +529,7 @@ export default function SearchResultsClient({ result = null, cities = [] }) {
                 { title: "No Hidden Charges", desc: "Transparent pricing", icon: Shield, gradient: "from-amber-400 to-orange-500" },
                 { title: "Verified Drivers", desc: "Background-checked", icon: ShieldCheck, gradient: "from-blue-500 to-indigo-600" },
                 { title: "24/7 Support", desc: "Always available", icon: Headphones, gradient: "from-emerald-500 to-teal-600" },
-                { title: "Free Cancellation", desc: "Up to 24hrs before", icon: CheckCircle, gradient: "from-violet-500 to-purple-600" },
+                { title: "Cancellation terms", desc: cancellationShort(), icon: CheckCircle, gradient: "from-violet-500 to-purple-600" },
               ].map((f, i) => (
                 <div key={i} className="p-4 rounded-[16px] bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
                   <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${f.gradient} flex items-center justify-center shadow-sm mb-3`}>
