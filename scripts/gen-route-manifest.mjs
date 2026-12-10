@@ -94,6 +94,11 @@ const clientSlugs = {
   // a client component can check a synthesised /<city> hub link too — see
   // src/lib/seo/client-route-exists.js. ~430 slugs, a few KB.
   rootPages: families.root.filter((r) => r && !r.includes('-to-')),
+  // Week 61: the airport routes are corridor-shaped (/delhi-airport-to-agra-taxi, /shimla-to-delhi-airport-taxi)
+  // and so were excluded above, which left a client component free to synthesise
+  // /delhi-airport-to-<destination>-taxi for destinations that have no such page.
+  // Listed here so clientRouteExists can decide them.
+  airportRoutes: families.root.filter((r) => r && /-airport-to-[a-z0-9-]+-taxi$|-to-[a-z0-9-]+-airport-taxi$/.test(r)),
 };
 writeFileSync(join(outDir, 'client-slugs.json'), JSON.stringify(clientSlugs));
 console.log(`known routes: ${sorted.length} | root pages: ${families.root.length} | families: ${Object.keys(families).length}`);

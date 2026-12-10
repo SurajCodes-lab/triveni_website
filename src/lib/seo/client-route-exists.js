@@ -30,6 +30,7 @@
 import clientSlugs from '@/generated/client-slugs.json';
 import { internalLinkDestination } from './internal-link-destination';
 
+const AIRPORT_PATTERN = /-airport-to-[a-z0-9-]+-taxi$|-to-[a-z0-9-]+-airport-taxi$/;
 const ROOT_PATTERN = /-travel-guide$|-shopping-guide$|-food-tour$|^places-to-visit-near-|^how-to-reach-|^weekend-getaways-from-|^things-to-do-in-/;
 
 /** True unless the manifest can prove the internal href was never built. */
@@ -48,6 +49,11 @@ export function clientRouteExists(href) {
   // /<city> hubs are decidable once the manifest carries rootPages (Week 48);
   // corridor pages (/delhi-to-agra) and root files (/robots.txt, /llms-full.txt)
   // are deliberately not in that list, so they cannot be denied here.
+  // Week 61: airport routes are corridor-shaped but enumerated by the manifest,
+  // so a synthesised /delhi-airport-to-<town>-taxi can be denied when no such
+  // page was built (the honeymoon pages for Leh-Ladakh, Rajasthan, Kasol and
+  // Spiti each linked one). Older manifests without the list fall through.
+  if (AIRPORT_PATTERN.test(r) && Array.isArray(clientSlugs.airportRoutes)) return clientSlugs.airportRoutes.includes(r);
   if (r.includes('.')) return true;
   if (Array.isArray(clientSlugs.rootPages) && !r.includes('-to-')) return clientSlugs.rootPages.includes(r);
   return true;
