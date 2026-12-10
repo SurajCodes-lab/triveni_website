@@ -1,21 +1,22 @@
 import { roundTripFaqs } from './roundTripFaqs';
+import { fareFor, PER_KM, OUTSTATION_MIN_KM } from './pricing';
 // src/utilis/roundTripData.js - Complete data for 25 round-trip route pages
-// Pricing: Round trip = one-way fare * 2 with 10% discount
-// Per km: Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km (min 300km billing per direction)
-
+// Pricing, from Week 61 (10 December 2026): the rate card, as the corridor pages.
+// A return journey for a car is two one-way fares from the engine, each leg
+// carrying the published minimum; a group vehicle is billed for the distance
+// both ways with the daily minimum applied once. No discount. Until this change
+// the file typed its own rates (11, 14 and 20 a kilometre) and took ten percent
+// off, so a journey had one return fare on its corridor page and a lower one
+// here; the client chose the card (round-trip-fare-contradiction.md).
+//
 // Exported so the weekend-getaway pages quote round trips from the SAME model
-// the 79 live round-trip pages already publish, rather than introducing a second
-// one. Note for the client: the SUV and Tempo per-km figures here (14 and 20)
-// sit below the published rate card in pricing.js (15 and 23). That difference
-// predates this work and is a pricing decision, so it is reported rather than
-// changed.
+// the round-trip pages publish, rather than introducing a second one.
 export function calcRoundTripFares(distanceKm) {
-  const billableOneWay = Math.max(distanceKm, 300);
+  const billableOneWay = Math.max(distanceKm, OUTSTATION_MIN_KM);
   const totalKm = billableOneWay * 2;
-  // 10% discount on round trip
-  const sedan = Math.round(totalKm * 11 * 0.9);
-  const suv = Math.round(totalKm * 14 * 0.9);
-  const tempo = Math.round(totalKm * 20 * 0.9);
+  const sedan = fareFor(distanceKm, 'sedan').amount * 2;
+  const suv = fareFor(distanceKm, 'suv').amount * 2;
+  const tempo = Math.max(distanceKm * 2, OUTSTATION_MIN_KM) * PER_KM.tempo;
   return {
     cabFares: {
       sedan: `₹${sedan.toLocaleString('en-IN')}`,
@@ -33,7 +34,7 @@ function generateRoundTripFaqs(origin, dest, distKm, duration, highway, sedanFar
   return [
     {
       question: `What is the cost of a round trip cab from ${origin} to ${dest}?`,
-      answer: `A round trip cab from ${origin} to ${dest} and back starts at ${sedanFare} for an AC Sedan (Swift Dzire/Etios). SUV (Innova/Ertiga) and Tempo Traveller options are also available. This fare includes 10% round trip discount, driver charges, fuel, and AC. Toll and state tax are extra at actual.`,
+      answer: `A round trip cab from ${origin} to ${dest} and back starts at ${sedanFare} for an AC Sedan (Swift Dzire/Etios). SUV (Innova/Ertiga) and Tempo Traveller options are also available. The fare is the published per-kilometre rate for both legs and includes the driver, fuel and AC. Toll and state tax are extra at actual.`,
     },
     {
       question: `How far is ${dest} from ${origin} by road?`,
@@ -51,7 +52,7 @@ function generateRoundTripFaqs(origin, dest, distKm, duration, highway, sedanFar
     },
     {
       question: `What is included in the ${origin} to ${dest} round trip fare?`,
-      answer: `The round trip fare includes: AC vehicle with GPS tracking, experienced verified driver, fuel charges, door-to-door pickup and drop, 10% round trip discount, and 24/7 customer support. Excluded: toll charges, state tax, parking fees, and driver night halt (₹300/night if applicable).`,
+      answer: `The round trip fare includes: AC vehicle with GPS tracking, experienced verified driver, fuel charges, door-to-door pickup and drop, and 24/7 customer support, at the published per-kilometre rate for both legs. Excluded: toll charges, state tax, parking fees, and driver night halt (₹300/night if applicable).`,
     },
     {
       question: `Can I customize the ${origin} to ${dest} round trip itinerary?`,
@@ -83,7 +84,7 @@ function createRoute({
       'Experienced & verified driver',
       'Fuel charges included',
       'Door-to-door pickup & drop',
-      '10% round trip discount applied',
+      'The published per-km rate for both legs, no surge',
       '24/7 customer support',
       'Flexible scheduling',
       'Multiple stops allowed',

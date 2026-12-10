@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
   );
   // Social cards are not length-capped the way a SERP snippet is, so they keep
   // the fuller pitch.
-  const socialDescription = `Book ${route.origin} to ${route.destination} round trip cab from ₹${route.sedanRaw.toLocaleString('en-IN')}. ${route.distanceKm} km one-way via ${route.highway}. Driver stays with you. ${route.nightHalt ? 'Night halt included.' : 'Same day return.'} 10% round trip discount. AC sedan, SUV, Tempo Traveller. Call 7668570551.`;
+  const socialDescription = `Book ${route.origin} to ${route.destination} round trip cab from ₹${route.sedanRaw.toLocaleString('en-IN')}. ${route.distanceKm} km one-way via ${route.highway}. Driver stays with you. ${route.nightHalt ? 'Night halt included.' : 'Same day return.'} Published per-km rate for both legs. AC sedan, SUV, Tempo Traveller. Call 7668570551.`;
   const ogTitle = `${route.origin} ⟷ ${route.destination} Round Trip Cab — ₹${route.sedanRaw.toLocaleString('en-IN')} | Driver Stays With You | Triveni Cabs™`;
 
   const o = route.origin.toLowerCase();
@@ -201,7 +201,7 @@ export default async function RoundTripPage({ params }) {
     name: `${route.origin} to ${route.destination} Round Trip Cab — Triveni Cabs`,
     // Week 53: Merchant listings treats a missing `image` as critical.
     image: `${BASE_URL}/images/car/swift_dzire.jpg`,
-    description: `Round trip cab service from ${route.origin} to ${route.destination} (${route.distanceKm} km one way). Driver stays with you. AC vehicle, verified driver, 10% round trip discount.`,
+    description: `Round trip cab service from ${route.origin} to ${route.destination} (${route.distanceKm} km one way). Driver stays with you. AC vehicle, verified driver, the published per-km rate for both legs.`,
     brand: { '@type': 'Brand', name: 'Triveni Cabs' },
     offers: {
       '@type': 'AggregateOffer',
@@ -225,7 +225,7 @@ export default async function RoundTripPage({ params }) {
     estimatedCost: { currency: 'INR', value: String(route.sedanRaw) },
     steps: [
       { name: 'Choose your vehicle', text: `Pick a Sedan, SUV or Tempo Traveller for your ${route.origin} to ${route.destination} round trip based on group size and luggage. The ${route.totalRoundTripKm} km round trip is billed with a ${OUTSTATION_MIN_KM} km/day minimum.` },
-      { name: 'Call or WhatsApp for a quote', text: `Contact 7668570551 with your travel dates and group size. Get an instant round-trip quote from ₹${route.sedanRaw.toLocaleString('en-IN')} with the 10% round trip discount applied${route.nightHalt ? ' and the ₹300/night driver halt shown upfront' : ''}.` },
+      { name: 'Call or WhatsApp for a quote', text: `Contact 7668570551 with your travel dates and group size. Get an instant round-trip quote from ₹${route.sedanRaw.toLocaleString('en-IN')} at the published per-km rate for both legs${route.nightHalt ? ' and the ₹300/night driver halt shown upfront' : ''}.` },
       { name: 'Confirm the itinerary', text: `Lock the ${sameDay ? 'same-day return' : `${tripDays}-day`} itinerary via ${route.highway}. We share the driver and vehicle details before the trip; the itinerary is fully customizable.` },
       { name: 'Travel and return with the same driver', text: `Your dedicated driver picks you up in ${route.origin}, stays through sightseeing${route.nightHalt ? ' and the overnight halt' : ''} at ${route.destination}, and drives you safely back. Pay only for kilometres driven plus tolls and taxes at actual.` },
     ],
@@ -235,7 +235,7 @@ export default async function RoundTripPage({ params }) {
   const articleSchema = getArticleSchema({
     slug: `round-trip/${slug}`,
     headline: `${route.origin} to ${route.destination} Round Trip Cab (2026) — Fare, Itinerary & Booking Guide`,
-    description: tightenDescription(`Complete guide to booking a ${route.origin} to ${route.destination} round trip cab: fares from ₹${route.sedanRaw.toLocaleString('en-IN')}, ${route.distanceKm} km one-way via ${route.highway}, ${route.totalRoundTripKm} km round trip, driver stays with you, 10% discount.`),
+    description: tightenDescription(`Complete guide to booking a ${route.origin} to ${route.destination} round trip cab: fares from ₹${route.sedanRaw.toLocaleString('en-IN')}, ${route.distanceKm} km one-way via ${route.highway}, ${route.totalRoundTripKm} km round trip, driver stays with you, the published per-km rate for both legs.`),
     image: getOgImageForSlug(slug),
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first'],

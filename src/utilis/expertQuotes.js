@@ -22,7 +22,7 @@ export const QUOTES = [
   },
   {
     id: 'founder-round-trip',
-    quote: 'Round-trip beats two one-ways the moment you\'re staying overnight. Same driver knows your luggage, your preferences, your timings — and the 10% round-trip discount makes the maths obvious for 2-day-plus trips.',
+    quote: 'Round-trip beats two one-ways the moment you\'re staying overnight. Same driver knows your luggage, your preferences, your timings — and one booking at the published rate for both legs is simpler than two.',
     author: 'Pankaj Singh Gaur',
     title: 'Founder & CEO',
     org: 'Triveni Cabs™',

@@ -71,10 +71,8 @@ function roundTripFare(km, vehicle) {
   return fareFor(km, vehicle).amount * 2;
 }
 
-/* Note: calcRoundTripFares() in roundTripData.js applies a standing 10%
- * round-trip discount on top of the same doubling, so that family quotes a
- * lower return fare on shared corridors. Whether that discount survives is a
- * pricing decision, so it is left as it is rather than mirrored here. */
+/* calcRoundTripFares() in roundTripData.js applies the same doubling from Week 61,
+   so the round-trip pages and these corridor columns quote one return fare. */
 
 export function normalizeCityRoutePrices(cities) {
   return Object.fromEntries(Object.entries(cities).map(([city, routes]) => [

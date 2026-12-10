@@ -16,20 +16,21 @@ import {
 import TrackedLink from '@/components/ui/TrackedLink';
 import { canonicalClientHref } from '@/lib/seo/client-route-exists';
 import PublishedTerms from '@/components/seo/PublishedTerms';
+import { PER_KM, OUTSTATION_MIN_KM } from '@/utilis/pricing';
 
 const WA = <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>;
 
 const VEHICLES = [
-  { key: 'sedan', label: 'Sedan', desc: 'Swift Dzire / Etios', seats: '4 Seater', rate: '11/km', img: '/images/car/swift_dzire.jpg', popular: false, bags: '2 large + 1 cabin', best: 'Couples and small families' },
-  { key: 'suv', label: 'SUV', desc: 'Innova / Ertiga', seats: '6-7 Seater', rate: '14/km', img: '/images/car/innova_crysta.jpg', popular: true, bags: '4 large + 2 cabin', best: 'Families of 5 to 7 with luggage' },
-  { key: 'tempo', label: 'Tempo Traveller', desc: '12-Seater AC', seats: '12 Seater', rate: '20/km', img: '/images/tempo/12_seater.jpg', popular: false, bags: '12 large + hand baggage', best: 'Large groups and multi-family trips' },
+  { key: 'sedan', label: 'Sedan', desc: 'Swift Dzire / Etios', seats: '4 Seater', rate: `${PER_KM.sedan}/km`, img: '/images/car/swift_dzire.jpg', popular: false, bags: '2 large + 1 cabin', best: 'Couples and small families' },
+  { key: 'suv', label: 'SUV', desc: 'Innova / Ertiga', seats: '6-7 Seater', rate: `${PER_KM.suv}/km`, img: '/images/car/innova_crysta.jpg', popular: true, bags: '4 large + 2 cabin', best: 'Families of 5 to 7 with luggage' },
+  { key: 'tempo', label: 'Tempo Traveller', desc: '12-Seater AC', seats: '12 Seater', rate: `${PER_KM.tempo}/km`, img: '/images/tempo/12_seater.jpg', popular: false, bags: '12 large + hand baggage', best: 'Large groups and multi-family trips' },
 ];
 
 const BENEFITS = [
   { icon: Users, title: 'Same Driver, Entire Trip', text: 'Your dedicated driver stays from pickup to final drop. No strangers, no rebooking.' },
   { icon: Calendar, title: 'No Rebooking Hassle', text: 'One booking covers your entire round trip. No searching for return cabs.' },
   { icon: Clock, title: 'Flexible Schedule', text: 'Change plans on the go. Add stops, extend stays, or leave early.' },
-  { icon: Zap, title: 'Cost Effective', text: 'Flat 10% round trip discount vs two one-way bookings. Save on multi-day trips.' },
+  { icon: Zap, title: 'One Fare, No Surprises', text: 'The published per-km rate for both legs, with the daily minimum stated before you book. Tolls and parking at actual.' },
 ];
 
 // Week 56: "a Agra" and "a Udaipur" were rendering in headings. The article
@@ -152,7 +153,7 @@ export default function RoundTripClient({ route, relatedRoutes, corridorLinks = 
               How much does {article(route.origin)} {route.origin} to {route.destination} round trip cab cost?
             </h2>
             <p className="speakable-lead text-slate-200 text-sm sm:text-base leading-relaxed">
-              A <strong>{route.origin} to {route.destination} round trip cab</strong> starts at <strong>{route.cabFares.sedan}</strong> for an AC Sedan, with SUV at {route.cabFares.suv} and Tempo Traveller at {route.cabFares.tempo}. The route is <strong>{route.distanceKm} km one-way</strong> ({route.totalRoundTripKm} km round trip) via {route.highway}, taking about {route.duration} one-way. The <strong>same driver and car stay with you</strong> for the entire trip{route.nightHalt ? `, including the overnight halt at ${route.destination} (driver night halt ${route.driverAllowance})` : ' with same-day return'}. Fares include a <strong>10% round trip discount</strong>, fuel, driver and AC; toll, parking and state taxes are extra at actual.
+              A <strong>{route.origin} to {route.destination} round trip cab</strong> starts at <strong>{route.cabFares.sedan}</strong> for an AC Sedan, with SUV at {route.cabFares.suv} and Tempo Traveller at {route.cabFares.tempo}. The route is <strong>{route.distanceKm} km one-way</strong> ({route.totalRoundTripKm} km round trip) via {route.highway}, taking about {route.duration} one-way. The <strong>same driver and car stay with you</strong> for the entire trip{route.nightHalt ? `, including the overnight halt at ${route.destination} (driver night halt ${route.driverAllowance})` : ' with same-day return'}. Fares are the published per-kilometre rate for both legs with fuel, driver and AC included; toll, parking and state taxes are extra at actual.
             </p>
             <p className="speakable-faq-first sr-only">
               {route.faqs && route.faqs.length > 0 ? route.faqs[0].answer : ''}
@@ -168,7 +169,7 @@ export default function RoundTripClient({ route, relatedRoutes, corridorLinks = 
             <p className="text-[10px] font-bold text-[#FACF2D] uppercase tracking-widest mb-1">Round Trip Fares</p>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
               <h2 className="text-2xl sm:text-3xl font-black text-white">What does {article(route.origin)} {route.origin} to {route.destination} round-trip cost?</h2>
-              <p className="text-slate-300 text-sm">All fares include driver, fuel, AC & 10% discount</p>
+              <p className="text-slate-300 text-sm">All fares include driver, fuel and AC at the published per-km rate</p>
             </div>
           </div>
 
@@ -201,7 +202,7 @@ export default function RoundTripClient({ route, relatedRoutes, corridorLinks = 
                       {perDay && <p className="text-xs text-amber-400 font-semibold mb-3">Rs. {perDay.toLocaleString('en-IN')}/day ({tripDays} days)</p>}
                       <div className="flex items-center gap-1.5 mb-4">
                         <Zap className="w-3.5 h-3.5 text-amber-400" />
-                        <span className="text-amber-400 text-[11px] font-bold">10% Discount Applied</span>
+                        <span className="text-amber-400 text-[11px] font-bold">Rate card fare, both legs</span>
                       </div>
                       <dl className="mb-4 space-y-2 text-sm text-slate-200">
                         <div><dt className="font-semibold text-white">Luggage</dt><dd>{v.bags}</dd></div>
@@ -513,7 +514,7 @@ export default function RoundTripClient({ route, relatedRoutes, corridorLinks = 
         </section>
       )}
 
-      <CTASection heading={`Book ${route.origin} to ${route.destination} Round Trip`} subheading={`${route.totalRoundTripKm} km round trip from ${route.cabFares.sedan}. Driver stays with you. 10% discount. AC vehicles.`} />
+      <CTASection heading={`Book ${route.origin} to ${route.destination} Round Trip`} subheading={`${route.totalRoundTripKm} km round trip from ${route.cabFares.sedan}. Driver stays with you. Published per-km rate. AC vehicles.`} />
       <SetStickyCta
         price={route.cabFares.sedan}
         label={`${route.origin} to ${route.destination} round trip`}

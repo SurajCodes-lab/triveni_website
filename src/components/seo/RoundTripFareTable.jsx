@@ -6,8 +6,8 @@
  * hub that should catch the head term was among the thinnest pages on the site.
  *
  * Every figure is read from the round-trip records. calcRoundTripFares already
- * computes sedanRaw / suvRaw from the published per-km rates with the 10% round
- * trip discount applied, and createRoute already doubles the distance. Nothing
+ * computes sedanRaw / suvRaw from the rate card, two one-way fares from the
+ * engine, and createRoute already doubles the distance. Nothing
  * here recalculates a fare — a second implementation of the pricing rule is how
  * a table and a page start disagreeing.
  *
@@ -35,8 +35,8 @@ export default function RoundTripFareTable({ routes = [] }) {
         Round trip fares, same cab both ways
       </h2>
       <p className="key-info text-slate-700 mb-6 leading-relaxed" data-citation-source="true">
-        Round trip fares for {rows.length} routes, with the 10% round trip discount already
-        applied. The same cab and driver stay with you for the whole journey, so there is no
+        Round trip fares for {rows.length} routes, at the published per-km rate for both
+        legs. The same cab and driver stay with you for the whole journey, so there is no
         second booking and no return-empty charge. Fuel, the driver and GST are included;
         tolls, state entry tax and parking are paid at actual, and an overnight trip adds a
         driver night allowance.

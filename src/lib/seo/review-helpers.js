@@ -56,7 +56,7 @@ const _CITY_REVIEW_POOL = [
 
 const _OUTSTATION_REVIEW_POOL = [
   { name: "Mohit Saxena", body: "Booked Triveni Cabs™ one-way Delhi to Agra Sedan at ₹2,530. Clean Swift Dzire, FASTag-equipped, doorstep pickup at 6 AM sharp. Driver was polite and the AC worked perfectly through the Yamuna Expressway drive. No surprise charges at drop-off." },
-  { name: "Anita Khurana", body: "Two-day Delhi-Jaipur-Pushkar round trip with Triveni Cabs™. Same driver throughout, knew the city well, waited patiently while we did sightseeing in Jaipur. The 10% round-trip discount made it cheaper than two separate one-way fares. Highly recommend." },
+  { name: "Anita Khurana", body: "Two-day Delhi-Jaipur-Pushkar round trip with Triveni Cabs™. Same driver throughout, knew the city well, waited patiently while we did sightseeing in Jaipur. One booking for both legs instead of two separate one-ways. Highly recommend." },
   { name: "Pavan Reddy", body: "Family of 6 booked an Innova Crysta Delhi to Shimla one-way with Triveni Cabs™. Hill driver experienced with mountain roads, vehicle clean, AC worked in lower elevations. Reached Shimla 30 minutes ahead of estimated time. Will definitely book again." },
   { name: "Ritu Singhal", body: "Booked Triveni Cabs™ round trip Jaipur to Udaipur for our anniversary trip. Driver was professional, willing to stop at Pushkar and Nathdwara on the return. Hotel pickup-drop, fixed fare, no GPS surge nonsense. Best outstation cab service I have used." },
   { name: "Faisal Ahmed", body: "Last-minute one-way Delhi to Chandigarh booking via Triveni Cabs™ WhatsApp. Driver arrived in 90 minutes, clean Ertiga SUV with extra luggage space for our move. Transparent fare, FASTag tolls already on bill, no haggling at the destination." },

@@ -1,4 +1,5 @@
 import Link from '@/components/ui/CanonicalLink';
+import { PER_KM, OUTSTATION_MIN_KM, rupees, groupDigits } from '@/utilis/pricing';
 import Image from 'next/image';
 import { getCityImage } from '@/utilis/imageUtils';
 import { Phone, MapPin, Shield, Clock, Users, Star, ChevronRight, Car, CheckCircle2, ArrowRight, IndianRupee, Calendar, Route } from '@/components/ui/icons';
@@ -96,7 +97,7 @@ export default function RoundTripCabPage() {
   const faqData = [
     {
       question: "How is round trip cab pricing calculated?",
-      answer: "Round trip cab pricing is calculated per-km with a minimum of 250 km per day. Sedan costs ₹11/km, SUV ₹15/km, Tempo Traveller from ₹24/km. For a 2-day trip, minimum billing is 500 km (250 x 2). Driver allowance of ₹300/night applies for overnight trips."
+      answer: `Round trip cab pricing is calculated per-km with a minimum of ${OUTSTATION_MIN_KM} km per day. Sedan costs ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.suv}/km, Tempo Traveller from ₹${PER_KM.tempo}/km. For a 2-day trip, minimum billing is ${OUTSTATION_MIN_KM * 2} km (${OUTSTATION_MIN_KM} x 2). Driver allowance of ₹300/night applies for overnight trips.`
     },
     {
       question: "Does the driver stay with me during a multi-day round trip?",
@@ -111,8 +112,8 @@ export default function RoundTripCabPage() {
       answer: "Round trip fare includes vehicle hire, fuel, driver charges, and usage within the km limit. Toll charges, state taxes, parking fees, and driver night allowance (₹300/night for overnight trips) are extra and charged at actual."
     },
     {
-      question: "Is round trip cheaper than booking two one-way cabs?",
-      answer: "For multi-day trips where you need the car at your destination, round trip is more economical. You get the same driver, no waiting for a new cab, and the 250 km/day minimum is lower than one-way's 300 km minimum. Plus, you have the car available throughout."
+      question: "Should I book a round trip or two one-way cabs?",
+      answer: `For multi-day trips where you need the car at your destination, a round trip is the simpler booking. You get the same driver, no waiting for a new cab, and one fare at the published per-km rate for both legs with the ${OUTSTATION_MIN_KM} km a day minimum. Plus, you have the car available throughout.`
     },
     {
       question: "Can I use the cab for local sightseeing at my destination?",
@@ -124,15 +125,15 @@ export default function RoundTripCabPage() {
     },
     {
       question: "What if I want to extend my round trip by extra days?",
-      answer: "You can extend your trip on the go. Just inform the driver or call our support at 7668570551. Extra days are billed at 250 km/day minimum at your vehicle's per-km rate plus driver night allowance. No rebooking needed."
+      answer: `You can extend your trip on the go. Just inform the driver or call our support at 7668570551. Extra days are billed at ${OUTSTATION_MIN_KM} km/day minimum at your vehicle's per-km rate plus driver night allowance. No rebooking needed.`
     },
     {
-      question: "When is a round trip cab cheaper than booking two one-way cabs?",
-      answer: "A round trip cab is cheaper than two one-way cabs whenever you need the vehicle at your destination for sightseeing or whenever you are returning along the same route within a few days. One-way cabs each carry a 300 km minimum and a return dead-mileage charge, so two one-ways for a 230 km route bill roughly 600+ km. A round trip bills the actual distance plus a 250 km/day minimum and applies a 10% round trip discount, usually working out 20-35% cheaper for 1-3 day trips."
+      question: "When is a round trip cab the right booking instead of two one-way cabs?",
+      answer: `A round trip is the right booking whenever you need the car at the destination or return along the same road within a few days: one driver stays with you, the car waits, and there is no second booking. It is billed at the published per-kilometre rate for both legs with the ${OUTSTATION_MIN_KM} km a day minimum; a one-way booking is the same rate for one leg, and a group vehicle is billed both ways on a one-way booking because it returns empty.`
     },
     {
       question: "What is the minimum kilometre charge per day on a round trip cab?",
-      answer: "Round trip cabs are billed at a minimum of 250 km per day. If your actual distance is lower, you are still charged for 250 km that day; if it is higher, you pay for the actual kilometres driven. This minimum keeps the driver and vehicle dedicated to you for the full day, including waiting and local sightseeing."
+      answer: `Round trip cabs are billed at a minimum of ${OUTSTATION_MIN_KM} km per day. If your actual distance is lower, you are still charged for ${OUTSTATION_MIN_KM} km that day; if it is higher, you pay for the actual kilometres driven. This minimum keeps the driver and vehicle dedicated to you for the full day, including waiting and local sightseeing.`
     },
     {
       question: "Is the driver night halt (night charge) included in the round trip fare?",
@@ -144,7 +145,7 @@ export default function RoundTripCabPage() {
     },
     {
       question: "Can I book a round trip cab for a one-way distance with same-day return?",
-      answer: "Yes. For short routes like Delhi to Agra (230 km) or Delhi to Mathura (180 km), a same-day round trip is popular — you reach, sightsee, and return the same evening with no night charge. Longer routes such as Delhi to Manali or Amritsar are billed as multi-day round trips with the 250 km/day minimum and driver night halt."
+      answer: `Yes. For short routes like Delhi to Agra (230 km) or Delhi to Mathura (180 km), a same-day round trip is popular — you reach, sightsee, and return the same evening with no night charge. Longer routes such as Delhi to Manali or Amritsar are billed as multi-day round trips with the ${OUTSTATION_MIN_KM} km/day minimum and driver night halt.`
     }
   ];
 
@@ -166,12 +167,12 @@ export default function RoundTripCabPage() {
   // visible <ol> below so the schema is grounded in real DOM content.
   const howToSchema = getHowToSchema({
     name: "How to Book a Round-Trip Cab",
-    description: "Step-by-step guide to booking a multi-day round-trip cab with the same driver, transparent per-km pricing, and a 250 km/day minimum.",
+    description: `Step-by-step guide to booking a multi-day round-trip cab with the same driver, transparent per-km pricing, and a ${OUTSTATION_MIN_KM} km/day minimum.`,
     totalTime: "PT5M",
     estimatedCost: { currency: "INR", value: "5500" },
     steps: [
       { name: "Share your itinerary", text: "Tell us your origin, destination, travel dates and group size. We map the route, the number of trip days and the recommended vehicle." },
-      { name: "Get an instant per-km quote", text: "Receive a transparent quote: Sedan ₹11/km, SUV ₹15/km or Tempo Traveller from ₹24/km, with the 250 km/day minimum and any driver night halt shown upfront." },
+      { name: "Get an instant per-km quote", text: `Receive a transparent quote: Sedan ₹11/km, SUV ₹15/km or Tempo Traveller from ₹${PER_KM.tempo}/km, with the ${OUTSTATION_MIN_KM} km/day minimum and any driver night halt shown upfront.` },
       { name: "Confirm your booking", text: "Confirm by phone or WhatsApp on 7668570551. No heavy advance is needed for most routes; you get the driver and vehicle details before the trip." },
       { name: "Travel and return with the same driver", text: "Your dedicated driver picks you up, stays through sightseeing and overnight halts, and drives you back home. You pay only for the kilometres driven plus tolls and taxes at actual." }
     ]
@@ -182,7 +183,7 @@ export default function RoundTripCabPage() {
   const articleSchema = getArticleSchema({
     slug: 'round-trip-cab',
     headline: 'Round Trip Cab Booking (2026) — Fares, Minimum KM, Night Halt & Same Driver Guide',
-    description: 'Complete guide to booking a round-trip cab in India: per-km fares from ₹11/km, the 250 km/day minimum, driver night halt, when round trip beats two one-ways, and 500+ routes.',
+    description: `Complete guide to booking a round-trip cab in India: per-km fares from ₹11/km, the ${OUTSTATION_MIN_KM} km/day minimum, driver night halt, when round trip beats two one-ways, and 500+ routes.`,
     image: '/images/citypage_hero_section_image.jpg',
     authorName: 'editorial',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
@@ -192,12 +193,12 @@ export default function RoundTripCabPage() {
   // featured-snippet capture; mirrors the visible comparison table below.
   const comparisonRows = [
     { feature: 'Best for', roundTrip: 'Multi-day trips, sightseeing, return on same route', oneWay: 'Point-to-point drop, no return needed' },
-    { feature: 'Minimum km billing', roundTrip: '250 km per day', oneWay: '300 km per trip' },
+    { feature: 'Minimum km billing', roundTrip: `${OUTSTATION_MIN_KM} km per day`, oneWay: `${OUTSTATION_MIN_KM} km per trip` },
     { feature: 'Driver', roundTrip: 'Same driver throughout the trip', oneWay: 'New driver each direction' },
     { feature: 'Local sightseeing at destination', roundTrip: 'Included (counts toward km)', oneWay: 'Not available' },
     { feature: 'Driver night halt', roundTrip: '₹300/night for overnight trips', oneWay: 'Not applicable' },
     { feature: 'When it is cheaper', roundTrip: 'When you need the car at the destination or return within 1-3 days', oneWay: 'When you only travel one direction and do not return' },
-    { feature: 'Discount', roundTrip: '10% round trip discount applied', oneWay: 'No round trip discount' },
+    { feature: 'The rate', roundTrip: 'The published per-km rate for both legs', oneWay: 'The same rate for one leg; a group vehicle is billed both ways' },
   ];
   const comparisonSchema = getComparisonSchema({
     slug: 'round-trip-cab',
@@ -214,7 +215,7 @@ export default function RoundTripCabPage() {
     // Week 53: Merchant listings treats a missing `image` as critical.
     "image": `${BASE_URL}/images/car/swift_dzire.jpg`,
     "name": "Round Trip Cab Booking — Triveni Cabs (Sedan, SUV, Tempo Traveller)",
-    "description": "Round trip cab fleet across 500+ Indian routes. Sedan from ₹11/km, SUV ₹15/km, Tempo Traveller from ₹24/km. Same driver throughout, 10% round trip discount, 250 km/day minimum.",
+    "description": `Round trip cab fleet across 500+ Indian routes. Sedan from ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.suv}/km, Tempo Traveller from ₹${PER_KM.tempo}/km. Same driver throughout, the published per-km rate for both legs, ${OUTSTATION_MIN_KM} km/day minimum.`,
     "brand": { "@type": "Brand", "name": "Triveni Cabs" },
     "category": "Round Trip Cab Service",
     "offers": {
@@ -278,12 +279,17 @@ export default function RoundTripCabPage() {
     { icon: IndianRupee, title: "All-Inclusive Pricing", desc: "Simple per-km billing. No surprise charges. Get complete fare estimate before you book." },
   ];
 
+  // Each package is the daily minimum times the days at the card's per-km rate,
+  // read from pricing.js; nothing here is typed.
   const multiDayPackages = [
-    { days: "2-Day Trip", minKm: "600 km", sedanCost: "₹6,600", suvCost: "₹9,000", tempoPrice: "₹13,800", example: "Delhi-Agra, Delhi-Chandigarh" },
-    { days: "3-Day Trip", minKm: "900 km", sedanCost: "₹9,900", suvCost: "₹13,500", tempoPrice: "₹20,700", example: "Delhi-Jaipur, Delhi-Haridwar-Rishikesh" },
-    { days: "5-Day Trip", minKm: "1,500 km", sedanCost: "₹16,500", suvCost: "₹22,500", tempoPrice: "₹34,500", example: "Golden Triangle, Delhi-Manali" },
-    { days: "7-Day Trip", minKm: "2,100 km", sedanCost: "₹23,100", suvCost: "₹31,500", tempoPrice: "₹48,300", example: "Rajasthan Circuit, Himachal Tour" },
-  ];
+    { days: "2-Day Trip", n: 2, example: "Delhi-Agra, Delhi-Chandigarh" },
+    { days: "3-Day Trip", n: 3, example: "Delhi-Jaipur, Delhi-Haridwar-Rishikesh" },
+    { days: "5-Day Trip", n: 5, example: "Golden Triangle, Delhi-Manali" },
+    { days: "7-Day Trip", n: 7, example: "Rajasthan Circuit, Himachal Tour" },
+  ].map(({ days, n, example }) => {
+    const km = OUTSTATION_MIN_KM * n;
+    return { days, example, minKm: `${groupDigits(km)} km`, sedanCost: rupees(km * PER_KM.sedan), suvCost: rupees(km * PER_KM.suv), tempoPrice: rupees(km * PER_KM.tempo) };
+  });
 
   const journeySteps = [
     { step: "1", title: "Share Your Itinerary", desc: "Tell us your destination, dates, and group size. We plan the perfect route." },
@@ -412,7 +418,7 @@ export default function RoundTripCabPage() {
             {/* Direct-answer lead box — voice/AI answer target (.speakable-lead) */}
             <div className="speakable-lead bg-white/5 rounded-2xl border border-amber-200/70 shadow-[0_4px_24px_rgba(109,40,217,0.06)] p-6 md:p-8 mb-12">
               <p className="text-slate-200 text-base md:text-lg leading-relaxed">
-                A <strong>round trip cab</strong> is a cab booked for both the onward and return journey with the <strong>same driver and vehicle throughout</strong>, including any local sightseeing at your destination. Round trip cabs are billed per kilometre — <strong>Sedan ₹11/km, SUV ₹15/km, Tempo Traveller from ₹24/km</strong> — with a <strong>minimum of 250 km per day</strong> and a <strong>driver night halt of ₹300/night</strong> for overnight trips. A round trip is <strong>cheaper than booking two separate one-way cabs</strong> whenever you need the car at the destination or return on the same route within 1-3 days, because one-way cabs each carry a 300 km minimum plus a return dead-mileage charge, while a round trip applies a 10% discount on the actual distance. Toll, parking and state taxes are extra at actual.
+                A <strong>round trip cab</strong> is a cab booked for both the onward and return journey with the <strong>same driver and vehicle throughout</strong>, including any local sightseeing at your destination. Round trip cabs are billed per kilometre — <strong>Sedan ₹{PER_KM.sedan}/km, SUV ₹{PER_KM.suv}/km, Tempo Traveller from ₹{PER_KM.tempo}/km</strong> — with a <strong>minimum of {OUTSTATION_MIN_KM} km per day</strong> and a <strong>driver night halt of ₹300/night</strong> for overnight trips. The fare is <strong>the published per-km rate for both legs</strong>, the same rate a one-way booking pays for one leg, so a round trip is the right booking whenever you need the car at the destination or return along the same road within a few days; a group vehicle is billed both ways on a one-way booking because it returns empty. Toll, parking and state taxes are extra at actual.
               </p>
             </div>
 
@@ -421,10 +427,10 @@ export default function RoundTripCabPage() {
             </h2>
             <div className="prose prose-lg max-w-none text-slate-200 space-y-4">
               <p>
-                A <strong>round trip cab</strong> is the smartest way to travel for multi-day trips across North India. Unlike booking two separate <Link href="/one-way-cab" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">one-way cabs</Link>, a round trip gives you the <strong>same driver throughout your journey</strong> — from pickup to sightseeing to the return home. At Triveni Cabs™, our round trip service starts at just <strong>₹11/km for sedans</strong>, with SUVs at ₹15/km and <Link href="/tempo-traveller" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">tempo travellers</Link> from ₹24/km, making it the most cost-effective choice for family vacations, group tours, and <Link href="/corporate-transportation-service" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">corporate business trips</Link> lasting 2 to 15+ days.
+                A <strong>round trip cab</strong> is the smartest way to travel for multi-day trips across North India. Unlike booking two separate <Link href="/one-way-cab" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">one-way cabs</Link>, a round trip gives you the <strong>same driver throughout your journey</strong> — from pickup to sightseeing to the return home. At Triveni Cabs™, our round trip service starts at just <strong>₹11/km for sedans</strong>, with SUVs at ₹15/km and <Link href="/tempo-traveller" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">tempo travellers</Link> from ₹{PER_KM.tempo}/km, making it the most cost-effective choice for family vacations, group tours, and <Link href="/corporate-transportation-service" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">corporate business trips</Link> lasting 2 to 15+ days.
               </p>
               <p>
-                What sets our <strong>round trip cab booking</strong> apart is the flexibility and personal touch. Your dedicated driver gets to know your preferences, suggests local attractions, waits while you explore, and ensures a comfortable ride throughout. With a minimum of just 250 km per day (compared to 300 km for one-way), round trip cabs offer better value for travelers who want to explore destinations at their own pace. Popular routes include <Link href="/agra" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Agra</Link>, <Link href="/jaipur" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Jaipur</Link>, <Link href="/shimla" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Shimla</Link>, <Link href="/manali" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Manali</Link>, and the iconic <Link href="/sightseeing/golden-triangle-tour-3-days" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Golden Triangle circuit</Link>.
+                What sets our <strong>round trip cab booking</strong> apart is the flexibility and personal touch. Your dedicated driver gets to know your preferences, suggests local attractions, waits while you explore, and ensures a comfortable ride throughout. With a minimum of just {OUTSTATION_MIN_KM} km per day (compared to 300 km for one-way), round trip cabs offer better value for travelers who want to explore destinations at their own pace. Popular routes include <Link href="/agra" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Agra</Link>, <Link href="/jaipur" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Jaipur</Link>, <Link href="/shimla" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Shimla</Link>, <Link href="/manali" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Delhi to Manali</Link>, and the iconic <Link href="/sightseeing/golden-triangle-tour-3-days" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Golden Triangle circuit</Link>.
               </p>
               <p>
                 Every round trip cab comes with <Link href="/safety" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">GPS tracking and verified drivers</Link>, comprehensive insurance, 5+ years of highway experience, and 24/7 support at <strong>7668570551</strong>. Whether you are planning a <Link href="/weekend-getaways-from-delhi-by-car" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">weekend getaway to the hills</Link>, a week-long <Link href="/sightseeing" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">Rajasthan circuit tour</Link>, or a <Link href="/religious-tours" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">religious pilgrimage</Link> across multiple cities, our <Link href="/reviews" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">4.9-star rated</Link> round trip service ensures you travel safely, comfortably, and affordably. Check our <Link href="/pricing" className="text-amber-600 hover:text-amber-600 underline underline-offset-2">complete fare chart</Link> for detailed pricing.
@@ -477,7 +483,7 @@ export default function RoundTripCabPage() {
             <ol className="space-y-4 list-none">
               {[
                 { t: "Share your itinerary", d: "Tell us your origin, destination, travel dates and group size. We map the route, the number of trip days and the recommended vehicle." },
-                { t: "Get an instant per-km quote", d: "Receive a transparent quote — Sedan ₹11/km, SUV ₹15/km or Tempo Traveller from ₹24/km — with the 250 km/day minimum and any driver night halt shown upfront." },
+                { t: "Get an instant per-km quote", d: `Receive a transparent quote — Sedan ₹11/km, SUV ₹15/km or Tempo Traveller from ₹${PER_KM.tempo}/km — with the ${OUTSTATION_MIN_KM} km/day minimum and any driver night halt shown upfront.` },
                 { t: "Confirm your booking", d: "Confirm by phone or WhatsApp on 7668570551. No heavy advance is needed for most routes; you get the driver and vehicle details before the trip." },
                 { t: "Travel and return with the same driver", d: "Your dedicated driver picks you up, stays through sightseeing and overnight halts, and drives you back home. You pay only for the kilometres driven plus tolls and taxes at actual." },
               ].map((s, i) => (
@@ -519,12 +525,12 @@ export default function RoundTripCabPage() {
                 <tbody>
                   {[
                     { f: "Best for", rt: "Multi-day trips, sightseeing, return on same route", ow: "Point-to-point drop, no return needed" },
-                    { f: "Minimum km billing", rt: "250 km per day", ow: "300 km per trip" },
+                    { f: "Minimum km billing", rt: `${OUTSTATION_MIN_KM} km per day`, ow: `${OUTSTATION_MIN_KM} km per trip` },
                     { f: "Driver", rt: "Same driver throughout the trip", ow: "New driver each direction" },
                     { f: "Local sightseeing at destination", rt: "Included (counts toward km)", ow: "Not available" },
                     { f: "Driver night halt", rt: "₹300/night for overnight trips", ow: "Not applicable" },
                     { f: "When it is cheaper", rt: "Need car at destination, or return within 1-3 days", ow: "Travel one direction only, no return" },
-                    { f: "Discount", rt: "10% round trip discount applied", ow: "No round trip discount" },
+                    { f: "The rate", rt: "The published per-km rate for both legs", ow: "The same rate for one leg; a group vehicle is billed both ways" },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white/5" : "bg-[#0A0A0E]"}>
                       <th scope="row" className="px-4 py-3 font-semibold text-white align-top">{row.f}</th>
@@ -609,9 +615,9 @@ export default function RoundTripCabPage() {
 
                       <div className="grid grid-cols-3 gap-3 mb-5">
                         {[
-                          { label: "Sedan", price: pkg.sedanCost, sub: "₹11/km" },
-                          { label: "SUV", price: pkg.suvCost, sub: "₹15/km" },
-                          { label: "Tempo", price: pkg.tempoPrice, sub: "from ₹24/km" },
+                          { label: "Sedan", price: pkg.sedanCost, sub: `₹${PER_KM.sedan}/km` },
+                          { label: "SUV", price: pkg.suvCost, sub: `₹${PER_KM.suv}/km` },
+                          { label: "Tempo", price: pkg.tempoPrice, sub: `from ₹${PER_KM.tempo}/km` },
                         ].map((v, i) => (
                           <div key={i} className="text-center p-3 bg-[#0A0A0E] rounded-xl border border-amber-100/60">
                             <div className="text-[10px] text-slate-500 uppercase font-semibold tracking-wider mb-1">{v.label}</div>
@@ -744,7 +750,7 @@ export default function RoundTripCabPage() {
                   <ul className="space-y-2 text-sm text-amber-100">
                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" /> Same driver throughout</li>
                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" /> Local sightseeing included</li>
-                    <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" /> 250 km/day minimum</li>
+                    <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" /> {OUTSTATION_MIN_KM} km/day minimum</li>
                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" /> Extend trip on the go</li>
                   </ul>
                 </div>
