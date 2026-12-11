@@ -99,7 +99,7 @@ export default function HoneymoonTripClient({ data }) {
             <span className="mt-2 block text-xl font-semibold text-white/85 sm:text-2xl md:text-3xl lg:text-4xl">Honeymoon by Car</span>
           </h1>
           <p data-speakable className="speakable-lead mb-4 max-w-3xl text-lg leading-relaxed text-rose-50/85 sm:text-xl">
-            A {data.destination} honeymoon by car from Delhi starts at Rs {data.price.sedan.toLocaleString()} for a private sedan, all-inclusive of toll, parking and driver allowance. Triveni Cabs™ offers a complimentary decorated car option, experienced couple-friendly drivers and scenic romantic stops for an intimate getaway.
+            A {data.destination} honeymoon by car from Delhi starts at Rs {data.price.sedan.toLocaleString()} for a private sedan, {data.fareNote || 'all-inclusive of toll, parking and driver allowance'}. Triveni Cabs™ offers a complimentary decorated car option, experienced couple-friendly drivers and scenic romantic stops for an intimate getaway.
           </p>
           <p className="mb-10 max-w-3xl text-base leading-relaxed text-rose-50/65">
             {data.tagline}. Private {data.vehicle.type.toLowerCase()} ride with decorated car option and scenic stops.
@@ -378,7 +378,7 @@ export default function HoneymoonTripClient({ data }) {
       {/* ─── PACKAGE INCLUDES — dark band ─── */}
       <section className="bg-slate-950 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#FACF2D]">All-Inclusive</p>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#FACF2D]">{data.fareNote ? 'What the fare covers' : 'All-Inclusive'}</p>
           <h2 className="font-display-serif mb-10 text-2xl font-bold text-white sm:text-3xl md:text-4xl">What’s Included</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             {data.packageIncludes.map((item, i) => (

@@ -7,6 +7,9 @@ import { PER_KM, OUTSTATION_MIN_KM, rupees } from '@/utilis/pricing';
 // figure is the one the hub page already publishes.
 const tripFare = (circuitKm, days, vehicle) => Math.max(circuitKm, OUTSTATION_MIN_KM * days) * PER_KM[vehicle];
 const DECORATED_CAR_PRICE = 2000;
+// Printed in the hero of the six rate-card pages in place of the typed packages'
+// "all-inclusive" line, so the hero says what the inclusions list says.
+const FARE_NOTE = 'with fuel, driver and AC in the fare; tolls, parking, state permits and the driver night allowance at actual';
 
 export const honeymoonTripData = {
   "hub": {
@@ -497,6 +500,7 @@ export const honeymoonTripData = {
       suvOption: { name: "Toyota Innova Crysta", price: tripFare(1810, 6, 'innova') },
     },
     price: { sedan: tripFare(1810, 6, 'sedan'), suv: tripFare(1810, 6, 'innova') },
+    fareNote: FARE_NOTE,
     decoratedCarPrice: DECORATED_CAR_PRICE,
     packageIncludes: [
       'Delhi to Jaisalmer and back by AC car with one driver throughout',
@@ -556,6 +560,7 @@ export const honeymoonTripData = {
       suvOption: { name: "Toyota Innova Crysta", price: tripFare(1040, 4, 'innova') },
     },
     price: { sedan: tripFare(1040, 4, 'sedan'), suv: tripFare(1040, 4, 'innova') },
+    fareNote: FARE_NOTE,
     decoratedCarPrice: DECORATED_CAR_PRICE,
     packageIncludes: [
       'Delhi to Kasol and back by AC car with one driver throughout',
@@ -613,6 +618,7 @@ export const honeymoonTripData = {
       suvOption: { name: "Toyota Innova Crysta", price: tripFare(2030, 9, 'innova') },
     },
     price: { sedan: tripFare(2030, 9, 'sedan'), suv: tripFare(2030, 9, 'innova') },
+    fareNote: FARE_NOTE,
     decoratedCarPrice: DECORATED_CAR_PRICE,
     packageIncludes: [
       'Delhi to Leh-Ladakh and back by AC car with one driver throughout',
@@ -675,6 +681,7 @@ export const honeymoonTripData = {
       suvOption: { name: "Toyota Innova Crysta", price: tripFare(1540, 6, 'innova') },
     },
     price: { sedan: tripFare(1540, 6, 'sedan'), suv: tripFare(1540, 6, 'innova') },
+    fareNote: FARE_NOTE,
     decoratedCarPrice: DECORATED_CAR_PRICE,
     packageIncludes: [
       'Delhi to Rajasthan and back by AC car with one driver throughout',
@@ -734,6 +741,7 @@ export const honeymoonTripData = {
       suvOption: { name: "Toyota Innova Crysta", price: tripFare(500, 3, 'innova') },
     },
     price: { sedan: tripFare(500, 3, 'sedan'), suv: tripFare(500, 3, 'innova') },
+    fareNote: FARE_NOTE,
     decoratedCarPrice: DECORATED_CAR_PRICE,
     packageIncludes: [
       'Delhi to Rishikesh and back by AC car with one driver throughout',
@@ -790,6 +798,7 @@ export const honeymoonTripData = {
       suvOption: { name: "Toyota Innova Crysta", price: tripFare(1460, 8, 'innova') },
     },
     price: { sedan: tripFare(1460, 8, 'sedan'), suv: tripFare(1460, 8, 'innova') },
+    fareNote: FARE_NOTE,
     decoratedCarPrice: DECORATED_CAR_PRICE,
     packageIncludes: [
       'Delhi to Spiti Valley and back by AC car with one driver throughout',
