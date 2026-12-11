@@ -64,3 +64,10 @@ bus-routes-keywords-summary.json
 !/reports/week48/week-48-audit-*.json
 !/reports/week48/week-48-source-checks.json
 !/reports/week48/week-48-rendered-checks.json
+
+# Deploy archives never belong in the repository. The Week 56 release tarballs
+# (docs/week56/releases, eleven files of about 383 MB) were stripped from the
+# history on 11 December 2026 because GitHub refuses blobs over 100 MB.
+*.tar.gz
+*.tgz
+docs/week56/releases/
