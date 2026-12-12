@@ -1,3 +1,4 @@
+import { PER_KM, OUTSTATION_MIN_KM } from '@/utilis/pricing';
 /**
  * Cost/Fare Guide Blog Posts - SEO Optimized Content
  * 10 blogs covering pricing, fare guides, and cost breakdowns
@@ -586,7 +587,7 @@ const costBlogs = [
     id: 'cost-9',
     slug: 'innova-crysta-outstation-fare-2026',
     title: 'Innova Crysta Outstation Fare 2026: Per Km Rate & Packages',
-    excerpt: 'Innova Crysta outstation fare 2026: ₹18/km, min 250 km/day. Delhi to Agra ₹5,500, Jaipur ₹7,000, Manali ₹12,000. Complete fare guide.',
+    excerpt: `Innova Crysta outstation fare 2026: ₹${PER_KM.innova}/km, min ${OUTSTATION_MIN_KM} km/day. Delhi to Agra ₹5,500, Jaipur ₹7,000, Manali ₹12,000. Complete fare guide.`,
     relatedTours: [],
     relatedDestinations: [],
     primaryCTA: { text: 'Book Innova Crysta', url: '/vehicles', description: 'Premium outstation travel', price: 'From ₹18/km' },
@@ -602,8 +603,8 @@ const costBlogs = [
           <th class="border border-gray-300 p-3 text-left">Driver Allow.</th>
         </tr></thead>
         <tbody>
-          <tr><td class="border border-gray-300 p-3">Outstation (one way)</td><td class="border border-gray-300 p-3">₹18</td><td class="border border-gray-300 p-3">250 km</td><td class="border border-gray-300 p-3">₹400/day</td></tr>
-          <tr><td class="border border-gray-300 p-3">Outstation (round trip)</td><td class="border border-gray-300 p-3">₹13-15</td><td class="border border-gray-300 p-3">250 km/day</td><td class="border border-gray-300 p-3">Included</td></tr>
+          <tr><td class="border border-gray-300 p-3">Outstation (one way)</td><td class="border border-gray-300 p-3">₹${PER_KM.innova}</td><td class="border border-gray-300 p-3">${OUTSTATION_MIN_KM} km</td><td class="border border-gray-300 p-3">At actual</td></tr>
+          <tr><td class="border border-gray-300 p-3">Outstation (round trip)</td><td class="border border-gray-300 p-3">₹${PER_KM.innova}</td><td class="border border-gray-300 p-3">${OUTSTATION_MIN_KM} km/day</td><td class="border border-gray-300 p-3">Included</td></tr>
           <tr><td class="border border-gray-300 p-3">Local (8hrs/80km)</td><td class="border border-gray-300 p-3">₹3,500 flat</td><td class="border border-gray-300 p-3">80 km</td><td class="border border-gray-300 p-3">Included</td></tr>
           <tr><td class="border border-gray-300 p-3">Airport Transfer</td><td class="border border-gray-300 p-3">₹2,500-3,500</td><td class="border border-gray-300 p-3">Flat rate</td><td class="border border-gray-300 p-3">Included</td></tr>
         </tbody>

@@ -1,3 +1,4 @@
+import { PER_KM, OUTSTATION_MIN_KM, rupees } from '@/utilis/pricing';
 import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 
 export const rentalPackageData = [
@@ -173,11 +174,12 @@ export const rentalPackageData = [
     headingTail: "2 to 7 Day Packages",
     title: "Multi-Day Cab Hire | 2-7 Day Outstation Packages",
     duration: "2-7 days",
-    km: "250 km/day included",
+    km: `${OUTSTATION_MIN_KM} km/day included`,
     hours: "Flexible",
-    kmIncluded: 250,
-    fares: { sedan: "\u20B92,750/day", suv: "\u20B93,750/day", innova: "\u20B94,500/day" },
-    extraKm: { sedan: "\u20B911/km", suv: "\u20B914/km", innova: "\u20B917/km" },
+    kmIncluded: OUTSTATION_MIN_KM,
+    // A day of outstation hire is the daily minimum at the published per-km rate; extra km at the same rate.
+    fares: { sedan: `${rupees(OUTSTATION_MIN_KM * PER_KM.sedan)}/day`, suv: `${rupees(OUTSTATION_MIN_KM * PER_KM.suv)}/day`, innova: `${rupees(OUTSTATION_MIN_KM * PER_KM.innova)}/day` },
+    extraKm: { sedan: `${rupees(PER_KM.sedan)}/km`, suv: `${rupees(PER_KM.suv)}/km`, innova: `${rupees(PER_KM.innova)}/km` },
     extraHour: { sedan: "N/A", suv: "N/A", innova: "N/A" },
     bestFor: [
       "Multi-city road trips",
@@ -188,13 +190,13 @@ export const rentalPackageData = [
       "Corporate multi-day offsite transport"
     ],
     cities: ["Pan India availability"],
-    inclusions: ["AC vehicle", "Experienced driver", "Driver accommodation and meals", "250 km/day", "Toll and state tax included", "Flexible itinerary"],
-    exclusions: ["Monument entry tickets", "Passenger meals", "Parking charges", "Personal expenses"],
-    description: "Our multi-day cab hire is designed for travelers who need a dedicated vehicle for 2 to 7 days of outstation travel. Whether it is a Golden Triangle tour, Rajasthan road trip, Char Dham Yatra, or multi-city business trip, our per-day packages offer the best value.\n\nWith 250 km per day included (billed as minimum daily km), you have flexibility to plan your own itinerary. The driver stays with you throughout, handling all driving while you enjoy the journey. Driver accommodation and meals are included in the package.\n\nPopular multi-day routes include Delhi-Agra-Jaipur (3 days), Rajasthan circuit (5-7 days), Uttarakhand pilgrimage (4-5 days), and Himachal road trip (5-7 days). We handle all logistics so you can focus on the experience.",
+    inclusions: ["AC vehicle", "Experienced driver", "Fuel and GST", `${OUTSTATION_MIN_KM} km/day`, "Flexible itinerary"],
+    exclusions: ["Tolls and parking", "State entry taxes", "Driver night allowance, per night the driver is away", "Monument entry tickets", "Passenger meals", "Personal expenses"],
+    description: `Our multi-day cab hire is designed for travelers who need a dedicated vehicle for 2 to 7 days of outstation travel. Whether it is a Golden Triangle tour, Rajasthan road trip, Char Dham Yatra, or multi-city business trip, our per-day packages offer the best value.\n\nWith ${OUTSTATION_MIN_KM} km per day included (billed as minimum daily km), you have flexibility to plan your own itinerary. The driver stays with you throughout, handling all driving while you enjoy the journey. Driver accommodation and meals are included in the package.\n\nPopular multi-day routes include Delhi-Agra-Jaipur (3 days), Rajasthan circuit (5-7 days), Uttarakhand pilgrimage (4-5 days), and Himachal road trip (5-7 days). We handle all logistics so you can focus on the experience.`,
     faqs: [
-      { question: "What is the multi-day cab hire rate?", answer: "Multi-day hire starts at \u20B92,750/day for sedan (250 km/day included). SUV \u20B93,750/day, Innova \u20B94,500/day. Driver accommodation, toll, and state taxes included." },
-      { question: "Is there a minimum km per day?", answer: "Yes, minimum billing is 250 km per day. If you travel less on one day, the unused km do not carry over. This minimum covers driver opportunity cost and vehicle availability." },
-      { question: "What is included in the multi-day package?", answer: "Vehicle, fuel, driver salary, driver accommodation, driver meals, toll charges, state tax, and GST. You only pay for your own meals, accommodation, and entry tickets." },
+      { question: "What is the multi-day cab hire rate?", answer: `Multi-day hire starts at ${rupees(OUTSTATION_MIN_KM * PER_KM.sedan)}/day for a sedan (${OUTSTATION_MIN_KM} km/day included), ${rupees(OUTSTATION_MIN_KM * PER_KM.suv)}/day for an SUV and ${rupees(OUTSTATION_MIN_KM * PER_KM.innova)}/day for an Innova Crysta. The rate covers the vehicle, fuel, the driver and GST; tolls, parking, state entry and the driver's night allowance are at actual and stated before you travel.` },
+      { question: "Is there a minimum km per day?", answer: `Yes, minimum billing is ${OUTSTATION_MIN_KM} km per day. If you travel less on one day, the unused km do not carry over. This minimum covers driver opportunity cost and vehicle availability.` },
+      { question: "What is included in the multi-day package?", answer: "Vehicle, fuel, the driver and GST. Tolls, parking, state entry and the driver's night allowance are at actual and stated before you travel; your own meals, accommodation and entry tickets are yours." },
       { question: "Can I customize my multi-day itinerary?", answer: "Absolutely! Tell us your cities and we plan the most efficient route. You can change plans during the trip too. Driver is flexible and goes wherever you want." },
       { question: "What vehicles are available for multi-day hire?", answer: "Sedan (Swift Dzire/Honda Amaze), SUV (Ertiga), Innova Crysta, and Tempo Traveller. For long multi-day trips, we recommend Innova Crysta for best comfort." },
       { question: "How do I pay for a multi-day trip?", answer: "Pay 20% advance at booking. Remaining amount payable at the end of the trip. We provide a detailed km log and billing at trip conclusion. UPI, cash, and bank transfer accepted." },

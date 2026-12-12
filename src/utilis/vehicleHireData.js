@@ -1,3 +1,4 @@
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 // Vehicle Hire Pages - 13 specific vehicle rental pages
 // Each keyed by slug for easy lookup
 
@@ -531,7 +532,7 @@ Book a luxury car with Triveni Cabs™ starting at \u20B950/km. We offer BMW, Au
     packages: {
       halfDay: "\u20B92,500 (4 hrs / 40 km)",
       fullDay: "\u20B94,000 (8 hrs / 80 km)",
-      outstationPerKm: "\u20B915/km (min 250 km/day)"
+      outstationPerKm: `\u20B915/km (min ${OUTSTATION_MIN_KM} km/day)`
     },
     features: ["AC", "Zero Emissions", "Silent Ride", "Automatic Transmission", "Regenerative Braking", "Fast Charging", "Digital Instrument Cluster"],
     bestFor: ["Eco-conscious travelers", "City commute", "Airport transfers", "Short outstation trips"],

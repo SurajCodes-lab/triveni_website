@@ -1,3 +1,6 @@
+import { busFleet } from '@/utilis/busFleet';
+import { PER_KM } from '@/utilis/pricing';
+import { rateText } from '@/utilis/groupVehicleRates';
 // Corporate Transportation Service Data
 // SEO-optimized content for corporate cab/transportation services
 
@@ -99,7 +102,7 @@ export const corporateFleet = [
     ideal: 'Team outings, employee transport',
     vehicles: ['12 Seater', '17 Seater', '20 Seater', '26 Seater'],
     features: ['AC', 'Pushback Seats', 'Music System', 'Charging Points'],
-    priceRange: '₹24/km',
+    priceRange: rateText('deluxe', 12),
     icon: '🚐',
     image: '/images/tempo/17_seater.jpg'
   },
@@ -640,7 +643,7 @@ export const corporateFAQs = [
   },
   {
     question: 'How much does a corporate cab cost per kilometer?',
-    answer: 'Corporate cab rates start at around ₹11/km for sedans on contract, ₹15–18/km for SUVs, ₹24/km for tempo travellers, and ₹45-75/km for buses. The exact rate depends on city, volume, shift pattern, and whether you choose per-trip, monthly, or dedicated-fleet billing. Monthly contracts for 50+ employees unlock the lowest per-km rates with no surge pricing.'
+    answer: `Corporate cab rates start at around ₹${PER_KM.sedan}/km for sedans on contract, ₹${PER_KM.ertiga}–${PER_KM.innova}/km for SUVs, ${rateText('deluxe', 12)} for tempo travellers, and buses from ₹${busFleet[0].ratePerKm.match(/\d+/)[0]}/km. The exact rate depends on city, volume, shift pattern, and whether you choose per-trip, monthly, or dedicated-fleet billing. Monthly contracts for 50+ employees unlock the lowest per-km rates with no surge pricing.`
   },
   {
     question: 'What is the minimum number of employees for a corporate tie-up?',

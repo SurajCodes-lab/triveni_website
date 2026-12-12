@@ -1,3 +1,4 @@
+import { rateText } from '@/utilis/groupVehicleRates';
 // Corporate Industry Data
 // SEO-optimized content for industry-specific corporate transportation pages
 
@@ -421,7 +422,7 @@ export const corporateIndustries = {
       { type: 'Luxury Sedan', capacity: '4 pax', useCase: 'CXOs, senior management', price: 'On Request' },
       { type: 'Premium SUV', capacity: '6-7 pax', useCase: 'Team visits, client meetings', price: '₹36/km' },
       { type: 'Force Urbania', capacity: '10-17 pax', useCase: 'Regional heads, auditor visits', price: '₹25-30/km' },
-      { type: 'Tempo Traveller', capacity: '12-17 pax', useCase: 'Branch team outings', price: '₹24/km' }
+      { type: 'Tempo Traveller', capacity: '12-17 pax', useCase: 'Branch team outings', price: rateText('deluxe', 12) }
     ],
 
     faqs: [

@@ -1,3 +1,4 @@
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { getCityImage } from '@/utilis/imageUtils';
@@ -80,7 +81,7 @@ export default function OneWayCabPage() {
   // featured-snippet capture; mirrors the visible comparison table below.
   const comparisonRows = [
     { feature: 'Billing model', oneWay: 'Pay only the onward distance', roundTrip: 'Pay for both onward + return legs' },
-    { feature: 'Minimum km', oneWay: '300 km per trip', roundTrip: '250 km per day' },
+    { feature: 'Minimum km', oneWay: `${OUTSTATION_MIN_KM} km per trip`, roundTrip: `${OUTSTATION_MIN_KM} km a day` },
     { feature: 'Delhi to Agra (Sedan)', oneWay: '₹3,300', roundTrip: '₹6,600' },
     { feature: 'Delhi to Jaipur (Sedan)', oneWay: '₹3,300', roundTrip: '₹6,600' },
     { feature: 'Typical saving', oneWay: 'Up to 50% cheaper', roundTrip: 'Higher — pays for empty return' },
@@ -290,7 +291,7 @@ export default function OneWayCabPage() {
                 <tbody>
                   {[
                     { f: "Billing model", ow: "Pay only the onward distance", rt: "Pay for both onward + return legs" },
-                    { f: "Minimum km", ow: "300 km per trip", rt: "250 km per day" },
+                    { f: "Minimum km", ow: `${OUTSTATION_MIN_KM} km per trip`, rt: `${OUTSTATION_MIN_KM} km a day` },
                     { f: "Delhi to Agra (Sedan)", ow: "₹3,300", rt: "₹6,600" },
                     { f: "Delhi to Jaipur (Sedan)", ow: "₹3,300", rt: "₹6,600" },
                     { f: "Typical saving", ow: "Up to 50% cheaper", rt: "Higher — pays for empty return" },

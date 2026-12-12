@@ -7,18 +7,37 @@ import { COMPANY_INFO } from '@/lib/seo/constants';
 import { generatePricingTableSchema, generateSpeakableSchema } from '@/lib/seo/aeo-generators';
 import { getArticleSchema, getHowToSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle } from '@/lib/seo/serp-ctr';
-import { groupDigits } from '@/utilis/pricing';
+import { PER_KM, OUTSTATION_MIN_KM, LOCAL_PACKAGE, fareFor, groupDigits } from '@/utilis/pricing';
+import { GROUP_VEHICLE_RATES, rateFor, rateFrom } from '@/utilis/groupVehicleRates';
+import { busFleet } from '@/utilis/busFleet';
+import { getDistanceRoute } from '@/utilis/distanceData';
 import PageHeroImage from '@/components/content/PageHeroImage';
 
 export const revalidate = 3600;
 
+
+// Every figure below is the engine's: PER_KM and the daily minimum from pricing.js, the
+// group-vehicle bands from groupVehicleRates.js, the bus fleet's own published bands from
+// busFleet.js, and the route fares from fareFor() on the distance records. The driver's
+// night allowance is at actual (the published terms), so it is not a column. Week 61.
+const MIN_KM = String(OUTSTATION_MIN_KM);
+const band = (cls, seats) => { const [lo, hi] = rateFor(cls, seats).range; return lo === hi ? String(lo) : `${lo}-${hi}`; };
+const busBand = (b) => b.ratePerKm.replace(/₹|\/km/g, '').replace(/\s+/g, '');
+const deluxeSeats = Object.keys(GROUP_VEHICLE_RATES.deluxe.seats).map(Number);
+const TEMPO_LO = Math.min(...deluxeSeats.map((n) => rateFor('deluxe', n).range[0]));
+const TEMPO_HI = Math.max(...deluxeSeats.map((n) => rateFor('deluxe', n).range[1]));
+const BUS_LO = Math.min(...busFleet.map((b) => Number(b.ratePerKm.match(/\d+/g)[0])));
+const BUS_HI = Math.max(...busFleet.map((b) => Number(b.ratePerKm.match(/\d+/g)[1])));
+const TEMPO_RANGE = `₹${TEMPO_LO}-${TEMPO_HI}/km`;
+const BUS_RANGE = `₹${BUS_LO}-${BUS_HI}/km`;
+
 export const metadata = {
-  title: tightenTitle('Taxi Rates 2026 — Sedan ₹11/km, SUV ₹15/km, Transparent'),
-  description: 'Triveni Cabs™ pricing: Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km, Bus ₹30-42/km. No hidden charges. Includes driver, fuel, toll.',
+  title: tightenTitle(`Taxi Rates 2026 — Sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km, Transparent`),
+  description: `Triveni Cabs™ pricing: Sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km, Tempo ${TEMPO_RANGE}, Bus ${BUS_RANGE}. No hidden charges; the rate covers the driver, fuel and GST, tolls at actual.`,
   keywords: 'taxi rates India, cab fare calculator, taxi price per km, sedan rental rates, SUV hire price, tempo traveller rates, bus rental cost, outstation taxi fare, airport taxi rates, transparent taxi pricing',
   openGraph: {
-    title: 'Taxi Rates & Pricing — Sedan ₹11/km, SUV ₹15/km | Triveni Cabs™',
-    description: 'Transparent taxi pricing. Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km. No hidden charges. Get instant fare estimates.',
+    title: `Taxi Rates & Pricing — Sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km | Triveni Cabs™`,
+    description: `Transparent taxi pricing. Sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km, Tempo ${TEMPO_RANGE}. No hidden charges. Get instant fare estimates.`,
     url: 'https://www.trivenicabs.in/pricing',
   },
   alternates: {
@@ -27,25 +46,23 @@ export const metadata = {
 ,
   twitter: {
     card: 'summary_large_image',
-    title: "Taxi Rates & Pricing — Sedan ₹11/km, SUV ₹15/km | Triveni Cabs™",
-    description: "Transparent taxi pricing. Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km. No hidden charges. Get instant fare estimates.",
+    title: `Taxi Rates & Pricing — Sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km | Triveni Cabs™`,
+    description: `Transparent taxi pricing. Sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km, Tempo ${TEMPO_RANGE}. No hidden charges. Get instant fare estimates.`,
     creator: '@trivenicabs',
     site: '@trivenicabs',
   },
 };
 
-// Vehicle pricing data - ACTUAL Triveni Cabs Rates
+
 const vehiclePricing = [
   {
     category: 'Sedans',
     icon: Car,
     color: 'amber',
     vehicles: [
-      { name: 'Swift Dzire', seats: '4', pricePerKm: '11', minKm: '250', driverAllowance: '300' },
-      { name: 'Toyota Etios', seats: '4', pricePerKm: '11', minKm: '250', driverAllowance: '300' },
-      { name: 'Honda Amaze', seats: '4', pricePerKm: '11', minKm: '250', driverAllowance: '300' },
-      { name: 'Honda City', seats: '4', pricePerKm: '14', minKm: '250', driverAllowance: '350' },
-      { name: 'Maruti Ciaz', seats: '4', pricePerKm: '14', minKm: '250', driverAllowance: '350' },
+      { name: 'Swift Dzire', seats: '4', pricePerKm: String(PER_KM.sedan), minKm: MIN_KM, localRate: `₹${groupDigits(LOCAL_PACKAGE.base.sedan)} (4 hr / ${LOCAL_PACKAGE.includedKm} km)` },
+      { name: 'Toyota Etios', seats: '4', pricePerKm: String(PER_KM.sedan), minKm: MIN_KM },
+      { name: 'Honda Amaze', seats: '4', pricePerKm: String(PER_KM.sedan), minKm: MIN_KM },
     ]
   },
   {
@@ -53,69 +70,56 @@ const vehiclePricing = [
     icon: Car,
     color: 'blue',
     vehicles: [
-      { name: 'Maruti Ertiga', seats: '6', pricePerKm: '15', minKm: '250', driverAllowance: '350' },
-      { name: 'Toyota Innova', seats: '7', pricePerKm: '18', minKm: '250', driverAllowance: '350' },
-      { name: 'Innova Crysta', seats: '7', pricePerKm: '18', minKm: '250', driverAllowance: '400' },
-      { name: 'Toyota Fortuner', seats: '7', pricePerKm: '25', minKm: '250', driverAllowance: '500' },
+      { name: 'Maruti Ertiga', seats: '6', pricePerKm: String(PER_KM.ertiga), minKm: MIN_KM, localRate: `₹${groupDigits(LOCAL_PACKAGE.base.ertiga)} (4 hr / ${LOCAL_PACKAGE.includedKm} km)` },
+      { name: 'Innova Crysta', seats: '7', pricePerKm: String(PER_KM.innova), minKm: MIN_KM, localRate: `₹${groupDigits(LOCAL_PACKAGE.base.innova)} (4 hr / ${LOCAL_PACKAGE.includedKm} km)`, popular: true },
     ]
   },
   {
     category: 'Tempo Travellers',
     icon: Truck,
     color: 'green',
-    vehicles: [
-      { name: '12-Seater Tempo', seats: '12', pricePerKm: '20', minKm: '250', driverAllowance: '400', localRate: '₹6,000-7,500/Day' },
-      { name: '16-Seater Tempo', seats: '16', pricePerKm: '22', minKm: '250', driverAllowance: '400', localRate: '₹7,500-8,500/Day' },
-      { name: '17-Seater Tempo', seats: '17', pricePerKm: '24', minKm: '250', driverAllowance: '450', localRate: '₹9,000-10,500/Day', popular: true },
-      { name: '20-Seater Tempo', seats: '20', pricePerKm: '26', minKm: '250', driverAllowance: '450', localRate: '₹9,000-10,000/Day' },
-      { name: '26-Seater Maharaja', seats: '26', pricePerKm: '28', minKm: '250', driverAllowance: '450', localRate: '₹10,000-11,000/Day', popular: true },
-    ]
+    vehicles: [12, 16, 17, 20, 26].map((n) => ({
+      name: `${n}-Seater Tempo Traveller`,
+      seats: String(n),
+      pricePerKm: band('deluxe', n),
+      minKm: MIN_KM,
+      ...(n === 12 ? { localRate: `₹${groupDigits(LOCAL_PACKAGE.base.tempo)} (4 hr / ${LOCAL_PACKAGE.includedKm} km)` } : {}),
+      ...(n === 17 ? { popular: true } : {}),
+    }))
   },
   {
     category: 'Buses',
     icon: Bus,
     color: 'purple',
-    vehicles: [
-      { name: '22-Seater Mini Bus', seats: '22', pricePerKm: '30-35', minKm: '250', driverAllowance: '500', minCharge: '₹6,000/day' },
-      { name: '25-Seater Bus', seats: '25', pricePerKm: '32-36', minKm: '250', driverAllowance: '500', minCharge: '₹6,500/day' },
-      { name: '27-Seater Bus', seats: '27', pricePerKm: '34-38', minKm: '250', driverAllowance: '500', minCharge: '₹6,800/day', popular: true },
-      { name: '35-Seater Bus', seats: '35', pricePerKm: '36-40', minKm: '250', driverAllowance: '600', minCharge: '₹7,500/day' },
-      { name: '41-Seater Bus', seats: '41', pricePerKm: '40-45', minKm: '250', driverAllowance: '600', minCharge: '₹8,000/day' },
-    ]
+    vehicles: busFleet.slice(0, 5).map((b, i) => ({
+      name: b.name, seats: b.seaterType.replace(/\D/g, ''), pricePerKm: busBand(b), minKm: MIN_KM, minCharge: b.minimumCharge, ...(i === 2 ? { popular: true } : {}),
+    }))
   },
   {
     category: 'Luxury Volvo Coaches',
     icon: Bus,
     color: 'indigo',
-    vehicles: [
-      { name: '35-Seater Volvo', seats: '35', pricePerKm: '36-40', minKm: '300', driverAllowance: '700', minCharge: '₹7,500/day' },
-      { name: '41-Seater Volvo', seats: '41', pricePerKm: '40-45', minKm: '300', driverAllowance: '700', minCharge: '₹8,000/day' },
-      { name: '45-Seater Volvo', seats: '45', pricePerKm: '45-50', minKm: '300', driverAllowance: '700', minCharge: '₹9,000/day', popular: true },
-      { name: '56-Seater Volvo', seats: '56', pricePerKm: '55-65', minKm: '300', driverAllowance: '800', minCharge: '₹12,000/day' },
-    ]
+    vehicles: busFleet.slice(5).map((b, i) => ({
+      name: b.name, seats: b.seaterType.replace(/\D/g, ''), pricePerKm: busBand(b), minKm: MIN_KM, minCharge: b.minimumCharge, ...(i === 0 ? { popular: true } : {}),
+    }))
   }
 ];
 
-// Popular routes with fixed pricing
-const popularRoutes = [
-  { from: 'Delhi', to: 'Agra', distance: '230 km', sedanPrice: '2,999', suvPrice: '3,999' },
-  { from: 'Delhi', to: 'Jaipur', distance: '280 km', sedanPrice: '3,499', suvPrice: '4,699' },
-  { from: 'Delhi', to: 'Manali', distance: '540 km', sedanPrice: '7,499', suvPrice: '9,999' },
-  { from: 'Delhi', to: 'Shimla', distance: '350 km', sedanPrice: '4,499', suvPrice: '5,999' },
-  { from: 'Delhi', to: 'Haridwar', distance: '230 km', sedanPrice: '2,999', suvPrice: '3,999' },
-  { from: 'Delhi', to: 'Chandigarh', distance: '250 km', sedanPrice: '3,199', suvPrice: '4,299' },
-  { from: 'Chandigarh', to: 'Manali', distance: '310 km', sedanPrice: '3,999', suvPrice: '5,299' },
-  { from: 'Chandigarh', to: 'Shimla', distance: '115 km', sedanPrice: '1,999', suvPrice: '2,699' },
-];
+// Popular routes: the distance records' kilometres, priced by the engine (one-way, sedan and SUV).
+const POPULAR_PAIRS = [['Delhi', 'Agra'], ['Delhi', 'Jaipur'], ['Delhi', 'Manali'], ['Delhi', 'Shimla'], ['Delhi', 'Haridwar'], ['Delhi', 'Chandigarh'], ['Chandigarh', 'Manali'], ['Chandigarh', 'Shimla']];
+const popularRoutes = POPULAR_PAIRS.map(([from, to]) => {
+  const r = getDistanceRoute(`${from.toLowerCase()}-to-${to.toLowerCase()}`);
+  const km = r?.distance?.km;
+  if (!km) return null;
+  return { from, to, distance: `${km} km`, sedanPrice: groupDigits(fareFor(km, 'sedan').amount), suvPrice: groupDigits(fareFor(km, 'suv').amount) };
+}).filter(Boolean);
 
 // What's included/excluded
 const inclusions = [
   'AC Vehicle',
   'Experienced Driver',
   'Fuel Charges',
-  'Driver Allowance (as per package)',
-  'GST (5%)',
-  'State Permits',
+  'GST',
 ];
 
 const exclusions = [
@@ -123,8 +127,9 @@ const exclusions = [
   'Parking Charges',
   'Entry Fees to Monuments',
   'Personal Expenses',
-  'Extra Hours Waiting (₹100/hr)',
-  'Night Charges (after 10 PM - ₹200)',
+  'State entry taxes (as per actuals)',
+  'Driver night allowance, per night the driver is away (as per actuals)',
+  'Extra hours on a local package, at the published extra-hour rate',
 ];
 
 export default function PricingPage() {
@@ -154,7 +159,7 @@ export default function PricingPage() {
             </h1>
             <PageHeroImage slug="pricing" />
             <p className="speakable-lead text-base sm:text-xl md:text-2xl text-white/70 mb-6 sm:mb-8 px-4">
-              Sedan from <span className="font-bold text-white">₹11/km</span> • SUV from <span className="font-bold text-white">₹15/km</span> • No Hidden Charges
+              Sedan from <span className="font-bold text-white">₹{PER_KM.sedan}/km</span> • SUV from <span className="font-bold text-white">₹{PER_KM.ertiga}/km</span> • No Hidden Charges
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <a
@@ -222,7 +227,6 @@ export default function PricingPage() {
                             {vehicle.seats} seats
                           </span>
                           <span>Min: {vehicle.minKm} km/day</span>
-                          <span>DA: ₹{groupDigits(vehicle.driverAllowance)}/day</span>
                         </div>
                         {vehicle.localRate && (
                           <div className="mt-2 text-xs text-gray-500">Local: {vehicle.localRate}</div>
@@ -243,7 +247,6 @@ export default function PricingPage() {
                           <th className="pb-3 font-medium text-center">Seats</th>
                           <th className="pb-3 font-medium text-center">Rate/km</th>
                           <th className="pb-3 font-medium text-center">Min km/day</th>
-                          <th className="pb-3 font-medium text-center">Driver Allowance</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -265,7 +268,6 @@ export default function PricingPage() {
                               <span className={`font-bold text-lg ${colors.text}`}>₹{groupDigits(vehicle.pricePerKm)}</span>
                             </td>
                             <td className="py-4 text-center text-gray-600">{vehicle.minKm} km</td>
-                            <td className="py-4 text-center text-gray-600">₹{groupDigits(vehicle.driverAllowance)}/day</td>
                           </tr>
                         ))}
                       </tbody>
@@ -399,17 +401,17 @@ export default function PricingPage() {
           </h2>
           <p className="text-gray-700 leading-relaxed">
             Triveni Cabs™ offers the most competitive and transparent taxi pricing across India. Our sedan cab
-            rates start at just <strong>₹11 per kilometre</strong> for popular models like Swift Dzire, Toyota Etios, and Honda Amaze —
+            rates start at just <strong>₹{PER_KM.sedan} per kilometre</strong> for popular models like Swift Dzire, Toyota Etios, and Honda Amaze —
             ideal for couples, solo travellers, and small families. Need more space? Our SUV rentals including
-            Maruti Ertiga (from <strong>₹15/km</strong>) and Toyota Innova (from <strong>₹18/km</strong>) are perfect for family road trips and
+            Maruti Ertiga (from <strong>₹{PER_KM.ertiga}/km</strong>) and Toyota Innova (from <strong>₹{PER_KM.innova}/km</strong>) are perfect for family road trips and
             outstation travel across North India.
           </p>
           <p className="text-gray-700 leading-relaxed">
             For group travel, our <Link href="/tempo-traveller" className="text-blue-600 hover:underline">tempo traveller fleet</Link> ranges
-            from 12-seater to 26-seater at <strong>₹25–40/km</strong>, with the luxury Maharaja models from ₹28/km, making them the most affordable option for
+            from 12-seater to 26-seater at <strong>₹{rateFrom('deluxe', 12)}–{rateFor('deluxe', 26).range[1]}/km</strong>, with the luxury Maharaja models from ₹{rateFrom('maharaja', 9)}/km, making them the most affordable option for
             pilgrimages, corporate outings, and family reunions. Large groups can book our{' '}
             <Link href="/bus-routes" className="text-blue-600 hover:underline">AC buses (22–56 seater)</Link> starting
-            at <strong>₹30/km</strong> for events, weddings, and tour operators.
+            at <strong>₹{BUS_LO}/km</strong> for events, weddings, and tour operators.
           </p>
           <p className="text-gray-700 leading-relaxed">
             All our prices include driver allowance, fuel charges, and base fare. Toll and state taxes are
@@ -452,7 +454,7 @@ export default function PricingPage() {
           __html: JSON.stringify(getArticleSchema({
             slug: 'pricing',
             headline: 'Triveni Cabs™ Taxi Rates 2026 — Transparent Per-KM Pricing',
-            description: 'Sedan ₹11/km, SUV ₹15/km, Tempo ₹24-40/km, Bus ₹30-42/km. All-inclusive fares with no hidden charges.',
+            description: `Sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km, Tempo ${TEMPO_RANGE}, Bus ${BUS_RANGE}. Fares from the published rate card with no hidden charges; tolls at actual.`,
             image: '/images/citypage_hero_section_image.jpg',
             speakableSelectors: ['.speakable-headline', '.speakable-lead']
           }))
@@ -468,9 +470,9 @@ export default function PricingPage() {
             totalTime: 'PT5M',
             estimatedCost: { currency: 'INR', value: 2999 },
             steps: [
-              { name: 'Pick your vehicle', text: 'Choose a sedan (₹11/km), SUV (₹15/km), tempo traveller (₹24-40/km) or bus (₹30-42/km) based on group size.' },
-              { name: 'Multiply by distance', text: 'Per-km rate × trip distance, with a minimum of 250 km/day for outstation trips (300 km for Volvo coaches).' },
-              { name: 'Add driver allowance', text: 'A fixed per-day driver allowance applies; fuel, AC and GST are already included in the rate.' },
+              { name: 'Pick your vehicle', text: `Choose a sedan (₹${PER_KM.sedan}/km), SUV (₹${PER_KM.ertiga}/km), tempo traveller (${TEMPO_RANGE}) or bus (${BUS_RANGE}) based on group size.` },
+              { name: 'Multiply by distance', text: `Per-km rate × trip distance, with a minimum of ${OUTSTATION_MIN_KM} km a day for outstation trips.` },
+              { name: 'Add what is at actual', text: 'The rate covers the vehicle, fuel, AC, the driver and GST; tolls, parking, state entry and the driver night allowance are at actual and stated before you travel.' },
               { name: 'Confirm your fixed quote', text: 'Call 7668570551 or WhatsApp for a fixed all-inclusive quote. Toll and parking are billed as actuals; there is no surge pricing.' }
             ]
           }))
@@ -485,12 +487,12 @@ export default function PricingPage() {
             "@type": "PriceSpecification",
             "name": "Triveni Cabs Taxi Rates",
             "priceCurrency": "INR",
-            "price": "11",
+            "price": String(PER_KM.sedan),
             "unitText": "per kilometer",
-            "description": "Sedan taxi rates starting from ₹11 per kilometer. SUV from ₹15/km, Tempo Traveller from ₹24/km.",
+            "description": `Sedan taxi rates starting from ₹${PER_KM.sedan} per kilometer. SUV from ₹${PER_KM.ertiga}/km, Tempo Traveller from ₹${TEMPO_LO}/km.`,
             "eligibleQuantity": {
               "@type": "QuantitativeValue",
-              "minValue": 250,
+              "minValue": OUTSTATION_MIN_KM,
               "unitCode": "KM"
             }
           })
@@ -514,50 +516,6 @@ export default function PricingPage() {
           }))
         }}
       />
-      {/* FAQ schema for pricing-related questions */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What is the taxi rate per km in India?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Taxi rates in India vary by vehicle type. With Triveni Cabs™: Sedan costs ₹11-14/km, SUV costs ₹15-18/km, Tempo Traveller costs ₹24-40/km, and Bus costs ₹30-50/km. All rates include fuel and driver charges."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is the minimum km per day for outstation taxi?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "The minimum kilometer requirement for outstation taxi is 250 km per day for sedans, SUVs, and tempo travellers. Luxury Volvo coaches have a minimum of 300 km per day. Unused kilometers are not carried forward."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is included in the taxi fare?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Triveni Cabs™ fare includes: AC vehicle, experienced driver, fuel charges, driver allowance, GST (5%), and state permits. Toll charges, parking fees, entry fees, and night charges (after 10 PM) are additional."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How much does a tempo traveller cost per day?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Tempo traveller daily rates: 12-seater costs ₹6,000-7,500/day, 16-seater costs ₹7,500-8,500/day, 17-seater costs ₹9,000-10,500/day, and 26-seater Maharaja costs ₹10,000-11,000/day for local usage."
-                }
-              }
-            ]
-          })
-        }}
-      />
-    </main>
+          </main>
   );
 }

@@ -1,5 +1,5 @@
-import { rateFrom } from './groupVehicleRates';
-import { groupDigits } from '@/utilis/pricing';
+import { rateFrom, rateFor } from './groupVehicleRates';
+import { groupDigits, OUTSTATION_MIN_KM } from '@/utilis/pricing';
 // src/utilis/vehicleTypeData.js
 // Data for the three "vehicle type" hub pages built to demo the new design
 // system before it is templated across the city-wise SEO landing pages from
@@ -214,7 +214,7 @@ export const vehicleTypeData = {
       {
         question: "What is the per km rate for a tempo traveller?",
         answer:
-          "Outstation tempo traveller rates start at ₹25/km for the 12 seater and scale to ₹40/km for the 26 seater, with a 250 km/day minimum. Local same-city packages run ₹6,000–₹9,500 for 80 km / 8 hours. Tolls, parking, state tax and driver allowance for overnight trips are charged at actuals and quoted upfront.",
+          `Outstation tempo traveller rates start at ₹${rateFrom('deluxe', 12)}/km for the 12 seater and scale to ₹${rateFor('deluxe', 26).range[1]}/km for the 26 seater, with a ${OUTSTATION_MIN_KM} km/day minimum. Local same-city packages run ₹6,000–₹9,500 for 80 km / 8 hours. Tolls, parking, state tax and driver allowance for overnight trips are charged at actuals and quoted upfront.`,
       },
     ],
 
@@ -356,7 +356,7 @@ export const vehicleTypeData = {
       {
         question: "What is the per km rate for a Force Urbania?",
         answer:
-          "Force Urbania outstation runs ₹36/km for the 10 seater, ₹36/km for the 12 seater, ₹38/km for the 13 seater and ₹38/km for the 17 seater, with a 250 km/day minimum. Local packages run ₹7,500–₹11,000 for 80 km / 8 hours. Driver allowance, tolls and parking are at actuals and quoted upfront.",
+          `Force Urbania outstation runs ₹${rateFrom('urbania', 10)}/km for the 10 seater, ₹${rateFrom('urbania', 12)}/km for the 12 seater, ₹${rateFrom('urbania', 13)}/km for the 13 seater and ₹${rateFrom('urbania', 17)}/km for the 17 seater, with a ${OUTSTATION_MIN_KM} km/day minimum. Local packages run ₹7,500–₹11,000 for 80 km / 8 hours. Driver allowance, tolls and parking are at actuals and quoted upfront.`,
       },
     ],
 
@@ -546,7 +546,7 @@ export function getVehicleSeaterData(typeSlug, seatsKey) {
     {
       question: `How much does the ${seater.name} cost per km?`,
       answer:
-        `The ${seater.name} starts at ₹${groupDigits(seater.perKm)}/km for outstation trips with a 250 km/day minimum. Tolls, parking, state tax and the driver allowance for overnight trips are charged at actuals and quoted upfront. Local same-city packages are also available.`,
+        `The ${seater.name} starts at ₹${groupDigits(seater.perKm)}/km for outstation trips with a ${OUTSTATION_MIN_KM} km/day minimum. Tolls, parking, state tax and the driver allowance for overnight trips are charged at actuals and quoted upfront. Local same-city packages are also available.`,
     },
     {
       question: `How many people can the ${seater.name} seat?`,

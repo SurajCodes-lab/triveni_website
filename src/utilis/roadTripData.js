@@ -1,4 +1,4 @@
-import { groupDigits } from '@/utilis/pricing';
+import { groupDigits, PER_KM, OUTSTATION_MIN_KM } from '@/utilis/pricing';
 // src/utilis/roadTripData.js - Complete data for 9 Road Trip Circuit Guide pages
 // Pricing: Sedan ₹11/km, SUV ₹15/km
 
@@ -207,7 +207,7 @@ const roadTrips = {
     faqs: [
       { question: "What are the best weekend getaways from Delhi by car?", answer: "Top picks: Agra (230 km, 3 hrs), Mathura (180 km, 3 hrs), Rishikesh (240 km, 5.5 hrs), Mussoorie (290 km, 6 hrs), Jim Corbett (260 km, 5.5 hrs), Neemrana (120 km, 2 hrs), and Alwar (160 km, 3 hrs)." },
       { question: "How much does a weekend road trip from Delhi cost?", answer: "With Triveni Cabs™, a weekend trip starts from ₹3,300 (Sedan) for destinations within 300 km. This covers one-way travel. Round trip with 2 days use starts from ₹5,500." },
-      { question: "Can I book a cab for a 2-day weekend trip?", answer: "Yes! We offer multi-day packages with driver stay included. The driver stays with you throughout the trip. Per-day rates: Sedan ₹2,500, SUV ₹3,500 (including 250 km/day)." },
+      { question: "Can I book a cab for a 2-day weekend trip?", answer: `Yes! We offer multi-day packages with driver stay included. The driver stays with you throughout the trip. Per-day rates: Sedan ₹${groupDigits(OUTSTATION_MIN_KM * PER_KM.sedan)}, SUV ₹${groupDigits(OUTSTATION_MIN_KM * PER_KM.suv)} (including ${OUTSTATION_MIN_KM} km/day).` },
       { question: "Which weekend trip is best for couples from Delhi?", answer: "Mussoorie (Queen of Hills, romantic walks), Rishikesh (adventure + spa), Neemrana Fort (heritage luxury), and Agra (Taj Mahal magic). Each offers unique couple experiences." },
       { question: "Which weekend trip is best for families with kids?", answer: "Jim Corbett (jungle safari, kids love it), Nainital (boating, horse riding, zoo), and Mathura-Vrindavan (cultural, colorful temples). All are well-suited for family enjoyment." },
       { question: "Can I get early morning pickup from Delhi for a weekend trip?", answer: "Absolutely! We offer 24/7 pickup. For weekend trips, 5-6 AM departure is recommended to beat Delhi traffic and maximize your time at the destination. Book the night before." },
@@ -274,7 +274,7 @@ const roadTrips = {
     bestSeason: "Year-round — Summer for pleasant hills, Winter for snow, Monsoon for lush greenery (check road conditions).",
     faqs: [
       { question: "What are the best weekend trips from Chandigarh?", answer: "Top picks: Kasauli (60 km, 1.5 hrs), Shimla (115 km, 3 hrs), Chail (100 km, 3 hrs), Parwanoo (35 km, 1 hr), Dharamshala (240 km, 5 hrs), and Morni Hills (45 km, 1.5 hrs)." },
-      { question: "How much does a weekend hill trip from Chandigarh cost?", answer: "Weekend trips start from ₹3,300 (Sedan) for destinations within 300 km. Round trip with 2-day hire starts from ₹5,000 with 250 km/day allowance." },
+      { question: "How much does a weekend hill trip from Chandigarh cost?", answer: `Weekend trips start from ₹3,300 (Sedan) for destinations within 300 km. Round trip with 2-day hire starts from ₹${groupDigits(2 * OUTSTATION_MIN_KM * PER_KM.sedan)} with ${OUTSTATION_MIN_KM} km/day allowance.` },
       { question: "Is Shimla or Kasauli better for a quick weekend?", answer: "Kasauli (1.5 hrs from Chandigarh) is better for a relaxed, quiet weekend. Shimla (3 hrs) offers more activities and shopping but is more crowded. Both are excellent choices." },
       { question: "Can I reach Manali from Chandigarh in a weekend?", answer: "It's a 6-hour drive (310 km). Leave Friday evening and you'll have all of Saturday in Manali. Return Sunday. For maximum time, take a 3-day weekend." },
       { question: "Which is the closest hill station from Chandigarh?", answer: "Parwanoo is just 35 km (1 hour). Morni Hills is 45 km (1.5 hours). Kasauli is 60 km (1.5 hours). All three make perfect day trips or overnight getaways." },

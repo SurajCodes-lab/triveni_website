@@ -1,3 +1,5 @@
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { rateFrom, rateFor } from '@/utilis/groupVehicleRates';
 /**
  * New Blogs - Week 39 (July 2026): 15 AEO/GEO Question-First Blog Posts
  * Each article opens with a direct fact-first answer, includes at least one
@@ -54,7 +56,7 @@ const newBlogsWeek39 = [
 </ul>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Delhi to Manali Cab Fare 2026</h2>
-<p class="text-gray-700 leading-relaxed mb-4">Fares are based on distance at our canonical per-km rates. Hill routes are billed at the standard rate with a minimum of 250-300 km per day for outstation trips.</p>
+<p class="text-gray-700 leading-relaxed mb-4">Fares are based on distance at our canonical per-km rates. Hill routes are billed at the standard rate with a minimum of ${OUTSTATION_MIN_KM} km per day for outstation trips.</p>
 <table class="w-full border-collapse border border-gray-300 my-6">
 <thead><tr class="bg-gray-100">
 <th class="border border-gray-300 px-4 py-2 text-left">Vehicle</th>
@@ -142,7 +144,7 @@ const newBlogsWeek39 = [
 </tbody></table>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Vehicle Cost Comparison</h2>
-<p class="text-gray-700 leading-relaxed mb-4">Transport is billed at our canonical per-km rates with a minimum of 250-300 km per day for the mountain itinerary. Tempo Travellers are charged the same whether one-way or round-trip.</p>
+<p class="text-gray-700 leading-relaxed mb-4">Transport is billed at our canonical per-km rates with a minimum of ${OUTSTATION_MIN_KM} km per day for the mountain itinerary. Tempo Travellers are charged the same whether one-way or round-trip.</p>
 <table class="w-full border-collapse border border-gray-300 my-6">
 <thead><tr class="bg-gray-100">
 <th class="border border-gray-300 px-4 py-2 text-left">Vehicle</th>
@@ -180,7 +182,7 @@ const newBlogsWeek39 = [
       { question: "When do the Char Dham temples open in 2026?", answer: "The portals typically open around Akshaya Tritiya (late April/early May) and close around Diwali (late October/November). Confirm exact dates before booking." },
       { question: "What is the correct order of the Char Dham Yatra?", answer: "The traditional order is Yamunotri, then Gangotri, then Kedarnath, then Badrinath, starting and ending at Haridwar or Rishikesh." },
       { question: "How long is the Char Dham circuit by road?", answer: "Around 1,600 km of mountain driving in total, covering all four dhams from Haridwar and back." },
-      { question: "What does a Tempo Traveller cost for Char Dham?", answer: "Rs 25/km for a 12-seater, Rs 28/km for a 17-seater and Rs 36/km for a 26-seater, billed with a minimum of 250-300 km per day." },
+      { question: "What does a Tempo Traveller cost for Char Dham?", answer: `Rs 25/km for a 12-seater, Rs 28/km for a 17-seater and Rs 36/km for a 26-seater, billed with a minimum of ${OUTSTATION_MIN_KM} km per day.` },
       { question: "What else should I budget for besides transport?", answer: "Stays, food, pony or palki at Kedarnath and Yamunotri, and optional helicopter tickets. The Uttarakhand Char Dham registration is mandatory but free online." }
     ],
     date: "2026-07-18",
@@ -416,7 +418,7 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Innova Crysta</td><td class="border border-gray-300 px-4 py-2">Rs 18/km</td><td class="border border-gray-300 px-4 py-2">6-7</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12)</td><td class="border border-gray-300 px-4 py-2">Rs 25/km</td><td class="border border-gray-300 px-4 py-2">12</td></tr>
 </tbody></table>
-<p class="text-gray-700 leading-relaxed mb-4">Fares are billed at the per-km rate with an outstation minimum of 250-300 km per day. A round-trip day tour is usually the most convenient way to see Jaipur and return the same day. If you plan to continue to Agra or Udaipur, a one-way drop makes more sense - compare on our <a href="/delhi-to-jaipur" class="text-blue-600 hover:underline font-semibold">Delhi to Jaipur cab page</a>.</p>
+<p class="text-gray-700 leading-relaxed mb-4">Fares are billed at the per-km rate with an outstation minimum of ${OUTSTATION_MIN_KM} km per day. A round-trip day tour is usually the most convenient way to see Jaipur and return the same day. If you plan to continue to Agra or Udaipur, a one-way drop makes more sense - compare on our <a href="/delhi-to-jaipur" class="text-blue-600 hover:underline font-semibold">Delhi to Jaipur cab page</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Frequently Asked Questions</h2>
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Can you do Delhi to Jaipur and back in one day?</h3>
@@ -567,7 +569,7 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Innova Crysta</td><td class="border border-gray-300 px-4 py-2">Rs 18/km</td><td class="border border-gray-300 px-4 py-2">Comfort over long drive</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12)</td><td class="border border-gray-300 px-4 py-2">Rs 25/km</td><td class="border border-gray-300 px-4 py-2">Group pilgrimage</td></tr>
 </tbody></table>
-<p class="text-gray-700 leading-relaxed mb-4">Cabs are billed per km with an outstation minimum of 250-300 km per day. For the long Delhi-Katra run, an Innova or Ertiga balances comfort and cost; large groups save with a Tempo Traveller (charged the same one-way or round-trip). A round trip is common as pilgrims return the same route.</p>
+<p class="text-gray-700 leading-relaxed mb-4">Cabs are billed per km with an outstation minimum of ${OUTSTATION_MIN_KM} km per day. For the long Delhi-Katra run, an Innova or Ertiga balances comfort and cost; large groups save with a Tempo Traveller (charged the same one-way or round-trip). A round trip is common as pilgrims return the same route.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">At the Shrine</h2>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
@@ -659,9 +661,9 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Sedan (Swift Dzire)</td><td class="border border-gray-300 px-4 py-2">Rs 11/km</td><td class="border border-gray-300 px-4 py-2">Couples</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Ertiga</td><td class="border border-gray-300 px-4 py-2">Rs 15/km</td><td class="border border-gray-300 px-4 py-2">Small families</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Innova Crysta</td><td class="border border-gray-300 px-4 py-2">Rs 18/km</td><td class="border border-gray-300 px-4 py-2">Comfortable touring</td></tr>
-<tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12-17)</td><td class="border border-gray-300 px-4 py-2">Rs 20-24/km</td><td class="border border-gray-300 px-4 py-2">Groups</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12-17)</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 12)}-${rateFor('deluxe', 17).range[1]}/km</td><td class="border border-gray-300 px-4 py-2">Groups</td></tr>
 </tbody></table>
-<p class="text-gray-700 leading-relaxed mb-4">A multi-day Golden Triangle is billed per km at an outstation minimum of 250-300 km per day, including driver and vehicle. Over ~720 km plus local sightseeing, an Innova is the most popular family choice; groups of 10+ save with a Tempo Traveller.</p>
+<p class="text-gray-700 leading-relaxed mb-4">A multi-day Golden Triangle is billed per km at an outstation minimum of ${OUTSTATION_MIN_KM} km per day, including driver and vehicle. Over ~720 km plus local sightseeing, an Innova is the most popular family choice; groups of 10+ save with a Tempo Traveller.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Frequently Asked Questions</h2>
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">How many days is the Golden Triangle tour?</h3>
@@ -676,7 +678,7 @@ const newBlogsWeek39 = [
       { question: "Can I do just Delhi and Agra?", answer: "Yes - a same-day Agra day trip from Delhi covers the Taj Mahal and Agra Fort if you are short on time." },
       { question: "What is the total distance?", answer: "About 720 km for the full loop, excluding local sightseeing within each city." },
       { question: "What is the standard Golden Triangle route order?", answer: "Delhi to Agra (230 km) for the Taj Mahal and Agra Fort, Agra to Jaipur (240 km) via Fatehpur Sikri, then Jaipur to Delhi (280 km)." },
-      { question: "What does a Golden Triangle cab cost?", answer: "A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-17 seater Tempo Traveller Rs 20-24/km, billed at an outstation minimum of 250-300 km per day." },
+      { question: "What does a Golden Triangle cab cost?", answer: `A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-17 seater Tempo Traveller Rs ${rateFrom('deluxe', 12)}-${rateFor('deluxe', 17).range[1]}/km, billed at an outstation minimum of ${OUTSTATION_MIN_KM} km per day.` },
       { question: "Which vehicle should a family pick for the Golden Triangle?", answer: "An Innova is the most popular family choice, while groups of 10 or more save with a Tempo Traveller." }
     ],
     date: "2026-07-18",
@@ -822,7 +824,7 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller</td><td class="border border-gray-300 px-4 py-2">Rs 20-28/km</td><td class="border border-gray-300 px-4 py-2">Same price either way</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Bus</td><td class="border border-gray-300 px-4 py-2">From Rs 30/km</td><td class="border border-gray-300 px-4 py-2">Same price either way</td></tr>
 </tbody></table>
-<p class="text-gray-700 leading-relaxed mb-4">All outstation trips carry a minimum of 250-300 km per day. When in doubt, get both quotes and compare - our <a href="/round-trip" class="text-blue-600 hover:underline font-semibold">round-trip page</a> shows return fares side by side.</p>
+<p class="text-gray-700 leading-relaxed mb-4">All outstation trips carry a minimum of ${OUTSTATION_MIN_KM} km per day. When in doubt, get both quotes and compare - our <a href="/round-trip" class="text-blue-600 hover:underline font-semibold">round-trip page</a> shows return fares side by side.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Frequently Asked Questions</h2>
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Is a one-way cab always cheaper?</h3>
@@ -830,11 +832,11 @@ const newBlogsWeek39 = [
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Do Tempo Travellers charge less for one-way?</h3>
 <p class="text-gray-700 leading-relaxed mb-4">No. Tempo Travellers and buses cost the same one-way or round-trip because they return empty to base.</p>
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">What is the minimum billing for outstation?</h3>
-<p class="text-gray-700 leading-relaxed mb-4">A minimum of 250-300 km per day applies to outstation trips regardless of one-way or round-trip.</p>`,
+<p class="text-gray-700 leading-relaxed mb-4">A minimum of ${OUTSTATION_MIN_KM} km per day applies to outstation trips regardless of one-way or round-trip.</p>`,
     faqs: [
       { question: "Is a one-way cab always cheaper?", answer: "Only when you are not returning by the same route or day. For same-day returns, a round trip is usually cheaper for cars." },
       { question: "Do Tempo Travellers charge less for one-way?", answer: "No. Tempo Travellers and buses cost the same one-way or round-trip because they return empty to base." },
-      { question: "What is the minimum billing for outstation?", answer: "A minimum of 250-300 km per day applies to outstation trips regardless of one-way or round-trip." },
+      { question: "What is the minimum billing for outstation?", answer: `A minimum of ${OUTSTATION_MIN_KM} km per day applies to outstation trips regardless of one-way or round-trip.` },
       { question: "When should I book a one-way cab?", answer: "When you are dropping at your destination and not returning, or when you are flying back or continuing onward by train." },
       { question: "When is a round-trip cab better value?", answer: "For same-day sightseeing and return, or a 2-3 day trip where you come back by the same route. The car stays with you, so the per-km cost is often lower." },
       { question: "Why is a one-way car fare not simply half a round trip?", answer: "A one-way car fare covers your distance plus an allowance for the driver to bring the vehicle back to base." },
@@ -906,7 +908,7 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Innova Crysta</td><td class="border border-gray-300 px-4 py-2">Rs 18/km</td><td class="border border-gray-300 px-4 py-2">6-7</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12)</td><td class="border border-gray-300 px-4 py-2">Rs 25/km</td><td class="border border-gray-300 px-4 py-2">12</td></tr>
 </tbody></table>
-<p class="text-gray-700 leading-relaxed mb-4">Billed per km with an outstation minimum of 250-300 km per day. For a two-day weekend covering both towns, a round trip is convenient; if you continue onward to the hills, a one-way drop is better value for cars. Tempo Travellers cost the same either way.</p>
+<p class="text-gray-700 leading-relaxed mb-4">Billed per km with an outstation minimum of ${OUTSTATION_MIN_KM} km per day. For a two-day weekend covering both towns, a round trip is convenient; if you continue onward to the hills, a one-way drop is better value for cars. Tempo Travellers cost the same either way.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Frequently Asked Questions</h2>
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">How far is Rishikesh from Delhi?</h3>
@@ -922,7 +924,7 @@ const newBlogsWeek39 = [
       { question: "What is the best time for river rafting in Rishikesh?", answer: "September to June, outside the monsoon high-flow months when rafting is usually suspended." },
       { question: "Which route connects Delhi to Haridwar and Rishikesh?", answer: "NH-334 and NH-7 via Meerut and Roorkee, a 5-6 hour drive from Delhi." },
       { question: "What should I see in Haridwar and Rishikesh on a weekend?", answer: "The Ganga Aarti at Har Ki Pauri in Haridwar, then Laxman Jhula, Ram Jhula and Triveni Ghat in Rishikesh, with optional river rafting or the Beatles Ashram." },
-      { question: "What does a Delhi to Rishikesh cab cost?", answer: "A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-seater Tempo Traveller Rs 25/km, billed with an outstation minimum of 250-300 km per day." }
+      { question: "What does a Delhi to Rishikesh cab cost?", answer: "A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-seater Tempo Traveller Rs 25/km, billed with an outstation minimum of ${OUTSTATION_MIN_KM} km per day." }
     ],
     date: "2026-07-18",
     readTime: "8 min read",
@@ -970,7 +972,7 @@ const newBlogsWeek39 = [
 </tbody></table>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Transport Cost by Vehicle</h2>
-<p class="text-gray-700 leading-relaxed mb-4">Over ~1,150 km plus local sightseeing, transport is billed per km at an outstation minimum of 250-300 km per day (driver and vehicle included).</p>
+<p class="text-gray-700 leading-relaxed mb-4">Over ~1,150 km plus local sightseeing, transport is billed per km at an outstation minimum of ${OUTSTATION_MIN_KM} km per day (driver and vehicle included).</p>
 <table class="w-full border-collapse border border-gray-300 my-6">
 <thead><tr class="bg-gray-100">
 <th class="border border-gray-300 px-4 py-2 text-left">Vehicle</th>
@@ -981,7 +983,7 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Sedan (Swift Dzire)</td><td class="border border-gray-300 px-4 py-2">Rs 11/km</td><td class="border border-gray-300 px-4 py-2">2-3</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Ertiga</td><td class="border border-gray-300 px-4 py-2">Rs 15/km</td><td class="border border-gray-300 px-4 py-2">4-5</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Innova Crysta</td><td class="border border-gray-300 px-4 py-2">Rs 18/km</td><td class="border border-gray-300 px-4 py-2">5-6</td></tr>
-<tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12-17)</td><td class="border border-gray-300 px-4 py-2">Rs 20-24/km</td><td class="border border-gray-300 px-4 py-2">8-15</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12-17)</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 12)}-${rateFor('deluxe', 17).range[1]}/km</td><td class="border border-gray-300 px-4 py-2">8-15</td></tr>
 </tbody></table>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Other Costs to Budget</h2>
@@ -1005,7 +1007,7 @@ const newBlogsWeek39 = [
       { question: "Which vehicle is most economical?", answer: "A sedan for couples and a Tempo Traveller for groups give the lowest per-person cost. Families usually prefer an Innova for hill comfort." },
       { question: "What is the total distance?", answer: "About 1,150 km round trip on the Delhi-Shimla-Manali-Delhi loop, before local sightseeing." },
       { question: "What are the leg distances on the Himachal loop?", answer: "Delhi to Shimla is about 350 km (7-8 hours), Shimla to Manali about 250 km (7-8 hours) and Manali back to Delhi about 535 km (12-14 hours)." },
-      { question: "How much does the transport cost per km?", answer: "A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-17 seater Tempo Traveller Rs 20-24/km, billed at an outstation minimum of 250-300 km per day with driver included." },
+      { question: "How much does the transport cost per km?", answer: `A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-17 seater Tempo Traveller Rs ${rateFrom('deluxe', 12)}-${rateFor('deluxe', 17).range[1]}/km, billed at an outstation minimum of ${OUTSTATION_MIN_KM} km per day with driver included.` },
       { question: "What costs should I budget beyond the cab?", answer: "Accommodation in Shimla and Manali, meals, activities such as Rohtang or Atal Tunnel permits, Solang Valley adventure sports and Kufri, plus highway tolls and hill-town parking." }
     ],
     date: "2026-07-18",
@@ -1081,7 +1083,7 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Innova Crysta</td><td class="border border-gray-300 px-4 py-2">Rs 18/km</td><td class="border border-gray-300 px-4 py-2">6-7</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12)</td><td class="border border-gray-300 px-4 py-2">Rs 25/km</td><td class="border border-gray-300 px-4 py-2">12</td></tr>
 </tbody></table>
-<p class="text-gray-700 leading-relaxed mb-4">A round-trip day tour is the easiest way to visit and return the same day; billing is per km with an outstation minimum of 250-300 km per day. Groups save with a Tempo Traveller, which costs the same one-way or round-trip.</p>
+<p class="text-gray-700 leading-relaxed mb-4">A round-trip day tour is the easiest way to visit and return the same day; billing is per km with an outstation minimum of ${OUTSTATION_MIN_KM} km per day. Groups save with a Tempo Traveller, which costs the same one-way or round-trip.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Frequently Asked Questions</h2>
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Can I visit Mathura and Vrindavan in one day from Delhi?</h3>
@@ -1129,7 +1131,7 @@ const newBlogsWeek39 = [
       text: "Book a Tempo Traveller",
       link: "/tempo-traveller"
     },
-    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer"><strong>Tempo Traveller rent in 2026 ranges from Rs 20 per km for a 12-seater to Rs 28 per km for a 26-seater</strong>, with the 16, 17 and 20-seaters in between. Rates are charged per kilometre with a minimum of 250-300 km per day for outstation trips, and one-way is billed the same as round-trip because the vehicle returns to base. This rate card and inclusions help you budget accurately. Book directly on our <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller page</a>.</p>
+    content: `<p class="blog-lead direct-answer" data-snippet-type="direct-answer"><strong>Tempo Traveller rent in 2026 ranges from Rs ${rateFrom('deluxe', 12)} per km for a 12-seater to Rs ${rateFrom('deluxe', 26)} per km for a 26-seater</strong>, with the 16, 17 and 20-seaters in between. Rates are charged per kilometre with a minimum of ${OUTSTATION_MIN_KM} km per day for outstation trips, and one-way is billed the same as round-trip because the vehicle returns to base. This rate card and inclusions help you budget accurately. Book directly on our <a href="/tempo-traveller" class="text-blue-600 hover:underline font-semibold">Tempo Traveller page</a>.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">2026 Tempo Traveller Rate Card</h2>
 <table class="w-full border-collapse border border-gray-300 my-6">
@@ -1139,17 +1141,17 @@ const newBlogsWeek39 = [
 <th class="border border-gray-300 px-4 py-2 text-left">Ideal Group Size</th>
 </tr></thead>
 <tbody>
-<tr><td class="border border-gray-300 px-4 py-2">12-Seater</td><td class="border border-gray-300 px-4 py-2">Rs 20/km</td><td class="border border-gray-300 px-4 py-2">8-11</td></tr>
-<tr><td class="border border-gray-300 px-4 py-2">16-Seater</td><td class="border border-gray-300 px-4 py-2">Rs 22/km</td><td class="border border-gray-300 px-4 py-2">12-14</td></tr>
-<tr><td class="border border-gray-300 px-4 py-2">17-Seater</td><td class="border border-gray-300 px-4 py-2">Rs 24/km</td><td class="border border-gray-300 px-4 py-2">13-15</td></tr>
-<tr><td class="border border-gray-300 px-4 py-2">20-Seater</td><td class="border border-gray-300 px-4 py-2">Rs 26/km</td><td class="border border-gray-300 px-4 py-2">16-18</td></tr>
-<tr><td class="border border-gray-300 px-4 py-2">26-Seater</td><td class="border border-gray-300 px-4 py-2">Rs 28/km</td><td class="border border-gray-300 px-4 py-2">20-24</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">12-Seater</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 12)}/km</td><td class="border border-gray-300 px-4 py-2">8-11</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">16-Seater</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 16)}/km</td><td class="border border-gray-300 px-4 py-2">12-14</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">17-Seater</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 17)}/km</td><td class="border border-gray-300 px-4 py-2">13-15</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">20-Seater</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 20)}/km</td><td class="border border-gray-300 px-4 py-2">16-18</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">26-Seater</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 26)}/km</td><td class="border border-gray-300 px-4 py-2">20-24</td></tr>
 </tbody></table>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">How Billing Works</h2>
 <ul class="list-disc list-inside space-y-2 my-4 text-gray-700">
 <li class="ml-4"><strong>Per-km basis:</strong> You pay the per-km rate for the total distance travelled.</li>
-<li class="ml-4"><strong>Daily minimum:</strong> Outstation trips have a 250-300 km per day minimum.</li>
+<li class="ml-4"><strong>Daily minimum:</strong> Outstation trips have a ${OUTSTATION_MIN_KM} km per day minimum.</li>
 <li class="ml-4"><strong>One-way = round-trip:</strong> Because the vehicle returns empty, one-way costs the same as round-trip.</li>
 <li class="ml-4"><strong>Driver included:</strong> Driver charges are part of the package; night halt and permits may be extra.</li>
 </ul>
@@ -1171,11 +1173,11 @@ const newBlogsWeek39 = [
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Is one-way cheaper than round-trip?</h3>
 <p class="text-gray-700 leading-relaxed mb-4">No. For Tempo Travellers, one-way and round-trip cost the same because the vehicle returns to base either way.</p>
 <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Is there a minimum daily distance?</h3>
-<p class="text-gray-700 leading-relaxed mb-4">Yes, outstation trips have a minimum of 250-300 km per day.</p>`,
+<p class="text-gray-700 leading-relaxed mb-4">Yes, outstation trips have a minimum of ${OUTSTATION_MIN_KM} km per day.</p>`,
     faqs: [
       { question: "How much does a Tempo Traveller cost per km in 2026?", answer: "From Rs 25/km for a 12-seater up to Rs 36/km for a 26-seater, with 16, 17 and 20-seaters priced in between." },
       { question: "Is one-way cheaper than round-trip?", answer: "No. For Tempo Travellers, one-way and round-trip cost the same because the vehicle returns to base either way." },
-      { question: "Is there a minimum daily distance?", answer: "Yes, outstation trips have a minimum of 250-300 km per day." },
+      { question: "Is there a minimum daily distance?", answer: `Yes, outstation trips have a minimum of ${OUTSTATION_MIN_KM} km per day.` },
       { question: "What is the full Tempo Traveller rate card?", answer: "12-seater Rs 25/km, 16-seater Rs 28/km, 17-seater Rs 28/km, 20-seater Rs 32/km and 26-seater Rs 36/km." },
       { question: "What is included in the Tempo Traveller rent?", answer: "An experienced driver and fuel, AC push-back seating with luggage space, and standard road permits for the base state." },
       { question: "What costs extra?", answer: "Interstate or hill-state permits, toll and parking, and a driver night allowance for overnight trips. Always confirm inclusions when you get a quote." },
@@ -1236,7 +1238,7 @@ const newBlogsWeek39 = [
 </ul>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Cost Breakdown by Vehicle</h2>
-<p class="text-gray-700 leading-relaxed mb-4">Transport over ~1,500 km is billed per km with a 250-300 km per day outstation minimum, driver included.</p>
+<p class="text-gray-700 leading-relaxed mb-4">Transport over ~1,500 km is billed per km with a ${OUTSTATION_MIN_KM} km per day outstation minimum, driver included.</p>
 <table class="w-full border-collapse border border-gray-300 my-6">
 <thead><tr class="bg-gray-100">
 <th class="border border-gray-300 px-4 py-2 text-left">Vehicle</th>
@@ -1247,7 +1249,7 @@ const newBlogsWeek39 = [
 <tr><td class="border border-gray-300 px-4 py-2">Sedan (Swift Dzire)</td><td class="border border-gray-300 px-4 py-2">Rs 11/km</td><td class="border border-gray-300 px-4 py-2">Couples</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Ertiga</td><td class="border border-gray-300 px-4 py-2">Rs 15/km</td><td class="border border-gray-300 px-4 py-2">Families of 4-5</td></tr>
 <tr><td class="border border-gray-300 px-4 py-2">Innova Crysta</td><td class="border border-gray-300 px-4 py-2">Rs 18/km</td><td class="border border-gray-300 px-4 py-2">Comfort touring</td></tr>
-<tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12-17)</td><td class="border border-gray-300 px-4 py-2">Rs 20-24/km</td><td class="border border-gray-300 px-4 py-2">Groups</td></tr>
+<tr><td class="border border-gray-300 px-4 py-2">Tempo Traveller (12-17)</td><td class="border border-gray-300 px-4 py-2">Rs ${rateFrom('deluxe', 12)}-${rateFor('deluxe', 17).range[1]}/km</td><td class="border border-gray-300 px-4 py-2">Groups</td></tr>
 </tbody></table>
 <p class="text-gray-700 leading-relaxed mb-4">Add hotels, meals, monument tickets and the Lake Pichola boat ride to your budget. Groups get the lowest per-head transport cost with a Tempo Traveller, which is priced the same one-way or round-trip.</p>
 
@@ -1264,7 +1266,7 @@ const newBlogsWeek39 = [
       { question: "What is the total distance of the trip?", answer: "About 1,500 km including the return leg to Delhi, before local sightseeing." },
       { question: "When is the best time for a Rajasthan road trip?", answer: "October to March for cool, comfortable weather across all three cities." },
       { question: "What are the leg distances on the Rajasthan loop?", answer: "Delhi to Jaipur is about 280 km (5 hours), Jaipur to Udaipur about 395 km (7 hours), Udaipur to Jodhpur about 250 km (5 hours) and Jodhpur back to Delhi about 600 km (10-11 hours)." },
-      { question: "What does the cab cost for a Rajasthan road trip?", answer: "A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-17 seater Tempo Traveller Rs 20-24/km, billed with a 250-300 km per day outstation minimum and driver included." },
+      { question: "What does the cab cost for a Rajasthan road trip?", answer: `A sedan is Rs 11/km, an Ertiga Rs 15/km, an Innova Crysta Rs 18/km and a 12-17 seater Tempo Traveller Rs ${rateFrom('deluxe', 12)}-${rateFor('deluxe', 17).range[1]}/km, billed with a ${OUTSTATION_MIN_KM} km per day outstation minimum and driver included.` },
       { question: "What is the day-by-day plan?", answer: "Day 1 Delhi to Jaipur for Amber Fort, City Palace and Hawa Mahal. Day 2 Jaipur to Udaipur via Chittorgarh Fort. Day 3 Udaipur for City Palace, Lake Pichola and Jagdish Temple. Day 4 Udaipur to Jodhpur for Mehrangarh Fort and Jaswant Thada. Day 5 Jodhpur back to Delhi." }
     ],
     date: "2026-07-18",

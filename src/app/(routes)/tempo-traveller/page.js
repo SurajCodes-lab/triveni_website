@@ -1,6 +1,7 @@
 // app/tempo-traveller/page.js
 // Phase 9 of the redesign: the hub renders TempoHubPage2026 (same props).
 // TempoMainClient stays in the tree unused; a one-line swap restores it.
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 import TempoHubPage2026 from "@/components/tempo/TempoHubPage2026";
 import { getRatingAndReviews } from "@/lib/seo/review-helpers";
 import {
@@ -86,7 +87,7 @@ export default function TempoTravellerPage() {
     {
       question: "Is there a minimum kilometres per day on outstation trips?",
       answer:
-        "For outstation tempo traveller bookings we apply a minimum of 250 km per day. If your actual running is less, the day is billed at 250 km. Local same-city packages are billed on an hourly or fixed-package basis instead.",
+        `For outstation tempo traveller bookings we apply a minimum of ${OUTSTATION_MIN_KM} km per day. If your actual running is less, the day is billed at ${OUTSTATION_MIN_KM} km. Local same-city packages are billed on an hourly or fixed-package basis instead.`,
     },
     {
       question: "Are driver allowance and night charges extra?",

@@ -1,3 +1,4 @@
+import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 // Bus Fleet Data with pricing structure
 export { busFleet } from './busFleet';
 
@@ -33314,7 +33315,7 @@ export const localSightseeing = {
 export const additionalInfo = {
   outstationTrips: {
     label: "Outstation Trips",
-    value: "Minimum billing 250 km per day"
+    value: `Minimum billing ${OUTSTATION_MIN_KM} km per day`
   },
   driverNightCharge: {
     label: "Driver Night Charge",

@@ -14,7 +14,9 @@ import {
   CheckCircle
 } from '@/components/ui/icons';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
-import { groupDigits } from '@/utilis/pricing';
+import { groupDigits, PER_KM, OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { rateFrom } from '@/utilis/groupVehicleRates';
+import { busFleet } from '@/utilis/busFleet';
 
 /**
  * Fare Calculator - Interactive tool for instant fare estimates
@@ -61,8 +63,8 @@ const vehicleTypes = [
     name: 'Sedan',
     description: 'Swift Dzire, Etios, Honda Amaze',
     seats: 4,
-    pricePerKm: 11,
-    minKmPerDay: 250,
+    pricePerKm: PER_KM.sedan,
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 300,
   },
   {
@@ -71,7 +73,7 @@ const vehicleTypes = [
     description: 'Honda City, Ciaz',
     seats: 4,
     pricePerKm: 14,
-    minKmPerDay: 250,
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 350,
   },
   {
@@ -79,8 +81,8 @@ const vehicleTypes = [
     name: 'SUV / Ertiga',
     description: 'Maruti Ertiga, Innova',
     seats: 6,
-    pricePerKm: 15,
-    minKmPerDay: 250,
+    pricePerKm: PER_KM.ertiga,
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 350,
   },
   {
@@ -88,8 +90,8 @@ const vehicleTypes = [
     name: 'Innova Crysta',
     description: 'Toyota Innova Crysta',
     seats: 7,
-    pricePerKm: 18,
-    minKmPerDay: 250,
+    pricePerKm: PER_KM.innova,
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 400,
   },
   {
@@ -97,8 +99,8 @@ const vehicleTypes = [
     name: 'Tempo 12-Seater',
     description: 'Force Traveller AC',
     seats: 12,
-    pricePerKm: 20,
-    minKmPerDay: 250,
+    pricePerKm: rateFrom('deluxe', 12),
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 400,
   },
   {
@@ -106,8 +108,8 @@ const vehicleTypes = [
     name: 'Tempo 17-Seater',
     description: 'Force Traveller Deluxe',
     seats: 17,
-    pricePerKm: 24,
-    minKmPerDay: 250,
+    pricePerKm: rateFrom('deluxe', 17),
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 450,
   },
   {
@@ -115,8 +117,8 @@ const vehicleTypes = [
     name: 'Tempo 20-Seater',
     description: 'Force Traveller Deluxe',
     seats: 20,
-    pricePerKm: 26,
-    minKmPerDay: 250,
+    pricePerKm: rateFrom('deluxe', 20),
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 450,
   },
   {
@@ -124,8 +126,8 @@ const vehicleTypes = [
     name: 'Tempo 26-Seater',
     description: 'Force Traveller Maharaja',
     seats: 26,
-    pricePerKm: 28,
-    minKmPerDay: 250,
+    pricePerKm: rateFrom('deluxe', 26),
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 450,
   },
   {
@@ -133,8 +135,8 @@ const vehicleTypes = [
     name: 'Bus 27-Seater',
     description: 'AC Bus',
     seats: 27,
-    pricePerKm: 35,
-    minKmPerDay: 250,
+    pricePerKm: Number(busFleet[2].ratePerKm.match(/\d+/)[0]),
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 500,
   },
   {
@@ -142,8 +144,8 @@ const vehicleTypes = [
     name: 'Bus 41-Seater',
     description: 'AC Luxury Bus',
     seats: 41,
-    pricePerKm: 42,
-    minKmPerDay: 250,
+    pricePerKm: Number(busFleet[4].ratePerKm.match(/\d+/)[0]),
+    minKmPerDay: OUTSTATION_MIN_KM,
     driverAllowance: 600,
   },
 ];
