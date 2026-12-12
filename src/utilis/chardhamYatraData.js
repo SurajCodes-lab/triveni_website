@@ -1,3 +1,21 @@
+import { PER_KM } from './pricing';
+import { rateFrom } from './groupVehicleRates';
+import { busFleet } from './busFleet';
+
+// Rates, from 12 December 2026 (client: "align everything to the rate card").
+// Cars read pricing.js, tempos the group card, buses the lower bound of the bus
+// card's band; until then this file typed its own figures (sedan 12 against the
+// card's 11, 12-seater tempo 20 against 25, 20-seater 26 against 32, buses two
+// rupees above the card). The Fortuner and XUV700 have no card figure and keep
+// theirs; so do the "local" per-km figures and the per-day driver allowance in
+// calculatePrice(), which are reported for the client rather than changed.
+const busRateFrom = (seats) => {
+  const row = busFleet.find((b) => parseInt(b.seaterType, 10) === seats);
+  const m = row && /₹\s*(\d+)/.exec(row.ratePerKm);
+  if (!m) throw new Error(`no bus card row for ${seats} seats`);
+  return Number(m[1]);
+};
+
 // ============================================================================
 // CHARDHAM YATRA DATA - Master Data File for 35 Dynamic Pages
 // ============================================================================
@@ -15,7 +33,7 @@ const vehicles = {
     category: 'Sedan',
     seats: 4,
     luggage: '2 Large + 1 Small',
-    perKm: 12,
+    perKm: PER_KM.sedan,
     localPerKm: 14,
     fuelType: 'Petrol/CNG',
     transmission: 'Manual/Automatic',
@@ -35,7 +53,7 @@ const vehicles = {
     category: 'MPV',
     seats: 6,
     luggage: '2 Large + 2 Small',
-    perKm: 15,
+    perKm: PER_KM.ertiga,
     localPerKm: 17,
     fuelType: 'Petrol/CNG',
     transmission: 'Manual/Automatic',
@@ -55,7 +73,7 @@ const vehicles = {
     category: 'Premium SUV',
     seats: 7,
     luggage: '3 Large + 2 Small',
-    perKm: 18,
+    perKm: PER_KM.innova,
     localPerKm: 20,
     fuelType: 'Diesel',
     transmission: 'Manual/Automatic',
@@ -95,7 +113,7 @@ const vehicles = {
     category: 'SUV',
     seats: 7,
     luggage: '3-4 Large + 2 Small',
-    perKm: 18,
+    perKm: PER_KM.innova,
     localPerKm: 20,
     fuelType: 'Diesel',
     transmission: 'Manual/Automatic',
@@ -115,7 +133,7 @@ const vehicles = {
     category: 'Mini Bus',
     seats: 22,
     luggage: '22+ Bags',
-    perKm: 32,
+    perKm: busRateFrom(22),
     localPerKm: 35,
     fuelType: 'Diesel',
     transmission: 'Manual',
@@ -135,7 +153,7 @@ const vehicles = {
     category: 'Luxury Coach',
     seats: 35,
     luggage: '35+ Bags',
-    perKm: 38,
+    perKm: busRateFrom(35),
     localPerKm: 40,
     fuelType: 'Diesel',
     transmission: 'Manual',
@@ -155,7 +173,7 @@ const vehicles = {
     category: 'Volvo Coach',
     seats: 45,
     luggage: '45+ Bags',
-    perKm: 48,
+    perKm: busRateFrom(45),
     localPerKm: 50,
     fuelType: 'Diesel',
     transmission: 'Automatic',
@@ -173,32 +191,32 @@ const vehicles = {
 
 // All bus options for comparison
 const allBusOptions = [
-  { name: '22-Seater Mini Bus', seats: 22, perKm: 32, minCharge: '₹6,000/day', image: '/images/bus/22_SEATER_BUS.jpg' },
-  { name: '25-Seater Mini Bus', seats: 25, perKm: 34, minCharge: '₹6,500/day', image: '/images/bus/25_SEATER_BUS.jpg' },
-  { name: '27-Seater Coach', seats: 27, perKm: 36, minCharge: '₹6,800/day', image: '/images/bus/27_SEATER_BUS.jpg' },
-  { name: '35-Seater Luxury', seats: 35, perKm: 38, minCharge: '₹7,500/day', image: '/images/bus/35_SEATER_BUS.jpg' },
-  { name: '41-Seater Coach', seats: 41, perKm: 42, minCharge: '₹8,000/day', image: '/images/bus/41_SEATER_BUS.jpg' },
-  { name: '45-Seater Volvo', seats: 45, perKm: 48, minCharge: '₹9,000/day', image: '/images/bus/45_SEATER_BUS.jpg' },
-  { name: '49-Seater Volvo', seats: 49, perKm: 52, minCharge: '₹9,500/day', image: '/images/bus/49_SEATER_BUS.jpg' },
-  { name: '56-Seater Luxury', seats: 56, perKm: 60, minCharge: '₹10,000/day', image: '/images/bus/56_SEATER_BUS.jpg' },
+  { name: '22-Seater Mini Bus', seats: 22, perKm: busRateFrom(22), minCharge: '₹6,000/day', image: '/images/bus/22_SEATER_BUS.jpg' },
+  { name: '25-Seater Mini Bus', seats: 25, perKm: busRateFrom(25), minCharge: '₹6,500/day', image: '/images/bus/25_SEATER_BUS.jpg' },
+  { name: '27-Seater Coach', seats: 27, perKm: busRateFrom(27), minCharge: '₹6,800/day', image: '/images/bus/27_SEATER_BUS.jpg' },
+  { name: '35-Seater Luxury', seats: 35, perKm: busRateFrom(35), minCharge: '₹7,500/day', image: '/images/bus/35_SEATER_BUS.jpg' },
+  { name: '41-Seater Coach', seats: 41, perKm: busRateFrom(41), minCharge: '₹8,000/day', image: '/images/bus/41_SEATER_BUS.jpg' },
+  { name: '45-Seater Volvo', seats: 45, perKm: busRateFrom(45), minCharge: '₹9,000/day', image: '/images/bus/45_SEATER_BUS.jpg' },
+  { name: '49-Seater Volvo', seats: 49, perKm: busRateFrom(49), minCharge: '₹9,500/day', image: '/images/bus/49_SEATER_BUS.jpg' },
+  { name: '56-Seater Luxury', seats: 56, perKm: busRateFrom(56), minCharge: '₹10,000/day', image: '/images/bus/56_SEATER_BUS.jpg' },
 ];
 
 // All car options for comparison
 const allCarOptions = [
-  { name: 'Swift Dzire (Sedan)', seats: 4, perKm: 12, type: 'sedan', image: '/images/car/swift_dzire.jpg' },
-  { name: 'Maruti Ertiga', seats: 6, perKm: 15, type: 'ertiga', image: '/images/car/ertiga.jpg' },
-  { name: 'Innova Crysta', seats: 7, perKm: 18, type: 'innova', image: '/images/car/innova_crysta.jpg' },
+  { name: 'Swift Dzire (Sedan)', seats: 4, perKm: PER_KM.sedan, type: 'sedan', image: '/images/car/swift_dzire.jpg' },
+  { name: 'Maruti Ertiga', seats: 6, perKm: PER_KM.ertiga, type: 'ertiga', image: '/images/car/ertiga.jpg' },
+  { name: 'Innova Crysta', seats: 7, perKm: PER_KM.innova, type: 'innova', image: '/images/car/innova_crysta.jpg' },
   { name: 'Toyota Fortuner', seats: 7, perKm: 25, type: 'fortuner', image: '/images/car/premium_suv.jpg' },
   { name: 'Mahindra XUV700', seats: 7, perKm: 22, type: 'suv', image: '/images/car/premium_suv.jpg' },
 ];
 
 // Tempo options for cross-linking
 const tempoOptions = [
-  { name: '12-Seater Tempo', seats: 12, perKm: 20, image: '/images/tempo/12_seater.jpg' },
-  { name: '16-Seater Tempo', seats: 16, perKm: 22, image: '/images/tempo/16_seater.jpg' },
-  { name: '17-Seater Tempo', seats: 17, perKm: 24, image: '/images/tempo/17_seater.jpg' },
-  { name: '20-Seater Tempo', seats: 20, perKm: 26, image: '/images/tempo/20_seater.jpg' },
-  { name: '26-Seater Maharaja', seats: 26, perKm: 28, image: '/images/tempo/26_seater.jpg' },
+  { name: '12-Seater Tempo', seats: 12, perKm: rateFrom('deluxe', 12), image: '/images/tempo/12_seater.jpg' },
+  { name: '16-Seater Tempo', seats: 16, perKm: rateFrom('deluxe', 16), image: '/images/tempo/16_seater.jpg' },
+  { name: '17-Seater Tempo', seats: 17, perKm: rateFrom('deluxe', 17), image: '/images/tempo/17_seater.jpg' },
+  { name: '20-Seater Tempo', seats: 20, perKm: rateFrom('deluxe', 20), image: '/images/tempo/20_seater.jpg' },
+  { name: '26-Seater Maharaja', seats: 26, perKm: rateFrom('deluxe', 26), image: '/images/tempo/26_seater.jpg' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -702,7 +720,7 @@ function generateFAQs(vehicle, origin, destination, price) {
       { question: 'Can a sedan carry enough luggage for a 10-day Char Dham trip?', answer: 'The Swift Dzire has a 378L boot that can accommodate 2 large suitcases and 1 small bag. For a couple or solo traveler on a 10-day trip, this is more than sufficient. We recommend soft bags for flexibility. Roof carriers can be arranged for extra luggage.' },
     ],
     ertiga: [
-      { question: 'Why is Ertiga popular for Char Dham family trips?', answer: 'The Ertiga is the most popular family vehicle for Char Dham Yatra because: (1) 3-row seating for 6 members, (2) excellent fuel efficiency keeping costs low, (3) compact size ideal for narrow mountain roads, (4) smooth ride on both highways and hill roads, and (5) affordability at just ₹15/km outstation.' },
+      { question: 'Why is Ertiga popular for Char Dham family trips?', answer: `The Ertiga is the most popular family vehicle for Char Dham Yatra because: (1) 3-row seating for 6 members, (2) excellent fuel efficiency keeping costs low, (3) compact size ideal for narrow mountain roads, (4) smooth ride on both highways and hill roads, and (5) affordability at just ₹${PER_KM.ertiga}/km outstation.` },
       { question: 'Is the Ertiga comfortable for elderly passengers on long mountain drives?', answer: 'Yes, the Ertiga offers good comfort for elderly passengers. The seats have decent cushioning, AC works efficiently, and the ride quality is smooth. We can arrange vehicles with extra cushion sets. Our drivers make regular comfort stops. For enhanced comfort, consider upgrading to Innova Crysta.' },
     ],
     innova: [
@@ -715,7 +733,7 @@ function generateFAQs(vehicle, origin, destination, price) {
     ],
     suv: [
       { question: 'Which SUV is best for Char Dham Yatra?', answer: 'For most families, the Innova Crysta is the best SUV for Char Dham Yatra due to its proven reliability and comfort. For VIP/premium travel, the Fortuner with 4x4 is recommended. The XUV700 offers the best tech features. We help you choose based on your group size, budget, and comfort preferences.' },
-      { question: 'Can I choose between different SUV models?', answer: 'Yes, you can choose your preferred SUV model. Our fleet includes: Innova Crysta (₹18/km), Mahindra XUV700 (₹22/km), Toyota Fortuner (₹25/km). Each has its strengths — call 7668570551 to discuss which suits your Char Dham journey best.' },
+      { question: 'Can I choose between different SUV models?', answer: `Yes, you can choose your preferred SUV model. Our fleet includes: Innova Crysta (₹${PER_KM.innova}/km), Mahindra XUV700 (₹22/km), Toyota Fortuner (₹25/km). Each has its strengths — call 7668570551 to discuss which suits your Char Dham journey best.` },
     ],
     bus: [
       { question: 'Can a bus reach all four Char Dhams?', answer: 'Buses can reach the base points of all four Dhams. However, the last stretches to some Dhams (like Gaurikund for Kedarnath) require smaller vehicles or local transport. Our team arranges seamless transfers at these points, so your group experience is uninterrupted.' },
@@ -762,7 +780,7 @@ function generateWhyChoose(vehicleType) {
 
   const vehicleSpecific = {
     sedan: [
-      { title: 'Most Economical Option', desc: 'At just ₹11/km, the Swift Dzire is the most budget-friendly way to complete Char Dham Yatra. Save on travel to spend more on darshan and accommodation.' },
+      { title: 'Most Economical Option', desc: `At just ₹${PER_KM.sedan}/km, the Swift Dzire is the most budget-friendly way to complete Char Dham Yatra. Save on travel to spend more on darshan and accommodation.` },
       { title: 'Fuel Efficiency Champion', desc: '22-28 km/l mileage means fewer fuel stops and lower cost. On a 3000+ km Char Dham circuit, the savings are significant compared to larger vehicles.' },
     ],
     ertiga: [
@@ -778,11 +796,11 @@ function generateWhyChoose(vehicleType) {
       { title: 'Premium Luxury Experience', desc: 'Leather seats, sunroof, cruise control, and advanced safety features make the Fortuner a VIP experience. Your pilgrimage deserves the best vehicle.' },
     ],
     suv: [
-      { title: 'Multiple SUV Options', desc: 'Choose from Innova Crysta (₹18/km), XUV700 (₹22/km), or Fortuner (₹25/km). Each SUV offers different strengths — we help you pick the perfect one for your group.' },
+      { title: 'Multiple SUV Options', desc: `Choose from Innova Crysta (₹${PER_KM.innova}/km), XUV700 (₹22/km), or Fortuner (₹25/km). Each SUV offers different strengths — we help you pick the perfect one for your group.` },
       { title: 'Built for Mountains', desc: 'Our SUV fleet is specifically maintained for mountain conditions — extra ground clearance, powerful engines, hill-start assist, and all-terrain capability.' },
     ],
     bus: [
-      { title: 'Lowest Per-Person Cost', desc: 'Bus travel is the most economical option for Char Dham group yatra. A 45-seater bus at ₹48/km divided by 40 passengers = just ₹1.2/km per person!' },
+      { title: 'Lowest Per-Person Cost', desc: `Bus travel is the most economical option for Char Dham group yatra. A 45-seater bus at ₹${busRateFrom(45)}/km divided by 40 passengers = just ₹${(busRateFrom(45) / 40).toFixed(1)}/km per person!` },
       { title: 'Group Bonding Experience', desc: 'Travel together, pray together. A bus yatra creates a community experience where bhajans, kirtans, and shared meals make the pilgrimage more memorable.' },
     ],
     bus22: [
@@ -1047,8 +1065,8 @@ const vehicleHubPages = [
     origin: 'delhi',
     destination: 'chardham',
     title: 'Char Dham Yatra by Car — Sedan, SUV, Innova, Fortuner',
-    seoTitle: 'Char Dham Yatra by Car 2026 | Sedan, SUV, Innova from ₹38,400',
-    seoDesc: 'Book Char Dham Yatra by car — Swift Dzire, Ertiga, Innova Crysta, Fortuner. Starting ₹12/km. AC car with driver. 24/7 support. Call 7668570551.',
+    seoTitle: `Char Dham Yatra by Car 2026 | Sedan, SUV, Innova from ${calculatePrice('delhi', 'chardham', 'sedan')}`,
+    seoDesc: `Book Char Dham Yatra by car — Swift Dzire, Ertiga, Innova Crysta, Fortuner. Starting ₹${PER_KM.sedan}/km. AC car with driver. 24/7 support. Call 7668570551.`,
     seoKeywords: ['chardham yatra by car', 'char dham by car', 'car rental for chardham', 'chardham yatra car booking', 'chardham by private car'],
   }),
   generateRoute({
@@ -1058,7 +1076,7 @@ const vehicleHubPages = [
     origin: 'delhi',
     destination: 'chardham',
     title: 'Char Dham Yatra by Innova Crysta — Premium Comfort',
-    seoTitle: 'Char Dham Yatra by Innova Crysta 2026 | ₹18/km | Book Now',
+    seoTitle: `Char Dham Yatra by Innova Crysta 2026 | ₹${PER_KM.innova}/km | Book Now`,
     seoDesc: 'Book Innova Crysta for Char Dham Yatra 2026. 7-seater, AC, experienced driver. India\'s #1 pilgrimage vehicle. From ₹57,600. Call 7668570551.',
     seoKeywords: ['chardham yatra by innova', 'innova crysta chardham', 'innova for chardham yatra', 'chardham innova booking', 'innova crysta hire chardham'],
   }),
@@ -1081,7 +1099,7 @@ const vehicleHubPages = [
     destination: 'chardham',
     title: 'Char Dham Yatra by SUV — Innova, Fortuner, XUV700',
     seoTitle: 'Char Dham Yatra by SUV 2026 | Innova, Fortuner, XUV700 | Book Now',
-    seoDesc: 'Book SUV for Char Dham Yatra — Innova Crysta ₹18/km, XUV700 ₹25/km, Fortuner ₹25/km. 7-seater, AC, experienced driver. Call 7668570551.',
+    seoDesc: `Book SUV for Char Dham Yatra — Innova Crysta ₹${PER_KM.innova}/km, XUV700 ₹25/km, Fortuner ₹25/km. 7-seater, AC, experienced driver. Call 7668570551.`,
     seoKeywords: ['chardham yatra by suv', 'suv for chardham', 'chardham by suv', 'best suv for char dham', 'suv rental chardham yatra'],
   }),
   generateRoute({
@@ -1091,7 +1109,7 @@ const vehicleHubPages = [
     origin: 'delhi',
     destination: 'chardham',
     title: 'Char Dham Yatra by Ertiga — Best Family Vehicle',
-    seoTitle: 'Char Dham Yatra by Ertiga 2026 | 6-Seater Family MPV | ₹15/km',
+    seoTitle: `Char Dham Yatra by Ertiga 2026 | 6-Seater Family MPV | ₹${PER_KM.ertiga}/km`,
     seoDesc: 'Book Maruti Ertiga for Char Dham Yatra. 6-seater, AC, fuel-efficient. Perfect for family of 4-6. From ₹48,000. Call 7668570551.',
     seoKeywords: ['chardham yatra by ertiga', 'ertiga for chardham', 'ertiga chardham package', 'family car chardham yatra', 'ertiga hire chardham'],
   }),
@@ -1102,8 +1120,8 @@ const vehicleHubPages = [
     origin: 'delhi',
     destination: 'chardham',
     title: 'Char Dham Yatra by Sedan — Most Affordable Option',
-    seoTitle: 'Char Dham Yatra by Sedan 2026 | Swift Dzire ₹11/km | Budget Yatra',
-    seoDesc: 'Cheapest Char Dham Yatra by sedan car. Swift Dzire at ₹11/km. AC, experienced driver. Perfect for couple/solo. From ₹38,400. Call 7668570551.',
+    seoTitle: `Char Dham Yatra by Sedan 2026 | Swift Dzire ₹${PER_KM.sedan}/km | Budget Yatra`,
+    seoDesc: `Cheapest Char Dham Yatra by sedan car. Swift Dzire at ₹${PER_KM.sedan}/km. AC, experienced driver. Perfect for couple/solo. From ${calculatePrice('delhi', 'chardham', 'sedan')}. Call 7668570551.`,
     seoKeywords: ['chardham yatra by sedan', 'sedan for chardham', 'cheap car chardham yatra', 'budget chardham by car', 'dzire chardham yatra'],
   }),
   generateRoute({
@@ -1114,7 +1132,7 @@ const vehicleHubPages = [
     destination: 'chardham',
     title: 'Char Dham Yatra by Bus — Group Pilgrimage Travel',
     seoTitle: 'Char Dham Yatra by Bus 2026 | 22 to 56-Seater | Group Booking',
-    seoDesc: 'Book AC bus for Char Dham Yatra group tour. 22-56 seater buses from ₹32/km. Perfect for temples trusts, families, corporate groups. Call 7668570551.',
+    seoDesc: `Book AC bus for Char Dham Yatra group tour. 22-56 seater buses from ₹${busRateFrom(22)}/km. Perfect for temples trusts, families, corporate groups. Call 7668570551.`,
     seoKeywords: ['chardham yatra by bus', 'bus for chardham', 'chardham bus booking', 'group chardham yatra', 'bus hire chardham'],
   }),
 ];
@@ -1128,8 +1146,8 @@ const delhiRoutePages = [
     origin: 'delhi',
     destination: 'chardham',
     title: 'Delhi to Char Dham Yatra by Car — All Vehicle Options',
-    seoTitle: 'Delhi to Char Dham Yatra by Car 2026 | 12 Days | From ₹38,400',
-    seoDesc: 'Book car from Delhi to Char Dham Yatra. Sedan ₹11/km, Ertiga ₹15/km, Innova ₹18/km, Fortuner ₹25/km. 12-day package with driver. Call 7668570551.',
+    seoTitle: `Delhi to Char Dham Yatra by Car 2026 | 12 Days | From ${calculatePrice('delhi', 'chardham', 'sedan')}`,
+    seoDesc: `Book car from Delhi to Char Dham Yatra. Sedan ₹${PER_KM.sedan}/km, Ertiga ₹${PER_KM.ertiga}/km, Innova ₹${PER_KM.innova}/km, Fortuner ₹25/km. 12-day package with driver. Call 7668570551.`,
     seoKeywords: ['delhi to chardham by car', 'delhi to chardham yatra car', 'car from delhi to chardham', 'delhi chardham car package'],
   }),
   generateRoute({
@@ -1140,7 +1158,7 @@ const delhiRoutePages = [
     destination: 'chardham',
     title: 'Delhi to Char Dham Yatra by Innova Crysta',
     seoTitle: 'Delhi to Char Dham by Innova Crysta 2026 | 12 Days | ₹57,600',
-    seoDesc: 'Book Innova Crysta from Delhi for Char Dham Yatra. 7-seater, AC, 12-day package. ₹18/km with experienced driver. Call 7668570551.',
+    seoDesc: `Book Innova Crysta from Delhi for Char Dham Yatra. 7-seater, AC, 12-day package. ₹${PER_KM.innova}/km with experienced driver. Call 7668570551.`,
     seoKeywords: ['delhi to chardham by innova', 'innova delhi to chardham', 'delhi chardham innova package', 'innova crysta chardham from delhi'],
   }),
   generateRoute({
@@ -1151,7 +1169,7 @@ const delhiRoutePages = [
     destination: 'chardham',
     title: 'Delhi to Char Dham Yatra by Ertiga — Family Package',
     seoTitle: 'Delhi to Char Dham by Ertiga 2026 | Family MPV | ₹48,000',
-    seoDesc: 'Book Ertiga from Delhi for Char Dham Yatra. 6-seater family MPV at ₹15/km. 12-day itinerary with experienced driver. Call 7668570551.',
+    seoDesc: `Book Ertiga from Delhi for Char Dham Yatra. 6-seater family MPV at ₹${PER_KM.ertiga}/km. 12-day itinerary with experienced driver. Call 7668570551.`,
     seoKeywords: ['delhi to chardham by ertiga', 'ertiga delhi to chardham', 'delhi chardham family car', 'ertiga chardham package delhi'],
   }),
   generateRoute({
@@ -1162,7 +1180,7 @@ const delhiRoutePages = [
     destination: 'chardham',
     title: 'Delhi to Char Dham Yatra by Bus — Group Tour',
     seoTitle: 'Delhi to Char Dham by Bus 2026 | 22-56 Seater | Group Booking',
-    seoDesc: 'Book AC bus from Delhi for Char Dham Yatra group tour. 22-56 seater from ₹32/km. 12-day itinerary for temple trusts & families. Call 7668570551.',
+    seoDesc: `Book AC bus from Delhi for Char Dham Yatra group tour. 22-56 seater from ₹${busRateFrom(22)}/km. 12-day itinerary for temple trusts & families. Call 7668570551.`,
     seoKeywords: ['delhi to chardham by bus', 'bus delhi to chardham', 'chardham bus tour from delhi', 'delhi chardham bus package'],
   }),
   generateRoute({
@@ -1173,7 +1191,7 @@ const delhiRoutePages = [
     destination: 'kedarnath',
     title: 'Delhi to Kedarnath by Car — Sedan, SUV, Innova',
     seoTitle: 'Delhi to Kedarnath by Car 2026 | 6 Days | From ₹11,040',
-    seoDesc: 'Book car from Delhi to Kedarnath. 6-day package. Sedan ₹11/km, Innova ₹18/km, Fortuner ₹25/km. Experienced mountain driver. Call 7668570551.',
+    seoDesc: `Book car from Delhi to Kedarnath. 6-day package. Sedan ₹${PER_KM.sedan}/km, Innova ₹${PER_KM.innova}/km, Fortuner ₹25/km. Experienced mountain driver. Call 7668570551.`,
     seoKeywords: ['delhi to kedarnath by car', 'car delhi to kedarnath', 'delhi kedarnath car package', 'kedarnath by car from delhi'],
   }),
   generateRoute({
@@ -1195,7 +1213,7 @@ const delhiRoutePages = [
     destination: 'badrinath',
     title: 'Delhi to Badrinath by Car — Sedan, SUV, Innova',
     seoTitle: 'Delhi to Badrinath by Car 2026 | 6 Days | From ₹12,720',
-    seoDesc: 'Book car from Delhi to Badrinath. 6-day package. Sedan ₹11/km, Innova ₹18/km, Fortuner ₹25/km. Experienced driver. Call 7668570551.',
+    seoDesc: `Book car from Delhi to Badrinath. 6-day package. Sedan ₹${PER_KM.sedan}/km, Innova ₹${PER_KM.innova}/km, Fortuner ₹25/km. Experienced driver. Call 7668570551.`,
     seoKeywords: ['delhi to badrinath by car', 'car delhi to badrinath', 'delhi badrinath car package', 'badrinath by car from delhi'],
   }),
 ];
@@ -1210,7 +1228,7 @@ const haridwarRoutePages = [
     destination: 'chardham',
     title: 'Haridwar to Char Dham Yatra by Car — All Options',
     seoTitle: 'Haridwar to Char Dham by Car 2026 | 10 Days | From ₹32,400',
-    seoDesc: 'Book car from Haridwar for Char Dham Yatra. Shortest route! Sedan ₹11/km, Innova ₹18/km. 10-day package with driver. Call 7668570551.',
+    seoDesc: `Book car from Haridwar for Char Dham Yatra. Shortest route! Sedan ₹${PER_KM.sedan}/km, Innova ₹${PER_KM.innova}/km. 10-day package with driver. Call 7668570551.`,
     seoKeywords: ['haridwar to chardham by car', 'car from haridwar to chardham', 'haridwar chardham car package', 'chardham from haridwar by car'],
   }),
   generateRoute({
@@ -1221,7 +1239,7 @@ const haridwarRoutePages = [
     destination: 'chardham',
     title: 'Haridwar to Char Dham Yatra by Innova Crysta',
     seoTitle: 'Haridwar to Char Dham by Innova 2026 | 10 Days | ₹48,600',
-    seoDesc: 'Book Innova Crysta from Haridwar for Char Dham Yatra. 7-seater, AC. Shortest route, 10-day package. ₹18/km. Call 7668570551.',
+    seoDesc: `Book Innova Crysta from Haridwar for Char Dham Yatra. 7-seater, AC. Shortest route, 10-day package. ₹${PER_KM.innova}/km. Call 7668570551.`,
     seoKeywords: ['haridwar to chardham by innova', 'innova haridwar to chardham', 'haridwar chardham innova', 'innova crysta chardham from haridwar'],
   }),
   generateRoute({
@@ -1232,7 +1250,7 @@ const haridwarRoutePages = [
     destination: 'chardham',
     title: 'Haridwar to Char Dham Yatra by Bus — Group Tour',
     seoTitle: 'Haridwar to Char Dham by Bus 2026 | Group Booking | 22-56 Seater',
-    seoDesc: 'Book AC bus from Haridwar for Char Dham group yatra. 22-56 seater from ₹32/km. 10-day pilgrimage for groups. Call 7668570551.',
+    seoDesc: `Book AC bus from Haridwar for Char Dham group yatra. 22-56 seater from ₹${busRateFrom(22)}/km. 10-day pilgrimage for groups. Call 7668570551.`,
     seoKeywords: ['haridwar to chardham by bus', 'bus haridwar to chardham', 'chardham bus tour from haridwar', 'haridwar chardham bus package'],
   }),
   generateRoute({
@@ -1280,7 +1298,7 @@ const dehradunRoutePages = [
     destination: 'chardham',
     title: 'Dehradun to Char Dham Yatra by Innova Crysta',
     seoTitle: 'Dehradun to Char Dham by Innova 2026 | 11 Days | ₹50,400',
-    seoDesc: 'Book Innova Crysta from Dehradun for Char Dham Yatra. 7-seater, AC. 11-day package with airport pickup. ₹18/km. Call 7668570551.',
+    seoDesc: `Book Innova Crysta from Dehradun for Char Dham Yatra. 7-seater, AC. 11-day package with airport pickup. ₹${PER_KM.innova}/km. Call 7668570551.`,
     seoKeywords: ['dehradun to chardham by innova', 'innova dehradun to chardham', 'dehradun chardham innova package', 'innova crysta chardham dehradun'],
   }),
   generateRoute({
@@ -1328,7 +1346,7 @@ const rishikeshRoutePages = [
     destination: 'chardham',
     title: 'Rishikesh to Char Dham Yatra by Innova Crysta',
     seoTitle: 'Rishikesh to Char Dham by Innova 2026 | 10 Days | ₹46,800',
-    seoDesc: 'Book Innova Crysta from Rishikesh for Char Dham Yatra. 7-seater, AC. 10-day spiritual journey. ₹18/km with driver. Call 7668570551.',
+    seoDesc: `Book Innova Crysta from Rishikesh for Char Dham Yatra. 7-seater, AC. 10-day spiritual journey. ₹${PER_KM.innova}/km with driver. Call 7668570551.`,
     seoKeywords: ['rishikesh to chardham by innova', 'innova rishikesh to chardham', 'rishikesh chardham innova', 'innova crysta chardham rishikesh'],
   }),
   generateRoute({
@@ -1376,7 +1394,7 @@ const dhamPages = [
     destination: 'badrinath',
     title: 'Badrinath Yatra by Car — Complete Travel Guide 2026',
     seoTitle: 'Badrinath Yatra by Car 2026 | Sedan, Innova, Bus | Complete Guide',
-    seoDesc: 'Plan Badrinath Yatra by car. Vehicle options, pricing, route map. Sedan ₹11/km, Innova ₹18/km, Fortuner ₹25/km. Call 7668570551 to book.',
+    seoDesc: `Plan Badrinath Yatra by car. Vehicle options, pricing, route map. Sedan ₹${PER_KM.sedan}/km, Innova ₹${PER_KM.innova}/km, Fortuner ₹25/km. Call 7668570551 to book.`,
     seoKeywords: ['badrinath by car', 'badrinath yatra car', 'car to badrinath', 'badrinath car rental', 'how to reach badrinath by car'],
   }),
   generateRoute({
@@ -1441,9 +1459,9 @@ const packagePages = [
     vehicleType: 'sedan',
     origin: 'delhi',
     destination: 'chardham',
-    title: 'Budget Char Dham Yatra Package — Sedan at ₹11/km',
-    seoTitle: 'Budget Char Dham Yatra 2026 | Sedan ₹11/km | Cheapest Package',
-    seoDesc: 'Most affordable Char Dham Yatra by sedan car. Just ₹12/km. Perfect for couples & solo. 12-day package from ₹38,400. Call 7668570551.',
+    title: `Budget Char Dham Yatra Package — Sedan at ₹${PER_KM.sedan}/km`,
+    seoTitle: `Budget Char Dham Yatra 2026 | Sedan ₹${PER_KM.sedan}/km | Cheapest Package`,
+    seoDesc: `Most affordable Char Dham Yatra by sedan car. Just ₹${PER_KM.sedan}/km. Perfect for couples & solo. 12-day package from ${calculatePrice('delhi', 'chardham', 'sedan')}. Call 7668570551.`,
     seoKeywords: ['budget chardham yatra', 'cheap chardham package', 'affordable chardham by car', 'low cost chardham yatra', 'sedan chardham package'],
   }),
   generateRoute({
@@ -1453,7 +1471,7 @@ const packagePages = [
     origin: 'delhi',
     destination: 'chardham',
     title: 'Family Char Dham Yatra Package — Ertiga for 4-6 Members',
-    seoTitle: 'Family Char Dham Yatra Package 2026 | Ertiga 6-Seater | ₹15/km',
+    seoTitle: `Family Char Dham Yatra Package 2026 | Ertiga 6-Seater | ₹${PER_KM.ertiga}/km`,
     seoDesc: 'Best family Char Dham Yatra package by Ertiga. 6-seater, AC. 12-day itinerary for family of 4-6. From ₹48,000. Call 7668570551.',
     seoKeywords: ['family chardham yatra', 'ertiga chardham package', 'family car chardham', 'chardham family package', 'ertiga yatra package'],
   }),
@@ -1858,7 +1876,7 @@ export const yatraTypeComparison = [
   { type: 'Ek Dham (Kedarnath)', dhams: 'Kedarnath only', dhamCount: 1, days: '5–6 days', distanceFromDelhi: '~920 km round trip', idealFor: 'Shiva devotees, short on time', fromCost: '₹11,040' },
   { type: 'Ek Dham (Badrinath)', dhams: 'Badrinath only', dhamCount: 1, days: '5–6 days', distanceFromDelhi: '~1,060 km round trip', idealFor: 'Vishnu devotees, elderly (road access)', fromCost: '₹12,720' },
   { type: 'Do Dham', dhams: 'Kedarnath + Badrinath', dhamCount: 2, days: '7–8 days', distanceFromDelhi: '~1,400 km round trip', idealFor: 'Most popular balance of time & blessings', fromCost: '₹16,800' },
-  { type: 'Char Dham', dhams: 'Yamunotri + Gangotri + Kedarnath + Badrinath', dhamCount: 4, days: '11–12 days', distanceFromDelhi: '~3,200 km round trip', idealFor: 'Complete moksha circuit, full pilgrimage', fromCost: '₹38,400' },
+  { type: 'Char Dham', dhams: 'Yamunotri + Gangotri + Kedarnath + Badrinath', dhamCount: 4, days: '11–12 days', distanceFromDelhi: '~3,200 km round trip', idealFor: 'Complete moksha circuit, full pilgrimage', fromCost: `${calculatePrice('delhi', 'chardham', 'sedan')}` },
 ];
 
 // --- 14c. Distances & driving-time matrix (key Char Dham legs) ---
@@ -1917,7 +1935,7 @@ export const registrationSteps = [
 // --- 14g. How-to-book steps (HowTo schema source on hub) ---
 export const howToBookSteps = [
   { name: 'Pick your circuit & origin', text: 'Decide Char Dham, Do Dham or a single Dham, and your starting city (Delhi, Haridwar, Rishikesh or Dehradun). Haridwar/Rishikesh save 1–2 days versus Delhi.' },
-  { name: 'Choose your vehicle', text: 'Select Sedan (₹11/km), Ertiga (₹15/km), Innova Crysta (₹18/km), Fortuner (₹25/km) or a 22–56 seater bus based on group size and budget.' },
+  { name: 'Choose your vehicle', text: `Select Sedan (₹${PER_KM.sedan}/km), Ertiga (₹${PER_KM.ertiga}/km), Innova Crysta (₹${PER_KM.innova}/km), Fortuner (₹25/km) or a 22–56 seater bus based on group size and budget.` },
   { name: 'Get a transparent quote', text: 'Call 7668570551 or WhatsApp us with dates and passenger count. We share an all-inclusive fare (vehicle, fuel, driver, tolls) with no hidden charges.' },
   { name: 'Confirm with advance', text: 'Block your vehicle for the 2026 season with a small advance. Early booking is advised for May–June peak slots.' },
   { name: 'Complete Yatra registration', text: 'We assist you with the mandatory Char Dham online registration and biometric verification at Haridwar/Rishikesh at no extra cost.' },
