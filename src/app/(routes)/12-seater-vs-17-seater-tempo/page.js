@@ -1,3 +1,5 @@
+import { groupDigits, OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { rateText, rateFrom } from '@/utilis/groupVehicleRates';
 import Link from '@/components/ui/CanonicalLink';
 import { getComparisonBySlug } from '@/utilis/comparisonData';
 import ComparisonClient from '@/components/content/ComparisonClient';
@@ -49,14 +51,14 @@ export const metadata = {
 
 const COMPARISON_ROWS = [
   { feature: 'Seating capacity', v1: '10-12 passengers + driver', v2: '15-17 passengers + driver' },
-  { feature: 'Price per km', v1: '₹25–₹26/km', v2: '₹28–₹30/km' },
-  { feature: 'Minimum charge', v1: '₹5,500 (250 km/day)', v2: '₹6,000 (250 km/day)' },
+  { feature: 'Price per km', v1: rateText('deluxe', 12), v2: rateText('deluxe', 17) },
+  { feature: 'Minimum charge', v1: `₹${groupDigits(rateFrom('deluxe', 12) * OUTSTATION_MIN_KM)} (${OUTSTATION_MIN_KM} km/day)`, v2: `₹${groupDigits(rateFrom('deluxe', 17) * OUTSTATION_MIN_KM)} (${OUTSTATION_MIN_KM} km/day)` },
   { feature: 'Luggage space', v1: 'Moderate — 8-10 medium bags', v2: 'Larger boot — 12-15 bags' },
   { feature: 'Legroom per seat', v1: 'More (fewer seats)', v2: 'Standard' },
   { feature: 'Mileage', v1: '9-11 km/l', v2: '8-10 km/l' },
   { feature: 'Hill-road handling', v1: 'Slightly better (lighter)', v2: 'Good' },
   { feature: 'Best for', v1: 'Families & groups of 8-12', v2: 'Groups of 13-17, pilgrimage, corporate' },
-  { feature: 'Per-person cost (full)', v1: '₹958 (12 pax, 500 km)', v2: '₹735 (17 pax, 500 km)' },
+  { feature: 'Per-person cost (full)', v1: `₹${groupDigits(Math.round(500 * rateFrom('deluxe', 12) / 12))} (12 pax, 500 km)`, v2: `₹${groupDigits(Math.round(500 * rateFrom('deluxe', 17) / 17))} (17 pax, 500 km)` },
 ];
 
 export default function TwelveVsSeventeenSeaterPage() {

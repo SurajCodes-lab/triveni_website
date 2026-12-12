@@ -1,3 +1,6 @@
+import { groupDigits, OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { busFleet } from '@/utilis/busFleet';
+import { rateFrom, rateFor } from '@/utilis/groupVehicleRates';
 import Link from '@/components/ui/CanonicalLink';
 import { getComparisonBySlug } from '@/utilis/comparisonData';
 import ComparisonClient from '@/components/content/ComparisonClient';
@@ -47,10 +50,14 @@ export const metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
 };
 
+// Mini-bus band from the bus fleet (busFleet.js): the 22-seater floor to the 27-seater ceiling.
+const miniLo = Math.min(...busFleet.slice(0,3).map((b) => Number(b.ratePerKm.match(/\d+/g)[0])));
+const miniHi = Math.max(...busFleet.slice(0,3).map((b) => Number(b.ratePerKm.match(/\d+/g)[1])));
+
 const COMPARISON_ROWS = [
   { feature: 'Seating capacity', v1: '12-17 passengers', v2: '20-27 passengers' },
-  { feature: 'Price per km', v1: '₹25-30/km', v2: '₹32-38/km' },
-  { feature: 'Minimum charge', v1: '₹6,000 (250 km/day)', v2: '₹8,000 (250 km/day)' },
+  { feature: 'Price per km', v1: `₹${rateFrom('deluxe', 12)}-${rateFor('deluxe', 17).range[1]}/km`, v2: `₹${miniLo}-${miniHi}/km` },
+  { feature: 'Minimum charge', v1: `₹${groupDigits(rateFrom('deluxe', 12) * OUTSTATION_MIN_KM)} (${OUTSTATION_MIN_KM} km/day)`, v2: `₹${groupDigits(miniLo * OUTSTATION_MIN_KM)} (${OUTSTATION_MIN_KM} km/day)` },
   { feature: 'Hill-road access', v1: 'Excellent — narrow roads OK', v2: 'Limited — not for steep hills' },
   { feature: 'Seat comfort', v1: 'Push-back reclining seats', v2: 'Standard coach seats' },
   { feature: 'Luggage space', v1: 'Moderate boot', v2: 'Large underfloor storage' },
