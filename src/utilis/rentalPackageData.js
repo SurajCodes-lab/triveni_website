@@ -16,7 +16,7 @@ export const rentalPackageData = [
     hours: 4,
     kmIncluded: 40,
     fares: { sedan: "\u20B91,500", suv: "\u20B92,200", innova: "\u20B92,800" },
-    extraKm: { sedan: "\u20B912/km", suv: "\u20B915/km", innova: "\u20B918/km" },
+    extraKm: { sedan: `${rupees(PER_KM.sedan)}/km`, suv: "\u20B915/km", innova: "\u20B918/km" },
     extraHour: { sedan: "\u20B9200/hr", suv: "\u20B9300/hr", innova: "\u20B9350/hr" },
     bestFor: [
       "Shopping trips to malls and markets",
@@ -62,7 +62,7 @@ export const rentalPackageData = [
     hours: 8,
     kmIncluded: 80,
     fares: { sedan: "\u20B92,500", suv: "\u20B93,500", innova: "\u20B94,500" },
-    extraKm: { sedan: "\u20B912/km", suv: "\u20B915/km", innova: "\u20B918/km" },
+    extraKm: { sedan: `${rupees(PER_KM.sedan)}/km`, suv: "\u20B915/km", innova: "\u20B918/km" },
     extraHour: { sedan: "\u20B9200/hr", suv: "\u20B9300/hr", innova: "\u20B9350/hr" },
     bestFor: [
       "Full day city sightseeing",
@@ -143,7 +143,7 @@ export const rentalPackageData = [
     hours: 12,
     kmIncluded: 120,
     fares: { sedan: "\u20B93,500", suv: "\u20B95,000", innova: "\u20B96,500" },
-    extraKm: { sedan: "\u20B912/km", suv: "\u20B915/km", innova: "\u20B918/km" },
+    extraKm: { sedan: `${rupees(PER_KM.sedan)}/km`, suv: "\u20B915/km", innova: "\u20B918/km" },
     extraHour: { sedan: "\u20B9200/hr", suv: "\u20B9300/hr", innova: "\u20B9350/hr" },
     bestFor: [
       "Tourists arriving at Delhi airport",

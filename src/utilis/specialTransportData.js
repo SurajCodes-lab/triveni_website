@@ -1,4 +1,6 @@
 import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
+import { PER_KM, OUTSTATION_MIN_KM, groupDigits } from '@/utilis/pricing';
+import { rateFrom } from '@/utilis/groupVehicleRates';
 export const specialTransportData = [
   {
     slug: "school-trip-bus-rental",
@@ -18,7 +20,7 @@ export const specialTransportData = [
       "Luggage compartment for school supplies",
       "PA system for announcements"
     ],
-    pricing: { miniBus: "\u20B930/km", bus35: "\u20B940/km", volvo: "\u20B950/km", minimumKm: "250 km/day" },
+    pricing: { miniBus: "\u20B930/km", bus35: "\u20B940/km", volvo: "\u20B950/km", minimumKm: `${OUTSTATION_MIN_KM} km/day` },
     safetyMeasures: [
       "Background-verified drivers with police clearance",
       "Speed governor set at 60 km/h for school trips",
@@ -37,7 +39,7 @@ export const specialTransportData = [
     ],
     description: "Triveni Cabs™ provides safe and reliable bus rental services for school trips and excursions. We understand that transporting children requires the highest safety standards, which is why every school trip vehicle comes with verified drivers, GPS tracking, speed governors, and first-aid kits.\n\nOur school trip buses are available in 20-seater, 35-seater, and 45-seater configurations to match your group size. Each vehicle is inspected before departure, and drivers undergo special training for student transport.\n\nSchool administrators receive real-time GPS tracking links to monitor the bus throughout the journey. Our 24/7 helpline ensures immediate response to any concern. We have successfully served hundreds of schools across Delhi NCR, Agra, and Jaipur.",
     faqs: [
-      { question: "What is the cost of school trip bus rental?", answer: "School trip bus rental: 20-seater mini bus at \u20B930/km, 35-seater bus at \u20B940/km, 45-seater Volvo at \u20B950/km. Minimum 250 km/day billing. Toll and parking extra." },
+      { question: "What is the cost of school trip bus rental?", answer: `School trip bus rental: 20-seater mini bus at ₹30/km, 35-seater bus at ₹40/km, 45-seater Volvo at ₹50/km. Minimum ${OUTSTATION_MIN_KM} km/day billing. Toll and parking extra.` },
       { question: "Are your drivers background verified?", answer: "Yes! All school trip drivers undergo police verification, background checks, and special training for student transport. We share driver verification documents with the school." },
       { question: "Do you provide GPS tracking for school buses?", answer: "Yes, real-time GPS tracking link is shared with school administration and can be forwarded to parents. Track the bus location throughout the trip." },
       { question: "Is AC available in school trip buses?", answer: "Yes, AC and non-AC options available in all bus sizes. AC buses have a small premium. For summer trips, we strongly recommend AC vehicles." },
@@ -53,8 +55,8 @@ export const specialTransportData = [
     serviceType: "College Transportation",
     tagline: "Affordable Group Transport for College Trips and Events",
     vehicles: [
-      { name: "Tempo Traveller 12-Seater", capacity: "12 students", rate: "\u20B918/km" },
-      { name: "Tempo Traveller 17-Seater", capacity: "17 students", rate: "\u20B925/km" },
+      { name: "Tempo Traveller 12-Seater", capacity: "12 students", rate: `₹${rateFrom('deluxe', 12)}/km` },
+      { name: "Tempo Traveller 17-Seater", capacity: "17 students", rate: `₹${rateFrom('deluxe', 17)}/km` },
       { name: "35-Seater Bus", capacity: "35 students", rate: "\u20B938/km" },
       { name: "45-Seater Volvo", capacity: "45 students", rate: "\u20B948/km" }
     ],
@@ -66,7 +68,7 @@ export const specialTransportData = [
       "Large luggage compartment for camping gear",
       "Multiple pickup point coordination"
     ],
-    pricing: { tempo12: "\u20B918/km", tempo17: "\u20B925/km", bus35: "\u20B938/km", volvo: "\u20B948/km", minimumKm: "250 km/day" },
+    pricing: { tempo12: `₹${rateFrom('deluxe', 12)}/km`, tempo17: `₹${rateFrom('deluxe', 17)}/km`, bus35: "\u20B938/km", volvo: "\u20B948/km", minimumKm: `${OUTSTATION_MIN_KM} km/day` },
     safetyMeasures: [
       "Verified drivers with valid commercial license",
       "GPS tracking enabled vehicles",
@@ -85,7 +87,7 @@ export const specialTransportData = [
     ],
     description: "Planning a college excursion or group trip? Triveni Cabs™ offers affordable bus and Tempo Traveller hire for college students. Our group transport solutions are designed to be budget-friendly when the cost is split among classmates.\n\nFrom Tempo Travellers for small groups of 12-17 to full-size 45-seater Volvo buses for entire batches, we have the right vehicle for every college trip. Multi-day packages for Goa, Rajasthan, Himachal, or Uttarakhand trips include driver accommodation and all charges.\n\nWe understand college budgets and offer the most competitive rates in the market. Our music system-equipped Tempo Travellers are the top choice for college friend groups hitting the road for an adventure.",
     faqs: [
-      { question: "What is the cheapest option for a college group trip?", answer: "12-seater Tempo Traveller at \u20B918/km is the most affordable. For a Delhi-Rishikesh round trip (500 km), total cost is \u20B99,000 split among 12 = \u20B9750 per person." },
+      { question: "What is the cheapest option for a college group trip?", answer: `12-seater Tempo Traveller at ₹${rateFrom('deluxe', 12)}/km is the most affordable group rate. For a Delhi-Rishikesh round trip (500 km), total cost is ₹${groupDigits(500 * rateFrom('deluxe', 12))} split among 12 = ₹${groupDigits(Math.round(500 * rateFrom('deluxe', 12) / 12))} per person.` },
       { question: "Do you offer student discounts?", answer: "Our rates are already competitive for student groups. For large bookings (3+ vehicles or annual college contracts), additional discounts are available." },
       { question: "Can we travel overnight for long-distance trips?", answer: "Yes! Night travel is available with experienced drivers. For trips over 12 hours, we provide driver relay (two drivers) at additional charges for safe non-stop travel." },
       { question: "Is music system available in the vehicle?", answer: "Yes, Tempo Travellers and buses come with music systems. Bluetooth/AUX connectivity available. Charging points for phones provided in most vehicles." },
@@ -101,7 +103,7 @@ export const specialTransportData = [
     serviceType: "Medical Transportation",
     tagline: "Reliable, Clean, and Punctual Cabs for Hospital Visits",
     vehicles: [
-      { name: "Sedan (Swift Dzire)", capacity: "4 passengers", rate: "\u20B912/km" },
+      { name: "Sedan (Swift Dzire)", capacity: "4 passengers", rate: `₹${PER_KM.sedan}/km` },
       { name: "SUV (Ertiga)", capacity: "6 passengers", rate: "\u20B915/km" },
       { name: "Innova Crysta", capacity: "6 passengers (spacious)", rate: "\u20B918/km" }
     ],
@@ -113,7 +115,7 @@ export const specialTransportData = [
       "AC maintained at comfortable temperature",
       "Driver trained in basic first-aid awareness"
     ],
-    pricing: { sedan: "\u20B912/km", suv: "\u20B915/km", innova: "\u20B918/km", minimumFare: "\u20B9500", waitingCharge: "\u20B9100/hr after first 30 min" },
+    pricing: { sedan: `₹${PER_KM.sedan}/km`, suv: "\u20B915/km", innova: "\u20B918/km", minimumFare: "\u20B9500", waitingCharge: "\u20B9100/hr after first 30 min" },
     safetyMeasures: [
       "Sanitized vehicles after every ride",
       "First-aid kit in vehicle",
@@ -132,7 +134,7 @@ export const specialTransportData = [
     ],
     description: "Getting to the hospital should not be stressful. Triveni Cabs™ provides dedicated hospital visit cab service with an emphasis on punctuality, cleanliness, and gentle driving. Whether you need regular transport for dialysis, chemotherapy, or follow-up visits, we ensure comfortable and timely travel.\n\nOur hospital visit cabs are maintained to the highest hygiene standards with sanitized interiors. Drivers are trained to drive smoothly, avoiding sudden brakes and bumps that can be uncomfortable for patients. They arrive 10 minutes early and assist with wheelchair handling if needed.\n\nAvailable on a per-trip, half-day, or monthly basis for patients needing regular hospital visits. We serve all major hospitals in Delhi, Agra, Jaipur, and other cities. Special rates for recurring bookings.",
     faqs: [
-      { question: "How much does hospital visit cab service cost?", answer: "Hospital visit cab starts at \u20B9500 minimum fare. Per km: sedan \u20B912/km, SUV \u20B915/km, Innova \u20B918/km. Half-day package for hospital visit: \u20B91,500 (4 hrs/40 km)." },
+      { question: "How much does hospital visit cab service cost?", answer: `Hospital visit cab starts at ₹500 minimum fare. Per km: sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.ertiga}/km, Innova ₹${PER_KM.innova}/km. Half-day package for hospital visit: ₹1,500 (4 hrs/40 km).` },
       { question: "Can I book a regular cab for weekly hospital visits?", answer: "Yes! We offer weekly and monthly packages for regular hospital visits (dialysis, chemotherapy, physiotherapy). Fixed timing, same driver, and discounted rates for recurring bookings." },
       { question: "Will the driver wait during the hospital visit?", answer: "Yes, the driver waits during your visit. First 30 minutes free waiting. After that, \u20B9100/hour waiting charge. For longer visits, our half-day package is more economical." },
       { question: "Are your vehicles sanitized for hospital trips?", answer: "Yes, vehicles are sanitized after every ride. We use hospital-grade disinfectant sprays. AC filters are regularly cleaned. We prioritize hygiene for medical transport." },
@@ -148,7 +150,7 @@ export const specialTransportData = [
     serviceType: "Senior Citizen Transport",
     tagline: "Patient, Respectful, and Comfortable Travel for Elders",
     vehicles: [
-      { name: "Sedan (Swift Dzire)", capacity: "3-4 passengers", rate: "\u20B912/km" },
+      { name: "Sedan (Swift Dzire)", capacity: "3-4 passengers", rate: `₹${PER_KM.sedan}/km` },
       { name: "SUV (Ertiga)", capacity: "5-6 passengers", rate: "\u20B915/km" },
       { name: "Innova Crysta (Recommended)", capacity: "5-6 passengers", rate: "\u20B918/km" }
     ],
@@ -160,7 +162,7 @@ export const specialTransportData = [
       "Frequent rest stops on long journeys",
       "Easy communication (Hindi/English speaking drivers)"
     ],
-    pricing: { sedan: "\u20B912/km", suv: "\u20B915/km", innova: "\u20B918/km", halfDay: "\u20B91,500", fullDay: "\u20B92,500" },
+    pricing: { sedan: `₹${PER_KM.sedan}/km`, suv: "\u20B915/km", innova: "\u20B918/km", halfDay: "\u20B91,500", fullDay: "\u20B92,500" },
     safetyMeasures: [
       "Drivers trained in elder-care awareness",
       "Smooth driving protocol (no sudden brakes)",
@@ -195,7 +197,7 @@ export const specialTransportData = [
     serviceType: "Women Safety Transport",
     tagline: "Verified Drivers, GPS Tracked, SOS Enabled Cabs for Women",
     vehicles: [
-      { name: "Sedan (Swift Dzire)", capacity: "4 passengers", rate: "\u20B912/km" },
+      { name: "Sedan (Swift Dzire)", capacity: "4 passengers", rate: `₹${PER_KM.sedan}/km` },
       { name: "SUV (Ertiga)", capacity: "6 passengers", rate: "\u20B915/km" },
       { name: "Innova Crysta", capacity: "6 passengers", rate: "\u20B918/km" }
     ],
@@ -207,7 +209,7 @@ export const specialTransportData = [
       "24/7 women helpline number",
       "Night ride safety protocol with route monitoring"
     ],
-    pricing: { sedan: "\u20B912/km", suv: "\u20B915/km", innova: "\u20B918/km", nightSurcharge: "No extra night charges for women safety cabs" },
+    pricing: { sedan: `₹${PER_KM.sedan}/km`, suv: "\u20B915/km", innova: "\u20B918/km", nightSurcharge: "No extra night charges for women safety cabs" },
     safetyMeasures: [
       "Drivers verified with Aadhaar, license, and police clearance",
       "Live GPS tracking accessible to passenger and family",
