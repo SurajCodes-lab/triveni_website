@@ -1442,6 +1442,118 @@ export const roundTripRoutes = {
     ],
     relatedRoutes: ['delhi-to-dharamshala', 'delhi-to-mcleodganj', 'delhi-to-amritsar', 'chandigarh-to-mcleodganj'],
   }),
+
+  // New-pages list, phase 3 (12 December 2026): Khatu Shyam from the three NCR
+  // cities and Katra from three more origins. Distances: Gurgaon to Khatu is
+  // the site's Delhi figure less the Delhi-Gurgaon leg and matches the published
+  // road figures (232-245 km); Noida and Ghaziabad are the published figures
+  // (298-300 and 289-298 km); Chandigarh to Katra via Hoshiarpur and Pathankot
+  // is 387-410 km in the published sources; Jaipur to Katra is the site's own
+  // Jaipur-Delhi and Delhi-Katra corridors end to end (280 + 630, the road the
+  // car takes); Lucknow to Katra is the published 1,046-1,056 km. No toll
+  // plaza, halt-town distance or review is stated anywhere in these records.
+  'gurgaon-to-khatu-shyam': createRoute({
+    slug: 'gurgaon-to-khatu-shyam',
+    origin: 'Gurgaon',
+    destination: 'Khatu Shyam',
+    distanceKm: 240,
+    duration: '4-5 hours',
+    highway: 'NH-48 via Kotputli and Ringas',
+    nightHalt: false,
+    bestTime: 'October to March, when the Shekhawati plain is cool enough for the queue. The Phalgun Mela in February-March is the great festival of the temple and also its most crowded fortnight.',
+    localTip: 'Gurgaon sits on the Jaipur highway, so the drive avoids Delhi altogether; leave by six and you are at Khatu for the morning darshan. Ekadashi and weekends bring the longest queues, so a weekday visit gives you more of the temple and less of the line. Carry the prasad you want to offer and keep the car for a stop at the Salasar Balaji temple if the day allows.',
+    suggestedItinerary: [
+      { day: 1, title: 'Gurgaon to Khatu Shyam and back', description: 'An early start on NH-48 through Manesar and Kotputli, turning off for Ringas and the temple village. Darshan at Khatu Shyam Ji, a meal in the village, and the return to Gurgaon by evening with the same car and driver.' },
+    ],
+    relatedRoutes: ['delhi-to-khatu-shyam', 'delhi-to-jaipur', 'delhi-to-ajmer', 'delhi-to-pushkar'],
+  }),
+  'noida-to-khatu-shyam': createRoute({
+    slug: 'noida-to-khatu-shyam',
+    origin: 'Noida',
+    destination: 'Khatu Shyam',
+    distanceKm: 300,
+    duration: '6-7 hours',
+    highway: 'Via Gurgaon and NH-48 to Ringas',
+    nightHalt: true,
+    bestTime: 'The cool months from October to March suit the long day; the Phalgun Mela in February-March draws the biggest crowds of the year and the longest queues.',
+    localTip: 'From Noida the car crosses to the Gurgaon side before the highway opens up, which is why a Noida start is an hour longer than a Gurgaon one. Most families from Noida make it a night out: the evening aarti on the first day, the quiet early darshan on the second, and an unhurried drive home. The temple is busiest on Ekadashi, Saturdays and Sundays.',
+    suggestedItinerary: [
+      { day: 1, title: 'Noida to Khatu Shyam', description: 'Morning departure from Noida via the Delhi-Gurgaon expressway onto NH-48, with a breakfast halt on the way. Reach Khatu by afternoon, check in near the temple and attend the evening aarti.' },
+      { day: 2, title: 'Darshan and return to Noida', description: 'Early darshan at Khatu Shyam Ji before the day visitors arrive, breakfast in the village, and the return drive to Noida by late afternoon.' },
+    ],
+    relatedRoutes: ['delhi-to-khatu-shyam', 'gurgaon-to-khatu-shyam', 'delhi-to-jaipur', 'delhi-to-ajmer'],
+  }),
+  'ghaziabad-to-khatu-shyam': createRoute({
+    slug: 'ghaziabad-to-khatu-shyam',
+    origin: 'Ghaziabad',
+    destination: 'Khatu Shyam',
+    distanceKm: 295,
+    duration: '6-7 hours',
+    highway: 'Via Delhi and NH-48 to Ringas',
+    nightHalt: true,
+    bestTime: 'October to March for the cool desert-edge weather; the Phalgun Mela in February-March is the festival the devout plan around and the fortnight with the longest queues.',
+    localTip: 'The first hour from Ghaziabad is the crossing of Delhi, so the earlier the car leaves the better; after Gurgaon the road is open highway. Groups from Ghaziabad often pair the darshan with an overnight stay and an early-morning queue, which is far shorter than the midday one. Keep a shawl for the pre-dawn wait in winter.',
+    suggestedItinerary: [
+      { day: 1, title: 'Ghaziabad to Khatu Shyam', description: 'An early departure to clear Delhi before the traffic builds, then NH-48 through Kotputli to the Ringas turn and Khatu. Afternoon at leisure in the temple village and the evening aarti.' },
+      { day: 2, title: 'Morning darshan and return', description: 'Darshan at Khatu Shyam Ji in the early hours, breakfast, and the drive back to Ghaziabad with a lunch halt on the highway.' },
+    ],
+    relatedRoutes: ['delhi-to-khatu-shyam', 'noida-to-khatu-shyam', 'delhi-to-jaipur', 'delhi-to-neemrana'],
+  }),
+  'chandigarh-to-katra': createRoute({
+    slug: 'chandigarh-to-katra',
+    origin: 'Chandigarh',
+    destination: 'Katra',
+    distanceKm: 400,
+    duration: '7-8 hours',
+    highway: 'Via Hoshiarpur, Pathankot and Jammu',
+    nightHalt: true,
+    bestTime: 'March to June and September to November for the climb; winter is cold on the track and the upper reaches can see snow, while the monsoon makes the path slippery.',
+    localTip: 'From Chandigarh the shorter road runs through Hoshiarpur and Pathankot rather than back down to the Delhi highway. Register for the yatra slip as soon as you reach Katra, since the climb to Bhawan is about 12 km and most pilgrims start it in the evening or before dawn; ponies, palanquins and the helicopter are the alternatives to walking.',
+    suggestedItinerary: [
+      { day: 1, title: 'Chandigarh to Katra', description: 'Morning departure through Rupnagar and Hoshiarpur to Pathankot, then across into Jammu and up to Katra by evening. Collect the yatra registration and rest.' },
+      { day: 2, title: 'Vaishno Devi darshan', description: 'The climb to Bhawan on foot, by pony or by helicopter, darshan at the shrine, and the Bhairavnath temple above it for those who wish, returning to Katra by night.' },
+      { day: 3, title: 'Katra to Chandigarh', description: 'A relaxed morning in Katra, then the return drive through Jammu and Pathankot to Chandigarh by evening.' },
+    ],
+    relatedRoutes: ['delhi-to-katra', 'chandigarh-to-amritsar', 'chandigarh-to-dalhousie', 'amritsar-to-dharamshala'],
+  }),
+  'jaipur-to-katra': createRoute({
+    slug: 'jaipur-to-katra',
+    origin: 'Jaipur',
+    destination: 'Katra',
+    distanceKm: 910,
+    duration: '16-17 hours of driving, taken over two days',
+    highway: 'NH-48 to Delhi, then NH-44 via Ambala and Jammu',
+    nightHalt: true,
+    bestTime: 'Spring and autumn, March to June and September to November, keep both the long drive and the climb comfortable; the plains are fierce in May and June and the track is cold in winter.',
+    localTip: 'The car takes the Jaipur-Delhi highway and then the Grand Trunk Road north, and the sensible pattern is to break each direction with a night in Haryana or Punjab rather than drive through. Katra registers every pilgrim for the climb; book the helicopter well ahead if anyone in the group would rather not walk the 12 km.',
+    suggestedItinerary: [
+      { day: 1, title: 'Jaipur towards Ambala', description: 'Depart Jaipur in the morning on NH-48, skirt Delhi on the expressway and continue up NH-44 to a night halt around Ambala.' },
+      { day: 2, title: 'On to Katra', description: 'Through Ludhiana, Jalandhar and Pathankot into Jammu, climbing to Katra by evening. Collect the yatra slip and rest before the climb.' },
+      { day: 3, title: 'Vaishno Devi darshan', description: 'The climb to Bhawan and darshan at the shrine, with the Bhairavnath temple above for those who wish; back to Katra at night.' },
+      { day: 4, title: 'Katra towards Ambala', description: 'A slow morning in Katra, then the return through Jammu and Pathankot to the same halt in Haryana.' },
+      { day: 5, title: 'Back to Jaipur', description: 'The last leg down NH-44 and NH-48 to Jaipur, arriving by evening.' },
+    ],
+    relatedRoutes: ['delhi-to-katra', 'jaipur-to-pushkar', 'delhi-to-jaipur', 'delhi-to-amritsar'],
+  }),
+  'lucknow-to-katra': createRoute({
+    slug: 'lucknow-to-katra',
+    origin: 'Lucknow',
+    destination: 'Katra',
+    distanceKm: 1050,
+    duration: '18-20 hours of driving, taken over two days',
+    highway: 'Via Bareilly and Moradabad, then NH-44 via Ambala and Jammu',
+    nightHalt: true,
+    bestTime: 'March to June and September to November; the summer plains are hard going and the winter track is cold, with the upper stretch sometimes under snow.',
+    localTip: 'From Lucknow the road runs west through Bareilly and Moradabad and then north on the Grand Trunk Road, and a night halt each way makes the journey a pilgrimage rather than an endurance test. Katra requires the yatra registration before the climb; ponies, palanquins and the helicopter are there for anyone who cannot manage the 12 km on foot.',
+    suggestedItinerary: [
+      { day: 1, title: 'Lucknow towards Ambala', description: 'An early start west through Sitapur, Bareilly and Moradabad, joining the Grand Trunk Road north for a night halt in Haryana.' },
+      { day: 2, title: 'On to Katra', description: 'Through Punjab to Pathankot and Jammu, climbing to Katra by evening; collect the yatra slip and rest.' },
+      { day: 3, title: 'Vaishno Devi darshan', description: 'The climb to Bhawan, darshan at the shrine and the Bhairavnath temple above, returning to Katra at night.' },
+      { day: 4, title: 'Katra towards Ambala', description: 'Leave Katra after breakfast for the return through Jammu and Pathankot to the Haryana halt.' },
+      { day: 5, title: 'Back to Lucknow', description: 'The final leg east through Moradabad and Bareilly to Lucknow by evening.' },
+    ],
+    relatedRoutes: ['delhi-to-katra', 'lucknow-to-ayodhya', 'lucknow-to-varanasi', 'delhi-to-lucknow'],
+  }),
 };
 
 // ═══════════════════════════════════════════

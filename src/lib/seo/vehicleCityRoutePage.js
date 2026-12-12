@@ -171,7 +171,7 @@ export function makeVehicleRoutePage(vehicleSlug) {
       const title = tightenTitle(`${vehicle.type} in ${cityData.name} — ₹${groupDigits(vehicle.lowPrice)}/km`);
       const description = buildFareFirstDescription([
         `${vehicle.capacity} ${vehicle.type.toLowerCase()} ₹${groupDigits(vehicle.lowPrice)}-₹${groupDigits(vehicle.highPrice)}/km`,
-        `${routeCount}+ routes from ${cityData.name}`,
+        ...(routeCount ? [`${routeCount}+ routes from ${cityData.name}`] : []),
         'driver + fuel included',
         '4.9★',
         'call 7668570551',
@@ -246,7 +246,7 @@ export function makeVehicleRoutePage(vehicleSlug) {
       { question: `Which ${v.type.toLowerCase()} seaters are available in ${cityData.name}?`,
         answer: `In ${cityData.name} we offer ${v.fleet.map((f)=>`${f.seats}-seater`).join(', ')} ${v.type.toLowerCase()}s. All are AC with ${v.features.slice(0,3).join(', ').toLowerCase()}${v.popularSeater ? `; the ${v.popularSeater}-seater is the most-booked` : ''}.` },
       { question: `Which are the most popular ${v.type.toLowerCase()} routes from ${cityData.name}?`,
-        answer: `Popular ${v.type.toLowerCase()} routes from ${cityData.name} include ${topDests}. We cover ${cityRoutes.length}+ outstation destinations plus local sightseeing, pilgrimage, wedding and corporate trips.` },
+        answer: `Popular ${v.type.toLowerCase()} routes from ${cityData.name} include ${topDests}. ${cityRoutes.length ? `We cover ${cityRoutes.length}+ outstation destinations plus ` : 'We cover '}local sightseeing, pilgrimage, wedding and corporate trips.` },
       { question: `Do you offer both local and outstation ${v.type.toLowerCase()} in ${cityData.name}?`,
         answer: `Yes. In ${cityData.name} you can book a ${v.type.toLowerCase()} for local sightseeing (8 hours / 80 km day package) or for outstation one-way and round trips charged per kilometre. Multi-day tours with hotel-to-hotel pickup are also available.` },
       { question: `Is there a driver allowance or night charge for ${v.type.toLowerCase()} in ${cityData.name}?`,
@@ -337,7 +337,7 @@ export function makeVehicleRoutePage(vehicleSlug) {
         serviceType: vehicle.serviceType,
         name: `${vehicle.name} in ${cityData.name} — Triveni Cabs`,
         brand: { "@type": "Brand", name: "Triveni Cabs" },
-        description: `Book ${vehicle.capacity.toLowerCase()} AC ${vehicle.type.toLowerCase()} in ${cityData.name}. ${cityRoutes.length}+ routes to ${cityData.popularDestinations?.join(', ')}. From ₹${groupDigits(vehicle.lowPrice)}/km all-inclusive.`,
+        description: `Book ${vehicle.capacity.toLowerCase()} AC ${vehicle.type.toLowerCase()} in ${cityData.name}. ${cityRoutes.length ? `${cityRoutes.length}+ routes to ` : 'Routes to '}${cityData.popularDestinations?.join(', ')}. From ₹${groupDigits(vehicle.lowPrice)}/km all-inclusive.`,
         provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: "Triveni Cabs", telephone: PHONE, url: SITE_URL, priceRange: "₹₹" },
         areaServed: { "@type": "City", name: cityData.name },
         offers: { "@type": "AggregateOffer", lowPrice: String(vehicle.lowPrice), highPrice: String(vehicle.highPrice), priceCurrency: "INR", offerCount: cityRoutes.length },

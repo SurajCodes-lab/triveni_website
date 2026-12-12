@@ -6,6 +6,7 @@ import { cities } from "@/utilis/data";
 import { cityRoutesData, basicCityRoutes } from "@/utilis/cityRoutesData";
 import { getAllTourSlugs } from "@/utilis/religiousTourData";
 import { tempoRoutes, tempoCities } from "@/utilis/tempoTravellerData";
+import { getTempoSeaterCityParams } from "@/utilis/tempoSeaterCityData";
 import { getNcrSlugsForVehicle } from "@/utilis/ncrLocalityData";
 import { chardhamRoutes } from "@/utilis/chardhamData";
 import { getAllSlugs as getAllChardhamYatraSlugs } from "@/utilis/chardhamYatraData";
@@ -887,6 +888,16 @@ export default function sitemap() {
         changeFrequency: 'weekly',
         priority: 0.85,
       });
+    });
+  });
+
+  // New-pages list, phase 3: one page per seater per city, under the city page.
+  getTempoSeaterCityParams().forEach(({ route, seater }) => {
+    urls.push({
+      url: `${baseUrl}/tempo-traveller/${route}/${seater}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'weekly',
+      priority: 0.8,
     });
   });
 

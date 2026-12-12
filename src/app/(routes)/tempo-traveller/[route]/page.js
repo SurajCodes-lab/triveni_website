@@ -10,7 +10,8 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 import { chardhamRoutes, getChardhamExtendedFaqs, DHAM_FACTS } from '@/utilis/chardhamData';
 import { generateTempoMetadata } from '@/lib/seo/metadata-factory';
-import { rateFrom } from '@/utilis/groupVehicleRates';
+import { rateFrom, rateFor } from '@/utilis/groupVehicleRates';
+import { PER_KM, OUTSTATION_MIN_KM, rupees } from '@/utilis/pricing';
 import { generateTempoServiceSchema } from '@/lib/seo/schema-generators';
 import { VERIFIED } from '@/lib/seo/business-rating';
 import { getRatingAndReviews, getYatraReviews } from '@/lib/seo/review-helpers';
@@ -260,11 +261,11 @@ export async function generateMetadata({ params }) {
       // question with the rate card's day price for a 12-seater (₹24/km on the
       // 300 km minimum, ₹6,900) instead of the per-kilometre range the page
       // showed before, which did not match the rate card. Title under 60 chars.
-      title: tightenTitle(`Tempo Traveller in ${cityData.name} ₹6,900 a Day, 12-Seater | Hire`),
+      title: tightenTitle(`Tempo Traveller in ${cityData.name} ${rupees(OUTSTATION_MIN_KM * PER_KM.tempo)} a Day, 12-Seater | Hire`),
       description: tightenDescription(buildFareFirstDescription([
-        `12-seater tempo traveller in ${cityData.name} ₹6,900 a day (300 km at ₹25/km)`,
+        `12-seater tempo traveller in ${cityData.name} ${rupees(OUTSTATION_MIN_KM * PER_KM.tempo)} a day (${OUTSTATION_MIN_KM} km at ₹${PER_KM.tempo}/km)`,
         '17 and 26 seater on request',
-        `${routeCount}+ routes from ${cityData.name}`,
+        ...(routeCount ? [`${routeCount}+ routes from ${cityData.name}`] : []),
         'driver + fuel included, tolls extra',
         'call 7668570551'
       ])),
@@ -282,8 +283,8 @@ export async function generateMetadata({ params }) {
         canonical: `https://www.trivenicabs.in/tempo-traveller/${route}`,
       },
       openGraph: {
-        title: `Tempo Traveller from ${cityData.name} | ${routeCount} Destinations | Book Online`,
-        description: `${cityData.tagline} - Book tempo traveller from ${cityData.name} to ${cityData.popularDestinations.join(', ')} and more. ₹24-40/km all-inclusive.`,
+        title: `Tempo Traveller from ${cityData.name} | ${routeCount ? `${routeCount} Destinations | ` : ''}Book Online`,
+        description: `${cityData.tagline} - Book tempo traveller from ${cityData.name} to ${cityData.popularDestinations.join(', ')} and more. ₹${PER_KM.tempo}-₹${rateFor('deluxe', 26).range[1]}/km, fuel and driver included.`,
         url: `https://www.trivenicabs.in/tempo-traveller/${route}`,
         type: 'website',
         locale: 'en_IN',
@@ -300,7 +301,7 @@ export async function generateMetadata({ params }) {
       },
       twitter: {
         card: 'summary_large_image',
-        title: `Tempo Traveller from ${cityData.name} | ${routeCount} Destinations | ₹24/km`,
+        title: `Tempo Traveller from ${cityData.name} | ${routeCount ? `${routeCount} Destinations | ` : ''}₹${PER_KM.tempo}/km`,
         description: `${cityData.tagline} | Book tempo traveller to ${cityData.popularDestinations.join(', ')} | Call +91-7668570551`,
         site: '@trivenicabs',
         images: ['/images/tempo_hero_section.jpg'],
@@ -619,8 +620,8 @@ export default async function TempoTravellerRoutePage({ params }) {
       "areaServed": { "@type": "City", "name": cityData.name },
       "offers": {
         "@type": "AggregateOffer",
-        "lowPrice": "23",
-        "highPrice": "35",
+        "lowPrice": String(PER_KM.tempo),
+        "highPrice": String(rateFor('deluxe', 26).range[1]),
         "priceCurrency": "INR",
         "offerCount": cityRoutes.length
       },

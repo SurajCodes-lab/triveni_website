@@ -62,7 +62,7 @@ export default function VehicleCityPictorialClient({ data }) {
           { name: v.heroLabel, href: v.hubHref },
           { name: cityData.name },
         ]}
-        badge={`${cityData.region} · ${routes.length}+ routes`}
+        badge={routes.length > 0 ? `${cityData.region} · ${routes.length}+ routes` : cityData.region}
         h1={`${v.heroLabel} in ${cityData.name}`}
         tagline={cityData.tagline}
         lead={`${cityData.description} Book a ${v.capacity.toLowerCase()} air-conditioned ${v.type.toLowerCase()} with an experienced driver — fuel included, transparent per-kilometre pricing, and the same vehicle with you for the whole trip.`}
@@ -82,7 +82,7 @@ export default function VehicleCityPictorialClient({ data }) {
         <strong className="text-slate-900">₹{groupDigits(v.lowPrice)} to ₹{groupDigits(v.highPrice)} per kilometre</strong>{' '}
         depending on the seater, or <strong className="text-slate-900">{v.localRate}</strong> for a local
         day package covering {v.localKm}. Fuel and an experienced driver are included; tolls, parking and
-        state permits are billed at actuals. We run {routes.length}+ outstation routes from {cityData.name}
+        state permits are billed at actuals. {routes.length > 0 ? <>We run {routes.length}+ outstation routes from {cityData.name}</> : <>We run outstation trips from {cityData.name}</>}
         {cityData.popularDestinations?.length ? `, most often to ${cityData.popularDestinations.slice(0, 3).join(', ')}` : ''}.
       </QuickAnswer>
 

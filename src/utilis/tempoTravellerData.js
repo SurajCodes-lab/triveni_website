@@ -384,6 +384,43 @@ export const tempoCities = {
     accentColor: 'sky',
     popularDestinations: ['McLeodganj', 'Dalhousie', 'Khajjiar'],
     highlights: ['Tibetan Town', '6 Routes', 'Dhauladhar Views']
+  },
+  // New-pages list, phase 3 (12 December 2026): two cities the group-vehicle
+  // families did not reach. No route array yet, so no route pages are
+  // generated for them; the city, Urbania and Maharaja pages and the per-seater
+  // pages read these records. Gwalior has no photograph in the image bank, so
+  // its hero is the fleet photograph the vehicle pages use.
+  Bikaner: {
+    slug: 'bikaner',
+    name: 'Bikaner',
+    tagline: 'Junagarh, the havelis and the camel country of the Thar',
+    description: 'The desert city of Junagarh Fort, Rampuria havelis and the Karni Mata temple at Deshnok. Group vehicles for Jaipur, Jodhpur and Jaisalmer.',
+    icon: '🐪',
+    landmark: 'Junagarh Fort',
+    region: 'Rajasthan',
+    state: 'Rajasthan',
+    image: '/images/sightseeing/Bikaner/Bikaner_hero_section.jpg',
+    color: 'from-amber-500 via-orange-500 to-red-500',
+    bgGradient: 'from-amber-900/90 via-orange-900/80 to-red-900/90',
+    accentColor: 'amber',
+    popularDestinations: ['Jaipur', 'Jodhpur', 'Jaisalmer'],
+    highlights: ['Junagarh Fort', 'Karni Mata Temple', 'Desert Circuit']
+  },
+  Gwalior: {
+    slug: 'gwalior',
+    name: 'Gwalior',
+    tagline: 'The fort city on the Agra road',
+    description: 'Gwalior Fort, Jai Vilas Palace and the road on to Orchha and Khajuraho. Group vehicles for Agra, Jhansi and Delhi.',
+    icon: '🏰',
+    landmark: 'Gwalior Fort',
+    region: 'Madhya Pradesh',
+    state: 'Madhya Pradesh',
+    image: '/images/tempo/17_seater.jpg',
+    color: 'from-stone-500 via-amber-600 to-orange-600',
+    bgGradient: 'from-stone-900/90 via-amber-900/80 to-orange-900/90',
+    accentColor: 'amber',
+    popularDestinations: ['Agra', 'Jhansi', 'Orchha'],
+    highlights: ['Gwalior Fort', 'Jai Vilas Palace', 'Orchha and Khajuraho']
   }
 };
 

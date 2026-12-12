@@ -120,7 +120,8 @@ function Eyebrow({ children }) {
 function SectionHeading({ kicker, title, desc, align = "center" }) {
   return (
     <div
-  className={`${cn(align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl text-left")} reveal-up`}>
+ 
+ className={`${cn(align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl text-left")} reveal-up`}>
       {align === "center" ? <div className="flex justify-center"><Eyebrow>{kicker}</Eyebrow></div> : <Eyebrow>{kicker}</Eyebrow>}
       <h2 className="font-display-serif mt-5 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.1] tracking-tight">{title}</h2>
       {desc && <p className="mt-4 text-white/60 leading-relaxed">{desc}</p>}
@@ -386,7 +387,7 @@ export default function VehicleSeaterClient({ data, jsonLd }) {
       <section className="relative py-24 lg:py-32">
         <Aurora className="h-72 w-72" color={`${data.accent}33`} style={{ top: "12%", left: "-4%" }} />
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <SectionHeading kicker="Where we operate" title="Available across 50+ cities" desc="City-wise landing pages for every variant are being rolled out per the SEO expansion plan." />
+          <SectionHeading kicker="Where we operate" title={data.citiesTitle || "Available across 50+ cities"} desc={data.citiesDesc || "City-wise landing pages for every variant are being rolled out per the SEO expansion plan."} />
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             {data.cities.map((c, i) => (
               <span key={c} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-all duration-300 hover:border-amber-400/40 hover:bg-white/[0.07] hover:text-white reveal-up">
@@ -395,12 +396,12 @@ export default function VehicleSeaterClient({ data, jsonLd }) {
             ))}
           </div>
 
-          <PopularRoutes routes={data.routes} accent={data.accent} limit={6} title="Popular Delhi-origin routes" />
+          <PopularRoutes routes={data.routes} accent={data.accent} limit={6} title={data.routesTitle || "Popular Delhi-origin routes"} />
 
           <div className="mt-10 rounded-[2rem] ring-1 ring-inset ring-white/10 bg-[#0B1224] p-7 sm:p-8">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/15 ring-1 ring-amber-400/20 text-amber-300"><FaRoute className="h-5 w-5" /></span>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">All Delhi-origin routes</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">{data.routesLabel || "All Delhi-origin routes"}</span>
             </div>
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-3">
               {data.routes.map((r) => (
