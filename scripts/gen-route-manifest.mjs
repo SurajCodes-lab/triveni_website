@@ -69,6 +69,7 @@ const families = {
   'bus-routes': fam('/bus-routes'),
   'sightseeing': fam('/sightseeing'),
   'railway-station-taxi': fam('/railway-station-taxi'),
+  'bus-hire': fam('/bus-hire'),
   // single-segment pages (city hubs, corridors, guides) — everything at the root
   root: sorted.filter((p) => p.startsWith('/') && !p.slice(1).includes('/') && !p.includes('.')).map((p) => p.slice(1)),
 };
@@ -88,6 +89,9 @@ const clientSlugs = {
   // page only where one is built, which the client can decide only if the
   // family is enumerated here. ~130 slugs.
   'distance': families['distance'],
+  // Phase 4 of the new-pages list: the other-vehicle strip offers /bus-hire/<city>
+  // and must be able to deny it where no such page is built.
+  'bus-hire': families['bus-hire'],
   // root pages that link builders synthesise from a city name
   rootPatterns: families.root.filter((r) => /-travel-guide$|-shopping-guide$|-food-tour$|^places-to-visit-near-|^how-to-reach-|^weekend-getaways-from-|^things-to-do-in-/.test(r)),
   // Week 48: every other single-segment page except the corridors (/a-to-b), so

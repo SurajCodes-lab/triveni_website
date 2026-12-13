@@ -29,6 +29,10 @@ import TempoCityAnswer from '@/components/tempo/TempoCityAnswer';
 // vehicle-page factory and renders its own client, which is why it needed
 // wiring separately from force-urbania and maharaja.
 import { getGroupVehicleCityLocal } from '@/utilis/groupVehicleCityLocal';
+// New-pages list, phases 3 and 4: the per-seater pages under this city and the
+// bus-hire page for it, linked from here so each has an inbound link from its parent.
+import { TEMPO_SEATER_CITY_SLUGS, TEMPO_SEATER_KEYS } from '@/utilis/tempoSeaterCityData';
+import { BUS_HIRE_CITY_SLUGS } from '@/utilis/busHireCities';
 import { getGroupVehicleProfile } from '@/utilis/groupVehicleProfile';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
@@ -588,7 +592,9 @@ export default async function TempoTravellerRoutePage({ params }) {
       cityData: cityData,
       routes: cityRoutes,
       fleet: tempoFleet,
-      allCities: allCitiesData
+      allCities: allCitiesData,
+      seaterLinks: TEMPO_SEATER_CITY_SLUGS.includes(route) ? TEMPO_SEATER_KEYS.map((k) => ({ label: `${k} seater in ${cityData.name}`, href: `/tempo-traveller/${route}/${k}-seater` })) : [],
+      busHireHref: BUS_HIRE_CITY_SLUGS.includes(route) ? `/bus-hire/${route}` : null,
     };
 
     // City page schemas

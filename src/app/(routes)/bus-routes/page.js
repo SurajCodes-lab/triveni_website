@@ -2,6 +2,8 @@
 
 import { busFleet, busRoutes } from '@/utilis/busRoutesData';
 import BusMainClient from '@/components/BusMainClient';
+import Link from '@/components/ui/CanonicalLink';
+import { BUS_HIRE_CITY_SLUGS, busHireCityName } from '@/utilis/busHireCities';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getSpeakableSchema, getComparisonSchema } from '@/lib/seo/speakable-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
@@ -437,6 +439,19 @@ export default function BusRoutesPage() {
         ]) }}
       />
       <BusMainClient data={pageData} />
+      {/* New-pages list, phase 4: the bus-hire page for each city, linked from the hub. */}
+      <section className="border-t border-slate-200 bg-slate-50" aria-labelledby="bus-hire-cities">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-700">By city</p>
+          <h2 id="bus-hire-cities" className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">Bus hire in your city</h2>
+          <p className="mt-2 max-w-3xl text-[15px] text-slate-600">The same coach card read for each city: its boarding notes, the routes groups book from it, and the bus stands a coach can meet a party at.</p>
+          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
+            {BUS_HIRE_CITY_SLUGS.map((c) => (
+              <li key={c}><Link href={`/bus-hire/${c}`} className="text-[15px] text-slate-700 underline-offset-4 hover:text-slate-900 hover:underline">{busHireCityName(c)}</Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

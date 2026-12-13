@@ -14,6 +14,9 @@ const FAMILIES = [
   { prefix: 'tempo-traveller', label: 'Tempo Traveller', note: '12 to 26 seater' },
   { prefix: 'force-urbania', label: 'Force Urbania', note: '10 to 17 seater, newer body' },
   { prefix: 'maharaja-tempo-traveller', label: 'Maharaja Tempo Traveller', note: 'reclining pushback seats' },
+  // New-pages list, phase 4: the coach page for the same city. The manifest lists
+  // the bus-hire family, so the guard denies it for a route slug or an unbuilt city.
+  { prefix: 'bus-hire', label: 'Bus & Coach', note: '22 to 56 seater' },
 ];
 
 export default function OtherVehicleStrip({ slug, current = 'tempo-traveller', place = '' }) {

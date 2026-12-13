@@ -229,6 +229,20 @@ export default function TempoCityPage2026({ data, planningGuide = null }) {
         )}
       </Section>
 
+      {/* New-pages list, phases 3 and 4: one page per seater for this city, and the coach page */}
+      {((Array.isArray(data.seaterLinks) && data.seaterLinks.length > 0) || data.busHireHref) && (
+        <Section eyebrow="By size" title={`Tempo traveller sizes in ${city}${data.busHireHref ? ', and the bus' : ''}`} lede="One page per seater for this city, with that size's fare and the trips it suits; the coach page when the group is bigger than 26." width="wide">
+          <ul className="flex flex-wrap gap-2">
+            {(data.seaterLinks || []).map((l) => (
+              <li key={l.href}><Link href={l.href} className="inline-flex items-center rounded-full border border-line bg-canvas px-4 py-2 text-sm font-semibold text-ink hover:bg-canvas-2">{l.label}</Link></li>
+            ))}
+            {data.busHireHref && (
+              <li><Link href={data.busHireHref} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-2 text-sm font-semibold text-ink hover:bg-canvas-2">Bus hire in {city}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></li>
+            )}
+          </ul>
+        </Section>
+      )}
+
       <OtherVehicleStrip slug={cityData.slug} current="tempo-traveller" place="city" />
 
       {/* -------------------------------------------------- other cities */}

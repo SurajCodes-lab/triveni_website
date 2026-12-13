@@ -1,5 +1,6 @@
 // Per-seater tempo traveller pages by city (new-pages list, phase 3, 12 December 2026):
-// /tempo-traveller/{city}/{12|16|17|20|26}-seater for eighteen cities. Each page is
+// /tempo-traveller/{city}/{12|16|17|20|26}-seater for thirty-two cities (eighteen in
+// phase 3, fourteen more in phase 4). Each page is
 // the national seater page's data (vehicleTypeData) read against one city: the
 // city's own record (tempoCities, or the NCR locality dataset for Faridabad,
 // Ghaziabad, Greater Noida and Gurgaon), the corridor pages the site has built
@@ -23,6 +24,9 @@ const TYPE = 'tempo-traveller';
 export const TEMPO_SEATER_CITY_SLUGS = [
   'agra', 'ahmedabad', 'ajmer', 'amritsar', 'ayodhya', 'bikaner', 'chandigarh', 'dehradun', 'delhi',
   'dharamshala', 'faridabad', 'ghaziabad', 'greater-noida', 'gurgaon', 'gwalior', 'haridwar', 'jaipur', 'jaisalmer',
+  // phase 4 (13 December 2026)
+  'jodhpur', 'lucknow', 'manali', 'mathura', 'meerut', 'mount-abu', 'mussoorie', 'nainital', 'noida', 'pushkar',
+  'rishikesh', 'shimla', 'udaipur', 'varanasi',
 ];
 export const TEMPO_SEATER_KEYS = ['12', '16', '17', '20', '26'];
 

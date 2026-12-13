@@ -7,6 +7,7 @@ import { cityRoutesData, basicCityRoutes } from "@/utilis/cityRoutesData";
 import { getAllTourSlugs } from "@/utilis/religiousTourData";
 import { tempoRoutes, tempoCities } from "@/utilis/tempoTravellerData";
 import { getTempoSeaterCityParams } from "@/utilis/tempoSeaterCityData";
+import { BUS_HIRE_CITY_SLUGS } from "@/utilis/busHireCities";
 import { getNcrSlugsForVehicle } from "@/utilis/ncrLocalityData";
 import { chardhamRoutes } from "@/utilis/chardhamData";
 import { getAllSlugs as getAllChardhamYatraSlugs } from "@/utilis/chardhamYatraData";
@@ -898,6 +899,16 @@ export default function sitemap() {
       lastModified: lastContentUpdate,
       changeFrequency: 'weekly',
       priority: 0.8,
+    });
+  });
+
+  // New-pages list, phase 4: bus and coach hire by city.
+  BUS_HIRE_CITY_SLUGS.forEach((city) => {
+    urls.push({
+      url: `${baseUrl}/bus-hire/${city}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     });
   });
 
