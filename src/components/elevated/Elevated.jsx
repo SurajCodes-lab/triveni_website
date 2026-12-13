@@ -1,0 +1,309 @@
+// src/components/elevated/Elevated.jsx
+//
+// Server-rendered primitives in the visual language of the per-seater pages
+// (VehicleSeaterClient): the dark ground, the gradient headline, the price pill,
+// the photo card with a badge and three specs, the stats band, the ring cards.
+// Built for the new-pages list (phase 5) so the bus seater, luxury car, darshan,
+// state and tour-hub pages read as one elevated family without a client bundle:
+// nothing here uses state, so the whole page is in the HTML a crawler fetches.
+import Image from 'next/image';
+import Link from '@/components/ui/CanonicalLink';
+import { Button } from '@/components/ds';
+import { CONTACT } from '@/lib/nav';
+import { VERIFIED } from '@/lib/seo/business-rating';
+import { Phone, Star, CheckCircle2, ArrowRight, ChevronRight, ShieldCheck, Clock } from '@/components/ui/icons';
+import { WhatsAppIcon } from '@/components/ui/icons';
+
+export const wa = (text) => `https://wa.me/917668570551?text=${encodeURIComponent(text)}`;
+const INK = '#070B16';
+
+export function Shell({ children }) {
+  return <div className="relative overflow-hidden bg-[#070B16] text-white selection:bg-amber-400 selection:text-[#070B16]">{children}</div>;
+}
+
+export function Glow({ className = '', color = '#F59E0B55', style = {} }) {
+  return <div aria-hidden="true" className={`pointer-events-none absolute -z-10 rounded-full blur-3xl ${className}`} style={{ background: `radial-gradient(circle, ${color} 0%, transparent 70%)`, ...style }} />;
+}
+
+export function Stars({ className = '' }) {
+  return (
+    <span className={`inline-flex items-center gap-0.5 ${className}`} aria-label={`${VERIFIED.ratingValue} out of 5 stars`}>
+      {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />)}
+    </span>
+  );
+}
+
+export function Crumbs({ items = [] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="mb-9 flex flex-wrap items-center gap-1.5 text-xs text-white/45">
+      <Link href="/" className="hover:text-amber-300">Home</Link>
+      {items.map((c, i) => (
+        <span key={c.href || c.label} className="inline-flex items-center gap-1.5">
+          <span aria-hidden="true">/</span>
+          {i === items.length - 1 || !c.href ? <span className="text-white/80">{c.label}</span> : <Link href={c.href} className="hover:text-amber-300">{c.label}</Link>}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+export function CtaRow({ waText, light = true }) {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button href={CONTACT.phoneHref} variant="primary" data-keep-call><Phone className="h-4 w-4" aria-hidden="true" />Call {CONTACT.phoneDisplay}</Button>
+      <Button href={wa(waText)} variant="whatsapp" target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="h-4 w-4" aria-hidden="true" />WhatsApp the trip</Button>
+    </div>
+  );
+}
+
+/**
+ * The hero: kicker pill, gradient headline, lead, a price pill (or a plain
+ * highlight when no card figure exists), the booking row, and on the right a
+ * photo card with a badge and up to three specs.
+ */
+export function Hero({ crumbs, kicker, title, lead, price, priceUnit = '/km onwards', highlight, highlightNote, bullets = [], image, imageAlt, badge, specs = [], waText, accent = '#F59E0B' }) {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="absolute inset-0 -z-10" style={{ background: `radial-gradient(55% 50% at 12% 8%, ${accent}33 0%, transparent 60%), radial-gradient(45% 45% at 95% 15%, #1e3a8a33 0%, transparent 55%)` }} />
+      <div className="absolute inset-0 -z-10 opacity-[0.035]" style={{ backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
+      <Glow className="h-72 w-72" color={`${accent}55`} style={{ top: '8%', left: '-4%', opacity: 0.5 }} />
+      <Glow className="h-80 w-80" color="#1e3a8a66" style={{ top: '30%', right: '-6%', opacity: 0.4 }} />
+      <div className="mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8 lg:px-12 lg:pb-28 lg:pt-16">
+        <Crumbs items={crumbs} />
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="reveal-up">
+            {kicker && (
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur">
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />{kicker}
+              </span>
+            )}
+            <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[4rem]">
+              <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{title}</span>
+            </h1>
+            <p className="speakable-lead mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">{lead}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {price ? (
+                <div className="flex items-baseline gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
+                  <span className="bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold text-transparent">{price}</span>
+                  <span className="text-sm text-white/55">{priceUnit}</span>
+                </div>
+              ) : highlight ? (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
+                  <span className="bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-lg font-bold text-transparent">{highlight}</span>
+                  {highlightNote && <span className="ml-2 text-sm text-white/55">{highlightNote}</span>}
+                </div>
+              ) : null}
+              <div className="flex items-center gap-2"><Stars /><span className="text-sm text-white/65">{VERIFIED.ratingValue} on Google, {VERIFIED.reviewCount} reviews</span></div>
+            </div>
+            <div className="mt-8"><CtaRow waText={waText} /></div>
+            {bullets.length > 0 && (
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/50">
+                {bullets.map((b) => <span key={b} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />{b}</span>)}
+              </div>
+            )}
+          </div>
+          <div className="relative reveal-up">
+            <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: `linear-gradient(135deg, ${accent}, transparent 70%)` }} />
+            <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <Image src={image} alt={imageAlt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/15 to-transparent" />
+              </div>
+              {badge && <div className="absolute left-4 top-4"><span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{badge}</span></div>}
+              {specs.length > 0 && (
+                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-white/5">
+                  {specs.slice(0, 3).map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <div key={s.label} className="flex flex-col items-center gap-1 px-3 py-4 text-center">
+                        {Icon && <Icon className="h-4 w-4 text-amber-400" aria-hidden="true" />}
+                        <span className="text-sm font-bold text-white">{s.value}</span>
+                        <span className="text-[10px] uppercase tracking-wider text-white/50">{s.label}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            {/* The rating badge sits off the top corner so it never covers the spec tiles along the card's foot. */}
+            <div className="absolute -top-4 -right-3 z-10 rounded-2xl border border-white/15 bg-[#070B16]/80 p-3 shadow-2xl backdrop-blur-xl sm:-right-5">
+              <div className="flex items-center gap-3">
+                <div className="font-display-serif bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold leading-none text-transparent">{VERIFIED.ratingValue}</div>
+                <div><Stars /><div className="mt-0.5 text-[11px] text-white/55">{VERIFIED.reviewCount} reviews</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+    </section>
+  );
+}
+
+export function StatsBand({ stats = [] }) {
+  if (!stats.length) return null;
+  return (
+    <section className="relative border-y border-white/[0.07] bg-white/[0.03]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className={`grid grid-cols-2 divide-white/[0.07] lg:grid-cols-${Math.min(stats.length, 4)} lg:divide-x`}>
+          {stats.map((s) => (
+            <div key={s.label} className="px-6 py-9 text-center lg:text-left">
+              <div className="font-display-serif text-4xl font-bold leading-none sm:text-5xl"><span className="bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">{s.value}</span></div>
+              <div className="mt-2 text-sm text-white/55">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Heading({ kicker, title, desc, align = 'left', as: Tag = 'h2' }) {
+  return (
+    <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
+      {kicker && <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">{kicker}</p>}
+      <Tag className="font-display-serif mt-3 text-3xl font-bold leading-tight sm:text-4xl">{title}</Tag>
+      {desc && <p className="mt-4 text-[15px] leading-relaxed text-white/60">{desc}</p>}
+    </div>
+  );
+}
+
+export function Section({ children, tone = 'plain', className = '', id }) {
+  const bg = tone === 'muted' ? 'border-y border-white/[0.07] bg-white/[0.025]' : '';
+  return <section id={id} className={`relative py-16 lg:py-24 ${bg} ${className}`}><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">{children}</div></section>;
+}
+
+export function Tile({ children, className = '', as: Tag = 'div' }) {
+  return <Tag className={`relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-6 ring-1 ring-inset ring-white/10 ${className}`}>{children}</Tag>;
+}
+
+export function CheckList({ items = [], tone = 'amber' }) {
+  const ring = tone === 'emerald' ? 'text-emerald-400' : 'text-amber-400';
+  return (
+    <ul className="space-y-2.5">
+      {items.map((x) => <li key={x} className="flex items-start gap-3 text-[15px] text-white/80"><CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 ${ring}`} aria-hidden="true" />{x}</li>)}
+    </ul>
+  );
+}
+
+export function KeyValue({ rows = [] }) {
+  return (
+    <div className="overflow-hidden rounded-[2rem] bg-[#0B1224] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/10">
+      <dl className="divide-y divide-white/[0.07]">
+        {rows.map(([k, v]) => (
+          <div key={k} className="flex items-center justify-between gap-4 px-6 py-4">
+            <dt className="text-sm text-white/55">{k}</dt>
+            <dd className="text-right text-sm font-semibold text-white">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+export function Chips({ items = [] }) {
+  if (!items.length) return null;
+  return (
+    <ul className="flex flex-wrap gap-2.5">
+      {items.map((l) => (
+        <li key={l.href || l.label}>
+          {l.href ? (
+            <Link href={l.href} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/85 transition-colors hover:border-amber-400/40 hover:text-amber-200">
+              {l.label}{l.note && <span className="text-xs font-normal text-white/45">· {l.note}</span>}
+            </Link>
+          ) : (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/60">{l.label}{l.note && <span className="text-xs text-white/40">· {l.note}</span>}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function LinkCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' }) {
+  return (
+    <ul className={`grid gap-4 ${cols}`}>
+      {items.map((it) => (
+        <li key={it.href || it.title}>
+          <Link href={it.href} className="group block h-full rounded-[1.5rem] bg-white/[0.03] p-5 ring-1 ring-inset ring-white/10 transition-all hover:-translate-y-0.5 hover:ring-amber-400/40">
+            {it.kicker && <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300">{it.kicker}</p>}
+            <p className="font-display-serif mt-1 text-lg font-bold leading-snug">{it.title}</p>
+            {it.meta && <p className="mt-2 text-[13px] text-white/50">{it.meta}</p>}
+            {it.price && <p className="mt-3 text-sm"><span className="text-white/45">from </span><span className="font-bold text-amber-300">{it.price}</span></p>}
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-white/80 group-hover:text-amber-200">{it.cta || 'Open'}<ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PhotoCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' }) {
+  return (
+    <ul className={`grid gap-4 ${cols}`}>
+      {items.map((it) => {
+        const inner = (
+          <>
+            <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <Image src={it.image} alt={it.alt || it.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070B16]/90 via-[#070B16]/20 to-transparent" />
+              {it.badge && <span className="absolute left-3 top-3 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{it.badge}</span>}
+            </div>
+            <div className="p-4">
+              <p className="font-display-serif text-lg font-bold leading-snug">{it.title}</p>
+              {it.meta && <p className="mt-1 text-[13px] text-white/50">{it.meta}</p>}
+              {it.price && <p className="mt-2 text-sm"><span className="text-white/45">{it.priceLabel || 'from'} </span><span className="font-bold text-amber-300">{it.price}</span></p>}
+              {it.note && <p className="mt-2 text-[13px] text-white/55">{it.note}</p>}
+            </div>
+          </>
+        );
+        const cls = 'group block h-full overflow-hidden rounded-[1.75rem] bg-white/[0.03] ring-1 ring-inset ring-white/10 transition-all hover:ring-amber-400/40';
+        return <li key={it.href || it.title}>{it.href ? <Link href={it.href} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}</li>;
+      })}
+    </ul>
+  );
+}
+
+export function FaqGrid({ faqs = [], kicker = 'Before you book', title }) {
+  if (!faqs.length) return null;
+  return (
+    <Section tone="muted">
+      <Heading kicker={kicker} title={title} />
+      <div className="mt-10 grid items-start gap-3 lg:grid-cols-2">
+        {faqs.map((f, i) => (
+          <details key={f.question} className="group rounded-2xl bg-white/[0.03] p-5 ring-1 ring-inset ring-white/10 open:ring-amber-400/30" open={i === 0}>
+            <summary className={`cursor-pointer list-none text-base font-bold leading-relaxed text-white marker:content-none [&::-webkit-details-marker]:hidden ${i === 0 ? 'speakable-faq-first' : ''}`}>{f.question}</summary>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/65">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function TrustRow() {
+  return (
+    <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/55">
+      <li className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-amber-400" aria-hidden="true" />{VERIFIED.ratingValue} on Google, {VERIFIED.reviewCount} reviews</li>
+      <li className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-amber-400" aria-hidden="true" />Verified drivers</li>
+      <li className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-amber-400" aria-hidden="true" />Dispatch answers 24x7</li>
+    </ul>
+  );
+}
+
+export function CtaBand({ title, lede, waText, secondary }) {
+  return (
+    <section className="relative overflow-hidden py-20">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500" />
+      <div className="mx-auto max-w-4xl px-5 text-center text-[#070B16]">
+        <h2 className="font-display-serif text-3xl font-bold md:text-5xl">{title}</h2>
+        {lede && <p className="mx-auto mt-4 max-w-xl text-lg text-[#070B16]/75">{lede}</p>}
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button href={CONTACT.phoneHref} variant="secondary" data-keep-call className="bg-[#070B16] text-white hover:bg-[#0B1224]"><Phone className="h-4 w-4" aria-hidden="true" />Call {CONTACT.phoneDisplay}</Button>
+          <Button href={wa(waText)} variant="whatsapp" target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="h-4 w-4" aria-hidden="true" />WhatsApp us</Button>
+          {secondary && <Button href={secondary.href} variant="ghost" className="text-[#070B16] hover:bg-[#070B16]/10">{secondary.label}<ChevronRight className="h-4 w-4" aria-hidden="true" /></Button>}
+        </div>
+      </div>
+    </section>
+  );
+}

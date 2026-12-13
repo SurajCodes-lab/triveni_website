@@ -8,6 +8,11 @@ import { getAllTourSlugs } from "@/utilis/religiousTourData";
 import { tempoRoutes, tempoCities } from "@/utilis/tempoTravellerData";
 import { getTempoSeaterCityParams } from "@/utilis/tempoSeaterCityData";
 import { BUS_HIRE_CITY_SLUGS } from "@/utilis/busHireCities";
+import { getBusSeaterCityParams } from "@/utilis/busHireCityData";
+import { getLuxuryParams } from "@/utilis/luxuryCarData";
+import { DARSHAN_SLUGS } from "@/utilis/darshanCabData";
+import { STATE_SLUGS } from "@/utilis/stateHubData";
+import { TOUR_HUB_CITY_SLUGS } from "@/utilis/tourPackagesFromCityData";
 import { getNcrSlugsForVehicle } from "@/utilis/ncrLocalityData";
 import { chardhamRoutes } from "@/utilis/chardhamData";
 import { getAllSlugs as getAllChardhamYatraSlugs } from "@/utilis/chardhamYatraData";
@@ -910,6 +915,25 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.85,
     });
+  });
+
+  // New-pages list, phase 5: coach sizes by NCR city, luxury cars, darshan cabs,
+  // the state hubs both ways, and the tour hubs by departure city.
+  getBusSeaterCityParams().forEach(({ city, seater }) => {
+    urls.push({ url: `${baseUrl}/bus-hire/${city}/${seater}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.8 });
+  });
+  getLuxuryParams().forEach(({ slug }) => {
+    urls.push({ url: `${baseUrl}/luxury-car-rental/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+  DARSHAN_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/darshan-cab/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+  STATE_SLUGS.forEach((state) => {
+    urls.push({ url: `${baseUrl}/taxi-service/${state}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+    urls.push({ url: `${baseUrl}/cabs-from-delhi-to-${state}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+  TOUR_HUB_CITY_SLUGS.forEach((city) => {
+    urls.push({ url: `${baseUrl}/tour-packages-from-${city}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
   });
 
   // Group airport transfer — the capacity-led counterpart to the two

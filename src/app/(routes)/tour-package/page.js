@@ -3,6 +3,8 @@ import { tourDetails } from '@/utilis/data';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { HubSection, HubTable, HubAnswer, HubFaq, hubFaqSchema } from '@/components/hubs/HubDetail';
 import Link from '@/components/ui/CanonicalLink';
+import { TOUR_HUB_CITY_SLUGS } from '@/utilis/tourPackagesFromCityData';
+import { busHireCityName } from '@/utilis/busHireCities';
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
@@ -193,6 +195,18 @@ export default function Page() {
           />
         </HubSection>
       </CategoryHubClient>
+
+      {/* New-pages list, phase 5: every departing trip, by city. */}
+      <section className="border-t border-slate-200 bg-slate-50" aria-labelledby="tours-by-city">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-700">By departure city</p>
+          <h2 id="tours-by-city" className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">Tour packages from your city</h2>
+          <p className="mt-2 max-w-3xl text-[15px] text-slate-600">Every package, yatra, same-day trip and round trip the site publishes from the city, on one page.</p>
+          <ul className="mt-6 flex flex-wrap gap-2.5">
+            {TOUR_HUB_CITY_SLUGS.map((c) => <li key={c}><Link href={`/tour-packages-from-${c}`} className="inline-flex items-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-amber-400">From {busHireCityName(c)}</Link></li>)}
+          </ul>
+        </div>
+      </section>
 
       <HubFaq items={tourFaqs} />
     </>

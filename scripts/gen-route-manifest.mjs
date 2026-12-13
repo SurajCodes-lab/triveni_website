@@ -70,6 +70,9 @@ const families = {
   'sightseeing': fam('/sightseeing'),
   'railway-station-taxi': fam('/railway-station-taxi'),
   'bus-hire': fam('/bus-hire'),
+  'luxury-car-rental': fam('/luxury-car-rental'),
+  'darshan-cab': fam('/darshan-cab'),
+  'taxi-service': fam('/taxi-service'),
   // single-segment pages (city hubs, corridors, guides) — everything at the root
   root: sorted.filter((p) => p.startsWith('/') && !p.slice(1).includes('/') && !p.includes('.')).map((p) => p.slice(1)),
 };

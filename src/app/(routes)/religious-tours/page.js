@@ -1,6 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
 import { religiousTours } from '@/utilis/religiousTourData';
+import { DARSHAN_SLUGS, DARSHAN_NAMES } from '@/utilis/darshanCabData';
 import { tourShortName } from '@/utilis/directAnswers';
 // Centralized icon imports for better bundle optimization
 import { Calendar, MapPin, Star, ChevronRight, Phone, Shield, Clock, Users, Heart } from '@/components/ui/icons';
@@ -370,6 +371,17 @@ export default function ReligiousToursPage() {
                 <ChevronRight className="w-5 h-5" />
               </Link>
             </div>
+          </div>
+        </section>
+        {/* New-pages list, phase 5: a darshan cab for each temple town, linked from the pilgrimage hub. */}
+        <section className="border-t border-stone-200 bg-stone-50" aria-labelledby="darshan-cabs">
+          <div className="mx-auto max-w-6xl px-4 py-12">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-700">Local darshan</p>
+            <h2 id="darshan-cabs" className="mt-2 text-2xl font-extrabold text-stone-900 md:text-3xl">A darshan cab for the temple town</h2>
+            <p className="mt-2 max-w-3xl text-[15px] text-stone-600">A car and driver for the day in the town itself, or from the nearest city, at the published local package and per-km rate.</p>
+            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
+              {DARSHAN_SLUGS.map((s) => <li key={s}><Link href={`/darshan-cab/${s}`} className="text-[15px] text-stone-700 underline-offset-4 hover:text-stone-900 hover:underline">{DARSHAN_NAMES[s]}</Link></li>)}
+            </ul>
           </div>
         </section>
       </div>

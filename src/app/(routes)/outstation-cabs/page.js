@@ -30,6 +30,7 @@ import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 import { fareFor, rupees, OUTSTATION_MIN_KM, PER_KM } from '@/utilis/pricing';
 import { getDistanceRoute } from '@/utilis/distanceData';
+import { STATE_SLUGS, STATE_NAMES } from '@/utilis/stateHubData';
 
 export const revalidate = 3600;
 
@@ -617,6 +618,23 @@ export default function OutstationCabsPage() {
                 ))}
               </div>
             )}
+          </div>
+        </section>
+        {/* New-pages list, phase 5: the state hubs, both ways round. */}
+        <section className="border-t border-slate-800 bg-slate-950" aria-labelledby="state-hubs">
+          <div className="mx-auto max-w-6xl px-4 py-12">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-400">By state</p>
+            <h2 id="state-hubs" className="mt-2 text-2xl font-extrabold text-white md:text-3xl">Cabs from Delhi, and taxis across each state</h2>
+            <p className="mt-2 max-w-3xl text-[15px] text-slate-400">Every corridor into the state with its distance and fare, and every city the site serves inside it.</p>
+            <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+              {STATE_SLUGS.map((s) => (
+                <li key={s} className="text-[15px] text-slate-300">
+                  <Link href={`/cabs-from-delhi-to-${s}`} className="font-semibold text-white underline-offset-4 hover:text-amber-300 hover:underline">Delhi to {STATE_NAMES[s]}</Link>
+                  <span className="text-slate-600"> · </span>
+                  <Link href={`/taxi-service/${s}`} className="underline-offset-4 hover:text-amber-300 hover:underline">taxis in {STATE_NAMES[s]}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

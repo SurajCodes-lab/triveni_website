@@ -25,6 +25,8 @@ export const BUS_HIRE_CITY_SLUGS = [
   'agra', 'ahmedabad', 'ajmer', 'amritsar', 'ayodhya', 'bikaner', 'chandigarh', 'dehradun', 'delhi', 'dharamshala',
   'faridabad', 'ghaziabad', 'greater-noida', 'gurgaon', 'gwalior', 'haridwar', 'jaipur', 'jaisalmer', 'jodhpur', 'lucknow',
   'manali', 'mathura', 'meerut', 'mount-abu', 'mussoorie', 'nainital', 'noida', 'pushkar', 'rishikesh', 'shimla',
+  // phase 5
+  'udaipur', 'varanasi',
 ];
 
 const slugify = (s) => String(s || '').toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -140,9 +142,11 @@ export function getBusHireCityData(citySlug) {
     `Bus and coach hire in ${city.displayName}: ${smallest.seats} to ${largest.seats} seater AC coaches from ₹${smallest.from}/km, ${OUTSTATION_MIN_KM} km a day minimum (${rupees(smallest.dayFare)} a day); fuel and AC included, tolls extra. Call 7668570551.`,
   );
 
+  // phase 5: the coach-size pages under this city, where the city has them
+  const seaterPages = BUS_SEATER_CITY_SLUGS.includes(citySlug) ? BUS_SEATER_KEYS.map((k) => ({ seats: Number(k), href: `/bus-hire/${citySlug}/${k}-seater` })) : [];
   return {
     slug, citySlug, city, fleet, smallest, largest, floor: BUS_RATE_FLOOR, ceiling: BUS_RATE_CEILING,
-    busFrom, corridors, stands, local, seaterLinks, tempoHref, intro, faqs, pickupLine,
+    busFrom, corridors, stands, local, seaterLinks, tempoHref, intro, faqs, pickupLine, seaterPages,
     otherCities: BUS_HIRE_CITY_SLUGS.filter((s) => s !== citySlug).map((s) => ({ slug: s, name: resolveTempoSeaterCity(s)?.displayName || titleCase(s) })),
     meta: { title, description, keywords: `bus hire ${city.displayName.toLowerCase()}, bus on rent in ${city.displayName.toLowerCase()}, coach hire ${city.displayName.toLowerCase()}, bus rental ${city.displayName.toLowerCase()}, luxury bus hire ${city.displayName.toLowerCase()}, volvo bus on rent ${city.displayName.toLowerCase()}, mini bus hire ${city.displayName.toLowerCase()}, bus for wedding ${city.displayName.toLowerCase()}, bus for school trip ${city.displayName.toLowerCase()}` },
   };
@@ -221,6 +225,137 @@ export function buildBusHireCityJsonLd(d, { aggregateRating, review } = {}) {
       howTo,
       article,
       ...(place ? [place] : []),
+    ],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Phase 5 (13 December 2026): one page per coach size for the six NCR cities,
+// /bus-hire/{city}/{22|27|35|41|45|49|56}-seater. The page is the city page's
+// data read for one coach: the card's band, driver allowance and local minimum
+// for that size, the day figure on the published minimum, the other sizes in
+// the city, and the city's routes, stands and notes.
+export const BUS_SEATER_CITY_SLUGS = ['delhi', 'faridabad', 'ghaziabad', 'greater-noida', 'gurgaon', 'noida'];
+export const BUS_SEATER_KEYS = ['22', '27', '35', '41', '45', '49', '56'];
+
+export function getBusSeaterCityParams() {
+  const out = [];
+  for (const city of BUS_SEATER_CITY_SLUGS) for (const k of BUS_SEATER_KEYS) out.push({ city, seater: `${k}-seater` });
+  return out;
+}
+
+export function isBusSeaterKey(seater) {
+  const m = /^(\d+)-seater$/.exec(String(seater || ''));
+  return !!m && BUS_SEATER_KEYS.includes(m[1]);
+}
+
+const kindOf = (name) => String(name).replace(/^\d+\s*Seater\s*/i, '');
+
+export function getBusSeaterCityData(citySlug, seater) {
+  if (!BUS_SEATER_CITY_SLUGS.includes(citySlug) || !isBusSeaterKey(seater)) return null;
+  const base = getBusHireCityData(citySlug);
+  if (!base) return null;
+  const seats = Number(seater.replace('-seater', ''));
+  const coach = base.fleet.find((b) => b.seats === seats);
+  if (!coach) return null;
+  const c = base.city;
+  const name = c.displayName;
+  const kind = kindOf(coach.name);
+  const slug = `bus-hire/${citySlug}/${seater}`;
+  const localMin = coach.localMinimum.replace(' (8 hrs / 100 km)', '');
+  const routes = base.busFrom.length ? base.busFrom : base.corridors;
+  const destNames = routes.slice(0, 6).map((r) => r.name);
+  const otherSizes = base.fleet.filter((b) => b.seats !== seats).map((b) => ({ ...b, href: BUS_SEATER_KEYS.includes(String(b.seats)) ? `/bus-hire/${citySlug}/${b.seats}-seater` : null }));
+  const idx = base.fleet.findIndex((b) => b.seats === seats);
+  const smaller = idx > 0 ? base.fleet[idx - 1] : null;
+  const larger = idx < base.fleet.length - 1 ? base.fleet[idx + 1] : null;
+  const otherCities = BUS_SEATER_CITY_SLUGS.filter((s) => s !== citySlug).map((s) => ({ slug: s, name: resolveTempoSeaterCity(s)?.displayName || titleCase(s), href: `/bus-hire/${s}/${seater}` }));
+
+  const intro =
+    `A ${seats}-seater ${kind.toLowerCase()} in ${name} carries ${coach.capacity.toLowerCase()} and is the card's size for ${coach.idealFor.toLowerCase()}. ` +
+    `Outstation hire from ${name} is ${coach.band}, billed on the distance both ways with a ${OUTSTATION_MIN_KM} km a day minimum, so a full day out of ${name} starts at ${rupees(coach.dayFare)}; ` +
+    `the driver's allowance is ${coach.driverAllowance}, and a local day inside the city on the 8-hour, 100 km package is ${localMin}. Fuel and AC are in the rate; tolls, parking and state permits are at actual.`;
+
+  const faqs = [
+    {
+      question: `How much does a ${seats} seater bus cost in ${name}?`,
+      answer: `Outstation hire from ${name} is ${coach.band} for the ${seats}-seater, billed on the distance both ways with a ${OUTSTATION_MIN_KM} km a day minimum, so a full day starts at ${rupees(coach.dayFare)} before the driver's allowance of ${coach.driverAllowance}. Fuel and AC are in the rate; tolls, parking and state permits are at actual and listed before travel.`,
+    },
+    {
+      question: `What does a ${seats} seater cost for a day inside ${name}?`,
+      answer: `${localMin} on the card's 8-hour, 100 km local package, with extra hours and kilometres at the coach's published rate. Once the day leaves the city, the outstation rate and the ${OUTSTATION_MIN_KM} km minimum apply instead.`,
+    },
+    {
+      question: `Is the ${seats} seater the right size, or should I go up or down?`,
+      answer: `${coach.capacity} is the ${seats}-seater's capacity; it is the card's pick for ${coach.idealFor.toLowerCase()}.${smaller ? ` The ${smaller.seats}-seater below it is ${smaller.band} for ${smaller.idealFor.toLowerCase()}.` : ''}${larger ? ` The ${larger.seats}-seater above it is ${larger.band} for ${larger.idealFor.toLowerCase()}.` : ''} Every size is quoted on the same basis, so the choice is the headcount and the luggage.`,
+    },
+    { question: `Where in ${name} does the ${seats} seater pick up?`, answer: `Anywhere a coach can stand: ${base.pickupLine}${base.stands.length ? `, and the ${base.stands.map((s) => s.name).join(' and ')} for groups arriving by road` : ''}. The pickup point and time are agreed in writing when you book.` },
+    { question: `Is a one-way ${seats} seater from ${name} cheaper than a round trip?`, answer: `No. A coach is billed for the distance both ways whether or not the group returns in it, because it comes back empty; the ${OUTSTATION_MIN_KM} km a day minimum applies either way, and a multi-day trip adds the driver's allowance for each night away.` },
+    ...(base.local && (base.local.boarding || base.local.terrain) ? [{ question: `Anything to plan for with a coach in ${name}?`, answer: [base.local.boarding, base.local.terrain].filter(Boolean).join(' ') }] : []),
+    ...(destNames.length ? [{ question: `Where do groups take a ${seats} seater from ${name}?`, answer: `The journeys booked most are ${destNames.join(', ')}. ${base.busFrom.length ? 'Each has its own bus page with the distance, the drive and the fare for every coach.' : 'Each corridor page on this site gives the distance and the fare for every vehicle, the coaches included.'}` }] : []),
+    { question: 'What is included in the per-kilometre rate?', answer: `Fuel, AC and the coach. The driver's allowance of ${coach.driverAllowance} is added per day; tolls, parking, state permits and entry taxes are at actual, itemised on the quote. GST invoice on request.` },
+  ];
+
+  const title = tightenTitle(`${seats} Seater Bus on Rent in ${name} ₹${coach.from}/km`);
+  const description = tightenDescription(`${seats} seater ${kind.toLowerCase()} on rent in ${name}: ${coach.band}, ${OUTSTATION_MIN_KM} km a day minimum (${rupees(coach.dayFare)} a day), driver allowance ${coach.driverAllowance}; fuel and AC included, tolls extra. Call 7668570551.`);
+
+  return { ...base, slug, seats, seater, coach, kind, localMin, otherSizes, smaller, larger, otherCities, intro, faqs, meta: { title, description, keywords: `${seats} seater bus on rent ${name.toLowerCase()}, ${seats} seater bus hire ${name.toLowerCase()}, ${seats} seater ${kind.toLowerCase()} ${name.toLowerCase()}, ${seats} seater bus rental ${name.toLowerCase()} per km, bus hire ${name.toLowerCase()}` } };
+}
+
+export function buildBusSeaterCityMetadata(citySlug, seater) {
+  const d = getBusSeaterCityData(citySlug, seater);
+  if (!d) return { title: 'Triveni Cabs™' };
+  const url = `${SITE_URL}/${d.slug}`;
+  const image = `${SITE_URL}${d.coach.image}`;
+  const ogTitle = `${d.seats} Seater Bus on Rent in ${d.city.displayName} — ${d.coach.band} | Triveni Cabs™`;
+  return {
+    title: d.meta.title, description: d.meta.description, keywords: d.meta.keywords,
+    authors: [{ name: 'Triveni Cabs™' }], creator: 'Triveni Cabs™', publisher: 'Triveni Cabs™',
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical: `/${d.slug}` },
+    openGraph: { title: ogTitle, description: d.meta.description, type: 'website', locale: 'en_IN', url, siteName: 'Triveni Cabs™', images: [{ url: image, width: 1200, height: 630, alt: `${d.coach.name} on rent in ${d.city.displayName}` }] },
+    twitter: { card: 'summary_large_image', title: ogTitle, description: d.meta.description, site: '@trivenicabs', creator: '@trivenicabs', images: [image] },
+    robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  };
+}
+
+export function buildBusSeaterCityJsonLd(d, { aggregateRating, review } = {}) {
+  const url = `${SITE_URL}/${d.slug}`;
+  const today = getContentUpdatedOn(`/${d.slug}`) || getTodayDate();
+  const c = d.city;
+  const speakable = getSpeakableSchema(['.speakable-headline', '.speakable-lead', '.speakable-faq-first']);
+  const howTo = getHowToSchema({
+    name: `How to book a ${d.seats} seater bus in ${c.displayName}`,
+    description: `Four steps from enquiry to boarding in ${c.displayName}.`,
+    totalTime: 'PT5M',
+    steps: [
+      { name: 'Share the trip', text: `Call 7668570551 or WhatsApp the dates, the pickup point in ${c.displayName}, the destination and the headcount.` },
+      { name: 'Get the quote', text: `The ${d.seats}-seater is ${d.coach.band} on the distance both ways with a ${OUTSTATION_MIN_KM} km a day minimum; the driver's allowance of ${d.coach.driverAllowance} and the tolls are listed separately.` },
+      { name: 'Confirm in writing', text: 'Approve the written quote; the coach and driver are assigned and the details shared before travel.' },
+      { name: 'Board', text: `The coach reports at the agreed point in ${c.displayName} at the agreed time.` },
+    ],
+  });
+  const article = getArticleSchema({ slug: d.slug, headline: `${d.seats} seater bus on rent in ${c.displayName}: fare, capacity and where it goes`, description: d.meta.description, image: d.coach.image, datePublished: '2026-12-13', dateModified: today, authorName: 'editorial', speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first'] });
+  const place = getCityPlaceSchema(d.citySlug, { idSlug: d.slug });
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: `${d.seats} Seater Bus on Rent in ${c.displayName}`, description: d.meta.description, isPartOf: { '@id': `${SITE_URL}/#website` }, breadcrumb: { '@id': `${url}#breadcrumb` }, inLanguage: 'en-IN', speakable },
+      { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Bus Hire', item: `${SITE_URL}/bus-routes` },
+        { '@type': 'ListItem', position: 3, name: `Bus Hire in ${c.displayName}`, item: `${SITE_URL}/bus-hire/${d.citySlug}` },
+        { '@type': 'ListItem', position: 4, name: `${d.seats} Seater`, item: url },
+      ] },
+      { '@type': 'Service', '@id': `${url}#service`, serviceType: 'Bus and coach rental', name: `${d.coach.name} on rent in ${c.displayName} — Triveni Cabs™`, description: d.intro, url,
+        brand: { '@type': 'Brand', name: 'Triveni Cabs' },
+        provider: { '@type': 'LocalBusiness', '@id': `${SITE_URL}/#organization`, name: 'Triveni Cabs™', telephone: '+91-7668570551', url: SITE_URL },
+        areaServed: [{ '@type': 'City', name: c.displayName }, { '@type': 'State', name: c.state }],
+        offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: String(d.coach.from), availability: 'https://schema.org/InStock', priceSpecification: { '@type': 'UnitPriceSpecification', price: String(d.coach.from), priceCurrency: 'INR', unitCode: 'KMT', unitText: 'per km' } },
+        ...(aggregateRating ? { aggregateRating } : {}), ...(review ? { review } : {}) },
+      { '@type': 'BusOrCoach', '@id': `${url}#coach`, name: d.coach.name, seatingCapacity: d.seats, image: `${SITE_URL}${d.coach.image}` },
+      { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+      howTo, article, ...(place ? [place] : []),
     ],
   };
 }

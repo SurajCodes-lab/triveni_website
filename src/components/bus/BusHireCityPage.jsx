@@ -13,7 +13,7 @@ import Link from '@/components/ui/CanonicalLink';
 import { Button, Container, Section, Card, CardMedia, Eyebrow, Price, Badge } from '@/components/ds';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import PublishedTerms from '@/components/seo/PublishedTerms';
-import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { OUTSTATION_MIN_KM, rupees } from '@/utilis/pricing';
 import { VERIFIED } from '@/lib/seo/business-rating';
 import { CONTACT } from '@/lib/nav';
 import {
@@ -22,7 +22,7 @@ import {
 import { WhatsAppIcon } from '@/components/ui/icons';
 
 export default function BusHireCityPage({ data }) {
-  const { city, fleet, smallest, largest, busFrom, corridors, stands, local, seaterLinks, tempoHref, intro, faqs, otherCities } = data;
+  const { city, fleet, smallest, largest, busFrom, corridors, stands, local, seaterLinks, tempoHref, intro, faqs, otherCities, seaterPages = [] } = data;
   const name = city.displayName;
   const wa = (text) => `https://wa.me/917668570551?text=${encodeURIComponent(text)}`;
   const routes = busFrom.length ? busFrom : corridors;
@@ -64,6 +64,25 @@ export default function BusHireCityPage({ data }) {
             <li className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-brand-strong" aria-hidden="true" />{VERIFIED.ratingValue} on Google, {VERIFIED.reviewCount} reviews</li>
             <li className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-brand-strong" aria-hidden="true" />Licensed heavy-vehicle drivers</li>
             <li className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-brand-strong" aria-hidden="true" />Dispatch answers 24x7</li>
+          </ul>
+        </Container>
+      </section>
+
+      {/* ----------------------------------------------- the four figures, up front */}
+      <section className="border-b border-line bg-canvas-ink text-white">
+        <Container width="wide" className="py-6">
+          <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[
+              [`₹${smallest.from}/km`, `${smallest.seats}-seater, the card's lower bound`],
+              [rupees(smallest.dayFare), `a ${OUTSTATION_MIN_KM} km day starts at`],
+              [`${smallest.seats} to ${largest.seats}`, 'seats across eight coaches'],
+              [smallest.driverAllowance.replace('/day', ''), "driver's allowance a day, from"],
+            ].map(([v, l]) => (
+              <li key={l} className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-4">
+                <p className="font-display text-2xl font-extrabold text-brand md:text-3xl">{v}</p>
+                <p className="mt-1 text-[13px] text-slate-300">{l}</p>
+              </li>
+            ))}
           </ul>
         </Container>
       </section>
@@ -176,6 +195,15 @@ export default function BusHireCityPage({ data }) {
           ))}
         </ul>
       </Section>
+
+      {/* ------------------------------------------- one page per coach size, where the city has them */}
+      {seaterPages.length > 0 && (
+        <Section eyebrow="By size" title={`One page per coach size in ${name}`} lede="Each size with its own band, day figure and allowance, read for this city." width="wide">
+          <ul className="flex flex-wrap gap-2">
+            {seaterPages.map((p) => <li key={p.href}><Link href={p.href} className="inline-flex items-center rounded-full border border-line bg-canvas px-4 py-2 text-sm font-semibold text-ink hover:bg-canvas-2">{p.seats} seater bus in {name}</Link></li>)}
+          </ul>
+        </Section>
+      )}
 
       {/* ------------------------------------------- stands, smaller vehicles */}
       {(stands.length > 0 || tempoHref || seaterLinks.length > 0) && (
