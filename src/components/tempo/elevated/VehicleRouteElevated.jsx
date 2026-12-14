@@ -36,6 +36,15 @@ export default function VehicleRouteElevated({ data, adventurePath, moneyLinks =
   const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
   const gallery = destinationGallery(destination, 8);
   const galleryPlace = placeDisplayName(destination) || destination;
+  // The factory resolves every sightseeing spot to the destination's hero when
+  // the spot has no photograph of its own, so six cards showed one picture.
+  // A spot whose name appears in a bank caption takes that photograph; the
+  // rest cycle through the destination's folder.
+  const spotPhoto = (title, i) => {
+    const words = String(title || '').toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+    const hit = gallery.find((g) => words.some((w) => String(g.caption || '').toLowerCase().includes(w)));
+    return hit?.src || gallery[(i + 1) % gallery.length]?.src || null;
+  };
   const journey = [
     distance && [Milestone, 'Distance', distance, 'one way'], duration && [Clock, 'Drive time', duration, 'normal traffic'],
     [Gauge, 'Fare from', `₹${groupDigits(v.lowPrice)}/km`, 'fuel + driver included'], [Users, 'Capacity', v.capacity, 'per vehicle'],
@@ -167,7 +176,7 @@ export default function VehicleRouteElevated({ data, adventurePath, moneyLinks =
       {sightseeing.length > 0 && (
         <Section id="sightseeing">
           <Heading kicker={`In ${destination}`} title="What the vehicle covers once you arrive" desc={`The ${v.type.toLowerCase()} stays with you at the destination, so local sightseeing is included in the same booking rather than arranged separately on arrival.`} />
-          <div className="mt-10"><PhotoCards cols="sm:grid-cols-2 lg:grid-cols-3" items={sightseeing.slice(0, 6).map((s) => ({ image: s.img, title: s.title, meta: s.meta, note: s.body }))} /></div>
+          <div className="mt-10"><PhotoCards cols="sm:grid-cols-2 lg:grid-cols-3" items={sightseeing.slice(0, 6).map((s, i) => ({ image: (gallery.length > 1 ? spotPhoto(s.title, i) : null) || s.img, title: s.title, meta: s.meta, note: s.body }))} /></div>
         </Section>
       )}
 
