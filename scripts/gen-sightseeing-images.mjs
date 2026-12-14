@@ -12,13 +12,21 @@ import { readdirSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(process.cwd(), 'public', 'images', 'sightseeing');
+// Files in the bank that show a different place from the folder they sit in.
+// They are never used as a hero and never listed in the gallery: the Jodhpur
+// "hero" is a photograph of Amber Fort, Jaipur (seen on the 15 December 2026
+// contact sheet of every folder hero) and Padam Talao is the lake in Ranthambore,
+// so Mehrangarh Fort stands in as the hero.
+const MISLABELLED = { Jodhpur: ['Jodhpur_Hero_section.jpg', 'Padam Talao Lake.jpg'] };
+const HERO_OVERRIDE = { Jodhpur: 'Mehrangarh Fort.jpg' };
 const out = {};
 for (const dir of readdirSync(root)) {
   const p = join(root, dir);
   if (!statSync(p).isDirectory()) continue;
-  const files = readdirSync(p).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort();
+  const bad = new Set(MISLABELLED[dir] || []);
+  const files = readdirSync(p).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !bad.has(f)).sort();
   if (!files.length) continue;
-  const heroFile = files.find((f) => /hero/i.test(f)) || files[0];
+  const heroFile = (HERO_OVERRIDE[dir] && files.includes(HERO_OVERRIDE[dir]) ? HERO_OVERRIDE[dir] : null) || files.find((f) => /hero/i.test(f)) || files[0];
   const caption = (f) => f.replace(/\.(jpe?g|png|webp)$/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim()
     .split(' ').map((w) => (w.length > 2 && w === w.toUpperCase() ? w.charAt(0) + w.slice(1).toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
   const key = dir.toLowerCase().replace(/[^a-z]/g, '');
