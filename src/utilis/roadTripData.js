@@ -330,5 +330,7 @@ export function getAllRoadTripSlugs() {
 
 export function getRelatedRoadTrips(slug, limit = 3) {
   const all = Object.values(roadTrips);
-  return all.filter(t => t.slug !== slug).slice(0, limit);
+  const i = all.findIndex((x) => x.slug === slug);
+  const ordered = i >= 0 ? [...all.slice(i + 1), ...all.slice(0, i)] : all;
+  return ordered.filter((x) => x.slug !== slug).slice(0, limit);
 }
