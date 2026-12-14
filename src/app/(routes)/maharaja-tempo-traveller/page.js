@@ -1,6 +1,6 @@
 // app/(routes)/maharaja-tempo-traveller/page.js
 // Maharaja Tempo Traveller vehicle-type hub — new design system.
-import VehicleTypeClient from "@/components/tempo/VehicleTypeClient";
+import VehicleTypeElevated from "@/components/tempo/elevated/VehicleTypeElevated";
 import {
   vehicleTypeData,
   getOtherVehicleTypes,
@@ -23,7 +23,7 @@ export default function MaharajaTempoTravellerPage() {
   );
   const jsonLd = buildVehicleTypeJsonLd(SLUG, { aggregateRating, review });
   return (
-    <VehicleTypeClient
+    <VehicleTypeElevated
       data={data}
       otherTypes={getOtherVehicleTypes(data.slug)}
       jsonLd={jsonLd}

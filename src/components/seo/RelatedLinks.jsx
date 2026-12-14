@@ -18,6 +18,8 @@ const TONES = {
   slate: 'bg-slate-50 border-slate-200',
   amber: 'bg-amber-50 border-amber-200',
   transparent: 'bg-transparent border-slate-200',
+  // December 2026 tempo revamp: the tempo pages render on a dark ground.
+  dark: 'bg-white/[0.03] border-white/10 text-white',
 };
 
 export default function RelatedLinks({
@@ -34,15 +36,15 @@ export default function RelatedLinks({
       aria-label={ariaLabel || heading}
       className={`my-8 p-6 rounded-2xl border ${TONES[tone] || TONES.slate} ${className}`}
     >
-      <h2 className="text-xl font-semibold text-slate-900 mb-4">{heading}</h2>
+      <h2 className={`text-xl font-semibold mb-4 ${tone === 'dark' ? 'font-display-serif text-white' : 'text-slate-900'}`}>{heading}</h2>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 list-none">
         {links.map(({ href, anchor }) => (
           <li key={href}>
             <Link
               href={href}
-              className="text-amber-700 hover:text-amber-900 hover:underline inline-flex items-center gap-1.5 py-0.5"
+              className={tone === 'dark' ? 'text-white/80 hover:text-amber-200 hover:underline inline-flex items-center gap-1.5 py-0.5' : 'text-amber-700 hover:text-amber-900 hover:underline inline-flex items-center gap-1.5 py-0.5'}
             >
-              <span aria-hidden="true" className="text-amber-500">→</span>
+              <span aria-hidden="true" className={tone === 'dark' ? 'text-amber-300' : 'text-amber-500'}>→</span>
               <span>{anchor}</span>
             </Link>
           </li>

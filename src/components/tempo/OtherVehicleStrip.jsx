@@ -19,20 +19,21 @@ const FAMILIES = [
   { prefix: 'bus-hire', label: 'Bus & Coach', note: '22 to 56 seater' },
 ];
 
-export default function OtherVehicleStrip({ slug, current = 'tempo-traveller', place = '' }) {
+export default function OtherVehicleStrip({ slug, current = 'tempo-traveller', place = '', tone = 'light' }) {
+  const dark = tone === 'dark';
   if (!slug) return null;
   const links = FAMILIES.filter((f) => f.prefix !== current)
     .map((f) => ({ ...f, href: `/${f.prefix}/${slug}` }))
     .filter((f) => clientRouteExists(f.href));
   if (!links.length) return null;
   return (
-    <section className="border-y border-slate-200 bg-slate-50" aria-label="Same journey, other vehicles">
-      <div className="mx-auto max-w-6xl px-4 py-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">Same {place ? place : 'journey'}, other vehicles</p>
+    <section className={dark ? 'border-y border-white/[0.07] bg-white/[0.025] text-white' : 'border-y border-slate-200 bg-slate-50'} aria-label="Same journey, other vehicles">
+      <div className={dark ? 'mx-auto max-w-7xl px-5 py-6 sm:px-8 lg:px-12' : 'mx-auto max-w-6xl px-4 py-6'}>
+        <p className={`text-[11px] font-bold uppercase tracking-[0.2em] ${dark ? 'text-amber-300' : 'text-amber-700'}`}>Same {place ? place : 'journey'}, other vehicles</p>
         <div className="mt-3 flex flex-wrap gap-2.5">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-amber-400 hover:text-amber-800">
-              {l.label} <span className="text-xs font-normal text-slate-500">· {l.note}</span>
+            <Link key={l.href} href={l.href} className={dark ? 'inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/85 transition hover:border-amber-400/40 hover:text-amber-200' : 'inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-amber-400 hover:text-amber-800'}>
+              {l.label} <span className={dark ? 'text-xs font-normal text-white/45' : 'text-xs font-normal text-slate-500'}>· {l.note}</span>
             </Link>
           ))}
         </div>

@@ -34,8 +34,14 @@ export default function GroupVehicleProfileSection({
   // the calling page is about; every caller already has it to hand. Optional,
   // so a caller that genuinely has no place still renders.
   place = null,
+  // December 2026 tempo revamp: the tempo family renders on a dark ground.
+  tone = 'light',
 }) {
   if (!profile) return null;
+  const dark = tone === 'dark';
+  const c = dark
+    ? { section: 'border-y border-white/[0.07] bg-white/[0.025] text-white', eyebrow: 'text-amber-300', h2: 'text-white', p: 'text-white/65', tile: 'rounded-2xl bg-white/[0.03] p-5 ring-1 ring-inset ring-white/10', dt: 'text-white/50', dd: 'text-white', panel: 'rounded-2xl bg-white/[0.03] p-6 ring-1 ring-inset ring-white/10', h3: 'text-white/50', li: 'text-white/70', dot: 'bg-amber-400', cmp: 'rounded-2xl bg-amber-400/10 p-6 ring-1 ring-inset ring-amber-400/25', cmpH3: 'text-amber-200', cmpP: 'text-white/75' }
+    : { section: 'border-y border-line bg-canvas', eyebrow: 'text-ink-muted', h2: 'text-ink', p: 'text-ink-secondary', tile: 'rounded-2xl border border-line bg-canvas-2 p-5', dt: 'text-ink-muted', dd: 'text-ink', panel: 'rounded-2xl border border-line bg-canvas-2 p-6', h3: 'text-ink-muted', li: 'text-ink-secondary', dot: 'bg-brand-strong', cmp: 'rounded-2xl border border-line bg-brand-soft p-6', cmpH3: 'text-ink', cmpP: 'text-ink-secondary' };
 
   const name = label || 'this vehicle';
   const where = String(place || '').trim();
@@ -51,19 +57,19 @@ export default function GroupVehicleProfileSection({
   ].filter(Boolean);
 
   return (
-    <section className="border-y border-line bg-canvas">
+    <section className={c.section}>
       <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-[var(--space-section)] sm:px-6 md:py-[var(--space-section-md)]">
-        <p className="text-xs font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
+        <p className={`text-xs font-bold uppercase tracking-[var(--tracking-eyebrow)] ${c.eyebrow}`}>
           The vehicle
         </p>
-        <h2 className="mt-2 font-display text-[length:var(--text-section)] font-bold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-ink md:text-3xl">
+        <h2 className={`mt-2 font-display text-[length:var(--text-section)] font-bold leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] md:text-3xl ${c.h2}`}>
           {where
             ? `What a ${name} is, and who hires one ${/ to /i.test(where) ? 'on the' : 'in'} ${where}${/ to /i.test(where) ? ' route' : ''}`
             : `What a ${name} is, and who books one`}
         </h2>
 
         {profile.intro && (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-secondary">
+          <p className={`mt-4 max-w-3xl text-base leading-relaxed ${c.p}`}>
             {profile.intro}
           </p>
         )}
@@ -73,13 +79,13 @@ export default function GroupVehicleProfileSection({
             {specs.map((s) => (
               <div
                 key={s.label}
-                className="rounded-2xl border border-line bg-canvas-2 p-5"
+                className={c.tile}
               >
-                <dt className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
+                <dt className={`flex items-center gap-2 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] ${c.dt}`}>
                   <s.icon className="h-4 w-4" aria-hidden="true" />
                   {s.label}
                 </dt>
-                <dd className="mt-2 font-display text-base font-bold text-ink">{s.value}</dd>
+                <dd className={`mt-2 font-display text-base font-bold ${c.dd}`}>{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -87,14 +93,14 @@ export default function GroupVehicleProfileSection({
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {Array.isArray(profile.idealFor) && profile.idealFor.length > 0 && (
-            <div className="rounded-2xl border border-line bg-canvas-2 p-6">
-              <h3 className="text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink-muted">
+            <div className={c.panel}>
+              <h3 className={`text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] ${c.h3}`}>
                 {where ? `Booked most often in ${where} for` : 'Booked most often for'}
               </h3>
               <ul className="mt-4 space-y-2">
                 {profile.idealFor.map((use) => (
-                  <li key={use} className="flex gap-2 text-[15px] leading-relaxed text-ink-secondary">
-                    <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-strong" />
+                  <li key={use} className={`flex gap-2 text-[15px] leading-relaxed ${c.li}`}>
+                    <span aria-hidden="true" className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${c.dot}`} />
                     <span>{use}</span>
                   </li>
                 ))}
@@ -108,12 +114,12 @@ export default function GroupVehicleProfileSection({
               the question somebody weighing an Urbania against a Maharaja for
               the same city came to answer. */}
           {profile.comparison && (
-            <div className="rounded-2xl border border-line bg-brand-soft p-6">
-              <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] text-ink">
+            <div className={c.cmp}>
+              <h3 className={`flex items-center gap-2 text-[11px] font-bold uppercase tracking-[var(--tracking-eyebrow)] ${c.cmpH3}`}>
                 <GitCompare className="h-4 w-4" aria-hidden="true" />
                 Tempo, Urbania or Maharaja?
               </h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-ink-secondary">
+              <p className={`mt-4 text-[15px] leading-relaxed ${c.cmpP}`}>
                 {profile.comparison}
               </p>
             </div>

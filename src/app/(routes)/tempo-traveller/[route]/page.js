@@ -18,12 +18,12 @@ import { getRatingAndReviews, getYatraReviews } from '@/lib/seo/review-helpers';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 // Phase 8 of the redesign: the route template is TempoRoutePage2026 (same props).
 // DynamicTempoRoutes stays in the tree unused; a one-line swap restores it.
-import TempoRoutePage2026 from '@/components/tempo/TempoRoutePage2026';
+import TempoRouteElevated from '@/components/tempo/elevated/TempoRouteElevated';
 import { getCorridorLinks } from '@/utilis/corridorLinks';
 import { resolveRouteMetrics } from '@/utilis/routeMetrics';
 // Phase 5 of the redesign: the city page renders through TempoCityPage2026.
 // TempoCityClient stays in the tree, unused, so a one-line swap restores it.
-import TempoCityPage2026 from '@/components/tempo/TempoCityPage2026';
+import TempoCityElevated from '@/components/tempo/elevated/TempoCityElevated';
 import TempoCityAnswer from '@/components/tempo/TempoCityAnswer';
 // Week 55: per-city group-hire detail. This route predates the shared
 // vehicle-page factory and renders its own client, which is why it needed
@@ -37,7 +37,7 @@ import { getGroupVehicleProfile } from '@/utilis/groupVehicleProfile';
 import { getCorridorNotes } from '@/utilis/corridorNotes';
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
 import AdventureActivities from '@/components/content/AdventureActivities';
-import ChardhamTempoClient from '@/components/ChardhamTempoClient';
+import ChardhamTempoElevated from '@/components/tempo/elevated/ChardhamTempoElevated';
 import AEOHead from '@/components/seo/AEOHead';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { getMoneyPageLinks } from '@/lib/seo/linkingHelper';
@@ -567,7 +567,7 @@ export default async function TempoTravellerRoutePage({ params }) {
           <script key={`dham-place-${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(p) }} />
         ))}
         <AEOHead pageType="tour" data={{ url: `/tempo-traveller/${route}`, title: `${chardhamData.title} Tempo Traveller` }} />
-        <ChardhamTempoClient
+        <ChardhamTempoElevated
           data={chardhamData}
           vehicleProfile={getGroupVehicleProfile('tempo-traveller')}
           reviews={getYatraReviews(route)}
@@ -780,7 +780,7 @@ export default async function TempoTravellerRoutePage({ params }) {
             so the answer goes in ahead of the guide. Rates are read from the
             card inside the component; the route count and destinations are the
             city's own. */}
-        <TempoCityPage2026
+        <TempoCityElevated
           data={cityPageData}
           planningGuide={(
             <>
@@ -788,8 +788,9 @@ export default async function TempoTravellerRoutePage({ params }) {
                 city={cityData.name}
                 routeCount={cityRoutes.length}
                 destinations={cityData.popularDestinations || []}
+                tone="dark"
               />
-              <PriorityPageGuide path={`/tempo-traveller/${route}`} />
+              <PriorityPageGuide path={`/tempo-traveller/${route}`} tone="dark" />
             </>
           )}
         />
@@ -1151,7 +1152,10 @@ export default async function TempoTravellerRoutePage({ params }) {
 
       {/* routeDescription is looked up here rather than in the client, so the
           265 KB tempoTravellerData module stays out of the browser bundle. */}
-      <TempoRoutePage2026
+      {/* December 2026 revamp: the adventure block and the two related-link
+          navs render inside the elevated page, on its dark ground, in the same
+          order and with the same links as before. */}
+      <TempoRouteElevated
         data={{
           ...pageData,
           routeDescription: routeDescriptions[route] || null,
@@ -1159,26 +1163,10 @@ export default async function TempoTravellerRoutePage({ params }) {
           corridorNotes: getCorridorNotes(route),
         }}
         destinationAttractions={getAttractionsForCity(pageData.destination)}
+        moneyLinks={getMoneyPageLinks(originFormatted, 5)}
+        blogLinks={tempoBlogLinks}
+        path={`/tempo-traveller/${route}`}
       />
-
-      <AdventureActivities path={`/tempo-traveller/${route}`} />
-
-      <div className="container mx-auto px-4 pb-12">
-        <RelatedLinks
-          heading={`Popular in ${originFormatted}`}
-          links={getMoneyPageLinks(originFormatted, 5)}
-          ariaLabel={`Popular ${originFormatted} services`}
-          tone="slate"
-        />
-        {tempoBlogLinks.length > 0 && (
-          <RelatedLinks
-            heading="Trip guides & tips"
-            links={tempoBlogLinks}
-            ariaLabel={`${originFormatted} to ${destinationFormatted} travel guides`}
-            tone="amber"
-          />
-        )}
-      </div>
     </>
   );
 }

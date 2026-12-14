@@ -2,7 +2,7 @@
 // one city (new-pages list, phase 3). Renders the national seater template with
 // the city's data; see src/utilis/tempoSeaterCityData.js.
 import { notFound } from 'next/navigation';
-import VehicleSeaterClient from '@/components/tempo/VehicleSeaterClient';
+import TempoSeaterElevated from '@/components/tempo/elevated/TempoSeaterElevated';
 import AEOHead from '@/components/seo/AEOHead';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import {
@@ -33,7 +33,7 @@ export default async function Page({ params }) {
   return (
     <>
       <AEOHead pageType="tempo" data={{ url: `/${data.slug}`, title: data.fullName }} />
-      <VehicleSeaterClient data={data} jsonLd={jsonLd} />
+      <TempoSeaterElevated data={data} jsonLd={jsonLd} />
     </>
   );
 }

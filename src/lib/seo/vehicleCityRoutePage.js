@@ -25,6 +25,13 @@ import {
   isNcrLocalitySlug, getNcrLocality, getNcrSlugsForVehicle, getNearbyLocalities,
 } from '@/utilis/ncrLocalityData';
 import VehicleLocalityClient from '@/components/VehicleLocalityClient';
+// December 2026 tempo revamp: the tempo localities render on the elevated template.
+import TempoLocalityElevated from '@/components/tempo/elevated/TempoLocalityElevated';
+import VehicleCityElevated from '@/components/tempo/elevated/VehicleCityElevated';
+import VehicleRouteElevated from '@/components/tempo/elevated/VehicleRouteElevated';
+// The tempo family (tempo-traveller, maharaja-tempo-traveller) renders on the
+// elevated template; Force Urbania keeps the pictorial clients.
+const ELEVATED = new Set(['tempo-traveller', 'maharaja-tempo-traveller']);
 import { generateTempoMetadata } from '@/lib/seo/metadata-factory';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import {
@@ -392,8 +399,12 @@ export function makeVehicleRoutePage(vehicleSlug) {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
           {place && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(place) }} />}
           <AEOHead pageType="tempo" data={{ url: `/${vehicleSlug}/${route}`, title: `${cityData.name} ${vehicle.type}`, city: cityData.name }} />
-          <AdventureActivities path={`/${vehicleSlug}/${route}`} />
-          <VehicleCityPictorialClient data={pageData} />
+          {ELEVATED.has(vehicleSlug) ? (
+            <VehicleCityElevated data={pageData} adventurePath={`/${vehicleSlug}/${route}`} />
+          ) : (<>
+            <AdventureActivities path={`/${vehicleSlug}/${route}`} />
+            <VehicleCityPictorialClient data={pageData} />
+          </>)}
         </>
       );
     }
@@ -545,6 +556,9 @@ export function makeVehicleRoutePage(vehicleSlug) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trip) }} />
         {geoNodes.map((n, i) => <script key={`geo-${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(n) }} />)}
         <AEOHead pageType="tempo" data={{ url: `/${vehicleSlug}/${route}`, title: `${vehicle.type} ${origin} to ${destination}`, origin, destination, city: origin }} />
+        {ELEVATED.has(vehicleSlug) ? (
+          <VehicleRouteElevated data={pageData} adventurePath={`/${vehicleSlug}/${route}`} moneyLinks={getMoneyPageLinks(origin, 5)} blogLinks={tempoBlogLinks} />
+        ) : (<>
         <AdventureActivities path={`/${vehicleSlug}/${route}`} />
         <VehicleRoutePictorialClient data={pageData} />
         <div className="container mx-auto px-4 pb-12">
@@ -553,6 +567,7 @@ export function makeVehicleRoutePage(vehicleSlug) {
             <RelatedLinks heading="Trip guides & tips" links={tempoBlogLinks} ariaLabel={`${origin} to ${destination} travel guides`} tone="amber" />
           )}
         </div>
+        </>)}
       </>
     );
   }
@@ -812,7 +827,7 @@ export function renderNcrLocalityPage(vehicleSlug, route) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
       <AEOHead pageType="tempo" data={{ url: `/${vehicleSlug}/${route}`, title: `${vehicle.type} ${place.displayName}`, city: place.name }} />
-      <VehicleLocalityClient data={pageData} />
+      {ELEVATED.has(vehicleSlug) ? <TempoLocalityElevated data={pageData} /> : <VehicleLocalityClient data={pageData} />}
     </>
   );
 }

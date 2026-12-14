@@ -2,7 +2,7 @@
 // Phase 9 of the redesign: the hub renders TempoHubPage2026 (same props).
 // TempoMainClient stays in the tree unused; a one-line swap restores it.
 import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
-import TempoHubPage2026 from "@/components/tempo/TempoHubPage2026";
+import TempoHubElevated from "@/components/tempo/elevated/TempoHubElevated";
 import { getRatingAndReviews } from "@/lib/seo/review-helpers";
 import {
   getSpeakableSchema,
@@ -345,5 +345,5 @@ export default function TempoTravellerPage() {
     ],
   };
 
-  return <TempoHubPage2026 faqData={faqData} jsonLd={jsonLd} />;
+  return <TempoHubElevated faqData={faqData} jsonLd={jsonLd} />;
 }

@@ -1,6 +1,6 @@
 // app/(routes)/17-seater-maharaja-tempo-traveller/page.js
 // 17 Seater Maharaja Tempo Traveller — new design system.
-import VehicleSeaterClient from "@/components/tempo/VehicleSeaterClient";
+import TempoSeaterElevated from "@/components/tempo/elevated/TempoSeaterElevated";
 import { getVehicleSeaterData } from "@/utilis/vehicleTypeData";
 import { getRatingAndReviews } from "@/lib/seo/review-helpers";
 import {
@@ -17,5 +17,5 @@ export default function Page() {
   const data = getVehicleSeaterData(TYPE, SEATS);
   const { aggregateRating, review } = getRatingAndReviews(data.slug, data.vertical);
   const jsonLd = buildVehicleSeaterJsonLd(TYPE, SEATS, { aggregateRating, review });
-  return <VehicleSeaterClient data={data} jsonLd={jsonLd} />;
+  return <TempoSeaterElevated data={data} jsonLd={jsonLd} />;
 }
