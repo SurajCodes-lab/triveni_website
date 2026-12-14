@@ -63,7 +63,10 @@ export function CtaRow({ waText, light = true }) {
  */
 export function Hero({ crumbs, kicker, title, lead, price, priceUnit = '/km onwards', highlight, highlightNote, bullets = [], image, imageAlt, badge, specs = [], waText, accent = '#F59E0B' }) {
   return (
-    <section className="relative overflow-hidden">
+    // `isolate` gives the section its own stacking context, so the -z-10 glow
+    // layers sit behind the text but above the page's dark ground. Without it
+    // they fall behind the whole page and vanish.
+    <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10" style={{ background: `radial-gradient(55% 50% at 12% 8%, ${accent}33 0%, transparent 60%), radial-gradient(45% 45% at 95% 15%, #1e3a8a33 0%, transparent 55%)` }} />
       <div className="absolute inset-0 -z-10 opacity-[0.035]" style={{ backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
       <Glow className="h-72 w-72" color={`${accent}55`} style={{ top: '8%', left: '-4%', opacity: 0.5 }} />
@@ -102,7 +105,7 @@ export function Hero({ crumbs, kicker, title, lead, price, priceUnit = '/km onwa
               </div>
             )}
           </div>
-          <div className="relative reveal-up">
+          <div className="relative isolate reveal-up">
             <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: `linear-gradient(135deg, ${accent}, transparent 70%)` }} />
             <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
               <div className="relative aspect-[4/3] w-full overflow-hidden">
@@ -145,7 +148,7 @@ export function StatsBand({ stats = [] }) {
   return (
     <section className="relative border-y border-white/[0.07] bg-white/[0.03]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className={`grid grid-cols-2 divide-white/[0.07] lg:grid-cols-${Math.min(stats.length, 4)} lg:divide-x`}>
+        <div className={`grid grid-cols-2 divide-white/[0.07] lg:divide-x ${{ 1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3' }[Math.min(stats.length, 4)] || 'lg:grid-cols-4'}`}>
           {stats.map((s) => (
             <div key={s.label} className="px-6 py-9 text-center lg:text-left">
               <div className="font-display-serif text-4xl font-bold leading-none sm:text-5xl"><span className="bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">{s.value}</span></div>
@@ -264,6 +267,45 @@ export function PhotoCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' 
   );
 }
 
+/**
+ * A photo mosaic: the first photograph large, the rest in a grid, each with its
+ * caption. Server-rendered; the photographs are the place's own from the bank.
+ */
+export function Gallery({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' }) {
+  if (!items.length) return null;
+  return (
+    <ul className={`grid gap-3 ${cols}`}>
+      {items.map((g, i) => (
+        <li key={g.src} className={i === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}>
+          <figure className="group relative h-full overflow-hidden rounded-[1.5rem] ring-1 ring-inset ring-white/10">
+            <div className={`relative w-full ${i === 0 ? 'aspect-[4/3] sm:h-full sm:min-h-[20rem]' : 'aspect-[4/3]'}`}>
+              <Image src={g.src} alt={g.caption || ''} fill sizes={i === 0 ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, 25vw'} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070B16]/85 via-transparent to-transparent" />
+            </div>
+            {g.caption && <figcaption className="absolute bottom-3 left-4 right-4 text-sm font-semibold text-white drop-shadow">{g.caption}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A row of anchor chips that jump to the page's sections. */
+export function SectionNav({ items = [] }) {
+  if (!items.length) return null;
+  return (
+    <nav aria-label="On this page" className="border-b border-white/[0.07] bg-white/[0.02]">
+      <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-5 py-4 sm:px-8 lg:px-12">
+        {items.map((it) => (
+          <a key={it.href} href={it.href} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-white/75 transition-colors hover:border-amber-400/40 hover:text-amber-200">
+            {it.label}{typeof it.count === 'number' && <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-xs font-bold text-amber-300">{it.count}</span>}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export function FaqGrid({ faqs = [], kicker = 'Before you book', title }) {
   if (!faqs.length) return null;
   return (
@@ -293,13 +335,17 @@ export function TrustRow() {
 
 export function CtaBand({ title, lede, waText, secondary }) {
   return (
-    <section className="relative overflow-hidden py-20">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500" />
+    // The amber ground is painted on the section itself, not on a layer behind
+    // it: the first live build had it as a -z-10 child, which fell behind the
+    // page's dark ground and left ink text on ink (14 Dec 2026).
+    <section className="relative isolate overflow-hidden bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 py-20">
       <div className="mx-auto max-w-4xl px-5 text-center text-[#070B16]">
         <h2 className="font-display-serif text-3xl font-bold md:text-5xl">{title}</h2>
         {lede && <p className="mx-auto mt-4 max-w-xl text-lg text-[#070B16]/75">{lede}</p>}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button href={CONTACT.phoneHref} variant="secondary" data-keep-call className="bg-[#070B16] text-white hover:bg-[#0B1224]"><Phone className="h-4 w-4" aria-hidden="true" />Call {CONTACT.phoneDisplay}</Button>
+          {/* A plain link, not the design-system button: its variants carry their own
+              colours and the "secondary" one rendered as a blank white box here. */}
+          <a href={CONTACT.phoneHref} data-keep-call className="inline-flex items-center gap-2 rounded-full bg-[#070B16] px-6 py-3 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#0B1224]"><Phone className="h-4 w-4" aria-hidden="true" />Call {CONTACT.phoneDisplay}</a>
           <Button href={wa(waText)} variant="whatsapp" target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="h-4 w-4" aria-hidden="true" />WhatsApp us</Button>
           {secondary && <Button href={secondary.href} variant="ghost" className="text-[#070B16] hover:bg-[#070B16]/10">{secondary.label}<ChevronRight className="h-4 w-4" aria-hidden="true" /></Button>}
         </div>

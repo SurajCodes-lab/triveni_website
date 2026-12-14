@@ -12,6 +12,7 @@ import { routeExists } from '@/lib/seo/route-exists';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { placeHero, SITE_HERO } from './placeImages';
 
 const SITE_URL = 'https://www.trivenicabs.in';
 const titleCase = (slug) => slug.split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
@@ -108,9 +109,10 @@ export function getStateData(stateSlug, mode = 'taxi-service') {
   const fromDelhi = [
     ...s.delhi.map((slug) => { const r = distanceRoutes[`delhi-to-${slug}`]; if (!r) return null; const km = r.distance?.km; if (!km) return null; return { name: r.destination || nameOf(slug), slug, km, time: r.duration, href: corridorHref(slug) }; }).filter(Boolean),
     ...s.extra.map((e) => ({ ...e, href: routeExists(e.href) ? e.href : corridorHref(e.slug) })),
-  ].filter((d) => d.href).map((d) => ({ ...d, sedan: fareFor(d.km, 'sedan').amount, suv: fareFor(d.km, 'suv').amount, innova: fareFor(d.km, 'innova').amount })).sort((a, b) => a.km - b.km);
+  ].filter((d) => d.href).map((d) => ({ ...d, image: placeHero(d.slug), sedan: fareFor(d.km, 'sedan').amount, suv: fareFor(d.km, 'suv').amount, innova: fareFor(d.km, 'innova').amount })).sort((a, b) => a.km - b.km);
 
-  const hubs = s.cities.map((slug) => ({ slug, name: nameOf(slug), href: routeExists(`/${slug}`) ? `/${slug}` : null, outstation: routeExists(`/outstation-cabs/${slug}`) ? `/outstation-cabs/${slug}` : null, cab: routeExists(`/cab-service/${slug}`) ? `/cab-service/${slug}` : null })).filter((h) => h.href || h.outstation || h.cab).map((h) => ({ ...h, main: h.href || h.outstation || h.cab }));
+  const hubs = s.cities.map((slug) => ({ slug, name: nameOf(slug), href: routeExists(`/${slug}`) ? `/${slug}` : null, outstation: routeExists(`/outstation-cabs/${slug}`) ? `/outstation-cabs/${slug}` : null, cab: routeExists(`/cab-service/${slug}`) ? `/cab-service/${slug}` : null, image: placeHero(slug) })).filter((h) => h.href || h.outstation || h.cab).map((h) => ({ ...h, main: h.href || h.outstation || h.cab }));
+  const gallery = [...hubs.filter((h) => h.image), ...s.cities.filter((c) => !hubs.find((h) => h.slug === c)).map((c) => ({ slug: c, name: nameOf(c), image: placeHero(c) })).filter((x) => x.image)].slice(0, 8).map((h) => ({ src: h.image, caption: h.name }));
   const within = [];
   for (const a of s.cities) for (const b of s.cities) { if (a !== b && routeExists(`/${a}-to-${b}`)) within.push({ href: `/${a}-to-${b}`, title: `${nameOf(a)} to ${nameOf(b)}` }); }
   const airports = s.airports.map((slug) => ({ slug, name: nameOf(slug), href: `/airport-service/${slug}` })).filter((a) => routeExists(a.href));
@@ -144,7 +146,8 @@ export function getStateData(stateSlug, mode = 'taxi-service') {
     ? tightenDescription(`Cabs from Delhi to ${s.name}: ${fromDelhi.slice(0, 4).map((d) => `${d.name} ${d.km} km`).join(', ')} and more, sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.suv}/km, ${OUTSTATION_MIN_KM} km minimum; fuel and driver included, state tax at actual. Call 7668570551.`)
     : tightenDescription(`Taxi service across ${s.name}: ${hubs.slice(0, 5).map((h) => h.name).join(', ')}; sedan ₹${PER_KM.sedan}/km, SUV ₹${PER_KM.suv}/km, ${OUTSTATION_MIN_KM} km a day minimum outstation, local packages in every city. Call 7668570551.`);
 
-  return { ...s, stateSlug, mode, pageSlug, fromDelhi, hubs, within, airports, guides, nearest, farthest, others, twin, intro, faqs, meta: { title, description, keywords: mode === 'from-delhi' ? `delhi to ${s.name.toLowerCase()} cab, delhi to ${s.name.toLowerCase()} taxi, cab from delhi to ${s.name.toLowerCase()}, one way cab delhi to ${s.name.toLowerCase()}, delhi to ${s.name.toLowerCase()} taxi fare` : `taxi service ${s.name.toLowerCase()}, taxi in ${s.name.toLowerCase()}, cab service ${s.name.toLowerCase()}, ${s.name.toLowerCase()} taxi fare per km, outstation cab ${s.name.toLowerCase()}` } };
+  const image = s.image && !/\/images\/tempo\//.test(s.image) ? s.image : (gallery[0]?.src || SITE_HERO);
+  return { ...s, image, gallery, stateSlug, mode, pageSlug, fromDelhi, hubs, within, airports, guides, nearest, farthest, others, twin, intro, faqs, meta: { title, description, keywords: mode === 'from-delhi' ? `delhi to ${s.name.toLowerCase()} cab, delhi to ${s.name.toLowerCase()} taxi, cab from delhi to ${s.name.toLowerCase()}, one way cab delhi to ${s.name.toLowerCase()}, delhi to ${s.name.toLowerCase()} taxi fare` : `taxi service ${s.name.toLowerCase()}, taxi in ${s.name.toLowerCase()}, cab service ${s.name.toLowerCase()}, ${s.name.toLowerCase()} taxi fare per km, outstation cab ${s.name.toLowerCase()}` } };
 }
 
 export function buildStateMetadata(stateSlug, mode) {

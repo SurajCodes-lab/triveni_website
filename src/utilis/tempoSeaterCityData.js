@@ -17,6 +17,7 @@ import { routeExists } from '@/lib/seo/route-exists';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { placeGallery } from './placeImages';
 
 const SITE_URL = 'https://www.trivenicabs.in';
 const TYPE = 'tempo-traveller';
@@ -201,6 +202,9 @@ export function getTempoSeaterCityData(citySlug, seater) {
     perKm: from,
     bandText,
     dayFare,
+    // phase 5 follow-up (14 December 2026): the city's own photographs, where the bank has them
+    cityGallery: placeGallery(city.displayName, 5),
+    cityGalleryTitle: `${city.displayName}, where the road starts`,
   };
 }
 

@@ -3,7 +3,7 @@
 // A darshan cab page (new-pages list, phase 5) on the elevated template. Every
 // figure is the engine's: the local package from pricing.js, the one-way fare
 // from fareFor(), the same-day return on the same-day family's basis.
-import { Shell, Hero, StatsBand, Section, Heading, Tile, KeyValue, CheckList, Chips, LinkCards, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
+import { Shell, Hero, StatsBand, Section, Heading, Tile, KeyValue, CheckList, Chips, LinkCards, Gallery, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import { OUTSTATION_MIN_KM, LOCAL_PACKAGE, rupees } from '@/utilis/pricing';
 import { Landmark, MapPin, Clock, Sunrise, Compass } from '@/components/ui/icons';
@@ -82,14 +82,21 @@ export default function DarshanCabPage({ data: d }) {
         </div>
       </Section>
 
-      {d.links.length > 0 && (
+      {d.gallery.length > 0 && (
         <Section>
+          <Heading kicker="In pictures" title={d.galleryTitle} desc="Photographs from the site's own bank." />
+          <div className="mt-10"><Gallery items={d.gallery} /></div>
+        </Section>
+      )}
+
+      {d.links.length > 0 && (
+        <Section tone="muted">
           <Heading kicker="On this site" title={`More on ${d.short}`} desc="The tours, round trips and city pages that cover the same ground, each with its own fares." />
           <div className="mt-8"><Chips items={d.links} /></div>
         </Section>
       )}
 
-      <Section tone="muted">
+      <Section>
         <Heading kicker="Other darshan cabs" title="Temple towns across North India" />
         <div className="mt-6"><Chips items={d.others} /></div>
       </Section>

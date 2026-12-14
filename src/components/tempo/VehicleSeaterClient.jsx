@@ -375,6 +375,28 @@ export default function VehicleSeaterClient({ data, jsonLd }) {
         </div>
       </section>
 
+      {/* ============================ THE CITY (per-city seater pages only) ============================ */}
+      {Array.isArray(data.cityGallery) && data.cityGallery.length > 0 && (
+        <section className="relative py-24 lg:py-32 bg-white/[0.025] border-y border-white/[0.07]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+            <SectionHeading kicker="The city" title={data.cityGalleryTitle || 'Where the road starts'} desc="Photographs from the site's own bank." />
+            <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {data.cityGallery.map((g, i) => (
+                <li key={g.src} className={i === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}>
+                  <figure className="group relative h-full overflow-hidden rounded-[1.5rem] ring-1 ring-inset ring-white/10">
+                    <div className={`relative w-full ${i === 0 ? 'aspect-[4/3] sm:h-full sm:min-h-[20rem]' : 'aspect-[4/3]'}`}>
+                      <Image src={g.src} alt={g.caption || ''} fill sizes={i === 0 ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, 25vw'} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#070B16]/85 via-transparent to-transparent" />
+                    </div>
+                    {g.caption && <figcaption className="absolute bottom-3 left-4 right-4 text-sm font-semibold text-white drop-shadow">{g.caption}</figcaption>}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* ============================ TESTIMONIALS ============================ */}
       <section className="relative py-24 lg:py-32 bg-white/[0.025] border-y border-white/[0.07]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">

@@ -13,6 +13,7 @@ import { routeExists } from '@/lib/seo/route-exists';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { placeGallery } from './placeImages';
 
 const SITE_URL = 'https://www.trivenicabs.in';
 const FLEET_PHOTO = '/images/car/innova_crysta.jpg';
@@ -194,6 +195,10 @@ export function getDarshanData(slug) {
   const links = r.links.filter((l) => routeExists(l)).map((l) => ({ href: l, label: l.replace(/^\//, '').split('/').pop().split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ') }));
   const others = RECORDS.filter((x) => x.slug !== slug).map((x) => ({ href: `/darshan-cab/${x.slug}`, label: x.short, note: x.state }));
   const sedanLocal = LOCAL_PACKAGE.base.sedan;
+  // the place's own photographs where the bank has them; otherwise the nearest hub's, and the page says so
+  const own = placeGallery(r.slug, 8).length ? placeGallery(r.slug, 8) : placeGallery(r.short, 8);
+  const gallery = own.length ? own : placeGallery(nearest.name, 8);
+  const galleryTitle = own.length ? `${r.short}, in pictures` : `${nearest.name}, where the drive to ${r.short} starts`;
 
   const intro =
     `A darshan cab for ${r.place}: an AC car with a driver who knows the temple town, waiting at every stop. ` +
@@ -217,7 +222,7 @@ export function getDarshanData(slug) {
 
   const title = tightenTitle(`${r.short} Darshan Cab from ₹${rupees(sedanLocal).replace('₹', '')} | Sedan, SUV`);
   const description = tightenDescription(`Darshan cab for ${r.place}: AC car with driver waiting at every temple, ${rupees(sedanLocal)} for a half-day (4 hr / ${LOCAL_PACKAGE.includedKm} km) or from ${nearest.name} (${nearest.km} km) at the published per-km rate. Call 7668570551.`);
-  return { ...r, pageSlug, hubs, nearest, localRows, links, others, intro, faqs, sedanLocal, meta: { title, description, keywords: `${r.short.toLowerCase()} darshan cab, ${r.short.toLowerCase()} darshan taxi, cab for ${r.short.toLowerCase()} darshan, ${r.short.toLowerCase()} temple taxi, ${r.short.toLowerCase()} local cab, taxi to ${r.short.toLowerCase()} from ${nearest.name.toLowerCase()}` } };
+  return { ...r, pageSlug, hubs, nearest, localRows, links, others, intro, faqs, sedanLocal, gallery, galleryTitle, meta: { title, description, keywords: `${r.short.toLowerCase()} darshan cab, ${r.short.toLowerCase()} darshan taxi, cab for ${r.short.toLowerCase()} darshan, ${r.short.toLowerCase()} temple taxi, ${r.short.toLowerCase()} local cab, taxi to ${r.short.toLowerCase()} from ${nearest.name.toLowerCase()}` } };
 }
 
 export function buildDarshanMetadata(slug) {

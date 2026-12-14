@@ -18,6 +18,7 @@ import { routeExists } from '@/lib/seo/route-exists';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+import { placeGallery, placeHero, isPlacePhoto } from './placeImages';
 
 const SITE_URL = 'https://www.trivenicabs.in';
 
@@ -142,11 +143,15 @@ export function getBusHireCityData(citySlug) {
     `Bus and coach hire in ${city.displayName}: ${smallest.seats} to ${largest.seats} seater AC coaches from ₹${smallest.from}/km, ${OUTSTATION_MIN_KM} km a day minimum (${rupees(smallest.dayFare)} a day); fuel and AC included, tolls extra. Call 7668570551.`,
   );
 
+  // the city's own photographs where the bank has them; the hero is the city's, never a tempo photograph
+  const gallery = placeGallery(city.displayName, 8);
+  const galleryTitle = `${city.displayName}, where the coaches leave from`;
+  const image = placeHero(city.displayName) || (isPlacePhoto(city.image) ? city.image : null) || smallest.image;
   // phase 5: the coach-size pages under this city, where the city has them
   const seaterPages = BUS_SEATER_CITY_SLUGS.includes(citySlug) ? BUS_SEATER_KEYS.map((k) => ({ seats: Number(k), href: `/bus-hire/${citySlug}/${k}-seater` })) : [];
   return {
     slug, citySlug, city, fleet, smallest, largest, floor: BUS_RATE_FLOOR, ceiling: BUS_RATE_CEILING,
-    busFrom, corridors, stands, local, seaterLinks, tempoHref, intro, faqs, pickupLine, seaterPages,
+    busFrom, corridors, stands, local, seaterLinks, tempoHref, intro, faqs, pickupLine, seaterPages, gallery, galleryTitle, image,
     otherCities: BUS_HIRE_CITY_SLUGS.filter((s) => s !== citySlug).map((s) => ({ slug: s, name: resolveTempoSeaterCity(s)?.displayName || titleCase(s) })),
     meta: { title, description, keywords: `bus hire ${city.displayName.toLowerCase()}, bus on rent in ${city.displayName.toLowerCase()}, coach hire ${city.displayName.toLowerCase()}, bus rental ${city.displayName.toLowerCase()}, luxury bus hire ${city.displayName.toLowerCase()}, volvo bus on rent ${city.displayName.toLowerCase()}, mini bus hire ${city.displayName.toLowerCase()}, bus for wedding ${city.displayName.toLowerCase()}, bus for school trip ${city.displayName.toLowerCase()}` },
   };

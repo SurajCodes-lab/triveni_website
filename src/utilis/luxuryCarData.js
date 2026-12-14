@@ -10,6 +10,7 @@ import { weddingCarModels } from './weddingCarModels';
 import { vehicles as chardhamVehicles } from './chardhamYatraData';
 import { PER_KM, OUTSTATION_MIN_KM, LOCAL_PACKAGE, rupees } from './pricing';
 import { resolveTempoSeaterCity } from './tempoSeaterCityData';
+import { placeHero, isPlacePhoto } from './placeImages';
 import { routeExists } from '@/lib/seo/route-exists';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
@@ -108,7 +109,7 @@ export function getLuxuryCityData(citySlug) {
   return {
     kind: 'city', slug, citySlug, city, models, innova: inn, uses, corridors, intro, faqs,
     // A locality record's hero is a tempo photograph; a luxury page shows the luxury car instead.
-    image: city.image && !/\/images\/tempo\//.test(city.image) ? city.image : '/images/wedding/luxury_car.jpg',
+    image: placeHero(name) || (isPlacePhoto(city.image) ? city.image : null) || '/images/wedding/luxury_car.jpg',
     otherCities: LUXURY_CITY_SLUGS.filter((s) => s !== citySlug).map((s) => ({ slug: s, name: resolveTempoSeaterCity(s)?.displayName || titleCase(s), href: `/luxury-car-rental/${s}` })),
     meta: { title, description, keywords: `luxury car rental ${name.toLowerCase()}, luxury car hire ${name.toLowerCase()} with driver, audi on rent ${name.toLowerCase()}, bmw on rent ${name.toLowerCase()}, mercedes on rent ${name.toLowerCase()}, fortuner on rent ${name.toLowerCase()}, wedding car rental ${name.toLowerCase()}, premium car rental ${name.toLowerCase()}` },
   };

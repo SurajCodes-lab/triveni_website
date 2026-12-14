@@ -3,7 +3,7 @@
 // The state hub, in two modes (new-pages list, phase 5): "from-delhi" leads with
 // the Delhi corridors into the state; "taxi-service" leads with the cities and
 // the corridors between them. Every fare is fareFor() on a recorded distance.
-import { Shell, Hero, StatsBand, Section, Heading, Tile, Chips, LinkCards, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
+import { Shell, Hero, StatsBand, Section, Heading, Tile, Chips, LinkCards, PhotoCards, Gallery, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import { PER_KM, OUTSTATION_MIN_KM, rupees } from '@/utilis/pricing';
 import { MapPin, Route as RouteIcon, Plane, Map } from '@/components/ui/icons';
@@ -70,15 +70,15 @@ export default function StateHubPage({ data: d }) {
           )}
           <Section tone="muted">
             <Heading kicker="In the state" title={`The cities in ${d.name}`} desc="Each has its own page: local hire, outstation from there, and the airport where there is one." />
-            <div className="mt-8"><Chips items={d.hubs.map((h) => ({ href: h.main, label: h.name }))} /></div>
-            {d.airports.length > 0 && <div className="mt-6"><Chips items={d.airports.map((a) => ({ href: a.href, label: `${a.name} airport`, note: 'transfers' }))} /></div>}
+            <div className="mt-10"><PhotoCards items={d.hubs.map((h) => ({ href: h.main, image: h.image || d.image, title: h.name, meta: [h.outstation ? 'outstation' : null, h.cab ? 'cab service' : null, d.airports.find((a) => a.slug === h.slug) ? 'airport' : null].filter(Boolean).join(' · ') || 'city page' }))} /></div>
+            {d.airports.length > 0 && <div className="mt-8"><Chips items={d.airports.map((a) => ({ href: a.href, label: `${a.name} airport`, note: 'transfers' }))} /></div>}
           </Section>
         </>
       ) : (
         <>
           <Section>
             <Heading kicker="The cities" title={`Where Triveni Cabs runs in ${d.name}`} desc="Each city has its own page with local packages, outstation corridors and airport transfers." />
-            <div className="mt-10"><LinkCards items={d.hubs.map((h) => ({ href: h.main, kicker: d.name, title: h.name, meta: [h.outstation ? 'outstation' : null, h.cab ? 'cab service' : null, d.airports.find((a) => a.slug === h.slug) ? 'airport' : null].filter(Boolean).join(' · ') || 'city page', cta: `Taxi in ${h.name}` }))} /></div>
+            <div className="mt-10"><PhotoCards items={d.hubs.map((h) => ({ href: h.main, image: h.image || d.image, title: h.name, meta: [h.outstation ? 'outstation' : null, h.cab ? 'cab service' : null, d.airports.find((a) => a.slug === h.slug) ? 'airport' : null].filter(Boolean).join(' · ') || 'city page' }))} /></div>
           </Section>
           {d.within.length > 0 && (
             <Section tone="muted">
@@ -99,6 +99,13 @@ export default function StateHubPage({ data: d }) {
             </Section>
           )}
         </>
+      )}
+
+      {d.gallery.length > 0 && (
+        <Section tone="muted">
+          <Heading kicker="In pictures" title={`${d.name}, in pictures`} desc="Photographs from the site's own bank, one per city." />
+          <div className="mt-10"><Gallery items={d.gallery} /></div>
+        </Section>
       )}
 
       {d.guides.length > 0 && (

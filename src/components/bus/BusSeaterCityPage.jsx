@@ -3,7 +3,7 @@
 // One coach size, one city (new-pages list, phase 5): the elevated template
 // (src/components/elevated) over getBusSeaterCityData(). Every figure is the bus
 // card's or the daily minimum times the card's lower bound.
-import { Shell, Hero, StatsBand, Section, Heading, Tile, KeyValue, CheckList, Chips, LinkCards, PhotoCards, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
+import { Shell, Hero, StatsBand, Section, Heading, Tile, KeyValue, CheckList, Chips, LinkCards, PhotoCards, Gallery, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import PublishedTerms from '@/components/seo/PublishedTerms';
 import { OUTSTATION_MIN_KM, rupees } from '@/utilis/pricing';
@@ -93,7 +93,14 @@ export default function BusSeaterCityPage({ data: d }) {
         </Section>
       )}
 
-      <Section>
+      {(d.gallery || []).length > 0 && (
+        <Section>
+          <Heading kicker="In pictures" title={d.galleryTitle} desc="Photographs from the site's own bank." />
+          <div className="mt-10"><Gallery items={d.gallery} /></div>
+        </Section>
+      )}
+
+      <Section tone="muted">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <Heading kicker="Also in this city" title={`Bus hire in ${name}, and the smaller vehicles`} />
