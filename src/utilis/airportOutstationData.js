@@ -1214,9 +1214,20 @@ export function getRoutesByAirport(airportCity) {
  */
 export function getRelatedRoutes(slug) {
   const route = airportRoutes[slug];
-  if (!route || !route.relatedRoutes) return [];
-  return route.relatedRoutes
-    .filter((relSlug) => airportRoutes[relSlug])
+  if (!route) return [];
+  // Week 62: carry the route's explicit related list, then top up with same-airport
+  // siblings so every airport route is cross-linked from its neighbours, not just three.
+  // Thin families lifted by listing; defensive guards keep the shape identical.
+  const explicit = (route.relatedRoutes || []).filter((relSlug) => airportRoutes[relSlug]);
+  const seen = new Set([slug, ...explicit]);
+  const siblings = route.airportCity
+    ? Object.keys(airportRoutes).filter(
+        (s) => !seen.has(s) && airportRoutes[s] && airportRoutes[s].airportCity === route.airportCity
+      )
+    : [];
+  return [...explicit, ...siblings]
+    .filter((relSlug) => airportRoutes[relSlug] && airportRoutes[relSlug].fares?.sedan?.price != null)
+    .slice(0, 8)
     .map((relSlug) => ({
       slug: relSlug,
       airport: airportRoutes[relSlug].airport,
