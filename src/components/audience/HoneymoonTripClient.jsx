@@ -7,6 +7,7 @@ import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { filterClientLinks } from '@/lib/seo/client-route-exists';
+import { honeymoonTripData } from '@/utilis/honeymoonTripData';
 import { waHref } from '@/utilis/whatsapp';
 
 /* Verified destination hero photos (public/images/sightseeing/<City>/) */
@@ -431,6 +432,10 @@ export default function HoneymoonTripClient({ data }) {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(() => {
               const destSlug = data.destination.toLowerCase().replace(/\s+/g, '-');
+              // Week 62: cross-link the sibling honeymoon pages so each is reached from the others, not only the hub.
+              const honeymoonSiblings = Object.values(honeymoonTripData)
+                .filter((d) => d && d.slug && d.slug !== data.slug && d.slug !== 'honeymoon-trip-by-car')
+                .map((d) => ({ href: '/' + d.slug, label: d.destination + ' Honeymoon by Car' }));
               const links = [
                 { href: `/sightseeing/${destSlug}`, label: `${data.destination} Sightseeing Tour` },
                 { href: `/delhi-airport-to-${destSlug}-taxi`, label: `Delhi Airport to ${data.destination} Taxi` },
@@ -440,6 +445,7 @@ export default function HoneymoonTripClient({ data }) {
                 { href: `/${destSlug}-travel-guide`, label: `${data.destination} Travel Guide` },
                 { href: '/tour-package', label: 'Tour Packages from Delhi' },
                 { href: '/outstation-cabs', label: 'Outstation Cab Service' },
+                ...honeymoonSiblings,
               ];
               // Week 48: only the synthesised links whose page was built
               // ("Shimla & Manali" / "Jaipur & Udaipur" have no hub, guide or wedding page).
