@@ -96,7 +96,7 @@ export default function ChardhamHubRedesign({
 }) {
   const [openFaq, setOpenFaq] = useState(0);
 
-  const routePages = allRoutes.filter((r) => r.pageType === 'route').slice(0, 8);
+  const routePages = allRoutes.filter((r) => r.pageType === 'route');  // Week 62: was .slice(0, 8) -- list every origin route so all 40 Char Dham origin pages link from the hub
 
   // Dham reverence map keyed to dhamPages order (Kedarnath, Badrinath, Gangotri, Yamunotri)
   const dhamMeta = {
@@ -385,8 +385,8 @@ export default function ChardhamHubRedesign({
           <div className="mx-auto max-w-7xl">
             <div className="text-center mb-12">
               <SacredDivider label="॥ Popular Routes ॥" />
-              <h2 className="font-display-serif text-3xl md:text-4xl font-bold text-white mb-3">Most-Booked Char Dham Routes</h2>
-              <p className="text-indigo-300/65">Trusted starting points across Delhi, Haridwar, Rishikesh and Dehradun.</p>
+              <h2 className="font-display-serif text-3xl md:text-4xl font-bold text-white mb-3">Char Dham Yatra by Car from Your City</h2>
+              <p className="text-indigo-300/65">Book the full yatra by car from cities across North India.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
