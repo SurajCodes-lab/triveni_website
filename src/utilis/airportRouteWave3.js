@@ -1263,7 +1263,8 @@ export function buildAirportRoutesWave3(baseRoutes) {
     related: [
       "hindon-airport-to-dehradun-taxi",
       "hindon-airport-to-delhi-taxi",
-      "hindon-airport-to-greater-noida-taxi"
+      "hindon-airport-to-greater-noida-taxi",
+      "hindon-airport-to-hapur-taxi"
     ],
   }),
   "hindon-airport-to-dehradun-taxi": ar({
@@ -1313,7 +1314,8 @@ export function buildAirportRoutesWave3(baseRoutes) {
     related: [
       "hindon-airport-to-agra-taxi",
       "hindon-airport-to-delhi-taxi",
-      "hindon-airport-to-greater-noida-taxi"
+      "hindon-airport-to-greater-noida-taxi",
+      "hindon-airport-to-hapur-taxi"
     ],
   }),
   "hindon-airport-to-delhi-taxi": ar({
@@ -1363,7 +1365,8 @@ export function buildAirportRoutesWave3(baseRoutes) {
     related: [
       "hindon-airport-to-agra-taxi",
       "hindon-airport-to-dehradun-taxi",
-      "hindon-airport-to-greater-noida-taxi"
+      "hindon-airport-to-greater-noida-taxi",
+      "hindon-airport-to-hapur-taxi"
     ],
   }),
   "hindon-airport-to-greater-noida-taxi": ar({

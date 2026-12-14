@@ -509,7 +509,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
       <section className="relative py-24 lg:py-32">
         <Aurora className="h-72 w-72" color={`${data.accent}33`} style={{ top: "12%", left: "-4%" }} />
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <SectionHeading kicker="Where we operate" title="Available across 50+ cities" desc="City-wise landing pages for every variant are being rolled out per the SEO expansion plan. The cities below are next in queue." />
+          <SectionHeading kicker="Where we operate" title="Available across 50+ cities" desc="Tap any city or locality for its own fares, vehicles and routes. We run this coach across Delhi NCR and our major origin cities." />
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             {data.cities.map((c, i) => {
               // Week 49 (Workstream E): the hub links its city pages. The chips

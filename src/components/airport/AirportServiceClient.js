@@ -33,6 +33,19 @@ const CITY_PORTS = [
   { slug: 'rishikesh', name: 'Rishikesh', airport: 'via Jolly Grant', code: 'DED' },
   { slug: 'udaipur', name: 'Udaipur', airport: 'Maharana Pratap', code: 'UDR' },
   { slug: 'ayodhya', name: 'Ayodhya', airport: 'via Lucknow', code: 'LKO' },
+  // Week 62 — the airport-service city pages published this month now link from
+  // their own hub (they were reached only by a city hub before, and Indirapuram
+  // and Vaishali had no city hub, so had no in-content link at all). Airport
+  // names and codes are the ones on each city's own page in airportCityData.
+  { slug: 'dharamshala', name: 'Dharamshala', airport: 'Gaggal (Kangra)', code: 'DHM' },
+  { slug: 'gurgaon', name: 'Gurgaon', airport: 'via Delhi IGI', code: 'DEL' },
+  { slug: 'noida', name: 'Noida', airport: 'via Delhi IGI', code: 'DEL' },
+  { slug: 'greater-noida', name: 'Greater Noida', airport: 'via Delhi IGI', code: 'DEL' },
+  { slug: 'ghaziabad', name: 'Ghaziabad', airport: 'via Delhi IGI', code: 'DEL' },
+  { slug: 'faridabad', name: 'Faridabad', airport: 'via Delhi IGI', code: 'DEL' },
+  { slug: 'meerut', name: 'Meerut', airport: 'via Delhi IGI', code: 'DEL' },
+  { slug: 'indirapuram', name: 'Indirapuram', airport: 'via Delhi IGI', code: 'DEL' },
+  { slug: 'vaishali', name: 'Vaishali', airport: 'via Delhi IGI', code: 'DEL' },
 ];
 
 const FEATURES = [

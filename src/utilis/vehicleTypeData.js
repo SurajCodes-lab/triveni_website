@@ -35,6 +35,30 @@ export const VEHICLE_TYPE_CITIES = [
   "Udaipur", "Amritsar", "Manali",
 ];
 
+// Week 62 — internal linking only. The Force Urbania and Maharaja hubs now list
+// their real city and NCR-locality coverage, not just the fifteen showcase
+// cities above, so every built city and locality page gets a contextual link
+// from its own range's top hub. The client route-exists guard renders a chip as
+// plain text (not a link) if the page is absent, so this list can never point
+// at a 404. No price or route is changed here.
+const FORCE_URBANIA_EXTRA = [
+  "Faridabad", "Ghaziabad", "Greater Noida", "Meerut", "Bikaner", "Gwalior",
+  "Anand Vihar", "Crossings Republik", "Dwarka", "Greater Noida West", "Hapur",
+  "Indirapuram", "Janakpuri", "Karol Bagh", "Laxmi Nagar", "Mayur Vihar",
+  "Modinagar", "Muradnagar", "Preet Vihar", "Raj Nagar Extension", "Rohini",
+  "Sahibabad", "South Delhi", "Vaishali", "Vasundhara",
+];
+const MAHARAJA_EXTRA = [
+  "Faridabad", "Ghaziabad", "Greater Noida", "Gurgaon", "Meerut", "Noida",
+  "Bikaner", "Gwalior",
+  "Anand Vihar", "Crossings Republik", "Dwarka", "Greater Noida West", "Hapur",
+  "Indirapuram", "Janakpuri", "Karol Bagh", "Laxmi Nagar", "Mayur Vihar",
+  "Modinagar", "Muradnagar", "Preet Vihar", "Raj Nagar Extension", "Rohini",
+  "Sahibabad", "South Delhi", "Vaishali", "Vasundhara",
+];
+export const FORCE_URBANIA_CITIES = [...VEHICLE_TYPE_CITIES, ...FORCE_URBANIA_EXTRA];
+export const MAHARAJA_CITIES = [...VEHICLE_TYPE_CITIES, ...MAHARAJA_EXTRA];
+
 // High-intent Delhi-origin route slugs from the proposal's final section.
 export const VEHICLE_TYPE_ROUTES = [
   "delhi-to-manali",
@@ -320,7 +344,7 @@ export const vehicleTypeData = {
       "/images/tempo/20_seater.jpg",
     ],
 
-    cities: VEHICLE_TYPE_CITIES,
+    cities: FORCE_URBANIA_CITIES,
     routes: VEHICLE_TYPE_ROUTES,
 
     tagline:
@@ -450,7 +474,7 @@ export const vehicleTypeData = {
       "/images/wedding/luxury_car.jpg",
     ],
 
-    cities: VEHICLE_TYPE_CITIES,
+    cities: MAHARAJA_CITIES,
     routes: VEHICLE_TYPE_ROUTES,
 
     tagline:
