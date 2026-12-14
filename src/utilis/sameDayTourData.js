@@ -1187,7 +1187,13 @@ export function getSameDayTourBySlug(slug) {
 
 // Helper to get related tours (exclude current)
 export function getRelatedTours(currentSlug, limit = 6) {
-  return Object.values(sameDayTours)
-    .filter(t => t.slug !== currentSlug)
-    .slice(0, limit);
+  // Week 62: prefer tours departing from the same origin city so inbound links spread
+  // across every tour. The old .slice(0, limit) returned the first few tours to every
+  // page, so only those few were ever cross-linked and the rest got none.
+  const all = Object.values(sameDayTours).filter((t) => t.slug !== currentSlug);
+  const originOf = (slug) => { const m = /-from-([a-z0-9-]+)$/.exec(slug || ''); return m ? m[1] : null; };
+  const origin = originOf(currentSlug);
+  const sameOrigin = origin ? all.filter((t) => originOf(t.slug) === origin) : [];
+  const rest = all.filter((t) => !sameOrigin.includes(t));
+  return [...sameOrigin, ...rest].slice(0, limit);
 }
