@@ -86,7 +86,7 @@
  */
 export const VERIFIED = {
   ratingValue: 4.9,
-  reviewCount: 365,
+  reviewCount: 382,
   source: 'Google Business Profile',
   asOf: '2026-11-26',
 };
