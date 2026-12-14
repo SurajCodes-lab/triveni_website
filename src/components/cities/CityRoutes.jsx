@@ -223,8 +223,9 @@ const CityRoutes = ({ cityName, routesForCity = [] }) => {
                   <Link
                     href={canonicalClientHref(`/${createRouteSlug(cityName, route.destination)}`)}
                     className="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 group/btn"
+                    aria-label={`${cityName} to ${route.destination} cab fare and details`}
                   >
-                    View Details
+                    {cityName} to {route.destination}
                     <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
                   <button
