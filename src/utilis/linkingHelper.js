@@ -381,7 +381,14 @@ function getRelatedToursByCity__raw(city, currentSlug = '', limit = 4) {
   // not need its picture registered in two places. `heroImage` first because
   // that is the image the tour's own page leads with; images[0] is the
   // fallback for the entries that have the array but not the field.
-  return cityInfo.tours
+  // Week 62: rotate the same-city tour window by the current tour's position so every
+  // tour in a multi-tour city (Delhi has 21, Agra 12, Jaipur 10) is linked by its
+  // siblings. The old .slice(0, limit) returned the first few tours to every page in
+  // the city, so only those few ever received sibling inbound.
+  const __all = cityInfo.tours;
+  const __i = __all.findIndex((t) => t.slug === currentSlug);
+  const __ordered = __i >= 0 ? [...__all.slice(__i + 1), ...__all.slice(0, __i)] : __all;
+  return __ordered
     .filter(tour => tour.slug !== currentSlug)
     .slice(0, limit)
     .map((tour) => {
