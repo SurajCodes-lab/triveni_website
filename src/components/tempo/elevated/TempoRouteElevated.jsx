@@ -13,7 +13,7 @@
 // the related routes as photo cards, and the dark ground of the family.
 import Image from 'next/image';
 import Link from '@/components/ui/CanonicalLink';
-import { Shell, Crumbs, CtaRow, Stars, Glow, StatsBand, SectionNav, Section, Heading, Tile, LinkCards, Gallery, FaqGrid, CtaBand, wa } from '@/components/elevated/Elevated';
+import { Shell, Hero, Crumbs, CtaRow, Stars, Glow, StatsBand, SectionNav, Section, Heading, Tile, LinkCards, Gallery, FaqGrid, CtaBand, wa } from '@/components/elevated/Elevated';
 import { DestinationCards, TrustTiles } from './TempoKit';
 import TempoRouteSeaterPicker from './TempoRouteSeaterPicker';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
@@ -144,80 +144,30 @@ export default function TempoRouteElevated({ data, destinationAttractions = [], 
         <SetStickyCta price={`From ${lowestRate}`} label="Tempo Traveller" whatsappText={`Hi, I want to book a tempo traveller from ${origin} to ${displayDestination}. Please share availability and fare.`} />
 
         {/* ----------------------------------------------------------- hero */}
-        <section className="relative isolate overflow-hidden">
-          <div className="absolute inset-0 -z-10" style={{ background: 'radial-gradient(55% 50% at 12% 8%, #F59E0B33 0%, transparent 60%), radial-gradient(45% 45% at 95% 15%, #1e3a8a33 0%, transparent 55%)' }} />
-          <div className="absolute inset-0 -z-10 opacity-[0.035]" style={{ backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
-          <Glow className="h-72 w-72" color="#F59E0B55" style={{ top: '8%', left: '-4%', opacity: 0.5 }} />
-          <Glow className="h-80 w-80" color="#1e3a8a66" style={{ top: '30%', right: '-6%', opacity: 0.4 }} />
-          <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
-            <Crumbs items={[{ href: '/tempo-traveller', label: 'Tempo Traveller' }, { label: `${origin} to ${displayDestination}` }]} />
-            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-              <div className="order-2 reveal-up lg:order-1">
-                <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur"><span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />{routeData.type?.toUpperCase() || 'PREMIUM ROUTE'}</span>
-                <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]">
-                  <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{origin}</span>{' '}
-                  {/* The sr-only word keeps "to" in the heading text at zero layout cost; the arrow stays decorative. */}
-                  <span className="sr-only"> to </span>{' '}
-                  <svg className="mx-1 inline h-[0.5em] w-[0.9em] align-middle text-amber-400 sm:mx-2" viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" focusable="false"><path d="M1 6h21M17 1l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>{' '}
-                  <span className="sr-only"> </span>{' '}
-                  <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{displayDestination}</span>{' '}
-                  <span className="mt-3 block font-sans text-lg font-semibold text-white/70 sm:text-xl">
-                    Tempo Traveller on Rent · 12–26 Seater AC
-                  </span>
-                </h1>
-                <p className="speakable-lead mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
-                  From <strong className="text-amber-300">{lowestRate}</strong> for a {firstSeats} seater
-                  — fuel, driver and AC included. One-way drop billed at the same rate as a round trip.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <div className="flex items-baseline gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
-                    <span className="bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold text-transparent">From {lowestRate.replace('/km', '')}</span>
-                    <span className="text-sm text-white/55">/km, {firstSeats} seater</span>
-                  </div>
-                  <div className="flex items-center gap-2"><Stars /><span className="text-sm text-white/65">{VERIFIED.ratingValue} on {VERIFIED.source}, {VERIFIED.reviewCount} reviews</span></div>
-                </div>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={wa(heroWhatsApp)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp Triveni Cabs for a ${origin} to ${displayDestination} tempo traveller`} className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-[#070B16] shadow-lg transition-transform hover:-translate-y-0.5"><WhatsAppIcon className="h-4 w-4" aria-hidden="true" />Book on WhatsApp</a>
-                  <a href="tel:+917668570551" data-keep-call aria-label={`Call Triveni Cabs for a ${origin} to ${displayDestination} tempo traveller`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"><Phone className="h-4 w-4" aria-hidden="true" />Call +91 76685 70551</a>
-                </div>
-                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/50">
-                  {[routeDistance || 'Distance on request', routeDuration || 'Drive time on request', `${firstSeats}–${lastSeats} seats`].map((b) => <span key={b} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />{b}</span>)}
-                </div>
-                <p className="mt-4 text-xs text-white/40">{TRUST_ROW}</p>
-              </div>
-              <div className="relative isolate order-1 reveal-up lg:order-2">
-                <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: 'linear-gradient(135deg, #F59E0B, transparent 70%)' }} />
-                <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
-                    <Image src={heroImage} alt={`${origin} to ${destination} Tempo Traveller — AC 12 to 26 seater with driver`} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/15 to-transparent" />
-                  </div>
-                  <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{placePhoto ? displayDestination : heroSeater}</span>
-                    {routeDistance && <span className="rounded-full bg-[#070B16]/80 px-3 py-1 text-xs font-bold text-white shadow-lg ring-1 ring-white/15 backdrop-blur">{routeDistance}</span>}
-                  </div>
-                  {placePhoto && (
-                    <div className="absolute bottom-20 right-4 h-20 w-28 overflow-hidden rounded-xl shadow-2xl ring-2 ring-white/20 sm:h-24 sm:w-36">
-                      <Image src={vehicleImage} alt={heroSeater} fill sizes="144px" className="object-cover" />
-                    </div>
-                  )}
-                  <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-white/5">
-                    {[[MapPin, 'Distance', routeDistance || 'On request'], [Clock, 'Drive', routeDuration || 'On request'], [Users, 'Seats', `${firstSeats} to ${lastSeats}`]].map(([Icon, label, value]) => (
-                      <div key={label} className="flex flex-col items-center gap-1 px-3 py-4 text-center"><Icon className="h-4 w-4 text-amber-400" aria-hidden="true" /><span className="text-sm font-bold text-white">{value}</span><span className="text-[10px] uppercase tracking-wider text-white/50">{label}</span></div>
-                    ))}
-                  </div>
-                </div>
-                <div className="absolute -top-4 -right-3 z-10 rounded-2xl border border-white/15 bg-[#070B16]/80 p-3 shadow-2xl backdrop-blur-xl sm:-right-5">
-                  <div className="flex items-center gap-3">
-                    <div className="font-display-serif bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold leading-none text-transparent">{VERIFIED.ratingValue}</div>
-                    <div><Stars /><div className="mt-0.5 text-[11px] text-white/55">{VERIFIED.reviewCount} reviews</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-        </section>
+        <Hero
+          crumbs={[{ href: '/tempo-traveller', label: 'Tempo Traveller' }, { label: `${origin} to ${displayDestination}` }]}
+          kicker={routeData.type?.toUpperCase() || 'PREMIUM ROUTE'}
+          titleNode={<>
+            <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{origin}</span>{' '}
+            {/* The sr-only word keeps "to" in the heading text at zero layout cost; the arrow stays decorative. */}
+            <span className="sr-only"> to </span>{' '}
+            <svg className="mx-1 inline h-[0.5em] w-[0.9em] align-middle text-amber-400 sm:mx-2" viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" focusable="false"><path d="M1 6h21M17 1l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>{' '}
+            <span className="sr-only"> </span>{' '}
+            <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{displayDestination}</span>{' '}
+            <span className="mt-3 block font-sans text-lg font-semibold text-white/80 sm:text-xl">Tempo Traveller on Rent · 12–26 Seater AC</span>
+          </>}
+          lead={<>From <strong className="text-amber-300">{lowestRate}</strong> for a {firstSeats} seater — fuel, driver and AC included. One-way drop billed at the same rate as a round trip.</>}
+          price={`From ${lowestRate.replace('/km', '')}`}
+          priceUnit={`/km, ${firstSeats} seater`}
+          bullets={[routeDistance || 'Distance on request', routeDuration || 'Drive time on request', `${firstSeats}–${lastSeats} seats`]}
+          image={heroImage}
+          imageAlt={`${origin} to ${destination} Tempo Traveller — AC 12 to 26 seater with driver`}
+          badge={placePhoto ? displayDestination : heroSeater}
+          badges={routeDistance ? [routeDistance] : []}
+          inset={placePhoto ? { src: vehicleImage, alt: heroSeater } : undefined}
+          specs={[{ icon: MapPin, label: 'Distance', value: routeDistance || 'On request' }, { icon: Clock, label: 'Drive', value: routeDuration || 'On request' }, { icon: Users, label: 'Seats', value: `${firstSeats} to ${lastSeats}` }]}
+          waText={heroWhatsApp}
+        />
 
         {numberStats.length > 0 && <StatsBand stats={numberStats.map((s) => ({ value: `${s.prefix || ''}${Number.isInteger(s.value) ? s.value.toLocaleString('en-IN') : s.value}${s.suffix || ''}`, label: `${s.label}${s.sublabel ? ` · ${s.sublabel}` : ''}` }))} />}
         <SectionNav items={nav} />

@@ -61,96 +61,99 @@ export function CtaRow({ waText, light = true }) {
  * highlight when no card figure exists), the booking row, and on the right a
  * photo card with a badge and up to three specs.
  */
-export function Hero({ crumbs, kicker, title, lead, price, priceUnit = '/km onwards', highlight, highlightNote, bullets = [], image, imageAlt, badge, badges = [], inset, specs = [], waText, accent = '#F59E0B' }) {
+export function Hero({ crumbs, kicker, title, titleNode, sub, lead, price, priceUnit = '/km onwards', highlight, highlightNote, bullets = [], image, imageAlt, badge, badges = [], inset, specs = [], waText, panel, accent = '#F59E0B' }) {
+  const showPanel = Boolean(panel) || specs.length > 0;
   return (
-    // `isolate` gives the section its own stacking context, so the -z-10 glow
-    // layers sit behind the text but above the page's dark ground. Without it
-    // they fall behind the whole page and vanish.
-    <section className="relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-10" style={{ background: `radial-gradient(55% 50% at 12% 8%, ${accent}33 0%, transparent 60%), radial-gradient(45% 45% at 95% 15%, #1e3a8a33 0%, transparent 55%)` }} />
-      <div className="absolute inset-0 -z-10 opacity-[0.035]" style={{ backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
-      <Glow className="h-72 w-72" color={`${accent}55`} style={{ top: '8%', left: '-4%', opacity: 0.5 }} />
-      <Glow className="h-80 w-80" color="#1e3a8a66" style={{ top: '30%', right: '-6%', opacity: 0.4 }} />
-      <div className="mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8 lg:px-12 lg:pb-28 lg:pt-16">
-        <Crumbs items={crumbs} />
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="order-2 reveal-up lg:order-1">
+    <>
+      {/* A full-bleed photograph of the place or the vehicle, darkened into the
+          ink ground along its foot and left edge, with the copy bottom-aligned
+          over it. The fare panel, or the caller's enquiry form, overlaps the
+          hero's lower edge. `isolate` keeps the -z layers inside the section;
+          without it they fall behind the page and vanish (14 Dec 2026). */}
+      <section className="relative isolate flex min-h-[600px] flex-col overflow-hidden lg:min-h-[720px]">
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <Image src={image} alt={imageAlt || ''} fill priority sizes="100vw" className="object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/55 to-[#070B16]/15" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070B16]/85 via-[#070B16]/30 to-transparent" />
+          <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
+          <div className="absolute -left-24 top-1/3 h-96 w-96 rounded-full opacity-30 blur-3xl" style={{ background: `radial-gradient(circle, ${accent}66 0%, transparent 70%)` }} />
+        </div>
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-8 sm:px-8 lg:px-12 lg:pt-10">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <Crumbs items={crumbs} />
+            {(badge || badges.length > 0) && (
+              <div className="flex flex-wrap gap-2">
+                {badge && <span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{badge}</span>}
+                {badges.map((b) => <span key={b} className="rounded-full bg-[#070B16]/70 px-3 py-1 text-xs font-bold text-white shadow-lg ring-1 ring-white/15 backdrop-blur">{b}</span>)}
+              </div>
+            )}
+          </div>
+          <div className={`mt-auto max-w-3xl ${showPanel ? 'pb-36 lg:pb-44' : 'pb-16 lg:pb-24'}`}>
             {kicker && (
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur">
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />{kicker}
               </span>
             )}
-            <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[4rem]">
-              <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{title}</span>
+            <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight drop-shadow-[0_2px_24px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-[4.25rem]">
+              {titleNode || <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{title}</span>}
             </h1>
-            <p className="speakable-lead mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">{lead}</p>
+            {sub && <p className="mt-4 text-base font-medium text-white/85 sm:text-lg">{sub}</p>}
+            <p className="speakable-lead mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">{lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               {price ? (
-                <div className="flex items-baseline gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
+                <div className="flex items-baseline gap-1.5 rounded-2xl border border-white/15 bg-[#070B16]/50 px-4 py-2.5 backdrop-blur">
                   <span className="bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold text-transparent">{price}</span>
-                  <span className="text-sm text-white/55">{priceUnit}</span>
+                  <span className="text-sm text-white/60">{priceUnit}</span>
                 </div>
               ) : highlight ? (
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
+                <div className="rounded-2xl border border-white/15 bg-[#070B16]/50 px-4 py-2.5 backdrop-blur">
                   <span className="bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-lg font-bold text-transparent">{highlight}</span>
-                  {highlightNote && <span className="ml-2 text-sm text-white/55">{highlightNote}</span>}
+                  {highlightNote && <span className="ml-2 text-sm text-white/60">{highlightNote}</span>}
                 </div>
               ) : null}
-              <div className="flex items-center gap-2"><Stars /><span className="text-sm text-white/65">{VERIFIED.ratingValue} on Google, {VERIFIED.reviewCount} reviews</span></div>
+              <div className="flex items-center gap-2"><Stars /><span className="text-sm text-white/70">{VERIFIED.ratingValue} on Google, {VERIFIED.reviewCount} reviews</span></div>
             </div>
             <div className="mt-8"><CtaRow waText={waText} /></div>
             {bullets.length > 0 && (
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/50">
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/60">
                 {bullets.map((b) => <span key={b} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />{b}</span>)}
               </div>
             )}
           </div>
-          <div className="relative isolate order-1 reveal-up lg:order-2">
-            <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: `linear-gradient(135deg, ${accent}, transparent 70%)` }} />
-            <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
-                <Image src={image} alt={imageAlt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/15 to-transparent" />
-              </div>
-              {(badge || badges.length > 0) && (
-                <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                  {badge && <span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{badge}</span>}
-                  {badges.map((b) => <span key={b} className="rounded-full bg-[#070B16]/80 px-3 py-1 text-xs font-bold text-white shadow-lg ring-1 ring-white/15 backdrop-blur">{b}</span>)}
-                </div>
-              )}
-              {/* A second photograph inset over the first: the vehicle over the place it goes to. */}
-              {inset?.src && (
-                <div className={`absolute right-4 h-20 w-28 overflow-hidden rounded-xl shadow-2xl ring-2 ring-white/20 sm:h-24 sm:w-36 ${specs.length ? 'bottom-20 sm:bottom-24' : 'bottom-4'}`}>
-                  <Image src={inset.src} alt={inset.alt || ''} fill sizes="144px" className="object-cover" />
-                </div>
-              )}
-              {specs.length > 0 && (
-                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-white/5">
-                  {specs.slice(0, 3).map((s) => {
-                    const Icon = s.icon;
-                    return (
-                      <div key={s.label} className="flex flex-col items-center gap-1 px-3 py-4 text-center">
-                        {Icon && <Icon className="h-4 w-4 text-amber-400" aria-hidden="true" />}
-                        <span className="text-sm font-bold text-white">{s.value}</span>
-                        <span className="text-[10px] uppercase tracking-wider text-white/50">{s.label}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-            {/* The rating badge sits off the top corner so it never covers the spec tiles along the card's foot. */}
-            <div className="absolute -top-4 -right-3 z-10 rounded-2xl border border-white/15 bg-[#070B16]/80 p-3 shadow-2xl backdrop-blur-xl sm:-right-5">
-              <div className="flex items-center gap-3">
-                <div className="font-display-serif bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold leading-none text-transparent">{VERIFIED.ratingValue}</div>
-                <div><Stars /><div className="mt-0.5 text-[11px] text-white/55">{VERIFIED.reviewCount} reviews</div></div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-    </section>
+        {/* A second photograph, the vehicle over the place, floats at the hero's lower right on wide screens. */}
+        {inset?.src && (
+          <div className={`absolute right-5 hidden h-28 w-44 overflow-hidden rounded-2xl shadow-2xl ring-2 ring-white/20 sm:right-8 md:block lg:right-12 lg:h-36 lg:w-56 ${showPanel ? 'bottom-44 lg:bottom-52' : 'bottom-24'}`}>
+            <Image src={inset.src} alt={inset.alt || ''} fill sizes="224px" className="object-cover" />
+          </div>
+        )}
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+      </section>
+      {showPanel && (
+        <div className="relative z-10 mx-auto -mt-24 w-full max-w-7xl px-5 sm:px-8 lg:-mt-28 lg:px-12">
+          {panel || (
+            <div className="grid overflow-hidden rounded-[2rem] bg-[#0B1224]/95 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/10 backdrop-blur-xl sm:grid-cols-[auto_1fr]">
+              <div className="flex items-center gap-3 border-b border-white/10 px-6 py-5 sm:border-b-0 sm:border-r">
+                <div className="font-display-serif bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-4xl font-bold leading-none text-transparent">{VERIFIED.ratingValue}</div>
+                <div><Stars /><div className="mt-0.5 text-[11px] text-white/55">{VERIFIED.reviewCount} reviews on {VERIFIED.source}</div></div>
+              </div>
+              <div className="grid grid-cols-3 divide-x divide-white/10">
+                {specs.slice(0, 3).map((s) => {
+                  const Icon = s.icon;
+                  return (
+                    <div key={s.label} className="flex flex-col items-center gap-1 px-3 py-5 text-center">
+                      {Icon && <Icon className="h-4 w-4 text-amber-400" aria-hidden="true" />}
+                      <span className="text-base font-bold text-white">{s.value}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-white/50">{s.label}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </>
   );
 }
 

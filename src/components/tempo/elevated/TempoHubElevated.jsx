@@ -9,7 +9,7 @@
 // and a section navigation, and the enquiry form beside the pricing answer.
 import Image from 'next/image';
 import Link from '@/components/ui/CanonicalLink';
-import { Shell, Crumbs, CtaRow, Stars, Glow, StatsBand, SectionNav, Section, Heading, Tile, LinkCards, FaqGrid, CtaBand, wa } from '@/components/elevated/Elevated';
+import { Shell, Hero, Crumbs, CtaRow, Stars, Glow, StatsBand, SectionNav, Section, Heading, Tile, LinkCards, FaqGrid, CtaBand, wa } from '@/components/elevated/Elevated';
 import { FleetCards, SeaterChips, SeaterTable, IncludedExcluded, Steps, TrustTiles, DestinationCards, CityCards, QuoteStrip, rate } from './TempoKit';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
@@ -64,62 +64,20 @@ export default function TempoHubElevated({ faqData = [], jsonLd }) {
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
 
       {/* ----------------------------------------------------------- hero */}
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10" style={{ background: 'radial-gradient(55% 50% at 12% 8%, #F59E0B33 0%, transparent 60%), radial-gradient(45% 45% at 95% 15%, #1e3a8a33 0%, transparent 55%)' }} />
-        <div className="absolute inset-0 -z-10 opacity-[0.035]" style={{ backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
-        <Glow className="h-72 w-72" color="#F59E0B55" style={{ top: '8%', left: '-4%', opacity: 0.5 }} />
-        <Glow className="h-80 w-80" color="#1e3a8a66" style={{ top: '30%', right: '-6%', opacity: 0.4 }} />
-        <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
-          <Crumbs items={[{ label: 'Tempo Traveller' }]} />
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <div className="order-2 reveal-up lg:order-1">
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur"><span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />Group travel · 12 to 26 seats</span>
-              <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[4rem]">
-                <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">Tempo Traveller on Rent</span>{' '}
-                <span className="mt-3 block font-sans text-lg font-semibold text-white/70 sm:text-xl">
-                  {`12–26 Seater AC · Driver & Fuel Included · From ₹${rate(12)}/km`}
-                </span>
-              </h1>
-              <p className="speakable-lead mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
-                {`Hire a 12, 17, 20, or 26 seater AC tempo traveller with an experienced driver from just ₹${floor}/km across Delhi NCR, Agra, Jaipur, Himachal, and the Chardham circuit. Fuel, driver, and AC are included, with transparent pricing and 24/7 support.`}
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <div className="flex items-baseline gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
-                  <span className="bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold text-transparent">{`From ₹${floor}`}</span>
-                  <span className="text-sm text-white/55">/km onwards</span>
-                </div>
-                <div className="flex items-center gap-2"><Stars /><span className="text-sm text-white/65">{VERIFIED.ratingValue} on {VERIFIED.source}, {VERIFIED.reviewCount} reviews</span></div>
-              </div>
-              <div className="mt-8"><CtaRow waText={waHero} /></div>
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/50">
-                {['Fuel, driver and AC in the rate', '24/7 dispatch', 'No hidden charges', 'Pay after trip'].map((b) => <span key={b} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />{b}</span>)}
-              </div>
-            </div>
-            <div className="relative isolate order-1 reveal-up lg:order-2">
-              <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: 'linear-gradient(135deg, #F59E0B, transparent 70%)' }} />
-              <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
-                  <Image src={tempoPhoto(17)} alt="AC Tempo Traveller on Rent — 12 to 26 seater with driver" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/15 to-transparent" />
-                </div>
-                <div className="absolute left-4 top-4"><span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">17 seater · most booked</span></div>
-                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-white/5">
-                  {[[Users, 'Seats', '12 to 26'], [IndianRupee, 'From', `₹${floor}/km`], [ShieldCheck, 'Driver', 'Included']].map(([Icon, label, value]) => (
-                    <div key={label} className="flex flex-col items-center gap-1 px-3 py-4 text-center"><Icon className="h-4 w-4 text-amber-400" aria-hidden="true" /><span className="text-sm font-bold text-white">{value}</span><span className="text-[10px] uppercase tracking-wider text-white/50">{label}</span></div>
-                  ))}
-                </div>
-              </div>
-              <div className="absolute -top-4 -right-3 z-10 rounded-2xl border border-white/15 bg-[#070B16]/80 p-3 shadow-2xl backdrop-blur-xl sm:-right-5">
-                <div className="flex items-center gap-3">
-                  <div className="font-display-serif bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold leading-none text-transparent">{VERIFIED.ratingValue}</div>
-                  <div><Stars /><div className="mt-0.5 text-[11px] text-white/55">{VERIFIED.reviewCount} reviews</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-      </section>
+      <Hero
+        crumbs={[{ label: 'Tempo Traveller' }]}
+        kicker="Group travel · 12 to 26 seats"
+        titleNode={<>Tempo Traveller on Rent{' '}<span className="mt-3 block font-sans text-lg font-semibold text-white/80 sm:text-xl">{`12–26 Seater AC · Driver & Fuel Included · From ₹${rate(12)}/km`}</span></>}
+        lead={`Hire a 12, 17, 20, or 26 seater AC tempo traveller with an experienced driver from just ₹${floor}/km across Delhi NCR, Agra, Jaipur, Himachal, and the Chardham circuit. Fuel, driver, and AC are included, with transparent pricing and 24/7 support.`}
+        price={`From ₹${floor}`}
+        priceUnit="/km onwards"
+        bullets={['Fuel, driver and AC in the rate', '24/7 dispatch', 'No hidden charges', 'Pay after trip']}
+        image={tempoPhoto(17)}
+        imageAlt="AC Tempo Traveller on Rent — 12 to 26 seater with driver"
+        badge="17 seater · most booked"
+        specs={[{ icon: Users, label: 'Seats', value: '12 to 26' }, { icon: IndianRupee, label: 'From', value: `₹${floor}/km` }, { icon: ShieldCheck, label: 'Driver', value: 'Included' }]}
+        waText={waHero}
+      />
 
       <StatsBand stats={[
         { value: `₹${rate(12)}/km`, label: '12-seater, the card\'s floor' },

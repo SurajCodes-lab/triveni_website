@@ -72,10 +72,8 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
         inset={heroImage !== tempoPhoto(17) ? { src: tempoPhoto(17), alt: '17 seater tempo traveller' } : undefined}
         specs={[{ icon: RouteIcon, label: 'Routes', value: String(routes.length || '—') }, { icon: IndianRupee, label: 'From', value: `₹${floor}/km` }, { icon: Users, label: 'Seats', value: '12 to 26' }]}
         waText={waText}
+        panel={<TempoCityEnquiry city={city} seaters={seaters} destinations={routes.slice(0, 8).map((r) => r.name)} tone="dark" />}
       />
-
-      {/* the enquiry panel, where the hero's photo card ends */}
-      <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-5 sm:px-8 lg:px-12"><TempoCityEnquiry city={city} seaters={seaters} destinations={routes.slice(0, 8).map((r) => r.name)} tone="dark" /></div>
 
       {planningGuide}
 

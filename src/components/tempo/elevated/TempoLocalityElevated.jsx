@@ -10,7 +10,7 @@
 // figure. Server-rendered: the enquiry form is the one island.
 import Image from 'next/image';
 import Link from '@/components/ui/CanonicalLink';
-import { Shell, Crumbs, CtaRow, Stars, Glow, StatsBand, SectionNav, Section, Heading, Tile, Chips, PhotoCards, LinkCards, FaqGrid, wa } from '@/components/elevated/Elevated';
+import { Shell, Hero, Crumbs, CtaRow, Stars, Glow, StatsBand, SectionNav, Section, Heading, Tile, Chips, PhotoCards, LinkCards, FaqGrid, wa } from '@/components/elevated/Elevated';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import GroupVehicleProfileSection from '@/components/vehicle/GroupVehicleProfileSection';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
@@ -43,50 +43,22 @@ export default function TempoLocalityElevated({ data }) {
       <SetStickyCta price={`From ₹${groupDigits(v.lowPrice)}/km`} label={`${v.heroLabel} · ${place.displayName}`} whatsappText={heroWa} />
 
       {/* ----------------------------------------------------------- hero */}
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10" style={{ background: 'radial-gradient(55% 50% at 12% 8%, #F59E0B33 0%, transparent 60%), radial-gradient(45% 45% at 95% 15%, #1e3a8a33 0%, transparent 55%)' }} />
-        <div className="absolute inset-0 -z-10 opacity-[0.035]" style={{ backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
-        <Glow className="h-72 w-72" color="#F59E0B55" style={{ top: '8%', left: '-4%', opacity: 0.5 }} />
-        <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
-          <Crumbs items={[{ href: hubHref, label: v.heroLabel }, ...(parentLink ? [{ href: parentLink.href, label: parentLink.name }] : []), { label: place.displayName }]} />
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <div className="order-2 reveal-up lg:order-1">
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{place.region} · {place.state}</span>
-              <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]"><span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{v.heroLabel} in {place.displayName}</span></h1>
-              <p className="mt-4 text-base font-medium text-white/80 sm:text-lg">{place.tagline}</p>
-              <p className="speakable-lead mt-4 max-w-xl text-[15px] leading-relaxed text-white/65 sm:text-base">{place.intro}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <div className="flex items-baseline gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5"><span className="bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold text-transparent">From ₹{groupDigits(v.lowPrice)}</span><span className="text-sm text-white/55">/km</span></div>
-                <div className="flex items-center gap-2"><Stars /><span className="text-sm text-white/65">{VERIFIED.ratingValue} on {VERIFIED.source}, {VERIFIED.reviewCount} reviews</span></div>
-              </div>
-              <div className="mt-8"><CtaRow waText={heroWa} /></div>
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/50">
-                {[v.capacity, 'Fully AC fleet', 'Driver & fuel included'].map((b) => <span key={b} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />{b}</span>)}
-              </div>
-            </div>
-            <div className="relative isolate order-1 reveal-up lg:order-2">
-              <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: 'linear-gradient(135deg, #F59E0B, transparent 70%)' }} />
-              <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
-                  <Image src={place.heroImage} alt={place.heroAlt} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/15 to-transparent" />
-                </div>
-                <div className="absolute left-4 top-4"><span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{place.displayName}</span></div>
-                {fleet[0]?.image && <div className="absolute bottom-20 right-4 h-20 w-28 overflow-hidden rounded-xl shadow-2xl ring-2 ring-white/20 sm:bottom-24 sm:h-24 sm:w-36"><Image src={fleet[0].image} alt={fleet[0].name} fill sizes="144px" className="object-cover" /></div>}
-                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-white/5">
-                  {[[Users, 'Seats', v.capacity.split(' ')[0] + (v.capacity.split(' ')[2] ? `–${v.capacity.split(' ')[2]}` : '')], [IndianRupee, 'From', `₹${groupDigits(v.lowPrice)}/km`], [Clock, 'Local day', v.localKm]].map(([I, label, value]) => (
-                    <div key={label} className="flex flex-col items-center gap-1 px-3 py-4 text-center"><I className="h-4 w-4 text-amber-400" aria-hidden="true" /><span className="text-sm font-bold text-white">{value}</span><span className="text-[10px] uppercase tracking-wider text-white/50">{label}</span></div>
-                  ))}
-                </div>
-              </div>
-              <div className="absolute -top-4 -right-3 z-10 rounded-2xl border border-white/15 bg-[#070B16]/80 p-3 shadow-2xl backdrop-blur-xl sm:-right-5">
-                <div className="flex items-center gap-3"><div className="font-display-serif bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-3xl font-bold leading-none text-transparent">{VERIFIED.ratingValue}</div><div><Stars /><div className="mt-0.5 text-[11px] text-white/55">{VERIFIED.reviewCount} reviews</div></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-      </section>
+      <Hero
+        crumbs={[{ href: hubHref, label: v.heroLabel }, ...(parentLink ? [{ href: parentLink.href, label: parentLink.name }] : []), { label: place.displayName }]}
+        kicker={`${place.region} · ${place.state}`}
+        title={`${v.heroLabel} in ${place.displayName}`}
+        sub={place.tagline}
+        lead={place.intro}
+        price={`From ₹${groupDigits(v.lowPrice)}`}
+        priceUnit="/km"
+        bullets={[v.capacity, 'Fully AC fleet', 'Driver & fuel included']}
+        image={place.heroImage}
+        imageAlt={place.heroAlt}
+        badge={place.displayName}
+        inset={fleet[0]?.image ? { src: fleet[0].image, alt: fleet[0].name } : undefined}
+        specs={[{ icon: Users, label: 'Seats', value: v.capacity.split(' ')[0] + (v.capacity.split(' ')[2] ? `–${v.capacity.split(' ')[2]}` : '') }, { icon: IndianRupee, label: 'From', value: `₹${groupDigits(v.lowPrice)}/km` }, { icon: Clock, label: 'Local day', value: v.localKm }]}
+        waText={heroWa}
+      />
 
       {/* ------------------------------------------------------ quick answer */}
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12">

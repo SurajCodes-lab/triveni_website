@@ -16,6 +16,7 @@ import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import { canonicalHref } from '@/lib/seo/route-exists';
 import { groupDigits } from '@/utilis/pricing';
 import { VERIFIED } from '@/lib/seo/business-rating';
+import { placeHero } from '@/utilis/placeImages';
 import {
   Users, Snowflake, Route as RouteIcon, Receipt, Crown, Sparkles, Gauge, ShieldCheck, Heart, Building2, Mountain, Plane, Zap, Luggage, MapPin, CheckCircle2,
 } from '@/components/ui/icons';
@@ -42,6 +43,9 @@ export default function TempoSeaterElevated({ data, jsonLd }) {
   const singleOrigin = origins.length === 1 ? origins[0] : null;
   const fleetGallery = (data.gallery || []).map((src, i) => ({ src, caption: i === 0 ? data.name : `${data.type} fleet` }));
   const cityGallery = Array.isArray(data.cityGallery) ? data.cityGallery : [];
+  // A city seater page opens on the city, with the vehicle inset; a national one on the vehicle itself.
+  const cityPhoto = data.city?.displayName ? placeHero(data.city.displayName) : null;
+  const heroImage = cityPhoto || data.heroImage;
   const nav = [
     { href: '#about', label: 'The vehicle' },
     { href: '#onboard', label: "What's on board" },
@@ -62,9 +66,11 @@ export default function TempoSeaterElevated({ data, jsonLd }) {
         price={`₹${groupDigits(data.perKm)}`}
         priceUnit="/km onwards"
         bullets={['Driver included', 'Fully AC', 'No surge pricing']}
-        image={data.heroImage}
+        image={heroImage}
         imageAlt={`${data.name} — Triveni Cabs`}
         badge={data.premium ? `${data.name} · Luxury spec` : data.name}
+        badges={cityPhoto ? [data.city.displayName] : []}
+        inset={cityPhoto ? { src: data.heroImage, alt: data.name } : undefined}
         specs={[{ icon: Users, label: 'Seats', value: String(data.seats) }, { icon: Luggage, label: 'Luggage', value: String(data.luggage || '').split(' ')[0] }, { icon: Snowflake, label: 'AC', value: 'Yes' }]}
         waText={waText}
         accent={data.accent || '#F59E0B'}
