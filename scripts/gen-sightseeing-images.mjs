@@ -18,7 +18,9 @@ const root = join(process.cwd(), 'public', 'images', 'sightseeing');
 // contact sheet of every folder hero) and Padam Talao is the lake in Ranthambore,
 // so Mehrangarh Fort stands in as the hero.
 const MISLABELLED = { Jodhpur: ['Jodhpur_Hero_section.jpg', 'Padam Talao Lake.jpg'] };
-const HERO_OVERRIDE = { Jodhpur: 'Mehrangarh Fort.jpg' };
+// The Blue City is the one photograph in the folder that can only be Jodhpur;
+// the fort files read as Jaipur's Amber Fort at card size (18 Dec 2026).
+const HERO_OVERRIDE = { Jodhpur: 'Blue City_Iconic blue-painted houses in jodhpur.jpg' };
 const out = {};
 for (const dir of readdirSync(root)) {
   const p = join(root, dir);
