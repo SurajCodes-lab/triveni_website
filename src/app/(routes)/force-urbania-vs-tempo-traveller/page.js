@@ -30,6 +30,7 @@ export default function Page() {
   return (
     <>
       <ComparisonPage
+      tone="dark"
       slug="force-urbania-vs-tempo-traveller"
       title="Force Urbania vs Tempo Traveller"
       h1="Force Urbania vs Tempo Traveller — Which Group Vehicle Should You Book?"
@@ -66,7 +67,7 @@ export default function Page() {
       ]}
     />
     {/* Week 49: nothing linked to this page — the comparison family now links itself */}
-    <SiblingPages contains="-vs-" current="/force-urbania-vs-tempo-traveller" title="Other comparisons on this site" intro="The other side-by-side pages travellers ask us for." limit={14} />
+    <SiblingPages tone="dark" contains="-vs-" current="/force-urbania-vs-tempo-traveller" title="Other comparisons on this site" intro="The other side-by-side pages travellers ask us for." limit={14} />
     </>
   );
 }

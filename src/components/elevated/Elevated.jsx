@@ -61,7 +61,7 @@ export function CtaRow({ waText, light = true }) {
  * highlight when no card figure exists), the booking row, and on the right a
  * photo card with a badge and up to three specs.
  */
-export function Hero({ crumbs, kicker, title, lead, price, priceUnit = '/km onwards', highlight, highlightNote, bullets = [], image, imageAlt, badge, specs = [], waText, accent = '#F59E0B' }) {
+export function Hero({ crumbs, kicker, title, lead, price, priceUnit = '/km onwards', highlight, highlightNote, bullets = [], image, imageAlt, badge, badges = [], inset, specs = [], waText, accent = '#F59E0B' }) {
   return (
     // `isolate` gives the section its own stacking context, so the -z-10 glow
     // layers sit behind the text but above the page's dark ground. Without it
@@ -112,7 +112,18 @@ export function Hero({ crumbs, kicker, title, lead, price, priceUnit = '/km onwa
                 <Image src={image} alt={imageAlt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/15 to-transparent" />
               </div>
-              {badge && <div className="absolute left-4 top-4"><span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{badge}</span></div>}
+              {(badge || badges.length > 0) && (
+                <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                  {badge && <span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{badge}</span>}
+                  {badges.map((b) => <span key={b} className="rounded-full bg-[#070B16]/80 px-3 py-1 text-xs font-bold text-white shadow-lg ring-1 ring-white/15 backdrop-blur">{b}</span>)}
+                </div>
+              )}
+              {/* A second photograph inset over the first: the vehicle over the place it goes to. */}
+              {inset?.src && (
+                <div className={`absolute right-4 h-20 w-28 overflow-hidden rounded-xl shadow-2xl ring-2 ring-white/20 sm:h-24 sm:w-36 ${specs.length ? 'bottom-20 sm:bottom-24' : 'bottom-4'}`}>
+                  <Image src={inset.src} alt={inset.alt || ''} fill sizes="144px" className="object-cover" />
+                </div>
+              )}
               {specs.length > 0 && (
                 <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-white/5">
                   {specs.slice(0, 3).map((s) => {
@@ -173,7 +184,11 @@ export function Heading({ kicker, title, desc, align = 'left', as: Tag = 'h2' })
 
 export function Section({ children, tone = 'plain', className = '', id }) {
   const bg = tone === 'muted' ? 'border-y border-white/[0.07] bg-white/[0.025]' : '';
-  return <section id={id} className={`relative py-16 lg:py-24 ${bg} ${className}`}><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">{children}</div></section>;
+  // scroll-mt keeps an anchored heading clear of the sticky header and the
+  // sticky section nav. The scroll-linked fade (reveal-up) goes on the cards,
+  // not on the section: a view() timeline on a section taller than the screen
+  // would hold it half-faded for as long as the reader scrolls through it.
+  return <section id={id} className={`relative scroll-mt-32 py-14 sm:py-16 lg:py-24 ${bg} ${className}`}><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">{children}</div></section>;
 }
 
 export function Tile({ children, className = '', as: Tag = 'div' }) {
@@ -252,16 +267,17 @@ export function PhotoCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' 
               <div className="absolute inset-0 bg-gradient-to-t from-[#070B16]/90 via-[#070B16]/20 to-transparent" />
               {it.badge && <span className="absolute left-3 top-3 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{it.badge}</span>}
             </div>
-            <div className="p-4">
-              <p className="font-display-serif text-lg font-bold leading-snug">{it.title}</p>
-              {it.meta && <p className="mt-1 text-[13px] text-white/50">{it.meta}</p>}
+            <div className="p-3.5 sm:p-4">
+              <p className="font-display-serif text-base font-bold leading-snug sm:text-lg">{it.title}</p>
+              {it.meta && <p className="mt-1 text-[12px] text-white/50 sm:text-[13px]">{it.meta}</p>}
               {it.price && <p className="mt-2 text-sm"><span className="text-white/45">{it.priceLabel || 'from'} </span><span className="font-bold text-amber-300">{it.price}</span></p>}
-              {it.note && <p className="mt-2 text-[13px] text-white/55">{it.note}</p>}
+              {it.note && <p className="mt-2 text-[12px] text-white/55 sm:text-[13px]">{it.note}</p>}
+              {it.href && <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-white/70 transition-colors group-hover:text-amber-200">{it.cta || 'Open'}<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>}
             </div>
           </>
         );
-        const cls = 'group block h-full overflow-hidden rounded-[1.75rem] bg-white/[0.03] ring-1 ring-inset ring-white/10 transition-all hover:ring-amber-400/40';
-        return <li key={it.href || it.title}>{it.href ? <Link href={it.href} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}</li>;
+        const cls = 'group block h-full overflow-hidden rounded-[1.75rem] bg-white/[0.03] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-amber-400/40 hover:shadow-[0_24px_60px_-30px_rgba(245,158,11,0.35)]';
+        return <li key={it.href || it.title} className="reveal-up">{it.href ? <Link href={it.href} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}</li>;
       })}
     </ul>
   );
@@ -276,7 +292,7 @@ export function Gallery({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' }) 
   return (
     <ul className={`grid gap-3 ${cols}`}>
       {items.map((g, i) => (
-        <li key={g.src} className={i === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}>
+        <li key={g.src} className={`reveal-up ${i === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}`}>
           <figure className="group relative h-full overflow-hidden rounded-[1.5rem] ring-1 ring-inset ring-white/10">
             <div className={`relative w-full ${i === 0 ? 'aspect-[4/3] sm:h-full sm:min-h-[20rem]' : 'aspect-[4/3]'}`}>
               <Image src={g.src} alt={g.caption || ''} fill sizes={i === 0 ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, 25vw'} className="object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -290,14 +306,19 @@ export function Gallery({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' }) 
   );
 }
 
-/** A row of anchor chips that jump to the page's sections. */
+/**
+ * A row of anchor chips that jump to the page's sections. It sticks under the
+ * site header (60px on phones, 72px from md, the header's own CSS variables)
+ * so a long page keeps its map in view, and on a phone it is one row that
+ * scrolls sideways instead of four rows of chips (December 2026 revamp).
+ */
 export function SectionNav({ items = [] }) {
   if (!items.length) return null;
   return (
-    <nav aria-label="On this page" className="border-b border-white/[0.07] bg-white/[0.02]">
-      <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-5 py-4 sm:px-8 lg:px-12">
+    <nav aria-label="On this page" className="sticky top-[var(--header-h)] z-[150] border-b border-white/[0.07] bg-[#070B16]/85 backdrop-blur-xl md:top-[var(--header-h-md)]">
+      <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-8 lg:px-12 [&::-webkit-scrollbar]:hidden">
         {items.map((it) => (
-          <a key={it.href} href={it.href} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-white/75 transition-colors hover:border-amber-400/40 hover:text-amber-200">
+          <a key={it.href} href={it.href} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-white/75 transition-colors hover:border-amber-400/40 hover:text-amber-200">
             {it.label}{typeof it.count === 'number' && <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-xs font-bold text-amber-300">{it.count}</span>}
           </a>
         ))}
@@ -313,8 +334,11 @@ export function FaqGrid({ faqs = [], kicker = 'Before you book', title }) {
       <Heading kicker={kicker} title={title} />
       <div className="mt-10 grid items-start gap-3 lg:grid-cols-2">
         {faqs.map((f, i) => (
-          <details key={f.question} className="group rounded-2xl bg-white/[0.03] p-5 ring-1 ring-inset ring-white/10 open:ring-amber-400/30" open={i === 0}>
-            <summary className={`cursor-pointer list-none text-base font-bold leading-relaxed text-white marker:content-none [&::-webkit-details-marker]:hidden ${i === 0 ? 'speakable-faq-first' : ''}`}>{f.question}</summary>
+          <details key={f.question} className="group rounded-2xl bg-white/[0.03] p-5 ring-1 ring-inset ring-white/10 transition-colors open:bg-white/[0.05] open:ring-amber-400/30" open={i === 0}>
+            <summary className={`flex cursor-pointer list-none items-start justify-between gap-4 text-base font-bold leading-relaxed text-white marker:content-none [&::-webkit-details-marker]:hidden ${i === 0 ? 'speakable-faq-first' : ''}`}>
+              {f.question}
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-amber-300 ring-1 ring-white/10 transition-transform duration-300 group-open:rotate-180 group-open:bg-amber-400 group-open:text-[#070B16]" aria-hidden="true"><ChevronRight className="h-4 w-4 rotate-90" /></span>
+            </summary>
             <p className="mt-3 text-[15px] leading-relaxed text-white/65">{f.answer}</p>
           </details>
         ))}

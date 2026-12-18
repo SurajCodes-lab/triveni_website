@@ -60,6 +60,8 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
         image={heroImage}
         imageAlt={`Tempo traveller in ${city}`}
         badge={city}
+        badges={routes.length ? [`${routes.length} routes`] : []}
+        inset={heroImage !== tempoPhoto(17) ? { src: tempoPhoto(17), alt: '17 seater tempo traveller' } : undefined}
         specs={[{ icon: RouteIcon, label: 'Routes', value: String(routes.length || '—') }, { icon: IndianRupee, label: 'From', value: `₹${floor}/km` }, { icon: Users, label: 'Seats', value: '12 to 26' }]}
         waText={waText}
       />

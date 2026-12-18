@@ -37,8 +37,11 @@ export default function ComparisonPage({
   faqs = [],
   relatedLinks = [],
   ogImage = '/images/HERO_SECTION_MAIN_PAGE.jpg',
+  // December 2026: 'dark' puts the page on the tempo family's elevated ground.
+  tone = 'light',
 }) {
   const heroImage = getPageHero(slug);
+  const dark = tone === 'dark';
   const url = `${BASE_URL}/${slug}`;
 
   const articleSchema = {
@@ -63,11 +66,11 @@ export default function ComparisonPage({
   const cell = (v) => {
     if (v === '✓') return <Check className="h-5 w-5 text-emerald-500 mx-auto" />;
     if (v === '✗') return <X className="h-5 w-5 text-rose-400 mx-auto" />;
-    return <span className="text-slate-700">{v}</span>;
+    return <span className={dark ? "text-white/75" : "text-slate-700"}>{v}</span>;
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className={dark ? "min-h-screen bg-[#070B16] text-white" : "min-h-screen bg-white"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
@@ -100,24 +103,24 @@ export default function ComparisonPage({
       </section>
 
       {/* Week 56: the page's short answer, derived from the facts this template already renders. */}
-      {(() => { const a = deriveComparisonAnswer({ leftName, rightName, verdict, intro, rows }); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} /> : null; })()}
+      {(() => { const a = deriveComparisonAnswer({ leftName, rightName, verdict, intro, rows }); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} tone={dark ? 'dark' : 'light'} /> : null; })()}
 
       {/* COMPARE TABLE */}
       <section className="py-10 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+          <div className={dark ? "overflow-x-auto rounded-[1.75rem] ring-1 ring-inset ring-white/10" : "overflow-x-auto rounded-2xl border border-slate-200"}>
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-slate-50">
-                  <th className="px-5 py-4 text-xs uppercase tracking-wide text-slate-400 font-semibold w-1/3">Feature</th>
-                  <th className="px-5 py-4 font-display-serif text-lg font-bold text-slate-900">{leftName}</th>
-                  <th className="px-5 py-4 font-display-serif text-lg font-bold text-slate-900">{rightName}</th>
+                  <th className={dark ? "px-5 py-4 text-xs uppercase tracking-wide text-white/50 font-semibold w-1/3" : "px-5 py-4 text-xs uppercase tracking-wide text-slate-400 font-semibold w-1/3"}>Feature</th>
+                  <th className={dark ? "px-5 py-4 font-display-serif text-lg font-bold text-white" : "px-5 py-4 font-display-serif text-lg font-bold text-slate-900"}>{leftName}</th>
+                  <th className={dark ? "px-5 py-4 font-display-serif text-lg font-bold text-white" : "px-5 py-4 font-display-serif text-lg font-bold text-slate-900"}>{rightName}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className={dark ? "divide-y divide-white/[0.07]" : "divide-y divide-slate-100"}>
                 {rows.map((r) => (
-                  <tr key={r.label} className="hover:bg-amber-50/40 transition-colors">
-                    <td className="px-5 py-3.5 font-medium text-slate-700 text-sm">{r.label}</td>
+                  <tr key={r.label} className={dark ? "hover:bg-white/[0.03] transition-colors" : "hover:bg-amber-50/40 transition-colors"}>
+                    <td className={dark ? "px-5 py-3.5 font-medium text-white/75 text-sm" : "px-5 py-3.5 font-medium text-slate-700 text-sm"}>{r.label}</td>
                     <td className="px-5 py-3.5 text-center text-sm">{cell(r.left)}</td>
                     <td className="px-5 py-3.5 text-center text-sm">{cell(r.right)}</td>
                   </tr>
@@ -130,15 +133,15 @@ export default function ComparisonPage({
 
       {/* VERDICT */}
       {verdict && (
-        <section className="py-12 px-4 bg-slate-50">
-          <div className="max-w-3xl mx-auto rounded-2xl border border-amber-200 bg-amber-50 p-8">
-            <h2 className="font-display-serif text-2xl font-bold text-slate-900 mb-3">Which should you choose?</h2>
-            <p className="text-slate-700 leading-relaxed">{verdict}</p>
+        <section className={dark ? "py-12 px-4" : "py-12 px-4 bg-slate-50"}>
+          <div className={dark ? "max-w-3xl mx-auto rounded-[2rem] bg-amber-400/10 p-8 ring-1 ring-inset ring-amber-400/25" : "max-w-3xl mx-auto rounded-2xl border border-amber-200 bg-amber-50 p-8"}>
+            <h2 className={dark ? "font-display-serif text-2xl font-bold text-white mb-3" : "font-display-serif text-2xl font-bold text-slate-900 mb-3"}>Which should you choose?</h2>
+            <p className={dark ? "text-white/75 leading-relaxed" : "text-slate-700 leading-relaxed"}>{verdict}</p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <Link href="tel:+917668570551" className="inline-flex items-center justify-center gap-2 bg-amber-400 text-slate-950 px-6 py-3 rounded-xl font-bold hover:bg-amber-300 transition-all">
                 <Phone className="h-4 w-4" /> Talk to us to decide
               </Link>
-              <Link href={waHref(`Hi Triveni Cabs, I am deciding between ${leftName} and ${rightName}. Please advise and share a quote.`)} className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-6 py-3 rounded-xl font-bold border border-slate-200 hover:bg-slate-50 transition-all">
+              <Link href={waHref(`Hi Triveni Cabs, I am deciding between ${leftName} and ${rightName}. Please advise and share a quote.`)} className={dark ? "inline-flex items-center justify-center gap-2 bg-white/[0.05] text-white px-6 py-3 rounded-xl font-bold border border-white/15 hover:bg-white/10 transition-all" : "inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-6 py-3 rounded-xl font-bold border border-slate-200 hover:bg-slate-50 transition-all"}>
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </Link>
             </div>
@@ -149,14 +152,14 @@ export default function ComparisonPage({
       {/* FAQ + RELATED */}
       <section className="py-10 sm:py-16 px-4">
         <div className="max-w-3xl mx-auto">
-          <FAQSection faqs={faqs} title={`${title} — FAQs`} />
+          <FAQSection faqs={faqs} title={`${title} — FAQs`} variant={dark ? 'dark' : 'default'} />
         </div>
       </section>
 
       {relatedLinks.length > 0 && (
         <section className="px-4 pb-10 sm:pb-16">
           <div className="max-w-5xl mx-auto">
-            <RelatedLinks heading="Related" links={relatedLinks} tone="slate" />
+            <RelatedLinks heading="Related" links={relatedLinks} tone={dark ? 'dark' : 'slate'} />
           </div>
         </section>
       )}
@@ -184,11 +187,11 @@ export default function ComparisonPage({
       </section>
 
       {/* Breadcrumb */}
-      <nav className="py-4 px-4 bg-slate-100 border-t border-slate-200">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-sm text-slate-500">
-          <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link>
+      <nav className={dark ? "py-4 px-4 bg-white/[0.02] border-t border-white/10" : "py-4 px-4 bg-slate-100 border-t border-slate-200"}>
+        <div className={dark ? "max-w-6xl mx-auto flex items-center gap-2 text-sm text-white/50" : "max-w-6xl mx-auto flex items-center gap-2 text-sm text-slate-500"}>
+          <Link href="/" className={dark ? "hover:text-amber-300 transition-colors" : "hover:text-amber-600 transition-colors"}>Home</Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">{title}</span>
+          <span className={dark ? "text-white/85 font-medium" : "text-slate-800 font-medium"}>{title}</span>
         </div>
       </nav>
     </div>

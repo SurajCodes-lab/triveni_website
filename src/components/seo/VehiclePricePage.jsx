@@ -36,8 +36,11 @@ export default function VehiclePricePage({
   ogImage = '/images/HERO_SECTION_MAIN_PAGE.jpg',
   heroImage,
   heroAlt,
+  // December 2026: 'dark' puts the page on the tempo family's elevated ground.
+  tone = 'light',
 }) {
   const url = `${BASE_URL}/${slug}`;
+  const dark = tone === 'dark';
   // Fall back to the OG image so a page that sets nothing still renders one.
   const hero = heroImage || ogImage;
   const primaryFare = fareRows[0];
@@ -87,7 +90,7 @@ export default function VehiclePricePage({
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className={dark ? "min-h-screen bg-[#070B16] text-white" : "min-h-screen bg-white"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
@@ -142,21 +145,21 @@ export default function VehiclePricePage({
       </section>
 
       {/* Week 56: the page's short answer, derived from the facts this template already renders. */}
-      {(() => { const a = deriveVehiclePriceAnswer({ vehicleName, intro, fareRows, seating }); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} /> : null; })()}
+      {(() => { const a = deriveVehiclePriceAnswer({ vehicleName, intro, fareRows, seating }); return a ? <DirectAnswer heading={a.heading} lead={a.lead} facts={a.facts} tone={dark ? 'dark' : 'light'} /> : null; })()}
 
       {/* FARE TABLE */}
       {fareRows.length > 0 && (
         <section className="py-10 sm:py-16 px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-display-serif text-3xl font-bold text-slate-900 text-center mb-2">
+            <h2 className={dark ? "font-display-serif text-3xl font-bold text-white text-center mb-2" : "font-display-serif text-3xl font-bold text-slate-900 text-center mb-2"}>
               {vehicleName} fare — per km, all-inclusive
             </h2>
-            <p className="text-center text-slate-500 max-w-2xl mx-auto mb-8">
+            <p className={dark ? "text-center text-white/60 max-w-2xl mx-auto mb-8" : "text-center text-slate-500 max-w-2xl mx-auto mb-8"}>
               Fuel, driver allowance and AC are included in the per-km rate. Toll and parking are charged at actual. Outstation trips bill a minimum of 300 km/day.
             </p>
-            <div className="overflow-hidden rounded-2xl border border-slate-200">
+            <div className={dark ? "overflow-hidden rounded-[1.75rem] ring-1 ring-inset ring-white/10" : "overflow-hidden rounded-2xl border border-slate-200"}>
               <table className="w-full text-left">
-                <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
+                <thead className={dark ? "bg-white/[0.04] text-white/50 text-xs uppercase tracking-wide" : "bg-slate-50 text-slate-500 text-xs uppercase tracking-wide"}>
                   <tr>
                     <th className="px-5 py-3 font-semibold">Vehicle</th>
                     <th className="px-5 py-3 font-semibold">Per km</th>
@@ -164,13 +167,13 @@ export default function VehiclePricePage({
                     <th className="px-5 py-3 font-semibold hidden sm:table-cell">Notes</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className={dark ? "divide-y divide-white/[0.07]" : "divide-y divide-slate-100"}>
                   {fareRows.map((r) => (
-                    <tr key={r.vehicle} className="hover:bg-amber-50/40 transition-colors">
-                      <td className="px-5 py-4 font-medium text-slate-900">{r.vehicle}</td>
-                      <td className="px-5 py-4 font-bold text-amber-600">{r.perKm}</td>
-                      <td className="px-5 py-4 text-slate-600 text-sm">{r.minKmDay}</td>
-                      <td className="px-5 py-4 text-slate-500 text-sm hidden sm:table-cell">{r.note}</td>
+                    <tr key={r.vehicle} className={dark ? "hover:bg-white/[0.03] transition-colors" : "hover:bg-amber-50/40 transition-colors"}>
+                      <td className={dark ? "px-5 py-4 font-medium text-white" : "px-5 py-4 font-medium text-slate-900"}>{r.vehicle}</td>
+                      <td className={dark ? "px-5 py-4 font-bold text-amber-300" : "px-5 py-4 font-bold text-amber-600"}>{r.perKm}</td>
+                      <td className={dark ? "px-5 py-4 text-white/70 text-sm" : "px-5 py-4 text-slate-600 text-sm"}>{r.minKmDay}</td>
+                      <td className={dark ? "px-5 py-4 text-white/55 text-sm hidden sm:table-cell" : "px-5 py-4 text-slate-500 text-sm hidden sm:table-cell"}>{r.note}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -181,26 +184,26 @@ export default function VehiclePricePage({
       )}
 
       {/* FEATURES + USE CASES */}
-      <section className="py-10 sm:py-16 px-4 bg-slate-50">
+      <section className={dark ? "py-10 sm:py-16 px-4 border-y border-white/[0.07] bg-white/[0.025]" : "py-10 sm:py-16 px-4 bg-slate-50"}>
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
           <div>
-            <h2 className="font-display-serif text-2xl font-bold text-slate-900 mb-6">What you get</h2>
+            <h2 className={dark ? "font-display-serif text-2xl font-bold text-white mb-6" : "font-display-serif text-2xl font-bold text-slate-900 mb-6"}>What you get</h2>
             <ul className="space-y-3">
               {features.map((f) => (
                 <li key={f} className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-700">{f}</span>
+                  <span className={dark ? "text-white/75" : "text-slate-700"}>{f}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="font-display-serif text-2xl font-bold text-slate-900 mb-6">Ideal for</h2>
+            <h2 className={dark ? "font-display-serif text-2xl font-bold text-white mb-6" : "font-display-serif text-2xl font-bold text-slate-900 mb-6"}>Ideal for</h2>
             <ul className="space-y-3">
               {useCases.map((u) => (
                 <li key={u} className="flex items-start gap-3">
                   <ArrowRight className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-700">{u}</span>
+                  <span className={dark ? "text-white/75" : "text-slate-700"}>{u}</span>
                 </li>
               ))}
             </ul>
@@ -210,10 +213,10 @@ export default function VehiclePricePage({
                 { icon: Fuel, t: 'Included', s: 'fuel + AC' },
                 { icon: Shield, t: 'Verified', s: 'driver' },
               ].map((x) => (
-                <div key={x.t} className="rounded-xl bg-white border border-slate-200 px-2 py-4">
+                <div key={x.t} className={dark ? "rounded-xl bg-white/[0.04] ring-1 ring-inset ring-white/10 px-2 py-4" : "rounded-xl bg-white border border-slate-200 px-2 py-4"}>
                   <x.icon className="h-5 w-5 text-amber-500 mx-auto mb-1" />
-                  <div className="font-bold text-slate-900 text-sm">{x.t}</div>
-                  <div className="text-xs text-slate-500">{x.s}</div>
+                  <div className={dark ? "font-bold text-white text-sm" : "font-bold text-slate-900 text-sm"}>{x.t}</div>
+                  <div className={dark ? "text-xs text-white/55" : "text-xs text-slate-500"}>{x.s}</div>
                 </div>
               ))}
             </div>
@@ -224,14 +227,14 @@ export default function VehiclePricePage({
       {/* FAQ + RELATED */}
       <section className="py-10 sm:py-16 px-4">
         <div className="max-w-3xl mx-auto">
-          <FAQSection faqs={faqs} title={`${vehicleName} — frequently asked questions`} />
+          <FAQSection faqs={faqs} title={`${vehicleName} — frequently asked questions`} variant={dark ? 'dark' : 'default'} />
         </div>
       </section>
 
       {relatedLinks.length > 0 && (
         <section className="px-4 pb-10 sm:pb-16">
           <div className="max-w-5xl mx-auto">
-            <RelatedLinks heading="Related vehicles & services" links={relatedLinks} tone="slate" />
+            <RelatedLinks heading="Related vehicles & services" links={relatedLinks} tone={dark ? 'dark' : 'slate'} />
           </div>
         </section>
       )}
@@ -259,11 +262,11 @@ export default function VehiclePricePage({
       </section>
 
       {/* Breadcrumb */}
-      <nav className="py-4 px-4 bg-slate-100 border-t border-slate-200">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-sm text-slate-500">
-          <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link>
+      <nav className={dark ? "py-4 px-4 bg-white/[0.02] border-t border-white/10" : "py-4 px-4 bg-slate-100 border-t border-slate-200"}>
+        <div className={dark ? "max-w-6xl mx-auto flex items-center gap-2 text-sm text-white/50" : "max-w-6xl mx-auto flex items-center gap-2 text-sm text-slate-500"}>
+          <Link href="/" className={dark ? "hover:text-amber-300 transition-colors" : "hover:text-amber-600 transition-colors"}>Home</Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">{vehicleName}</span>
+          <span className={dark ? "text-white/85 font-medium" : "text-slate-800 font-medium"}>{vehicleName}</span>
         </div>
       </nav>
     </div>

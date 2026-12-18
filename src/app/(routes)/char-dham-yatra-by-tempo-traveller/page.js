@@ -58,7 +58,7 @@ export default function Page() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#070B16] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
@@ -86,34 +86,34 @@ export default function Page() {
 
       <section className="py-10 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-display-serif text-3xl font-bold text-slate-900 text-center mb-2">Tempo traveller options & per-km fare</h2>
-          <p className="text-center text-slate-500 max-w-2xl mx-auto mb-8">Fuel, driver allowance and AC included. Toll, parking and driver night allowance (₹300/night) extra at actual. Minimum 300 km/day. Full circuit ≈ 1,700 km.</p>
-          <div className="overflow-hidden rounded-2xl border border-slate-200">
+          <h2 className="font-display-serif text-3xl font-bold text-white text-center mb-2">Tempo traveller options & per-km fare</h2>
+          <p className="text-center text-white/60 max-w-2xl mx-auto mb-8">Fuel, driver allowance and AC included. Toll, parking and driver night allowance (₹300/night) extra at actual. Minimum 300 km/day. Full circuit ≈ 1,700 km.</p>
+          <div className="overflow-hidden rounded-[1.75rem] ring-1 ring-inset ring-white/10">
             <table className="w-full text-left">
-              <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide"><tr><th className="px-5 py-3 font-semibold">Vehicle</th><th className="px-5 py-3 font-semibold">Per km</th><th className="px-5 py-3 font-semibold hidden sm:table-cell">Notes</th></tr></thead>
-              <tbody className="divide-y divide-slate-100">
+              <thead className="bg-white/[0.04] text-white/50 text-xs uppercase tracking-wide"><tr><th className="px-5 py-3 font-semibold">Vehicle</th><th className="px-5 py-3 font-semibold">Per km</th><th className="px-5 py-3 font-semibold hidden sm:table-cell">Notes</th></tr></thead>
+              <tbody className="divide-y divide-white/[0.07]">
                 {TEMPO_OPTIONS.map((r) => (
-                  <tr key={r.vehicle} className="hover:bg-amber-50/40"><td className="px-5 py-4 font-medium text-slate-900">{r.vehicle}</td><td className="px-5 py-4 font-bold text-amber-600">{r.perKm}</td><td className="px-5 py-4 text-slate-500 text-sm hidden sm:table-cell">{r.note}</td></tr>
+                  <tr key={r.vehicle} className="hover:bg-white/[0.03]"><td className="px-5 py-4 font-medium text-white">{r.vehicle}</td><td className="px-5 py-4 font-bold text-amber-300">{r.perKm}</td><td className="px-5 py-4 text-white/55 text-sm hidden sm:table-cell">{r.note}</td></tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-center text-slate-600 mt-6 text-sm">Sample 9-day group package (≈1,700 km): 12-seater Urbania ≈ <span className="font-bold text-amber-600">₹66,000</span>; 12-seater Maharaja ≈ ₹84,000; 17-seater tempo ≈ ₹90,000 (excludes toll, parking, stays, Kedarnath helicopter/trek).</p>
+          <p className="text-center text-white/65 mt-6 text-sm">Sample 9-day group package (≈1,700 km): 12-seater Urbania ≈ <span className="font-bold text-amber-300">₹66,000</span>; 12-seater Maharaja ≈ ₹84,000; 17-seater tempo ≈ ₹90,000 (excludes toll, parking, stays, Kedarnath helicopter/trek).</p>
         </div>
       </section>
 
-      <section className="py-10 sm:py-16 px-4 bg-slate-50">
+      <section className="py-10 sm:py-16 px-4 border-y border-white/[0.07] bg-white/[0.025]">
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
           <div>
-            <h2 className="font-display-serif text-2xl font-bold text-slate-900 mb-6">Why a tempo traveller for Char Dham</h2>
+            <h2 className="font-display-serif text-2xl font-bold text-white mb-6">Why a tempo traveller for Char Dham</h2>
             <ul className="space-y-3">
               {['Keep the whole group together — no splitting into cars', 'Cheaper per person than multiple sedans', 'Captain/pushback seats for long mountain drives', 'Roof carrier for luggage and yatra gear', 'One driver manages the group&apos;s pace & stops', 'Everyone shares the darshan experience en route'].map((f) => (
-                <li key={f} className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" /><span className="text-slate-700">{f}</span></li>
+                <li key={f} className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" /><span className="text-white/75">{f}</span></li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="font-display-serif text-2xl font-bold text-slate-900 mb-6">Best vehicle by group size</h2>
+            <h2 className="font-display-serif text-2xl font-bold text-white mb-6">Best vehicle by group size</h2>
             <ul className="space-y-3">
               {[
                 { s: '8–10 people', v: 'Maharaja 9-seater (1x1) — luxury captain seats' },
@@ -121,7 +121,7 @@ export default function Page() {
                 { s: '15–17 people', v: '17-seater tempo traveller (2x2)' },
                 { s: '18+ people', v: 'Ask about our 26-seater and mini bus options' },
               ].map((x) => (
-                <li key={x.s} className="flex items-start gap-3"><ArrowRight className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" /><span className="text-slate-700"><strong className="text-slate-900">{x.s}:</strong> {x.v}</span></li>
+                <li key={x.s} className="flex items-start gap-3"><ArrowRight className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" /><span className="text-white/75"><strong className="text-white">{x.s}:</strong> {x.v}</span></li>
               ))}
             </ul>
           </div>
@@ -136,7 +136,7 @@ export default function Page() {
             { question: 'Can the tempo traveller wait during darshan?', answer: 'Yes. The driver parks and waits at every dham for the entire group&apos;s darshan — there is no rushing. On multi-day stretches the driver and vehicle stay with you.' },
             { question: 'How many days does the Char Dham yatra take by tempo?', answer: 'A relaxed, safe circuit is 9–10 days from Haridwar. We never rush mountain drives — your safety and darshan time come first.' },
             { question: 'Do you provide tempo travellers from Dehradun too?', answer: 'Yes, we start from both Haridwar and Dehradun (Jolly Grant, near the airport). The per-km rate is the same; total distance differs slightly.' },
-          ]} title="Char Dham by tempo traveller — FAQs" />
+          ]} title="Char Dham by tempo traveller — FAQs" variant="dark" />
         </div>
       </section>
 
@@ -148,7 +148,7 @@ export default function Page() {
             { href: '/tempo-traveller-hire-near-me', anchor: 'Tempo traveller hire near me' },
             { href: '/force-urbania-rent-per-km', anchor: 'Force Urbania rent per km' },
             { href: '/maharaja-tempo-traveller-vs-urbania', anchor: 'Maharaja tempo vs Urbania' },
-          ]} tone="slate" />
+          ]} tone="dark" />
         </div>
       </section>
 
@@ -164,11 +164,11 @@ export default function Page() {
         </div>
       </section>
 
-      <nav className="py-4 px-4 bg-slate-100 border-t border-slate-200">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-sm text-slate-500 flex-wrap">
-          <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link><span>/</span>
-          <Link href="/pilgrimage-cabs" className="hover:text-amber-600 transition-colors">Pilgrimage Cabs</Link><span>/</span>
-          <span className="text-slate-800 font-medium">Char Dham by Tempo Traveller</span>
+      <nav className="py-4 px-4 bg-white/[0.02] border-t border-white/10">
+        <div className="max-w-6xl mx-auto flex items-center gap-2 text-sm text-white/50 flex-wrap">
+          <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link><span>/</span>
+          <Link href="/pilgrimage-cabs" className="hover:text-amber-300 transition-colors">Pilgrimage Cabs</Link><span>/</span>
+          <span className="text-white/85 font-medium">Char Dham by Tempo Traveller</span>
         </div>
       </nav>
     </div>

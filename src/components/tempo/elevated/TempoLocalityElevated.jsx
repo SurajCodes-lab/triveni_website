@@ -72,6 +72,7 @@ export default function TempoLocalityElevated({ data }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/15 to-transparent" />
                 </div>
                 <div className="absolute left-4 top-4"><span className="rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{place.displayName}</span></div>
+                {fleet[0]?.image && <div className="absolute bottom-20 right-4 h-20 w-28 overflow-hidden rounded-xl shadow-2xl ring-2 ring-white/20 sm:bottom-24 sm:h-24 sm:w-36"><Image src={fleet[0].image} alt={fleet[0].name} fill sizes="144px" className="object-cover" /></div>}
                 <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-white/5">
                   {[[Users, 'Seats', v.capacity.split(' ')[0] + (v.capacity.split(' ')[2] ? `–${v.capacity.split(' ')[2]}` : '')], [IndianRupee, 'From', `₹${groupDigits(v.lowPrice)}/km`], [Clock, 'Local day', v.localKm]].map(([I, label, value]) => (
                     <div key={label} className="flex flex-col items-center gap-1 px-3 py-4 text-center"><I className="h-4 w-4 text-amber-400" aria-hidden="true" /><span className="text-sm font-bold text-white">{value}</span><span className="text-[10px] uppercase tracking-wider text-white/50">{label}</span></div>

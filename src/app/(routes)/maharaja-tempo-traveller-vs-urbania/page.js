@@ -28,6 +28,7 @@ export const metadata = {
 export default function Page() {
   return (
     <ComparisonPage
+      tone="dark"
       slug="maharaja-tempo-traveller-vs-urbania"
       title="Maharaja Tempo Traveller vs Force Urbania"
       h1="Maharaja Tempo Traveller vs Force Urbania — Which Should You Rent?"

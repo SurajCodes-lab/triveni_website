@@ -235,12 +235,12 @@ export default function TempoVsBusPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-[#070B16] text-white">
         {/* Hero */}
-        <section className="py-10 sm:py-16 bg-gradient-to-br from-gray-900 to-gray-800">
+        <section className="py-10 sm:py-16 bg-gradient-to-br from-[#0B1224] to-[#070B16]">
           <div className="max-w-6xl mx-auto px-4 text-center">
             <nav className="flex justify-center mb-6" aria-label="Breadcrumb">
-              <ol className="flex items-center space-x-2 text-sm text-gray-400">
+              <ol className="flex items-center space-x-2 text-sm text-white/45">
                 <li><Link href="/" className="hover:text-yellow-400">Home</Link></li>
                 <li>/</li>
                 <li><Link href="/vehicles" className="hover:text-yellow-400">Vehicles</Link></li>
@@ -262,14 +262,14 @@ export default function TempoVsBusPage() {
 
         {/* Quick Comparison Table */}
         <section className="py-12 px-4 -mt-8">
-          <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
-            <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+          <div className="max-w-5xl mx-auto bg-white/[0.03] ring-1 ring-inset ring-white/10 rounded-2xl shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] overflow-hidden">
+            <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.07]">
               {/* Feature Column */}
-              <div className="p-6 bg-gray-50">
-                <h2 className="font-bold text-lg mb-6 text-gray-400">Feature</h2>
+              <div className="p-6 bg-white/[0.025]">
+                <h2 className="font-bold text-lg mb-6 text-white/45">Feature</h2>
                 <div className="space-y-4">
                   {["Starting Price", "Passengers", "Luggage", "Fuel Efficiency", "Comfort Level"].map((feature) => (
-                    <div key={feature} className="py-3 border-b border-gray-100 font-medium text-gray-700">
+                    <div key={feature} className="py-3 border-b border-white/10 font-medium text-white/75">
                       {feature}
                     </div>
                   ))}
@@ -277,38 +277,38 @@ export default function TempoVsBusPage() {
               </div>
 
               {/* Tempo Column */}
-              <div className="p-6 bg-blue-50">
+              <div className="p-6 bg-sky-400/10">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <Car className="w-8 h-8 text-blue-600" />
+                  <div className="w-16 h-16 bg-sky-400/15 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <Car className="w-8 h-8 text-sky-300" />
                   </div>
-                  <h3 className="font-bold text-xl text-gray-900">Tempo Traveller</h3>
+                  <h3 className="font-bold text-xl text-white">Tempo Traveller</h3>
                   <span className="text-xs bg-blue-400 text-white px-2 py-1 rounded-full">Best for Medium Groups</span>
                 </div>
                 <div className="space-y-4">
-                  <div className="py-3 border-b border-gray-100 text-center font-bold text-green-600">₹25/km</div>
-                  <div className="py-3 border-b border-gray-100 text-center">12-26 Passengers</div>
-                  <div className="py-3 border-b border-gray-100 text-center">Ample Boot Space</div>
-                  <div className="py-3 border-b border-gray-100 text-center text-green-600">8-10 km/l</div>
-                  <div className="py-3 border-b border-gray-100 text-center font-bold text-green-600">Excellent</div>
+                  <div className="py-3 border-b border-white/10 text-center font-bold text-emerald-400">₹25/km</div>
+                  <div className="py-3 border-b border-white/10 text-center">12-26 Passengers</div>
+                  <div className="py-3 border-b border-white/10 text-center">Ample Boot Space</div>
+                  <div className="py-3 border-b border-white/10 text-center text-emerald-400">8-10 km/l</div>
+                  <div className="py-3 border-b border-white/10 text-center font-bold text-emerald-400">Excellent</div>
                 </div>
               </div>
 
               {/* Bus Column */}
-              <div className="p-6 bg-yellow-50">
+              <div className="p-6 bg-amber-400/10">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <Users className="w-8 h-8 text-yellow-600" />
+                  <div className="w-16 h-16 bg-amber-400/15 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <Users className="w-8 h-8 text-amber-300" />
                   </div>
-                  <h3 className="font-bold text-xl text-gray-900">Bus</h3>
+                  <h3 className="font-bold text-xl text-white">Bus</h3>
                   <span className="text-xs bg-yellow-400 text-black px-2 py-1 rounded-full">Best for Large Groups</span>
                 </div>
                 <div className="space-y-4">
-                  <div className="py-3 border-b border-gray-100 text-center font-bold text-yellow-600">₹55/km</div>
-                  <div className="py-3 border-b border-gray-100 text-center font-bold text-green-600">28-55 Passengers</div>
-                  <div className="py-3 border-b border-gray-100 text-center font-bold text-green-600">Large Cargo Hold</div>
-                  <div className="py-3 border-b border-gray-100 text-center">4-6 km/l</div>
-                  <div className="py-3 border-b border-gray-100 text-center">Good to Excellent</div>
+                  <div className="py-3 border-b border-white/10 text-center font-bold text-amber-300">₹55/km</div>
+                  <div className="py-3 border-b border-white/10 text-center font-bold text-emerald-400">28-55 Passengers</div>
+                  <div className="py-3 border-b border-white/10 text-center font-bold text-emerald-400">Large Cargo Hold</div>
+                  <div className="py-3 border-b border-white/10 text-center">4-6 km/l</div>
+                  <div className="py-3 border-b border-white/10 text-center">Good to Excellent</div>
                 </div>
               </div>
             </div>
@@ -322,7 +322,7 @@ export default function TempoVsBusPage() {
 
             <div className="grid md:grid-cols-2 gap-8">
               {Object.entries(comparisonData).map(([key, vehicle]) => (
-                <div key={key} className="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div key={key} className="bg-white/[0.03] ring-1 ring-inset ring-white/10 rounded-2xl shadow-[0_24px_60px_-40px_rgba(0,0,0,0.9)] overflow-hidden">
                   <div className="relative h-48">
                     <Image
                       src={vehicle.image}
@@ -340,17 +340,17 @@ export default function TempoVsBusPage() {
 
                     {/* Models */}
                     <div className="mb-4">
-                      <span className="text-sm text-gray-500">Available Options:</span>
-                      <p className="text-gray-700">{vehicle.models.join(", ")}</p>
+                      <span className="text-sm text-white/55">Available Options:</span>
+                      <p className="text-white/75">{vehicle.models.join(", ")}</p>
                     </div>
 
                     {/* Pros */}
                     <div className="mb-4">
-                      <h4 className="font-bold text-green-600 mb-2">Advantages</h4>
+                      <h4 className="font-bold text-emerald-400 mb-2">Advantages</h4>
                       <ul className="space-y-1">
                         {vehicle.pros.map((pro) => (
-                          <li key={pro} className="flex items-start gap-2 text-sm text-gray-600">
-                            <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <li key={pro} className="flex items-start gap-2 text-sm text-white/65">
+                            <Check className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                             {pro}
                           </li>
                         ))}
@@ -359,11 +359,11 @@ export default function TempoVsBusPage() {
 
                     {/* Cons */}
                     <div className="mb-4">
-                      <h4 className="font-bold text-red-600 mb-2">Limitations</h4>
+                      <h4 className="font-bold text-rose-400 mb-2">Limitations</h4>
                       <ul className="space-y-1">
                         {vehicle.cons.map((con) => (
-                          <li key={con} className="flex items-start gap-2 text-sm text-gray-600">
-                            <X className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                          <li key={con} className="flex items-start gap-2 text-sm text-white/65">
+                            <X className="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0" />
                             {con}
                           </li>
                         ))}
@@ -372,10 +372,10 @@ export default function TempoVsBusPage() {
 
                     {/* Best For */}
                     <div className="mb-6">
-                      <h4 className="font-bold text-gray-700 mb-2">Best For:</h4>
+                      <h4 className="font-bold text-white/75 mb-2">Best For:</h4>
                       <div className="flex flex-wrap gap-2">
                         {vehicle.bestFor.map((use) => (
-                          <span key={use} className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
+                          <span key={use} className="px-3 py-1 bg-white/[0.05] text-white/75 rounded-full text-sm">
                             {use}
                           </span>
                         ))}
@@ -401,15 +401,15 @@ export default function TempoVsBusPage() {
         </section>
 
         {/* Cost Comparison */}
-        <section className="py-12 px-4 bg-white">
+        <section className="py-12 px-4 bg-white/[0.03] ring-1 ring-inset ring-white/10">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-8">Cost Comparison Example</h2>
-            <p className="text-center text-gray-600 mb-8">For a 500 km round trip (e.g., Mumbai to Lonavala)</p>
+            <p className="text-center text-white/65 mb-8">For a 500 km round trip (for example a two-day outing from Delhi)</p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-6 bg-blue-50 rounded-xl border-2 border-blue-200">
-                <h3 className="font-bold text-xl mb-4 text-blue-800">Tempo Traveller (17 Seater)</h3>
-                <div className="space-y-2 text-gray-700">
+              <div className="p-6 bg-sky-400/10 rounded-xl border-2 border-sky-400/25">
+                <h3 className="font-bold text-xl mb-4 text-sky-200">Tempo Traveller (17 Seater)</h3>
+                <div className="space-y-2 text-white/75">
                   <div className="flex justify-between">
                     <span>Distance Cost (500 km x ₹22)</span>
                     <span className="font-bold">₹11,000</span>
@@ -422,19 +422,19 @@ export default function TempoVsBusPage() {
                     <span>Toll & Parking (approx)</span>
                     <span className="font-bold">₹800</span>
                   </div>
-                  <div className="border-t pt-2 flex justify-between text-lg">
+                  <div className="border-t border-white/10 pt-2 flex justify-between text-lg">
                     <span className="font-bold">Total</span>
-                    <span className="font-bold text-blue-600">₹12,300</span>
+                    <span className="font-bold text-sky-300">₹12,300</span>
                   </div>
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-white/55">
                     Per person (17 people): ₹724
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 bg-yellow-50 rounded-xl border-2 border-yellow-300">
-                <h3 className="font-bold text-xl mb-4 text-yellow-800">Bus (35 Seater)</h3>
-                <div className="space-y-2 text-gray-700">
+              <div className="p-6 bg-amber-400/10 rounded-xl border-2 border-amber-400/30">
+                <h3 className="font-bold text-xl mb-4 text-amber-200">Bus (35 Seater)</h3>
+                <div className="space-y-2 text-white/75">
                   <div className="flex justify-between">
                     <span>Distance Cost (500 km x ₹55)</span>
                     <span className="font-bold">₹27,500</span>
@@ -447,11 +447,11 @@ export default function TempoVsBusPage() {
                     <span>Toll & Parking (approx)</span>
                     <span className="font-bold">₹1,200</span>
                   </div>
-                  <div className="border-t pt-2 flex justify-between text-lg">
+                  <div className="border-t border-white/10 pt-2 flex justify-between text-lg">
                     <span className="font-bold">Total</span>
-                    <span className="font-bold text-yellow-600">₹29,500</span>
+                    <span className="font-bold text-amber-300">₹29,500</span>
                   </div>
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-white/55">
                     Per person (35 people): ₹843
                   </div>
                 </div>
@@ -461,58 +461,58 @@ export default function TempoVsBusPage() {
         </section>
 
         {/* Recommendation Section */}
-        <section className="py-12 px-4 bg-gray-100">
+        <section className="py-12 px-4 bg-white/[0.05]">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-8">Our Recommendation</h2>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-6 bg-blue-50 rounded-xl border-2 border-blue-200">
-                <h3 className="font-bold text-xl mb-3 text-blue-800">Choose Tempo Traveller If:</h3>
-                <ul className="space-y-2 text-gray-700">
+              <div className="p-6 bg-sky-400/10 rounded-xl border-2 border-sky-400/25">
+                <h3 className="font-bold text-xl mb-3 text-sky-200">Choose Tempo Traveller If:</h3>
+                <ul className="space-y-2 text-white/75">
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-blue-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-sky-400 mt-1 flex-shrink-0" />
                     Your group size is 12-26 people
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-blue-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-sky-400 mt-1 flex-shrink-0" />
                     You are visiting hill stations or narrow roads
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-blue-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-sky-400 mt-1 flex-shrink-0" />
                     Budget is a priority
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-blue-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-sky-400 mt-1 flex-shrink-0" />
                     You want push-back reclining seats
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-blue-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-sky-400 mt-1 flex-shrink-0" />
                     Trip involves religious/pilgrimage destinations
                   </li>
                 </ul>
               </div>
 
-              <div className="p-6 bg-yellow-50 rounded-xl border-2 border-yellow-300">
-                <h3 className="font-bold text-xl mb-3 text-yellow-800">Choose Bus If:</h3>
-                <ul className="space-y-2 text-gray-700">
+              <div className="p-6 bg-amber-400/10 rounded-xl border-2 border-amber-400/30">
+                <h3 className="font-bold text-xl mb-3 text-amber-200">Choose Bus If:</h3>
+                <ul className="space-y-2 text-white/75">
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-yellow-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-amber-300 mt-1 flex-shrink-0" />
                     Your group size is 30-55 people
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-yellow-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-amber-300 mt-1 flex-shrink-0" />
                     You are traveling on highways/plains
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-yellow-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-amber-300 mt-1 flex-shrink-0" />
                     You have extensive luggage
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-yellow-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-amber-300 mt-1 flex-shrink-0" />
                     It is a wedding party or school trip
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-yellow-500 mt-1 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 text-amber-300 mt-1 flex-shrink-0" />
                     You need onboard washroom (luxury bus)
                   </li>
                 </ul>
@@ -539,20 +539,20 @@ export default function TempoVsBusPage() {
         </section>
 
         {/* FAQ */}
-        <section className="py-12 px-4 bg-white">
+        <section className="py-12 px-4 bg-white/[0.03] ring-1 ring-inset ring-white/10">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-8">Tempo vs Bus: Frequently Asked Questions</h2>
             <div className="space-y-4">
               {TEMPO_VS_BUS_FAQS.map((f, idx) => (
-                <div key={f.question} className="bg-gray-50 rounded-xl border border-gray-200 p-6">
-                  <h3 className="font-bold text-lg text-gray-900 mb-2">{f.question}</h3>
+                <div key={f.question} className="bg-white/[0.025] rounded-xl border border-white/10 p-6">
+                  <h3 className="font-bold text-lg text-white mb-2">{f.question}</h3>
                   <p className={`text-gray-600${idx === 0 ? " speakable-faq-first" : ""}`}>{f.answer}</p>
                 </div>
               ))}
             </div>
 
             {/* Post-FAQ CTA */}
-            <div className="mt-10 bg-gray-900 rounded-2xl p-6 md:p-8 text-center">
+            <div className="mt-10 bg-[#0B1224] ring-1 ring-inset ring-white/10 rounded-2xl p-6 md:p-8 text-center">
               <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                 Still unsure which one to book?
               </h3>
@@ -580,16 +580,16 @@ export default function TempoVsBusPage() {
         </section>
 
         {/* Related Links */}
-        <section className="py-8 px-4 bg-gray-100">
+        <section className="py-8 px-4 bg-white/[0.05]">
           <div className="max-w-6xl mx-auto">
-            <h3 className="font-bold text-gray-700 mb-4">Related Comparisons:</h3>
+            <h3 className="font-bold text-white/75 mb-4">Related Comparisons:</h3>
             <div className="flex flex-wrap gap-4">
-              <Link href="/tempo-traveller-vs-mini-bus" className="text-yellow-600 hover:underline">Tempo Traveller vs Mini Bus</Link>
-              <Link href="/12-seater-vs-17-seater-tempo" className="text-yellow-600 hover:underline">12 vs 17 Seater Tempo</Link>
-              <Link href="/bus-vs-tempo-for-wedding" className="text-yellow-600 hover:underline">Bus vs Tempo for Wedding</Link>
-              <Link href="/tempo-traveller" className="text-yellow-600 hover:underline">Tempo Traveller Routes</Link>
-              <Link href="/bus-routes" className="text-yellow-600 hover:underline">Bus Routes</Link>
-              <Link href="/chardham-yatra" className="text-yellow-600 hover:underline">Char Dham Yatra</Link>
+              <Link href="/tempo-traveller-vs-mini-bus" className="text-amber-300 hover:underline">Tempo Traveller vs Mini Bus</Link>
+              <Link href="/12-seater-vs-17-seater-tempo" className="text-amber-300 hover:underline">12 vs 17 Seater Tempo</Link>
+              <Link href="/bus-vs-tempo-for-wedding" className="text-amber-300 hover:underline">Bus vs Tempo for Wedding</Link>
+              <Link href="/tempo-traveller" className="text-amber-300 hover:underline">Tempo Traveller Routes</Link>
+              <Link href="/bus-routes" className="text-amber-300 hover:underline">Bus Routes</Link>
+              <Link href="/chardham-yatra" className="text-amber-300 hover:underline">Char Dham Yatra</Link>
             </div>
           </div>
         </section>

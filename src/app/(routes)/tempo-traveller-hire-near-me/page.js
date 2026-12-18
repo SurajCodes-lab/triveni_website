@@ -28,6 +28,7 @@ export const metadata = {
 export default function Page() {
   return (
     <NearMePage
+      tone="dark"
       heroImage="/images/tempo/12_seater.jpg"
       heroAlt="Tempo traveller hire near me"
       slug="tempo-traveller-hire-near-me"

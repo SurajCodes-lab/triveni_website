@@ -139,6 +139,8 @@ const FAQSection = ({
     },
   };
 
+  // December 2026: the tempo family's guide pages sit on the dark elevated ground.
+  variants.dark = { container: 'bg-transparent !p-0', item: 'mb-3 rounded-2xl bg-white/[0.03] ring-1 ring-inset ring-white/10', question: 'text-white hover:text-amber-200', answer: 'text-white/65', icon: 'text-amber-300', title: 'text-white', pill: 'bg-amber-400/15 text-amber-200 ring-1 ring-amber-400/25', subtitle: 'text-white/60' };
   const currentVariant = variants[variant] || variants.default;
 
   if (faqs.length === 0) {
@@ -171,20 +173,20 @@ const FAQSection = ({
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+            <div className={cn('inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-4', currentVariant.pill || 'bg-amber-100 text-amber-800')}>
               <HelpCircle className="w-4 h-4" />
               <span>FAQs</span>
             </div>
             {title && (
               <h2
                 id="faq-heading"
-                className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3"
+                className={cn('text-2xl md:text-3xl lg:text-4xl font-bold mb-3', currentVariant.title || 'text-gray-900')}
               >
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              <p className={cn('text-lg max-w-2xl mx-auto', currentVariant.subtitle || 'text-gray-600')}>
                 {subtitle}
               </p>
             )}

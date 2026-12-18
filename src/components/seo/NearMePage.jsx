@@ -18,6 +18,7 @@ import RelatedLinks from '@/components/seo/RelatedLinks';
 import { COMPANY_INFO, BASE_URL } from '@/lib/seo/constants';
 import { Phone, MessageCircle, MapPin, Shield, Clock, Star, CheckCircle2, ArrowRight, Car } from '@/components/ui/icons';
 import { waHref } from '@/utilis/whatsapp';
+import { VERIFIED } from '@/lib/seo/business-rating';
 
 // Cities Triveni serves with hub pages — keep in sync with linkingHelper money cities.
 const DEFAULT_CITIES = [
@@ -54,8 +55,11 @@ export default function NearMePage({
   ogImage = '/images/HERO_SECTION_MAIN_PAGE.jpg',
   heroImage,
   heroAlt,
+  // December 2026: 'dark' puts the page on the tempo family's elevated ground.
+  tone = 'light',
 }) {
   const url = `${BASE_URL}/${slug}`;
+  const dark = tone === 'dark';
   // Fall back to the OG image so a page that sets nothing still renders one.
   const hero = heroImage || ogImage;
 
@@ -94,7 +98,7 @@ export default function NearMePage({
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className={dark ? "min-h-screen bg-[#070B16] text-white" : "min-h-screen bg-white"}>
       {/* JSON-LD */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
@@ -151,18 +155,19 @@ export default function NearMePage({
       </section>
 
       {/* TRUST STRIP */}
-      <section className="border-b border-slate-100 bg-slate-50">
+      <section className={dark ? "border-y border-white/[0.07] bg-white/[0.025]" : "border-b border-slate-100 bg-slate-50"}>
         <div className="max-w-6xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           {[
-            { icon: Star, t: '4.9★ rated', s: '10,000+ trips' },
+            // The verified rating and its count, not a typed trip figure the business cannot evidence.
+            { icon: Star, t: `${VERIFIED.ratingValue}★ rated`, s: `${VERIFIED.reviewCount} reviews on ${VERIFIED.source}` },
             { icon: Shield, t: 'Verified drivers', s: 'Background checked' },
             { icon: Clock, t: '24/7 booking', s: 'Day or night' },
             { icon: CheckCircle2, t: 'No hidden cost', s: 'Upfront fare' },
           ].map((x) => (
             <div key={x.t} className="flex flex-col items-center">
               <x.icon className="h-6 w-6 text-amber-500 mb-1" />
-              <div className="font-semibold text-slate-900 text-sm">{x.t}</div>
-              <div className="text-xs text-slate-500">{x.s}</div>
+              <div className={dark ? "font-semibold text-white text-sm" : "font-semibold text-slate-900 text-sm"}>{x.t}</div>
+              <div className={dark ? "text-xs text-white/55" : "text-xs text-slate-500"}>{x.s}</div>
             </div>
           ))}
         </div>
@@ -171,10 +176,10 @@ export default function NearMePage({
       {/* CITIES WE SERVE */}
       <section className="py-10 sm:py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display-serif text-3xl font-bold text-slate-900 text-center mb-2">
+          <h2 className={dark ? "font-display-serif text-3xl font-bold text-white text-center mb-2" : "font-display-serif text-3xl font-bold text-slate-900 text-center mb-2"}>
             Cabs near you — cities we serve
           </h2>
-          <p className="text-center text-slate-500 max-w-2xl mx-auto mb-10">
+          <p className={dark ? "text-center text-white/60 max-w-2xl mx-auto mb-10" : "text-center text-slate-500 max-w-2xl mx-auto mb-10"}>
             Book a verified, air-conditioned cab with doorstep pickup in any of these cities. Tap your city for local fares and routes.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -182,11 +187,11 @@ export default function NearMePage({
               <Link
                 key={c.slug}
                 href={c.slug}
-                className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 hover:border-amber-400 hover:bg-amber-50 transition-colors"
+                className={dark ? "group flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 hover:border-amber-400/50 hover:bg-white/[0.06] transition-colors" : "group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 hover:border-amber-400 hover:bg-amber-50 transition-colors"}
               >
                 <MapPin className="h-4 w-4 text-amber-500 flex-shrink-0" />
-                <span className="font-medium text-slate-800 group-hover:text-amber-700 text-sm truncate">{c.name}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-amber-500 ml-auto transition-colors" />
+                <span className={dark ? "font-medium text-white/85 group-hover:text-amber-200 text-sm truncate" : "font-medium text-slate-800 group-hover:text-amber-700 text-sm truncate"}>{c.name}</span>
+                <ArrowRight className={dark ? "h-3.5 w-3.5 text-white/30 group-hover:text-amber-300 ml-auto transition-colors" : "h-3.5 w-3.5 text-slate-300 group-hover:text-amber-500 ml-auto transition-colors"} />
               </Link>
             ))}
           </div>
@@ -194,9 +199,9 @@ export default function NearMePage({
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="py-10 sm:py-16 px-4 bg-slate-50">
+      <section className={dark ? "py-10 sm:py-16 px-4 border-y border-white/[0.07] bg-white/[0.025]" : "py-10 sm:py-16 px-4 bg-slate-50"}>
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-display-serif text-3xl font-bold text-slate-900 text-center mb-12">Book in 3 simple steps</h2>
+          <h2 className={dark ? "font-display-serif text-3xl font-bold text-white text-center mb-12" : "font-display-serif text-3xl font-bold text-slate-900 text-center mb-12"}>Book in 3 simple steps</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { n: '1', t: 'Call or WhatsApp', d: 'Tell us your pickup city, drop point and time. Get a confirmed upfront fare in 2 minutes — no surge, no meter.' },
@@ -205,8 +210,8 @@ export default function NearMePage({
             ].map((s) => (
               <div key={s.n} className="text-center">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-400 text-slate-950 font-bold text-lg">{s.n}</div>
-                <h3 className="font-semibold text-slate-900 mb-2">{s.t}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">{s.d}</p>
+                <h3 className={dark ? "font-semibold text-white mb-2" : "font-semibold text-slate-900 mb-2"}>{s.t}</h3>
+                <p className={dark ? "text-sm text-white/60 leading-relaxed" : "text-sm text-slate-500 leading-relaxed"}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -216,14 +221,14 @@ export default function NearMePage({
       {/* FAQ + RELATED */}
       <section className="py-10 sm:py-16 px-4">
         <div className="max-w-3xl mx-auto">
-          <FAQSection faqs={faqs} title={`${h1} — FAQs`} />
+          <FAQSection faqs={faqs} title={`${h1} — FAQs`} variant={dark ? 'dark' : 'default'} />
         </div>
       </section>
 
       {relatedLinks.length > 0 && (
         <section className="px-4 pb-10 sm:pb-16">
           <div className="max-w-5xl mx-auto">
-            <RelatedLinks heading="Related services" links={relatedLinks} tone="slate" />
+            <RelatedLinks heading="Related services" links={relatedLinks} tone={dark ? 'dark' : 'slate'} />
           </div>
         </section>
       )}
@@ -251,11 +256,11 @@ export default function NearMePage({
       </section>
 
       {/* Breadcrumb */}
-      <nav className="py-4 px-4 bg-slate-100 border-t border-slate-200">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-sm text-slate-500">
-          <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link>
+      <nav className={dark ? "py-4 px-4 bg-white/[0.02] border-t border-white/10" : "py-4 px-4 bg-slate-100 border-t border-slate-200"}>
+        <div className={dark ? "max-w-6xl mx-auto flex items-center gap-2 text-sm text-white/50" : "max-w-6xl mx-auto flex items-center gap-2 text-sm text-slate-500"}>
+          <Link href="/" className={dark ? "hover:text-amber-300 transition-colors" : "hover:text-amber-600 transition-colors"}>Home</Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">{h1}</span>
+          <span className={dark ? "text-white/85 font-medium" : "text-slate-800 font-medium"}>{h1}</span>
         </div>
       </nav>
     </div>

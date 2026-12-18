@@ -51,6 +51,8 @@ export default function VehicleCityElevated({ data, adventurePath }) {
         image={heroImage}
         imageAlt={`${v.type} on rent in ${cityData.name} — ${cityData.landmark}`}
         badge={cityData.name}
+        badges={routes.length ? [`${routes.length} routes`] : []}
+        inset={fleet[0]?.image && fleet[0].image !== heroImage ? { src: fleet[0].image, alt: fleet[0].name } : undefined}
         specs={[{ icon: RouteIcon, label: 'Routes', value: String(routes.length || '—') }, { icon: IndianRupee, label: 'From', value: `₹${groupDigits(v.lowPrice)}/km` }, { icon: Users, label: 'Seats', value: v.capacity.split(' ').slice(0, 3).join(' ') }]}
         waText={waText}
       />
