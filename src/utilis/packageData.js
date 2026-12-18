@@ -426,5 +426,13 @@ export function getAllPackageSlugs() {
 
 export function getRelatedPackages(slug, limit = 3) {
   const all = Object.values(packages);
-  return all.filter(p => p.slug !== slug).slice(0, limit);
+  const i = all.findIndex(p => p.slug === slug);
+  // Rotate the window by this package's position so sibling links spread evenly
+  // across every package instead of piling onto the first few: a plain
+  // slice(0, limit) returned the same first packages to every page, so only
+  // those received sibling inbound and the rest were starved.
+  const ordered = i >= 0
+    ? [...all.slice(i + 1), ...all.slice(0, i)]
+    : all.filter(p => p.slug !== slug);
+  return ordered.slice(0, limit);
 }
