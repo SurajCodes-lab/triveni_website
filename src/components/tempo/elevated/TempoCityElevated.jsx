@@ -17,6 +17,7 @@ import { tempoCalculatorVehicles } from '@/utilis/tempoFleetRates';
 import { rateFrom } from '@/utilis/groupVehicleRates';
 import { LOCAL_PACKAGE, OUTSTATION_MIN_KM, rupees, groupDigits } from '@/utilis/pricing';
 import { placeHero, placeGallery, isPlacePhoto } from '@/utilis/placeImages';
+import { resolveRouteMetrics } from '@/utilis/routeMetrics';
 import { tempoPhoto } from '@/utilis/tempoPhotos';
 import { Users, MapPin, Compass, Route as RouteIcon, IndianRupee, Landmark } from '@/components/ui/icons';
 
@@ -33,7 +34,14 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
   const waText = `Hi, I want to book a Tempo Traveller in ${city}. Please share seater options and the fare.`;
   const heroImage = placeHero(city) || (isPlacePhoto(cityData.image) ? cityData.image : null) || tempoPhoto(17);
   const gallery = placeGallery(city, 8);
-  const routeItems = routes.map((r) => ({ name: r.name, type: r.type, href: `/tempo-traveller/${cityData.slug}-to-${slugify(r.name)}`, meta: r.type ? `${r.type} · every seater priced on the page` : 'every seater priced on the page' }));
+  // Each route card carries the road's distance and drive time where the
+  // corridor datasets hold them (the same lookup the route page itself uses).
+  const routeItems = routes.map((r) => {
+    const slug = `${cityData.slug}-to-${slugify(r.name)}`;
+    const m = resolveRouteMetrics({ slug, origin: city, destination: r.name });
+    const facts = [r.type, m.distance, m.duration].filter(Boolean).join(' · ');
+    return { name: r.name, type: r.type, href: `/tempo-traveller/${slug}`, meta: facts || 'every seater priced on the page' };
+  });
   const seaterLinks = Array.isArray(data.seaterLinks) ? data.seaterLinks : [];
   const seaterHref = (seats) => seaterLinks.find((l) => l.href.endsWith(`/${seats}-seater`))?.href || `/${seats}-seater-tempo-traveller`;
   const otherCities = (Array.isArray(data.allCities) ? data.allCities : []).filter((c) => c.slug && c.slug !== cityData.slug);

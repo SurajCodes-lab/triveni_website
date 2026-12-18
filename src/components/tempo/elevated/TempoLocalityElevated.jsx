@@ -49,8 +49,8 @@ export default function TempoLocalityElevated({ data }) {
         <Glow className="h-72 w-72" color="#F59E0B55" style={{ top: '8%', left: '-4%', opacity: 0.5 }} />
         <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
           <Crumbs items={[{ href: hubHref, label: v.heroLabel }, ...(parentLink ? [{ href: parentLink.href, label: parentLink.name }] : []), { label: place.displayName }]} />
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div className="reveal-up">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div className="order-2 reveal-up lg:order-1">
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{place.region} · {place.state}</span>
               <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]"><span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{v.heroLabel} in {place.displayName}</span></h1>
               <p className="mt-4 text-base font-medium text-white/80 sm:text-lg">{place.tagline}</p>
@@ -64,7 +64,7 @@ export default function TempoLocalityElevated({ data }) {
                 {[v.capacity, 'Fully AC fleet', 'Driver & fuel included'].map((b) => <span key={b} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />{b}</span>)}
               </div>
             </div>
-            <div className="relative isolate reveal-up">
+            <div className="relative isolate order-1 reveal-up lg:order-2">
               <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: 'linear-gradient(135deg, #F59E0B, transparent 70%)' }} />
               <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
                 <div className="relative aspect-[4/3] w-full overflow-hidden">

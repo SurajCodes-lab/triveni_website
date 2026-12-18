@@ -151,8 +151,8 @@ export default function TempoRouteElevated({ data, destinationAttractions = [], 
           <Glow className="h-80 w-80" color="#1e3a8a66" style={{ top: '30%', right: '-6%', opacity: 0.4 }} />
           <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
             <Crumbs items={[{ href: '/tempo-traveller', label: 'Tempo Traveller' }, { label: `${origin} to ${displayDestination}` }]} />
-            <div className="grid items-center gap-12 lg:grid-cols-2">
-              <div className="reveal-up">
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+              <div className="order-2 reveal-up lg:order-1">
                 <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur"><span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />{routeData.type?.toUpperCase() || 'PREMIUM ROUTE'}</span>
                 <h1 className="speakable-headline font-display-serif mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]">
                   <span className="bg-gradient-to-br from-white via-white to-amber-200/80 bg-clip-text text-transparent">{origin}</span>{' '}
@@ -185,7 +185,7 @@ export default function TempoRouteElevated({ data, destinationAttractions = [], 
                 </div>
                 <p className="mt-4 text-xs text-white/40">{TRUST_ROW}</p>
               </div>
-              <div className="relative isolate reveal-up">
+              <div className="relative isolate order-1 reveal-up lg:order-2">
                 <div className="absolute -inset-8 -z-10 rounded-full opacity-50 blur-3xl" style={{ background: 'linear-gradient(135deg, #F59E0B, transparent 70%)' }} />
                 <div className="relative overflow-hidden rounded-[2rem] bg-white/[0.04] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/15 backdrop-blur">
                   <div className="relative aspect-[4/3] w-full overflow-hidden">

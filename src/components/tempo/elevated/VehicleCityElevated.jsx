@@ -17,6 +17,7 @@ import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import AdventureActivities from '@/components/content/AdventureActivities';
 import { groupDigits } from '@/utilis/pricing';
 import { placeHero, placeGallery, isPlacePhoto } from '@/utilis/placeImages';
+import { resolveRouteMetrics } from '@/utilis/routeMetrics';
 import { VERIFIED } from '@/lib/seo/business-rating';
 import { Users, Clock, Landmark, Building2, Heart, Briefcase, Plane, GraduationCap, BadgeCheck, Shield, Headphones, Snowflake, Phone, CheckCircle2, Route as RouteIcon, IndianRupee } from '@/components/ui/icons';
 import { WhatsAppIcon } from '@/components/ui/icons';
@@ -134,7 +135,7 @@ export default function VehicleCityElevated({ data, adventurePath }) {
       {topDestinations.length > 0 && (
         <Section id="routes">
           <Heading kicker="Popular trips" title={`Where groups go from ${cityData.name}`} desc={`${routes.length} routes run from ${cityData.name}. These are the ones booked most often — each has its own page with distance, drive time and a full fare breakdown.`} />
-          <div className="mt-10"><PhotoCards cols="sm:grid-cols-2 lg:grid-cols-3" items={topDestinations.slice(0, 9).map((d) => ({ href: `${v.hubHref}/${d.slug}`, image: d.img, title: d.name, meta: d.type }))} /></div>
+          <div className="mt-10"><PhotoCards cols="sm:grid-cols-2 lg:grid-cols-3" items={topDestinations.slice(0, 9).map((d) => { const m = resolveRouteMetrics({ slug: d.slug, origin: cityData.name, destination: d.name }); return { href: `${v.hubHref}/${d.slug}`, image: d.img, title: d.name, meta: [d.type, m.distance, m.duration].filter(Boolean).join(' · ') }; })} /></div>
           {routes.length > 9 && <p className="mt-6 text-sm text-white/55">Plus {routes.length - 9} more routes from {cityData.name} — call us for anything not listed.</p>}
         </Section>
       )}
