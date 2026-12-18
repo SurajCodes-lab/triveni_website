@@ -259,19 +259,20 @@ export function LinkCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' }
   );
 }
 
-export function PhotoCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' }) {
+export function PhotoCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4', featured = false }) {
   return (
     <ul className={`grid gap-4 ${cols}`}>
-      {items.map((it) => {
+      {items.map((it, i) => {
+        const big = featured && i === 0;
         const inner = (
           <>
-            <div className="relative aspect-[4/3] w-full overflow-hidden">
-              <Image src={it.image} alt={it.alt || it.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className={big ? 'relative min-h-[16rem] w-full flex-1 overflow-hidden sm:min-h-[20rem]' : 'relative aspect-[4/3] w-full overflow-hidden'}>
+              <Image src={it.image} alt={it.alt || it.title} fill sizes={big ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'} className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070B16]/90 via-[#070B16]/20 to-transparent" />
               {it.badge && <span className="absolute left-3 top-3 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{it.badge}</span>}
             </div>
             <div className="p-3.5 sm:p-4">
-              <p className="font-display-serif text-base font-bold leading-snug sm:text-lg">{it.title}</p>
+              <p className={big ? 'font-display-serif text-2xl font-bold leading-snug sm:text-3xl' : 'font-display-serif text-base font-bold leading-snug sm:text-lg'}>{it.title}</p>
               {it.meta && <p className="mt-1 text-[12px] text-white/50 sm:text-[13px]">{it.meta}</p>}
               {it.price && <p className="mt-2 text-sm"><span className="text-white/45">{it.priceLabel || 'from'} </span><span className="font-bold text-amber-300">{it.price}</span></p>}
               {it.note && <p className="mt-2 text-[12px] text-white/55 sm:text-[13px]">{it.note}</p>}
@@ -279,8 +280,8 @@ export function PhotoCards({ items = [], cols = 'sm:grid-cols-2 lg:grid-cols-4' 
             </div>
           </>
         );
-        const cls = 'group block h-full overflow-hidden rounded-[1.75rem] bg-white/[0.03] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-amber-400/40 hover:shadow-[0_24px_60px_-30px_rgba(245,158,11,0.35)]';
-        return <li key={it.href || it.title} className="reveal-up">{it.href ? <Link href={it.href} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}</li>;
+        const cls = `group ${big ? 'flex h-full flex-col' : 'block h-full'} overflow-hidden rounded-[1.75rem] bg-white/[0.03] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-amber-400/40 hover:shadow-[0_24px_60px_-30px_rgba(245,158,11,0.35)]`;
+        return <li key={it.href || it.title} className={big ? 'reveal-up sm:col-span-2 sm:row-span-2' : 'reveal-up'}>{it.href ? <Link href={it.href} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}</li>;
       })}
     </ul>
   );

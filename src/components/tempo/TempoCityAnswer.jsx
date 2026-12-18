@@ -29,9 +29,12 @@
 import { rateFrom } from '@/utilis/groupVehicleRates';
 import { LOCAL_PACKAGE, groupDigits } from '@/utilis/pricing';
 
-export default function TempoCityAnswer({ city, routeCount = 0, destinations = [], tone = 'light' }) {
+export default function TempoCityAnswer({ city, routeCount = 0, destinations = [], tone = 'light', embedded = false }) {
   if (!city) return null;
   const dark = tone === 'dark';
+  // embedded: the caller lays the block out (the city page's "at a glance" panel);
+  // the text, its classes and its heading are the same.
+  const emb = dark && embedded;
 
   const low = rateFrom('deluxe', 12);
   const high = rateFrom('deluxe', 26);
@@ -46,16 +49,16 @@ export default function TempoCityAnswer({ city, routeCount = 0, destinations = [
       : 'outstation group travel';
 
   return (
-    <section className={dark ? 'text-white' : 'border-b border-slate-200 bg-slate-50'} aria-label="Quick answer">
-      <div className={dark ? 'mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12' : 'mx-auto max-w-6xl px-4 py-8'}>
-        <div className={dark ? 'rounded-[2rem] bg-amber-400/10 p-6 ring-1 ring-inset ring-amber-400/25 sm:p-8' : 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6'}>
+    <section className={emb ? 'text-white' : dark ? 'text-white' : 'border-b border-slate-200 bg-slate-50'} aria-label="Quick answer">
+      <div className={emb ? '' : dark ? 'mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12' : 'mx-auto max-w-6xl px-4 py-8'}>
+        <div className={emb ? 'relative pl-6 before:absolute before:inset-y-1 before:left-0 before:w-1 before:rounded-full before:bg-gradient-to-b before:from-amber-300 before:to-orange-500 sm:pl-8' : dark ? 'rounded-[2rem] bg-amber-400/10 p-6 ring-1 ring-inset ring-amber-400/25 sm:p-8' : 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6'}>
           <p className={`text-[11px] font-bold uppercase tracking-[0.16em] ${dark ? 'text-amber-300' : 'text-amber-700'}`}>In short</p>
-          <h2 className={dark ? 'font-display-serif mt-1 text-xl font-bold sm:text-2xl' : 'mt-1 text-base font-bold text-slate-900 sm:text-lg'}>
+          <h2 className={emb ? 'font-display-serif mt-3 text-3xl font-bold leading-tight sm:text-4xl' : dark ? 'font-display-serif mt-1 text-xl font-bold sm:text-2xl' : 'mt-1 text-base font-bold text-slate-900 sm:text-lg'}>
             What a tempo traveller costs in {city}
           </h2>
           <p
             data-snippet-type="direct-answer"
-            className={`direct-answer speakable-answer mt-2 text-[15px] leading-relaxed sm:text-base ${dark ? 'text-white/75' : 'text-slate-700'}`}
+            className={`direct-answer speakable-answer ${emb ? 'mt-5 text-base leading-relaxed text-white/75 sm:text-lg' : `mt-2 text-[15px] leading-relaxed sm:text-base ${dark ? 'text-white/75' : 'text-slate-700'}`}`}
           >
             A tempo traveller in {city} costs{' '}
             <strong className={dark ? 'text-white' : 'text-slate-900'}>

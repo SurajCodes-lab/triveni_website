@@ -789,6 +789,7 @@ export default async function TempoTravellerRoutePage({ params }) {
                 routeCount={cityRoutes.length}
                 destinations={cityData.popularDestinations || []}
                 tone="dark"
+                embedded
               />
               <PriorityPageGuide path={`/tempo-traveller/${route}`} tone="dark" />
             </>
