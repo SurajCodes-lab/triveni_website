@@ -12,6 +12,8 @@ import { rateFrom, rateText } from '@/utilis/groupVehicleRates';
 import { OUTSTATION_MIN_KM, LOCAL_PACKAGE, rupees, groupDigits } from '@/utilis/pricing';
 import { placeHero } from '@/utilis/placeImages';
 import { tempoPhoto, destinationPhoto, TEMPO_SEATS } from '@/utilis/tempoPhotos';
+import Image from 'next/image';
+import { tempoFleet } from '@/utilis/tempoFleet';
 import { IndianRupee, Route as RouteIcon, Users, Compass, CheckCircle2, XCircle, ArrowRight } from '@/components/ui/icons';
 
 export const rate = (seats) => rateFrom('deluxe', seats);
@@ -172,47 +174,64 @@ export function RateTiles() {
 
 /**
  * Routes out of a city as photo cards: the destination's photograph from the
- * bank, the vehicle where the place has none. `routes` carry name, href and
- * an optional type and meta.
+ * bank. A destination with no photograph is listed as a chip under the grid
+ * rather than shown behind a picture of the vehicle. `routes` carry name, href
+ * and an optional type and meta.
  */
-export function DestinationCards({ origin, routes = [], limit, cols = 'sm:grid-cols-2 lg:grid-cols-4', fallbackSeats = 17 }) {
+export function DestinationCards({ origin, routes = [], limit, cols = 'sm:grid-cols-2 lg:grid-cols-4', featured = false }) {
   const list = typeof limit === 'number' ? routes.slice(0, limit) : routes;
   if (!list.length) return null;
+  const withPhoto = list.map((r) => ({ r, photo: destinationPhoto(r.name) })).filter((x) => x.photo);
+  const without = list.filter((r) => !destinationPhoto(r.name));
   return (
-    <PhotoCards
-      cols={cols}
-      items={list.map((r) => ({
-        href: r.href,
-        image: destinationPhoto(r.name) || tempoPhoto(fallbackSeats),
-        alt: `${origin ? `${origin} to ` : ''}${r.name} by tempo traveller`,
-        title: origin ? `${origin} to ${r.name}` : r.name,
-        meta: r.meta || r.type || null,
-        price: r.price || null,
-        priceLabel: r.priceLabel || 'from',
-        badge: r.badge,
-        note: r.note,
-      }))}
-    />
+    <>
+      <PhotoCards
+        cols={cols}
+        featured={featured}
+        items={withPhoto.map(({ r, photo }) => ({
+          href: r.href,
+          image: photo,
+          alt: `${origin ? `${origin} to ` : ''}${r.name} by tempo traveller`,
+          title: origin ? `${origin} to ${r.name}` : r.name,
+          meta: r.meta || r.type || null,
+          price: r.price || null,
+          priceLabel: r.priceLabel || 'from',
+          badge: r.badge,
+          note: r.note,
+          cta: r.cta,
+        }))}
+      />
+      {without.length > 0 && <div className="mt-6"><Chips items={without.map((r) => ({ href: r.href, label: origin ? `${origin} to ${r.name}` : r.name, note: r.meta || r.type || undefined }))} /></div>}
+    </>
   );
 }
 
-/** Cities as photo cards, each with the city's own photograph from the bank. */
-export function CityCards({ cities = [], hrefFor = (c) => `/tempo-traveller/${c.slug}`, cols = 'sm:grid-cols-2 lg:grid-cols-4', fallbackSeats = 17 }) {
+/**
+ * Cities as photo cards, each with the city's own photograph from the bank. A
+ * city the bank has no photograph of (Gwalior, 18 Dec 2026) is listed as a
+ * chip under the grid rather than shown behind a picture of a vehicle.
+ */
+export function CityCards({ cities = [], hrefFor = (c) => `/tempo-traveller/${c.slug}`, cols = 'sm:grid-cols-2 lg:grid-cols-4' }) {
   if (!cities.length) return null;
+  const withPhoto = cities.map((c) => ({ c, photo: placeHero(c.name) })).filter((x) => x.photo);
+  const without = cities.filter((c) => !placeHero(c.name));
   return (
-    <PhotoCards
-      cols={cols}
-      items={cities.map((c) => ({
-        href: hrefFor(c),
-        image: placeHero(c.name) || tempoPhoto(fallbackSeats),
-        alt: `Tempo traveller in ${c.name}`,
-        title: c.name,
-        meta: c.meta || (c.routeCount ? `${c.routeCount} routes` : null),
-        price: c.price || null,
-        priceLabel: c.priceLabel || 'from',
-        note: c.note,
-      }))}
-    />
+    <>
+      <PhotoCards
+        cols={cols}
+        items={withPhoto.map(({ c, photo }) => ({
+          href: hrefFor(c),
+          image: photo,
+          alt: `Tempo traveller in ${c.name}`,
+          title: c.name,
+          meta: c.meta || (c.routeCount ? `${c.routeCount} routes` : null),
+          price: c.price || null,
+          priceLabel: c.priceLabel || 'from',
+          note: c.note,
+        }))}
+      />
+      {without.length > 0 && <div className="mt-6"><Chips items={without.map((c) => ({ href: hrefFor(c), label: c.name, note: c.meta || (c.routeCount ? `${c.routeCount} routes` : undefined) }))} /></div>}
+    </>
   );
 }
 
@@ -238,3 +257,53 @@ export function QuoteStrip({ title, lede, waText }) {
 }
 
 export { Link, CheckCircle2 };
+
+/**
+ * The three tiers the fleet is sold as, in photographs: the standard tempo
+ * traveller (12, 16 and 17 seats), the 20-seater luxury edition and the
+ * 26-seater Maharaja. Names, capacities and fittings are the published fleet
+ * table's; the rate is the card's floor for the tier's smallest seater.
+ */
+const TIERS = [
+  { key: 'standard', label: 'Standard', seats: [12, 16, 17], title: 'Tempo Traveller', photo: 17 },
+  { key: 'luxury', label: 'Luxury', seats: [20], title: 'Luxury Tempo Traveller', photo: 20 },
+  { key: 'maharaja', label: 'Maharaja', seats: [26], title: 'Maharaja Edition', photo: 26 },
+];
+const fleetBySeats = (seats) => tempoFleet.find((v) => new RegExp(`^${seats} Seater`).test(v.name));
+
+export function FleetTiers({ hrefFor = (seats) => `/${seats}-seater-tempo-traveller`, place }) {
+  return (
+    <ul className="grid gap-5 lg:grid-cols-3">
+      {TIERS.map((t) => {
+        const lead = fleetBySeats(t.photo) || {};
+        const capacity = t.seats.length > 1 ? `${fleetBySeats(t.seats[0])?.capacity?.split(' ')[0]?.split('-')[0] || t.seats[0]}–${t.seats[t.seats.length - 1]} passengers` : lead.capacity;
+        return (
+          <li key={t.key} className="reveal-up">
+            <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white/[0.03] ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-amber-400/40">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image src={tempoPhoto(t.photo)} alt={`${t.title}${place ? ` in ${place}` : ''}`} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/20 to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 px-3 py-1 text-xs font-bold text-[#070B16] shadow-lg">{t.label}</span>
+                <div className="absolute bottom-4 left-5 right-5">
+                  <p className="font-display-serif text-2xl font-bold leading-tight drop-shadow">{t.title}</p>
+                  <p className="mt-1 text-sm text-white/75">{t.seats.join(', ')} {t.seats.length > 1 ? 'seats' : 'seater'}{capacity ? ` · ${capacity}` : ''}</p>
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <ul className="flex flex-wrap gap-2">
+                  {(lead.features || []).map((f) => <li key={f} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/70">{f}</li>)}
+                </ul>
+                <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-white/10 pt-4">
+                  <p className="text-sm"><span className="text-white/45">from </span><span className="font-display-serif text-2xl font-bold text-amber-300">₹{groupDigits(rate(t.seats[0]))}</span><span className="text-white/45">/km</span></p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {t.seats.map((n) => <Link key={n} href={hrefFor(n)} className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:border-amber-400/40 hover:text-amber-200">{n} seater<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>)}
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

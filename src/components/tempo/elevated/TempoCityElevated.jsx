@@ -9,8 +9,7 @@
 // seaters as photo cards, a stats band and a section navigation.
 import Image from 'next/image';
 import { Shell, Hero, SectionNav, Section, Heading, Tile, KeyValue, Chips, Gallery, PhotoCards, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
-import { CityCards, RateTiles } from './TempoKit';
-import { destinationPhoto } from '@/utilis/tempoPhotos';
+import { DestinationCards, CityCards, RateTiles, FleetTiers } from './TempoKit';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import OtherVehicleStrip from '@/components/tempo/OtherVehicleStrip';
 import TempoCityEnquiry from '@/components/tempo/TempoCityEnquiry';
@@ -45,6 +44,7 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
     return { name: r.name, type: r.type, href: `/tempo-traveller/${slug}`, meta: facts || 'every seater priced on the page' };
   });
   const seaterLinks = Array.isArray(data.seaterLinks) ? data.seaterLinks : [];
+  const seaterHref = (seats) => seaterLinks.find((l) => l.href.endsWith(`/${seats}-seater`))?.href || `/${seats}-seater-tempo-traveller`;
   const otherCities = (Array.isArray(data.allCities) ? data.allCities : []).filter((c) => c.slug && c.slug !== cityData.slug);
   const nav = [
     ...(routeItems.length ? [{ href: '#routes', label: 'Routes', count: routeItems.length }] : []),
@@ -129,7 +129,7 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
       {routeItems.length > 0 && (
         <Section id="routes">
           <Heading kicker="Where groups go from here" title={`Tempo traveller routes from ${city}`} desc="Each route has its own page with the fare for every seater, the drive, and what to stop for." />
-          <div className="mt-10"><PhotoCards featured items={routeItems.slice(0, 12).map((r) => ({ href: r.href, image: destinationPhoto(r.name) || tempoPhoto(17), alt: `${city} to ${r.name} by tempo traveller`, title: `${city} to ${r.name}`, meta: r.meta, cta: 'Fares and the drive' }))} /></div>
+          <div className="mt-10"><DestinationCards origin={city} routes={routeItems.map((r) => ({ ...r, cta: 'Fares and the drive' }))} limit={12} featured /></div>
           {routeItems.length > 12 && <div className="mt-6"><Chips items={routeItems.slice(12).map((r) => ({ href: r.href, label: `${city} to ${r.name}`, note: r.type }))} /></div>}
         </Section>
       )}
@@ -145,7 +145,8 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
       {/* ----------------------------------------------------------- fleet */}
       <Section id="vehicles">
         <Heading kicker="The vehicles" title="Standard, luxury and Maharaja" desc={vehicleProfile?.intro} />
-        <div className="mt-10"><RateTiles /></div>
+        <div className="mt-10"><FleetTiers hrefFor={seaterHref} place={city} /></div>
+        <div className="mt-8"><RateTiles /></div>
         {vehicleProfile && (
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
             <div className="self-start"><KeyValue rows={[['Model', vehicleProfile.model], ['Capacity', vehicleProfile.capacity], ['Luggage', vehicleProfile.luggage]].filter(([, v]) => v)} /></div>
