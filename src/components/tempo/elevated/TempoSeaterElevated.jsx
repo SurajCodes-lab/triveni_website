@@ -14,7 +14,7 @@ import { Shell, Hero, StatsBand, SectionNav, Section, Heading, Tile, CheckList, 
 import { IncludedExcluded, Steps, DestinationCards } from './TempoKit';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import { canonicalHref } from '@/lib/seo/route-exists';
-import { groupDigits } from '@/utilis/pricing';
+import { groupDigits, OUTSTATION_MIN_KM } from '@/utilis/pricing';
 import { VERIFIED } from '@/lib/seo/business-rating';
 import { placeHero } from '@/utilis/placeImages';
 import {
@@ -46,6 +46,8 @@ export default function TempoSeaterElevated({ data, jsonLd }) {
   // A city seater page opens on the city, with the vehicle inset; a national one on the vehicle itself.
   const cityPhoto = data.city?.displayName ? placeHero(data.city.displayName) : null;
   const heroImage = cityPhoto || data.heroImage;
+  // One line in the hero; the full intro follows under "About this vehicle".
+  const heroLead = [data.capacity, data.luggage, `${data.bandText || `from ₹${groupDigits(data.perKm)}/km`} outstation, ${OUTSTATION_MIN_KM} km a day minimum`, 'fuel, driver and AC included'].filter(Boolean).join(' · ');
   const nav = [
     { href: '#about', label: 'The vehicle' },
     { href: '#onboard', label: "What's on board" },
@@ -62,7 +64,7 @@ export default function TempoSeaterElevated({ data, jsonLd }) {
         crumbs={[{ href: data.typeSlugHref, label: data.typeShortName }, { label: data.name }]}
         kicker={data.kicker}
         title={data.heroTitle}
-        lead={data.heroSubtitle}
+        lead={heroLead}
         price={`₹${groupDigits(data.perKm)}`}
         priceUnit="/km onwards"
         bullets={['Driver included', 'Fully AC', 'No surge pricing']}

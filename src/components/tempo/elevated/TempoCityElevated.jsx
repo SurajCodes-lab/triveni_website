@@ -8,7 +8,7 @@
 // hero and a mosaic of it, every route as a photo card of where it goes, the
 // seaters as photo cards, a stats band and a section navigation.
 import { Shell, Hero, StatsBand, SectionNav, Section, Heading, Tile, KeyValue, Chips, Gallery, FaqGrid, CtaBand } from '@/components/elevated/Elevated';
-import { FleetCards, SeaterTable, DestinationCards, CityCards, RateTiles, rate } from './TempoKit';
+import { DestinationCards, CityCards, RateTiles } from './TempoKit';
 import { SetStickyCta } from '@/components/ui/StickyCtaContext';
 import OtherVehicleStrip from '@/components/tempo/OtherVehicleStrip';
 import TempoCityEnquiry from '@/components/tempo/TempoCityEnquiry';
@@ -43,11 +43,10 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
     return { name: r.name, type: r.type, href: `/tempo-traveller/${slug}`, meta: facts || 'every seater priced on the page' };
   });
   const seaterLinks = Array.isArray(data.seaterLinks) ? data.seaterLinks : [];
-  const seaterHref = (seats) => seaterLinks.find((l) => l.href.endsWith(`/${seats}-seater`))?.href || `/${seats}-seater-tempo-traveller`;
   const otherCities = (Array.isArray(data.allCities) ? data.allCities : []).filter((c) => c.slug && c.slug !== cityData.slug);
   const nav = [
-    { href: '#sizes', label: 'Pick the size', count: 5 },
     ...(routeItems.length ? [{ href: '#routes', label: 'Routes', count: routeItems.length }] : []),
+    ...(seaterLinks.length ? [{ href: '#sizes', label: 'By size', count: seaterLinks.length }] : []),
     ...(cityLocal ? [{ href: '#city', label: `In ${city}` }] : []),
     { href: '#vehicles', label: 'The vehicles' },
     ...(gallery.length ? [{ href: '#pictures', label: 'In pictures', count: gallery.length }] : []),
@@ -84,14 +83,6 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
         { value: `${OUTSTATION_MIN_KM} km`, label: 'daily minimum, billed both ways' },
       ]} />
       <SectionNav items={nav} />
-
-      {/* ----------------------------------------- seater table (selector + comparison) */}
-      <Section id="sizes">
-        <Heading kicker="Pick the size" title={`Which tempo traveller for your ${city} trip`} desc={`Per-kilometre rates from the published fleet table. Outstation bills a ${OUTSTATION_MIN_KM} km daily minimum and a one-way booking both ways, because the vehicle returns empty.`} />
-        <div className="mt-10"><SeaterTable caption={`Tempo traveller sizes and per-kilometre rates in ${city}`} place={city} /></div>
-        <p className="mt-3 text-[13px] text-white/45">Tolls, parking, state permits and the driver's night halt are billed at actuals and itemised. GST invoice on request.</p>
-        <div className="mt-10"><FleetCards hrefFor={seaterHref} noteFor={seaterLinks.length ? (seats) => `${seats} seater in ${city}` : undefined} /></div>
-      </Section>
 
       {/* -------------------------------------------------- this city, in its own words */}
       {cityLocal && (
@@ -131,7 +122,7 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
         <div className="mt-10"><RateTiles /></div>
         {vehicleProfile && (
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            <KeyValue rows={[['Model', vehicleProfile.model], ['Capacity', vehicleProfile.capacity], ['Luggage', vehicleProfile.luggage]].filter(([, v]) => v)} />
+            <div className="self-start"><KeyValue rows={[['Model', vehicleProfile.model], ['Capacity', vehicleProfile.capacity], ['Luggage', vehicleProfile.luggage]].filter(([, v]) => v)} /></div>
             <Tile className="lg:col-span-2">
               <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/25"><Landmark className="h-5 w-5" aria-hidden="true" /></span><h3 className="font-display-serif text-xl font-bold">Not sure it is the right vehicle?</h3></div>
               <p className="mt-4 text-[15px] leading-relaxed text-white/65">{vehicleProfile.comparison}</p>
@@ -143,7 +134,7 @@ export default function TempoCityElevated({ data, planningGuide = null }) {
 
       {/* New-pages list, phases 3 and 4: one page per seater for this city, and the coach page */}
       {(seaterLinks.length > 0 || data.busHireHref) && (
-        <Section tone="muted">
+        <Section tone="muted" id="sizes">
           <Heading kicker="By size" title={`Tempo traveller sizes in ${city}${data.busHireHref ? ', and the bus' : ''}`} desc="One page per seater for this city, with that size's fare and the trips it suits; the coach page when the group is bigger than 26." />
           <div className="mt-8"><Chips items={[...seaterLinks.map((l) => ({ href: l.href, label: l.label })), ...(data.busHireHref ? [{ href: data.busHireHref, label: `Bus hire in ${city}`, note: '22 to 56 seats' }] : [])]} /></div>
         </Section>

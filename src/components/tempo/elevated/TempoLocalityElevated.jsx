@@ -48,7 +48,7 @@ export default function TempoLocalityElevated({ data }) {
         kicker={`${place.region} · ${place.state}`}
         title={`${v.heroLabel} in ${place.displayName}`}
         sub={place.tagline}
-        lead={place.intro}
+        lead={`${v.capacity} · from ₹${groupDigits(v.lowPrice)}/km outstation · ${v.localRate} for a local day · pickup anywhere in ${place.displayName}`}
         price={`From ₹${groupDigits(v.lowPrice)}`}
         priceUnit="/km"
         bullets={[v.capacity, 'Fully AC fleet', 'Driver & fuel included']}
@@ -90,7 +90,8 @@ export default function TempoLocalityElevated({ data }) {
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div>
             <Heading kicker="Local knowledge" title={`What makes ${place.displayName} different`} />
-            <p className="mt-6 text-[15px] leading-relaxed text-white/65 sm:text-base">{place.whyLocal}</p>
+            <p className="mt-6 text-[15px] leading-relaxed text-white/75 sm:text-base">{place.intro}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-white/65 sm:text-base">{place.whyLocal}</p>
             <dl className="mt-8 grid grid-cols-2 gap-4">
               {[['Nearest landmark', place.landmark, Landmark], ['District', place.district, Building2], ['Fleet range', v.capacity, Users], ['Local package', v.localKm, Clock]].map(([label, value, I]) => (
                 <div key={label} className="rounded-2xl bg-white/[0.03] p-4 ring-1 ring-inset ring-white/10"><dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-white/45"><I className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />{label}</dt><dd className="mt-1 text-sm font-bold">{value}</dd></div>

@@ -45,7 +45,7 @@ export default function VehicleCityElevated({ data, adventurePath }) {
         crumbs={[{ href: v.hubHref, label: v.heroLabel }, { label: cityData.name }]}
         kicker={routes.length > 0 ? `${cityData.region} · ${routes.length}+ routes` : cityData.region}
         title={`${v.heroLabel} in ${cityData.name}`}
-        lead={`${cityData.description} Book a ${v.capacity.toLowerCase()} air-conditioned ${v.type.toLowerCase()} with an experienced driver — fuel included, transparent per-kilometre pricing, and the same vehicle with you for the whole trip.`}
+        lead={cityData.description}
         price={`₹${groupDigits(v.lowPrice)}`}
         priceUnit="/km, fuel and driver included"
         bullets={[v.capacity, 'Fully AC fleet', 'Driver & fuel included']}
