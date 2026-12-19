@@ -400,21 +400,40 @@ export default function ComparisonClient({ data, media, heroImage = null }) {
         <div className="max-w-6xl mx-auto">
           <h3 className="font-bold text-white mb-6">Related Comparisons:</h3>
           <div className="flex flex-wrap gap-3">
-            {[
-              { title: 'Sedan vs SUV', href: '/sedan-vs-suv' },
-              { title: 'Tempo vs Bus', href: '/tempo-vs-bus' },
-              { title: 'Innova vs Ertiga', href: '/innova-vs-ertiga-for-outstation' },
-              { title: 'Fortuner vs Innova', href: '/fortuner-vs-innova-crysta' },
-              { title: '12 vs 17 Seater Tempo', href: '/12-seater-vs-17-seater-tempo' },
-              { title: 'Bus vs Tempo for Wedding', href: '/bus-vs-tempo-for-wedding' },
-              { title: 'One Way vs Round Trip', href: '/one-way-vs-round-trip-cab' },
-              { title: 'Self Drive vs Chauffeur', href: '/self-drive-vs-chauffeur' },
-              { title: 'View All Vehicles', href: '/vehicles' },
-            ].filter(link => !link.href.includes(data.slug)).map((link, i) => (
+            {(() => {
+              // The full vehicle/service comparison family, cross-linked by a window
+              // that rotates with the current page so every comparison is reached by its
+              // neighbours instead of a fixed handful being linked from every page.
+              const FAMILY = [
+                { title: 'Sedan vs SUV', href: '/sedan-vs-suv' },
+                { title: 'Sedan vs SUV for Hill Stations', href: '/sedan-vs-suv-for-hill-stations' },
+                { title: 'Tempo vs Bus', href: '/tempo-vs-bus' },
+                { title: 'Tempo Traveller vs Mini Bus', href: '/tempo-traveller-vs-mini-bus' },
+                { title: 'Innova vs Ertiga', href: '/innova-vs-ertiga-for-outstation' },
+                { title: 'Fortuner vs Innova Crysta', href: '/fortuner-vs-innova-crysta' },
+                { title: '12 vs 17 Seater Tempo', href: '/12-seater-vs-17-seater-tempo' },
+                { title: 'Bus vs Tempo for Wedding', href: '/bus-vs-tempo-for-wedding' },
+                { title: 'One Way vs Round Trip', href: '/one-way-vs-round-trip-cab' },
+                { title: 'Self Drive vs Chauffeur', href: '/self-drive-vs-chauffeur' },
+                { title: 'Self Drive vs Driver Cab', href: '/self-drive-vs-driver-cab-delhi' },
+                { title: 'Force Urbania vs Tempo Traveller', href: '/force-urbania-vs-tempo-traveller' },
+                { title: 'Maharaja Tempo vs Urbania', href: '/maharaja-tempo-traveller-vs-urbania' },
+                { title: 'Bus vs Cab', href: '/bus-vs-cab' },
+                { title: 'Corporate Cab vs Aggregators', href: '/corporate-cab-vs-aggregators' },
+              ];
+              const idx = FAMILY.findIndex(l => l.href === `/${data.slug}`);
+              const rotated = idx >= 0
+                ? [...FAMILY.slice(idx + 1), ...FAMILY.slice(0, idx)]
+                : FAMILY.filter(l => l.href !== `/${data.slug}`);
+              return rotated.slice(0, 7);
+            })().map((link, i) => (
               <Link key={i} href={link.href} className="text-sm text-amber-400/80 hover:text-amber-300 bg-white/5 px-4 py-2 rounded-full border border-white/10 hover:border-amber-500/30 transition-all">
                 {link.title}
               </Link>
             ))}
+            <Link href="/vehicles" className="text-sm text-amber-400/80 hover:text-amber-300 bg-white/5 px-4 py-2 rounded-full border border-white/10 hover:border-amber-500/30 transition-all">
+              View All Vehicles
+            </Link>
           </div>
         </div>
       </section>

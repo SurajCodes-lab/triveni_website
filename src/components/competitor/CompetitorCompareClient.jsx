@@ -238,6 +238,26 @@ export default function CompetitorCompareClient({ competitor, comparisonData }) 
 
       <FleetShowcase theme="light" accentColor="violet" whatsappMessage="Hi, I want to know about Triveni Cabs™ services" title="Our Fleet" subtitle="Choose from our well-maintained vehicles" />
       <FaqAccordion faqs={faqs} />
+      {/* ━━━ COMPARE WITH OTHER SERVICES (brand family cross-links) ━━━ */}
+      <section className="py-12 px-4 bg-slate-900/50">
+        <div className="max-w-5xl mx-auto">
+          <h3 className="font-bold text-white mb-6">Compare Triveni Cabs&trade; with other services:</h3>
+          <div className="flex flex-wrap gap-3">
+            {[
+              { title: 'Triveni vs Ola', href: '/triveni-cabs-vs-ola', key: 'ola' },
+              { title: 'Triveni vs Uber', href: '/triveni-cabs-vs-uber', key: 'uber' },
+              { title: 'Triveni vs Savaari', href: '/triveni-cabs-vs-savaari', key: 'savaari' },
+              { title: 'Triveni vs CabBazar', href: '/triveni-cabs-vs-cabbazar', key: 'cabbazar' },
+              { title: 'Triveni vs MakeMyTrip', href: '/triveni-cabs-vs-makemytrip-cabs', key: 'makemytrip' },
+            ].filter(b => !(competitor || '').toLowerCase().replace(/[^a-z]/g, '').includes(b.key)).map((b, i) => (
+              <Link key={i} href={b.href} className="text-sm text-violet-300/90 hover:text-violet-200 bg-white/5 px-4 py-2 rounded-full border border-white/10 hover:border-violet-400/40 transition-all">
+                {b.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CTASection heading="Switch to Triveni Cabs™ Today" subheading="Better pricing, verified drivers, transparent billing, and 24/7 support. See the difference for yourself." />
     </div>
   );
