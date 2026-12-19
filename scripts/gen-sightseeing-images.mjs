@@ -18,6 +18,15 @@ const root = join(process.cwd(), 'public', 'images', 'sightseeing');
 // contact sheet of every folder hero) and Padam Talao is the lake in Ranthambore,
 // so Mehrangarh Fort stands in as the hero.
 const MISLABELLED = { Jodhpur: ['Jodhpur_Hero_section.jpg', 'Padam Talao Lake.jpg'] };
+// Filenames with a comma: the image optimizer answers 400 for any src whose
+// decoded path contains one (checked live, 19 December 2026), so these never
+// rendered through next/image. Clean-named copies sit beside them and are the
+// ones the manifest carries; the originals stay for the pages that reference
+// them by path.
+const UNSERVABLE = {
+  Manali: ['Atal tunnel ,.jpg', 'Vashisht , manali.jpg', 'Solang Valley_Paragliding, zorbing, skiing, ropeway.jpg'],
+  Spiti_Valley: ['Chandratal Lake (Moon Lake) is a stunning, crescent-shaped high-altitude lake in the Spiti Valley, Himachal Pradesh, India.jpg'],
+};
 // The Blue City is the one photograph in the folder that can only be Jodhpur;
 // the fort files read as Jaipur's Amber Fort at card size (18 Dec 2026).
 const HERO_OVERRIDE = { Jodhpur: 'Blue City_Iconic blue-painted houses in jodhpur.jpg' };
@@ -25,7 +34,7 @@ const out = {};
 for (const dir of readdirSync(root)) {
   const p = join(root, dir);
   if (!statSync(p).isDirectory()) continue;
-  const bad = new Set(MISLABELLED[dir] || []);
+  const bad = new Set([...(MISLABELLED[dir] || []), ...(UNSERVABLE[dir] || [])]);
   const files = readdirSync(p).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !bad.has(f)).sort();
   if (!files.length) continue;
   const heroFile = (HERO_OVERRIDE[dir] && files.includes(HERO_OVERRIDE[dir]) ? HERO_OVERRIDE[dir] : null) || files.find((f) => /hero/i.test(f)) || files[0];

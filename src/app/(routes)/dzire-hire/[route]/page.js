@@ -9,6 +9,11 @@ import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getHowToSchema, getSpeakableSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+// New-pages list, phase 6 (19 December 2026): the same dynamic segment also
+// serves the per-city pages (/dzire-hire/{city}); a city slug renders the
+// elevated city template, a corridor slug the route page below.
+import { isVehicleCity, getVehicleCityParams, getVehicleCityData, buildVehicleCityMetadata, buildVehicleCityJsonLd } from '@/utilis/vehicleCityHireData';
+import VehicleCityHirePage from '@/components/vehicle-hire/VehicleCityHirePage';
 const VEHICLE_TYPE = 'dzire';
 const VEHICLE_SLUG = 'dzire-hire';
 
@@ -16,12 +21,13 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getAllVehicleHireRoutes(VEHICLE_TYPE).map((r) => ({ route: r.routeSlug }));
+  return [...getAllVehicleHireRoutes(VEHICLE_TYPE).map((r) => ({ route: r.routeSlug })), ...getVehicleCityParams(VEHICLE_TYPE)];
 }
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
+  if (isVehicleCity(VEHICLE_TYPE, slug)) return buildVehicleCityMetadata(VEHICLE_TYPE, slug);
   const routeData = getVehicleHireRoute(VEHICLE_TYPE, slug);
   const vehicleSpec = getVehicleSpec(VEHICLE_TYPE);
 
@@ -79,6 +85,18 @@ export async function generateMetadata({ params }) {
 export default async function VehicleHirePage({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
+  if (isVehicleCity(VEHICLE_TYPE, slug)) {
+    const city = getVehicleCityData(VEHICLE_TYPE, slug);
+    if (!city) notFound();
+    const { aggregateRating, review } = getRatingAndReviews(city.pageSlug, 'city');
+    const cityJsonLd = buildVehicleCityJsonLd(city, { aggregateRating, review });
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cityJsonLd) }} />
+        <VehicleCityHirePage data={city} />
+      </>
+    );
+  }
   const routeData = getVehicleHireRoute(VEHICLE_TYPE, slug);
   const vehicleSpec = getVehicleSpec(VEHICLE_TYPE);
 

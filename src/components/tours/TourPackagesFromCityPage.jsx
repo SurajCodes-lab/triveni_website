@@ -17,6 +17,8 @@ const KIND_LEAD = {
   sameDay: 'Out in the morning and back by night, the car waiting at every stop; billed on the distance both ways with the daily minimum applied once.',
   roundTrips: 'Two days or more with the same car and driver throughout; two one-way fares at the published rate, the night allowance at actual.',
   honeymoon: 'For two: the scenic road, a decorated car on request, and the stays suggested by area rather than by property.',
+  local: "The city's own sightseeing tours: a day or a half day with the car waiting at every gate, the itinerary on each tour's page.",
+  drives: "The corridors out of the city with the recorded distance and the sedan's one-way fare on the card; a day trip is billed on the distance both ways.",
   more: 'Trip-cost guides, family trips and day trips written for this departure city.',
 };
 

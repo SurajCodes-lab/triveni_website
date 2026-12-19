@@ -80,6 +80,13 @@ import {
   GUIDE_STATIC_PAGES,
 } from "@/utilis/tourGuide";
 import { GUIDE_TOUR_PATHS } from "@/utilis/tourGuide/tours";
+// New-pages list, phase 6 (19 December 2026).
+import { getAllVehicleCityPaths } from "@/utilis/vehicleCityHireData";
+import { LANDMARK_SLUGS } from "@/utilis/landmarkTaxiData";
+import { HOURLY_SLUGS } from "@/utilis/hourlyCabRentalData";
+import { SOCIETY_SLUGS } from "@/utilis/societyData";
+import { HINDI_SLUGS } from "@/utilis/hindiPagesData";
+import { PARTNER_SLUGS } from "@/utilis/partnerPagesData";
 
 // Corporate and Event slugs for sitemap
 const corporateIndustrySlugs = [
@@ -934,6 +941,28 @@ export default function sitemap() {
   });
   TOUR_HUB_CITY_SLUGS.forEach((city) => {
     urls.push({ url: `${baseUrl}/tour-packages-from-${city}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+
+  // New-pages list, phase 6: Dzire and Ertiga by city, the landmark taxis, the
+  // hourly packages by NCR city, the society fare cards, the Hindi pages and
+  // the utility pages. /pay-online is a redirect and is not listed.
+  getAllVehicleCityPaths().forEach((p) => {
+    urls.push({ url: `${baseUrl}${p}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+  LANDMARK_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.8 });
+  });
+  HOURLY_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+  SOCIETY_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/society/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'monthly', priority: 0.7 });
+  });
+  HINDI_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/hi/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.8 });
+  });
+  [...PARTNER_SLUGS, 'gallery', 'locations'].forEach((slug) => {
+    urls.push({ url: `${baseUrl}/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'monthly', priority: 0.6 });
   });
 
   // Group airport transfer — the capacity-led counterpart to the two

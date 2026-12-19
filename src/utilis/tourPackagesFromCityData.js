@@ -17,13 +17,17 @@ import knownRoutes from '@/generated/known-routes.json';
 import { placeHero, placeGallery, destinationOfSlug, isPlacePhoto, SITE_HERO } from './placeImages';
 import folders from '@/generated/sightseeing-images.json';
 import { routeExists } from '@/lib/seo/route-exists';
-import { PER_KM, OUTSTATION_MIN_KM } from './pricing';
+import { PER_KM, OUTSTATION_MIN_KM, fareFor, rupees } from './pricing';
+import { getToursByCity } from './sightseeingData';
+import { resolveRouteMetrics } from './routeMetrics';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 const SITE_URL = 'https://www.trivenicabs.in';
-export const TOUR_HUB_CITY_SLUGS = ['agra', 'amritsar', 'chandigarh', 'dehradun', 'delhi', 'ghaziabad', 'gurgaon'];
+export const TOUR_HUB_CITY_SLUGS = ['agra', 'amritsar', 'chandigarh', 'dehradun', 'delhi', 'ghaziabad', 'gurgaon',
+  // phase 6 (19 December 2026)
+  'jaipur', 'lucknow', 'noida', 'udaipur', 'varanasi'];
 const titleCase = (s) => s.split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
 
 // The same-day records are an object keyed by slug in one file and may be an
@@ -75,6 +79,12 @@ export function getTourHubData(citySlug) {
   const honeymoon = name === 'Delhi' ? (honeymoonTripData?.hub?.allDestinations || []).map((h) => ({ href: `/${h.slug}`, title: `${h.name} honeymoon by car`, meta: h.days ? `${h.days} days` : null, image: placeHero(h.name) || placeHero(destinationOfSlug(h.slug)) })).filter((x) => routeExists(x.href)) : [];
   const more = knownRoutes.filter((p) => new RegExp(`^/[a-z0-9-]+-from-${citySlug}$`).test(p) && !p.startsWith('/same-day-') && !p.startsWith('/tour-packages-from-')).map((p) => ({ href: p, title: titleCase(p.slice(1)), meta: null, image: placeHero(destinationOfSlug(p)) }));
   const corridors = knownRoutes.filter((p) => new RegExp(`^/${citySlug}-to-[a-z-]+$`).test(p)).length;
+  // Phase 6 (19 December 2026): the city's own sightseeing tours and the
+  // corridors out of it, so a hub with few packages (Udaipur, Varanasi) still
+  // lists every trip the site sells from the city. The tours' typed prices are
+  // not shown; the drives carry the engine's sedan fare for the recorded distance.
+  const local = getToursByCity(citySlug).map((t) => ({ href: `/sightseeing/${t.slug}`, title: t.name, meta: t.duration || null, image: isPlacePhoto(t.heroImage) ? t.heroImage : placeHero(name) })).filter((x) => routeExists(x.href));
+  const drives = knownRoutes.filter((p) => new RegExp(`^/${citySlug}-to-[a-z-]+$`).test(p)).map((p) => { const dest = titleCase(p.slice(citySlug.length + 5)); const m = resolveRouteMetrics({ slug: p.slice(1), origin: name, destination: dest }) || {}; const km = parseInt(String(m.distance || ''), 10); return { href: p, title: `${name} to ${dest}`, meta: [Number.isFinite(km) ? `${km} km` : null, m.duration].filter(Boolean).join(' · ') || null, price: Number.isFinite(km) ? rupees(fareFor(km, 'sedan').amount) : null, km: Number.isFinite(km) ? km : 1e9, image: placeHero(dest) }; }).sort((a, b) => a.km - b.km).slice(0, 8);
   const outstationHref = routeExists(`/outstation-cabs/${citySlug}`) ? `/outstation-cabs/${citySlug}` : null;
 
   const sections = [
@@ -84,6 +94,8 @@ export function getTourHubData(citySlug) {
     { key: 'sameDay', kicker: 'One day', title: `Same-day trips from ${name}`, items: sameDay },
     { key: 'roundTrips', kicker: 'Two to five days', title: `Round trips from ${name}`, items: roundTrips },
     { key: 'honeymoon', kicker: 'For two', title: `Honeymoon trips by car from ${name}`, items: honeymoon },
+    { key: 'local', kicker: 'In the city', title: `Sightseeing tours in ${name}`, items: local },
+    { key: 'drives', kicker: 'By road', title: `Day trips and drops from ${name}`, items: drives },
     { key: 'more', kicker: 'More', title: `Other trips from ${name}`, items: more },
   ].filter((s) => s.items.length);
   // every card carries a photograph; where a trip has none of its own, one of the city's
@@ -99,7 +111,7 @@ export function getTourHubData(citySlug) {
   const heroImage = placeHero(name) || (isPlacePhoto(city.image) ? city.image : null) || gallery[0]?.src || SITE_HERO;
 
   const intro =
-    `Every tour the site publishes departing ${name}, on one page: ${sections.map((s) => `${s.items.length} ${s.key === 'sameDay' ? 'same-day trips' : s.key === 'roundTrips' ? 'round trips' : s.key === 'chardham' ? 'Char Dham and Kedarnath routes' : s.key === 'packages' ? 'packages' : s.key === 'yatras' ? 'yatras' : s.key === 'honeymoon' ? 'honeymoon trips' : 'other trips'}`).join(', ')}. ` +
+    `Every tour the site publishes departing ${name}, on one page: ${sections.map((s) => `${s.items.length} ${s.key === 'sameDay' ? 'same-day trips' : s.key === 'roundTrips' ? 'round trips' : s.key === 'chardham' ? 'Char Dham and Kedarnath routes' : s.key === 'packages' ? 'packages' : s.key === 'yatras' ? 'yatras' : s.key === 'honeymoon' ? 'honeymoon trips' : s.key === 'local' ? 'sightseeing tours' : s.key === 'drives' ? 'drives by road' : 'other trips'}`).join(', ')}. ` +
     `Each carries its own itinerary and fare; where a figure is shown here it is the one the engine produces for the record's distance (₹${PER_KM.sedan}/km for a sedan with the ${OUTSTATION_MIN_KM} km minimum, a same-day trip on the distance both ways). Fuel and the driver are in every fare; tolls and parking at actual.`;
 
   const faqs = [

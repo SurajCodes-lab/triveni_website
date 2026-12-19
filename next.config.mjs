@@ -93,6 +93,9 @@ const nextConfig = {
       // Place @ids used to be built as <page>/origin and <page>/destination; Google
       // strips the fragment and crawls the path. The ids are now fragments, and
       // these fold the already-discovered paths back onto the page.
+      // New-pages list, phase 6 (19 December 2026): /pay-online goes to dispatch on
+      // WhatsApp for a payment link, as decided on 9 December; there is no payment page.
+      { source: '/pay-online', destination: 'https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20want%20to%20pay%20for%20my%20booking%20online.%20Please%20share%20the%20payment%20link.', permanent: false },
       { source: '/:path*/origin', destination: '/:path*', permanent: true },
       { source: '/:path*/destination', destination: '/:path*', permanent: true },
       // Old per-destination weekend-getaway URLs -> the city guide that exists.
