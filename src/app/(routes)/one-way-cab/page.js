@@ -7,6 +7,7 @@ import { getGeneralContent, getWeddingPages } from '@/utilis/linkingHelper';
 import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 import { getArticleSchema, getHowToSchema, getSpeakableSchema, getComparisonSchema, getTodayDate } from '@/lib/seo/speakable-helpers';
 import { getAllOneWayRouteSlugs, getOneWayRoute } from '@/utilis/oneWayCabData';
+import { getOneWayCities } from '@/utilis/oneWayCityData';
 import AEOHead from '@/components/seo/AEOHead';
 import QuickEnquiryForm from '@/components/ui/QuickEnquiryForm';
 import TrackedCta from '@/components/ui/TrackedCta';
@@ -380,6 +381,26 @@ export default function OneWayCabPage() {
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ─── BY CITY: the per-city one-way pages (new-pages list, phase 7, 20 December 2026) ─── */}
+        <section className="py-10 sm:py-14 px-4 sm:px-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-8">
+              <span className="text-[#FACF2D] font-semibold text-sm tracking-widest uppercase">By departure city</span>
+              <h2 className="text-3xl md:text-4xl font-black text-white mt-2 mb-3">One-Way Cabs From Your City</h2>
+              <p className="text-slate-400 max-w-2xl mx-auto">Every drop out of one city on one page: the routes, the recorded distances and the one-way fare for the sedan, the Ertiga and the Innova Crysta.</p>
+            </div>
+            <ul className="flex flex-wrap justify-center gap-2.5">
+              {getOneWayCities().map((c) => (
+                <li key={c.slug}>
+                  <Link href={c.href} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/85 transition-colors hover:border-[#FACF2D]/50 hover:text-[#FACF2D]">
+                    From {c.name}<ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

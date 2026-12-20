@@ -87,6 +87,7 @@ import { HOURLY_SLUGS } from "@/utilis/hourlyCabRentalData";
 import { SOCIETY_SLUGS } from "@/utilis/societyData";
 import { HINDI_SLUGS } from "@/utilis/hindiPagesData";
 import { PARTNER_SLUGS } from "@/utilis/partnerPagesData";
+import { ONE_WAY_CITY_SLUGS } from "@/utilis/oneWayCityData";
 
 // Corporate and Event slugs for sitemap
 const corporateIndustrySlugs = [
@@ -963,6 +964,11 @@ export default function sitemap() {
   });
   [...PARTNER_SLUGS, 'gallery', 'locations'].forEach((slug) => {
     urls.push({ url: `${baseUrl}/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'monthly', priority: 0.6 });
+  });
+  // New-pages list, phase 7: one-way cabs by city (the vehicle city pages of the
+  // phase come through getAllVehicleCityPaths above).
+  ONE_WAY_CITY_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/one-way-cab/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
   });
 
   // Group airport transfer — the capacity-led counterpart to the two

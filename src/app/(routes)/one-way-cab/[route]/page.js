@@ -21,11 +21,17 @@ import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { BASE_URL } from '@/lib/seo/constants';
 import AdventureActivities from '@/components/content/AdventureActivities';
+// New-pages list, phase 7 (20 December 2026): the same dynamic segment also
+// serves the per-city pages (/one-way-cab/{city}); a city slug renders the
+// elevated city template, a corridor slug the route page below.
+import { isOneWayCity, getOneWayCityParams, getOneWayCityData, buildOneWayCityMetadata, buildOneWayCityJsonLd } from '@/utilis/oneWayCityData';
+import OneWayCityPage from '@/components/oneway/OneWayCityPage';
+import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getAllOneWayRouteSlugs().map((slug) => ({ route: slug }));
+  return [...getAllOneWayRouteSlugs().map((slug) => ({ route: slug })), ...getOneWayCityParams()];
 }
 
 // Deterministic per-route review count (50-180) derived from slug — avoids schema inflation
@@ -38,6 +44,7 @@ function routeReviewCount(slug) {
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
+  if (isOneWayCity(slug)) return buildOneWayCityMetadata(slug);
   const route = getOneWayRoute(slug);
 
   if (!route) {
@@ -183,6 +190,18 @@ export async function generateMetadata({ params }) {
 export default async function OneWayCabRoutePage({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
+  if (isOneWayCity(slug)) {
+    const city = getOneWayCityData(slug);
+    if (!city) notFound();
+    const { aggregateRating, review } = getRatingAndReviews(city.pageSlug, 'city');
+    const cityJsonLd = buildOneWayCityJsonLd(city, { aggregateRating, review });
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cityJsonLd) }} />
+        <OneWayCityPage data={city} />
+      </>
+    );
+  }
   const route = getOneWayRoute(slug);
 
   if (!route) {
