@@ -59,7 +59,7 @@ export function getVehicleCityData(type, citySlug) {
   if (!city) return null;
   const spec = getVehicleSpec(type);
   const hire = getVehicleHireData(T.hireKey) || {};
-  const name = city.displayName || city.name;
+  const name = city.name || city.displayName;
   const hasCard = !!T.priceKey;
   const perKm = hasCard ? PER_KM[T.priceKey] : null;
   const dayFare = hasCard ? fareFor(OUTSTATION_MIN_KM, T.priceKey).amount : null;
@@ -115,7 +115,7 @@ export function getVehicleCityData(type, citySlug) {
     { href: T.nationalHref, label: `${spec.name} on rent`, note: 'the national page' },
   ].filter((l) => routeExists(l.href));
 
-  const otherCities = T.cities.filter((s) => s !== citySlug).map((s) => { const c = resolveTempoSeaterCity(s); return c ? { slug: s, name: c.displayName || c.name, href: `/${T.hireSlug}/${s}`, image: placeHero(c.name) || placeHero(s) } : null; }).filter(Boolean);
+  const otherCities = T.cities.filter((s) => s !== citySlug).map((s) => { const c = resolveTempoSeaterCity(s); return c ? { slug: s, name: c.name || c.displayName, href: `/${T.hireSlug}/${s}`, image: placeHero(c.name) || placeHero(s) } : null; }).filter(Boolean);
 
   const seatsText = String(spec.seating).includes('+') ? `${spec.seating.split('+')[0]} passengers and the driver` : `${spec.seating} passengers`;
   // "Premium SUV" reads as "premium SUV" in a sentence, not "premium suv".

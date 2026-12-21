@@ -18,17 +18,26 @@ import { getRelatedBlogPosts } from '@/lib/seo/blogLinkHelper';
 import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
+// New-pages list, phases 8 and 9 (21 December 2026): the same dynamic segment
+// also serves the city pages (/round-trip/{city}) and the 113 route pages added
+// in December, both on the elevated template; the family's earlier routes keep
+// the template below.
+import { isNewRoundTrip, getNewRoundTripParams, getNewRoundTripData, buildNewRoundTripMetadata, buildNewRoundTripJsonLd, isRoundTripCity, getRoundTripCityParams, getRoundTripCityData, buildRoundTripCityMetadata, buildRoundTripCityJsonLd } from '@/utilis/roundTripNewRoutes';
+import RoundTripRouteElevated from '@/components/round-trip/RoundTripRouteElevated';
+import RoundTripCityPage from '@/components/round-trip/RoundTripCityPage';
 import { BASE_URL } from '@/lib/seo/constants';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getAllRoundTripSlugs().map((slug) => ({ route: slug }));
+  return [...getAllRoundTripSlugs().map((slug) => ({ route: slug })), ...getNewRoundTripParams(), ...getRoundTripCityParams()];
 }
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
+  if (isRoundTripCity(slug)) return buildRoundTripCityMetadata(slug);
+  if (isNewRoundTrip(slug)) return buildNewRoundTripMetadata(slug);
   const route = getRoundTripRoute(slug);
 
   if (!route) {
@@ -108,6 +117,30 @@ export async function generateMetadata({ params }) {
 export default async function RoundTripPage({ params }) {
   const resolvedParams = await params;
   const { route: slug } = resolvedParams;
+  if (isRoundTripCity(slug)) {
+    const city = getRoundTripCityData(slug);
+    if (!city) notFound();
+    const rr = getRatingAndReviews(city.pageSlug, 'city');
+    const cityJsonLd = buildRoundTripCityJsonLd(city, rr);
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cityJsonLd) }} />
+        <RoundTripCityPage data={city} />
+      </>
+    );
+  }
+  if (isNewRoundTrip(slug)) {
+    const trip = getNewRoundTripData(slug);
+    if (!trip) notFound();
+    const rr = getRatingAndReviews(trip.pageSlug, 'city');
+    const tripJsonLd = buildNewRoundTripJsonLd(trip, rr);
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tripJsonLd) }} />
+        <RoundTripRouteElevated data={trip} />
+      </>
+    );
+  }
   const route = getRoundTripRoute(slug);
 
   if (!route) {

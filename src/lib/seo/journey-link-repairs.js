@@ -277,6 +277,30 @@ const REPAIRS = {
   "/kurukshetra": {
     "subject": "kurukshetra"
   },
+  "/bus-routes/agra-to-delhi-jaipur-golden-triangle": {
+    "subject": "bus routes agra to delhi jaipur golden triangle"
+  },
+  "/one-way-cab/agra-to-delhi-jaipur-golden-triangle": {
+    "subject": "one way cab agra to delhi jaipur golden triangle"
+  },
+  "/bus-routes/haridwar-to-kedarnath-badrinath-yamunotri-gangotri-char-dham": {
+    "subject": "bus routes haridwar to kedarnath badrinath yamunotri gangotri char dham"
+  },
+  "/one-way-cab/haridwar-to-kedarnath-badrinath-yamunotri-gangotri-char-dham": {
+    "subject": "one way cab haridwar to kedarnath badrinath yamunotri gangotri char dham"
+  },
+  "/bus-routes/jaipur-to-delhi-agra-golden-triangle": {
+    "subject": "bus routes jaipur to delhi agra golden triangle"
+  },
+  "/one-way-cab/jaipur-to-delhi-agra-golden-triangle": {
+    "subject": "one way cab jaipur to delhi agra golden triangle"
+  },
+  "/bus-routes/varanasi-to-rajasthan-tour-jaipur-udaipur-jodhpur-jaisalmer": {
+    "subject": "bus routes varanasi to rajasthan tour jaipur udaipur jodhpur jaisalmer"
+  },
+  "/one-way-cab/varanasi-to-rajasthan-tour-jaipur-udaipur-jodhpur-jaisalmer": {
+    "subject": "one way cab varanasi to rajasthan tour jaipur udaipur jodhpur jaisalmer"
+  },
   "/bus-routes/agra-to-delhi-jaipur-(golden-triangle)": {
     "subject": "bus routes agra to delhi jaipur (golden triangle)"
   },

@@ -513,7 +513,7 @@ export const tempoRoutes = {
     { name: "Jodhpur Jaisalmer Desert Tour", type: "Desert" },
     { name: "Udaipur Mount Abu", type: "Royal" },
     { name: "Ajmer Pushkar", type: "Spiritual" },
-    { name: "Delhi Agra (Golden Triangle)", type: "Circuit" },
+    { name: "Delhi Agra Golden Triangle", type: "Circuit" },
     { name: "Haridwar Rishikesh", type: "Spiritual" },
     { name: "Shimla Manali", type: "Hill Station" },
     { name: "Amritsar Golden Temple", type: "Heritage" }
@@ -525,7 +525,7 @@ export const tempoRoutes = {
     { name: "Vrindavan", type: "Spiritual" },
     { name: "Gwalior", type: "Heritage" },
     { name: "Mount Abu", type: "Hill Station" },
-    { name: "Delhi Jaipur (Golden Triangle)", type: "Circuit" },
+    { name: "Delhi Jaipur Golden Triangle", type: "Circuit" },
     { name: "Mathura Vrindavan", type: "Spiritual" },
     { name: "Haridwar Rishikesh", type: "Spiritual" },
     { name: "Shimla Manali", type: "Hill Station" },
@@ -539,7 +539,7 @@ export const tempoRoutes = {
     { name: "Yamunotri", type: "Char Dham" },
     { name: "Gangotri", type: "Char Dham" },
     { name: "Rishikesh", type: "Spiritual" },
-    { name: "Kedarnath Badrinath Yamunotri Gangotri (Char Dham)", type: "Char Dham" },
+    { name: "Kedarnath Badrinath Yamunotri Gangotri Char Dham", type: "Char Dham" },
     { name: "Mussoorie Dehradun", type: "Hill Station" },
     { name: "Nainital Corbett", type: "Wildlife" },
     { name: "Delhi Agra", type: "Heritage" },
@@ -594,7 +594,7 @@ export const tempoRoutes = {
     { name: "Delhi Agra Mathura", type: "Circuit" },
     { name: "Haridwar Rishikesh", type: "Spiritual" },
     { name: "Lucknow", type: "Heritage" },
-    { name: "Rajasthan Tour (Jaipur Udaipur Jodhpur Jaisalmer)", type: "Royal" }
+    { name: "Rajasthan Tour Jaipur Udaipur Jodhpur Jaisalmer", type: "Royal" }
   ],
   Udaipur: [
     { name: "Mount Abu", type: "Hill Station" },

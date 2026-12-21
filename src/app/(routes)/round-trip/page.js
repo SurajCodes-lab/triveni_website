@@ -2,6 +2,8 @@ import CategoryHubClient from '@/components/hubs/CategoryHubClient';
 import { getAllRoundTripSlugs, getRoundTripRoute } from '@/utilis/roundTripData';
 import RoundTripFareTable from '@/components/seo/RoundTripFareTable';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import Link from '@/components/ui/CanonicalLink';
+import { NEW_ROUND_TRIP_SLUGS, getRoundTripCities } from '@/utilis/roundTripNewRoutes';
 export const revalidate = 3600;
 
 const BASE = 'https://www.trivenicabs.in';
@@ -15,7 +17,8 @@ const humanize = (slug) => slug.split('-').map((w) =>
 ).join(' ');
 
 function getItems() {
-  const slugs = getAllRoundTripSlugs() || [];
+  // The family's routes, then the 113 added in December 2026 (new-pages list, phases 8 and 9).
+  const slugs = [...(getAllRoundTripSlugs() || []), ...NEW_ROUND_TRIP_SLUGS];
   return slugs.map((slug) => ({ href: `/${DIR}/${slug}`, label: humanize(slug) }));
 }
 
@@ -91,6 +94,17 @@ export default function Page() {
         items={items}
         waText={"Hi, I need help choosing — Round Trip Cabs"}
       />
+      {/* New-pages list, phase 8 (21 December 2026): the per-city round-trip pages. */}
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-600">By departure city</p>
+        <h2 className="mt-2 text-2xl font-black sm:text-3xl">Round trips from your city</h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">Every destination the site records a distance to, with the round-trip fare for the sedan, the Ertiga, the Innova Crysta and a tempo traveller on one page.</p>
+        <ul className="mt-5 flex flex-wrap gap-2.5">
+          {getRoundTripCities().map((c) => (
+            <li key={c.slug}><Link href={c.href} className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:border-amber-400 hover:text-amber-700">From {c.name}</Link></li>
+          ))}
+        </ul>
+      </section>
       {/* Week 57: this hub ran to 849 words around 217 links with no figure
           on it. Fares below are read from the round-trip records, not
           recalculated - a second implementation of the pricing rule is how a

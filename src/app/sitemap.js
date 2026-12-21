@@ -88,6 +88,8 @@ import { SOCIETY_SLUGS } from "@/utilis/societyData";
 import { HINDI_SLUGS } from "@/utilis/hindiPagesData";
 import { PARTNER_SLUGS } from "@/utilis/partnerPagesData";
 import { ONE_WAY_CITY_SLUGS } from "@/utilis/oneWayCityData";
+import { NEW_ROUND_TRIP_SLUGS, ROUND_TRIP_CITY_SLUGS } from "@/utilis/roundTripNewRoutes";
+import { getWeddingModelCityPaths } from "@/utilis/weddingModelCityData";
 
 // Corporate and Event slugs for sitemap
 const corporateIndustrySlugs = [
@@ -969,6 +971,17 @@ export default function sitemap() {
   // phase come through getAllVehicleCityPaths above).
   ONE_WAY_CITY_SLUGS.forEach((slug) => {
     urls.push({ url: `${baseUrl}/one-way-cab/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+  // New-pages list, phases 8 and 9: round trips by city and the 113 added routes,
+  // and the wedding car by model and city.
+  ROUND_TRIP_CITY_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/round-trip/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.85 });
+  });
+  NEW_ROUND_TRIP_SLUGS.forEach((slug) => {
+    urls.push({ url: `${baseUrl}/round-trip/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.8 });
+  });
+  getWeddingModelCityPaths().forEach((p) => {
+    urls.push({ url: `${baseUrl}${p}`, lastModified: lastContentUpdate, changeFrequency: 'monthly', priority: 0.75 });
   });
 
   // Group airport transfer — the capacity-led counterpart to the two

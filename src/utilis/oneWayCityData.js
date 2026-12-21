@@ -1,6 +1,5 @@
 // One-way cab by city (new-pages list, phase 7, 20 December 2026):
-// /one-way-cab/{city} for nineteen cities (the list's remaining four follow in
-// phase 8). The site had the one-way route pages (/one-way-cab/delhi-to-agra and
+// /one-way-cab/{city} for nineteen cities in phase 7 and thirteen more in phase 8. The site had the one-way route pages (/one-way-cab/delhi-to-agra and
 // the rest) and the national hub, but no page for "one way cab from jaipur": every
 // drop out of one city on one page. The set is every corridor the site has built
 // out of the city, read two ways: the one-way family's own records
@@ -23,7 +22,9 @@ import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, get
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
 const SITE_URL = 'https://www.trivenicabs.in';
-export const ONE_WAY_CITY_SLUGS = ['agra', 'ahmedabad', 'ajmer', 'amritsar', 'ayodhya', 'bikaner', 'chandigarh', 'dehradun', 'delhi', 'dharamshala', 'faridabad', 'ghaziabad', 'greater-noida', 'gurgaon', 'gwalior', 'haridwar', 'jaipur', 'jaisalmer', 'jodhpur'];
+export const ONE_WAY_CITY_SLUGS = ['agra', 'ahmedabad', 'ajmer', 'amritsar', 'ayodhya', 'bikaner', 'chandigarh', 'dehradun', 'delhi', 'dharamshala', 'faridabad', 'ghaziabad', 'greater-noida', 'gurgaon', 'gwalior', 'haridwar', 'jaipur', 'jaisalmer', 'jodhpur',
+  // phase 8 (21 December 2026)
+  'lucknow', 'manali', 'mathura', 'meerut', 'mount-abu', 'mussoorie', 'nainital', 'noida', 'pushkar', 'rishikesh', 'shimla', 'udaipur', 'varanasi'];
 const titleCase = (s) => String(s || '').split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
 const slugify = (s) => String(s || '').toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const CARS = [
@@ -35,13 +36,13 @@ const faresFor = (km) => Object.fromEntries(CARS.map((c) => [c.key, fareFor(km, 
 
 export function isOneWayCity(slug) { return ONE_WAY_CITY_SLUGS.includes(slug); }
 export function getOneWayCityParams() { return ONE_WAY_CITY_SLUGS.map((route) => ({ route })); }
-export function getOneWayCities() { return ONE_WAY_CITY_SLUGS.map((s) => { const c = resolveTempoSeaterCity(s); return c ? { slug: s, name: c.displayName || c.name, href: `/one-way-cab/${s}` } : null; }).filter(Boolean); }
+export function getOneWayCities() { return ONE_WAY_CITY_SLUGS.map((s) => { const c = resolveTempoSeaterCity(s); return c ? { slug: s, name: c.name || c.displayName, href: `/one-way-cab/${s}` } : null; }).filter(Boolean); }
 
 export function getOneWayCityData(citySlug) {
   if (!isOneWayCity(citySlug)) return null;
   const city = resolveTempoSeaterCity(citySlug);
   if (!city) return null;
-  const name = city.displayName || city.name;
+  const name = city.name || city.displayName;
   const localTaxi = getLocalTaxiCity(citySlug);
   const includedKm = LOCAL_PACKAGE.includedKm;
 
@@ -79,6 +80,7 @@ export function getOneWayCityData(citySlug) {
   const links = [
     { href: '/one-way-cab', label: 'Every one-way route', note: 'the hub' },
     { href: `/${citySlug}`, label: `Cabs in ${name}`, note: 'the city hub' },
+    { href: `/round-trip/${citySlug}`, label: `Round trips from ${name}`, note: 'out and back' },
     { href: `/outstation-cabs/${citySlug}`, label: `Outstation from ${name}`, note: 'round trips too' },
     { href: `/taxi-fare/${citySlug}`, label: `${name} taxi fares`, note: 'the card' },
     { href: `/local-taxi/${citySlug}`, label: `Local taxi in ${name}`, note: 'by the hour' },
