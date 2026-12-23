@@ -78,7 +78,10 @@ fi
 CHUNK_DIR="/tmp/triveni-code-chunks-${TIMESTAMP}"
 mkdir -p "$CHUNK_DIR"
 echo "=== [1/8] Split into 10 chunks ==="
-split -n 10 "$TARBALL_LOCAL" "${CHUNK_DIR}/c_"
+# DEPLOY_CHUNKS (default 10): more, smaller chunks when the uplink drops
+# connections mid-transfer (23 Dec 2026: 60 MB chunks never completed; a failed
+# scp restarts its chunk from zero, so each chunk must fit inside one good spell).
+split -n "${DEPLOY_CHUNKS:-10}" "$TARBALL_LOCAL" "${CHUNK_DIR}/c_"
 CHUNKS=( "$CHUNK_DIR"/c_* )
 echo "  ${#CHUNKS[@]} chunks"
 
