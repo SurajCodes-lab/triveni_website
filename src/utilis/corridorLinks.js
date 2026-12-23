@@ -186,7 +186,15 @@ export function getCorridorLinks(slug, currentCategory) {
     const isRoot = cat === 'root';
     const path = isRoot ? `/${slug}` : `/${cat}/${slug}`;
     // The booking page has no slug set of its own — ask the build manifest.
-    const exists = isRoot ? routeExists(path) : Boolean(s[cat] && s[cat].has(slug));
+    // round-trip: the 113 new corridor round-trip pages build from distanceData
+    // (getNewRoundTripParams), so they are not in getAllRoundTripSlugs and were
+    // never linked from their own corridor page -- the highest-authority feeder.
+    // Fall back to the build manifest for round-trip; canonicalLink + the
+    // self-link filter below drop any consolidated route, so only real
+    // self-canonical round-trip pages are linked.
+    const exists = isRoot
+      ? routeExists(path)
+      : (Boolean(s[cat] && s[cat].has(slug)) || (cat === 'round-trip' && routeExists(path)));
     if (!exists) continue;
     const href = canonicalLink(path);
     // A corridor whose booking URL is consolidated onto one of the other
