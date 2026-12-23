@@ -90,6 +90,9 @@ import { PARTNER_SLUGS } from "@/utilis/partnerPagesData";
 import { ONE_WAY_CITY_SLUGS } from "@/utilis/oneWayCityData";
 import { NEW_ROUND_TRIP_SLUGS, ROUND_TRIP_CITY_SLUGS } from "@/utilis/roundTripNewRoutes";
 import { getWeddingModelCityPaths } from "@/utilis/weddingModelCityData";
+import { getAllStationSlugs } from "@/utilis/railwayStationData";
+import { getStationLegPaths } from "@/utilis/stationLegData";
+import { getLocalityPaths } from "@/utilis/localityTaxiData";
 
 // Corporate and Event slugs for sitemap
 const corporateIndustrySlugs = [
@@ -982,6 +985,18 @@ export default function sitemap() {
   });
   getWeddingModelCityPaths().forEach((p) => {
     urls.push({ url: `${baseUrl}${p}`, lastModified: lastContentUpdate, changeFrequency: 'monthly', priority: 0.75 });
+  });
+  // New-pages list, phases 10 and 11: every station page, the station-to-destination
+  // journeys and the locality taxi pages; the corridor rows flow through the
+  // corridor loop above.
+  getAllStationSlugs().forEach((slug) => {
+    urls.push({ url: `${baseUrl}/railway-station-taxi/${slug}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.8 });
+  });
+  getStationLegPaths().forEach((p) => {
+    urls.push({ url: `${baseUrl}${p}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.75 });
+  });
+  getLocalityPaths().forEach((p) => {
+    urls.push({ url: `${baseUrl}${p}`, lastModified: lastContentUpdate, changeFrequency: 'weekly', priority: 0.8 });
   });
 
   // Group airport transfer — the capacity-led counterpart to the two

@@ -5,16 +5,24 @@ import AEOHead from '@/components/seo/AEOHead';
 import { getOgImageForSlug } from '@/lib/seo/ogImageMap';
 import { tightenTitle, tightenDescription, DESC_BUDGET } from '@/lib/seo/serp-ctr';
 import { BASE_URL } from '@/lib/seo/constants';
+// New-pages list, phase 11 (23 December 2026): twenty-two more localities on
+// the elevated hourly template, read from the engine; the earlier records keep
+// the template below.
+import { isLocality, getLocalityParams } from '@/utilis/localityTaxiData';
+import { getHourlyData, buildHourlyMetadata, buildHourlyJsonLd } from '@/utilis/hourlyCabRentalData';
+import HourlyCabRentalPage from '@/components/hourly/HourlyCabRentalPage';
+import { getRatingAndReviews } from '@/lib/seo/review-helpers';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getAllLocalTaxiSlugs().map((slug) => ({ city: slug }));
+  return [...getAllLocalTaxiSlugs().map((slug) => ({ city: slug })), ...getLocalityParams()];
 }
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const { city: slug } = resolvedParams;
+  if (isLocality(slug)) return buildHourlyMetadata(slug);
   const city = getLocalTaxiCity(slug);
 
   if (!city) {
@@ -76,6 +84,18 @@ export async function generateMetadata({ params }) {
 export default async function LocalTaxiCityPage({ params }) {
   const resolvedParams = await params;
   const { city: slug } = resolvedParams;
+  if (isLocality(slug)) {
+    const loc = getHourlyData(slug);
+    if (!loc) notFound();
+    const rr = getRatingAndReviews(loc.pageSlug, 'city');
+    const locJsonLd = buildHourlyJsonLd(loc, rr);
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(locJsonLd) }} />
+        <HourlyCabRentalPage data={loc} />
+      </>
+    );
+  }
   const city = getLocalTaxiCity(slug);
 
   if (!city) {

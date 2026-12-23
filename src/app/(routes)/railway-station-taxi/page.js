@@ -55,7 +55,7 @@ const GLASS = 'bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10';
 
 // Group stations by region for better UX
 const regionGroups = {
-  "Delhi NCR": ["new-delhi", "old-delhi", "nizamuddin", "anand-vihar"],
+  "Delhi NCR": ["new-delhi", "old-delhi", "nizamuddin", "anand-vihar", "ghaziabad-junction", "faridabad", "gurgaon", "meerut-city"],
   "Uttar Pradesh": ["agra-cantt", "agra-fort", "lucknow", "varanasi", "mathura", "ayodhya", "prayagraj", "kanpur"],
   "Rajasthan": ["jaipur", "jodhpur", "udaipur", "ajmer"],
   "Uttarakhand": ["haridwar", "dehradun", "rishikesh", "kathgodam"],

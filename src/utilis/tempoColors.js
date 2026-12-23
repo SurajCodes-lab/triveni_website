@@ -73,10 +73,15 @@ export function getTypeIcon(type) {
   return TYPE_ICONS[type] || '\u{1F4CD}';
 }
 
+// Multi-word place names and circuit labels that must not be split into a
+// comma list (23 December 2026: "Delhi Jaipur Golden Triangle" was reading as
+// "Delhi, Jaipur, Golden, Triangle" in the H1).
+const WHOLE = ['Golden Triangle', 'Char Dham', 'Jim Corbett', 'Mount Abu', 'Vaishno Devi', 'Wagah Border', 'Golden Temple', 'Ram Mandir', 'Desert Tour', 'Corporate Trips', 'Nubra Valley', 'Leh Ladakh', 'Statue of Unity', 'Fatehpur Sikri', 'Ajmer Sharif', 'Rajasthan Tour', 'Greater Noida', 'Bir Billing', 'Anandpur Sahib', 'Bodh Gaya'];
 export function formatDestinationForDisplay(dest) {
-  const cities = dest.trim().split(/\s+/);
-  if (cities.length > 2) {
-    return cities.join(', ');
-  }
-  return dest;
+  let s = String(dest || '').trim();
+  const kept = [];
+  for (const w of WHOLE) { const re = new RegExp(w.replace(/ /g, '\\s+'), 'i'); const m = s.match(re); if (m) { kept.push(m[0]); s = s.replace(re, `__${kept.length - 1}__`); } }
+  const parts = s.split(/\s+/).filter(Boolean).map((p) => p.replace(/__(\d+)__/g, (_, i) => kept[+i]));
+  if (parts.length > 2) return parts.join(', ');
+  return parts.join(' ');
 }

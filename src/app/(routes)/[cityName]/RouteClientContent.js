@@ -152,6 +152,7 @@ function TrustSeal({ tone = 'dark' }) {
 }
 
 export default function RouteClientContent({
+  sightseeingHref,
   cityName,
   formattedCityName,
   destination,
@@ -1276,12 +1277,14 @@ export default function RouteClientContent({
               >
                 Explore {formattedDestination} Cab Services <ArrowRight className="w-4 h-4" />
               </Link>
+              {(sightseeingHref === undefined || sightseeingHref) && (
               <Link
-                href={`/sightseeing/${formattedDestination.toLowerCase().replace(/\s+/g, '-')}`}
+                href={sightseeingHref || `/sightseeing/${formattedDestination.toLowerCase().replace(/\s+/g, '-')}`}
                 className="inline-flex items-center gap-2 bg-amber-100 text-amber-900 px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-200 transition-colors"
               >
                 {formattedDestination} Sightseeing Tours <ArrowRight className="w-4 h-4" />
               </Link>
+              )}
             </div>
           </div>
         </section>

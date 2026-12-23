@@ -1,7 +1,9 @@
 // Railway Station Taxi Service Data
 // Complete information for all 27 railway station cab services
 
-export const railwayStations = {
+import { RAILWAY_STATIONS_PHASE10, NEARBY_PHASE10 } from './railwayStationsPhase10';
+
+const recordedRailwayStations = {
   "agra-cantt": {
     name: "Agra Cantt Railway Station",
     city: "Agra",
@@ -1108,6 +1110,10 @@ export const railwayStations = {
 };
 
 // Helper function to get all station slugs
+// New-pages list, phase 10 (23 December 2026): the four NCR stations, their
+// fares computed from the recorded distances, merged after the recorded set.
+export const railwayStations = { ...recordedRailwayStations, ...RAILWAY_STATIONS_PHASE10 };
+
 export const getAllStationSlugs = () => Object.keys(railwayStations);
 
 // Helper function to get station data by slug
@@ -1148,7 +1154,8 @@ export const getNearbyStations = (currentSlug) => {
     "jaisalmer": ["jodhpur", "bikaner", "jaipur", "ajmer"],
     "jhansi": ["gwalior", "agra-cantt", "kanpur", "prayagraj"],
     "moradabad": ["bareilly", "kathgodam", "new-delhi", "lucknow"],
-    "bareilly": ["moradabad", "kathgodam", "lucknow", "new-delhi"]
+    "bareilly": ["moradabad", "kathgodam", "lucknow", "new-delhi"],
+    ...NEARBY_PHASE10,
   };
 
   return (regionMap[currentSlug] || [])

@@ -13,6 +13,7 @@ import { Clock, Route as RouteIcon, MapPin, Users, ArrowRight, Plane } from '@/c
 
 export default function HourlyCabRentalPage({ data: d }) {
   const waText = `Hi, I want a cab by the hour in ${d.name}. Please share the package fares.`;
+  const kind = d.isLoc ? 'Local taxi' : 'Hourly cab rental';
   const nav = [
     { href: '#packages', label: 'Packages' },
     { href: '#vehicles', label: 'Vehicles', count: d.vehicles.length },
@@ -28,15 +29,15 @@ export default function HourlyCabRentalPage({ data: d }) {
     <Shell>
       <SetStickyCta price={rupees(d.sedan.half)} label={`Hourly cab in ${d.name}`} whatsappText={waText} />
       <Hero
-        crumbs={[{ href: '/half-day-cab-rental', label: 'Hourly Packages' }, { label: d.name }]}
-        kicker={`Hourly cab rental · ${d.name}`}
-        title={`Hourly Cab Rental in ${d.name}`}
+        crumbs={d.isLoc ? [{ href: '/local-taxi', label: 'Local Taxi' }, { href: `/local-taxi/${d.parent}`, label: d.parentName }, { label: d.name }] : [{ href: '/half-day-cab-rental', label: 'Hourly Packages' }, { label: d.name }]}
+        kicker={`${kind} · ${d.name}`}
+        title={d.isLoc ? `Local Taxi in ${d.name}` : `Hourly Cab Rental in ${d.name}`}
         lead={d.lead}
         highlight={rupees(d.sedan.half)}
         highlightNote={`sedan, 4 hr / ${d.includedKm} km, the driver waiting`}
         bullets={['Fuel, driver and AC included', 'No surge, no re-booking between stops', 'Tolls and parking at actual']}
         image={d.image}
-        imageAlt={d.hasCityPhoto ? `${d.name}, where the hourly cab works` : `Cab on hourly hire in ${d.name}`}
+        imageAlt={d.hasCityPhoto ? `${d.isLoc ? d.parentName : d.name}, where the hourly cab works` : `Cab on hourly hire in ${d.name}`}
         inset={d.hasCityPhoto ? { src: d.vehicles[0].image, alt: 'Sedan with driver' } : null}
         badge="By the hour"
         specs={[{ icon: Clock, label: 'Half day', value: `4 hr / ${d.includedKm} km` }, { icon: RouteIcon, label: 'Extra km', value: `₹${PER_KM.sedan} sedan` }, { icon: Users, label: 'Vehicles', value: String(d.vehicles.length) }]}
@@ -182,7 +183,7 @@ export default function HourlyCabRentalPage({ data: d }) {
             )}
             <div className={d.links.length ? 'mt-5' : ''}>
               <Tile>
-                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300"><Plane className="h-4 w-4" aria-hidden="true" />Hourly cabs across the NCR</p>
+                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300"><Plane className="h-4 w-4" aria-hidden="true" />{d.isLoc ? 'Other localities' : 'Hourly cabs across the NCR'}</p>
                 <div className="mt-4"><Chips items={d.otherCities} /></div>
               </Tile>
             </div>
@@ -197,7 +198,7 @@ export default function HourlyCabRentalPage({ data: d }) {
         </Section>
       )}
 
-      <div id="faq"><FaqGrid faqs={d.faqs} title={`Hourly cabs in ${d.name}: the questions`} /></div>
+      <div id="faq"><FaqGrid faqs={d.faqs} title={`${kind} in ${d.name}: the questions`} /></div>
       <CtaBand title={`Book a cab by the hour in ${d.name}`} lede={`${rupees(d.sedan.half)} for a sedan on the 4 hour / ${d.includedKm} km package, the driver waiting at every stop. The fare in writing before the car reports.`} waText={waText} secondary={d.links[0] ? { href: d.links[0].href, label: d.links[0].label } : undefined} />
     </Shell>
   );

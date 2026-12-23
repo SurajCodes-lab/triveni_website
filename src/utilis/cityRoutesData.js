@@ -1,4 +1,7 @@
 import { normalizeCityRoutePrices } from './cityRoutePricing';
+// New-pages list, phase 11 (23 December 2026): fifty-five corridor rows with
+// sourced distances and card-computed prices, merged below before normalisation.
+import { mergePhase11Corridors } from './corridorsPhase11';
 
 // Historical records retained below; public exports apply the existing policy.
 const recordedCityRoutesData = {
@@ -363,7 +366,8 @@ const recordedCityRoutesData = {
         { vehicle: "52 Seater Bus", price: "₹91,200", roundTrip: "₹91,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹104,500", roundTrip: "₹104,500", capacity: "56 guests" }
       ]
-    },
+    }
+,
     {
       destination: "Varanasi",
       distance: "820 km",
@@ -1090,7 +1094,8 @@ const recordedCityRoutesData = {
         { vehicle: "52 Seater Bus", price: "₹62,400", roundTrip: "₹62,400", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹71,500", roundTrip: "₹71,500", capacity: "56 guests" }
       ]
-    },
+    }
+,
     {
       destination: "Pushkar",
       distance: "150 km",
@@ -1651,7 +1656,8 @@ const recordedCityRoutesData = {
         { vehicle: "52 Seater Bus", price: "₹91,200", roundTrip: "₹91,200", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹104,500", roundTrip: "₹104,500", capacity: "56 guests" }
       ]
-    },
+    }
+,
     {
       destination: "Kasauli",
       distance: "65 km",
@@ -2162,7 +2168,8 @@ const recordedCityRoutesData = {
         { vehicle: "52 Seater Bus", price: "₹72,000", roundTrip: "₹72,000", capacity: "52 guests" },
         { vehicle: "56 Seater Volvo Bus", price: "₹82,500", roundTrip: "₹82,500", capacity: "56 guests" }
       ]
-    },
+    }
+,
     {
       destination: "Mathura",
       distance: "55 km",
@@ -8675,7 +8682,8 @@ Noida: [
         { vehicle: "56 Seater Volvo Bus", price: "₹60,500", roundTrip: "₹60,500", capacity: "56 guests" }
       ]
     }
-  ],
+  ],
+
 Gurgaon: [
     {
       destination: "Agra",
@@ -9027,7 +9035,8 @@ Gurgaon: [
         { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
       ]
     }
-  ],
+  ],
+
 Faridabad: [
     {
       destination: "Agra",
@@ -9814,6 +9823,7 @@ Faridabad: [
 
 
 // Combine main routes and basic routes
+mergePhase11Corridors(recordedBasicCityRoutes, recordedCityRoutesData);
 export const cityRoutesData = normalizeCityRoutePrices(recordedCityRoutesData);
 export const basicCityRoutes = normalizeCityRoutePrices(recordedBasicCityRoutes);
 export const allCityRoutes = {

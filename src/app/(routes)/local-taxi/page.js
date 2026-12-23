@@ -25,6 +25,7 @@ import { tightenTitle } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { cancellationAnswer } from '@/lib/seo/cancellation-policy';
 import localTaxiCities from '@/utilis/localTaxiCityData';
+import { LOCALITIES } from '@/utilis/localityTaxiData';
 
 export const revalidate = 3600;
 
@@ -384,6 +385,19 @@ export default function LocalTaxiPage() {
               </table>
             </div>
             <p className="text-xs text-slate-500 mt-3">Updated {updatedOn}. Extra kilometres and hours beyond the package are billed at the city overage rate.</p>
+          </div>
+        </section>
+
+        {/* New-pages list, phase 11 (23 December 2026): the locality pages on the engine's packages. */}
+        <section className="py-10 sm:py-14 border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">By locality across the NCR</h2>
+            <p className="text-slate-400 mb-6 max-w-3xl">A page for the neighbourhood rather than the city: the packages on the card, the airport and station legs the site records for it, and where a half day goes from there.</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {Object.entries(LOCALITIES).map(([slug, l]) => (
+                <li key={slug}><Link href={`/local-taxi/${slug}`} className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/85 transition-colors hover:border-sky-400/50 hover:text-sky-200">{l.name}</Link></li>
+              ))}
+            </ul>
           </div>
         </section>
 

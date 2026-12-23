@@ -226,7 +226,7 @@ export default function CityNamePage({ params }) {
     if (!route) { notFound(); }
     
     const estimatedDistance = route.distance || '';
-    const estimatedTime = route.time || `${Math.floor(Math.random() * 4) + 3} hours`;
+    const estimatedTime = route.time || '';
     const startingPrice = rateCardPrices(route)?.[0]?.price || "₹3,300";
 
     const priceNum = parseInt(String(startingPrice).replace('₹', '').replace(/,/g, '') || '3300');
@@ -529,6 +529,9 @@ export default function CityNamePage({ params }) {
           formattedCityName={formattedCityName}
           destination={destination.replace(/\s+/g, '-')}
           formattedDestination={formattedDestination}
+          /* The sightseeing link is offered only where the destination has a
+             sightseeing page (Faridabad, for one, has none). */
+          sightseeingHref={routeExists(`/sightseeing/${formattedDestination.toLowerCase().replace(/\s+/g, '-')}`) ? `/sightseeing/${formattedDestination.toLowerCase().replace(/\s+/g, '-')}` : null}
           estimatedDistance={estimatedDistance}
           estimatedTime={estimatedTime}
           route={rateCardRoute}

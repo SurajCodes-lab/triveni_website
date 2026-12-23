@@ -29,7 +29,7 @@ export default function WeddingModelCityPage({ data: d }) {
     <Shell>
       <SetStickyCta price="Written quote" label={`${M.short} wedding car, ${name}`} whatsappText={waText} />
       <Hero
-        crumbs={[{ href: '/wedding', label: 'Wedding Cars' }, { href: `/wedding/${d.citySlug}`, label: name }, { label: M.short }]}
+        crumbs={d.cityHref === '/wedding' ? [{ href: '/wedding', label: 'Wedding Cars' }, { label: `${M.short} in ${name}` }] : [{ href: '/wedding', label: 'Wedding Cars' }, { href: d.cityHref, label: name }, { label: M.short }]}
         kicker={`Wedding car · ${name}`}
         title={`${M.short} Wedding Car in ${name}`}
         lead={d.lead}
@@ -46,7 +46,7 @@ export default function WeddingModelCityPage({ data: d }) {
       />
       <StatsBand stats={[
         { value: String(d.variants.length), label: `${M.short} variants for the day` },
-        { value: String(d.venues.length || d.destinations.length), label: d.venues.length ? `venues ${name} is known for` : `destinations within a drive` },
+        ...(d.venues.length || d.destinations.length ? [{ value: String(d.venues.length || d.destinations.length), label: d.venues.length ? `venues ${name} is known for` : `destinations within a drive` }] : [{ value: '24x7', label: 'dispatch, the car held once approved' }]),
         { value: d.decoration.length ? String(d.decoration.length) : '1', label: 'decoration options, named on the quote' },
         { value: '1', label: 'written quote, the car held once approved' },
       ]} />
@@ -160,7 +160,7 @@ export default function WeddingModelCityPage({ data: d }) {
       )}
 
       <div id="faq"><FaqGrid faqs={d.faqs} title={`${M.short} for a wedding in ${name}: the questions`} /></div>
-      <CtaBand title={`Book ${M.article} ${M.short} for the wedding in ${name}`} lede="Say the date, the venue and the function; the written quote names the car, the hours and the decoration, and the car is held once you approve it." waText={waText} secondary={{ href: `/wedding/${d.citySlug}`, label: `Wedding cars in ${name}` }} />
+      <CtaBand title={`Book ${M.article} ${M.short} for the wedding in ${name}`} lede="Say the date, the venue and the function; the written quote names the car, the hours and the decoration, and the car is held once you approve it." waText={waText} secondary={{ href: d.cityHref, label: d.cityHref === '/wedding' ? 'Wedding cars, every city' : `Wedding cars in ${name}` }} />
     </Shell>
   );
 }

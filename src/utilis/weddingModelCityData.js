@@ -13,6 +13,8 @@ import { getWeddingCarModel } from './weddingCarModels';
 import { getWeddingCityData } from './weddingCityData';
 import { getWeddingCityLocal } from './weddingCityLocal';
 import { resolveTempoSeaterCity } from './tempoSeaterCityData';
+import { getNcrLocality } from './ncrLocalityData';
+import { allCityRoutes } from './cityRoutesData';
 import { placeHero, placeGallery } from './placeImages';
 import { routeExists } from '@/lib/seo/route-exists';
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
@@ -26,8 +28,10 @@ export const WEDDING_MODELS = {
   mercedes: { key: 'mercedes', modelSlug: 'mercedes-wedding-car', short: 'Mercedes-Benz', article: 'a' },
   'vintage-car': { key: 'vintage-car', modelSlug: 'vintage-car', short: 'Vintage', article: 'a' },
 };
-const FULL = ['agra', 'ajmer', 'amritsar', 'ayodhya', 'bikaner', 'chandigarh', 'dehradun', 'delhi', 'dharamshala', 'faridabad'];
-export const WEDDING_MODEL_CITY_PAIRS = [...FULL.flatMap((c) => Object.keys(WEDDING_MODELS).map((m) => ({ city: c, model: m }))), { city: 'ghaziabad', model: 'audi' }, { city: 'ghaziabad', model: 'bmw' }];
+// Phase 9 built the first ten cities and Ghaziabad's Audi and BMW; phase 10
+// (23 December 2026) the rest of the thirty-two.
+const CITIES = ['agra', 'ajmer', 'amritsar', 'ayodhya', 'bikaner', 'chandigarh', 'dehradun', 'delhi', 'dharamshala', 'faridabad', 'ghaziabad', 'greater-noida', 'gurgaon', 'gwalior', 'haridwar', 'jaipur', 'jaisalmer', 'jodhpur', 'lucknow', 'manali', 'mathura', 'meerut', 'mount-abu', 'mussoorie', 'nainital', 'noida', 'pushkar', 'rishikesh', 'shimla', 'udaipur', 'varanasi'];
+export const WEDDING_MODEL_CITY_PAIRS = CITIES.flatMap((c) => Object.keys(WEDDING_MODELS).map((m) => ({ city: c, model: m })));
 export function isWeddingModelCity(city, model) { return WEDDING_MODEL_CITY_PAIRS.some((p) => p.city === city && p.model === model); }
 export function getWeddingModelCityParams() { return WEDDING_MODEL_CITY_PAIRS.map((p) => ({ city: p.city, model: p.model })); }
 export function getWeddingModelCityPaths() { return WEDDING_MODEL_CITY_PAIRS.map((p) => `/wedding/${p.city}/${p.model}`); }
@@ -38,11 +42,14 @@ export function getWeddingModelCityData(citySlug, modelKey) {
   if (!isWeddingModelCity(citySlug, modelKey)) return null;
   const M = WEDDING_MODELS[modelKey];
   const model = getWeddingCarModel(M.modelSlug);
-  const cityRec = getWeddingCityData(citySlug);
+  // Greater Noida, Gwalior and Meerut have no wedding city page; their record is
+  // the city's own (the NCR locality or the tempo city record), venues left empty.
+  const city = resolveTempoSeaterCity(citySlug);
+  const ncr = getNcrLocality(citySlug);
+  const cityRec = getWeddingCityData(citySlug) || (city ? { name: city.name, slug: citySlug, description: ncr?.intro || city.tagline || `Wedding cars for ${city.name}, from the nearest hub of the fleet.`, popularVenues: (ncr?.landmarks || []).slice(0, 6).map((l) => ({ name: l.name, area: l.note })), nearbyDestinations: (allCityRoutes[city.name] || []).filter((r) => r && r.destination && r.distance).slice(0, 6).map((r) => ({ name: r.destination, distance: r.distance, time: r.time })), fallback: true } : null);
   const local = getWeddingCityLocal(citySlug) || {};
   if (!model || !cityRec) return null;
   const name = cityRec.name;
-  const city = resolveTempoSeaterCity(citySlug);
   const variants = (model.models || []).map((v) => ({ name: v.name, type: v.type, capacity: v.capacity, ideal: v.ideal }));
   const decoration = (model.decorationOptions || []).map((o) => ({ name: o.name, description: o.description }));
   const features = (model.features || []).filter((f) => !/₹|\bprice\b|discount/i.test(f));
@@ -55,8 +62,10 @@ export function getWeddingModelCityData(citySlug, modelKey) {
 
   const siblings = Object.values(WEDDING_MODELS).filter((o) => o.key !== modelKey && isWeddingModelCity(citySlug, o.key)).map((o) => ({ href: `/wedding/${citySlug}/${o.key}`, label: `${o.short} wedding car in ${name}` }));
   const otherCities = WEDDING_MODEL_CITY_PAIRS.filter((p) => p.model === modelKey && p.city !== citySlug).map((p) => { const c = getWeddingCityData(p.city); return c ? { href: `/wedding/${p.city}/${modelKey}`, label: c.name } : null; }).filter(Boolean);
+  // A fallback city has no wedding city page; its crumb and link go to the hub.
+  const cityHref = routeExists(`/wedding/${citySlug}`) ? `/wedding/${citySlug}` : '/wedding';
   const links = [
-    { href: `/wedding/${citySlug}`, label: `Wedding cars in ${name}`, note: 'every vehicle' },
+    { href: cityHref, label: cityHref === '/wedding' ? 'Wedding cars, every city' : `Wedding cars in ${name}`, note: 'every vehicle' },
     { href: `/wedding/cars/${M.modelSlug}`, label: `${model.name}, the national page`, note: 'the published day rates' },
     { href: '/wedding/car-decoration-packages', label: 'Decoration packages', note: 'what is on the car' },
     { href: '/wedding/baraat-tempo-traveller', label: 'Baraat tempo traveller', note: 'the guests' },
@@ -81,7 +90,7 @@ export function getWeddingModelCityData(citySlug, modelKey) {
   ];
   const title = tightenTitle(`${M.short} Wedding Car in ${name} | ${variants.slice(0, 3).map((v) => v.name.replace(/^(Audi|BMW|Mercedes|Vintage|Classic|Retro)\s+/, '')).join(', ')}`);
   const description = tightenDescription(`${M.short} wedding car in ${name}: ${variants.map((v) => v.name).join(', ')}, decorated with a chauffeur for the baraat, the entry or the vidai. Quoted in writing for the day; the national page carries the published day rates. Call 7668570551.`);
-  return { citySlug, modelKey, M, model, cityRec, local, name, state: city?.state || null, variants, decoration, features, venues, destinations, image, inset, hasCityPhoto: !!cityPhoto, gallery, siblings, otherCities, links, isVintage, intro, lead, faqs, pageSlug: `wedding/${citySlug}/${modelKey}`, meta: { title, description, keywords: `${M.short.toLowerCase()} wedding car ${name.toLowerCase()}, ${M.short.toLowerCase()} for wedding in ${name.toLowerCase()}, ${M.short.toLowerCase()} baraat car ${name.toLowerCase()}, ${M.short.toLowerCase()} bridal car ${name.toLowerCase()}, ${M.short.toLowerCase()} on rent for marriage ${name.toLowerCase()}, decorated ${M.short.toLowerCase()} ${name.toLowerCase()}` } };
+  return { citySlug, cityHref, modelKey, M, model, cityRec, local, name, state: city?.state || null, variants, decoration, features, venues, destinations, image, inset, hasCityPhoto: !!cityPhoto, gallery, siblings, otherCities, links, isVintage, intro, lead, faqs, pageSlug: `wedding/${citySlug}/${modelKey}`, meta: { title, description, keywords: `${M.short.toLowerCase()} wedding car ${name.toLowerCase()}, ${M.short.toLowerCase()} for wedding in ${name.toLowerCase()}, ${M.short.toLowerCase()} baraat car ${name.toLowerCase()}, ${M.short.toLowerCase()} bridal car ${name.toLowerCase()}, ${M.short.toLowerCase()} on rent for marriage ${name.toLowerCase()}, decorated ${M.short.toLowerCase()} ${name.toLowerCase()}` } };
 }
 
 export function buildWeddingModelCityMetadata(citySlug, modelKey) {
@@ -119,7 +128,7 @@ export function buildWeddingModelCityJsonLd(d, { aggregateRating, review } = {})
   const article = getArticleSchema({ slug: d.pageSlug, headline: `${name}: the variants, the venues and how it is booked`, description: d.meta.description, image: d.image, datePublished: '2026-12-21', dateModified: today, authorName: 'editorial', speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first'] });
   const crumbs = [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: `Wedding Cars in ${d.name}`, item: `${SITE_URL}/wedding/${d.citySlug}` },
+    { '@type': 'ListItem', position: 2, name: d.cityHref === '/wedding' ? 'Wedding Cars' : `Wedding Cars in ${d.name}`, item: `${SITE_URL}${d.cityHref}` },
     { '@type': 'ListItem', position: 3, name, item: url },
   ];
   const place = getCityPlaceSchema(d.citySlug, { idSlug: d.pageSlug });

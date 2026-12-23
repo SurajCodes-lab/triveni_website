@@ -8,6 +8,11 @@ import { getSpeakableSchema, getArticleSchema, getCityPlaceSchema, getTodayDate 
 import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { groupDigits } from '@/utilis/pricing';
+// New-pages list, phase 10 (23 December 2026): the four NCR stations added in
+// December render the elevated template; the earlier thirty-three keep this one.
+import { RAILWAY_STATIONS_PHASE10_SLUGS } from '@/utilis/railwayStationsPhase10';
+import { getStationElevatedData, buildStationElevatedMetadata, buildStationElevatedJsonLd } from '@/utilis/stationElevatedData';
+import StationElevatedPage from '@/components/railway/StationElevatedPage';
 export const revalidate = 3600;
 export const dynamicParams = false;
 
@@ -17,6 +22,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { station: slug } = await params;
+  if (RAILWAY_STATIONS_PHASE10_SLUGS.includes(slug)) return buildStationElevatedMetadata(slug);
   const station = railwayStations[slug];
   if (!station) return {};
 
@@ -63,6 +69,18 @@ export async function generateMetadata({ params }) {
 
 export default async function RailwayStationPage({ params }) {
   const { station: slug } = await params;
+  if (RAILWAY_STATIONS_PHASE10_SLUGS.includes(slug)) {
+    const data = getStationElevatedData(slug);
+    if (!data) notFound();
+    const rr = getRatingAndReviews(data.pageSlug, 'city');
+    const elevatedJsonLd = buildStationElevatedJsonLd(data, rr);
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(elevatedJsonLd) }} />
+        <StationElevatedPage data={data} />
+      </>
+    );
+  }
   const station = railwayStations[slug];
 
   if (!station) {
