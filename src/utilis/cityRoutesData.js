@@ -1,7 +1,9 @@
 import { normalizeCityRoutePrices } from './cityRoutePricing';
 // New-pages list, phase 11 (23 December 2026): fifty-five corridor rows with
 // sourced distances and card-computed prices, merged below before normalisation.
-import { mergePhase11Corridors } from './corridorsPhase11';
+import { mergePhase11Corridors, mergeCorridorMap } from './corridorsPhase11';
+// Phase 12 (24 December 2026): a hundred reverse legs, the forward page's distance.
+import { PHASE12_CORRIDORS } from './corridorsPhase12';
 
 // Historical records retained below; public exports apply the existing policy.
 const recordedCityRoutesData = {
@@ -9824,6 +9826,7 @@ Faridabad: [
 
 // Combine main routes and basic routes
 mergePhase11Corridors(recordedBasicCityRoutes, recordedCityRoutesData);
+mergeCorridorMap(PHASE12_CORRIDORS, recordedBasicCityRoutes, recordedCityRoutesData);
 export const cityRoutesData = normalizeCityRoutePrices(recordedCityRoutesData);
 export const basicCityRoutes = normalizeCityRoutePrices(recordedBasicCityRoutes);
 export const allCityRoutes = {

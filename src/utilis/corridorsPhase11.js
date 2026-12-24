@@ -28,7 +28,7 @@ import { BUS_RATES } from './busFleetRates';
 const bothWays = (km, perKm) => Math.max(km * 2, OUTSTATION_MIN_KM) * perKm;
 const TEMPO = [[12, '12 Seater Tempo'], [16, '16 Seater Tempo'], [17, '17 Seater Tempo'], [20, '20 Seater Tempo'], [26, '26 Seater Maharaja']];
 const BUS_LABEL = { 22: '22 Seater Mini Bus', 25: '25 Seater Mini Bus', 27: '27 Seater Coach', 35: '35 Seater Coach', 41: '41 Seater Bus', 45: '45 Seater Luxury Bus', 49: '49 Seater Bus', 52: '52 Seater Bus', 56: '56 Seater Volvo Bus' };
-function prices(km) {
+export function prices(km) {
   const car = (v) => rupees(fareFor(km, v).amount);
   const rt = (v) => rupees(fareFor(km, v).amount * 2);
   return [
@@ -97,7 +97,10 @@ const ROWS = [
   ['Rishikesh', 'Jim Corbett', 180, '3-4 hours', 'site', 'Jim Corbett from Rishikesh along the Terai through Haridwar, Najibabad and Kotdwar to Ramnagar.', ['Tiger reserve', 'Terai road'], 'Via Haridwar, Najibabad and Kashipur', ['Haridwar', 'Najibabad', 'Kashipur']],
   ['Rishikesh', 'Nainital', 200, '4-5 hours', 'site', 'Nainital from Rishikesh along the foothills through Haridwar, Najibabad and Kaladhungi to the lake.', ['Naini Lake', 'Foothills road'], 'Via Haridwar, Najibabad and Kaladhungi', ['Haridwar', 'Najibabad', 'Kaladhungi']],
   // --- Shimla
-  ['Shimla', 'Dharamshala', 310, '6-8 hours', 'site', 'Dharamshala and McLeodganj from Shimla through Bilaspur, Mandi and Kangra; a long hill day across Himachal.', ['Kangra valley', 'Across Himachal'], 'Via Bilaspur, Mandi and Palampur', ['Bilaspur', 'Mandi', 'Palampur']],
+  // 310 until 23 Dec 2026 evening (the outstation record's reverse leg); the places
+  // guide's 240 is what independent sources give for the hill road, and the SEO
+  // stream is correcting the 310 at its source.
+  ['Shimla', 'Dharamshala', 240, '7-8 hours', 'site', 'Dharamshala and McLeodganj from Shimla through Bilaspur, Mandi and Kangra; a long hill day across Himachal.', ['Kangra valley', 'Across Himachal'], 'Via Bilaspur, Mandi and Palampur', ['Bilaspur', 'Mandi', 'Palampur']],
   ['Shimla', 'Rampur', 130, '3.5-4 hours', 'sources', 'Rampur Bushahr on the Sutlej, the old Kinnaur trade town, east of Shimla on the Hindustan–Tibet road through Narkanda.', ['Hindustan–Tibet road', 'Sutlej valley'], 'Via Kufri and Narkanda on NH-5', ['Kufri', 'Narkanda']],
   ['Shimla', 'Sangla', 215, '7-8 hours', 'site', 'Sangla in the Baspa valley of Kinnaur, beyond Rampur and Karcham on the Hindustan–Tibet road.', ['Kinnaur', 'Baspa valley'], 'Via Narkanda, Rampur and Karcham on NH-5', ['Narkanda', 'Rampur', 'Karcham']],
   ['Shimla', 'Sarahan', 165, '5-6 hours', 'site', 'Sarahan, the Bhimakali temple above the Sutlej, beyond Rampur on the Hindustan–Tibet road from Shimla.', ['Bhimakali temple', 'Sutlej valley'], 'Via Narkanda and Rampur on NH-5', ['Narkanda', 'Rampur', 'Jeori']],
@@ -118,13 +121,16 @@ const ROWS = [
   ['Agra', 'Ghaziabad', 210, '3-4 hours', 'reverse', 'Ghaziabad from Agra up the Yamuna Expressway and through Noida; the NCR drop on the east side.', ['NCR drop', 'Yamuna Expressway'], 'Via the Yamuna Expressway and Noida', ['Mathura', 'Noida']],
 ];
 
-/** Rows keyed by the corridor dataset's city key, ready to merge. */
-export const PHASE11_CORRIDORS = ROWS.reduce((acc, [city, destination, km, time, basis, description, tags, routeHighlights, popularStops]) => {
-  (acc[city] = acc[city] || []).push({ destination, distance: `${km} km`, time, description, tags, routeHighlights, popularStops: popularStops || [], distanceBasis: basis, prices: prices(km) });
-  return acc;
-}, {});
+/** Rows keyed by the corridor dataset's city key, ready to merge (shared with phase 12). */
+export function toCorridorMap(rows) {
+  return rows.reduce((acc, [city, destination, km, time, basis, description, tags, routeHighlights, popularStops, bestTimeToTravel]) => {
+    (acc[city] = acc[city] || []).push({ destination, distance: `${km} km`, time, description, tags, ...(routeHighlights ? { routeHighlights } : {}), popularStops: popularStops || [], ...(bestTimeToTravel ? { bestTimeToTravel } : {}), distanceBasis: basis, prices: prices(km) });
+    return acc;
+  }, {});
+}
+export const PHASE11_CORRIDORS = toCorridorMap(ROWS);
 
-const slugify = (s) => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+export const slugify = (s) => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 export const PHASE11_CORRIDOR_SLUGS = ROWS.map(([city, destination]) => `${slugify(city)}-to-${slugify(destination)}`);
 
 /** Merge into a corridor dataset in place; a destination a city already has is left alone. */
@@ -133,10 +139,11 @@ export const PHASE11_CORRIDOR_SLUGS = ROWS.map(([city, destination]) => `${slugi
 // the basic set); a city in neither (Noida, Gurgaon) starts a list in `dataset`.
 // The two sets are spread together into allCityRoutes, so a row must never
 // create a second copy of a city that exists in the other set.
-export function mergePhase11Corridors(dataset, primary) {
-  for (const [city, rows] of Object.entries(PHASE11_CORRIDORS)) {
+export function mergeCorridorMap(map, dataset, primary) {
+  for (const [city, rows] of Object.entries(map)) {
     const list = (primary && primary[city]) || dataset[city] || (dataset[city] = []);
     for (const row of rows) if (!list.some((r) => r && r.destination && r.destination.toLowerCase() === row.destination.toLowerCase())) list.push(row);
   }
   return dataset;
 }
+export function mergePhase11Corridors(dataset, primary) { return mergeCorridorMap(PHASE11_CORRIDORS, dataset, primary); }
