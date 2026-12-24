@@ -33,6 +33,8 @@ import { OUTSTATION_MIN_KM } from '@/utilis/pricing';
 // Week 53: the nine city hubs were 97.7% identical to one another. These are
 // the per-city operational facts that make each page about its own city.
 import { getCorporateCityLocal } from '@/utilis/corporateCityLocal';
+import DirectAnswer from '@/components/content/DirectAnswer';
+import { deriveCorporateCityAnswer } from '@/utilis/directAnswers';
 
 // ISR: Revalidate every hour for better SEO and performance
 export const revalidate = 3600;
@@ -358,6 +360,12 @@ export default async function CorporateCityPage({ params }) {
             </div>
           </div>
         </section>
+
+        {/* AEO: fact-first corporate answer, built from this city's own corridors/shift/airport */}
+        {(() => {
+          const a = deriveCorporateCityAnswer(cityData, getCorporateCityLocal(city));
+          return a ? <DirectAnswer tone="dark" heading={a.heading} lead={a.lead} facts={a.facts} note={a.note} /> : null;
+        })()}
 
         {/* Trust Bar */}
         <section className="py-6 bg-slate-900 border-y border-slate-800">

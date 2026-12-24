@@ -355,6 +355,60 @@ export function deriveWeddingCityAnswer(city, local) {
 }
 
 // ---------------------------------------------------------------------------
+// Corporate city transport  -  /corporate-transportation-service/{city}
+//
+// The one canonical, indexed corporate family that carried no extractable
+// answer (Week 63). Built from the city's OWN operational facts in
+// corporateCityLocal - the commute corridors it runs, its shift pattern, the
+// airport it serves - which differ genuinely by city, so no sentence is
+// reusable with a name swapped. Corporate work is contract-priced, so the
+// answer states the basis (per-km or monthly) and never types a figure.
+// ---------------------------------------------------------------------------
+export function deriveCorporateCityAnswer(cityData, local) {
+  const city = cityData && cityData.name;
+  if (!city || !local) return null;
+
+  const corridors = (Array.isArray(local.commuteCorridors) ? local.commuteCorridors : []).filter(Boolean);
+  if (corridors.length < 2) return null;
+
+  const firstCorridor = String(corridors[0] || '').split(',')[0].trim();
+  const airport = local.airportAccess && local.airportAccess.airport ? String(local.airportAccess.airport).trim() : null;
+
+  const sp = String(local.shiftPattern || '').trim();
+  // The shift pattern is nuanced prose - label it ONLY when the LEADING claim is
+  // unambiguous (the page leads 'Three shifts, genuinely' or 'Largely a single
+  // general shift'); the mixed cities get no shift claim rather than a wrong one.
+  const roundClock = /^(round[-\s]the[-\s]clock|three[-\s]shifts?)/i.test(sp);
+  const singleShift = /^(largely a single|mostly a general|predominantly general|single general|single shift)/i.test(sp);
+  const shiftLabel = roundClock ? 'Round-the-clock, with night rosters' : singleShift ? 'Single general shift' : null;
+  const shiftClause = roundClock
+    ? ' Cover runs round the clock, including genuine night rosters.'
+    : singleShift ? ' Cover is largely a single general shift.' : '';
+
+  const lead =
+    `Triveni Cabs runs corporate transport in ${city} across ${corridors.length} named commute corridors, ` +
+    `including ${firstCorridor}.` + shiftClause +
+    ` Employee pick-up and drop, executive travel, airport transfers and monthly dedicated-car hire are billed ` +
+    `per kilometre or on a fixed monthly contract and GST-invoiced.`;
+
+  const facts = [
+    { label: 'Commute corridors covered', value: String(corridors.length) },
+    shiftLabel ? { label: 'Shift cover', value: shiftLabel } : null,
+    airport ? { label: 'Airport served', value: airport } : null,
+    { label: 'Contract basis', value: 'Per-km or fixed monthly' },
+  ].filter(Boolean);
+
+  return {
+    heading: `How does corporate transport in ${city} work?`,
+    lead,
+    facts,
+    note:
+      'Corporate fares are billed per kilometre or as a fixed monthly contract and are GST-invoiced; ' +
+      'tolls, parking and any inter-state permits are charged at actuals.',
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Weekend getaway lists  —  /weekend-getaways-from-{city}-by-car
 //
 // Deliberately NOT the same answer as the day-trip page for the same city. The
