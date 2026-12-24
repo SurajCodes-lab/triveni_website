@@ -43,6 +43,8 @@ export const NEW_ROUND_TRIP_SLUGS = [
   'jaipur-to-agra', 'jaipur-to-ahmedabad', 'jaipur-to-amritsar', 'jaipur-to-ayodhya', 'jaipur-to-chandigarh', 'jaipur-to-dehradun', 'jaipur-to-delhi', 'jaipur-to-haridwar', 'jaipur-to-lucknow', 'jaipur-to-mathura', 'jaipur-to-rishikesh', 'jaipur-to-shimla', 'jaipur-to-varanasi',
   'lucknow-to-agra', 'lucknow-to-chandigarh', 'lucknow-to-dehradun', 'lucknow-to-delhi', 'lucknow-to-haridwar', 'lucknow-to-jaipur', 'lucknow-to-rishikesh',
   'noida-to-agra', 'noida-to-amritsar', 'noida-to-chandigarh', 'noida-to-dehradun', 'noida-to-haridwar', 'noida-to-jaipur', 'noida-to-jim-corbett', 'noida-to-lucknow', 'noida-to-manali', 'noida-to-mathura', 'noida-to-mussoorie', 'noida-to-nainital', 'noida-to-rishikesh', 'noida-to-shimla', 'noida-to-varanasi',
+  // phase 13 (24 December 2026)
+  'ahmedabad-to-delhi', 'ahmedabad-to-jaipur', 'ahmedabad-to-jodhpur', 'ahmedabad-to-mount-abu', 'ahmedabad-to-udaipur', 'ajmer-to-agra', 'ajmer-to-ahmedabad', 'ajmer-to-delhi', 'ajmer-to-jaipur', 'ajmer-to-jodhpur', 'ajmer-to-pushkar', 'ajmer-to-udaipur', 'amritsar-to-agra', 'amritsar-to-chandigarh', 'amritsar-to-dalhousie', 'amritsar-to-delhi', 'amritsar-to-haridwar', 'amritsar-to-jaipur', 'amritsar-to-manali', 'amritsar-to-shimla', 'ayodhya-to-agra', 'ayodhya-to-delhi', 'ayodhya-to-haridwar', 'ayodhya-to-jaipur', 'ayodhya-to-lucknow', 'ayodhya-to-mathura', 'ayodhya-to-prayagraj', 'ayodhya-to-varanasi', 'bharatpur-to-delhi', 'bharatpur-to-jaipur', 'bikaner-to-delhi', 'bikaner-to-jaipur', 'bikaner-to-jaisalmer', 'bikaner-to-jodhpur', 'bodhgaya-to-agra', 'bodhgaya-to-delhi', 'bodhgaya-to-jaipur', 'dalhousie-to-agra', 'dalhousie-to-jaipur', 'dehradun-to-agra', 'dehradun-to-ahmedabad', 'dehradun-to-amritsar', 'dehradun-to-ayodhya', 'dehradun-to-chandigarh', 'dehradun-to-delhi', 'dehradun-to-haridwar', 'dehradun-to-jaipur',
 ];
 const NEW_SET = new Set(NEW_ROUND_TRIP_SLUGS);
 export function isNewRoundTrip(slug) { return NEW_SET.has(slug); }
@@ -67,16 +69,26 @@ const corridorRecord = (a, b) => { const k = cityKey(a); if (!k) return null; re
  * the notes, each from the first record that holds it. Null km means the site
  * records no distance and a page must not price the journey.
  */
+// Corridor distances the site's own legs contradict, agreed with the SEO stream
+// on 24 December 2026 and consulted before the records until the forward records
+// are corrected at the source: Amritsar–Haridwar (recorded 680; Amritsar–Rishikesh
+// is 380 with Haridwar on the way), Ayodhya–Haridwar (recorded 900; Ayodhya–Dehradun
+// is 750 with Haridwar nearer), Mathura–Haridwar (recorded 280; Haridwar–Meerut 150
+// plus Meerut–Mathura). Keyed by the pair in either order.
+const CORRECTED = { 'amritsar|haridwar': { km: 400, time: '8-9 hours' }, 'ayodhya|haridwar': { km: 640, time: '12-13 hours' }, 'haridwar|mathura': { km: 340, time: '6-7 hours' } };
+const corrected = (a, b) => CORRECTED[[a, b].sort().join('|')] || null;
+
 export function resolveCorridor(a, b) {
   const A = titleCase(a); const B = titleCase(b);
+  const fix = corrected(a, b);
   const m = resolveRouteMetrics({ slug: `${a}-to-${b}`, origin: A, destination: B }) || {};
   const mr = resolveRouteMetrics({ slug: `${b}-to-${a}`, origin: B, destination: A }) || {};
   const c = corridorRecord(a, b); const cr = corridorRecord(b, a);
   const sd = sameDay().find((x) => slugify(x.origin) === a && slugify(x.destination) === b);
   const o = getOneWayRoute(`${a}-to-${b}`) || getOneWayRoute(`${b}-to-${a}`);
   const d = getDistanceRoute(`${a}-to-${b}`) || getDistanceRoute(`${b}-to-${a}`);
-  const km = parseInt(m.distance, 10) || parseInt(mr.distance, 10) || (c && parseInt(c.distance, 10)) || (cr && parseInt(cr.distance, 10)) || (sd && parseInt(sd.distance, 10)) || null;
-  const time = m.duration || mr.duration || c?.time || cr?.time || sd?.driveTime || null;
+  const km = fix ? fix.km : (parseInt(m.distance, 10) || parseInt(mr.distance, 10) || (c && parseInt(c.distance, 10)) || (cr && parseInt(cr.distance, 10)) || (sd && parseInt(sd.distance, 10)) || null);
+  const time = fix ? fix.time : (m.duration || mr.duration || c?.time || cr?.time || sd?.driveTime || null);
   const rec = c || null;
   return {
     km: Number.isFinite(km) && km > 0 ? km : null,
@@ -115,13 +127,15 @@ export function getNewRoundTripData(slug) {
   const inset = destHero ? (originHero ? { src: originHero, alt: `${origin}, where the trip starts` } : { src: CARS[0].image, alt: 'Sedan with driver' }) : { src: CARS[0].image, alt: 'Sedan with driver' };
   const gallery = destHero ? placeGallery(destination, 8).length ? placeGallery(destination, 8) : placeGallery(b, 8) : [];
 
+  // Origins without a round-trip city page (Bodhgaya, Dalhousie, Bharatpur among them) crumb and link to the hub.
+  const cityHref = routeExists(`/round-trip/${a}`) ? `/round-trip/${a}` : '/round-trip';
   const links = [
     { href: `/${a}-to-${b}`, label: `${origin} to ${destination} cab`, note: 'the corridor page' },
     { href: `/one-way-cab/${a}-to-${b}`, label: `${origin} to ${destination} one way`, note: 'a drop only' },
     { href: `/distance/${a}-to-${b}`, label: `${origin} to ${destination} distance`, note: 'the road' },
     { href: `/round-trip/${b}-to-${a}`, label: `${destination} to ${origin} round trip`, note: 'the other way' },
     { href: `/tempo-traveller/${a}-to-${b}`, label: `${origin} to ${destination} tempo traveller`, note: 'for a group' },
-    { href: `/round-trip/${a}`, label: `Round trips from ${origin}`, note: 'every destination' },
+    { href: cityHref, label: cityHref === '/round-trip' ? 'Every round-trip route' : `Round trips from ${origin}`, note: cityHref === '/round-trip' ? 'the hub' : 'every destination' },
     { href: `/one-way-cab/${a}`, label: `One-way cabs from ${origin}`, note: 'drops' },
     { href: `/${a}`, label: `Cabs in ${origin}`, note: 'the hub' },
     { href: `/${b}`, label: `Cabs in ${destination}`, note: 'at the other end' },
@@ -141,7 +155,7 @@ export function getNewRoundTripData(slug) {
   ];
   const title = tightenTitle(`${origin} to ${destination} Round Trip Cab | Sedan ${rupees(f.sedan)}, ${c.km} km Each Way`);
   const description = tightenDescription(`${origin} to ${destination} round trip by cab: ${c.km} km each way${c.time ? `, ${c.time}` : ''}; sedan ${rupees(f.sedan)}, Ertiga ${rupees(f.ertiga)}, Innova Crysta ${rupees(f.innova)}, two card fares with the same car and driver throughout. Call 7668570551.`);
-  return { slug, a, b, origin, destination, c, f, sameDayOk, image, inset, hasDestPhoto: !!destHero, gallery, links, others, intro, lead, faqs, pageSlug: `round-trip/${slug}`, meta: { title, description, keywords: `${origin.toLowerCase()} to ${destination.toLowerCase()} round trip cab, ${origin.toLowerCase()} ${destination.toLowerCase()} round trip taxi fare, ${origin.toLowerCase()} to ${destination.toLowerCase()} and back by car, two way cab ${origin.toLowerCase()} ${destination.toLowerCase()}, ${origin.toLowerCase()} to ${destination.toLowerCase()} taxi return` } };
+  return { slug, a, b, origin, destination, cityHref, c, f, sameDayOk, image, inset, hasDestPhoto: !!destHero, gallery, links, others, intro, lead, faqs, pageSlug: `round-trip/${slug}`, meta: { title, description, keywords: `${origin.toLowerCase()} to ${destination.toLowerCase()} round trip cab, ${origin.toLowerCase()} ${destination.toLowerCase()} round trip taxi fare, ${origin.toLowerCase()} to ${destination.toLowerCase()} and back by car, two way cab ${origin.toLowerCase()} ${destination.toLowerCase()}, ${origin.toLowerCase()} to ${destination.toLowerCase()} taxi return` } };
 }
 
 export function buildNewRoundTripMetadata(slug) {

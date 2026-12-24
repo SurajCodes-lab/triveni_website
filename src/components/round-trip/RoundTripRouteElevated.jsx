@@ -34,7 +34,7 @@ export default function RoundTripRouteElevated({ data: d }) {
     <Shell>
       <SetStickyCta price={rupees(f.sedan)} label={`${origin} to ${destination} round trip`} whatsappText={waText} />
       <Hero
-        crumbs={[{ href: '/round-trip', label: 'Round Trip Cabs' }, { href: `/round-trip/${d.a}`, label: `From ${origin}` }, { label: destination }]}
+        crumbs={d.cityHref === '/round-trip' ? [{ href: '/round-trip', label: 'Round Trip Cabs' }, { label: `${origin} to ${destination}` }] : [{ href: '/round-trip', label: 'Round Trip Cabs' }, { href: d.cityHref, label: `From ${origin}` }, { label: destination }]}
         kicker={`${origin} → ${destination} → ${origin}`}
         title={`${origin} to ${destination} Round Trip Cab`}
         lead={d.lead}
@@ -155,7 +155,7 @@ export default function RoundTripRouteElevated({ data: d }) {
       )}
 
       <div id="faq"><FaqGrid faqs={d.faqs} title={`${origin} to ${destination} round trip: the questions`} /></div>
-      <CtaBand title={`Book the ${origin} to ${destination} round trip`} lede={`${rupees(f.sedan)} for a sedan out and back, the same car and driver throughout; the fare in writing before the day.`} waText={waText} secondary={{ href: `/round-trip/${d.a}`, label: `Round trips from ${origin}` }} />
+      <CtaBand title={`Book the ${origin} to ${destination} round trip`} lede={`${rupees(f.sedan)} for a sedan out and back, the same car and driver throughout; the fare in writing before the day.`} waText={waText} secondary={{ href: d.cityHref, label: `Round trips from ${origin}` }} />
     </Shell>
   );
 }
