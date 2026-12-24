@@ -6,13 +6,17 @@
 //
 // DISTANCES. The reverse page carries the forward page's recorded distance and
 // drive time, so the two directions of a road never disagree; the basis column
-// says 'reverse' for those. Four rows differ: 'site' where a same-direction
-// round-trip page is already live with the distance dataset's figure (Delhi to
-// Bharatpur 220, Delhi to Gwalior 320) and the new page matches it; 'sources'
-// where the forward record is contradicted by the site's own legs by a wide
-// margin (Amritsar–Haridwar 680 against Amritsar–Rishikesh 380; Ayodhya–Haridwar
-// 900 against Ayodhya–Dehradun 750) and the page carries the figure independent
-// sources agree on, the forward record being flagged for correction.
+// says 'reverse' for those (ninety-four rows). Six rows differ. 'site' (three):
+// the distance dataset the round-trip pages read already carries the figure the
+// forward record is being corrected to (Delhi to Gwalior 320, Agra to Prayagraj
+// 435), or a same-direction round-trip page is live with it (Delhi to Bharatpur
+// 220). 'sources' (three): the forward record is contradicted by the site's own
+// legs by a wide margin (Amritsar–Haridwar 680 against Amritsar–Rishikesh 380;
+// Ayodhya–Haridwar 900 against Ayodhya–Dehradun 750; Mathura–Haridwar 280
+// against Haridwar–Meerut 150 plus Meerut–Mathura) and the page carries the
+// figure independent sources and the site's own legs agree on (400, 640, 340).
+// The SEO stream corrects those forward records to the same figures in its
+// next deploy slot.
 //
 // PRICES. Built by prices() from corridorsPhase11.js at module load: the car rows
 // from fareFor(), the tempo rows from the group card both ways, the bus rows from
@@ -34,7 +38,7 @@ const ROWS = [
   ['Agra', 'Nainital', 370, '7-9 hours', 'reverse', 'Nainital, the lake town of Kumaon, Naini Lake, the Mall and Snow View, from Agra through Aligarh and Bareilly.', ['Naini Lake', 'Kumaon']],
   ['Agra', 'Noida', 200, '3-4 hours', 'reverse', 'Noida, the NCR\'s Uttar Pradesh side, Sector 18, the Film City and the expressway to Greater Noida, from Agra up the Yamuna Expressway.', ['NCR drop', 'Sector 18']],
   ['Agra', 'Pahalgam', 1100, '2-day drive (with overnight halt)', 'reverse', 'Pahalgam, the Lidder valley town of Kashmir, the Betaab and Aru valleys and the Amarnath yatra base, from Agra through Delhi, Jammu and the Banihal tunnel.', ['Lidder valley', 'Amarnath base']],
-  ['Agra', 'Prayagraj', 460, '7-8 hours', 'reverse', 'Prayagraj, the Triveni Sangam, the Allahabad fort and Anand Bhavan, from Agra through Kanpur and Fatehpur on NH-19.', ['Triveni Sangam', 'Kumbh']],
+  ['Agra', 'Prayagraj', 435, '7-8 hours', 'site', 'Prayagraj, the Triveni Sangam, the Allahabad fort and Anand Bhavan, from Agra through Kanpur and Fatehpur on NH-19.', ['Triveni Sangam', 'Kumbh']],
   ['Agra', 'Pushkar', 380, '7-9 hours', 'reverse', 'Pushkar, the holy lake, the Brahma temple and the November camel fair, from Agra through Bharatpur, Jaipur and Ajmer.', ['Brahma Temple', 'Camel fair']],
   ['Agra', 'Srinagar', 1040, '2-day drive (with overnight halt)', 'reverse', 'Srinagar, Dal Lake and its houseboats, the Mughal gardens and the old city, from Agra through Delhi, Jammu and the Banihal tunnel.', ['Dal Lake', 'Mughal gardens']],
   ['Ahmedabad', 'Agra', 750, '12-13 hours', 'reverse', 'Agra, the Taj Mahal, Agra Fort and the road to Fatehpur Sikri on the Yamuna, from Ahmedabad.', ['Taj Mahal', 'Mughal heritage'], 'October to March; sunrise at the Taj'],
@@ -86,7 +90,7 @@ const ROWS = [
   ['Haridwar', 'Greater Noida', 250, '4-5 hours', 'reverse', 'Greater Noida, the planned city of Pari Chowk, the expressway sectors, the Buddh International Circuit and the Jewar airport site, from Haridwar through Roorkee, Muzaffarnagar and Meerut.', ['NCR drop', 'Yamuna Expressway']],
   ['Haridwar', 'Gurgaon', 240, '4-5 hours', 'reverse', 'Gurgaon, the corporate city of Cyber City, the Golf Course Road and the airport side of the NCR, from Haridwar through Roorkee, Muzaffarnagar and Meerut.', ['NCR drop', 'Cyber City']],
   ['Haridwar', 'Kasol', 460, '10-11 hours', 'reverse', 'Kasol, the Parvati valley village of cafes and trailheads, with Manikaran\'s hot springs beside it, from Haridwar through Saharanpur, Chandigarh and Mandi.', ['Parvati valley', 'Manikaran']],
-  ['Haridwar', 'Mathura', 280, '5-6 hours', 'reverse', 'Mathura, the Krishna Janmabhoomi, Vishram Ghat and the Yamuna aarti, with Vrindavan beside it, from Haridwar through Meerut, Bulandshahr and Aligarh.', ['Krishna Janmabhoomi', 'Braj']],
+  ['Haridwar', 'Mathura', 340, '6-7 hours', 'sources', 'Mathura, the Krishna Janmabhoomi, Vishram Ghat and the Yamuna aarti, with Vrindavan beside it, from Haridwar through Meerut, Bulandshahr and Aligarh.', ['Krishna Janmabhoomi', 'Braj']],
   ['Haridwar', 'Meerut', 150, '2-3 hours', 'reverse', 'Meerut, the cantonment city of 1857, the Augarnath temple and the far end of the Delhi–Meerut Expressway, from Haridwar through Roorkee and Muzaffarnagar.', ['NCR drop', 'Delhi–Meerut Expressway']],
   ['Haridwar', 'Noida', 230, '4-5 hours', 'reverse', 'Noida, the NCR\'s Uttar Pradesh side, Sector 18, the Film City and the expressway to Greater Noida, from Haridwar through Roorkee, Muzaffarnagar and Meerut.', ['NCR drop', 'Sector 18']],
   ['Jaipur', 'Bharatpur', 190, '3-4 hours', 'reverse', 'Bharatpur, the Keoladeo bird sanctuary and the Lohagarh fort, from Jaipur along NH-21 through Dausa.', ['Keoladeo bird sanctuary', 'Lohagarh Fort'], 'November to February for the migratory birds'],
