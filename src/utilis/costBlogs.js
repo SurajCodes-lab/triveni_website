@@ -41,11 +41,11 @@ const costBlogs = [
 
       <h2>Route Options & Distance</h2>
       <h3>Route 1: Yamuna Expressway (Recommended)</h3>
-      <p><strong>Distance:</strong> 210 km | <strong>Time:</strong> 3-3.5 hours | <strong>Toll:</strong> ₹735 (one way)</p>
+      <p><strong>Distance:</strong> 210 km | <strong>Time:</strong> 3-3.5 hours | <strong>Toll:</strong> included in the all-inclusive fare</p>
       <p>The fastest and most comfortable route. 6-lane expressway with smooth road. Our recommended choice for all Delhi to Agra trips.</p>
 
       <h3>Route 2: NH44 via Mathura</h3>
-      <p><strong>Distance:</strong> 230 km | <strong>Time:</strong> 4-5 hours | <strong>Toll:</strong> ₹200-300</p>
+      <p><strong>Distance:</strong> 230 km | <strong>Time:</strong> 4-5 hours | <strong>Toll:</strong> included in the all-inclusive fare</p>
       <p>Older route through Faridabad and Mathura. Longer but lower toll cost. Can stop at Mathura/Vrindavan temples en route.</p>
 
       <h2>What Is Included in Our Fare?</h2>
@@ -92,7 +92,7 @@ const costBlogs = [
       <p>A sedan (Dzire/Etios) costs ₹2,800-3,200 one way and ₹3,500-4,500 for a round trip. SUVs cost ₹3,500-5,500 one way. All fares include fuel, driver, tolls, and parking.</p>
 
       <h3>Is Yamuna Expressway toll included?</h3>
-      <p>Yes, all toll charges (₹735 one way on Yamuna Expressway) are included in our fare. No hidden charges.</p>
+      <p>Yes, all toll charges are included in our fare. No hidden charges.</p>
 
       <h3>Can the driver wait while I visit Taj Mahal?</h3>
       <p>Yes! For round trips and day tours, the driver waits as long as needed. Our <a href="/same-day-agra-tour-from-delhi" class="text-blue-600 hover:underline">Agra day tour package</a> includes 8-10 hours in Agra for sightseeing.</p>
@@ -144,17 +144,17 @@ const costBlogs = [
 
       <h2>Route Details: Delhi to Manali</h2>
       <h3>Via Chandigarh-Mandi (NH3 + NH21)</h3>
-      <p><strong>Distance:</strong> 530 km | <strong>Time:</strong> 11-13 hours | <strong>Tolls:</strong> ₹800-1,000</p>
+      <p><strong>Distance:</strong> 530 km | <strong>Time:</strong> 11-13 hours | <strong>Tolls:</strong> included in the all-inclusive fare</p>
       <p>Most popular route. Good highway until Mandi, then mountain roads to Manali. Recommended for first-time visitors.</p>
 
       <h3>Via Chandigarh-Kullu</h3>
-      <p><strong>Distance:</strong> 540 km | <strong>Time:</strong> 12-14 hours | <strong>Tolls:</strong> ₹800-1,000</p>
+      <p><strong>Distance:</strong> 540 km | <strong>Time:</strong> 12-14 hours | <strong>Tolls:</strong> included in the all-inclusive fare</p>
       <p>Slightly longer but passes through Kullu Valley with beautiful views. Better for those wanting scenic stops.</p>
 
       <h2>Cost Breakdown</h2>
       <ul>
         <li><strong>Fuel:</strong> Approximately ₹4,000-5,000 (included in our fare)</li>
-        <li><strong>Tolls:</strong> ₹800-1,000 (included in our fare)</li>
+        <li><strong>Tolls:</strong> included in our fare</li>
         <li><strong>Driver allowance:</strong> ₹400/day (included in our fare)</li>
         <li><strong>Parking in Manali:</strong> ₹100-200/day (included in our fare)</li>
       </ul>
@@ -214,7 +214,7 @@ const costBlogs = [
       </table>
 
       <h2>Route: Delhi to Shimla</h2>
-      <p><strong>Distance:</strong> 340-360 km | <strong>Time:</strong> 7-8 hours | <strong>Tolls:</strong> ₹500-700</p>
+      <p><strong>Distance:</strong> 340-360 km | <strong>Time:</strong> 7-8 hours | <strong>Tolls:</strong> included in the all-inclusive fare</p>
       <p>Route: Delhi → Karnal → Ambala → Chandigarh → Kalka → Shimla. The Chandigarh-Shimla stretch is a beautiful mountain drive through pine forests.</p>
 
       <h2>What Is Included?</h2>
@@ -676,7 +676,7 @@ const costBlogs = [
 
       <h2>Route: Delhi to Jaipur</h2>
       <h3>NH48 (Delhi-Jaipur Expressway)</h3>
-      <p><strong>Distance:</strong> 280 km | <strong>Time:</strong> 4-4.5 hours | <strong>Tolls:</strong> ₹600-800</p>
+      <p><strong>Distance:</strong> 280 km | <strong>Time:</strong> 4-4.5 hours | <strong>Tolls:</strong> included in the all-inclusive fare</p>
       <p>The primary route via NH48 is well-maintained with multiple food stops. The new Delhi-Jaipur Expressway section has reduced travel time significantly.</p>
 
       <h2>What Is Included?</h2>
