@@ -1026,7 +1026,7 @@ const outstationCityData = {
       { destination: "Amritsar", distance: 200, fare: fareFor(200, "sedan").amount, duration: "4-5 hours", slug: "dharamshala-to-amritsar" },
       { destination: "Manali", distance: 235, fare: fareFor(235, "sedan").amount, duration: "4-5 hours", slug: "dharamshala-to-manali" },
       { destination: "Chandigarh", distance: 240, fare: fareFor(240, "sedan").amount, duration: "4-5 hours", slug: "dharamshala-to-chandigarh" },
-      { destination: "Shimla", distance: 310, fare: fareFor(310, "sedan").amount, duration: "6-8 hours", slug: "dharamshala-to-shimla" },
+      { destination: "Shimla", distance: 240, fare: fareFor(240, "sedan").amount, duration: "7-8 hours", slug: "dharamshala-to-shimla" },
       { destination: "Delhi", distance: 475, fare: fareFor(475, "sedan").amount, duration: "8-10 hours", slug: "dharamshala-to-delhi" },
     ],
     vehicleOptions: RATE_CARD_VEHICLES,
