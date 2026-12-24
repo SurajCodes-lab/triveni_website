@@ -4222,27 +4222,27 @@ const recordedCityRoutesData = {
   Bharatpur: [
     {
       destination: "Delhi",
-      distance: "185 km",
-      time: "3-4 hours",
+      distance: "220 km",
+      time: "4-5 hours",
       description: "Bharatpur to Delhi on the Mathura road, the return leg for Keoladeo bird sanctuary visitors heading back to the capital.",
       tags: ["Keoladeo National Park", "Airport transfer available"],
       prices: [
         { vehicle: "Sedan", price: "₹3,300", roundTrip: "₹6,600" },
         { vehicle: "SUV Ertiga", price: "₹4,500", roundTrip: "₹9,000", capacity: "6 guests" },
         { vehicle: "SUV Innova", price: "₹5,400", roundTrip: "₹10,800", capacity: "7 guests" },
-        { vehicle: "12 Seater Tempo", price: "₹15,000", roundTrip: "₹15,000", capacity: "12 guests" },
-        { vehicle: "16 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "16 guests" },
-        { vehicle: "17 Seater Tempo", price: "₹16,800", roundTrip: "₹16,800", capacity: "17 guests" },
-        { vehicle: "20 Seater Tempo", price: "₹19,200", roundTrip: "₹19,200", capacity: "20 guests" },
-        { vehicle: "26 Seater Maharaja", price: "₹21,600", roundTrip: "₹21,600", capacity: "26 guests" },
-        { vehicle: "22 Seater Mini Bus", price: "₹18,000", roundTrip: "₹18,000", capacity: "22 guests" },
-        { vehicle: "25 Seater Mini Bus", price: "₹19,200", roundTrip: "₹19,200", capacity: "25 guests" },
-        { vehicle: "27 Seater Coach", price: "₹20,400", roundTrip: "₹20,400", capacity: "27 guests" },
-        { vehicle: "35 Seater Coach", price: "₹21,600", roundTrip: "₹21,600", capacity: "35 guests" },
-        { vehicle: "41 Seater Bus", price: "₹24,000", roundTrip: "₹24,000", capacity: "41 guests" },
-        { vehicle: "45 Seater Luxury Bus", price: "₹27,000", roundTrip: "₹27,000", capacity: "45 guests" },
-        { vehicle: "52 Seater Bus", price: "₹28,800", roundTrip: "₹28,800", capacity: "52 guests" },
-        { vehicle: "56 Seater Volvo Bus", price: "₹33,000", roundTrip: "₹33,000", capacity: "56 guests" }
+        { vehicle: "12 Seater Tempo", price: "₹11,000", roundTrip: "₹11,000", capacity: "12 guests" },
+        { vehicle: "16 Seater Tempo", price: "₹12,320", roundTrip: "₹12,320", capacity: "16 guests" },
+        { vehicle: "17 Seater Tempo", price: "₹12,320", roundTrip: "₹12,320", capacity: "17 guests" },
+        { vehicle: "20 Seater Tempo", price: "₹14,080", roundTrip: "₹14,080", capacity: "20 guests" },
+        { vehicle: "26 Seater Maharaja", price: "₹15,840", roundTrip: "₹15,840", capacity: "26 guests" },
+        { vehicle: "22 Seater Mini Bus", price: "₹13,200", roundTrip: "₹13,200", capacity: "22 guests" },
+        { vehicle: "25 Seater Mini Bus", price: "₹14,080", roundTrip: "₹14,080", capacity: "25 guests" },
+        { vehicle: "27 Seater Coach", price: "₹14,960", roundTrip: "₹14,960", capacity: "27 guests" },
+        { vehicle: "35 Seater Coach", price: "₹15,840", roundTrip: "₹15,840", capacity: "35 guests" },
+        { vehicle: "41 Seater Bus", price: "₹17,600", roundTrip: "₹17,600", capacity: "41 guests" },
+        { vehicle: "45 Seater Luxury Bus", price: "₹19,800", roundTrip: "₹19,800", capacity: "45 guests" },
+        { vehicle: "49 Seater Bus", price: "₹21,120", roundTrip: "₹21,120", capacity: "49 guests" },
+        { vehicle: "56 Seater Volvo Bus", price: "₹24,200", roundTrip: "₹24,200", capacity: "56 guests" }
       ]
     },
     {
