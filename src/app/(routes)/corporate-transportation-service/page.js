@@ -1,5 +1,7 @@
 import Link from '@/components/ui/CanonicalLink';
 import Image from 'next/image';
+import { PER_KM } from '@/utilis/pricing';
+import { rateFrom } from '@/utilis/groupVehicleRates';
 import {
   corporateServices,
   corporateBenefits,
@@ -493,10 +495,10 @@ export default function CorporateTransportationPage() {
               {/* Right Side - Feature Cards Grid */}
               <div className="hidden lg:grid grid-cols-2 gap-4">
                 {[
-                  { image: '/images/wedding/luxury_car.jpg', title: 'Executive Sedans', desc: 'Premium comfort for leadership', price: '₹12-15/km' },
-                  { image: '/images/wedding/premium_suv.jpg', title: 'Premium SUVs', desc: 'Spacious & elegant travel', price: '₹16-20/km' },
-                  { image: '/images/tempo/17_seater.jpg', title: 'Tempo Traveller', desc: '12-26 seater for teams', price: '₹25-40/km' },
-                  { image: '/images/bus/45_SEATER_BUS.jpg', title: 'Corporate Buses', desc: '32-56 seater shuttles', price: '₹45-75/km' }
+                  { image: '/images/wedding/luxury_car.jpg', title: 'Executive Sedans', desc: 'Premium comfort for leadership', price: `₹${PER_KM.sedan}/km` },
+                  { image: '/images/wedding/premium_suv.jpg', title: 'Premium SUVs', desc: 'Spacious & elegant travel', price: `₹${PER_KM.innova}/km` },
+                  { image: '/images/tempo/17_seater.jpg', title: 'Tempo Traveller', desc: '12-26 seater for teams', price: `from ₹${rateFrom('deluxe', 12)}/km` },
+                  { image: '/images/bus/45_SEATER_BUS.jpg', title: 'Corporate Buses', desc: '32-56 seater shuttles', price: 'On quote' }
                 ].map((item, idx) => (
                   <div
                     key={idx}

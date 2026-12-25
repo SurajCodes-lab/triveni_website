@@ -518,7 +518,7 @@ export const corporatePricingModels = [
 // Corporate cabs vs aggregators (Ola/Uber) — visible comparison table + Comparison schema source.
 export const corporateVsAggregator = [
   { feature: 'Pricing model', triveni: 'Fixed negotiated rate (from ₹11/km), no surge', aggregator: 'Dynamic surge pricing, up to 2-3x at peak' },
-  { feature: 'Monthly cost (50 employees)', triveni: 'Predictable contract, 20-30% lower', aggregator: 'Volatile; ₹80k-1.2L/month higher on average' },
+  { feature: 'Monthly cost (50 employees)', triveni: 'Fixed monthly contract, agreed in advance', aggregator: 'Per-ride, varies with surge' },
   { feature: 'GST invoicing & ITC', triveni: 'Single monthly GST invoice, full ITC', aggregator: 'Fragmented receipts, ITC reconciliation pain' },
   { feature: 'Driver consistency', triveni: 'Same police-verified drivers assigned', aggregator: 'Random driver every trip' },
   { feature: 'Cancellations / no-shows', triveni: '30-min backup vehicle guaranteed, free', aggregator: 'Driver cancels, you re-book at surge' },
