@@ -93,7 +93,9 @@ upload_one() {
   local lb; lb=$(stat -c%s "$chunk")
   local a
   for a in 1 2 3 4 5 6 7 8 9 10; do
-    if scp "${SSH_OPTS[@]}" "$chunk" "$HOST:/tmp/tcode_${name}" >/dev/null 2>&1; then
+    # A hung scp (the uplink stalls sessions at ~25 KB/s without closing them, 24-25 Dec 2026)
+    # never returns, so the retry loop never runs; a healthy chunk takes well under a minute.
+    if timeout "${DEPLOY_SCP_TIMEOUT:-240}" scp "${SSH_OPTS[@]}" "$chunk" "$HOST:/tmp/tcode_${name}" >/dev/null 2>&1; then
       local rb; rb=$(ssh "${SSH_OPTS[@]}" "$HOST" "stat -c%s /tmp/tcode_${name} 2>/dev/null || echo 0")
       if [ "$lb" = "$rb" ]; then echo "  [$name] OK (try $a)"; return 0; fi
     fi
