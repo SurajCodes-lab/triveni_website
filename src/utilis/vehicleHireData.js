@@ -348,7 +348,7 @@ Book a Maharaja Tempo Traveller with Triveni Cabs™ starting at \u20B928/km. Av
     packages: {
       halfDay: "\u20B95,500 (4 hrs / 40 km)",
       fullDay: "\u20B99,000 (8 hrs / 80 km)",
-      outstationPerKm: "\20B925/km (min 300 km/day)"
+      outstationPerKm: "\u20B925/km (min 300 km/day)"
     },
     features: ["AC", "Standard Seats", "Music System", "USB Charging", "Curtains", "First Aid Kit"],
     bestFor: ["Budget group travel", "School excursions", "Office outings", "Pilgrimage tours"],
@@ -370,7 +370,7 @@ The vehicle comes equipped with a music system, curtains for privacy, USB chargi
 
 Book an AC Deluxe Tempo Traveller with Triveni Cabs™ at just \u20B925/km for outstation trips. The most cost-effective way to travel as a group.`,
     faqs: [
-      { question: "What is the difference between AC Deluxe and Maharaja Tempo?", answer: "The AC Deluxe has standard comfortable seats while the Maharaja has luxury pushback seats, LED TV, and premium interiors. The AC Deluxe is \20B925/km vs Maharaja at \u20B926/km." },
+      { question: "What is the difference between AC Deluxe and Maharaja Tempo?", answer: "The AC Deluxe has standard comfortable seats while the Maharaja has luxury pushback seats, LED TV, and premium interiors. The AC Deluxe is \u20B925/km vs Maharaja at \u20B926/km." },
       { question: "How many people can travel in an AC Deluxe Tempo?", answer: "We offer 12-seater and 17-seater AC Deluxe Tempo Travellers. The 17-seater is the most popular choice for large groups." },
       { question: "Is the AC Deluxe Tempo good for hill stations?", answer: "Yes, the AC Deluxe Tempo handles hill roads well. Our drivers are experienced with routes to Manali, Shimla, Nainital, Mussoorie, and other hill destinations." },
       { question: "What is included in the AC Deluxe Tempo rental?", answer: "The rental includes the vehicle, professional driver, AC, music system, and 24/7 support. Toll taxes and parking are paid separately." },

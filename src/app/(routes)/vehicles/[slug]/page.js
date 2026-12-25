@@ -78,8 +78,8 @@ export async function generateMetadata({ params }) {
       description: "Book 6-7 seater SUV cars for family trips across India. Innova, Ertiga SUV rental with professional driver. Best rates for group travel.",
     },
     "tempo-traveller": {
-      title: "Tempo Traveller Rental India | 12-26 Seater | \20B925/km Onwards",
-      description: "Book 12, 16, 17, 20 & 26 seater tempo traveller for group tours. AC tempo with pushback seats from \20B925/km.",
+      title: "Tempo Traveller Rental India | 12-26 Seater | \u20B925/km Onwards",
+      description: "Book 12, 16, 17, 20 & 26 seater tempo traveller for group tours. AC tempo with pushback seats from \u20B925/km.",
     },
     "luxury-bus": {
       title: "Luxury Bus Rental India | Volvo 35-56 Seater | \u20B945/km",

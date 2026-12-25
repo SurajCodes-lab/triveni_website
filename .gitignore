@@ -71,3 +71,4 @@ bus-routes-keywords-summary.json
 *.tar.gz
 *.tgz
 docs/week56/releases/
+verify-build.log
