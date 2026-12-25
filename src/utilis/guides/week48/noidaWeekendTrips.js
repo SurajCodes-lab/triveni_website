@@ -193,7 +193,7 @@ export const guide = {
     { question: 'Which hill station is nearest to Noida?', answer: 'By distance, Lansdowne at 250 km; by drive time, Mussoorie, the nearest full hill station, at about 270 km and five and a half hours via the Delhi–Dehradun expressway. Nainital is 280 km and six hours. See the dedicated guide to hill stations near Gurgaon and Noida for the full comparison.' },
     { question: 'Is Haridwar–Rishikesh a one-day or two-day trip from Noida?', answer: 'Two days. Haridwar is four hours away and the evening aarti at Har Ki Pauri is the reason to go, so stay the night and spend Sunday in Rishikesh. The same-day version exists but skips the aarti.' },
     { question: 'Do you pick up from Greater Noida and the Yamuna Expressway sectors?', answer: 'Yes. Noida, Greater Noida, Pari Chowk, Jewar and the expressway sectors are all in the Noida dispatch zone; Greater Noida pickups are closer to the Yamuna Expressway and save fifteen minutes on the Agra run.' },
-    { question: 'Is there a weekend surcharge on cabs from Noida?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km, on a 300 km per day minimum.' },
+    { question: 'Is there a weekend surcharge on cabs from Noida?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹25/km, on a 300 km per day minimum.' },
   ],
 
   related: [

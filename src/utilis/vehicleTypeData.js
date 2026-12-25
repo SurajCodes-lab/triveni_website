@@ -220,7 +220,7 @@ export const vehicleTypeData = {
     specs: [
       ["Seating capacity", "12, 16, 17, 20 or 26 seater"],
       ["Vehicle model", "Force Traveller 3350 / 4020, AC"],
-      ["Outstation rate", "From ₹24/km by seater (min 300 km/day)"],
+      ["Outstation rate", `From ₹${rateFrom('deluxe', 12)}/km by seater (min 300 km/day)`],
       ["Local package", "₹6,000 – ₹9,500 for 80 km / 8 hrs"],
       ["Luggage capacity", "8 – 20 large suitcases"],
       ["Driver", "Experienced, verified, uniformed — included"],

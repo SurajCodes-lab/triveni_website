@@ -21,7 +21,7 @@
 //                cannot evidence them, and the line "4.9 rated with 354 group
 //                trips completed" misread the review count as trips. Ratings
 //                now read the verified constant. Two typed per-km rates in
-//                link cards ("from ₹24/km", "from ₹11/km") read the rate card.
+//                link cards ("from ₹25/km", "from ₹11/km") read the rate card.
 //                The "pricing refreshed weekly against driver invoices" line
 //                is gone for the same reason.
 //   estimate     the seater panel's figure is the published rate × the route

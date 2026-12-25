@@ -981,7 +981,7 @@ const localTaxiCities = {
       { question: 'What are the hourly local taxi packages in Vasundhara?', answer: 'Our 4 Hours / 40 km package is ₹1,599 (Sedan) and ₹2,249 (SUV), while the 8 Hours / 80 km package is ₹2,599 (Sedan) and ₹3,649 (SUV). Travel across Vasundhara, Indirapuram, Noida, and Delhi is included.' },
       { question: 'Do you cover Siddharth Vihar and Raj Nagar Extension from Vasundhara?', answer: 'Yes. Using the Hindon Elevated Road and NH-9 link, we cover Vasundhara, Siddharth Vihar, and Raj Nagar Extension with fast 10–15 minute pickups.' },
       { question: 'What is the best route from Vasundhara to IGI Airport or New Delhi Station?', answer: 'Our drivers take the Hindon Elevated Road straight down to the UP Gate / NH-9 corridor, cutting out all internal city signals and reaching New Delhi Station in ~40 minutes and IGI T3 in ~55 minutes.' },
-      { question: 'Can I book an outstation cab from Vasundhara to Haridwar, Rishikesh or Agra?', answer: 'Yes, outstation sedans (₹11/km), SUVs (₹15/km), and Tempo Travellers (from ₹24/km) pick up right from your Vasundhara home and join the Delhi-Meerut Expressway in minutes.' },
+      { question: 'Can I book an outstation cab from Vasundhara to Haridwar, Rishikesh or Agra?', answer: 'Yes, outstation sedans (₹11/km), SUVs (₹15/km), and Tempo Travellers (from ₹25/km) pick up right from your Vasundhara home and join the Delhi-Meerut Expressway in minutes.' },
       { question: 'Are wedding cars and group Tempo Travellers available in Vasundhara?', answer: 'Yes, we supply decorated wedding sedans/SUVs and 12 to 26 seater Tempo Travellers for wedding venues along Link Road, Vasundhara, and Vaishali.' },
     ],
     relatedCities: ['sahibabad', 'vaishali', 'indirapuram', 'ghaziabad'],

@@ -634,7 +634,7 @@ export function generateDefinitionContent(term, context = {}) {
     'tempo_traveller': {
       term: 'Tempo Traveller',
       definition: 'A tempo traveller is a large passenger vehicle with 12 to 26 seats, commonly used in India for group travel, pilgrimages, and family trips. It features pushback seats, AC, and ample luggage space.',
-      example: 'Triveni Cabs™ offers tempo travellers from ₹24/km with professional drivers for outstation and local trips.'
+      example: 'Triveni Cabs™ offers tempo travellers from ₹25/km with professional drivers for outstation and local trips.'
     },
     'airport_transfer': {
       term: 'Airport Transfer Service',

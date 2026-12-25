@@ -314,7 +314,7 @@ export default function BestTimeClient({ data, relatedDestinations }) {
             {/* Large first card */}
             {[
               { name: 'Sedan', sub: 'Dzire / Etios', seats: '4', perKm: 'Rs 11', popular: false },
-              { name: 'SUV', sub: 'Innova / Ertiga', seats: '6-7', perKm: 'Rs 14', popular: true },
+              { name: 'SUV', sub: 'Innova / Ertiga', seats: '6-7', perKm: 'Rs 15', popular: true },
               { name: 'Tempo', sub: '12-Seater AC', seats: '12', perKm: 'Rs 20', popular: false },
             ].map((v, i) => (
               <ScrollReveal key={i} stagger={i * 80}>

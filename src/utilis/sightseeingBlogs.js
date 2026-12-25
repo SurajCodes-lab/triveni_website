@@ -7182,7 +7182,7 @@ export const sightseeingBlogPosts = [
             <li>✓ Seating: 12 comfortable seats</li>
             <li>✓ Features: AC, music system</li>
             <li>✓ Luggage: Large carrier space</li>
-            <li>✓ Rate: ₹24/km</li>
+            <li>✓ Rate: ₹25/km</li>
             <li>✓ Ideal trips: Family functions</li>
           </ul>
         </div>
@@ -8660,7 +8660,7 @@ export const sightseeingBlogPosts = [
           <ul class="space-y-2 text-gray-700">
             <li><strong>Best For:</strong> Teams of 8-10 people</li>
             <li><strong>Features:</strong> AC, push-back seats, music</li>
-            <li><strong>Rate:</strong> ₹24/km</li>
+            <li><strong>Rate:</strong> ₹25/km</li>
             <li><strong>Ideal:</strong> Small team outings</li>
           </ul>
         </div>

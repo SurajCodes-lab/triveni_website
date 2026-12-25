@@ -88,7 +88,7 @@ export const guide = {
       { place: 'Shimla', distance: '340 km', time: '7.5 hrs', road: 'NH-44, NH-5 via Kalka', one: '₹3,740', two: '₹7,480' },
       { place: 'Manali', distance: '400 km', time: '9 hrs', road: 'NH-44, NH-3 via Mandi', one: '₹4,400', two: '₹8,800' },
     ],
-    footnote: 'Two-day fare = the greater of twice the one-way fare or 2 × 300 km × ₹11. Himachal entry tax, tolls and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km on the same rules.',
+    footnote: 'Two-day fare = the greater of twice the one-way fare or 2 × 300 km × ₹11. Himachal entry tax, tolls and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹25/km on the same rules.',
   },
 
   sections: [

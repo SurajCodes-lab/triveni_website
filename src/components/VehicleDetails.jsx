@@ -105,7 +105,7 @@ const VehicleDetails = ({ slug }) => {
 
   const seatingOptions = {
     "tempo-traveller": [
-      { seats: 12, priceMultiplier: 1, popular: false, rate: "₹24/km", localRate: "₹6,000-7,500/Day" },
+      { seats: 12, priceMultiplier: 1, popular: false, rate: "₹25/km", localRate: "₹6,000-7,500/Day" },
       { seats: 16, priceMultiplier: 1.09, popular: false, rate: "₹25/km", localRate: "₹7,500-8,500/Day" },
       { seats: 17, priceMultiplier: 1.13, popular: true, rate: "₹25/km", localRate: "₹9,000-10,500/Day" },
       { seats: 20, priceMultiplier: 1.17, popular: false, rate: "₹31/km", localRate: "₹9,000-10,000/Day" },

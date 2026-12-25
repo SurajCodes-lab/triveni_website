@@ -48,7 +48,7 @@ const faqCategories = [
       },
       {
         q: "Which car is best for a family trip — sedan or SUV?",
-        a: "For a family of 4 with moderate luggage, a sedan (Swift Dzire) is comfortable and budget-friendly at ₹11/km. For families of 5-7 or those with heavy luggage, an SUV (Innova/Ertiga) at ₹15/km provides more space and comfort. For groups of 8+, a Tempo Traveller at ₹24/km is the best value."
+        a: "For a family of 4 with moderate luggage, a sedan (Swift Dzire) is comfortable and budget-friendly at ₹11/km. For families of 5-7 or those with heavy luggage, an SUV (Innova/Ertiga) at ₹15/km provides more space and comfort. For groups of 8+, a Tempo Traveller at ₹25/km is the best value."
       },
       {
         q: "Are your vehicles AC and well-maintained?",

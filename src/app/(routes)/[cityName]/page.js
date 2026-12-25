@@ -904,7 +904,7 @@ export default function CityNamePage({ params }) {
           "@type": "HowToStep",
           "position": 3,
           "name": "Select Your Vehicle",
-          "text": "Choose from Sedan (₹11/km), SUV (₹15/km), Tempo Traveller (from ₹24/km), or Bus (from ₹30/km) based on group size."
+          "text": "Choose from Sedan (₹11/km), SUV (₹15/km), Tempo Traveller (from ₹25/km), or Bus (from ₹30/km) based on group size."
         },
         {
           "@type": "HowToStep",
@@ -997,7 +997,7 @@ export default function CityNamePage({ params }) {
           "brand": { "@type": "Brand", "name": "Triveni Cabs" },
           "offers": {
             "@type": "Offer",
-            // per-km starting rate parsed from the published label ("₹11/km", "from ₹24/km")
+            // per-km starting rate parsed from the published label ("₹11/km", "from ₹25/km")
             "price": String(vehicle.perKm || '').replace(/[^0-9]/g, '') || undefined,
             "priceCurrency": "INR",
             "availability": "https://schema.org/InStock",

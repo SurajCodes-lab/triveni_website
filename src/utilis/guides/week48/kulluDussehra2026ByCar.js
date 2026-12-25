@@ -129,7 +129,7 @@ export const guide = {
       eyebrow: 'Groups',
       heading: 'Which vehicle for a Kullu Dussehra trip?',
       paras: [
-        'A sedan is fine on the Chandigarh–Kullu road in October; for a family with luggage or anyone prone to car sickness in the gorge an Innova Crysta is more comfortable, at ₹18/km. Groups travel best in a Tempo Traveller, which at ₹24/km for twelve seats is cheaper per head than two cars and keeps everyone together for the valley day trips; the Delhi to Kullu tempo page quotes the group fares.',
+        'A sedan is fine on the Chandigarh–Kullu road in October; for a family with luggage or anyone prone to car sickness in the gorge an Innova Crysta is more comfortable, at ₹18/km. Groups travel best in a Tempo Traveller, which at ₹25/km for twelve seats is cheaper per head than two cars and keeps everyone together for the valley day trips; the Delhi to Kullu tempo page quotes the group fares.',
       ],
       link: { label: 'Delhi to Kullu by Tempo Traveller', href: '/tempo-traveller/delhi-to-kullu' },
     },

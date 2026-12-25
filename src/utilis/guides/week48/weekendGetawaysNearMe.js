@@ -166,7 +166,7 @@ export const guide = {
       heading: 'Should I book a one-way drop or a round trip for a weekend?',
       paras: [
         'For a weekend you almost always want the round trip: the same car and driver stay with you, take you to the sights, and bring you back on Sunday. A one-way drop is cheaper only when you are not coming back with the car, for example if you are driving out to Jaipur and flying home, or being collected by family. The one-way pages quote the single-drop fare for each corridor; the round-trip pages quote the two-day figure in the table above.',
-        'For groups the same rule applies: a Tempo Traveller round trip bills the greater of twice the one-way fare or 300 km per day at ₹24/km, so a two-day weekend is ₹13,800 for the whole group, and it makes sense to book it as a round trip and use the vehicle both days.',
+        'For groups the same rule applies: a Tempo Traveller round trip bills the greater of twice the one-way fare or 300 km per day at ₹25/km, so a two-day weekend is ₹13,800 for the whole group, and it makes sense to book it as a round trip and use the vehicle both days.',
       ],
       link: { label: 'Round-trip cab pages by destination', href: '/round-trip-cab' },
     },
@@ -214,7 +214,7 @@ export const guide = {
     { question: 'Can I do a hill station from Delhi in one night?', answer: 'You can, but it is thirteen to fourteen hours of driving for one evening. Mussoorie and Nainital are six to seven hours each way. Give the hills two nights and use a long weekend; for one night choose Agra, Neemrana, Haridwar or Rishikesh.' },
     { question: 'What is the best weekend getaway from Delhi in winter?', answer: 'Rajasthan and the Braj towns are at their best from October to March: Jaipur, Neemrana, Alwar, Bharatpur for the migratory birds, and Agra for a foggy Taj sunrise. For snow, Shimla and Kufri usually have it from late December.' },
     { question: 'What is the best weekend getaway from Delhi in summer?', answer: 'The hills: Mussoorie, Nainital, Kasauli, Shimla and Lansdowne from March to June, and Dharamshala for a long weekend. Rishikesh works until the monsoon closes the rafting season in early July.' },
-    { question: 'Do you charge extra on long weekends or festivals?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km, on a 300 km per day minimum. Long weekends simply need to be booked earlier because the fleet fills.' },
+    { question: 'Do you charge extra on long weekends or festivals?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹25/km, on a 300 km per day minimum. Long weekends simply need to be booked earlier because the fleet fills.' },
   ],
 
   related: [

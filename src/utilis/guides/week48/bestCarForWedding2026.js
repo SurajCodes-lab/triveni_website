@@ -212,7 +212,7 @@ export const guide = {
         { name: 'List the car moments', text: 'Bride’s entry, groom’s entry, the baraat, the vidai, guest transfers and airport runs. Each is a separate booking with its own vehicle.' },
         { name: 'Pick the bride’s sedan', text: 'Mercedes E-Class ₹18,000–25,000, BMW 5 Series ₹15,000–20,000 or Audi A6 ₹15,000–22,000; the S-Class, 7 Series or A8 for a grand entry. Book the same car as the doli for the vidai.' },
         { name: 'Pick the groom’s car and the baraat tempo', text: 'A BMW 3 Series, Audi A4 or Mercedes C-Class at ₹12,000–16,000, or a vintage jeep or Ambassador at ₹8,000–15,000, with a 17-seater DJ Tempo Traveller at ₹8,000–12,000 for the baraatis.' },
-        { name: 'Book the guest fleet at the ordinary rate card', text: 'Innova Crystas at ₹18/km and Tempo Travellers at ₹24/km, airport runs on the 4 hr / 40 km local package from ₹2,200.' },
+        { name: 'Book the guest fleet at the ordinary rate card', text: 'Innova Crystas at ₹18/km and Tempo Travellers at ₹25/km, airport runs on the 4 hr / 40 km local package from ₹2,200.' },
         { name: 'Fix the date, then the decoration', text: 'WhatsApp 7668570551 with the muhurat date, city and venue. Choose standard, premium ₹4,000 or royal ₹6,000 decoration per car, and ask for the overtime rate in writing.' },
       ],
     },

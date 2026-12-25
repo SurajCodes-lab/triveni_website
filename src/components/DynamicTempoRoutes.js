@@ -1285,7 +1285,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
                     <h3 className="font-bold text-slate-900 transition-colors group-hover:text-amber-600">
                       {origin} to {r.name}
                     </h3>
-                    <p className="text-xs text-slate-500">{r.type} • Tempo Traveller from ₹24/km</p>
+                    <p className="text-xs text-slate-500">{r.type} • Tempo Traveller from ₹25/km</p>
                   </div>
                   <ArrowRight className="ml-auto h-4 w-4 text-slate-400 transition-all group-hover:translate-x-1 group-hover:text-amber-500" />
                 </Link>

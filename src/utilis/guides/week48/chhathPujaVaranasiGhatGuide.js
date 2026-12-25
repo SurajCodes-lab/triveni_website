@@ -159,7 +159,7 @@ export const guide = {
     { question: 'Can a cab reach the ghats during Chhath?', answer: 'No. The old-city lanes are never open to cars, and on the afternoon of the 15th and the small hours of the 16th the police have in previous years closed the approaches, which is expected again in 2026. Cabs drop at Lanka for Assi, Godowlia for the central ghats and the Rajghat approach for the north; the rest is ten to twenty minutes on foot.' },
     { question: 'How do I reach Varanasi from Delhi for Chhath?', answer: 'By road it is about 820 km and twelve to fourteen hours via the Yamuna and Agra–Lucknow expressways, best broken at Lucknow. A sedan is ₹9,020 one-way, ₹18,040 for a four-day round trip. Flights land at Babatpur, 28 km from the ghats.' },
     { question: 'Can visitors watch Chhath on the ghats?', answer: 'Yes, the ghats are public. Stay off the bamboo platforms and the front steps, do not photograph the vratis in the water at close range, and be off the steps when the arghya begins. Rajghat and the northern ghats are easier for visitors than Dashashwamedh.' },
-    { question: 'Is there a festival surcharge on the cab?', answer: 'No. Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km on a 300 km per day minimum, tolls extra, on every date.' },
+    { question: 'Is there a festival surcharge on the cab?', answer: 'No. Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹25/km on a 300 km per day minimum, tolls extra, on every date.' },
   ],
 
   related: [

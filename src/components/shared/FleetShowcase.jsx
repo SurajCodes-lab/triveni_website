@@ -44,7 +44,7 @@ const defaultFleet = [
     capacity: '12-26',
     luggage: '10+ Bags',
     features: ['AC', 'Pushback Seats', 'LCD'],
-    startingPrice: '₹24/km',
+    startingPrice: '₹25/km',
     image: '/images/tempo/26_seater.jpg',
   },
 ];

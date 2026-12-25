@@ -451,7 +451,7 @@ export default function BlogPostPageClient({ post, tripCTA = null, relatedLinks 
           <InlineCTA
             theme="blog"
             headline="Planning This Trip? We Drive It Daily."
-            sub="Sedan ₹11/km · SUV ₹15/km · Tempo Traveller from ₹24/km. Fixed all-inclusive fares, no advance deposit."
+            sub="Sedan ₹11/km · SUV ₹15/km · Tempo Traveller from ₹25/km. Fixed all-inclusive fares, no advance deposit."
             context={`blog_${post.slug}`}
             waMessage={`Hi Triveni Cabs™, I read "${post.title}" on your blog and want to book a cab. Please share fares and availability.`}
           />

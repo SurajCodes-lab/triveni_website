@@ -35,7 +35,7 @@ export default function Page() {
       intro="Need to travel to another city? Triveni Cabs™ runs intercity outstation cabs from your doorstep to any destination across North India — one-way drops where you only pay for the onward journey, round-trip tours with a driver at your disposal, and multi-city holiday packages. One upfront fare covers fuel, driver, toll and AC for the whole route."
       fareChips={[
         { label: 'One-way Sedan', value: '₹11/km' },
-        { label: 'Round-trip SUV', value: '₹14–18/km' },
+        { label: 'Round-trip SUV', value: '₹15–18/km' },
         { label: 'Min 300 km/day', value: 'billed' },
       ]}
       serviceType="TaxiService"

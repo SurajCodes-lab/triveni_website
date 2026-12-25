@@ -99,7 +99,7 @@ export const guide = {
       { place: 'Nainital', from: 'Haridwar', distance: '250 km', time: '6 hrs', road: 'via Bijnor, Kashipur, Haldwani', sedan: '₹3,300' },
       { place: 'Auli', from: 'Rishikesh', distance: '280 km', time: '8–9 hrs', road: 'NH-7 to Joshimath', sedan: '₹3,300' },
     ],
-    footnote: 'Round trips bill per day: 300 km × ₹11 = ₹3,300 a day for a sedan. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km. Tolls, parking and Mussoorie eco-cess at actual.',
+    footnote: 'Round trips bill per day: 300 km × ₹11 = ₹3,300 a day for a sedan. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹25/km. Tolls, parking and Mussoorie eco-cess at actual.',
   },
 
   sections: [

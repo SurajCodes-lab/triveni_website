@@ -5,7 +5,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Cab Service India ₹11/km — 50+ Cities 4.9★ | Book Now'),
-  description: 'Outstation ₹11/km, airport ₹1,500+, wedding ₹15K+, tempo ₹24/km. 50+ cities, 10,000+ rides done. 24/7 support. Book in 2 min.',
+  description: 'Outstation ₹11/km, airport ₹1,500+, wedding ₹15K+, tempo ₹25/km. 50+ cities, 10,000+ rides done. 24/7 support. Book in 2 min.',
   keywords: [
     // Primary Service Keywords
     'cab services India',
@@ -74,7 +74,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Cab Service India ₹11/km — 50+ Cities, All Vehicle Types',
-    description: 'Outstation ₹11/km, airport ₹1,500+, wedding ₹15K+, tempo ₹24/km. 50+ cities, 10,000+ rides done. 24/7 support. Book in 2 min.',
+    description: 'Outstation ₹11/km, airport ₹1,500+, wedding ₹15K+, tempo ₹25/km. 50+ cities, 10,000+ rides done. 24/7 support. Book in 2 min.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'Triveni Cabs™',
@@ -91,7 +91,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Cab Service India ₹11/km — 50+ Cities 4.9★ | Book Now',
-    description: 'Outstation ₹11/km, airport ₹1,500+, wedding ₹15K+, tempo ₹24/km. 50+ cities, 10,000+ rides done. 24/7 support. Book in 2 min.',
+    description: 'Outstation ₹11/km, airport ₹1,500+, wedding ₹15K+, tempo ₹25/km. 50+ cities, 10,000+ rides done. 24/7 support. Book in 2 min.',
     images: ['/images/about/about_banner.webp'],
     creator: '@TriveniCabs',
     site: '@TriveniCabs'
@@ -149,7 +149,7 @@ export default function ServicesPage() {
         "name": "What are the rates for different vehicle types?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our rates are transparent and competitive: Sedan starts at ₹11/km, SUV at ₹15/km, Tempo Traveller from ₹24/km. Luxury buses and wedding cars have customized packages. All rates include professional driver, AC, and GPS tracking. No hidden charges."
+          "text": "Our rates are transparent and competitive: Sedan starts at ₹11/km, SUV at ₹15/km, Tempo Traveller from ₹25/km. Luxury buses and wedding cars have customized packages. All rates include professional driver, AC, and GPS tracking. No hidden charges."
         }
       },
       {

@@ -80,7 +80,7 @@ export const guide = {
       { item: 'Sedan, one-way', a: '₹9,020', b: '₹9,460', c: '₹9,020' },
       { item: 'Take it when', a: 'You want the shortest fast route, or plan to halt at Lucknow', b: 'You are driving overnight, or want the smoothest ride for older passengers', c: 'You mean to stop at the Sangam in Prayagraj' },
     ],
-    footnote: 'Sedan fares are distance × ₹11/km; an Ertiga is ₹15/km, an Innova Crysta ₹18/km, a Tempo Traveller ₹24/km. Tolls are extra at actual: the toll page for the corridor lists six FASTag plazas and about ₹830 for a car on the expressway route.',
+    footnote: 'Sedan fares are distance × ₹11/km; an Ertiga is ₹15/km, an Innova Crysta ₹18/km, a Tempo Traveller ₹25/km. Tolls are extra at actual: the toll page for the corridor lists six FASTag plazas and about ₹830 for a car on the expressway route.',
   },
 
   sections: [

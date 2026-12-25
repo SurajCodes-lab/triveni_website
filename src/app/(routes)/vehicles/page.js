@@ -78,7 +78,7 @@ const vehicleCategories = [
     description: "Comfortable 12-26 seater tempo travellers with luxury pushback seats, LED TV, and GPS tracking. Perfect for pilgrimages, corporate tours, and wedding parties.",
     capacity: "12-26 Passengers",
     luggage: "Ample Luggage Space",
-    priceStart: "₹24/km",
+    priceStart: "₹25/km",
     variants: ["12 Seater", "16 Seater", "17 Seater", "20 Seater Luxury", "26 Seater Maharaja"],
     features: ["AC", "Luxury Pushback Seats", "LED TV", "Music System", "GPS Tracking", "Charging Points"],
     image: "/images/tempo/17_seater.jpg",
@@ -180,7 +180,7 @@ export default function VehiclesPage() {
   const articleSchema = getArticleSchema({
     slug: 'vehicles',
     headline: 'Triveni Cabs™ Vehicle Fleet — Sedan, SUV, Tempo Traveller & Bus Hire',
-    description: 'Complete vehicle fleet for hire across India: sedan from ₹11/km, SUV from ₹15/km, tempo traveller from ₹24/km, bus from ₹30/km.',
+    description: 'Complete vehicle fleet for hire across India: sedan from ₹11/km, SUV from ₹15/km, tempo traveller from ₹25/km, bus from ₹30/km.',
     image: '/images/car/innova_crysta.jpg',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.faq-section .speakable-faq-first']
   });

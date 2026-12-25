@@ -62,7 +62,7 @@ function HeroSection() {
           <div className="flex items-center justify-center gap-3 sm:gap-5 mt-4 flex-wrap">
             <span className="text-lg sm:text-xl font-black text-white">Sedan <span className="text-[#FACF2D]">{'\u20B9'}11/km</span></span>
             <span className="w-1 h-1 rounded-full bg-white/40" />
-            <span className="text-lg sm:text-xl font-black text-white">SUV <span className="text-[#FACF2D]">{'\u20B9'}14/km</span></span>
+            <span className="text-lg sm:text-xl font-black text-white">SUV <span className="text-[#FACF2D]">{'\u20B9'}15/km</span></span>
             <span className="w-1 h-1 rounded-full bg-white/40" />
             <span className="text-lg sm:text-xl font-black text-white">Tempo <span className="text-[#FACF2D]">{'\u20B9'}20/km</span></span>
           </div>
@@ -233,7 +233,7 @@ const SERVICES = [
   {
     title: 'Tempo Traveller',
     desc: '12-26 seater for family & groups',
-    price: 'From ₹24/km',
+    price: 'From ₹25/km',
     icon: Users,
     href: '/tempo-traveller',
     gradient: 'from-amber-500 to-orange-600',

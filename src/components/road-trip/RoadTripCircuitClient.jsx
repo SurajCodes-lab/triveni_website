@@ -298,7 +298,7 @@ export default function RoadTripCircuitClient({ trip, relatedTrips }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
             {[
               { name: 'Sedan', sub: 'Swift Dzire / Etios', fare: trip.totalCost.sedan, seats: '4', perKm: '\u20B911/km', popular: false, img: '/images/car/swift_dzire.jpg' },
-              { name: 'SUV', sub: 'Innova / Ertiga', fare: trip.totalCost.suv, seats: '6-7', perKm: '\u20B914/km', popular: true, img: '/images/car/innova_crysta.jpg' },
+              { name: 'SUV', sub: 'Innova / Ertiga', fare: trip.totalCost.suv, seats: '6-7', perKm: '\u20B915/km', popular: true, img: '/images/car/innova_crysta.jpg' },
             ].map((v, i) => (
               <ScrollReveal key={i} stagger={i * 80}>
                 <div className={`relative rounded-2xl overflow-hidden ${v.popular ? 'ring-2 ring-amber-400/60 shadow-2xl shadow-amber-500/20' : 'ring-1 ring-white/10'}`}>

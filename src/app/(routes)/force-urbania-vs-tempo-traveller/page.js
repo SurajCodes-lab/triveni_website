@@ -39,7 +39,7 @@ export default function Page() {
       rightName="Tempo Traveller"
       rows={[
         { label: 'Seating options', left: '10 / 12 / 13 / 17 seater', right: '12 / 16 / 17 / 20 / 26 seater' },
-        { label: 'Starting price', left: '₹36/km', right: '₹24/km' },
+        { label: 'Starting price', left: '₹36/km', right: '₹25/km' },
         { label: 'Cabin comfort', left: 'Premium, car-like', right: 'Functional, rugged' },
         { label: 'Ride quality (highway)', left: 'Smoother, quieter', right: 'Firmer, noisier' },
         { label: 'Largest group size', left: '17 seater', right: '26 seater' },
@@ -53,7 +53,7 @@ export default function Page() {
       verdict="Choose the Force Urbania when comfort matters most — premium outstation tours, corporate groups, family trips and long highway runs where a quieter, smoother cabin makes the journey part of the experience. Choose the Tempo Traveller when you have a larger group (up to 26) or a tighter budget and need rugged, reliable transport that handles hills and rough roads well. Both are chauffeur-driven, AC and available from ₹20–24/km with fuel and driver included. Tell us your group size and route and we will recommend the right one — call 7668570551."
       faqs={[
         { question: 'Is the Force Urbania more comfortable than a Tempo Traveller?', answer: 'Yes, for most people. The Urbania has a more refined, car-like cabin with better ride quality and lower noise on the highway. The Tempo Traveller is more functional and firmer-riding, but extremely reliable and available in larger sizes up to 26 seats.' },
-        { question: 'Which is cheaper — Urbania or Tempo Traveller?', answer: 'The Tempo Traveller starts lower at ₹24/km versus the Urbania at ₹36/km. For a large group of 20–26, a single Tempo Traveller is usually cheaper than splitting into two smaller Urbanias. For a premium group of 10–17, the Urbania gives more comfort per rupee.' },
+        { question: 'Which is cheaper — Urbania or Tempo Traveller?', answer: 'The Tempo Traveller starts lower at ₹25/km versus the Urbania at ₹36/km. For a large group of 20–26, a single Tempo Traveller is usually cheaper than splitting into two smaller Urbanias. For a premium group of 10–17, the Urbania gives more comfort per rupee.' },
         { question: 'Which is better for hilly trips like Manali or Char Dham?', answer: 'The Tempo Traveller is the proven choice for hills — rugged, high-torque and widely available in mountain regions. The Urbania also handles hills well and is more comfortable, but for Char Dham yatra by tempo traveller we most often recommend the Tempo Traveller for reliability and group size.' },
         { question: 'What sizes do the Urbania and Tempo Traveller come in?', answer: 'Force Urbania: 10, 12, 13 and 17 seater. Tempo Traveller: 12, 16, 17, 20 and 26 seater. If you have 18–26 people, the Tempo Traveller is your option; the Urbania maxes out at 17 seats.' },
         { question: 'Are both vehicles chauffeur-driven?', answer: 'Yes. Triveni Cabs™ rents both the Urbania and Tempo Traveller chauffeur-driven only — fuel, driver and AC are included in the per-km fare. We do not offer self-drive on group vehicles.' },

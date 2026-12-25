@@ -1,4 +1,5 @@
 import { cancellationShort } from '@/lib/seo/cancellation-policy';
+import { rateFrom } from './groupVehicleRates';
 // Centralized icon imports for better bundle optimization
 import {
     Car,
@@ -893,7 +894,7 @@ import {
       image: "/images/tempo/17_seater.jpg",
       imageAlt: "AC tempo traveller with pushback seats - 12 to 26 seater options available for pilgrimages, weddings, and group tours",
       seating: "12-26 passengers",
-      perKm: "from ₹24/km",
+      perKm: `from ₹${rateFrom('deluxe', 12)}/km`,
       rating: "4.7",
       reviews: "110",
       driverCharges: "₹500 (Per Day)",

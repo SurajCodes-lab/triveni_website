@@ -262,7 +262,7 @@ export async function generateMetadata({ params }) {
 
     return {
       // Week 49 (Workstream E, plan action 8): the title answers the booking
-      // question with the rate card's day price for a 12-seater (₹24/km on the
+      // question with the rate card's day price for a 12-seater (₹25/km on the
       // 300 km minimum, ₹6,900) instead of the per-kilometre range the page
       // showed before, which did not match the rate card. Title under 60 chars.
       title: tightenTitle(`Tempo Traveller in ${cityData.name} ${rupees(OUTSTATION_MIN_KM * PER_KM.tempo)} a Day, 12-Seater | Hire`),

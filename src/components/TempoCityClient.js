@@ -43,7 +43,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white">
-      <SetStickyCta price="From ₹24/km" label={`${data.city} Tempo Traveller`} whatsappText={`Hi, I want to book a Tempo Traveller in ${data.city}. Please share availability and fare.`} />
+      <SetStickyCta price="From ₹25/km" label={`${data.city} Tempo Traveller`} whatsappText={`Hi, I want to book a Tempo Traveller in ${data.city}. Please share availability and fare.`} />
       {/* ============================================ */}
       {/* HERO SECTION - City Specific */}
       {/* ============================================ */}
@@ -824,7 +824,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
                     </span>
                     <span className="font-bold text-gray-900">
                       {cityData.name} to {formatDestinationForDisplay(dest.name)}
-                      <span className="block text-xs font-medium text-gray-500">Tempo Traveller • from ₹24/km</span>
+                      <span className="block text-xs font-medium text-gray-500">Tempo Traveller • from ₹25/km</span>
                     </span>
                   </span>
                   <ArrowRight className="w-5 h-5 text-amber-500 group-hover:translate-x-1 transition-transform" />
@@ -893,7 +893,7 @@ export default function TempoCityClient({ data, planningGuide = null }) {
           <p className="text-gray-700 leading-relaxed">
             Looking for a tempo traveller in {cityData.name}? Triveni Cabs™ offers 12 to 26 seater AC tempo travellers
             with professional drivers for outstation trips, local sightseeing, pilgrimages, corporate events, and weddings
-            from {cityData.name}. {cityData.description} Our outstation rates start from <strong>₹24/km</strong> and local
+            from {cityData.name}. {cityData.description} Our outstation rates start from <strong>₹25/km</strong> and local
             day packages from <strong>₹6,000/day</strong>.
           </p>
           <p className="text-gray-700 leading-relaxed">

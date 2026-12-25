@@ -39,8 +39,8 @@ export default function Page() {
       intro="Whatever city you're in, Triveni Cabs™ brings a clean, air-conditioned cab and a background-verified driver straight to your doorstep. Tell us your pickup point and drop — you get a confirmed, all-inclusive fare in two minutes. No surge pricing, no meter surprises, no waiting on a street corner."
       fareChips={[
         { label: 'Sedan (Dzire/Etios)', value: '₹11/km' },
-        { label: 'SUV (Ertiga/Innova)', value: '₹14–18/km' },
-        { label: 'Tempo Traveller', value: '₹24/km' },
+        { label: 'SUV (Ertiga/Innova)', value: '₹15–18/km' },
+        { label: 'Tempo Traveller', value: '₹25/km' },
       ]}
       serviceType="TaxiService"
       faqs={[

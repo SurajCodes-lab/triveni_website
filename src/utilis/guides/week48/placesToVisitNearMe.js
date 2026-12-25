@@ -125,7 +125,7 @@ export const guide = {
       { place: 'Nainital', ring: 'Within 300 km', distance: '300 km', time: '6.5–7 hrs', day: 'Two nights', fare: '₹3,300 one-way' },
       { place: 'Kasauli', ring: 'Within 300 km', distance: '300 km', time: '5.5–6 hrs', day: 'One or two nights', fare: '₹3,300 one-way' },
     ],
-    footnote: 'Round trips bill per day: a same-day return or two days is ₹6,600 for a sedan. Tolls, parking and monument tickets are extra. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km on the same rules.',
+    footnote: 'Round trips bill per day: a same-day return or two days is ₹6,600 for a sedan. Tolls, parking and monument tickets are extra. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹25/km on the same rules.',
   },
 
   sections: [

@@ -16,7 +16,7 @@ export function buildEventVehicleMetadata(slug) {
   const d = eventVehicles[slug];
   const url = `${SITE_URL}/${d.slug}`;
   // Week 54: wrapped so the rendered <title> respects DISPLAY_BUDGET (58).
-  // "Tempo Traveller for Events on Rent ₹24/km | AC + Coordinator" is 60.
+  // "Tempo Traveller for Events on Rent ₹25/km | AC + Coordinator" is 60.
   const title = tightenTitle(`${d.name} on Rent ${d.priceFrom} | AC + Coordinator`);
   const description = tightenDescription(`${d.tagline}. ${d.seating}, dedicated event coordinator, GST invoice, 24/7 support. Weddings, corporate events & festivals. Call 7668570551.`);
   const ogTitle = `${d.name} — ${d.seating}, From ${d.priceFrom} | Triveni Cabs™`;

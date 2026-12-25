@@ -1839,7 +1839,7 @@ export const blogPosts30 = [
     slug: "tempo-traveller-12-seater-vs-17-seater-mileage-comfort-booking-math",
     title: "Tempo Traveller 12-Seater vs 17-Seater: Mileage, Comfort, Booking Math",
     excerpt: "Per-pax cost math + hill-road performance + AC duct reach + luggage space. Pick the right tempo size for your group.",
-    relatedTours: [{ id: "tempo", name: "Tempo Traveller", slug: "tempo-traveller", city: "delhi", price: "₹24/km" }],
+    relatedTours: [{ id: "tempo", name: "Tempo Traveller", slug: "tempo-traveller", city: "delhi", price: "₹25/km" }],
     relatedDestinations: [{ name: "Delhi", slug: "delhi", type: "city" }],
     primaryCTA: { text: "Book Tempo Traveller", url: "/tempo-traveller", description: "12-seater ₹25/km on the rate card; 17-seater and larger quoted on request per seater", price: "From ₹28/km" },
     content: `

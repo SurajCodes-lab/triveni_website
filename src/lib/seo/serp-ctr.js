@@ -498,7 +498,7 @@ export function enrichRouteWithToll(route, slug) {
  * "Delhi Cab ₹11/km" to "Taxi Service in Delhi".
  *
  * Every rupee figure is either a value calcFares derives from the published
- * rate card (Sedan ₹11/km, SUV ₹15/km, Tempo ₹24/km, local 4 hr/40 km ₹2,200)
+ * rate card (Sedan ₹11/km, SUV ₹15/km, Tempo ₹25/km, local 4 hr/40 km ₹2,200)
  * or a measured toll from /toll-cost. Nothing is estimated for the snippet.
  *
  * Tier A (measured toll available): sedan fare + car toll.
@@ -1137,7 +1137,7 @@ export function buildAttractionBlogMeta({
  *               page from oneWayCabData ("Delhi to Manali from ₹5,940"), or
  *               when no route resolves, the published per-km rate card the
  *               template's CTA prints (Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km,
- *               Tempo ₹24/km), chosen by the vehicle the post is about.
+ *               Tempo ₹25/km), chosen by the vehicle the post is about.
  *
  * Variants run longest-first inside DISPLAY_BUDGET (58): full hook, hook cut on
  * a word boundary, description-noun hook, no hook; the price survives every
@@ -1154,7 +1154,7 @@ export function buildAttractionBlogMeta({
 
 /** Published per-km rate card, keyed by the vehicle a post is about. */
 const RATE_CARD = [
-  { test: /tempo|traveller|urbania|seater/i, vehicle: 'Tempo', name: 'Tempo Traveller', rate: '₹24/km' },
+  { test: /tempo|traveller|urbania|seater/i, vehicle: 'Tempo', name: 'Tempo Traveller', rate: '₹25/km' },
   { test: /innova|crysta/i, vehicle: 'Innova', name: 'Innova', rate: '₹18/km' },
   { test: /\bsuv\b|scorpio|ertiga|fortuner|xuv/i, vehicle: 'SUV', name: 'SUV', rate: '₹15/km' },
 ];

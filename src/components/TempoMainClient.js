@@ -243,7 +243,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      <SetStickyCta price="From ₹24/km" label="Tempo Traveller Hire" whatsappText="Hi, I want to book a Tempo Traveller. Please share availability and fare." />
+      <SetStickyCta price="From ₹25/km" label="Tempo Traveller Hire" whatsappText="Hi, I want to book a Tempo Traveller. Please share availability and fare." />
       {jsonLd && (
         <script
           type="application/ld+json"
@@ -282,7 +282,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
               </h1>
               <p className="speakable-lead mt-5 max-w-xl text-base leading-relaxed text-slate-300/90 sm:text-lg">
                 Hire a 12, 17, 20, or 26 seater AC tempo traveller with an
-                experienced driver from just ₹24/km across Delhi NCR, Agra,
+                experienced driver from just ₹25/km across Delhi NCR, Agra,
                 Jaipur, Himachal, and the Chardham circuit. Fuel, driver, and AC
                 are included, with transparent pricing and 24/7 support.
               </p>

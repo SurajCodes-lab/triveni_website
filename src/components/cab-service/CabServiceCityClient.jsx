@@ -56,7 +56,7 @@ export default function CabServiceCityClient({ data, relatedCities, reviewCount 
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACF2D] to-amber-300">Cab Service</span>
               </h1>
               <p className="text-white/70 mt-4 text-sm sm:text-base max-w-lg leading-relaxed">{data.tagline}</p>
-              <p className="speakable-lead text-white/70 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">Cab service in {data.city} starts from {'₹'}{cheapest}, with Sedan from {'₹'}11/km and SUV from {'₹'}14/km. Triveni Cabs™ offers local taxi, outstation cabs, airport transfers and railway station pickup 24/7 with verified, GPS-tracked drivers and no surge pricing. Book in under 2 minutes on 7668570551.</p>
+              <p className="speakable-lead text-white/70 mt-4 text-sm sm:text-base max-w-xl leading-relaxed">Cab service in {data.city} starts from {'₹'}{cheapest}, with Sedan from {'₹'}11/km and SUV from {'₹'}15/km. Triveni Cabs™ offers local taxi, outstation cabs, airport transfers and railway station pickup 24/7 with verified, GPS-tracked drivers and no surge pricing. Book in under 2 minutes on 7668570551.</p>
 
               {/* Week 61: the engine serves the city's hub page for "taxi service in {city}";
                   name it as the answer page, with the search phrase as the anchor. */}

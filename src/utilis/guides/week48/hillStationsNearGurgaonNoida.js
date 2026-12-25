@@ -99,7 +99,7 @@ export const guide = {
       { place: 'Dharamshala', noida: '520 km · 10 hrs', gurgaon: '500 km · 9.5 hrs', road: 'NH-44, NH-503 via Una', sedan: '₹11,000–11,440' },
       { place: 'Manali', noida: '580 km · 11 hrs', gurgaon: '560 km · 11 hrs', road: 'NH-44, NH-3 via Mandi', sedan: '₹12,320–12,760' },
     ],
-    footnote: 'Three-day fare = the greater of the actual round-trip distance or 3 × 300 km, at ₹11/km; where the two cities differ, the range runs from the Gurgaon figure to the Noida figure. Tolls, Himachal or Uttarakhand entry and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹24/km on the same rules.',
+    footnote: 'Three-day fare = the greater of the actual round-trip distance or 3 × 300 km, at ₹11/km; where the two cities differ, the range runs from the Gurgaon figure to the Noida figure. Tolls, Himachal or Uttarakhand entry and parking at actual. Ertiga ₹15/km, Innova Crysta ₹18/km, Tempo Traveller ₹25/km on the same rules.',
   },
 
   sections: [

@@ -172,7 +172,7 @@ export const guide = {
     { question: 'When should I arrive in Varanasi for Dev Deepawali?', answer: 'On the 22nd or 23rd. Hotels are full for the week, the roads slow from the 23rd, and the day before gives you the Vishwanath corridor and a normal aarti. Leave on the 25th or 26th; the morning after is the quietest and most beautiful hour.' },
     { question: 'How much does a boat cost on Dev Deepawali?', answer: 'Several times the normal aarti-boat rate, set by the boatmen and the hotels, and rising as the date approaches. There is no fixed price; booking in early November through a hotel or a known boatman is the only way to keep it sensible.' },
     { question: 'Is Chhath Puja in Varanasi close to Dev Deepawali?', answer: 'Yes. Chhath falls on 13–16 November 2026, eight days earlier, on the same ghats but at dawn rather than dusk. Some visitors stay for both; the Chhath ghat guide covers the earlier festival.' },
-    { question: 'Is there a festival surcharge on the cab?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km on a 300 km per day minimum, tolls extra. Dev Deepawali week books out early.' },
+    { question: 'Is there a festival surcharge on the cab?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹25/km on a 300 km per day minimum, tolls extra. Dev Deepawali week books out early.' },
   ],
 
   related: [

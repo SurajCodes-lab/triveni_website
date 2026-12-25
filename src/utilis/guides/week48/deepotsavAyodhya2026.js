@@ -173,7 +173,7 @@ export const guide = {
     { question: 'When should I leave Ayodhya after Deepotsav?', answer: 'Either stay the night and leave after Hanuman Garhi in the morning, or wait until after eleven and drive to Lucknow by midnight. Leaving at nine, when the show ends, means two hours in the exit crowd. Driving to Delhi the same night is not recommended.' },
     { question: 'Can I do Ram Mandir darshan during Deepotsav?', answer: 'Yes. Darshan runs in slots through the day. The 8th, Diwali, is the better day for it; on the 7th the town and the cordons are on the river. Evening aarti passes are limited and released by the trust.' },
     { question: 'Where do I stay if Ayodhya hotels are full?', answer: 'Faizabad, seven kilometres from the ghats, has most of the district’s rooms. Lucknow, 135 km away, is the fallback with real capacity. Dharamshalas near the ghats book months ahead.' },
-    { question: 'Is there a Diwali surcharge on the cab?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹24/km on a 300 km per day minimum, tolls extra. Deepotsav week simply books out early.' },
+    { question: 'Is there a Diwali surcharge on the cab?', answer: 'No. The rate card is the same on every date: Sedan ₹11/km, SUV ₹15/km, Innova ₹18/km, Tempo Traveller ₹25/km on a 300 km per day minimum, tolls extra. Deepotsav week simply books out early.' },
   ],
 
   related: [
