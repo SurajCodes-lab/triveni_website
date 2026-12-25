@@ -631,7 +631,7 @@ export const corporateFAQs = [
   },
   {
     question: 'What is the cost difference vs Ola/Uber for business?',
-    answer: 'Dedicated corporate cab is typically 20-30% cheaper than Ola/Uber for the same volume because there is no surge pricing, no cancellation losses, and you negotiate fixed monthly rates. For 50+ employees on regular shifts, savings often exceed Rs 80,000-1,20,000 per month vs aggregator platforms.'
+    answer: 'Dedicated corporate cab is usually cheaper than aggregators for the same volume because there is no surge pricing, no cancellation losses, and you negotiate a fixed monthly rate rather than paying a per-ride market price. The saving grows with volume and regular shifts; we quote it against your actual routes and headcount rather than a blanket figure.'
   },
   {
     question: 'Do you provide MIS reports and analytics dashboards for HR?',
