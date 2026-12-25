@@ -1,43 +1,66 @@
-import { PER_KM, OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { PER_KM, OUTSTATION_MIN_KM, fareFor, rupees } from '@/utilis/pricing';
+import { rateFrom } from '@/utilis/groupVehicleRates';
 /**
  * Cost/Fare Guide Blog Posts - SEO Optimized Content
  * 10 blogs covering pricing, fare guides, and cost breakdowns
  * Format matches existing blog structure with HTML content
  */
 
-const costBlogs = [
-  {
-    id: 'cost-1',
-    slug: 'delhi-to-agra-cab-fare-guide-2026',
-    title: 'Delhi to Agra Cab Fare Guide 2026: Complete Cost Breakdown',
-    excerpt: 'Complete Delhi to Agra taxi fare guide for 2026. Sedan, SUV, Tempo Traveller rates. Toll costs, route options, and money-saving tips. Book from ₹2,800.',
-    relatedTours: [
-      { id: 'agra', name: 'Delhi to Agra Same Day Tour', slug: 'agra-same-day-tour', city: 'delhi', price: '₹3,500' },
-      { id: 'taj', name: 'Taj Mahal Day Tour', slug: 'taj-mahal-private-tour-from-delhi', city: 'delhi', price: '₹3,500' }
-    ],
-    relatedDestinations: [
-      { name: 'Agra', slug: 'agra', type: 'city' },
-      { name: 'Delhi', slug: 'delhi', type: 'city' }
-    ],
-    primaryCTA: { text: 'Book Delhi to Agra Cab', url: '/sightseeing/agra', description: 'Same-day Agra tour with AC cab', price: 'From ₹2,800' },
-    content: `
-      <p>Planning a trip from <strong>Delhi to Agra</strong>? Understanding cab fares in advance helps you budget better and avoid overpaying. This comprehensive <a href="/sightseeing/agra" class="text-blue-600 hover:underline font-semibold">Delhi to Agra cab fare guide</a> covers every vehicle type, route option, and cost factor for 2026.</p>
+// Every fare below is DERIVED from the pricing engine at module load — never a
+// typed literal. A rate-card change propagates here automatically, exactly like
+// the Week-63 route blogs. Per-km rates for the rate-card column:
+const SEDAN_KM = `₹${PER_KM.sedan}/km`;
+const ERTIGA_KM = `₹${PER_KM.ertiga}/km`;
+const INNOVA_KM = `₹${PER_KM.innova}/km`;
+const TEMPO_PERKM = rateFrom('deluxe', 12);   // number — 12-seater deluxe floor
+const TEMPO_KM = `₹${TEMPO_PERKM}/km`;
 
-      <h2>Delhi to Agra Cab Fare Chart 2026</h2>
-      <table class="w-full my-6 border-collapse border border-gray-300">
+// One-way / round-trip totals from fareFor(); rupees() already prepends ₹, so
+// it is used WITHOUT a leading ₹ to avoid a doubled sign.
+const ow = (km, v) => rupees(fareFor(km, v).amount);
+const rt = (km, v) => rupees(fareFor(km, v).amount * 2);
+// Tempo travellers and buses are billed both ways, so the one-way and the
+// round-trip figure are the same: the full return distance (min 300 km/day) at
+// the 12-seater deluxe rate.
+const tempoBothWays = (km) => rupees(Math.max(km * 2, OUTSTATION_MIN_KM) * TEMPO_PERKM);
+
+// A derived three-column fare chart for an outstation route of `km` one-way.
+const fareChart = (km) => `<table class="w-full my-6 border-collapse border border-gray-300">
         <thead><tr class="bg-gray-100">
-          <th class="border border-gray-300 p-3 text-left">Vehicle Type</th>
+          <th class="border border-gray-300 p-3 text-left">Vehicle</th>
           <th class="border border-gray-300 p-3 text-left">One Way</th>
           <th class="border border-gray-300 p-3 text-left">Round Trip</th>
           <th class="border border-gray-300 p-3 text-left">Rate/km</th>
         </tr></thead>
         <tbody>
-          <tr><td class="border border-gray-300 p-3">Sedan (Dzire/Etios)</td><td class="border border-gray-300 p-3">₹2,800-3,200</td><td class="border border-gray-300 p-3">₹3,500-4,500</td><td class="border border-gray-300 p-3">₹9-10</td></tr>
-          <tr><td class="border border-gray-300 p-3">Ertiga (7-seater)</td><td class="border border-gray-300 p-3">₹3,500-4,000</td><td class="border border-gray-300 p-3">₹4,500-5,500</td><td class="border border-gray-300 p-3">₹11-12</td></tr>
-          <tr><td class="border border-gray-300 p-3">Innova Crysta</td><td class="border border-gray-300 p-3">₹4,500-5,500</td><td class="border border-gray-300 p-3">₹6,000-7,500</td><td class="border border-gray-300 p-3">₹18</td></tr>
-          <tr><td class="border border-gray-300 p-3">Tempo Traveller (12-seat)</td><td class="border border-gray-300 p-3">₹7,000-8,000</td><td class="border border-gray-300 p-3">₹9,000-11,000</td><td class="border border-gray-300 p-3">₹18-20</td></tr>
+          <tr><td class="border border-gray-300 p-3">Sedan (Dzire/Etios)</td><td class="border border-gray-300 p-3">${ow(km, 'sedan')}</td><td class="border border-gray-300 p-3">${rt(km, 'sedan')}</td><td class="border border-gray-300 p-3">${SEDAN_KM}</td></tr>
+          <tr><td class="border border-gray-300 p-3">Ertiga</td><td class="border border-gray-300 p-3">${ow(km, 'ertiga')}</td><td class="border border-gray-300 p-3">${rt(km, 'ertiga')}</td><td class="border border-gray-300 p-3">${ERTIGA_KM}</td></tr>
+          <tr><td class="border border-gray-300 p-3">Innova Crysta</td><td class="border border-gray-300 p-3">${ow(km, 'innova')}</td><td class="border border-gray-300 p-3">${rt(km, 'innova')}</td><td class="border border-gray-300 p-3">${INNOVA_KM}</td></tr>
+          <tr><td class="border border-gray-300 p-3">Tempo Traveller (12-seat)</td><td class="border border-gray-300 p-3">${tempoBothWays(km)}</td><td class="border border-gray-300 p-3">${tempoBothWays(km)} <span class="text-xs text-gray-500">(billed both ways)</span></td><td class="border border-gray-300 p-3">${TEMPO_KM}</td></tr>
         </tbody>
-      </table>
+      </table>`;
+
+const costBlogs = [
+  {
+    id: 'cost-1',
+    slug: 'delhi-to-agra-cab-fare-guide-2026',
+    title: 'Delhi to Agra Cab Fare Guide 2026: Complete Cost Breakdown',
+    excerpt: `Complete Delhi to Agra taxi fare guide for 2026 on the published per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. Route options, what the all-inclusive fare covers, and the live total on the booking page.`,
+    relatedTours: [
+      { id: 'agra', name: 'Delhi to Agra Same Day Tour', slug: 'agra-same-day-tour', city: 'delhi', price: 'On request' },
+      { id: 'taj', name: 'Taj Mahal Day Tour', slug: 'taj-mahal-private-tour-from-delhi', city: 'delhi', price: 'On request' }
+    ],
+    relatedDestinations: [
+      { name: 'Agra', slug: 'agra', type: 'city' },
+      { name: 'Delhi', slug: 'delhi', type: 'city' }
+    ],
+    primaryCTA: { text: 'Book Delhi to Agra Cab', url: '/sightseeing/agra', description: 'Same-day Agra tour with AC cab', price: `From ${ow(230, 'sedan')}` },
+    content: `
+      <p>Planning a trip from <strong>Delhi to Agra</strong>? Understanding cab fares in advance helps you budget better and avoid overpaying. This comprehensive <a href="/sightseeing/agra" class="text-blue-600 hover:underline font-semibold">Delhi to Agra cab fare guide</a> covers every vehicle type, route option, and cost factor for 2026.</p>
+
+      <h2>Delhi to Agra Cab Fare Chart 2026</h2>
+      ${fareChart(230)}
+      <p>Every figure above is computed from the published per-km rate card and the <strong>${OUTSTATION_MIN_KM} km per day outstation minimum</strong>: a short run like Delhi to Agra (about 210-230 km by road) is billed on ${OUTSTATION_MIN_KM} km rather than the shorter actual distance, and tempo travellers are billed both ways. Fuel, driver, tolls and GST are all included; the live all-inclusive total is on the <a href="/one-way-cab/delhi-to-agra" class="text-blue-600 hover:underline font-semibold">Delhi to Agra booking page</a>.</p>
 
       <h2>Route Options & Distance</h2>
       <h3>Route 1: Yamuna Expressway (Recommended)</h3>
@@ -76,20 +99,19 @@ const costBlogs = [
       <table class="w-full my-6 border-collapse border border-gray-300">
         <thead><tr class="bg-gray-100">
           <th class="border border-gray-300 p-3 text-left">Mode</th>
-          <th class="border border-gray-300 p-3 text-left">Cost (2 pax)</th>
           <th class="border border-gray-300 p-3 text-left">Time</th>
           <th class="border border-gray-300 p-3 text-left">Convenience</th>
         </tr></thead>
         <tbody>
-          <tr><td class="border border-gray-300 p-3">Cab (Sedan)</td><td class="border border-gray-300 p-3">₹3,500 total</td><td class="border border-gray-300 p-3">3-3.5 hrs</td><td class="border border-gray-300 p-3">Door-to-door, flexible</td></tr>
-          <tr><td class="border border-gray-300 p-3">Gatimaan Express</td><td class="border border-gray-300 p-3">₹1,500 x 2 = ₹3,000</td><td class="border border-gray-300 p-3">1.5 hrs + taxi</td><td class="border border-gray-300 p-3">Fixed schedule, station transfers</td></tr>
-          <tr><td class="border border-gray-300 p-3">Bus (Volvo)</td><td class="border border-gray-300 p-3">₹600 x 2 = ₹1,200</td><td class="border border-gray-300 p-3">4-5 hrs</td><td class="border border-gray-300 p-3">No flexibility, shared space</td></tr>
+          <tr><td class="border border-gray-300 p-3">Cab (Sedan)</td><td class="border border-gray-300 p-3">3-3.5 hrs</td><td class="border border-gray-300 p-3">Door-to-door, flexible</td></tr>
+          <tr><td class="border border-gray-300 p-3">Gatimaan Express</td><td class="border border-gray-300 p-3">1.5 hrs + taxi</td><td class="border border-gray-300 p-3">Fixed schedule, station transfers</td></tr>
+          <tr><td class="border border-gray-300 p-3">Bus (Volvo)</td><td class="border border-gray-300 p-3">4-5 hrs</td><td class="border border-gray-300 p-3">No flexibility, shared space</td></tr>
         </tbody>
       </table>
 
       <h2>Frequently Asked Questions</h2>
       <h3>How much does a Delhi to Agra cab cost?</h3>
-      <p>A sedan (Dzire/Etios) costs ₹2,800-3,200 one way and ₹3,500-4,500 for a round trip. SUVs cost ₹3,500-5,500 one way. All fares include fuel, driver, tolls, and parking.</p>
+      <p>On the published per-km rate card, a sedan is ${ow(230, 'sedan')} one way and ${rt(230, 'sedan')} round trip, an Ertiga ${ow(230, 'ertiga')} / ${rt(230, 'ertiga')}, and an Innova ${ow(230, 'innova')} / ${rt(230, 'innova')} — all computed on the ${OUTSTATION_MIN_KM} km/day outstation minimum for this short run. Fuel, driver, tolls and parking are all included; the live total is on the <a href="/one-way-cab/delhi-to-agra" class="text-blue-600 hover:underline">booking page</a>.</p>
 
       <h3>Is Yamuna Expressway toll included?</h3>
       <p>Yes, all toll charges are included in our fare. No hidden charges.</p>
@@ -99,7 +121,7 @@ const costBlogs = [
 
       <div class="my-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-600 rounded-r-lg">
         <h3 class="text-2xl font-bold mb-3 text-gray-800">Book Delhi to Agra Cab</h3>
-        <p class="mb-4 text-gray-700">AC cab from ₹2,800. All-inclusive pricing. Door-step pickup.</p>
+        <p class="mb-4 text-gray-700">AC cab from ${ow(230, 'sedan')}, all-inclusive. Door-step pickup.</p>
         <a href="tel:7668570551" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors shadow-md">Call 7668570551</a>
       </div>
     `,
@@ -111,36 +133,24 @@ const costBlogs = [
     keywords: ['delhi to agra cab fare', 'delhi to agra taxi cost 2026', 'delhi agra cab rate', 'yamuna expressway toll', 'delhi to agra by car cost', 'agra cab booking', 'delhi to agra sedan price', 'delhi to agra innova cost'],
     featured: true,
     views: 3200,
-    metaTitle: 'Delhi to Agra Cab Fare Guide 2026 | Rates from ₹2,800',
-    metaDescription: 'Complete Delhi to Agra cab fare chart 2026. Sedan ₹2,800, SUV ₹3,500, Innova ₹4,500. Toll, fuel, parking included. Compare routes & save money.',
+    metaTitle: 'Delhi to Agra Cab Fare Guide 2026 | Per-km Rates',
+    metaDescription: `Delhi to Agra cab fare 2026 on the per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. Toll, fuel, parking included; live all-inclusive total on the booking page.`,
     publishDate: '2026-01-20',
   },
   {
     id: 'cost-2',
     slug: 'delhi-to-manali-cab-fare-guide-2026',
     title: 'Delhi to Manali Cab Fare Guide 2026: Rates, Routes & Tips',
-    excerpt: 'Complete Delhi to Manali taxi fare for 2026. Sedan ₹6,500, SUV ₹9,000, Tempo Traveller ₹15,000. Route options, tolls, and booking tips.',
-    relatedTours: [{ id: 'manali', name: 'Delhi to Manali Tour', slug: 'manali', city: 'delhi', price: '₹18,000' }],
+    excerpt: `Complete Delhi to Manali taxi fare for 2026 on the published per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. Route options, what the all-inclusive fare covers, and the live total on the booking page.`,
+    relatedTours: [{ id: 'manali', name: 'Delhi to Manali Tour', slug: 'manali', city: 'delhi', price: 'On request' }],
     relatedDestinations: [{ name: 'Manali', slug: 'manali', type: 'city' }],
-    primaryCTA: { text: 'Book Delhi to Manali Cab', url: '/sightseeing/manali', description: 'AC cab to Manali', price: 'From ₹6,500' },
+    primaryCTA: { text: 'Book Delhi to Manali Cab', url: '/sightseeing/manali', description: 'AC cab to Manali', price: `From ${ow(530, 'sedan')}` },
     content: `
       <p>Planning a trip from <strong>Delhi to Manali by car</strong>? This guide covers every cost detail — vehicle rates, toll charges, route options, and tips to save money on your 2026 Manali trip.</p>
 
       <h2>Delhi to Manali Cab Fare Chart 2026</h2>
-      <table class="w-full my-6 border-collapse border border-gray-300">
-        <thead><tr class="bg-gray-100">
-          <th class="border border-gray-300 p-3 text-left">Vehicle Type</th>
-          <th class="border border-gray-300 p-3 text-left">One Way</th>
-          <th class="border border-gray-300 p-3 text-left">Round Trip (3 days)</th>
-          <th class="border border-gray-300 p-3 text-left">Rate/km</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="border border-gray-300 p-3">Sedan (Dzire)</td><td class="border border-gray-300 p-3">₹6,500-7,500</td><td class="border border-gray-300 p-3">₹15,000-18,000</td><td class="border border-gray-300 p-3">₹9-10</td></tr>
-          <tr><td class="border border-gray-300 p-3">Ertiga (7-seater)</td><td class="border border-gray-300 p-3">₹8,000-9,500</td><td class="border border-gray-300 p-3">₹18,000-22,000</td><td class="border border-gray-300 p-3">₹11-12</td></tr>
-          <tr><td class="border border-gray-300 p-3">Innova Crysta</td><td class="border border-gray-300 p-3">₹10,000-12,000</td><td class="border border-gray-300 p-3">₹25,000-30,000</td><td class="border border-gray-300 p-3">₹18</td></tr>
-          <tr><td class="border border-gray-300 p-3">Tempo Traveller (12)</td><td class="border border-gray-300 p-3">₹15,000-18,000</td><td class="border border-gray-300 p-3">₹35,000-40,000</td><td class="border border-gray-300 p-3">₹18-20</td></tr>
-        </tbody>
-      </table>
+      ${fareChart(530)}
+      <p>Every figure above is computed from the published per-km rate card: at 530 km the trip is well above the <strong>${OUTSTATION_MIN_KM} km per day outstation minimum</strong>, so the full distance is billed, and the tempo traveller is billed both ways. Fuel, driver, tolls and GST are all included; the live all-inclusive total is on the <a href="/one-way-cab/delhi-to-manali" class="text-blue-600 hover:underline font-semibold">Delhi to Manali booking page</a>.</p>
 
       <h2>Route Details: Delhi to Manali</h2>
       <h3>Via Chandigarh-Mandi (NH3 + NH21)</h3>
@@ -151,12 +161,12 @@ const costBlogs = [
       <p><strong>Distance:</strong> 540 km | <strong>Time:</strong> 12-14 hours | <strong>Tolls:</strong> included in the all-inclusive fare</p>
       <p>Slightly longer but passes through Kullu Valley with beautiful views. Better for those wanting scenic stops.</p>
 
-      <h2>Cost Breakdown</h2>
+      <h2>What the Fare Covers</h2>
       <ul>
-        <li><strong>Fuel:</strong> Approximately ₹4,000-5,000 (included in our fare)</li>
-        <li><strong>Tolls:</strong> included in our fare</li>
-        <li><strong>Driver allowance:</strong> ₹400/day (included in our fare)</li>
-        <li><strong>Parking in Manali:</strong> ₹100-200/day (included in our fare)</li>
+        <li><strong>Fuel</strong> — included in the all-inclusive fare</li>
+        <li><strong>Tolls</strong> — included in the all-inclusive fare</li>
+        <li><strong>Driver allowance</strong> — included in the all-inclusive fare</li>
+        <li><strong>Parking in Manali</strong> — included in the all-inclusive fare</li>
       </ul>
 
       <h2>Tips for Delhi to Manali by Car</h2>
@@ -170,7 +180,7 @@ const costBlogs = [
 
       <div class="my-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 border-l-4 border-green-600 rounded-r-lg">
         <h3 class="text-2xl font-bold mb-3 text-gray-800">Book Delhi to Manali Cab</h3>
-        <p class="mb-4 text-gray-700">Sedan from ₹6,500. All-inclusive. Experienced mountain drivers.</p>
+        <p class="mb-4 text-gray-700">Sedan from ${ow(530, 'sedan')}, all-inclusive. Experienced mountain drivers.</p>
         <a href="tel:7668570551" class="inline-block bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition-colors shadow-md">Call 7668570551</a>
       </div>
     `,
@@ -182,36 +192,24 @@ const costBlogs = [
     keywords: ['delhi to manali cab fare 2026', 'delhi to manali taxi cost', 'delhi manali car rental', 'manali cab booking from delhi', 'delhi to manali by car cost'],
     featured: false,
     views: 2800,
-    metaTitle: 'Delhi to Manali Cab Fare 2026 | Sedan ₹6,500 | SUV ₹9,000',
-    metaDescription: 'Delhi to Manali cab fare 2026: Sedan ₹6,500, SUV ₹9,000, Innova ₹10,000. Route details, tolls included. Book reliable mountain cab service.',
+    metaTitle: 'Delhi to Manali Cab Fare Guide 2026 | Per-km Rates',
+    metaDescription: `Delhi to Manali cab fare 2026 on the per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. Route details, tolls included; live all-inclusive total on the booking page.`,
     publishDate: '2026-01-18',
   },
   {
     id: 'cost-3',
     slug: 'delhi-to-shimla-cab-fare-guide-2026',
     title: 'Delhi to Shimla Cab Fare Guide 2026: Rates & Route Details',
-    excerpt: 'Delhi to Shimla cab fare 2026: Sedan ₹4,500, SUV ₹6,500. Complete cost breakdown with toll charges, route options, and booking tips.',
-    relatedTours: [{ id: 'shimla', name: 'Shimla Tour Package', slug: 'shimla', city: 'delhi', price: '₹12,000' }],
+    excerpt: `Delhi to Shimla cab fare 2026 on the published per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. Route options, what the all-inclusive fare covers, and the live total on the booking page.`,
+    relatedTours: [{ id: 'shimla', name: 'Shimla Tour Package', slug: 'shimla', city: 'delhi', price: 'On request' }],
     relatedDestinations: [{ name: 'Shimla', slug: 'shimla', type: 'city' }],
-    primaryCTA: { text: 'Book Delhi to Shimla Cab', url: '/sightseeing/shimla', description: 'AC cab to Shimla', price: 'From ₹4,500' },
+    primaryCTA: { text: 'Book Delhi to Shimla Cab', url: '/sightseeing/shimla', description: 'AC cab to Shimla', price: `From ${ow(350, 'sedan')}` },
     content: `
       <p>Looking for <strong>Delhi to Shimla cab fare</strong> details? This 2026 guide covers all vehicle types, route options, toll costs, and tips to get the best deal on your Shimla road trip.</p>
 
       <h2>Delhi to Shimla Fare Chart 2026</h2>
-      <table class="w-full my-6 border-collapse border border-gray-300">
-        <thead><tr class="bg-gray-100">
-          <th class="border border-gray-300 p-3 text-left">Vehicle</th>
-          <th class="border border-gray-300 p-3 text-left">One Way</th>
-          <th class="border border-gray-300 p-3 text-left">Round Trip</th>
-          <th class="border border-gray-300 p-3 text-left">Rate/km</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="border border-gray-300 p-3">Sedan</td><td class="border border-gray-300 p-3">₹4,500-5,500</td><td class="border border-gray-300 p-3">₹6,500-8,000</td><td class="border border-gray-300 p-3">₹9-10</td></tr>
-          <tr><td class="border border-gray-300 p-3">Ertiga</td><td class="border border-gray-300 p-3">₹5,500-6,500</td><td class="border border-gray-300 p-3">₹8,000-10,000</td><td class="border border-gray-300 p-3">₹11-12</td></tr>
-          <tr><td class="border border-gray-300 p-3">Innova Crysta</td><td class="border border-gray-300 p-3">₹7,000-8,500</td><td class="border border-gray-300 p-3">₹10,000-13,000</td><td class="border border-gray-300 p-3">₹18</td></tr>
-          <tr><td class="border border-gray-300 p-3">Tempo Traveller</td><td class="border border-gray-300 p-3">₹10,000-12,000</td><td class="border border-gray-300 p-3">₹15,000-18,000</td><td class="border border-gray-300 p-3">₹18-20</td></tr>
-        </tbody>
-      </table>
+      ${fareChart(350)}
+      <p>Every figure above is computed from the published per-km rate card: at about 350 km the trip is above the <strong>${OUTSTATION_MIN_KM} km per day outstation minimum</strong>, so the full distance is billed, and the tempo traveller is billed both ways. Fuel, driver, tolls and GST are all included; the live all-inclusive total is on the <a href="/one-way-cab/delhi-to-shimla" class="text-blue-600 hover:underline font-semibold">Delhi to Shimla booking page</a>.</p>
 
       <h2>Route: Delhi to Shimla</h2>
       <p><strong>Distance:</strong> 340-360 km | <strong>Time:</strong> 7-8 hours | <strong>Tolls:</strong> included in the all-inclusive fare</p>
@@ -235,7 +233,7 @@ const costBlogs = [
 
       <div class="my-8 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 border-l-4 border-blue-600 rounded-r-lg">
         <h3 class="text-2xl font-bold mb-3 text-gray-800">Book Delhi to Shimla Cab</h3>
-        <p class="mb-4 text-gray-700">Sedan from ₹4,500. All-inclusive pricing. Experienced mountain drivers.</p>
+        <p class="mb-4 text-gray-700">Sedan from ${ow(350, 'sedan')}, all-inclusive. Experienced mountain drivers.</p>
         <a href="tel:7668570551" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors shadow-md">Call 7668570551</a>
       </div>
     `,
@@ -247,8 +245,8 @@ const costBlogs = [
     keywords: ['delhi to shimla cab fare 2026', 'delhi to shimla taxi cost', 'delhi shimla cab rate', 'shimla cab booking', 'delhi to shimla by car cost'],
     featured: false,
     views: 2500,
-    metaTitle: 'Delhi to Shimla Cab Fare 2026 | Sedan ₹4,500',
-    metaDescription: 'Delhi to Shimla cab fare 2026: Sedan ₹4,500, SUV ₹6,500, Crysta ₹7,000. Route, tolls, tips. Book reliable cab with experienced drivers.',
+    metaTitle: 'Delhi to Shimla Cab Fare Guide 2026 | Per-km Rates',
+    metaDescription: `Delhi to Shimla cab fare 2026 on the per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. Route, tolls included; live all-inclusive total on the booking page.`,
     publishDate: '2026-01-16',
   },
   {
@@ -651,28 +649,16 @@ const costBlogs = [
     id: 'cost-10',
     slug: 'delhi-to-jaipur-cab-fare-guide-2026',
     title: 'Delhi to Jaipur Cab Fare Guide 2026: Rates, Routes & Tips',
-    excerpt: 'Delhi to Jaipur cab fare 2026: Sedan ₹3,500, SUV ₹5,000, Innova Crysta ₹6,500. Route options, toll costs, and money-saving tips.',
-    relatedTours: [{ id: 'jaipur', name: 'Jaipur City Tour', slug: 'jaipur', city: 'jaipur', price: '₹2,500' }],
+    excerpt: `Delhi to Jaipur cab fare 2026 on the published per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. Route options, what the all-inclusive fare covers, and the live total on the booking page.`,
+    relatedTours: [{ id: 'jaipur', name: 'Jaipur City Tour', slug: 'jaipur', city: 'jaipur', price: 'On request' }],
     relatedDestinations: [{ name: 'Jaipur', slug: 'jaipur', type: 'city' }],
-    primaryCTA: { text: 'Book Delhi to Jaipur Cab', url: '/sightseeing/jaipur', description: 'AC cab to Jaipur', price: 'From ₹3,500' },
+    primaryCTA: { text: 'Book Delhi to Jaipur Cab', url: '/sightseeing/jaipur', description: 'AC cab to Jaipur', price: `From ${ow(280, 'sedan')}` },
     content: `
       <p>Looking for <strong>Delhi to Jaipur cab fare</strong> in 2026? This guide covers all vehicle options, route details, toll costs, and tips to save on your Delhi-Jaipur trip. Book through <a href="/sightseeing/jaipur" class="text-blue-600 hover:underline font-semibold">Triveni Cabs™</a> for the best rates.</p>
 
       <h2>Delhi to Jaipur Fare Chart 2026</h2>
-      <table class="w-full my-6 border-collapse border border-gray-300">
-        <thead><tr class="bg-gray-100">
-          <th class="border border-gray-300 p-3 text-left">Vehicle</th>
-          <th class="border border-gray-300 p-3 text-left">One Way</th>
-          <th class="border border-gray-300 p-3 text-left">Round Trip</th>
-          <th class="border border-gray-300 p-3 text-left">Rate/km</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="border border-gray-300 p-3">Sedan (Dzire)</td><td class="border border-gray-300 p-3">₹3,500-4,000</td><td class="border border-gray-300 p-3">₹5,000-6,000</td><td class="border border-gray-300 p-3">₹9-10</td></tr>
-          <tr><td class="border border-gray-300 p-3">Ertiga</td><td class="border border-gray-300 p-3">₹4,500-5,000</td><td class="border border-gray-300 p-3">₹6,000-7,500</td><td class="border border-gray-300 p-3">₹11-12</td></tr>
-          <tr><td class="border border-gray-300 p-3">Innova Crysta</td><td class="border border-gray-300 p-3">₹5,500-6,500</td><td class="border border-gray-300 p-3">₹8,000-10,000</td><td class="border border-gray-300 p-3">₹18</td></tr>
-          <tr><td class="border border-gray-300 p-3">Tempo Traveller</td><td class="border border-gray-300 p-3">₹8,000-10,000</td><td class="border border-gray-300 p-3">₹12,000-15,000</td><td class="border border-gray-300 p-3">₹18-20</td></tr>
-        </tbody>
-      </table>
+      ${fareChart(280)}
+      <p>Every figure above is computed from the published per-km rate card and the <strong>${OUTSTATION_MIN_KM} km per day outstation minimum</strong>: a 280 km run like Delhi to Jaipur is billed on ${OUTSTATION_MIN_KM} km rather than the shorter actual distance, and the tempo traveller is billed both ways. Fuel, driver, tolls and GST are all included; the live all-inclusive total is on the <a href="/one-way-cab/delhi-to-jaipur" class="text-blue-600 hover:underline font-semibold">Delhi to Jaipur booking page</a>.</p>
 
       <h2>Route: Delhi to Jaipur</h2>
       <h3>NH48 (Delhi-Jaipur Expressway)</h3>
@@ -692,14 +678,13 @@ const costBlogs = [
       <table class="w-full my-6 border-collapse border border-gray-300">
         <thead><tr class="bg-gray-100">
           <th class="border border-gray-300 p-3 text-left">Mode</th>
-          <th class="border border-gray-300 p-3 text-left">Cost (2 pax)</th>
           <th class="border border-gray-300 p-3 text-left">Time</th>
           <th class="border border-gray-300 p-3 text-left">Comfort</th>
         </tr></thead>
         <tbody>
-          <tr><td class="border border-gray-300 p-3">Cab (Sedan)</td><td class="border border-gray-300 p-3">₹3,500 total</td><td class="border border-gray-300 p-3">4-4.5 hrs</td><td class="border border-gray-300 p-3">Door-to-door</td></tr>
-          <tr><td class="border border-gray-300 p-3">Shatabdi Express</td><td class="border border-gray-300 p-3">₹1,400 x 2 = ₹2,800</td><td class="border border-gray-300 p-3">4.5 hrs + taxi</td><td class="border border-gray-300 p-3">Station transfers needed</td></tr>
-          <tr><td class="border border-gray-300 p-3">Volvo Bus</td><td class="border border-gray-300 p-3">₹700 x 2 = ₹1,400</td><td class="border border-gray-300 p-3">5-6 hrs</td><td class="border border-gray-300 p-3">Fixed schedule</td></tr>
+          <tr><td class="border border-gray-300 p-3">Cab (Sedan)</td><td class="border border-gray-300 p-3">4-4.5 hrs</td><td class="border border-gray-300 p-3">Door-to-door</td></tr>
+          <tr><td class="border border-gray-300 p-3">Shatabdi Express</td><td class="border border-gray-300 p-3">4.5 hrs + taxi</td><td class="border border-gray-300 p-3">Station transfers needed</td></tr>
+          <tr><td class="border border-gray-300 p-3">Volvo Bus</td><td class="border border-gray-300 p-3">5-6 hrs</td><td class="border border-gray-300 p-3">Fixed schedule</td></tr>
         </tbody>
       </table>
 
@@ -713,7 +698,7 @@ const costBlogs = [
 
       <div class="my-8 p-6 bg-gradient-to-r from-pink-50 to-rose-50 border-l-4 border-pink-600 rounded-r-lg">
         <h3 class="text-2xl font-bold mb-3 text-gray-800">Book Delhi to Jaipur Cab</h3>
-        <p class="mb-4 text-gray-700">Sedan from ₹3,500. All-inclusive pricing. Door-step pickup.</p>
+        <p class="mb-4 text-gray-700">Sedan from ${ow(280, 'sedan')}, all-inclusive. Door-step pickup.</p>
         <a href="tel:7668570551" class="inline-block bg-pink-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-pink-700 transition-colors shadow-md">Call 7668570551</a>
       </div>
     `,
@@ -725,8 +710,8 @@ const costBlogs = [
     keywords: ['delhi to jaipur cab fare 2026', 'delhi to jaipur taxi cost', 'delhi jaipur cab rate', 'delhi to jaipur by car cost', 'jaipur cab booking'],
     featured: false,
     views: 3000,
-    metaTitle: 'Delhi to Jaipur Cab Fare 2026 | Sedan ₹3,500 | SUV ₹5,000',
-    metaDescription: 'Delhi to Jaipur cab fare 2026: Sedan ₹3,500, SUV ₹5,000, Crysta ₹6,500. All-inclusive with tolls, fuel. Compare cab vs train vs bus.',
+    metaTitle: 'Delhi to Jaipur Cab Fare Guide 2026 | Per-km Rates',
+    metaDescription: `Delhi to Jaipur cab fare 2026 on the per-km rate card — sedan ${SEDAN_KM}, Ertiga ${ERTIGA_KM}, Innova ${INNOVA_KM}, tempo ${TEMPO_KM}. All-inclusive with tolls and fuel; live total on the booking page.`,
     publishDate: '2026-02-05',
   },
 ];
