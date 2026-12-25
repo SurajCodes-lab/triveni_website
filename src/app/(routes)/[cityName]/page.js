@@ -21,6 +21,14 @@ import { generateRouteMetadata, generateCityHubMetadata } from "@/lib/seo/metada
 import { COMPANY_INFO, AGGREGATE_RATING, BASE_URL, CITY_GEO_COORDS } from "@/lib/seo/constants";
 import CityServiceClient from "@/components/cities/CityServiceClient";
 import RouteClientContent from "./RouteClientContent";
+// Week 63 (page-speed): the city-route template's static section groups rendered
+// on the server and handed to RouteClientContent as node props, so their markup
+// never enters the client hydration payload. Same technique and the same six
+// support files as the Week-62 extraction (verified pixel-identical then).
+import { OfficeAndRelatedRoutes, TravelGuidesAndPopular } from "@/components/cityroute/CityRouteStaticSections";
+import { WhyChooseRouteInfoHighlights, ThingsToDo } from "@/components/cityroute/CityRouteInfoSections";
+import { CityRouteFareChart } from "@/components/cityroute/CityRouteFareChart";
+import { buildAnswerFares, buildFareNote } from "@/utilis/cityRouteFares";
 import PriorityPageGuide from '@/components/content/PriorityPageGuide';
 import AdventureActivities from '@/components/content/AdventureActivities';
 import { getRoadParagraph } from "@/utilis/roadParagraphs";
@@ -629,6 +637,15 @@ export default function CityNamePage({ params }) {
           destinationInfo={getCityLocalInfo(formattedDestination)}
           routeOffices={getRouteOffices(formattedCityName, formattedDestination)}
           roadParagraph={getRoadParagraph(cityName)}
+          /* Static section groups rendered on the server and passed as node
+             props. A server node handed to a client component is already
+             rendered and is NOT re-hydrated in the browser, so this markup
+             leaves the client hydration payload while rendering identically. */
+          fareChart={<CityRouteFareChart route={rateCardRoute} formattedCityName={formattedCityName} formattedDestination={formattedDestination} fareNoteSentence={buildFareNote(buildAnswerFares(rateCardRoute?.prices), { formattedCityName, cityName: originCity, formattedDestination, destination })} />}
+          whyChooseRouteInfoHighlights={<WhyChooseRouteInfoHighlights route={rateCardRoute} stopLinks={(rateCardRoute?.popularStops || []).map((stop) => ({ name: stop, href: servedHref(`/${String(stop).toLowerCase().replace(/\s+/g, '-')}`) }))} estimatedDistance={estimatedDistance} estimatedTime={estimatedTime} formattedCityName={formattedCityName} formattedDestination={formattedDestination} destination={destination.replace(/\s+/g, '-')} />}
+          thingsToDo={<ThingsToDo formattedCityName={formattedCityName} formattedDestination={formattedDestination} destinationInfo={getCityLocalInfo(formattedDestination)} sightseeingHref={routeExists(`/sightseeing/${formattedDestination.toLowerCase().replace(/\s+/g, '-')}`) ? `/sightseeing/${formattedDestination.toLowerCase().replace(/\s+/g, '-')}` : null} />}
+          officeAndRelated={<OfficeAndRelatedRoutes cityName={originCity} formattedCityName={formattedCityName} formattedDestination={formattedDestination} routeOffices={getRouteOffices(formattedCityName, formattedDestination)} routes={routes} />}
+          travelGuidesAndPopular={<TravelGuidesAndPopular formattedCityName={formattedCityName} relatedContent={utilsRelatedContent(formattedCityName)} relatedRoutes={utilsRelatedRoutes(formattedCityName, formattedDestination, 6)} serviceCrossLinks={utilsServiceCrossLinks(formattedCityName)} />}
         />
 
         {/* The corridor's sibling formats — one-way, round trip, tempo, bus,
