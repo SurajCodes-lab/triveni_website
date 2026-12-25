@@ -1025,7 +1025,7 @@ export default function CorporateTransportationPage() {
                 Corporate Cabs vs <span className="text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text">Ola / Uber for Business</span>
               </h2>
               <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                For 50+ employees on regular shifts, a dedicated corporate contract saves ₹80,000–₹1,20,000 per month versus aggregator platforms — with none of the surge or cancellation chaos.
+                For 50+ employees on regular shifts, a dedicated corporate contract gives a predictable, fixed monthly cost — with none of the surge pricing or cancellation chaos of aggregator platforms.
               </p>
             </div>
 
