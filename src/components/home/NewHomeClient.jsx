@@ -64,7 +64,7 @@ function HeroSection() {
             <span className="w-1 h-1 rounded-full bg-white/40" />
             <span className="text-lg sm:text-xl font-black text-white">SUV <span className="text-[#FACF2D]">{'\u20B9'}15/km</span></span>
             <span className="w-1 h-1 rounded-full bg-white/40" />
-            <span className="text-lg sm:text-xl font-black text-white">Tempo <span className="text-[#FACF2D]">{'\u20B9'}20/km</span></span>
+            <span className="text-lg sm:text-xl font-black text-white">Tempo <span className="text-[#FACF2D]">{'\u20B9'}25/km</span></span>
           </div>
           <p className="text-sm text-white/60 mt-3 max-w-lg mx-auto">
             Cars &middot; Buses &middot; Tempo Travellers &middot; Chardham Yatra &middot; Wedding Cars &middot; Airport Transfers

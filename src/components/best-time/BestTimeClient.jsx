@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/icons';
 import { getCityImage, heroBlurDataURL } from '@/utilis/imageUtils';
 import { trackWhatsAppClick, trackPhoneCall } from '@/utilis/analytics';
+import { rateFrom } from '@/utilis/groupVehicleRates';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import FaqAccordion from '@/components/shared/FaqAccordion';
 import CTASection from '@/components/shared/CTASection';
@@ -315,7 +316,7 @@ export default function BestTimeClient({ data, relatedDestinations }) {
             {[
               { name: 'Sedan', sub: 'Dzire / Etios', seats: '4', perKm: 'Rs 11', popular: false },
               { name: 'SUV', sub: 'Innova / Ertiga', seats: '6-7', perKm: 'Rs 15', popular: true },
-              { name: 'Tempo', sub: '12-Seater AC', seats: '12', perKm: 'Rs 20', popular: false },
+              { name: 'Tempo', sub: '12-Seater AC', seats: '12', perKm: `Rs ${rateFrom('deluxe', 12)}`, popular: false },
             ].map((v, i) => (
               <ScrollReveal key={i} stagger={i * 80}>
                 <div className={`bg-white rounded-2xl border p-6 transition-all duration-300 hover:shadow-lg h-full ${v.popular ? 'border-emerald-200 ring-1 ring-emerald-200/50' : 'border-slate-100 hover:border-emerald-200'}`}>

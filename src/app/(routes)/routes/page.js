@@ -286,7 +286,7 @@ export default function RoutesPage() {
         "name": "What types of vehicles are available for outstation trips?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We offer Sedan (4 passengers) at ₹11/km, SUV Ertiga (6 passengers) at ₹15/km, SUV Innova (7 passengers) at ₹18/km, and Tempo Traveller (12-17 passengers) at ₹20-24/km. All vehicles are AC equipped with GPS tracking and professional drivers."
+          "text": "We offer Sedan (4 passengers) at ₹11/km, SUV Ertiga (6 passengers) at ₹15/km, SUV Innova (7 passengers) at ₹18/km, and Tempo Traveller (12-17 passengers) at ₹25/km. All vehicles are AC equipped with GPS tracking and professional drivers."
         }
       },
       {
@@ -302,7 +302,7 @@ export default function RoutesPage() {
         "name": "What are the taxi charges for outstation trips?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Outstation taxi charges vary by vehicle type: Sedan ₹11/km, SUV Ertiga ₹15/km, SUV Innova ₹18/km, Tempo Traveller ₹20-24/km. Additional charges include driver allowance ₹400-500/day, toll taxes, parking fees, and state permit charges. Night charges (10pm-6am) may apply."
+          "text": "Outstation taxi charges vary by vehicle type: Sedan ₹11/km, SUV Ertiga ₹15/km, SUV Innova ₹18/km, Tempo Traveller ₹25/km. Additional charges include driver allowance ₹400-500/day, toll taxes, parking fees, and state permit charges. Night charges (10pm-6am) may apply."
         }
       },
       {
