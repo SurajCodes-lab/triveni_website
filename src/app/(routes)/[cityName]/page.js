@@ -7,7 +7,8 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 import { cities, vehiclesServices, cityDetails, touristSpots } from "@/utilis/data";
 import { cityRoutesData, basicCityRoutes, defaultRoutes } from "@/utilis/cityRoutesData";
-import { rupees, LOCAL_PACKAGE, groupDigits } from '@/utilis/pricing';
+import { rupees, LOCAL_PACKAGE, groupDigits, PER_KM, OUTSTATION_MIN_KM } from '@/utilis/pricing';
+import { busFleet } from '@/utilis/busFleet';
 import { rateCardPrices } from "@/utilis/cityRoutePricing";
 import { routeExists, servedHref } from "@/lib/seo/route-exists";
 // Resolved here rather than inside the client components below: cityLocalInfo,
@@ -54,6 +55,7 @@ import CityPageDirectory from '@/components/seo/CityPageDirectory';
 import CityFaresTable from '@/components/seo/CityFaresTable';
 import CityQuickAnswer from '@/components/content/CityQuickAnswer';
 import CityPickupPoints from '@/components/seo/CityPickupPoints';
+import QuotableFactsStrip from '@/components/seo/QuotableFactsStrip';
 import WeekGuidesForCity from '@/components/seo/WeekGuidesForCity';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 import { tightenDescription } from '@/lib/seo/serp-ctr';
@@ -76,6 +78,77 @@ const allCityRoutes = {
   ...cityRoutesData,
   ...basicCityRoutes
 };
+
+// Week 63 (GEO): the brand's "quotable facts" strip. Every figure below is read
+// from a recorded source, never typed:
+//   - founding year      COMPANY_INFO.foundingDate (SEO constants) — "2015"
+//   - fleet seat range   smallest from vehiclesServices seating (sedan, 4),
+//                        largest from the busFleet table (56-seater coach)
+//   - vehicle categories vehiclesServices.length (Sedan, SUV, Tempo, Luxury Bus, Bus)
+//   - cities covered     cities.length — the city hubs this very family builds
+//   - city-to-city routes the single-segment /x-to-y corridor pages in the build
+//                        manifest, floored to the nearest 50 so the figure is a
+//                        true lower bound rather than an exact count that drifts
+//   - per-km rate card   PER_KM (pricing.js) — the one fare source on the site
+// Computed once at module load; identical on every page, so the strip is a
+// brand fact block (like a footer), not per-page content.
+const FLEET_SEAT_NUMBERS = vehiclesServices
+  .flatMap((v) => (String(v.seating || '').match(/\d+/g) || []).map(Number))
+  .filter((n) => Number.isFinite(n) && n > 0);
+const FLEET_MIN_SEATS = FLEET_SEAT_NUMBERS.length ? Math.min(...FLEET_SEAT_NUMBERS) : 4;
+const FLEET_MAX_SEATS = Math.max(
+  ...busFleet.map((b) => parseInt(String(b.capacity), 10)).filter((n) => Number.isFinite(n))
+);
+const VEHICLE_CATEGORY_COUNT = vehiclesServices.length;
+const CITY_HUB_COUNT = Array.isArray(cities) ? cities.length : 0;
+const CORRIDOR_PAGE_COUNT = knownRoutes.filter((p) => /^\/[a-z0-9-]+-to-[a-z0-9-]+$/.test(p)).length;
+const CORRIDOR_FLOOR = Math.floor(CORRIDOR_PAGE_COUNT / 50) * 50;
+const YEARS_OPERATING = new Date().getFullYear() - parseInt(COMPANY_INFO.foundingDate, 10);
+
+// Short, self-contained claims — each quotable on its own. Brand-level, so the
+// same set serves both the city hub and the corridor pages.
+function brandFactStats() {
+  return [
+    {
+      value: `Since ${COMPANY_INFO.foundingDate}`,
+      label: 'Serving North India',
+      detail: `${YEARS_OPERATING}+ years on the road`,
+      icon: 'time',
+    },
+    {
+      value: `${FLEET_MIN_SEATS}–${FLEET_MAX_SEATS} seats`,
+      label: 'Fleet range',
+      detail: `Sedan to ${FLEET_MAX_SEATS}-seater luxury coach`,
+      icon: 'users',
+    },
+    {
+      value: `From ₹${PER_KM.sedan}/km`,
+      label: 'Sedan rate',
+      detail: `SUV ₹${PER_KM.suv} · Innova ₹${PER_KM.innova} · Tempo ₹${PER_KM.tempo} per km`,
+      icon: 'award',
+    },
+    {
+      value: `${VEHICLE_CATEGORY_COUNT} vehicle types`,
+      label: 'Sedan to coach',
+      detail: 'Sedan, SUV, tempo traveller, coach and luxury bus',
+      icon: 'trips',
+    },
+    {
+      value: `${CITY_HUB_COUNT} cities`,
+      label: 'North India covered',
+      detail: 'Each with a local & outstation taxi page',
+      icon: 'location',
+    },
+    {
+      value: `${CORRIDOR_FLOOR}+ routes`,
+      label: 'City-to-city corridors',
+      detail: 'Fixed-fare outstation routes with published distances',
+      icon: 'location',
+    },
+  ];
+}
+
+const BRAND_FACT_NOTE = `Figures from Triveni Cabs™ published per-km rate card and fleet records; operating across North India since ${COMPANY_INFO.foundingDate}. Fares are driver- and fuel-inclusive and outstation trips bill a ${OUTSTATION_MIN_KM} km daily minimum.`;
 
 // Week 49 (Workstream E): the car rows of a corridor's price list are
 // recomputed from its own distance with the rate card (pricing.js), so the
@@ -588,6 +661,19 @@ export default function CityNamePage({ params }) {
           ) : null;
         })()}
 
+        {/* Week 63 (GEO): the same extractable brand-fact strip the city hubs
+            carry — fleet range, years operating, cities and corridors covered,
+            and the per-km rate card, all from recorded data. Gives the corridor
+            pages (the largest commercial family) the brand-level standalone
+            facts an answer engine can cite alongside this route's own figures. */}
+        <div className="container mx-auto px-4 pb-6">
+          <QuotableFactsStrip
+            stats={brandFactStats()}
+            title="Triveni Cabs™ at a Glance"
+            note={BRAND_FACT_NOTE}
+          />
+        </div>
+
         {/* Structured internal-link panels — boosts topical-authority signals
             for AI engines. Two panels: adjacent one-way routes + money pages
             from the origin city. */}
@@ -1004,6 +1090,18 @@ export default function CityNamePage({ params }) {
             `afterHero` slot above, because here it sat behind the whole hero
             and services block — 64.8% of the visible text on /bikaner. */}
         <AdventureActivities path={`/${cityName}`} />
+        {/* Week 63 (GEO): extractable brand-fact strip — fleet range, years
+            operating, cities and corridors covered, and the per-km rate card,
+            every figure read from recorded data. Standalone claims an answer
+            engine can lift and cite. Server-rendered, so the text is in the
+            static HTML. */}
+        <div className="container mx-auto px-4 pt-6">
+          <QuotableFactsStrip
+            stats={brandFactStats()}
+            title={`Triveni Cabs™ in ${formattedCityName} — At a Glance`}
+            note={BRAND_FACT_NOTE}
+          />
+        </div>
         {/* Week 49: the fact table the city pages lacked, from the city's own route records and the rate card. */}
         <CityFaresTable city={formattedCityName} citySlug={cityName} routes={cityRoutesData[formattedCityName] || defaultRoutes[formattedCityName] || []} />
         <CityPickupPoints city={formattedCityName} citySlug={cityName} />
