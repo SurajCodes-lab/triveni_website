@@ -21,7 +21,7 @@ import { fareFor, PER_KM, OUTSTATION_MIN_KM, rupees } from './pricing';
 import { rateFrom } from './groupVehicleRates';
 import { placeHero, placeGallery } from './placeImages';
 import { routeExists } from '@/lib/seo/route-exists';
-import { tightenTitle, tightenDescription } from '@/lib/seo/serp-ctr';
+import { tightenTitle, tightenDescription, DISPLAY_BUDGET } from '@/lib/seo/serp-ctr';
 import { getSpeakableSchema, getHowToSchema, getArticleSchema, getTodayDate, getCityPlaceSchema } from '@/lib/seo/speakable-helpers';
 import { getContentUpdatedOn } from '@/lib/seo/content-updates';
 
@@ -45,6 +45,8 @@ export const NEW_ROUND_TRIP_SLUGS = [
   'noida-to-agra', 'noida-to-amritsar', 'noida-to-chandigarh', 'noida-to-dehradun', 'noida-to-haridwar', 'noida-to-jaipur', 'noida-to-jim-corbett', 'noida-to-lucknow', 'noida-to-manali', 'noida-to-mathura', 'noida-to-mussoorie', 'noida-to-nainital', 'noida-to-rishikesh', 'noida-to-shimla', 'noida-to-varanasi',
   // phase 13 (24 December 2026)
   'ahmedabad-to-delhi', 'ahmedabad-to-jaipur', 'ahmedabad-to-jodhpur', 'ahmedabad-to-mount-abu', 'ahmedabad-to-udaipur', 'ajmer-to-agra', 'ajmer-to-ahmedabad', 'ajmer-to-delhi', 'ajmer-to-jaipur', 'ajmer-to-jodhpur', 'ajmer-to-pushkar', 'ajmer-to-udaipur', 'amritsar-to-agra', 'amritsar-to-chandigarh', 'amritsar-to-dalhousie', 'amritsar-to-delhi', 'amritsar-to-haridwar', 'amritsar-to-jaipur', 'amritsar-to-manali', 'amritsar-to-shimla', 'ayodhya-to-agra', 'ayodhya-to-delhi', 'ayodhya-to-haridwar', 'ayodhya-to-jaipur', 'ayodhya-to-lucknow', 'ayodhya-to-mathura', 'ayodhya-to-prayagraj', 'ayodhya-to-varanasi', 'bharatpur-to-delhi', 'bharatpur-to-jaipur', 'bikaner-to-delhi', 'bikaner-to-jaipur', 'bikaner-to-jaisalmer', 'bikaner-to-jodhpur', 'bodhgaya-to-agra', 'bodhgaya-to-delhi', 'bodhgaya-to-jaipur', 'dalhousie-to-agra', 'dalhousie-to-jaipur', 'dehradun-to-agra', 'dehradun-to-ahmedabad', 'dehradun-to-amritsar', 'dehradun-to-ayodhya', 'dehradun-to-chandigarh', 'dehradun-to-delhi', 'dehradun-to-haridwar', 'dehradun-to-jaipur',
+  // phase 14 (29 December 2026)
+  'dehradun-to-jodhpur', 'dehradun-to-manali', 'dehradun-to-shimla', 'dehradun-to-udaipur', 'dharamshala-to-amritsar', 'dharamshala-to-chandigarh', 'dharamshala-to-delhi', 'dharamshala-to-shimla', 'gulmarg-to-agra', 'gulmarg-to-delhi', 'gulmarg-to-jaipur', 'gwalior-to-agra', 'gwalior-to-delhi', 'gwalior-to-jaipur', 'gwalior-to-jhansi', 'gwalior-to-khajuraho', 'gwalior-to-mathura', 'gwalior-to-orchha', 'gwalior-to-shivpuri', 'haridwar-to-agra', 'haridwar-to-chandigarh', 'haridwar-to-dehradun', 'haridwar-to-delhi', 'haridwar-to-jaipur', 'haridwar-to-jim-corbett', 'haridwar-to-lucknow', 'haridwar-to-mussoorie', 'haridwar-to-nainital', 'haridwar-to-shimla', 'haridwar-to-varanasi', 'jaisalmer-to-bikaner', 'jaisalmer-to-delhi', 'jaisalmer-to-jaipur', 'jaisalmer-to-jodhpur', 'jaisalmer-to-udaipur', 'jim-corbett-to-agra', 'jim-corbett-to-dehradun', 'jim-corbett-to-delhi', 'jim-corbett-to-haridwar', 'jim-corbett-to-nainital', 'jim-corbett-to-rishikesh', 'jodhpur-to-agra', 'jodhpur-to-ahmedabad', 'jodhpur-to-ajmer', 'jodhpur-to-bikaner', 'jodhpur-to-delhi', 'jodhpur-to-jaipur', 'jodhpur-to-jaisalmer', 'jodhpur-to-mount-abu', 'jodhpur-to-pushkar', 'jodhpur-to-udaipur', 'kasauli-to-agra', 'kasauli-to-delhi', 'kasauli-to-jaipur', 'kasol-to-amritsar', 'kasol-to-delhi', 'kasol-to-dharamshala', 'kasol-to-haridwar', 'kasol-to-kullu', 'kasol-to-shimla', 'leh-ladakh-to-agra', 'leh-ladakh-to-delhi', 'leh-ladakh-to-jaipur', 'manali-to-agra', 'manali-to-amritsar', 'manali-to-chandigarh', 'manali-to-dehradun', 'manali-to-delhi', 'manali-to-dharamshala', 'manali-to-jaipur', 'manali-to-shimla', 'mathura-to-agra', 'mathura-to-ayodhya', 'mathura-to-delhi', 'mathura-to-haridwar', 'mathura-to-jaipur', 'mathura-to-varanasi', 'mcleodganj-to-agra', 'mcleodganj-to-jaipur', 'meerut-to-agra', 'meerut-to-dehradun', 'meerut-to-haridwar', 'meerut-to-jim-corbett', 'meerut-to-mathura', 'meerut-to-mussoorie', 'meerut-to-nainital', 'meerut-to-rishikesh', 'mount-abu-to-ahmedabad', 'mount-abu-to-delhi', 'mount-abu-to-jaipur', 'mount-abu-to-jodhpur', 'mount-abu-to-udaipur', 'mussoorie-to-agra', 'mussoorie-to-chandigarh', 'mussoorie-to-dehradun', 'mussoorie-to-delhi', 'mussoorie-to-haridwar', 'nainital-to-agra', 'nainital-to-dehradun', 'nainital-to-delhi',
 ];
 const NEW_SET = new Set(NEW_ROUND_TRIP_SLUGS);
 export function isNewRoundTrip(slug) { return NEW_SET.has(slug); }
@@ -110,7 +112,10 @@ export function roundTripFares(km) {
   return { sedan: f.sedanRaw, ertiga: f.suvRaw, innova, tempo: f.tempoRaw, totalKm: f.totalBillableKm, legSedan: fareFor(km, 'sedan').amount, extraDay: { sedan: fareFor(OUTSTATION_MIN_KM, 'sedan').amount, ertiga: fareFor(OUTSTATION_MIN_KM, 'ertiga').amount, innova: fareFor(OUTSTATION_MIN_KM, 'innova').amount }, localPackage: fareFor(km, 'sedan').localPackage };
 }
 
-const cityName = (slug) => resolveTempoSeaterCity(slug)?.name || titleCase(slug);
+// Places with no city record take their name from the slug; the ones whose
+// spelling the slug cannot give are listed here (phase 14, 29 December 2026).
+const SLUG_NAMES = { mcleodganj: 'McLeodganj', 'leh-ladakh': 'Leh Ladakh', 'jim-corbett': 'Jim Corbett' };
+const cityName = (slug) => resolveTempoSeaterCity(slug)?.name || SLUG_NAMES[slug] || titleCase(slug);
 
 export function getNewRoundTripData(slug) {
   if (!isNewRoundTrip(slug)) return null;
@@ -153,7 +158,14 @@ export function getNewRoundTripData(slug) {
     { question: `Can I add a day or a second destination to the ${origin} to ${destination} round trip?`, answer: `Yes. An extra day with the car is a day on the ${OUTSTATION_MIN_KM} km minimum (${rupees(f.extraDay.sedan)} sedan, ${rupees(f.extraDay.ertiga)} Ertiga, ${rupees(f.extraDay.innova)} Innova Crysta), and a detour adds its kilometres at the per-km rate; both go on the written fare before you leave.` },
     { question: 'What is included, and what is extra?', answer: 'Included: the car, fuel, the driver and AC for both legs. At actual and itemised on the written fare: tolls, parking, state entry taxes where a border is crossed, and the driver\'s night allowance for each night away. No booking fee, no surge.' },
   ];
-  const title = tightenTitle(`${origin} to ${destination} Round Trip Cab | Sedan ${rupees(f.sedan)}, ${c.km} km Each Way`);
+  // The distance joins the title only when the whole phrase fits the display
+  // budget; a word-wise cut used to leave titles ending in a bare number
+  // ("Sedan ₹6,600, 260") or in "Each" on a third of the family (fixed 29
+  // December 2026, phase 14).
+  const titleBase = `${origin} to ${destination} Round Trip Cab | Sedan ${rupees(f.sedan)}`;
+  const titleLong = `${titleBase}, ${c.km} km each way`;
+  const titleShort = `${titleBase}, ${c.km} km`;
+  const title = tightenTitle(titleLong.length <= DISPLAY_BUDGET ? titleLong : titleShort.length <= DISPLAY_BUDGET ? titleShort : titleBase);
   const description = tightenDescription(`${origin} to ${destination} round trip by cab: ${c.km} km each way${c.time ? `, ${c.time}` : ''}; sedan ${rupees(f.sedan)}, Ertiga ${rupees(f.ertiga)}, Innova Crysta ${rupees(f.innova)}, two card fares with the same car and driver throughout. Call 7668570551.`);
   return { slug, a, b, origin, destination, cityHref, c, f, sameDayOk, image, inset, hasDestPhoto: !!destHero, gallery, links, others, intro, lead, faqs, pageSlug: `round-trip/${slug}`, meta: { title, description, keywords: `${origin.toLowerCase()} to ${destination.toLowerCase()} round trip cab, ${origin.toLowerCase()} ${destination.toLowerCase()} round trip taxi fare, ${origin.toLowerCase()} to ${destination.toLowerCase()} and back by car, two way cab ${origin.toLowerCase()} ${destination.toLowerCase()}, ${origin.toLowerCase()} to ${destination.toLowerCase()} taxi return` } };
 }
