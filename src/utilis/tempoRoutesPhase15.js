@@ -1,0 +1,115 @@
+// Forty-four tempo-traveller corridors (new-pages list, phases 15 and 16, 29
+// December 2026), each giving a tempo traveller, a Force Urbania and a Maharaja
+// route page through the shared tempoRoutes dataset. The destination types are
+// the dataset's own vocabulary. Each routeDescriptions entry below is built from
+// the corridor record the site already holds for the pair: its drive time and
+// distance, its best-season note where the record carries one, and highlights
+// composed from the record's description, highway and stops; nothing is written
+// where the record holds nothing, and the three corridors that already had an
+// entry (Agra to Lucknow, Agra to Varanasi, Amritsar to Dharamshala) keep it.
+export const PHASE15_TEMPO_ROUTES = {
+  'Agra': [
+    { name: 'Ahmedabad', type: 'Metro' },
+    { name: 'Amritsar', type: 'Heritage' },
+    { name: 'Ayodhya', type: 'Spiritual' },
+    { name: 'Bharatpur', type: 'Wildlife' },
+    { name: 'Chandigarh', type: 'Metro' },
+    { name: 'Dehradun', type: 'Valley' },
+    { name: 'Fatehpur Sikri', type: 'Heritage' },
+    { name: 'Haridwar', type: 'Spiritual' },
+    { name: 'Jodhpur', type: 'Blue City' },
+    { name: 'Lucknow', type: 'Heritage' },
+    { name: 'Manali', type: 'Hill Station' },
+    { name: 'Ranthambore', type: 'Wildlife' },
+    { name: 'Rishikesh', type: 'Spiritual' },
+    { name: 'Shimla', type: 'Hill Station' },
+    { name: 'Udaipur', type: 'Lakes' },
+    { name: 'Varanasi', type: 'Spiritual' },
+  ],
+  'Ahmedabad': [
+    { name: 'Delhi', type: 'Metro' },
+    { name: 'Jaipur', type: 'Royal' },
+    { name: 'Jodhpur', type: 'Blue City' },
+    { name: 'Mount Abu', type: 'Hill Station' },
+    { name: 'Udaipur', type: 'Lakes' },
+  ],
+  'Ajmer': [
+    { name: 'Agra', type: 'Heritage' },
+    { name: 'Ahmedabad', type: 'Metro' },
+    { name: 'Delhi', type: 'Metro' },
+    { name: 'Jodhpur', type: 'Blue City' },
+  ],
+  'Amritsar': [
+    { name: 'Agra', type: 'Heritage' },
+    { name: 'Dalhousie', type: 'Hill Station' },
+    { name: 'Dharamshala', type: 'Hill Station' },
+    { name: 'Haridwar', type: 'Spiritual' },
+    { name: 'Jaipur', type: 'Royal' },
+    { name: 'Manali', type: 'Hill Station' },
+    { name: 'Shimla', type: 'Hill Station' },
+  ],
+  'Ayodhya': [
+    { name: 'Agra', type: 'Heritage' },
+    { name: 'Delhi', type: 'Metro' },
+    { name: 'Haridwar', type: 'Spiritual' },
+    { name: 'Jaipur', type: 'Royal' },
+    { name: 'Mathura', type: 'Spiritual' },
+  ],
+  'Bharatpur': [
+    { name: 'Delhi', type: 'Metro' },
+    { name: 'Jaipur', type: 'Royal' },
+  ],
+  'Bikaner': [
+    { name: 'Delhi', type: 'Metro' },
+    { name: 'Jaipur', type: 'Royal' },
+    { name: 'Jaisalmer', type: 'Desert' },
+    { name: 'Jodhpur', type: 'Blue City' },
+  ],
+  'Bodhgaya': [
+    { name: 'Agra', type: 'Heritage' },
+  ],
+};
+
+export const PHASE15_ROUTE_DESCRIPTIONS = {
+  'agra-to-ahmedabad': { travelTime: '12-13 hours', distance: '750 km', highlights: 'Long-distance travel from Agra to Gujarat\'s commercial capital.', stops: [] },
+  'agra-to-amritsar': { travelTime: '10-11 hours', distance: '620 km', highlights: 'Visit the Golden Temple from Agra with our premium cab service.', stops: [] },
+  'agra-to-ayodhya': { travelTime: '8-9 hours', distance: '530 km', highlights: 'Sacred journey from Agra to Ayodhya with our reliable taxi service.', stops: [] },
+  'agra-to-bharatpur': { travelTime: '1 hour', distance: '55 km', highlights: 'Bird sanctuary visit from Agra.', stops: [] },
+  'agra-to-chandigarh': { travelTime: '7-8 hours', distance: '410 km', highlights: 'Travel from Agra to the beautiful planned city of Chandigarh.', stops: [] },
+  'agra-to-dehradun': { travelTime: '5-6 hours', distance: '300 km', highlights: 'Travel from Agra to Dehradun, the capital of Uttarakhand.', stops: [] },
+  'agra-to-fatehpur-sikri': { travelTime: '45 minutes-1 hour', distance: '40 km', bestSeason: 'October to March. Early morning visit recommended to avoid crowds.', highlights: 'Visit the Mughal ghost city from Agra. The road runs via NH-11.', stops: [] },
+  'agra-to-haridwar': { travelTime: '5-6 hours', distance: '280 km', highlights: 'Sacred journey from Agra to Haridwar, gateway to the Himalayas.', stops: [] },
+  'agra-to-jodhpur': { travelTime: '7-8 hours', distance: '420 km', highlights: 'Explore the Blue City from Agra with our premium cab service.', stops: [] },
+  'agra-to-manali': { travelTime: '11-12 hours', distance: '630 km', highlights: 'Adventure awaits in Manali from Agra with our reliable taxi service.', stops: [] },
+  'agra-to-ranthambore': { travelTime: '5-6 hours', distance: '260 km', highlights: 'Wildlife safari from Agra to Ranthambore.', stops: [] },
+  'agra-to-rishikesh': { travelTime: '5-6 hours', distance: '290 km', highlights: 'Visit the Yoga Capital from Agra with our comfortable taxi service.', stops: [] },
+  'agra-to-shimla': { travelTime: '8-9 hours', distance: '460 km', highlights: 'Experience the Queen of Hills from Agra with our comfortable cab service.', stops: [] },
+  'agra-to-udaipur': { travelTime: '8-9 hours', distance: '460 km', highlights: 'Visit the City of Lakes from Agra with our comfortable cab service.', stops: [] },
+  'ahmedabad-to-delhi': { travelTime: '14-16 hours', distance: '950 km', bestSeason: 'October to March. Avoid attempting it in one day during May and June.', highlights: 'Travel from Ahmedabad to Delhi with our comfortable cab service. The road runs via NH-48. Udaipur, Chittorgarh, Ajmer, Jaipur lie on the way.', stops: ['Ahmedabad', 'Udaipur', 'Chittorgarh', 'Ajmer', 'Jaipur', 'Delhi'] },
+  'ahmedabad-to-jaipur': { travelTime: '10-11 hours', distance: '655 km', bestSeason: 'October to March. This is a desert-edge corridor and the summer heat between Chittorgarh and Ajmer is severe.', highlights: 'Pink City from Ahmedabad. The road runs via NH-48. Himatnagar, Udaipur, Chittorgarh, Bhilwara lie on the way.', stops: ['Ahmedabad', 'Himatnagar', 'Udaipur', 'Chittorgarh', 'Bhilwara', 'Jaipur'] },
+  'ahmedabad-to-jodhpur': { travelTime: '8-10 hours', distance: '450 km', highlights: 'Blue City from Ahmedabad.', stops: [] },
+  'ahmedabad-to-mount-abu': { travelTime: '4-5 hours', distance: '225 km', bestSeason: 'October to March, and again in the monsoon when the hillside is green. Mount Abu is Rajasthan\'s only hill station so it fills up over long weekends.', highlights: 'Hill station from Ahmedabad. The road runs via NH-27 & Abu Road ghat. Mehsana, Palanpur, Abu Road lie on the way.', stops: ['Ahmedabad', 'Mehsana', 'Palanpur', 'Abu Road', 'Mount Abu'] },
+  'ahmedabad-to-udaipur': { travelTime: '4-5 hours', distance: '260 km', bestSeason: 'October to March. The pre-monsoon months of April to June are punishing on this route as it crosses open country with little shade.', highlights: 'City of Lakes from Ahmedabad. The road runs via NH-48. Himatnagar, Shamlaji, Dungarpur lie on the way.', stops: ['Ahmedabad', 'Himatnagar', 'Shamlaji', 'Dungarpur', 'Udaipur'] },
+  'ajmer-to-agra': { travelTime: '7-9 hours', distance: '375 km', highlights: 'Taj Mahal from Ajmer.', stops: [] },
+  'ajmer-to-ahmedabad': { travelTime: '8-10 hours', distance: '480 km', highlights: 'Gujarat capital from Ajmer.', stops: [] },
+  'ajmer-to-delhi': { travelTime: '6-7 hours', distance: '390 km', bestSeason: 'October to March. Urs Festival at Ajmer Dargah attracts pilgrims worldwide.', highlights: 'Capital city from Ajmer. The road runs via NH-48 via Jaipur and Kishangarh. Jaipur, Kishangarh, Behror lie on the way.', stops: ['Ajmer', 'Jaipur', 'Kishangarh', 'Behror', 'Delhi'] },
+  'ajmer-to-jodhpur': { travelTime: '4-5 hours', distance: '210 km', highlights: 'Blue City from Ajmer.', stops: [] },
+  'amritsar-to-agra': { travelTime: '11-14 hours', distance: '640 km', highlights: 'Taj Mahal from Amritsar.', stops: [] },
+  'amritsar-to-dalhousie': { travelTime: '4-5 hours', distance: '200 km', highlights: 'Colonial hill station from Amritsar.', stops: [] },
+  'amritsar-to-haridwar': { travelTime: '8-9 hours', distance: '400 km', highlights: 'Holy city from Amritsar.', stops: [] },
+  'amritsar-to-jaipur': { travelTime: '12-15 hours', distance: '680 km', highlights: 'Pink City from Amritsar.', stops: [] },
+  'amritsar-to-manali': { travelTime: '7-9 hours', distance: '420 km', highlights: 'Adventure capital from Amritsar.', stops: [] },
+  'amritsar-to-shimla': { travelTime: '6-8 hours', distance: '350 km', highlights: 'Queen of Hills from Amritsar.', stops: [] },
+  'ayodhya-to-agra': { travelTime: '8-9 hours', distance: '530 km', highlights: 'Taj Mahal from Ayodhya.', stops: [] },
+  'ayodhya-to-delhi': { travelTime: '9-10 hours', distance: '630 km', bestSeason: 'October to March. Ram Navami and Deepotsav are grand celebrations in Ayodhya.', highlights: 'Travel from Ayodhya to Delhi with our comfortable cab service. The road runs via Yamuna Expressway + Agra-Lucknow Expressway. Agra bypass, Lucknow, Basti lie on the way.', stops: ['Ayodhya', 'Agra bypass', 'Lucknow', 'Basti', 'Delhi'] },
+  'ayodhya-to-haridwar': { travelTime: '12-13 hours', distance: '640 km', highlights: 'Holy city from Ayodhya.', stops: [] },
+  'ayodhya-to-jaipur': { travelTime: '13-16 hours', distance: '760 km', highlights: 'Pink City from Ayodhya.', stops: [] },
+  'ayodhya-to-mathura': { travelTime: '8-10 hours', distance: '450 km', highlights: 'Krishna birthplace from Ayodhya.', stops: [] },
+  'bharatpur-to-delhi': { travelTime: '4-4.5 hours', distance: '220 km', bestSeason: 'The winter months (Nov-Feb) are best for the migratory birds at Keoladeo; start early to reach the park by opening time.', highlights: 'Bharatpur to Delhi on the Mathura road, the return leg for Keoladeo bird sanctuary visitors heading back to the capital. The road runs via NH-21 via Agra region. Yamuna Expressway food plazas, Agra (optional) lie on the way.', stops: ['Bharatpur', 'Yamuna Expressway food plazas', 'Agra (optional)', 'Delhi'] },
+  'bharatpur-to-jaipur': { travelTime: '3-4 hours', distance: '185 km', highlights: 'Bharatpur to Jaipur on NH21 via Dausa, the Golden Triangle\'s Rajasthan leg from the bird sanctuary.', stops: [] },
+  'bikaner-to-delhi': { travelTime: '7-8 hours', distance: '450 km', bestSeason: 'Start 5-6 AM to cross the Shekhawati belt before the desert afternoon heat', highlights: 'Capital city from Bikaner. The road runs via NH-9 / NH-62 via Sikar & Fatehpur. Sikar, Fatehpur, Ratangarh lie on the way.', stops: ['Bikaner', 'Sikar', 'Fatehpur', 'Ratangarh', 'Delhi'] },
+  'bikaner-to-jaipur': { travelTime: '5-6 hours', distance: '330 km', bestSeason: 'October to March. Bikaner Camel Festival in January is unique.', highlights: 'Pink City from Bikaner. The road runs via NH-52 (via Sikar, Fatehpur, Ratangarh). Sikar, Fatehpur, Ratangarh lie on the way.', stops: ['Bikaner', 'Sikar', 'Fatehpur', 'Ratangarh', 'Jaipur'] },
+  'bikaner-to-jaisalmer': { travelTime: '6-7 hours', distance: '330 km', highlights: 'Golden City from Bikaner.', stops: [] },
+  'bikaner-to-jodhpur': { travelTime: '5-6 hours', distance: '250 km', highlights: 'Blue City from Bikaner.', stops: [] },
+  'bodhgaya-to-agra': { travelTime: '12-14 hours', distance: '850 km', highlights: 'Bodhgaya to Agra by road via Varanasi and the Agra-Lucknow Expressway, from the Mahabodhi Temple to the Taj Mahal.', stops: [] },
+};

@@ -280,7 +280,9 @@ export default function TempoRouteElevated({ data, destinationAttractions = [], 
                     </div>
                   )}
                 </Tile>
-                <Tile>
+                {/* The stops stepper only where the description lists stops; phase 15 entries built from the corridor records carry an empty array when the record names none. */}
+                {Array.isArray(routeDescription.stops) && routeDescription.stops.length > 0 && (
+                  <Tile>
                   <h3 className="font-display-serif flex items-center gap-3 text-xl font-bold"><span className="rounded-xl bg-amber-400/15 p-2 text-amber-300 ring-1 ring-amber-400/25"><MapPin className="h-5 w-5" aria-hidden="true" /></span>Popular Stops En-Route</h3>
                   <ol className="relative mt-6 space-y-3">
                     <span className="absolute bottom-5 left-[15px] top-5 w-0.5 border-l-2 border-dashed border-white/20" aria-hidden="true" />
@@ -298,7 +300,8 @@ export default function TempoRouteElevated({ data, destinationAttractions = [], 
                       );
                     })}
                   </ol>
-                </Tile>
+                  </Tile>
+                )}
               </>
             ) : (
               <Tile className="lg:col-span-2">
@@ -444,7 +447,10 @@ export default function TempoRouteElevated({ data, destinationAttractions = [], 
             <Heading title={`Groups from ${origin} also book these`} desc={`Related routes for the same vehicle, from ${origin}`} />
             <div className="mt-10"><DestinationCards origin={origin} routes={relatedRoutes.map((r) => ({ name: r.name, href: `/tempo-traveller/${r.slug}`, meta: `${r.type} • Tempo Traveller from ${rateText('deluxe', 9)}` }))} cols="sm:grid-cols-2 lg:grid-cols-3" /></div>
             <div className="mt-6">
-              <Link href={`/tempo-traveller/${slugOf(origin)}`} className="inline-flex items-center gap-2 font-semibold text-white/85 underline-offset-4 hover:text-amber-200 hover:underline">View all routes from {origin}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              {/* Origins without a city page (Bharatpur, Bodhgaya) show no city link. */}
+              {routeExists(`/tempo-traveller/${slugOf(origin)}`) && (
+                <Link href={`/tempo-traveller/${slugOf(origin)}`} className="inline-flex items-center gap-2 font-semibold text-white/85 underline-offset-4 hover:text-amber-200 hover:underline">View all routes from {origin}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              )}
             </div>
           </Section>
         )}
@@ -457,7 +463,7 @@ export default function TempoRouteElevated({ data, destinationAttractions = [], 
             { href: canonicalLink(`/one-way-cab/${slugOf(origin)}-to-${slugOf(destination)}`), title: `${origin} to ${displayDestination} Cab`, meta: `Sedan & SUV from ₹${PER_KM.sedan}/km one-way` },
             ...(hasTouristSpots ? [{ href: `/tourist-attractions/${slugOf(destination)}`, title: `${displayDestination} Tourist Spots`, meta: 'Top sightseeing places & attractions' }] : []),
             { href: '/sightseeing', title: 'Sightseeing Tours', meta: 'Full-day guided sightseeing packages' },
-          ]} /></div>
+          ].filter((l) => routeExists(l.href))} /></div>
         </Section>
 
         {/* ------------------------------------------------------ long copy */}
