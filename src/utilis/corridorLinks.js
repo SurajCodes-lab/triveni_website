@@ -93,7 +93,9 @@ const ORDER = [
 // says exactly what the page answers, in the words people type. The corridor's
 // own names are taken from the slug, which is where every other family gets
 // them, so nothing new has to be maintained.
-const TITLE_CASE = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+// Spellings the slug cannot give (30 December 2026; the same map sits in the tempo route page and the vehicle-route factory).
+const SPELL = { mcleodganj: 'McLeodganj' };
+const TITLE_CASE = (w) => SPELL[w] || w.charAt(0).toUpperCase() + w.slice(1);
 function pairFromSlug(slug) {
   const m = /^(.+)-to-(.+)$/.exec(String(slug || ''));
   if (!m) return null;

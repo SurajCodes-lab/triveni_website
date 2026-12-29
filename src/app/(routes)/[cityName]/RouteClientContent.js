@@ -145,7 +145,7 @@ function TrustSeal({ tone = 'dark' }) {
       </div>
       <div className="min-w-0">
         <p className={`text-[0.65rem] font-black uppercase tracking-[0.22em] ${isDark ? 'text-amber-400' : 'text-amber-600'}`}>Triveni TrustSeal</p>
-        <p className={`text-xs font-semibold ${isDark ? 'text-white/70' : 'text-slate-600'}`}>4.9★ · 10,000+ trips · Since 2015</p>
+        <p className={`text-xs font-semibold ${isDark ? 'text-white/70' : 'text-slate-600'}`}>4.9★ · Verified drivers · Since 2015</p>
       </div>
     </div>
   );
@@ -616,7 +616,7 @@ export default function RouteClientContent({
               <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" /> 4.9★ Google Rating
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <Users className="w-4 h-4 text-blue-500" /> 10,000+ Trips
+              <Users className="w-4 h-4 text-blue-500" /> Verified drivers
             </span>
             <span className="flex items-center gap-1.5 font-medium">
               <Shield className="w-4 h-4 text-green-500" /> Since 2015
@@ -864,7 +864,7 @@ export default function RouteClientContent({
               Why book {article(formattedCityName)} {formattedCityName} to {formattedDestination} cab with <span className="text-gradient-gold">Triveni Cabs™</span>?
             </h2>
             <p className="text-white/60 text-lg max-w-2xl mx-auto">
-              Trusted by 10,000+ customers for reliable {formattedCityName} to {formattedDestination} taxi service
+              A reliable {formattedCityName} to {formattedDestination} taxi service, the fare in writing before pickup
             </p>
             <LaneDivider className="mt-5" />
           </div>
@@ -1222,7 +1222,7 @@ export default function RouteClientContent({
             <p>
               Booking your {formattedCityName} to {formattedDestination} cab with Triveni Cabs™ takes under 2 minutes. Call us at <strong>+91-7668570551</strong> or
               send a WhatsApp message with your travel date, pickup time, and number of passengers. We confirm your booking instantly with driver name,
-              vehicle number, and phone number. No advance payment required—pay after your trip. We serve over 10,000 happy customers with a 4.9-star rating.
+              vehicle number, and phone number. No advance payment required—pay after your trip. Our drivers carry a 4.9-star Google rating.
             </p>
           </div>
         </div>

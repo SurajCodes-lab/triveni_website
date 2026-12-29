@@ -2,6 +2,8 @@ import { rateText } from './groupVehicleRates';
 // New-pages list, phases 15 and 16 (29 December 2026): forty-four corridors merged
 // into tempoRoutes and routeDescriptions at the end of this module.
 import { PHASE15_TEMPO_ROUTES, PHASE15_ROUTE_DESCRIPTIONS } from './tempoRoutesPhase15';
+// Phases 17 and 18 (30 December 2026): sixty-seven more corridors, merged the same way.
+import { PHASE17_TEMPO_ROUTES, PHASE17_ROUTE_DESCRIPTIONS } from './tempoRoutesPhase17';
 // City metadata for tempo traveller service
 export const tempoCities = {
   Delhi: {
@@ -3108,3 +3110,8 @@ for (const [origin, dests] of Object.entries(PHASE15_TEMPO_ROUTES)) {
   for (const d of dests) if (!list.some((x) => x.name === d.name)) list.push(d);
 }
 for (const [slug, meta] of Object.entries(PHASE15_ROUTE_DESCRIPTIONS)) if (!routeDescriptions[slug]) routeDescriptions[slug] = meta;
+for (const [origin, dests] of Object.entries(PHASE17_TEMPO_ROUTES)) {
+  const list = tempoRoutes[origin] || (tempoRoutes[origin] = []);
+  for (const d of dests) if (!list.some((x) => x.name === d.name)) list.push(d);
+}
+for (const [slug, meta] of Object.entries(PHASE17_ROUTE_DESCRIPTIONS)) if (!routeDescriptions[slug]) routeDescriptions[slug] = meta;

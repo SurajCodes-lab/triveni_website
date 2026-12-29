@@ -328,8 +328,10 @@ export async function generateMetadata({ params }) {
 
   const formatCityName = (city) => {
     // Capitalise past an opening bracket too: "(golden Triangle)" read as broken copy.
+    // Spellings the slug cannot give (phase 17, 30 December 2026).
+    const SPELL = { mcleodganj: 'McLeodganj' };
     return city.split('-').map(word =>
-      word.replace(/^(\(?)([a-z])/, (_, open, ch) => open + ch.toUpperCase())
+      SPELL[word] || word.replace(/^(\(?)([a-z])/, (_, open, ch) => open + ch.toUpperCase())
     ).join(' ');
   };
 
@@ -816,8 +818,10 @@ export default async function TempoTravellerRoutePage({ params }) {
 
   const formatCityName = (city) => {
     // Capitalise past an opening bracket too: "(golden Triangle)" read as broken copy.
+    // Spellings the slug cannot give (phase 17, 30 December 2026).
+    const SPELL = { mcleodganj: 'McLeodganj' };
     return city.split('-').map(word =>
-      word.replace(/^(\(?)([a-z])/, (_, open, ch) => open + ch.toUpperCase())
+      SPELL[word] || word.replace(/^(\(?)([a-z])/, (_, open, ch) => open + ch.toUpperCase())
     ).join(' ');
   };
 

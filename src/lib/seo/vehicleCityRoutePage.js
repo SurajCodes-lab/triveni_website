@@ -93,7 +93,9 @@ const shortenDestination = (dest) => {
   return pick.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 };
 
-const formatCityName = (city) => city.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+// Spellings the slug cannot give (phase 17, 30 December 2026).
+const SPELL = { mcleodganj: 'McLeodganj' };
+const formatCityName = (city) => city.split('-').map((w) => SPELL[w] || w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
 export function groupRouteTitle(vehicleSlug, origin, destination, rate) {
   const label = vehicleSlug === 'maharaja-tempo-traveller' ? 'Maharaja Tempo' : 'Force Urbania';
