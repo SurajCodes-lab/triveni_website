@@ -12,7 +12,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Pilgrimage Tours 2026 | Char Dham ₹45,000 | AC Transport'),
-  description: tightenDescription('Book pilgrimage tours from Delhi with AC transport. Char Dham Yatra ₹45K, Vaishno Devi ₹8K, Haridwar ₹4K. 3000+ pilgrims served. Expert guides + 24/7 support.'),
+  description: tightenDescription('Book pilgrimage tours from Delhi with AC transport. Char Dham Yatra ₹45K, Vaishno Devi ₹8K, Haridwar ₹4K. Expert guides + 24/7 support.'),
   keywords: 'religious tours, tour package india, sightseeing tour, triveni cabs',
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',
@@ -23,7 +23,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Pilgrimage Tours 2026 | Char Dham, Vaishno Devi from Delhi | AC Transport',
-    description: 'Book pilgrimage packages with AC transport from Delhi. Char Dham ₹45K, Vaishno Devi ₹8K. 3000+ pilgrims trust us. Expert guides included.',
+    description: 'Book pilgrimage packages with AC transport from Delhi. Char Dham ₹45K, Vaishno Devi ₹8K. Expert guides included.',
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/religious-tours',
@@ -40,7 +40,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Pilgrimage Tours 2026 | Char Dham ₹45K | AC Transport',
-    description: '3000+ pilgrims served. Char Dham, Vaishno Devi, Haridwar packages with AC transport & expert guides. Book now!',
+    description: 'Char Dham, Vaishno Devi, Haridwar packages with AC transport & expert guides. Book now!',
     creator: '@trivenicabs',
     site: '@trivenicabs',
     images: ['/images/sightseeing/Char_Dham/Chardham_hero_section.jpg']
@@ -136,7 +136,7 @@ export default function ReligiousToursPage() {
   const trustFeatures = [
     { icon: Shield, title: "Safe Travel", desc: "Verified drivers & sanitized vehicles" },
     { icon: Clock, title: "24/7 Support", desc: "Round-the-clock assistance" },
-    { icon: Users, title: "3000+ Pilgrims", desc: "Happy travelers blessed" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Happy travelers blessed" },
     { icon: Heart, title: "Hassle-free", desc: "Complete darshan assistance" }
   ];
 

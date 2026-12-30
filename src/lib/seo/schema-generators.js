@@ -739,7 +739,7 @@ export function generateTempoServiceSchema(origin, destination, price, seats) {
   return generateServiceSchema({
     name: `${origin} to ${destination} Tempo Traveller Service`,
     slug: `tempo-traveller/${origin.toLowerCase().replace(/\s+/g, '-')}-to-${destination.toLowerCase().replace(/\s+/g, '-')}`,
-    description: `Book ${seats}-seater AC tempo traveller from ${origin} to ${destination}. Professional drivers, pushback seats, GPS tracking. 4.9★ rated by 354 groups.`,
+    description: `Book ${seats}-seater AC tempo traveller from ${origin} to ${destination}. Professional drivers, pushback seats, GPS tracking. 4.9★ rated.`,
     serviceType: 'Tempo Traveller Rental',
     price: price,
     priceUnit: 'per trip',
@@ -759,7 +759,7 @@ export function generateBusServiceSchema(origin, destination, price, seats) {
   return generateServiceSchema({
     name: `${origin} to ${destination} Bus Hire Service`,
     slug: `bus-routes/${origin.toLowerCase().replace(/\s+/g, '-')}-to-${destination.toLowerCase().replace(/\s+/g, '-')}`,
-    description: `Hire ${seats}-seater AC Volvo bus from ${origin} to ${destination}. Professional driver, entertainment system, 24/7 support. 4.9★ rated by 1,000+ groups.`,
+    description: `Hire ${seats}-seater AC Volvo bus from ${origin} to ${destination}. Professional driver, entertainment system, 24/7 support. 4.9★ rated.`,
     serviceType: 'Bus Hire',
     price: price,
     priceUnit: 'per trip',

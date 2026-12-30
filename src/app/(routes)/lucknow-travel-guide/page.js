@@ -84,7 +84,7 @@ export default function LucknowTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "UP Heritage Experts", desc: "Lucknow & Awadh specialists" },
     { icon: Landmark, title: "City of Nawabs", desc: "Centuries of Awadhi culture" },
-    { icon: Users, title: "5000+ Tourists Served", desc: "Heritage tour experts" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Heritage tour experts" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "8 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];

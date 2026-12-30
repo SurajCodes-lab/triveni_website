@@ -13,7 +13,7 @@ export const metadata = {
   authors: [{ name: 'Triveni Cabs™' }],
   metadataBase: new URL('https://www.trivenicabs.in'),
   alternates: { canonical: '/private-driver-hire-india' },
-  openGraph: { title: 'Hire Car with Driver in India | English-Speaking Chauffeurs', description: 'Private car with English-speaking driver from $45/day. Safe, reliable, trusted by 2000+ international tourists.', type: 'website', locale: 'en_IN', url: 'https://www.trivenicabs.in/private-driver-hire-india', siteName: 'Triveni Cabs™' },
+  openGraph: { title: 'Hire Car with Driver in India | English-Speaking Chauffeurs', description: 'Private car with English-speaking driver from $45/day. Safe, reliable, trusted by international travellers.', type: 'website', locale: 'en_IN', url: 'https://www.trivenicabs.in/private-driver-hire-india', siteName: 'Triveni Cabs™' },
   twitter: { card: 'summary_large_image', title: 'Hire Private Driver in India for Foreign Tourists 2026' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
 };
@@ -36,14 +36,14 @@ const pricing = [
 const trustFeatures = [
   { icon: Shield, title: 'Verified & Licensed', desc: 'All drivers are verified with background checks, commercial licenses, and years of experience' },
   { icon: Star, title: 'English-Speaking', desc: 'Drivers trained to communicate in English. Hindi, basic French, and German speakers available on request' },
-  { icon: Users, title: '2000+ Tourists Served', desc: 'Trusted by travelers from USA, UK, Australia, Germany, France, and 40+ countries' },
+  { icon: Users, title: 'Experienced Drivers', desc: 'Trusted by travelers from USA, UK, Australia, Germany, France, and 40+ countries' },
   { icon: Clock, title: '24/7 Support', desc: 'English-speaking customer support available round the clock for any assistance' },
   { icon: Heart, title: 'Cultural Guide', desc: 'Drivers double as informal cultural guides — they know local customs, food spots, and hidden gems' },
   { icon: Calendar, title: 'Flexible Itinerary', desc: 'Change plans on the fly. No rigid schedules. Your driver adapts to your pace' },
 ];
 
 const faqData = [
-  { question: 'Is it safe to hire a private driver in India as a foreigner?', answer: 'Yes, absolutely. Hiring a private driver is the safest and most comfortable way to travel in India. Our drivers are verified, licensed, and experienced with international tourists. GPS tracking is enabled on all vehicles for your safety. We have served 2,000+ international tourists safely.' },
+  { question: 'Is it safe to hire a private driver in India as a foreigner?', answer: 'Yes, absolutely. Hiring a private driver is the safest and most comfortable way to travel in India. Our drivers are verified, licensed, and experienced with international tourists. GPS tracking is enabled on all vehicles for your safety. We serve international tourists safely.' },
   { question: 'Do your drivers speak English?', answer: 'Yes, all drivers assigned to international tourists are English-speaking. They can communicate about directions, food recommendations, cultural context, and basic conversation. For European tourists, we can arrange drivers with basic French or German on request.' },
   { question: 'How much does it cost to hire a car with driver in India?', answer: 'Sedan starts at $45/day (INR ₹3,800), SUV at $65/day (INR ₹5,500). This includes the vehicle, fuel, driver accommodation, tolls, and parking. You only need to plan your own hotels and meals. Multi-day packages offer better rates.' },
   { question: 'Should I tip the driver?', answer: 'Tipping is not mandatory but appreciated. A tip of INR ₹200-500/day (USD $2.50-6) is customary for good service. At the end of a multi-day trip, INR ₹500-1,000 per day is generous and greatly appreciated.' },
@@ -102,7 +102,7 @@ export default function PrivateDriverHirePage() {
               <div className="space-y-8">
                 <div className="inline-flex items-center gap-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-xl px-6 py-3 rounded-full border border-amber-500/30">
                   <Shield className="w-5 h-5 text-amber-400" />
-                  <span className="text-amber-300 font-bold text-sm tracking-wider uppercase">Trusted by 2,000+ International Tourists</span>
+                  <span className="text-amber-300 font-bold text-sm tracking-wider uppercase">Trusted by International Travellers</span>
                 </div>
 
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1]">

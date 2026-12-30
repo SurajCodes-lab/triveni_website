@@ -889,11 +889,11 @@ export function generateBusMetadata({ origin, destination, price, seats, slug })
   const ogTitle = truncateOGTitle(`${origin} to ${destination} Bus Route & Hire from ₹${groupDigits(price)} — AC ${seats} Seater | Triveni Cabs™`);
   const description = truncateDescription(
     `${origin} to ${destination} bus hire ₹${groupDigits(price)}. ${seats}-seater AC Volvo. ` +
-    `4.9★ by 1,000+ groups. Fixed fare, no hidden cost. Book in 2 min.`
+    `4.9★ rated. Fixed fare, no hidden cost. Book in 2 min.`
   );
   const ogDescription = truncateDescription(
     `${origin} to ${destination} bus route info & luxury bus hire from ₹${groupDigits(price)}. ${seats}-seater AC Volvo. ` +
-    `1,000+ groups trusted us. Book now!`
+    `Trusted for group travel. Book now!`
   );
 
   return {

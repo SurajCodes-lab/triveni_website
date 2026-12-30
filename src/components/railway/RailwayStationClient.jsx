@@ -483,7 +483,7 @@ export default function RailwayStationClient({ station, slug, nearbyStations = [
               Our drivers meet you at the <strong className="text-slate-900">platform exit gate</strong> with a name placard — no waiting, no searching.
               Fixed fares to {station.destinations.slice(0, 3).map(d => d.name).join(', ')} and {station.destinations.length - 3}+ more destinations.
               AC sedan and SUV options with verified professional drivers and GPS tracking.
-              Book by calling <strong className="text-slate-900">+91-7668570551</strong> or WhatsApp. 4.9★ rated, 10,000+ station pickups completed.
+              Book by calling <strong className="text-slate-900">+91-7668570551</strong> or WhatsApp. 4.9★ rated, with verified professional drivers.
             </p>
           </div>
         </div>

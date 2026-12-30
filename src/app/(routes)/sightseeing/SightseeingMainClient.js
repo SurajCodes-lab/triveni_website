@@ -356,7 +356,7 @@ export default function SightseeingMainClient({ data, faqData }) {
               {
                 icon: Star,
                 title: 'Highly Rated',
-                description: '4.9★ average rating from 5000+ tourists'
+                description: '4.9★ average Google rating'
               }
             ].map((feature, index) => (
               <div

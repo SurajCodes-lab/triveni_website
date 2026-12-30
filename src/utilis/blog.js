@@ -1492,7 +1492,7 @@ export const travelBlogPosts = [
 
       <p>Visiting the Taj Mahal from Delhi is easy with proper planning. Whether you choose train, bus, or private car, make sure to start early to maximize your time at this wonder of the world.</p>
 
-      <p><strong>Our recommendation:</strong> Book our <a href="/same-day-agra-tour-from-delhi" class="text-blue-600 hover:underline font-bold">Same Day Agra Tour</a> for a hassle-free, comfortable, and memorable experience. We've helped 2000+ travelers visit the Taj Mahal, and we'd love to help you too!</p>
+      <p><strong>Our recommendation:</strong> Book our <a href="/same-day-agra-tour-from-delhi" class="text-blue-600 hover:underline font-bold">Same Day Agra Tour</a> for a hassle-free, comfortable, and memorable experience. We help travellers visit the Taj Mahal, and we'd love to help you too!</p>
 
       <div class="cta-box-final">
         <h3>🎉 Special Offer: Book Now & Save!</h3>
@@ -4116,7 +4116,7 @@ export const travelBlogPosts = [
       <p>For groups of 10-12, a 12-seater tempo with pushback seats is ideal. For larger groups (15-20), go for 17-seater. For office pilgrimages (20+), book our 26-seater Maharaja tempo.</p>
 
       <h3>3. Is tempo traveller safe for mountain roads?</h3>
-      <p>Yes, our tempo travellers are specifically suited for mountain terrain with proper hill braking systems, experienced drivers, and regular maintenance. We've safely transported thousands of pilgrims.</p>
+      <p>Yes, our tempo travellers are specifically suited for mountain terrain with proper hill braking systems, experienced drivers, and regular maintenance. We safely transport pilgrims with care.</p>
 
       <h3>4. Can elderly people travel by tempo traveller to Chardham?</h3>
       <p>Yes, the comfortable pushback seats and AC make it ideal for elderly. However, for Kedarnath trek, we recommend helicopter booking for those who cannot walk 18 km.</p>

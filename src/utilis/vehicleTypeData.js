@@ -126,7 +126,7 @@ export const vehicleTypeData = {
     kicker: "Group travel · 12 to 26 seats",
     heroTitle: "Tempo Traveller on Rent",
     heroSubtitle:
-      "The backbone of Indian group travel. Air-conditioned Force Tempo Travellers in 12, 16, 17, 20 and 26 seater configurations — experienced drivers, transparent ₹/km pricing, and a clean fleet that has moved 10,000+ groups across North India.",
+      "The backbone of Indian group travel. Air-conditioned Force Tempo Travellers in 12, 16, 17, 20 and 26 seater configurations — experienced drivers, transparent ₹/km pricing, and a clean fleet serving groups across North India.",
     heroImage: "/images/tempo/17_seater.jpg",
     whyChooseTitle: "Why groups book our Tempo Travellers",
 

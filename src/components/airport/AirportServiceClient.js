@@ -110,7 +110,7 @@ export default function AirportServiceClient({ faqData, shortAnswer = null }) {
               {/* trust ribbon */}
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
                 <span className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-[var(--air-accent)] text-[color:var(--air-accent)]" /> 4.9★ Google Rated</span>
-                <span className="flex items-center gap-1.5"><Users className="h-4 w-4 text-[color:var(--air-accent)]" /> 10,000+ Transfers</span>
+                <span className="flex items-center gap-1.5"><Users className="h-4 w-4 text-[color:var(--air-accent)]" /> Verified Drivers</span>
                 <span className="flex items-center gap-1.5"><Shield className="h-4 w-4 text-[color:var(--air-accent)]" /> Verified Drivers</span>
               </div>
 
@@ -156,7 +156,7 @@ export default function AirportServiceClient({ faqData, shortAnswer = null }) {
           <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-black/30 backdrop-blur-xl">
             <div className="grid grid-cols-2 divide-x divide-white/[0.05] sm:grid-cols-4">
               {[
-                { v: '10,000+', l: 'Airport Transfers' },
+                { v: 'Verified', l: 'Drivers' },
                 { v: '24/7', l: 'Live Dispatch' },
                 { v: '50+', l: 'Cities Served' },
                 { v: '4.9★', l: 'Traveller Rating' },

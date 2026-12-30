@@ -605,7 +605,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
                 <span>Safe & Verified | 24/7 Support | Transparent Pricing | Expert Drivers</span>
               </p>
               <p className="text-xs md:text-sm text-gray-500 mt-2">
-                Trusted by 3000+ pilgrims | Instant Booking Confirmation
+                Trusted for pilgrimage travel | Instant Booking Confirmation
               </p>
             </footer>
           </article>

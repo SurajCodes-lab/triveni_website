@@ -740,7 +740,7 @@ const newBlogs2026 = [
 
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Road Trip Cab</h3>
-<p class="mb-4">Reliable outstation cabs with experienced drivers for all destinations from Delhi. AC sedans, SUVs, and tempo travellers available. 500+ trips completed since 2015.</p>
+<p class="mb-4">Reliable outstation cabs with experienced drivers for all destinations from Delhi. AC sedans, SUVs, and tempo travellers available. Serving travellers since 2015.</p>
 <p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Road%20Trip%20Cab." class="text-white underline">7668570551</a></p>
 <a href="/outstation-cabs" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Outstation Cab</a>
 </div>`,
@@ -1087,7 +1087,7 @@ const newBlogs2026 = [
 </table>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Why Families Trust Triveni Cabs™</h2>
-<p class="text-gray-700 leading-relaxed mb-4">With over <strong>500+ family trips to Jaipur completed since 2015</strong>, we understand what families need: a spacious, clean vehicle with working AC (critical in Rajasthan), a patient driver who accommodates unplanned stops, and a reliable support system for any situation. Our drivers carry child-safe booster seats on request (book 48 hours in advance), and every vehicle has GPS tracking you can share with extended family.</p>
+<p class="text-gray-700 leading-relaxed mb-4"><strong>Serving families to Jaipur since 2015</strong>, we understand what families need: a spacious, clean vehicle with working AC (critical in Rajasthan), a patient driver who accommodates unplanned stops, and a reliable support system for any situation. Our drivers carry child-safe booster seats on request (book 48 hours in advance), and every vehicle has GPS tracking you can share with extended family.</p>
 <p class="text-gray-700 leading-relaxed mb-4">We provide transparent pricing with no hidden charges, and our <a href="/safety" class="text-blue-600 hover:underline">safety standards</a> include verified drivers with clean records and comprehensive passenger insurance. Reach us at our office: <strong>Mohan Nagar, Sahibabad, Ghaziabad</strong>, or call 7668570551. Check our <a href="/reviews" class="text-blue-600 hover:underline">customer reviews</a> from families who have traveled with us.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-6">Frequently Asked Questions</h2>
@@ -1099,7 +1099,7 @@ const newBlogs2026 = [
 
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Family Jaipur Tour</h3>
-<p class="mb-4">Spacious SUVs and tempo travellers with patient, family-friendly drivers who know kid-safe routes and stops. 500+ family trips completed since 2015.</p>
+<p class="mb-4">Spacious SUVs and tempo travellers with patient, family-friendly drivers who know kid-safe routes and stops. Serving families since 2015.</p>
 <p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Family%20Jaipur%20Tour." class="text-white underline">7668570551</a></p>
 <a href="/sightseeing/jaipur" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Family Tour</a>
 </div>`,
@@ -2460,7 +2460,7 @@ const newBlogs2026 = [
 
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Book Your Tempo Traveller Today</h3>
-<p class="mb-4">Transparent pricing, well-maintained vehicles, experienced drivers. 9 to 26 seater options available. 500+ group trips completed since 2015.</p>
+<p class="mb-4">Transparent pricing, well-maintained vehicles, experienced drivers. 9 to 26 seater options available. Serving groups since 2015.</p>
 <p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20to%20book%20Tempo%20Traveller." class="text-white underline">7668570551</a></p>
 <a href="/tempo-traveller" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">View Tempo Traveller Options</a>
 </div>`,
@@ -3011,7 +3011,7 @@ const newBlogs2026 = [
 
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-lg my-8">
 <h3 class="text-xl font-bold mb-2">Ready for Your Road Trip?</h3>
-<p class="mb-4">Pack your bags - we will handle the vehicle, driver, and navigation. All our cars are road-trip ready with emergency equipment. 500+ trips since 2015.</p>
+<p class="mb-4">Pack your bags - we will handle the vehicle, driver, and navigation. All our cars are road-trip ready with emergency equipment. Serving travellers since 2015.</p>
 <p><strong>Call:</strong> 7668570551 | <strong>WhatsApp:</strong> <a href="https://wa.me/917668570551?text=Hi%20Triveni%20Cabs%2C%20I%20read%20your%20travel%20guide%20and%20would%20like%20a%20quote%20for%20a%20trip." class="text-white underline">7668570551</a></p>
 <a href="/outstation-cabs" class="inline-block mt-4 bg-white text-blue-600 px-6 py-2 rounded font-semibold hover:bg-gray-100">Book Road Trip Cab</a>
 </div>`,

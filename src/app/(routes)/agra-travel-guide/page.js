@@ -117,7 +117,7 @@ export default function AgraTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Agra-Based Locals", desc: "Born & raised in Agra" },
     { icon: Landmark, title: "6 UNESCO Sites Nearby", desc: "We know them all" },
-    { icon: Users, title: "5000+ Tourists Guided", desc: "Through Agra&apos;s wonders" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Through Agra&apos;s wonders" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

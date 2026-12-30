@@ -290,7 +290,7 @@ export default function WeekendGetawaysFromJaipurPage() {
               {[
                 { icon: Shield, title: 'Rajasthan Experts', desc: 'Drivers who know every fort, palace & desert road' },
                 { icon: Star, title: 'Best Rates', desc: 'Transparent ₹9-12/km, no hidden charges ever' },
-                { icon: Users, title: 'Trusted by 5000+', desc: 'Families, couples & groups trust our service' },
+                { icon: Users, title: 'Trusted Since 2015', desc: 'Families, couples & groups trust our service' },
                 { icon: Clock, title: 'Doorstep Pickup', desc: 'From hotel, airport, or your home in Jaipur' },
               ].map((item, i) => (
                 <div key={i} className="bg-stone-900/60 backdrop-blur-sm border border-stone-800/50 rounded-2xl p-7 text-center shadow-[6px_6px_12px_rgba(0,0,0,0.3),-6px_-6px_12px_rgba(255,255,255,0.02)] hover:shadow-[inset_6px_6px_12px_rgba(0,0,0,0.2),inset_-6px_-6px_12px_rgba(255,255,255,0.02)] transition-all duration-500">

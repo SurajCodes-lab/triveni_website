@@ -445,7 +445,7 @@ export default function AyodhyaRamMandirTourFromDelhi() {
 
               <h3 className="text-xl font-bold text-stone-800 mt-8 mb-3">Ram Mandir Darshan Tips from Our Experienced Drivers</h3>
               <p>
-                Based on feedback from thousands of pilgrims we have transported, here are insider tips for the best Ram Mandir darshan experience. Arrive at the temple by 6:30 AM to attend the morning aarti at 7 AM — the queue is shortest at this hour. The afternoon session (2 PM - 7 PM) tends to be less crowded on weekdays. Carry only essential items as there are strict security checks, and mobile phones must be deposited at lockers near the entrance.
+                Based on feedback from the pilgrims we have transported, here are insider tips for the best Ram Mandir darshan experience. Arrive at the temple by 6:30 AM to attend the morning aarti at 7 AM — the queue is shortest at this hour. The afternoon session (2 PM - 7 PM) tends to be less crowded on weekdays. Carry only essential items as there are strict security checks, and mobile phones must be deposited at lockers near the entrance.
               </p>
               <p>
                 Our drivers also recommend combining your Ayodhya trip with a visit to <Link href="/prayagraj-sangam-tour" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">Prayagraj Triveni Sangam</Link> (160 km from Ayodhya) or <Link href="/religious-tours/kashi-vishwanath-darshan" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">Kashi Vishwanath temple in Varanasi</Link> (200 km from Ayodhya). We offer multi-city <Link href="/religious-tours" className="text-orange-600 hover:text-amber-600 underline underline-offset-2">religious tour packages</Link> that combine two or three of these sacred destinations in a single comfortable trip.
@@ -522,7 +522,7 @@ export default function AyodhyaRamMandirTourFromDelhi() {
                 { href: "/outstation-cabs", title: "Outstation Cab Service", desc: "Delhi to anywhere in North India from ₹11/km" },
                 { href: "/airport-service/delhi", title: "Delhi Airport Transfer", desc: "IGI Airport pickup for your Ayodhya tour" },
                 { href: "/delhi", title: "Delhi City Cab Service", desc: "Local taxi, sightseeing & all Delhi services" },
-                { href: "/reviews", title: "Customer Reviews", desc: "See what 15,000+ pilgrims say about us" },
+                { href: "/reviews", title: "Customer Reviews", desc: "See what our pilgrim travellers say about us" },
                 { href: "/safety", title: "Our Safety Standards", desc: "GPS tracking, verified drivers, 24/7 support" },
               ].map((item, idx) => (
                 <Link key={idx} href={item.href} className="group bg-white rounded-xl p-4 shadow-sm border border-orange-100 hover:border-orange-300 hover:shadow-md transition-all">

@@ -65,7 +65,7 @@ export default function DharamshalaTravelGuidePage() {
     { area: "Bhagsu", desc: "Adjacent to McLeod Ganj, slightly quieter. Close to Bhagsu Waterfall. Good mix of budget hostels and mid-range hotels. Laid-back vibe with many cafes and rooftop restaurants.", budget: "&#8377;400-4,000/night" },
     { area: "Lower Dharamshala", desc: "The main city 2 km below McLeod Ganj. More Indian town feel with bazaars and local food. Budget-friendly hotels. Better for visiting Kangra Fort and cricket stadium. Less touristy.", budget: "&#8377;300-3,000/night" },
   ];
-  const trustFeatures = [{ icon: Mountain, title: "Himalayan Experts", desc: "Hill station specialists" }, { icon: Landmark, title: "Little Lhasa", desc: "Tibetan spiritual hub" }, { icon: Users, title: "4000+ Trips Done", desc: "Dharamshala tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
+  const trustFeatures = [{ icon: Mountain, title: "Himalayan Experts", desc: "Hill station specialists" }, { icon: Landmark, title: "Little Lhasa", desc: "Tibetan spiritual hub" }, { icon: Users, title: "Trusted Since 2015", desc: "Dharamshala tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "8 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];
   // Article schema with auto-fresh dateModified + Speakable for voice search
   const articleSchema = getArticleSchema({

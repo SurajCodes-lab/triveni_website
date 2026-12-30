@@ -257,7 +257,7 @@ export function generateEventFAQs({ eventType, city }) {
     },
     {
       question: `How do you handle large group transportation for events?`,
-      answer: `For large groups, we deploy: multiple buses (35-50 seaters), tempo travellers (12-17 seaters), and on-demand cabs. We create optimized routes, provide dedicated coordinators, real-time tracking dashboard, and backup vehicles. Our team has handled events with 2000+ attendees smoothly.`
+      answer: `For large groups, we deploy: multiple buses (35-50 seaters), tempo travellers (12-17 seaters), and on-demand cabs. We create optimized routes, provide dedicated coordinators, real-time tracking dashboard, and backup vehicles. Our team coordinates large multi-vehicle events smoothly.`
     },
     {
       question: `Can you provide transportation on short notice for events?`,

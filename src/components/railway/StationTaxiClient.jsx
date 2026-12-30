@@ -452,7 +452,7 @@ export default function StationTaxiClient({ data }) {
             icon={Shield}
             title="Pre-booked Cab vs"
             highlight="Prepaid / Auto / App"
-            subtitle={`Why thousands of travellers switch away from prepaid booth and ride-hailing apps at ${stationName}.`}
+            subtitle={`Why travellers switch away from prepaid booth and ride-hailing apps at ${stationName}.`}
             tone="dark"
           />
 

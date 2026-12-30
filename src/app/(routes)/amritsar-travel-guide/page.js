@@ -64,7 +64,7 @@ export default function AmritsarTravelGuidePage() {
     { area: "Ranjit Avenue", desc: "Modern residential area with new hotels. Clean and quiet. Good restaurants. 15-20 min drive to old city attractions.", budget: "\u20B92,000-8,000/night" },
     { area: "Airport Road", desc: "Convenient for early flights. New hotels and resorts. Peaceful area. 20-25 min to city centre.", budget: "\u20B91,500-6,000/night" },
   ];
-  const trustFeatures = [{ icon: MapPin, title: "Punjab Specialists", desc: "Golden Temple experts" }, { icon: Landmark, title: "Holy City", desc: "Sikh spiritual capital" }, { icon: Users, title: "5000+ Pilgrims Served", desc: "Punjab tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
+  const trustFeatures = [{ icon: MapPin, title: "Punjab Specialists", desc: "Golden Temple experts" }, { icon: Landmark, title: "Holy City", desc: "Sikh spiritual capital" }, { icon: Users, title: "Trusted Since 2015", desc: "Punjab tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "8 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];
 
   const heroImage = "/images/sightseeing/Amritsar/Golden_Temple.jpg";

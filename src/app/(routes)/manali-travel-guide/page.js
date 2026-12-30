@@ -85,7 +85,7 @@ export default function ManaliTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Mountain Road Experts", desc: "Experienced hill drivers" },
     { icon: Landmark, title: "Adventure Capital", desc: "Paragliding to skiing" },
-    { icon: Users, title: "6000+ Tourists Served", desc: "Himachal specialists" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Himachal specialists" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "8 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];

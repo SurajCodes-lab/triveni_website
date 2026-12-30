@@ -132,7 +132,7 @@ export default function JaipurTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Rajasthan Specialists", desc: "We know every fort & palace" },
     { icon: Landmark, title: "UNESCO Heritage City", desc: "Jaipur joined in 2019" },
-    { icon: Users, title: "8000+ Tourists Served", desc: "Golden Triangle experts" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Golden Triangle experts" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

@@ -65,7 +65,7 @@ export default function HaridwarTravelGuidePage() {
     { area: "Upper Road / Jwalapur", desc: "Quieter residential area away from the pilgrim crowds. Modern hotels and ashram guesthouses with better amenities. Need auto-rickshaw or taxi to reach the ghats. Good for longer, more peaceful stays.", budget: "&#8377;800-4,000/night" },
     { area: "Kankhal / Rishikesh Road", desc: "The ancient neighbourhood of Kankhal has Daksha Mahadev Temple. Hotels along the Rishikesh Road are convenient for visiting both cities. Some eco-resorts and riverside properties available.", budget: "&#8377;1,500-8,000/night" },
   ];
-  const trustFeatures = [{ icon: MapPin, title: "Pilgrimage Experts", desc: "Char Dham gateway" }, { icon: Waves, title: "Gateway to Gods", desc: "One of 7 holy cities" }, { icon: Users, title: "7000+ Pilgrims Served", desc: "Uttarakhand specialists" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
+  const trustFeatures = [{ icon: MapPin, title: "Pilgrimage Experts", desc: "Char Dham gateway" }, { icon: Waves, title: "Gateway to Gods", desc: "One of 7 holy cities" }, { icon: Users, title: "Trusted Since 2015", desc: "Uttarakhand specialists" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "8 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];
   // Article schema with auto-fresh dateModified + Speakable for voice search
   const articleSchema = getArticleSchema({

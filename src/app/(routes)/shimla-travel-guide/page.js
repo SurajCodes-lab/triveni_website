@@ -90,7 +90,7 @@ export default function ShimlaTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Hill Station Experts", desc: "We know every mountain road" },
     { icon: Landmark, title: "Queen of Hills", desc: "Former British summer capital" },
-    { icon: Users, title: "7000+ Tourists Served", desc: "Himachal specialists" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Himachal specialists" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

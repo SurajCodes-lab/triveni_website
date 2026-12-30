@@ -64,7 +64,7 @@ export default function JaisalmerTravelGuidePage() {
     { area: "Sam Sand Dunes Camps", desc: "Desert camp experience 42 km from city. Options from basic tents to luxury Swiss tents with AC. Includes camel rides, folk performances, and meals. Best for the complete desert experience.", budget: "&#8377;1,500-15,000/night" },
     { area: "Gadsisar Lake Road", desc: "Peaceful area near the lake with heritage hotels. Less crowded than the fort area. Beautiful lake views. 15-minute walk to the fort. Good mid-range to luxury options.", budget: "&#8377;1,500-6,000/night" },
   ];
-  const trustFeatures = [{ icon: MapPin, title: "Rajasthan Specialists", desc: "Desert route experts" }, { icon: Landmark, title: "Golden City", desc: "Thar Desert gateway" }, { icon: Users, title: "4000+ Travellers Served", desc: "Rajasthan tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
+  const trustFeatures = [{ icon: MapPin, title: "Rajasthan Specialists", desc: "Desert route experts" }, { icon: Landmark, title: "Golden City", desc: "Thar Desert gateway" }, { icon: Users, title: "Trusted Since 2015", desc: "Rajasthan tour experts" }, { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" }];
   const chapters = [{ title: "Attractions", icon: Landmark, count: "8 Sites" }, { title: "Best Time", icon: Thermometer, count: "12 Months" }, { title: "Food Guide", icon: Coffee, count: "6 Specialties" }, { title: "Shopping", icon: ShoppingBag, count: "4 Categories" }, { title: "Stay Guide", icon: Hotel, count: "4 Areas" }, { title: "Transport", icon: Car, count: "4 Options" }];
   // Article schema with auto-fresh dateModified + Speakable for voice search
   const articleSchema = getArticleSchema({

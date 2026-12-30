@@ -20,7 +20,7 @@ export const metadata = {
   alternates: { canonical: '/same-day-agra-tour-from-delhi' },
   openGraph: {
     title: 'Same Day Agra Tour from Delhi | Taj Mahal Day Trip ₹4,500',
-    description: 'Full day Agra tour from Delhi. Visit Taj Mahal, Agra Fort, Baby Taj. AC sedan ₹4,500. Yamuna Expressway route. 5000+ happy tourists.',
+    description: 'Full day Agra tour from Delhi. Visit Taj Mahal, Agra Fort, Baby Taj. AC sedan ₹4,500. Yamuna Expressway route. 4.9-star Google rated.',
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/same-day-agra-tour-from-delhi',
@@ -227,7 +227,7 @@ export default function SameDayAgraTourFromDelhiPage() {
               {[
                 { icon: Shield, title: "Safe & Reliable", desc: "GPS-tracked vehicles", gradient: "from-emerald-500 to-teal-500" },
                 { icon: Clock, title: "14-16 Hour Tour", desc: "Full day for you", gradient: "from-amber-500 to-orange-500" },
-                { icon: Users, title: "5000+ Tourists", desc: "Happy travelers", gradient: "from-blue-500 to-indigo-500" },
+                { icon: Users, title: "Trusted Since 2015", desc: "Happy travelers", gradient: "from-blue-500 to-indigo-500" },
                 { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews", gradient: "from-purple-500 to-pink-500" },
               ].map((f, i) => (
                 <div key={i} className="bg-white rounded-2xl p-4 shadow-lg shadow-stone-200/50 border border-stone-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">

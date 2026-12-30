@@ -129,7 +129,7 @@ export default function DalhousieTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Himachal Specialists", desc: "Chamba valley routes covered" },
     { icon: Landmark, title: "Colonial Hill Town", desc: "Gateway to Khajjiar & Chamba" },
-    { icon: Users, title: "8000+ Travellers Served", desc: "Trusted mountain drivers" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Trusted mountain drivers" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

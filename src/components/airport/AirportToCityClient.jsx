@@ -113,7 +113,7 @@ export default function AirportToCityClient({ airport, city, distance, duration,
         <div className="mx-auto max-w-7xl">
           <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-black/30 backdrop-blur-xl">
             <div className="grid grid-cols-2 divide-x divide-white/[0.05] sm:grid-cols-4 text-center">
-              {[{ v: '4.9★', l: 'Google Rated' }, { v: '10,000+', l: 'Airport Trips' }, { v: 'Verified', l: 'Drivers' }, { v: 'Live', l: 'Flight Tracking' }].map((s, i) => (
+              {[{ v: '4.9★', l: 'Google Rated' }, { v: '24/7', l: 'Support' }, { v: 'Verified', l: 'Drivers' }, { v: 'Live', l: 'Flight Tracking' }].map((s, i) => (
                 <div key={i} className="px-4 py-5">
                   <div className="font-mono text-lg font-black text-[color:var(--air-accent)] sm:text-2xl">{s.v}</div>
                   <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">{s.l}</div>

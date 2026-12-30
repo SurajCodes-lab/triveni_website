@@ -336,7 +336,7 @@ function TrustSection() {
           {[
             { num: '37+', label: 'Cities Covered', icon: MapPin, color: 'text-blue-500' },
             { num: '500+', label: 'Active Routes', icon: Car, color: 'text-amber-500' },
-            { num: '10,000+', label: 'Completed Trips', icon: Users, color: 'text-green-500' },
+            { num: 'Verified', label: 'Drivers', icon: Users, color: 'text-green-500' },
             { num: '4.9/5', label: 'Customer Rating', icon: Star, color: 'text-yellow-500' },
           ].map((s, idx) => (
             <div key={idx} className="text-center px-3 py-4 rounded-2xl bg-white border border-gray-200/50 shadow-sm">

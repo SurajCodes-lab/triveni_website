@@ -468,7 +468,7 @@ export default function AyodhyaRamMandirTourFromLucknow() {
                 { href: "/outstation-cabs", title: "Outstation Cab Service", desc: "Lucknow to anywhere in North India from ₹11/km" },
                 { href: "/kanwar-yatra-cab-haridwar", title: "Kanwar Yatra Cab", desc: "Sacred yatra transport to Haridwar" },
                 { href: "/lucknow", title: "Lucknow City Cab Service", desc: "Local taxi, sightseeing & all Lucknow services" },
-                { href: "/reviews", title: "Customer Reviews", desc: "See what 15,000+ pilgrims say about us" },
+                { href: "/reviews", title: "Customer Reviews", desc: "See what our pilgrim travellers say about us" },
                 { href: "/safety", title: "Our Safety Standards", desc: "GPS tracking, verified drivers, 24/7 support" },
               ].map((item, idx) => (
                 <Link key={idx} href={item.href} className="group bg-white rounded-xl p-4 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-md transition-all">

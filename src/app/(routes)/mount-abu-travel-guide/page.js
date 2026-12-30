@@ -130,7 +130,7 @@ export default function MountAbuTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Rajasthan Specialists", desc: "Aravalli hill routes covered" },
     { icon: Landmark, title: "Only Hill Station", desc: "Rajasthan's one cool retreat" },
-    { icon: Users, title: "8000+ Travellers Served", desc: "Udaipur & Abu experts" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Udaipur & Abu experts" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

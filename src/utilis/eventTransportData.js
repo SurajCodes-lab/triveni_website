@@ -576,7 +576,7 @@ export const eventFAQs = [
   },
   {
     question: 'Can you handle transportation for events with 500+ guests?',
-    answer: 'Absolutely! We specialize in large-scale event transportation. We have managed events with 2000+ guests using a combination of buses, tempo travellers, and cars with coordinated timing and multiple pickup points.'
+    answer: 'Absolutely! We specialize in large-scale event transportation. We manage large multi-vehicle events using a combination of buses, tempo travellers, and cars with coordinated timing and multiple pickup points.'
   },
   {
     question: 'Do you offer airport pickup coordination for destination events?',

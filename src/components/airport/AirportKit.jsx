@@ -66,7 +66,7 @@ export function TrustSeal({ compact = false, className = '' }) {
       </div>
       <div className="min-w-0">
         <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200/90">Since 2015 · 4.9★</p>
-        <p className="mt-0.5 text-[11px] leading-snug text-white/60">Flight-tracked pickups · Pay after trip · 10,000+ transfers</p>
+        <p className="mt-0.5 text-[11px] leading-snug text-white/60">Flight-tracked pickups · Pay after trip · Verified drivers</p>
       </div>
     </div>
   );

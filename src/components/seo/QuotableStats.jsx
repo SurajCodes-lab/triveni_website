@@ -173,9 +173,9 @@ export const defaultTriveniStats = [
     icon: 'rating'
   },
   {
-    value: '10,000+',
-    label: 'Trips Completed',
-    detail: 'And counting',
+    value: '46',
+    label: 'Cities Served',
+    detail: 'Across North India',
     icon: 'trips'
   },
   {

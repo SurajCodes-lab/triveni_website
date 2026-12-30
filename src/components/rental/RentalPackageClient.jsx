@@ -398,7 +398,7 @@ const RentalPackageClient = ({ rental, heroImage, fleetImages, shortAnswer = nul
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {[
               { icon: Shield, title: "No Hidden Charges", desc: "Transparent pricing, no surprises" },
-              { icon: Star, title: "4.9 Rating", desc: "Thousands of happy customers" },
+              { icon: Star, title: "4.9 Rating", desc: "From verified Google reviews" },
               { icon: Clock, title: "Punctual Pickup", desc: "Driver arrives on time, every time" },
               { icon: Car, title: "Clean AC Cars", desc: "Well-maintained fleet" }
             ].map((item, i) => (

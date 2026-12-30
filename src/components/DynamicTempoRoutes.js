@@ -944,7 +944,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
               same rate as a round trip. Every tempo has pushback seats, AC, a music system, charging points and ample
               luggage space. Perfect for family trips, pilgrimages, wedding groups and corporate outings.
               Book by calling <strong>+91-7668570551</strong> or WhatsApp.
-              4.9★ rated with 354 group trips completed.
+              4.9★ rated.
             </p>
             {uniqueIntro && (
               <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
@@ -1370,7 +1370,7 @@ export default function DynamicTempoRoutesClient({ data, destinationAttractions 
             vehicle costs. Only toll and state tax are extra. We provide both one-way drop and round-trip packages.
           </p>
           <p className="leading-relaxed text-slate-700">
-            Triveni Cabs™ has completed 2500+ group trips with a 4.9-star customer rating. Our drivers have 5+ years of
+            Triveni Cabs™ runs group trips with a 4.9-star customer rating. Our drivers have 5+ years of
             commercial driving experience with police verification and valid licences. Browse our full{' '}
             <Link href="/tempo-traveller" className="text-blue-600 hover:underline">tempo traveller fleet and routes</Link>,
             compare <Link href="/pricing" className="text-blue-600 hover:underline">vehicle pricing</Link>, or{' '}

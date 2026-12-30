@@ -415,7 +415,7 @@ export default function CityServiceClient({
     },
     {
       q: `Which is the best cab service in ${formattedCityName}?`,
-      a: `Triveni Cabs™ is rated 4.9★ with 10,000+ completed trips in ${formattedCityName}. We offer the lowest fares starting ₹11/km with AC vehicles, GPS tracking, and verified professional drivers for local, outstation, and airport taxi service.`
+      a: `Triveni Cabs™ is rated 4.9★ in ${formattedCityName}. We offer the lowest fares starting ₹11/km with AC vehicles, GPS tracking, and verified professional drivers for local, outstation, and airport taxi service.`
     }
   ];
 
@@ -697,7 +697,7 @@ export default function CityServiceClient({
               </div>
             </div>
             <p className="faq-answer text-slate-700 leading-relaxed text-base md:text-lg">
-              Triveni Cabs™ is the <strong>best-rated taxi service in {formattedCityName}</strong> with a 4.9-star rating and 10,000+ completed trips.
+              Triveni Cabs™ is the <strong>best-rated taxi service in {formattedCityName}</strong> with a 4.9-star Google rating and verified professional drivers.
               Our {formattedCityName} cab service starts from just <strong>₹11 per km</strong> for AC sedans (Swift Dzire, Toyota Etios).
               We offer local taxi, outstation cabs, airport transfers, sightseeing tours, wedding car rental, and corporate transportation in {formattedCityName}.
               All vehicles are AC, GPS-tracked, and driven by police-verified professional drivers.

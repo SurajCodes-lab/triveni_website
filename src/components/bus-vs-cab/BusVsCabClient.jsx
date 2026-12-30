@@ -147,7 +147,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
                 <div className="flex -space-x-1 mb-1">
                   {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
                 </div>
-                <span className="text-[11px] text-white/70">4.9 · 10,000+ cab rides on this route</span>
+                <span className="text-[11px] text-white/70">4.9★ · verified drivers on this route</span>
               </div>
             </div>
           </div>

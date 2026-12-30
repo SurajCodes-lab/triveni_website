@@ -119,7 +119,7 @@ export default function VaranasiTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Varanasi Experts", desc: "Deep local knowledge" },
     { icon: Landmark, title: "World&apos;s Oldest City", desc: "5000+ years of history" },
-    { icon: Users, title: "6000+ Pilgrims Served", desc: "Spiritual tourism experts" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Spiritual tourism experts" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

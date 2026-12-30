@@ -232,7 +232,7 @@ export default function SeasonalPageClient({ title, subtitle, description, desti
       </section>
 
       <FaqAccordion faqs={faqs} />
-      <CTASection heading="Ready to Book Your Trip?" subheading="Get instant quotes, transparent pricing, and 24/7 support. Over 10,000 happy travelers trust Triveni Cabs™." />
+      <CTASection heading="Ready to Book Your Trip?" subheading="Get instant quotes, transparent pricing, and 24/7 support." />
     </div>
   );
 }

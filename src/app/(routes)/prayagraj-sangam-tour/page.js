@@ -223,7 +223,7 @@ export default function PrayagrajSangamTour() {
                 {[
                   { icon: Shield, title: "Sacred Journey", desc: "Triveni Sangam pilgrimage", color: "text-cyan-400" },
                   { icon: Clock, title: "24/7 Support", desc: "Round-the-clock assistance", color: "text-blue-400" },
-                  { icon: Users, title: "2,000+ Pilgrims", desc: "Trusted by devotees", color: "text-violet-400" },
+                  { icon: Users, title: "Pilgrimage Experts", desc: "Trusted by devotees", color: "text-violet-400" },
                   { icon: Heart, title: "Boat Ride Help", desc: "Sangam visit guidance", color: "text-cyan-400" },
                 ].map((feature, idx) => (
                   <div key={idx} className="flex items-center gap-3 text-white/90">
@@ -485,7 +485,7 @@ export default function PrayagrajSangamTour() {
                 { href: "/outstation-cabs", title: "Outstation Cab Service", desc: "Delhi to anywhere in North India from ₹11/km" },
                 { href: "/airport-service/delhi", title: "Delhi Airport Transfer", desc: "IGI Airport pickup for your pilgrimage tour" },
                 { href: "/delhi", title: "Delhi City Cab Service", desc: "Local taxi, sightseeing & all Delhi services" },
-                { href: "/reviews", title: "Customer Reviews", desc: "See what 15,000+ pilgrims say about us" },
+                { href: "/reviews", title: "Customer Reviews", desc: "See what our pilgrim travellers say about us" },
                 { href: "/safety", title: "Our Safety Standards", desc: "GPS tracking, verified drivers, 24/7 support" },
               ].map((item, idx) => (
                 <Link key={idx} href={item.href} className="group bg-white rounded-xl p-4 shadow-sm border border-blue-100 hover:border-blue-300 hover:shadow-md transition-all">

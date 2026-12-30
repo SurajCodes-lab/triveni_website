@@ -97,7 +97,7 @@ export default function UdaipurTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Rajasthan Experts", desc: "Udaipur & beyond" },
     { icon: Landmark, title: "Venice of the East", desc: "City of 7 lakes" },
-    { icon: Users, title: "5000+ Tourists Served", desc: "Lake city specialists" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Lake city specialists" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

@@ -130,7 +130,7 @@ export default function DehradunTravelGuidePage() {
   const trustFeatures = [
     { icon: MapPin, title: "Uttarakhand Specialists", desc: "We know every Doon route" },
     { icon: Landmark, title: "Gateway to the Hills", desc: "Mussoorie, Rishikesh, Char Dham" },
-    { icon: Users, title: "8000+ Travellers Served", desc: "Trusted hill-route drivers" },
+    { icon: Users, title: "Trusted Since 2015", desc: "Trusted hill-route drivers" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
   ];
 

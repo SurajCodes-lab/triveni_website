@@ -18,7 +18,7 @@ export const metadata = {
   alternates: { canonical: '/taj-mahal-tour-from-delhi' },
   openGraph: {
     title: 'Taj Mahal Tour from Delhi | Private Car ₹4,500 | Yamuna Expressway',
-    description: 'Book a private car from Delhi to Taj Mahal. 3-hour Yamuna Expressway route. Multiple itinerary options. 5000+ happy customers.',
+    description: 'Book a private car from Delhi to Taj Mahal. 3-hour Yamuna Expressway route. Multiple itinerary options. 4.9-star Google rated.',
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/taj-mahal-tour-from-delhi',

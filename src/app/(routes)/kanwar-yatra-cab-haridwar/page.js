@@ -447,7 +447,7 @@ export default function KanwarYatraCabHaridwar() {
                 { href: "/outstation-cabs", title: "Outstation Cab Service", desc: "Delhi/NCR to anywhere in North India" },
                 { href: "/tempo-traveller", title: "Tempo Traveller Rental", desc: "12-26 seater for group pilgrimages" },
                 { href: "/delhi", title: "Delhi City Cab Service", desc: "Local taxi, sightseeing & all Delhi services" },
-                { href: "/reviews", title: "Customer Reviews", desc: "See what 15,000+ pilgrims say about us" },
+                { href: "/reviews", title: "Customer Reviews", desc: "See what our pilgrim travellers say about us" },
                 { href: "/safety", title: "Our Safety Standards", desc: "GPS tracking, verified drivers, 24/7 support" },
               ].map((item, idx) => (
                 <Link key={idx} href={item.href} className="group bg-white rounded-xl p-4 shadow-sm border border-orange-100 hover:border-orange-300 hover:shadow-md transition-all">

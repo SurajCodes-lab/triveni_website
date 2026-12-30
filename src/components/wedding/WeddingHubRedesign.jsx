@@ -640,7 +640,7 @@ export default function WeddingHubRedesign({ faqs = [] }) {
             </div>
 
             <p className="mt-6 text-rose-100/70 text-xs sm:text-sm flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              <span className="inline-flex items-center gap-1.5"><Shield className="w-4 h-4 text-amber-300" /> Trusted by 10,000+ couples</span>
+              <span className="inline-flex items-center gap-1.5"><Shield className="w-4 h-4 text-amber-300" /> Trusted for North-India weddings</span>
               <span className="inline-flex items-center gap-1.5"><Gift className="w-4 h-4 text-amber-300" /> Decoration included</span>
               <span className="inline-flex items-center gap-1.5"><Users className="w-4 h-4 text-amber-300" /> Multi-car packages</span>
             </p>

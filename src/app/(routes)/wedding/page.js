@@ -15,7 +15,7 @@ export const metadata = {
   },
   openGraph: {
     title: "💍 Your Dream Wedding Deserves a Royal Ride! Luxury Car Rental",
-    description: "Premium wedding cars (BMW, Audi, Mercedes) + Baraat tempo travellers. 500+ couples chose us. Professional chauffeurs, stunning decorations. Book now & save 15%!",
+    description: "Premium wedding cars (BMW, Audi, Mercedes) + Baraat tempo travellers. Trusted for weddings. Professional chauffeurs, stunning decorations. Book now & save 15%!",
     type: "website",
     locale: "en_IN",
     siteName: "Triveni Cabs™",
@@ -31,7 +31,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "💍 Make Your Wedding Royal! Book Luxury Car in 60 Sec | BMW • Audi • Mercedes",
-    description: "BMW • Audi • Mercedes • Vintage Cars | Baraat Tempo Travellers | 500+ Happy Couples. Book your dream wedding ride today & save 15%!"
+    description: "BMW • Audi • Mercedes • Vintage Cars | Baraat Tempo Travellers | Trusted for Weddings. Book your dream wedding ride today & save 15%!"
   },
   robots: {
     index: true,
