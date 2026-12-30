@@ -944,7 +944,7 @@ export default function RouteClientContent({
               <div className="mb-5 inline-flex rounded-2xl bg-amber-400/15 p-4">
                 <Award className="w-7 h-7 text-amber-400" />
               </div>
-              <h3 className="text-xl font-bold mb-2">50,000+ Happy Trips</h3>
+              <h3 className="text-xl font-bold mb-2">Trusted Since 2015</h3>
               <p className="text-white/60 mb-4">
                 Trusted by families, corporates, and tour operators across India.
               </p>

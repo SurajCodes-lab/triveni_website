@@ -923,7 +923,7 @@ export default function CityServiceClient({
               <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-5">
                 <Award className="w-7 h-7 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-2">50,000+ Happy Trips</h3>
+              <h3 className="text-xl font-bold mb-2">Trusted Since 2015</h3>
               <p className="text-white/80 mb-4">
                 Trusted by families, corporates, and tour operators.
               </p>
