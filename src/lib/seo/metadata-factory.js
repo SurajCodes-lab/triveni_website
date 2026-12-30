@@ -712,10 +712,10 @@ export function generateWeddingMetadata({ city, slug }) {
  */
 export function generateEventMetadata({ eventType, city, slug }) {
   const location = city ? `${city}` : 'India';
-  const title = truncateTitle(`${eventType} Transport ${location} — 500+ Events 4.9★ | Quote`);
+  const title = truncateTitle(`${eventType} Transport ${location} — 4.9★ | Quote`);
   const description = truncateDescription(
     `${eventType} transport in ${location}. Buses, tempos, luxury cars. ` +
-    `500+ events served. 4.9★ rated. Get free quote today.`
+    `4.9★ rated. Get a free quote today.`
   );
 
   return {

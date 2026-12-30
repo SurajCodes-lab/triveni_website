@@ -772,7 +772,7 @@ export default function CorporateTransportationPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
                       <div className="absolute top-4 left-4 bg-white/20 backdrop-blur-xl px-4 py-2 rounded-full border border-white/30">
-                        <span className="text-white text-sm font-semibold">{city.stats.fleet} Vehicles</span>
+                        <span className="text-white text-sm font-semibold">AC 4–56 seats</span>
                       </div>
                       <div className="absolute bottom-0 left-0 right-0 p-6">
                         <div className="text-cyan-400 text-sm font-semibold mb-1">{city.tagline}</div>
@@ -797,8 +797,8 @@ export default function CorporateTransportationPage() {
                       <div className="mt-auto">
                         <div className="grid grid-cols-3 gap-4 py-4 border-t border-slate-100">
                           <div className="text-center">
-                            <div className="text-xl font-bold text-slate-900">{city.stats.fleet}</div>
-                            <div className="text-xs text-slate-500">Fleet</div>
+                            <div className="text-xl font-bold text-slate-900">4–56</div>
+                            <div className="text-xs text-slate-500">Seat fleet</div>
                           </div>
                           <div className="text-center">
                             <div className="text-xl font-bold text-slate-900">5</div>

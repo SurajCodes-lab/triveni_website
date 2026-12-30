@@ -784,7 +784,7 @@ export function generateEventServiceSchema(eventType, city) {
   return generateServiceSchema({
     name: `${eventType} Transportation Service ${location}`,
     slug: slug,
-    description: `Professional ${eventType.toLowerCase()} transportation in ${location}. Buses, tempos, luxury cars for groups. 500+ events served. 4.9★ rated.`,
+    description: `Professional ${eventType.toLowerCase()} transportation in ${location}. Buses, tempos, luxury cars for groups. 4.9★ rated.`,
     serviceType: 'Event Transportation',
     price: null,
     areaServed: city ? { '@type': 'City', name: city } : { '@type': 'Country', name: 'India' },

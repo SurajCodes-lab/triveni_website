@@ -167,7 +167,7 @@ export const eventCities = {
     slug: 'delhi',
     title: 'Event Transportation Service in Delhi',
     metaTitle: 'Event Transportation Delhi | Wedding & Corporate Events',
-    metaDescription: 'Premium event transportation in Delhi NCR. Wedding guest transport, corporate event shuttles, MICE logistics. 500+ events handled. Call 7668570551.',
+    metaDescription: 'Premium event transportation in Delhi NCR. Wedding guest transport, corporate event shuttles, MICE logistics. Call 7668570551.',
     heroImage: '/images/sightseeing/Delhi/Delhi_hero_section.jpg',
     tagline: 'Delhi NCR Event Capital',
     subtitle: '500+ Successful Events Served',
@@ -614,7 +614,7 @@ export const eventTypes = [
     tagline: 'Make Your Special Day Stress-Free',
     description: 'Complete wedding transportation solutions - from baraat arrangements to guest pickups. We handle the logistics so you can focus on celebrating.',
     metaTitle: 'Wedding Transportation Services | Guest Transport for Weddings',
-    metaDescription: 'Professional wedding transportation in Delhi, Jaipur, Chandigarh. Baraat cars, guest shuttles, decorated vehicles. 500+ fleet. Book now!',
+    metaDescription: 'Professional wedding transportation in Delhi, Jaipur, Chandigarh. Baraat cars, guest shuttles, decorated vehicles. AC fleet 4–56 seats. Book now!',
     keywords: ['wedding transportation', 'wedding car rental', 'baraat car', 'wedding guest transport', 'wedding bus hire', 'decorated wedding car'],
     heroImage: '/images/wedding_section.jpg',
     color: 'from-cyan-500 to-blue-600',
@@ -994,7 +994,7 @@ export const eventTypes = [
       {
         name: 'State-Level Campaign',
         description: 'Large-scale campaign logistics',
-        includes: ['50+ Vehicles', 'Multi-district coordination', 'Campaign bus', 'Command center', '24/7 support'],
+        includes: ['AC fleet 4–56 seats', 'Multi-district coordination', 'Campaign bus', 'Command center', '24/7 support'],
         price: 'Custom Quote',
         ideal: 'State elections, major rallies'
       }
@@ -1099,7 +1099,7 @@ export const eventVsTypicalVendor = [
   { feature: 'Driver background verification', triveni: '100%, police-verified', typicalVendor: 'Varies' },
   { feature: 'Decorated wedding cars', triveni: 'BMW / Audi / Mercedes baraat', typicalVendor: 'Standard sedans' },
   { feature: 'Backup vehicle guarantee', triveni: '30-min replacement SLA', typicalVendor: 'Best effort' },
-  { feature: 'Multi-city coverage', triveni: '5+ cities, 500+ fleet', typicalVendor: 'Single-city local' },
+  { feature: 'Multi-city coverage', triveni: '5+ cities, AC fleet 4–56 seats', typicalVendor: 'Single-city local' },
   { feature: '24/7 event-day support', triveni: 'Dedicated war room', typicalVendor: 'Office hours' }
 ];
 

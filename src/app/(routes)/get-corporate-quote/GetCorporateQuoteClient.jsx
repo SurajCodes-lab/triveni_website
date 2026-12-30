@@ -472,7 +472,7 @@ ${formData.additionalInfo || 'None'}`;
           <div className="flex flex-wrap justify-center items-center gap-8 text-white/70">
             {[
               { icon: Shield, text: 'Verified Drivers' },
-              { icon: Car, text: '500+ Fleet' },
+              { icon: Car, text: 'AC fleet 4–56 seats' },
               { icon: Clock, text: '24/7 Support' },
               { icon: MapPin, text: '9 Cities' }
             ].map((item, idx) => (

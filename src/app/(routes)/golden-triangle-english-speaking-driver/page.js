@@ -114,7 +114,7 @@ export default function GoldenTriangleEnglishDriverPage() {
               <div className="space-y-8">
                 <div className="inline-flex items-center gap-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-xl px-6 py-3 rounded-full border border-amber-500/30">
                   <Star className="w-5 h-5 text-amber-400" />
-                  <span className="text-amber-300 font-bold text-sm tracking-wider uppercase">1,500+ Happy International Tourists</span>
+                  <span className="text-amber-300 font-bold text-sm tracking-wider uppercase">International Travellers Welcome</span>
                 </div>
 
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1]">

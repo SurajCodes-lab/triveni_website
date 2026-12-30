@@ -20,7 +20,7 @@ export const metadata = {
   openGraph: {
     title: 'Get Your Corporate Transport Quote — Custom Plans from ₹8/km',
     description:
-      'Fill out a quick form and get a tailored corporate transportation proposal. 500+ fleet, 9 cities, 24/7 support. Dedicated account manager responds within 2-4 hours.',
+      'Fill out a quick form and get a tailored corporate transportation proposal. AC fleet 4–56 seats, 9 cities, 24/7 support. Dedicated account manager responds within 2-4 hours.',
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/get-corporate-quote',
@@ -38,7 +38,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Get Corporate Quote | Employee Transport from ₹8/km',
     description:
-      'Customized corporate transportation. Employee pickup-drop, shuttles, executive rentals. 500+ fleet. Response in 2-4 hours.',
+      'Customized corporate transportation. Employee pickup-drop, shuttles, executive rentals. AC fleet 4–56 seats. Response in 2-4 hours.',
     creator: '@TriveniCabs',
     site: '@TriveniCabs',
     images: ['/images/citypage_hero_section_image.jpg'],

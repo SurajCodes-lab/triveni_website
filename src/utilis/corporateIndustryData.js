@@ -775,7 +775,7 @@ export const corporateIndustries = {
       },
       {
         question: 'Can you transport thousands of warehouse workers daily?',
-        answer: 'Absolutely. Our bus fleet of 40+ vehicles combined with tempo travellers can handle large-scale workforce transport. We have experience managing transport for warehouses with 1000+ daily employees.'
+        answer: 'Absolutely. Our bus fleet combined with tempo travellers can handle large-scale workforce transport. We have experience managing transport for warehouses with 1000+ daily employees.'
       }
     ],
 

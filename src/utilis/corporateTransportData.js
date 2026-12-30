@@ -128,7 +128,7 @@ export const corporateCities = {
     metaDescription: 'Premium corporate transportation service in Delhi NCR. Employee pick-up/drop, executive travel, airport transfers. 24/7 service. Call 7668570551.',
     heroImage: '/images/sightseeing/Delhi/Delhi_hero_section.jpg',
     tagline: 'Delhi NCR Corporate Hub',
-    subtitle: 'Trusted by 500+ Companies in Delhi NCR',
+    subtitle: 'Corporate Transport Across Delhi NCR',
     description: 'Triveni Cabs™ provides comprehensive corporate transportation solutions in Delhi NCR, serving IT parks in Gurgaon, corporate offices in Noida, and business districts across the capital. Our fleet of executive sedans, SUVs, tempo travellers, and buses ensures your workforce travels in comfort and arrives on time, every time.',
     highlights: [
       'Serving Gurgaon Cyber City, DLF Phase 1-5, Udyog Vihar',

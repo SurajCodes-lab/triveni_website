@@ -274,7 +274,7 @@ export default async function CorporateCityPage({ params }) {
                 {/* Stats */}
                 <div className="flex flex-wrap gap-8 pt-4">
                   {[
-                    { value: cityData.stats.fleet, label: 'Fleet Vehicles', icon: Car },
+                    { value: '4–56', label: 'Seat fleet', icon: Car },
                     { value: '5', label: 'Cities Covered', icon: MapPin },
                     { value: '24/7', label: 'Support Available', icon: Clock }
                   ].map((stat, idx) => (
@@ -701,7 +701,7 @@ export default async function CorporateCityPage({ params }) {
 
                 <div className="grid grid-cols-3 gap-6">
                   {[
-                    { value: cityData.stats.fleet, label: 'Fleet Vehicles' },
+                    { value: '4–56', label: 'Seat fleet' },
                     { value: '5', label: 'Cities Served' },
                     { value: '24/7', label: 'Availability' }
                   ].map((stat, idx) => (

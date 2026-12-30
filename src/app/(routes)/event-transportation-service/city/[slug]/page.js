@@ -258,8 +258,8 @@ export default async function EventCityPage({ params }) {
                         <Calendar className="w-6 h-6 text-cyan-400" />
                       </div>
                       <div>
-                        <div className="text-3xl font-black text-white">{city.stats.eventsHandled}</div>
-                        <div className="text-sm text-slate-400">Events Handled</div>
+                        <div className="text-3xl font-black text-white">Since 2015</div>
+                        <div className="text-sm text-slate-400">On the Road</div>
                       </div>
                     </div>
                   </div>
@@ -269,8 +269,8 @@ export default async function EventCityPage({ params }) {
                         <Users className="w-6 h-6 text-cyan-400" />
                       </div>
                       <div>
-                        <div className="text-3xl font-black text-white">{city.stats.happyClients}</div>
-                        <div className="text-sm text-slate-400">Happy Clients</div>
+                        <div className="text-3xl font-black text-white">24/7</div>
+                        <div className="text-sm text-slate-400">Event Support</div>
                       </div>
                     </div>
                   </div>
@@ -662,8 +662,8 @@ export default async function EventCityPage({ params }) {
 
                 <div className="grid grid-cols-3 gap-6 mb-10">
                   {[
-                    { value: city.stats.eventsHandled, label: 'Events' },
-                    { value: city.stats.happyClients, label: 'Clients' },
+                    { value: '46', label: 'Cities' },
+                    { value: '4–56', label: 'Seat fleet' },
                     { value: city.stats.yearsExperience, label: 'Years' }
                   ].map((stat, idx) => (
                     <div key={idx} className="text-center">

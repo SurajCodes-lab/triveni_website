@@ -93,7 +93,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Event Transportation — Wedding, Corporate, MICE & Festival Fleet Across North India',
-    description: tightenDescription('From wedding guest shuttles and decorated baraat cars to conference fleets, concert shuttles and exhibition transport — one coordinator, a fleet from 4 to 56 seats, fixed pricing, GST invoicing and 24/7 event-day support. Trusted for 500+ events.'),
+    description: tightenDescription('From wedding guest shuttles and decorated baraat cars to conference fleets, concert shuttles and exhibition transport — one coordinator, a fleet from 4 to 56 seats, fixed pricing, GST invoicing and 24/7 event-day support. Trusted for North-India events.'),
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/event-transportation-service',

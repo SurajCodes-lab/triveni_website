@@ -185,7 +185,7 @@ const whyChooseTriveni = [
   },
   {
     title: 'Scalable Solutions',
-    description: 'From 10 employees to 1000+ - our 500+ fleet scales with your requirements.',
+    description: 'From 10 employees to 1000+ - our AC fleet (4–56 seats) scales with your requirements.',
     icon: '📈'
   },
   {
