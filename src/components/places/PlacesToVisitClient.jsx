@@ -188,7 +188,7 @@ export default function PlacesToVisitClient({ data, allCities }) {
           {/* Trust row */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-7 text-sm text-white/60">
             <span className="flex items-center gap-1.5"><Star className="w-4 h-4 text-emerald-400 fill-emerald-400" /> 4.9&#9733; Rated</span>
-            <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-400" /> 10,000+ Trips</span>
+            <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-400" /> 46 Cities</span>
             <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Verified Drivers</span>
             <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-400" /> No Advance Payment</span>
           </div>

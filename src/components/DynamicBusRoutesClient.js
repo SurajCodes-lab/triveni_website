@@ -658,7 +658,7 @@ export default function DynamicBusRoutesClient({ data }) {
               <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" /> 4.9★ Google Rating
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <Users className="h-4 w-4 text-blue-500" /> 10,000+ Trips
+              <Users className="h-4 w-4 text-blue-500" /> 46 Cities
             </span>
             <span className="flex items-center gap-1.5 font-medium">
               <Shield className="h-4 w-4 text-green-500" /> Since 2015
@@ -691,7 +691,7 @@ export default function DynamicBusRoutesClient({ data }) {
                 private charter came from the duplicate block that was removed
                 above - they were the one thing it said that this did not, and
                 they answer the question a group actually asks second. The
-                marketing tail ("4.9★ rated with 10,000+ group trips") went,
+                marketing tail ("4.9★ rated with 4.9★ rated") went,
                 because the trust strip eight lines up already carries it. */}
             <p className="faq-answer speakable-lead text-base leading-relaxed text-slate-700 md:text-lg">
               <strong>{origin} to {destination} bus hire</strong> starts at <strong>₹{groupDigits(minRate)}/km</strong> for a {minSeats} seater AC mini bus and

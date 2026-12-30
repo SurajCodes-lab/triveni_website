@@ -181,7 +181,7 @@ const ReligiousTourClient = ({ tour, shortAnswer = null }) => {
           {/* Trust row */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white font-medium">
             <span className="flex items-center gap-1.5 bg-black/25 backdrop-blur-sm rounded-full px-3 py-1.5 border border-white/15"><Star className="w-4 h-4 text-amber-300" /> 4.9&#9733; Rated</span>
-            <span className="flex items-center gap-1.5 bg-black/25 backdrop-blur-sm rounded-full px-3 py-1.5 border border-white/15"><Users className="w-4 h-4 text-amber-300" /> 10,000+ trips</span>
+            <span className="flex items-center gap-1.5 bg-black/25 backdrop-blur-sm rounded-full px-3 py-1.5 border border-white/15"><Users className="w-4 h-4 text-amber-300" /> 46 cities</span>
             <span className="flex items-center gap-1.5 bg-black/25 backdrop-blur-sm rounded-full px-3 py-1.5 border border-white/15"><Shield className="w-4 h-4 text-amber-300" /> Verified drivers</span>
             <span className="flex items-center gap-1.5 bg-black/25 backdrop-blur-sm rounded-full px-3 py-1.5 border border-white/15"><Check className="w-4 h-4 text-amber-300" /> No advance payment</span>
           </div>

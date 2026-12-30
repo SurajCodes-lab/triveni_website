@@ -97,7 +97,7 @@ export default function Page() {
       <section className="border-b border-slate-100 bg-slate-50">
         <div className="max-w-6xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           {[
-            { icon: Star, t: '4.9★ rated', s: '10,000+ yatris' },
+            { icon: Star, t: '4.9★ rated', s: '4.9★ rated' },
             { icon: Shield, t: 'Mountain-experienced', s: 'drivers' },
             { icon: Clock, t: '24/7 support', s: 'on the yatra' },
             { icon: Phone, t: 'Upfront fare', s: 'no surge' },

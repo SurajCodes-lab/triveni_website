@@ -78,7 +78,7 @@ export const corporateIndustries = {
       },
       {
         question: 'Can you scale up quickly during project ramp-ups?',
-        answer: 'Absolutely. With 500+ vehicles in our fleet, we can quickly scale up your transport capacity within 24-48 hours notice for project requirements.'
+        answer: 'Absolutely. With a fleet from 4 to 56 seats in our fleet, we can quickly scale up your transport capacity within 24-48 hours notice for project requirements.'
       },
       {
         question: 'Do you provide GPS tracking for employee safety?',
@@ -288,7 +288,7 @@ export const corporateIndustries = {
       {
         title: 'Large Workforce',
         description: 'Manufacturing units have hundreds to thousands of employees',
-        solution: '500+ vehicle fleet capable of handling large-scale transport'
+        solution: 'fleet from 4 to 56 seats capable of handling large-scale transport'
       },
       {
         title: '3-Shift Operations',
@@ -335,7 +335,7 @@ export const corporateIndustries = {
     faqs: [
       {
         question: 'Can you handle transport for 500+ employees?',
-        answer: 'Yes, we have experience managing transport for large manufacturing units with 500-2000+ employees. Our fleet of 500+ vehicles including 40+ buses makes large-scale operations feasible.'
+        answer: 'Yes, we have experience managing transport for large manufacturing units with 500-2000+ employees. Our fleet of a fleet from 4 to 56 seats including 40+ buses makes large-scale operations feasible.'
       },
       {
         question: 'Do you cover rural areas for worker pickups?',
@@ -648,7 +648,7 @@ export const corporateIndustries = {
       {
         title: 'Large Fleet Requirements',
         description: 'Government events and tours need multiple vehicles',
-        solution: '500+ vehicle fleet with buses, tempos, SUVs, and sedans'
+        solution: 'fleet from 4 to 56 seats with buses, tempos, SUVs, and sedans'
       }
     ],
 
@@ -664,7 +664,7 @@ export const corporateIndustries = {
       { icon: '📄', title: 'Tender Compliant', description: 'Full documentation for government tenders' },
       { icon: '🧾', title: 'GST Billing', description: 'Proper GST-compliant invoicing' },
       { icon: '🎖️', title: 'VIP Protocol', description: 'Trained drivers for official movement' },
-      { icon: '🚗', title: 'Large Fleet', description: '500+ vehicles for any requirement' },
+      { icon: '🚗', title: 'Large Fleet', description: 'a fleet from 4 to 56 seats for any requirement' },
       { icon: '📊', title: 'Usage Reports', description: 'Detailed monthly duty reports' },
       { icon: '🔒', title: 'Secure Transport', description: 'Vetted drivers for government duty' }
     ],
@@ -763,7 +763,7 @@ export const corporateIndustries = {
     faqs: [
       {
         question: 'Can you scale fleet rapidly during festival and sale seasons?',
-        answer: 'Yes, we specialize in surge capacity for e-commerce peak seasons. With a fleet of 500+ vehicles, we can deploy additional capacity within 48 hours to handle 3-5x normal requirements during Big Billion Days, Great Indian Festival, and other sale events.'
+        answer: 'Yes, we specialize in surge capacity for e-commerce peak seasons. With a fleet of a fleet from 4 to 56 seats, we can deploy additional capacity within 48 hours to handle 3-5x normal requirements during Big Billion Days, Great Indian Festival, and other sale events.'
       },
       {
         question: 'Do you cover remote warehouse and fulfillment center locations?',

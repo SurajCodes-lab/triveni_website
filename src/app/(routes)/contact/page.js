@@ -17,7 +17,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Contact Us | Triveni Cabs™ - 24/7 Customer Support",
-    description: "Reach out to Triveni Cabs™ for reliable taxi booking across India. 24/7 support, instant WhatsApp booking, and professional service in 50+ cities.",
+    description: "Reach out to Triveni Cabs™ for reliable taxi booking across India. 24/7 support, instant WhatsApp booking, and professional service in 46 cities.",
     type: "website",
     locale: "en_IN",
     siteName: "Triveni Cabs™",
@@ -85,7 +85,7 @@ const FAQ_ENTRIES = [
   },
   {
     q: "Which cities does Triveni Cabs™ operate in?",
-    a: "We run across 50+ cities in North and Central India, including Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali, Amritsar, Dehradun, Rishikesh, Haridwar, Jodhpur, Udaipur, Ayodhya and Ahmedabad, plus outstation trips from all of them."
+    a: "We run across 46 cities in North and Central India, including Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali, Amritsar, Dehradun, Rishikesh, Haridwar, Jodhpur, Udaipur, Ayodhya and Ahmedabad, plus outstation trips from all of them."
   },
   {
     q: "How quickly can I get a cab after booking?",

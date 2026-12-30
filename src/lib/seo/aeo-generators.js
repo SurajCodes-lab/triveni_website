@@ -639,7 +639,7 @@ export function generateDefinitionContent(term, context = {}) {
     'airport_transfer': {
       term: 'Airport Transfer Service',
       definition: 'An airport transfer is a pre-booked taxi service for pickup or drop-off at an airport. It includes flight tracking, meet-and-greet, luggage assistance, and fixed pricing with no surge charges.',
-      example: 'Triveni Cabs™ provides 24/7 airport transfers across 50+ cities starting from ₹800 per trip.'
+      example: 'Triveni Cabs™ provides 24/7 airport transfers across 46 cities starting from ₹800 per trip.'
     },
     'local_sightseeing': {
       term: 'Local Sightseeing Tour',

@@ -98,7 +98,7 @@ export default function MonthlyCalendarClient({ data, prev, next }) {
               {/* Trust row */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-6 text-white/70 text-xs sm:text-sm font-medium">
                 <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-[#FACF2D] fill-[#FACF2D]" /> 4.9&#9733; Rated</span>
-                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-[#FACF2D]" /> 10,000+ Trips</span>
+                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-[#FACF2D]" /> 46 Cities</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FACF2D]" /> Verified Drivers</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FACF2D]" /> No Advance Payment</span>
               </div>

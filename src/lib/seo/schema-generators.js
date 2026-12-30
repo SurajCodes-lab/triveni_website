@@ -801,7 +801,7 @@ export function generateCorporateServiceSchema(city, industry, useCase) {
   return generateServiceSchema({
     name: `${city} Corporate ${contextualPart} Service`,
     slug: `corporate-transportation-service/${city.toLowerCase().replace(/\s+/g, '-')}`,
-    description: `Corporate transportation in ${city} from ₹11/km. Dedicated fleet, monthly contracts, GPS tracking, 24/7 support. 500+ companies trust us.`,
+    description: `Corporate transportation in ${city} from ₹11/km. Dedicated fleet, monthly contracts, GPS tracking, 24/7 support. companies across North India trust us.`,
     serviceType: 'Corporate Transportation',
     price: 11,
     priceUnit: 'per km',

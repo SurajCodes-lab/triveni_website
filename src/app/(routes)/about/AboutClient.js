@@ -136,10 +136,10 @@ export default function AboutClient() {
   ];
 
   const statsItems = [
-    { icon: Car, value: "500+", label: "Premium Vehicles", color: "from-amber-400 to-orange-500" },
-    { icon: Users, value: "10,000+", label: "Happy Customers", color: "from-blue-400 to-cyan-500" },
-    { icon: MapPin, value: "50+", label: "Cities Covered", color: "from-purple-400 to-pink-500" },
-    { icon: TrendingUp, value: "15+", label: "Years Experience", color: "from-green-400 to-emerald-500" }
+    { icon: Car, value: "750+", label: "Routes Served", color: "from-amber-400 to-orange-500" },
+    { icon: Users, value: "4.9★", label: "Rated", color: "from-blue-400 to-cyan-500" },
+    { icon: MapPin, value: "46", label: "Cities Covered", color: "from-purple-400 to-pink-500" },
+    { icon: TrendingUp, value: "11+", label: "Years Running", color: "from-green-400 to-emerald-500" }
   ];
 
   return (
@@ -152,7 +152,7 @@ export default function AboutClient() {
         <div className="absolute inset-0">
           <Image
             src="/images/about_page_hero_section.jpg"
-            alt="About Triveni Cabs - Founded in 2015, serving 50+ cities across India with 500+ premium vehicles and 10,000+ happy customers"
+            alt="About Triveni Cabs - founded in 2015, serving 46 cities across North India with a fleet from 4 to 56 seats and a 4.9-star rating"
             fill
             priority
             className="object-cover object-center"
@@ -608,7 +608,7 @@ export default function AboutClient() {
               {
                 icon: Route,
                 title: "Pan-India Coverage",
-                description: "Operating in 50+ cities with 500+ routes across India.",
+                description: "Operating in 46 cities with 750+ routes across North India.",
                 gradient: "from-red-400 to-rose-500"
               },
               {

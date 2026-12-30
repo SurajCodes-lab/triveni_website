@@ -659,7 +659,7 @@ export default function CityServiceClient({
               <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" /> 4.9★ Google Rating
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <Users className="w-4 h-4 text-blue-500" /> 10,000+ Trips
+              <Users className="w-4 h-4 text-blue-500" /> 46 Cities
             </span>
             <span className="flex items-center gap-1.5 font-medium">
               <Shield className="w-4 h-4 text-green-500" /> Since 2015
@@ -841,7 +841,7 @@ export default function CityServiceClient({
               Why Choose Our Taxi Service in {formattedCityName}?
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-              Trusted by 10,000+ customers for reliable cab booking in {formattedCityName}
+              Trusted across North India for reliable cab booking in {formattedCityName}
             </p>
           </div>
 
@@ -1181,7 +1181,7 @@ export default function CityServiceClient({
               <p>
                 Looking for a reliable <strong>taxi service in {formattedCityName}</strong>? Triveni Cabs™ is the
                 highest-rated <strong>cab service in {formattedCityName}</strong> with 4.9&#9733; ratings from
-                10,000+ travellers. Whether you need a <strong>{formattedCityName} local taxi</strong> for
+                our travellers. Whether you need a <strong>{formattedCityName} local taxi</strong> for
                 sightseeing, an airport transfer, or outstation travel, we provide AC sedan, SUV, and tempo
                 traveller options starting at just &#8377;11/km. Our fleet of well-maintained vehicles and
                 professional, verified drivers ensure a safe and comfortable journey every time you ride with us.
@@ -1238,7 +1238,7 @@ export default function CityServiceClient({
                 Whether you&apos;re searching for the <strong>best taxi service in {formattedCityName}</strong>,
                 need a quick <strong>{formattedCityName} cab booking</strong> for an outstation trip, or want
                 a reliable <strong>cab service in {formattedCityName}</strong> for local sightseeing &mdash;
-                Triveni Cabs™ has you covered. Join 50,000+ happy travellers who trust us for safe, affordable,
+                Triveni Cabs™ has you covered. Join travellers who trust us for safe, affordable,
                 and comfortable <strong>cabs in {formattedCityName}</strong> every day.
               </p>
             </div>

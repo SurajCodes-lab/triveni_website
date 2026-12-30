@@ -95,7 +95,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Corporate Transportation Service — Employee & Executive Fleet Solutions Across North India',
-    description: tightenDescription('From employee pick-up & drop to executive travel and airport transfers — monthly cab contracts with GST invoicing, dedicated account manager, GPS tracking, MIS reports and a 500+ vehicle fleet. Trusted by 500+ companies.'),
+    description: tightenDescription('From employee pick-up & drop to executive travel and airport transfers — monthly cab contracts with GST invoicing, dedicated account manager, GPS tracking, MIS reports and a fleet from 4 to 56 seats. Trusted by companies across North India.'),
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/corporate-transportation-service',
@@ -567,7 +567,7 @@ export default function CorporateTransportationPage() {
               Corporate transportation (also called employee transportation or ETS) is a managed mobility
               service where a single vendor handles a company’s entire commute and travel needs — daily
               employee pick-up &amp; drop, executive travel, airport transfers and event logistics — under
-              one contract with GST invoicing. Triveni Cabs™ operates a 500+ vehicle fleet across Delhi NCR,
+              one contract with GST invoicing. Triveni Cabs™ operates a fleet from 4 to 56 seats across Delhi NCR,
               Jaipur, Chandigarh, Agra, Dehradun, Noida, Gurgaon, Lucknow and Haridwar, with police-verified
               drivers, live GPS tracking, a dedicated account manager, monthly MIS reports and a guaranteed
               30-minute backup vehicle. Rates start at ₹11/km.

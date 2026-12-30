@@ -597,7 +597,7 @@ export function generateCorporateMetadata({ city, industry, useCase, slug }) {
   const title = truncateTitle(`${city} Corporate ${contextualPart} ₹11/km — 4.9★ | Get Quote`);
   const description = truncateDescription(
     `${city} corporate cab ₹11/km. Dedicated fleet, GPS, 24/7 support. ` +
-    `500+ companies trust us. 4.9★ rated. Get free quote now.`
+    `companies across North India trust us. 4.9★ rated. Get free quote now.`
   );
 
   return {

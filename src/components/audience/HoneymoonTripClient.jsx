@@ -145,7 +145,7 @@ export default function HoneymoonTripClient({ data }) {
               {/* Trust row */}
               <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-rose-50/75">
                 <span className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-current text-[#FACF2D]" /> 4.9&#9733; Rated</span>
-                <span className="flex items-center gap-1.5"><Heart className="h-4 w-4 text-rose-300" /> 10,000+ trips</span>
+                <span className="flex items-center gap-1.5"><Heart className="h-4 w-4 text-rose-300" /> 46 cities</span>
                 <span className="flex items-center gap-1.5"><Shield className="h-4 w-4 text-[#FACF2D]" /> Verified drivers</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-[#FACF2D]" /> No advance payment</span>
                 <span className="flex items-center gap-1.5"><Gift className="h-4 w-4 text-rose-300" /> Decorated car option</span>
@@ -570,7 +570,7 @@ function HoneymoonHubPage({ data, phoneNumber, whatsappLink }) {
           {/* Trust row */}
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-rose-50/75">
             <span className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-current text-[#FACF2D]" /> 4.9&#9733; Rated</span>
-            <span className="flex items-center gap-1.5"><Heart className="h-4 w-4 text-rose-300" /> 10,000+ trips</span>
+            <span className="flex items-center gap-1.5"><Heart className="h-4 w-4 text-rose-300" /> 46 cities</span>
             <span className="flex items-center gap-1.5"><Shield className="h-4 w-4 text-[#FACF2D]" /> Verified drivers</span>
             <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-[#FACF2D]" /> No advance payment</span>
           </div>

@@ -19,7 +19,7 @@ export const metadata = {
   },
   openGraph: {
     title: "🚖 Book Airport Taxi in 60 Seconds | Flight Tracking + On-Time Guarantee",
-    description: tightenDescription("India's most trusted airport transfer service! ✓ Real-time flight tracking ✓ Meet & greet ✓ Luggage help ✓ Zero cancellation fee. Serving Delhi IGI, Jaipur, Chandigarh & 50+ cities. Pre-book for guaranteed rates!"),
+    description: tightenDescription("India's most trusted airport transfer service! ✓ Real-time flight tracking ✓ Meet & greet ✓ Luggage help ✓ Zero cancellation fee. Serving Delhi IGI, Jaipur, Chandigarh & 46 cities. Pre-book for guaranteed rates!"),
     type: "website",
     locale: "en_IN",
     siteName: "Triveni Cabs™",
@@ -35,7 +35,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "🚖 Book Airport Taxi in 60 Sec | Flight Tracking + Zero Cancellation Fee",
-    description: "✈️ Real-time flight tracking ✈️ Professional drivers ✈️ Luggage assistance ✈️ On-time guarantee ✈️ 50+ cities. Book now & travel stress-free!"
+    description: "✈️ Real-time flight tracking ✈️ Professional drivers ✈️ Luggage assistance ✈️ On-time guarantee ✈️ 46 cities. Book now & travel stress-free!"
   },
   robots: {
     index: true,

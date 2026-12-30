@@ -56,7 +56,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: tightenTitle('Event Transportation Service — Wedding & Corporate | Triveni'),
-  description: tightenDescription('Event transportation for weddings, corporate events & festivals. 500+ vehicles across 12 cities, dedicated coordinator, GST invoice, 24/7 support. Free quote.'),
+  description: tightenDescription('Event transportation for weddings, corporate events & festivals. a fleet from 4 to 56 seats across 12 cities, dedicated coordinator, GST invoice, 24/7 support. Free quote.'),
   keywords: [
     'event transportation services',
     'wedding guest shuttle',
@@ -93,7 +93,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Event Transportation — Wedding, Corporate, MICE & Festival Fleet Across North India',
-    description: tightenDescription('From wedding guest shuttles and decorated baraat cars to conference fleets, concert shuttles and exhibition transport — one coordinator, 500+ vehicles, fixed pricing, GST invoicing and 24/7 event-day support. Trusted for 500+ events.'),
+    description: tightenDescription('From wedding guest shuttles and decorated baraat cars to conference fleets, concert shuttles and exhibition transport — one coordinator, a fleet from 4 to 56 seats, fixed pricing, GST invoicing and 24/7 event-day support. Trusted for 500+ events.'),
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/event-transportation-service',
@@ -110,7 +110,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Event Transportation Service — Wedding & Corporate | Triveni',
-    description: 'Weddings, corporate events, MICE & festivals. 500+ vehicles, 12 cities, dedicated coordinator, GST invoice, 24/7 support. Get a free quote.',
+    description: 'Weddings, corporate events, MICE & festivals. a fleet from 4 to 56 seats, 12 cities, dedicated coordinator, GST invoice, 24/7 support. Get a free quote.',
     creator: '@trivenicabs',
     site: '@trivenicabs',
     images: ['/images/sightseeing/Delhi/Delhi_hero_section.jpg']
@@ -496,7 +496,7 @@ export default function EventTransportationPage() {
                 </h1>
 
                 <p className="text-xl text-slate-300 max-w-lg leading-relaxed">
-                  Weddings, corporate events, MICE, concerts &amp; festivals - one coordinator, 500+ vehicles, fixed pricing and 24/7 event-day support.
+                  Weddings, corporate events, MICE, concerts &amp; festivals - one coordinator, a fleet from 4 to 56 seats, fixed pricing and 24/7 event-day support.
                 </p>
 
                 {/* Stats Row */}

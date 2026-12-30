@@ -272,7 +272,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
             <div className="min-w-0">
               <div className="glass-dark mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white/85 sm:text-sm">
                 <FaStar className="h-3.5 w-3.5 text-amber-400" fill="currentColor" />
-                4.9 Rating · 10,000+ Happy Travellers
+                4.9 Rating · Verified drivers
               </div>
               <h1 className="speakable-headline font-display-serif text-balance text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 <span className="text-gradient-gold">Tempo Traveller</span> on Rent{' '}
@@ -592,7 +592,7 @@ export default function TempoMainClient({ faqData = [], jsonLd }) {
           eyebrow="Why Triveni Cabs™"
           title="Why book your tempo traveller"
           highlight="with Triveni Cabs™"
-          subtitle="Trusted by 10,000+ travellers for group trips, weddings, and pilgrimages across North India."
+          subtitle="Trusted by our travellers for group trips, weddings, and pilgrimages across North India."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {trustPoints.map((t) => {

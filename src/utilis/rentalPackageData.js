@@ -33,7 +33,7 @@ export const rentalPackageData = [
     speakableLead: "A half-day cab rental gives you a dedicated AC car and driver for 4 hours and 40 km at a flat rate \u2014 \u20B91,500 for a Sedan, \u20B92,200 for an SUV, and \u20B92,800 for an Innova Crysta. The driver waits at every stop with no surge pricing, making it ideal for shopping, doctor visits, and short meetings. Book in under 2 minutes on 7668570551.",
     relatedLinks: [
       { href: "/full-day-cab-rental", label: "Full Day Cab Rental (8hr/80km)", desc: "Better value for a full day out" },
-      { href: "/local-taxi", label: "Local Taxi by the Hour", desc: "Hourly packages in 50+ cities" },
+      { href: "/local-taxi", label: "Local Taxi by the Hour", desc: "Hourly packages in 46 cities" },
       { href: "/outstation-cabs", label: "Outstation Cab Service", desc: "Intercity trips from \u20B911/km" },
       { href: "/airport-city-tour-combo", label: "Airport + City Tour Combo", desc: "12hr / 120km arrival day package" }
     ],
@@ -79,7 +79,7 @@ export const rentalPackageData = [
     speakableLead: "A full-day cab rental gives you a dedicated AC car and driver for 8 hours and 80 km at a flat rate \u2014 \u20B92,500 for a Sedan, \u20B93,500 for an SUV, and \u20B94,500 for an Innova Crysta. The driver waits at every stop with no surge pricing, making it ideal for full-day city sightseeing, business travel, and wedding functions. Book in under 2 minutes on 7668570551.",
     relatedLinks: [
       { href: "/half-day-cab-rental", label: "Half Day Cab Rental (4hr/40km)", desc: "From \u20B91,500 for shorter trips" },
-      { href: "/local-taxi", label: "Local Taxi by the Hour", desc: "Flexible hourly packages, 50+ cities" },
+      { href: "/local-taxi", label: "Local Taxi by the Hour", desc: "Flexible hourly packages, 46 cities" },
       { href: "/outstation-cabs", label: "Outstation Cab Service", desc: "Intercity trips from \u20B911/km" },
       { href: "/airport-city-tour-combo", label: "Airport + City Tour Combo", desc: "12hr / 120km arrival day package" }
     ],

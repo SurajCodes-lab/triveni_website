@@ -478,7 +478,7 @@ export const corporateCities = {
 };
 
 // Direct-answer lead for AEO/GEO (voice + AI citation). 40-55 words, B2B specifics.
-export const corporateDirectAnswer = "Triveni Cabs™ provides corporate transportation across Delhi NCR, Jaipur, Chandigarh, Agra, Dehradun, Noida, Gurgaon, Lucknow and Haridwar with a 500+ vehicle fleet — sedans, SUVs, tempo travellers and 56-seater buses. We offer employee pick-up & drop, executive travel, airport transfers and monthly contracts with GST invoicing, a dedicated account manager, GPS tracking, 30-minute backup vehicles and 24/7 operations. Corporate cabs start at ₹11/km.";
+export const corporateDirectAnswer = "Triveni Cabs™ provides corporate transportation across Delhi NCR, Jaipur, Chandigarh, Agra, Dehradun, Noida, Gurgaon, Lucknow and Haridwar with a fleet from 4 to 56 seats — sedans, SUVs, tempo travellers and 56-seater buses. We offer employee pick-up & drop, executive travel, airport transfers and monthly contracts with GST invoicing, a dedicated account manager, GPS tracking, 30-minute backup vehicles and 24/7 operations. Corporate cabs start at ₹11/km.";
 
 // Contract / pricing models — visible table + Offer schema source.
 export const corporatePricingModels = [

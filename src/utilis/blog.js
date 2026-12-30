@@ -1080,7 +1080,7 @@ export const travelBlogPosts = [
           <h3>Skip the Planning - Book Ready-Made Tour</h3>
           <p>Our <a href="/same-day-agra-tour-from-delhi" class="font-bold text-blue-600">Same Day Agra Tour</a> includes hotel pickup, AC car, driver, and flexible timing.</p>
           <a href="/same-day-agra-tour-from-delhi" class="cta-button">Book Same Day Agra Tour - ₹3,500 →</a>
-          <p class="text-sm">⭐ 4.9 Rating | 10,000+ Happy Customers</p>
+          <p class="text-sm">⭐ 4.9 Rating | 4.9★ Rated</p>
         </div>
       </div>
 
@@ -1419,7 +1419,7 @@ export const travelBlogPosts = [
         </div>
 
         <div class="benefit-box">
-          <h3>⭐ 10,000+ Happy Customers</h3>
+          <h3>⭐ 4.9★ Rated</h3>
           <p>4.9-star rating. Read our reviews and see why tourists love our tours!</p>
         </div>
 
@@ -1564,7 +1564,7 @@ export const travelBlogPosts = [
       <p>We respond within minutes! 💬</p>
 
       <div class="social-proof">
-        <p class="text-center text-lg font-bold">Join 10,000+ Happy Travelers!</p>
+        <p class="text-center text-lg font-bold">Join 4.9★ Rated!</p>
         <p class="text-center">⭐⭐⭐⭐⭐ 4.9/5 Rating</p>
         <p class="text-center">"Best Taj Mahal tour! Driver was punctual, car was clean, and the guide was amazing. Highly recommend!" - Sarah, USA</p>
       </div>
@@ -3145,7 +3145,7 @@ export const travelBlogPosts = [
             <td class="border border-gray-300 p-2">17 Seater</td>
             <td class="border border-gray-300 p-2">14-17 persons</td>
             <td class="border border-gray-300 p-2">Medium groups, weddings</td>
-            <td class="border border-gray-300 p-2">₹24/km</td>
+            <td class="border border-gray-300 p-2">₹28/km</td>
           </tr>
           <tr>
             <td class="border border-gray-300 p-2">20 Seater</td>

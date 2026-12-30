@@ -51,7 +51,7 @@ function buildIntro(type, city) {
   const firstPrice = type.packages?.[0]?.price
     ? ` Packages start from ${type.packages[0].price.toLowerCase()}.`
     : "";
-  return `Triveni Cabs™ handles ${svcLabel(type).toLowerCase()} transportation in ${city.name} end to end — ${type.description} In ${city.name} we coordinate guest movement${venueNames ? ` across venues like ${venueNames}` : ""}, with a dedicated event coordinator, a 500+ vehicle fleet, fixed pricing and 24/7 event-day support.${firstPrice}`;
+  return `Triveni Cabs™ handles ${svcLabel(type).toLowerCase()} transportation in ${city.name} end to end — ${type.description} In ${city.name} we coordinate guest movement${venueNames ? ` across venues like ${venueNames}` : ""}, with a dedicated event coordinator, a fleet from 4 to 56 seats, fixed pricing and 24/7 event-day support.${firstPrice}`;
 }
 
 function buildComboFaqs(type, city) {

@@ -134,7 +134,7 @@ export default function CityItineraryClient({ data }) {
               {/* Trust row */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-white/50">
                 <span className="flex items-center gap-1.5"><Star className="w-4 h-4 text-orange-400 fill-orange-400" /> 4.9&#9733; Rated</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> 10,000+ Trips</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> 46 Cities</span>
                 <span className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-orange-400" /> Verified Drivers</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> No Advance Payment</span>
               </div>
@@ -654,7 +654,7 @@ export default function CityItineraryClient({ data }) {
               <div className="flex items-center justify-center gap-6 md:gap-8 mt-8 text-xs text-white/40">
                 <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Verified Drivers</span>
                 <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> 4.9/5 Rating</span>
-                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> 10,000+ Trips</span>
+                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> 46 Cities</span>
               </div>
             </div>
           </div>

@@ -116,7 +116,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
               {/* Trust row */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-5 text-white/60 text-xs sm:text-sm font-medium">
                 <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-[#FACF2D] fill-[#FACF2D]" /> 4.9&#9733; Rated</span>
-                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-indigo-400" /> 10,000+ Trips</span>
+                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-indigo-400" /> 46 Cities</span>
                 <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-indigo-400" /> Verified Drivers</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> No Advance Payment</span>
               </div>
@@ -489,7 +489,7 @@ export default function BusVsCabClient({ route, relatedRoutes, corridorNotes = n
             {/* Trust row */}
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-6 text-white/60 text-xs sm:text-sm font-medium">
               <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-[#FACF2D] fill-[#FACF2D]" /> 4.9&#9733; Rated</span>
-              <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-indigo-400" /> 10,000+ Trips</span>
+              <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-indigo-400" /> 46 Cities</span>
               <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-indigo-400" /> Verified Drivers</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> No Advance Payment</span>
             </div>

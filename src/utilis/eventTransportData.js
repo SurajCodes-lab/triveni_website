@@ -1060,7 +1060,7 @@ export const eventTypes = [
 
 // Direct-answer lead for AEO/GEO (voice + featured snippet). 40-55 words, fact-dense.
 export const eventDirectAnswer =
-  "Event transportation is a managed group-mobility service where one vendor coordinates all vehicles for an event. Triveni Cabs™ runs a 500+ vehicle fleet — luxury sedans, SUVs, 12–26 seater tempo travellers and 32–56 seater AC buses — across Delhi NCR, Jaipur, Chandigarh, Agra and Dehradun, with a dedicated coordinator, GPS tracking and 24/7 event-day support. Book 2–4 weeks ahead.";
+  "Event transportation is a managed group-mobility service where one vendor coordinates all vehicles for an event. Triveni Cabs™ runs a fleet from 4 to 56 seats — luxury sedans, SUVs, 12–26 seater tempo travellers and 32–56 seater AC buses — across Delhi NCR, Jaipur, Chandigarh, Agra and Dehradun, with a dedicated coordinator, GPS tracking and 24/7 event-day support. Book 2–4 weeks ahead.";
 
 // Fleet capacity table source (visible <table> + Product/Offer schema). Mirrors corporateFleet shape.
 export const eventFleetTable = [

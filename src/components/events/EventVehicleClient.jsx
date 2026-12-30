@@ -174,7 +174,7 @@ export default function EventVehicleClient({ data, jsonLd }) {
       <section className="border-b border-white/10 bg-white/5">
         <div className="max-w-7xl mx-auto px-4 py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           {[
-            [Users, "500+ vehicle fleet"],
+            [Users, "fleet from 4 to 56 seats"],
             [Shield, "Dedicated coordinator"],
             [CheckCircle2, "GST invoice"],
             [Clock, "24/7 event-day support"],

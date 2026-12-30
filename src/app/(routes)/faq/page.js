@@ -66,7 +66,7 @@ const faqCategories = [
     faqs: [
       {
         q: "Which cities does Triveni Cabs™ operate in?",
-        a: "We operate across 50+ cities in North India including Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali, Amritsar, Haridwar, Rishikesh, Dehradun, Udaipur, Jodhpur, Varanasi, Lucknow, Ayodhya, Ahmedabad, Mathura, Vrindavan, Mussoorie, Nainital, and Dharamshala. We cover all major routes in Rajasthan, Uttarakhand, Himachal Pradesh, Punjab, and UP."
+        a: "We operate across 46 cities in North India including Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali, Amritsar, Haridwar, Rishikesh, Dehradun, Udaipur, Jodhpur, Varanasi, Lucknow, Ayodhya, Ahmedabad, Mathura, Vrindavan, Mussoorie, Nainital, and Dharamshala. We cover all major routes in Rajasthan, Uttarakhand, Himachal Pradesh, Punjab, and UP."
       },
       {
         q: "Do you provide airport pickup and drop service?",
@@ -133,7 +133,7 @@ const allFaqs = faqCategories.flatMap(cat => cat.faqs);
 
 export const metadata = {
   title: tightenTitle("FAQ — Cab Booking Questions Answered"),
-  description: tightenDescription("Find answers to common questions about taxi booking, pricing (₹11/km sedan), vehicles, routes, safety, and more. 24/7 cab service across 50+ cities in India."),
+  description: tightenDescription("Find answers to common questions about taxi booking, pricing (₹11/km sedan), vehicles, routes, safety, and more. 24/7 cab service across 46 cities in India."),
   keywords: "cab booking FAQ, taxi service questions, Triveni Cabs FAQ, cab pricing India, outstation cab questions, airport taxi FAQ, tempo traveller FAQ, wedding car FAQ",
   alternates: {
     canonical: "https://www.trivenicabs.in/faq",
@@ -181,7 +181,7 @@ export default function FAQPage() {
   const articleSchema = getArticleSchema({
     slug: 'faq',
     headline: 'Triveni Cabs™ FAQ — Cab Booking Questions Answered',
-    description: 'Answers to common questions about taxi booking, pricing, vehicles, routes, and safety with Triveni Cabs™ across 50+ cities in India.',
+    description: 'Answers to common questions about taxi booking, pricing, vehicles, routes, and safety with Triveni Cabs™ across 46 cities in India.',
     image: '/images/about/about_banner.webp',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.speakable-faq-first']
   });

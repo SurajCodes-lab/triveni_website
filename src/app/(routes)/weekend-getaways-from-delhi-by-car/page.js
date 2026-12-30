@@ -318,7 +318,7 @@ export default function WeekendGetawaysFromDelhiPage() {
               {[
                 { icon: Shield, title: 'Safe Travel', desc: 'GPS-tracked vehicles, verified drivers, 24/7 roadside support', color: 'emerald' },
                 { icon: Star, title: 'Best Prices', desc: 'Transparent ₹9-12/km pricing with zero hidden charges', color: 'teal' },
-                { icon: Users, title: '10,000+ Trips', desc: 'Experienced on every Delhi outstation route since 2015', color: 'cyan' },
+                { icon: Users, title: '46 Cities', desc: 'Experienced on every Delhi outstation route since 2015', color: 'cyan' },
                 { icon: Clock, title: 'Flexible Plans', desc: 'Doorstep pickup, customizable itinerary, your pace', color: 'green' },
               ].map((item, i) => (
                 <div key={i} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group">

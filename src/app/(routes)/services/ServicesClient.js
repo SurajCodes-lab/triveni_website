@@ -134,7 +134,7 @@ function HeroSection() {
                 </div>
                 <div className="w-px h-4 bg-white/20" />
                 <span className="text-xs font-bold text-[#FACF2D]">4.9</span>
-                <span className="text-[10px] text-white/60">10,000+ Trips</span>
+                <span className="text-[10px] text-white/60">46 Cities</span>
               </div>
               <div className="flex items-center gap-3 text-[11px] text-white/60 font-medium">
                 <span className="flex items-center gap-1"><Shield className="w-3 h-3 text-green-400" /> 100% Safe</span>
@@ -205,7 +205,7 @@ function HeroSection() {
               {[
                 { value: "\u20B911/km", label: "Starting Rate", icon: Sparkles, top: "2%", left: "8%", delay: 0.4 },
                 { value: "55+", label: "Services", icon: Car, top: "0%", left: "55%", delay: 0.5 },
-                { value: "10,000+", label: "Trips Done", icon: Route, top: "50%", left: "0%", delay: 0.6 },
+                { value: "750+", label: "Routes", icon: Route, top: "50%", left: "0%", delay: 0.6 },
                 { value: "4.9/5", label: "Rating", icon: Star, top: "52%", left: "50%", delay: 0.7 },
               ].map((stat, i) => (
                 <div
@@ -229,7 +229,7 @@ function HeroSection() {
           {[
             { value: "\u20B911/km", label: "Starting Rate" },
             { value: "55+", label: "Services" },
-            { value: "10,000+", label: "Trips Done" },
+            { value: "750+", label: "Routes" },
             { value: "4.9/5", label: "Rating" },
           ].map((s, i) => (
             <div key={i} className="px-4 py-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 text-center">
@@ -436,7 +436,7 @@ function PopularServicesSection() {
               <span className="text-[11px] font-bold text-amber-700 uppercase tracking-[0.15em]">Most Booked</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight">Popular Services</h2>
-            <p className="text-gray-500 text-sm sm:text-base mt-2 max-w-md">Our most popular services booked by 10,000+ travellers</p>
+            <p className="text-gray-500 text-sm sm:text-base mt-2 max-w-md">Our most popular services booked across North India</p>
           </div>
           <Link href="/outstation-cabs" className="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-600 hover:text-amber-600 hover:border-amber-300 hover:bg-amber-50 transition-all duration-300">
             View All <ArrowRight className="w-4 h-4" />
@@ -561,7 +561,7 @@ function TrustSection() {
         {/* Stats — Glass cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 sm:mb-16">
           {[
-            { value: "10,000+", label: "Trips Completed", icon: Route, gradient: "from-amber-400 to-orange-500" },
+            { value: "750+", label: "Routes", icon: Route, gradient: "from-amber-400 to-orange-500" },
             { value: "5,000+", label: "Expert Drivers", icon: Users, gradient: "from-blue-500 to-indigo-600" },
             { value: "50+", label: "Cities Covered", icon: MapPin, gradient: "from-emerald-500 to-teal-600" },
             { value: "4.9/5", label: "Customer Rating", icon: Star, gradient: "from-violet-500 to-purple-600" },
@@ -582,7 +582,7 @@ function TrustSection() {
         <div
  className="text-center mb-10 reveal-up">
           <h2 className="font-display-serif text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
-            Why 10,000+ Travellers{" "}
+            Why Travellers{" "}
             <span className="text-gold-foil">Choose Us</span>
           </h2>
         </div>
@@ -778,7 +778,7 @@ function CitiesCTASection() {
         <div className="border-t border-gray-200/60 pt-8 mt-12">
           <div className="prose prose-sm max-w-none text-gray-500 text-xs sm:text-sm leading-relaxed space-y-4">
             <p>
-              <strong className="text-gray-700">Triveni Cabs™</strong> offers a complete range of <Link href="/outstation-cabs" className="text-amber-600 hover:underline">outstation cab services</Link> starting at just <strong>&#8377;11/km for sedans</strong> and <strong>&#8377;15/km for SUVs</strong>. Whether you need an <Link href="/airport-service" className="text-amber-600 hover:underline">airport transfer</Link>, <Link href="/wedding" className="text-amber-600 hover:underline">wedding car rental</Link>, <Link href="/tempo-traveller" className="text-amber-600 hover:underline">tempo traveller for group travel</Link>, or a <Link href="/sightseeing" className="text-amber-600 hover:underline">guided sightseeing tour</Link>, we cover 50+ cities across North India with 5,000+ verified drivers.
+              <strong className="text-gray-700">Triveni Cabs™</strong> offers a complete range of <Link href="/outstation-cabs" className="text-amber-600 hover:underline">outstation cab services</Link> starting at just <strong>&#8377;11/km for sedans</strong> and <strong>&#8377;15/km for SUVs</strong>. Whether you need an <Link href="/airport-service" className="text-amber-600 hover:underline">airport transfer</Link>, <Link href="/wedding" className="text-amber-600 hover:underline">wedding car rental</Link>, <Link href="/tempo-traveller" className="text-amber-600 hover:underline">tempo traveller for group travel</Link>, or a <Link href="/sightseeing" className="text-amber-600 hover:underline">guided sightseeing tour</Link>, we cover 46 cities across North India with 5,000+ verified drivers.
             </p>
             <p>
               Popular routes include <Link href="/delhi-to-agra" className="text-amber-600 hover:underline">Delhi to Agra (&#8377;2,400)</Link>, <Link href="/delhi-to-jaipur" className="text-amber-600 hover:underline">Delhi to Jaipur (&#8377;3,200)</Link>, and <Link href="/delhi-to-shimla" className="text-amber-600 hover:underline">Delhi to Shimla (&#8377;4,500)</Link>. Book <Link href="/chardham-yatra" className="text-amber-600 hover:underline">Chardham Yatra packages</Link>, <Link href="/same-day-agra-tour-from-delhi" className="text-amber-600 hover:underline">same-day Taj Mahal tours</Link>, or <Link href="/corporate-transportation-service" className="text-amber-600 hover:underline">corporate transportation</Link> — all with 24/7 support and transparent pricing.

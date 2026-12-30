@@ -366,7 +366,7 @@ export default function BlogClient({ posts }) {
               BMW, Audi, and Mercedes.
             </p>
             <p>
-              With 10,000+ happy customers, a 4.9-star rating, and service across 500+ destinations in India, Triveni Cabs™
+              With a 4.9-star rating and service across 750+ routes in North India, Triveni Cabs™
               is trusted by solo travellers, families, corporate groups, and wedding planners alike. Browse our travel
               articles above, or <Link href="/contact" className="font-semibold text-amber-700 underline underline-offset-4 hover:text-amber-800">contact us</Link> for
               a personalized travel plan and free quote.

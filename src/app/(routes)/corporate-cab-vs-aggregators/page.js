@@ -58,7 +58,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Corporate Cab vs Ola/Uber 2024 | Complete Guide',
-    description: 'Why 500+ companies choose dedicated corporate transport. Fixed rates, dedicated drivers, GST invoicing.',
+    description: 'Why companies across North India choose dedicated corporate transport. Fixed rates, dedicated drivers, GST invoicing.',
     creator: '@trivenicabs',
     site: '@trivenicabs',
     images: ['/images/sightseeing/Delhi/Delhi_hero_section.jpg']

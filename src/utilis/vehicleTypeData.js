@@ -131,7 +131,7 @@ export const vehicleTypeData = {
     whyChooseTitle: "Why groups book our Tempo Travellers",
 
     stats: [
-      { value: "10,000+", label: "Group trips completed" },
+      { value: "750+", label: "Routes covered" },
       { value: "50+", label: "Cities served" },
       { value: "4.9★", label: "Average group rating" },
       { value: "24/7", label: "Booking & on-trip support" },
@@ -245,7 +245,7 @@ export const vehicleTypeData = {
     meta: {
       title: "Tempo Traveller on Rent — 12 to 26 Seater AC from ₹25/km",
       description:
-        "Book AC Tempo Travellers (12, 16, 17, 20, 26 seater) with experienced drivers across Delhi, Agra, Jaipur, Manali & 50+ cities. Transparent ₹/km pricing, 4.9★ rated, 24/7 booking. Call 7668570551.",
+        "Book AC Tempo Travellers (12, 16, 17, 20, 26 seater) with experienced drivers across Delhi, Agra, Jaipur, Manali & 46 cities. Transparent ₹/km pricing, 4.9★ rated, 24/7 booking. Call 7668570551.",
       keywords:
         "tempo traveller on rent, tempo traveller hire, 12 seater tempo traveller, 17 seater tempo traveller, 20 seater tempo traveller, 26 seater tempo traveller, AC tempo traveller with driver, tempo traveller for outstation, tempo traveller for wedding, tempo traveller booking, tempo traveller price per km",
     },
@@ -387,7 +387,7 @@ export const vehicleTypeData = {
     meta: {
       title: "Force Urbania on Rent — 10/12/13/17 Seater Premium Van",
       description:
-        "Hire the new Force Urbania (10, 12, 13, 17 seater) — high-roof luxury van with captain seats, rear AC and highway-grade ride. Delhi, Agra, Jaipur & 50+ cities. Call 7668570551.",
+        "Hire the new Force Urbania (10, 12, 13, 17 seater) — high-roof luxury van with captain seats, rear AC and highway-grade ride. Delhi, Agra, Jaipur & 46 cities. Call 7668570551.",
       keywords:
         "force urbania on rent, force urbania rental, luxury force urbania, 10 seater force urbania, 12 seater force urbania, 13 seater force urbania, 17 seater force urbania, urbania tempo traveller, force urbania hire, force urbania price per km, force urbania booking",
     },
@@ -517,7 +517,7 @@ export const vehicleTypeData = {
     meta: {
       title: "Maharaja Tempo Traveller on Rent — Luxury Seater from ₹28/km",
       description:
-        "Hire the luxury Maharaja Tempo Traveller with wide reclining captain seats, ambient cabin and zoned AC. Perfect for weddings, corporate events & family tours. 50+ cities. Call 7668570551.",
+        "Hire the luxury Maharaja Tempo Traveller with wide reclining captain seats, ambient cabin and zoned AC. Perfect for weddings, corporate events & family tours. 46 cities. Call 7668570551.",
       keywords:
         "maharaja tempo traveller, luxury maharaja tempo traveller, maharaja tempo traveller on rent, maharaja tempo traveller booking, maharaja tempo traveller for wedding, maharaja tempo traveller for corporate events, maharaja tempo traveller for family tour, maharaja tempo traveller price",
     },

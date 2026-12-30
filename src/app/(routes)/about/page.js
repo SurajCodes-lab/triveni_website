@@ -10,7 +10,7 @@ export const metadata = {
   // DISPLAY_BUDGET (58). openGraph and twitter keep the untrimmed string -
   // a social card is not length-capped the way a search result is.
   title:tightenTitle("About Us — India's Most Trusted Cab Service Since 2015"),
-  description: "Triveni Cabs™ — 500+ vehicles, 50+ cities, 10,000+ happy customers. Safe, reliable travel across India with transparent pricing & 24/7 support.",
+  description: "Triveni Cabs™ — 46 cities, 750+ routes, rated 4.9★ since 2015. Safe, reliable travel across North India with transparent pricing & 24/7 support.",
   keywords: "Triveni Cabs about, Pankaj Singh Gaur, cab service founder, India travel company, trusted cab service, reliable taxi India, professional drivers, customer focused travel, transparent pricing cabs, safe travel India, premium cab service, 24/7 support taxi, airport transfer India, outstation cab booking, taxi company India, car rental company, travel agency India, transportation service",
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',
@@ -21,7 +21,7 @@ export const metadata = {
   },
   openGraph: {
     title: "About Us | Triveni Cabs™ - India's Most Trusted Cab Service",
-    description: "Discover Triveni Cabs™ - 500+ premium vehicles, 50+ cities, 10,000+ happy customers. Safe, reliable, and affordable travel across India with transparent pricing and 24/7 support.",
+    description: "Discover Triveni Cabs™ - 46 cities, 750+ routes, a fleet from 4 to 56 seats, rated 4.9★ since 2015. Safe, reliable travel across North India with transparent pricing and 24/7 support.",
     type: "website",
     locale: "en_IN",
     url: "https://www.trivenicabs.in/about",
@@ -38,7 +38,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About Us | Triveni Cabs™ - India's Most Trusted Cab Service",
-    description: "500+ vehicles, 50+ cities, 10,000+ happy customers. Safe, reliable, and affordable travel across India with 24/7 support.",
+    description: "46 cities, 750+ routes, rated 4.9★ since 2015. Safe, reliable travel across North India with 24/7 support.",
     creator: '@TriveniCabs',
     site: '@TriveniCabs',
     images: ["/images/about_page_hero_section.jpg"]
@@ -78,7 +78,7 @@ export default function AboutPage() {
     // this is the E-E-A-T fix from AEO/GEO standard S6. The @id makes every
     // page that mentions the founder reference the same Knowledge Graph entity.
     "founder": FOUNDER_AUTHOR,
-    "description": "India's most trusted cab service provider with a fleet of 500+ premium vehicles serving 50+ cities. Offering outstation, local, airport transfers, and wedding car rentals.",
+    "description": "A North-India cab service running since 2015, serving 46 cities with a fleet from 4 to 56 seats. Offering outstation, local, airport transfers, and wedding car rentals.",
     "slogan": "Your Journey, Our Responsibility",
     "numberOfEmployees": {
       "@type": "QuantitativeValue",
@@ -162,7 +162,7 @@ export default function AboutPage() {
   const articleSchema = getArticleSchema({
     slug: 'about',
     headline: "About Triveni Cabs™ — India's Most Trusted Cab Service",
-    description: "The story behind Triveni Cabs™: founder Pankaj Singh Gaur, 500+ vehicles, 50+ cities, and 10,000+ happy customers across India.",
+    description: "The story behind Triveni Cabs™: founder Pankaj Singh Gaur, 46 cities, 750+ routes, and a 4.9★ rating since 2015.",
     image: '/images/about_page_hero_section.jpg',
     datePublished: '2015-01-01',
     authorName: 'founder',
@@ -215,7 +215,7 @@ export default function AboutPage() {
         "name": "How many cities does Triveni Cabs operate in?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Triveni Cabs operates in 50+ cities across India, including major cities like Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali, and many more tourist destinations."
+          "text": "Triveni Cabs operates in 46 cities across North India, including Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali and many more tourist destinations."
         }
       },
       {
@@ -223,7 +223,7 @@ export default function AboutPage() {
         "name": "What makes Triveni Cabs different from other cab services?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Triveni Cabs stands out with 100% verified drivers, transparent pricing with no hidden charges, 24/7 customer support, GPS-tracked vehicles, and a fleet of 500+ premium well-maintained vehicles. We prioritize customer safety and comfort above everything."
+          "text": "Triveni Cabs stands out with 100% verified drivers, transparent pricing with no hidden charges, 24/7 customer support, GPS-tracked vehicles, and a well-maintained fleet from 4 to 56 seats. We prioritize customer safety and comfort above everything."
         }
       },
       {

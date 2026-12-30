@@ -41,7 +41,7 @@ function HeroSection() {
               {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
             </div>
             <span className="text-xs font-bold text-[#FACF2D]">4.9</span>
-            <span className="text-[10px] text-white/70">10,000+ Trips</span>
+            <span className="text-[10px] text-white/70">46 Cities</span>
           </div>
           <div className="flex items-center gap-3 text-[11px] text-white/70 font-medium">
             <span className="flex items-center gap-1"><Shield className="w-3 h-3 text-green-400" /> 100% Safe</span>
@@ -196,7 +196,7 @@ function PopularRoutes() {
 const SERVICES = [
   {
     title: 'Outstation Cabs',
-    desc: 'One-way & round-trip to 50+ cities',
+    desc: 'One-way & round-trip to 46 cities',
     price: 'From ₹11/km',
     icon: Car,
     href: '/outstation-cabs',
@@ -328,7 +328,7 @@ function TrustSection() {
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-8">
           <p className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">Why Triveni Cabs™</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-gray-900">Why 10,000+ Travelers Choose Us</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-gray-900">Why Travellers Choose Us</h2>
         </div>
 
         {/* Stats row */}
@@ -483,7 +483,7 @@ function FinalSection() {
               Triveni Cabs™ is India&apos;s leading <Link href="/outstation-cabs" className="text-amber-600 font-medium hover:underline">outstation cab booking service</Link>, connecting 37+ cities with 500+ routes. Whether you need a one-way cab from <Link href="/search?from=delhi&to=agra&type=oneway" className="text-amber-600 font-medium hover:underline">Delhi to Agra</Link>, a <Link href="/wedding" className="text-amber-600 font-medium hover:underline">luxury wedding car rental</Link> (Fortuner, Innova, Mercedes), or a reliable <Link href="/airport-service" className="text-amber-600 font-medium hover:underline">airport transfer service</Link>, we deliver transparent pricing from just {'\u20B9'}11/km with no hidden charges.
             </p>
             <p>
-              Our fleet includes <strong>Sedans</strong> (Dzire, Etios), <strong>SUVs</strong> (Innova Crysta, Ertiga), <Link href="/tempo-traveller" className="text-amber-600 font-medium hover:underline">12-26 seater tempo travellers</Link>, and <Link href="/bus-routes" className="text-amber-600 font-medium hover:underline">22-56 seater buses</Link>. Rated <strong>4.9 stars by 10,000+ customers</strong>, we provide 24/7 support, instant WhatsApp booking, and complete pricing transparency. Popular routes: <Link href="/search?from=delhi&to=agra&type=oneway" className="text-amber-600 font-medium hover:underline">Delhi to Agra</Link> ({'\u20B9'}3,300), <Link href="/search?from=delhi&to=jaipur&type=oneway" className="text-amber-600 font-medium hover:underline">Delhi to Jaipur</Link> ({'\u20B9'}3,360), <Link href="/search?from=delhi&to=shimla&type=oneway" className="text-amber-600 font-medium hover:underline">Delhi to Shimla</Link> ({'\u20B9'}4,200). We also offer <Link href="/sightseeing" className="text-amber-600 font-medium hover:underline">sightseeing tours</Link> and <Link href="/tour-guide" className="text-amber-600 font-medium hover:underline">certified tour guides</Link>.
+              Our fleet includes <strong>Sedans</strong> (Dzire, Etios), <strong>SUVs</strong> (Innova Crysta, Ertiga), <Link href="/tempo-traveller" className="text-amber-600 font-medium hover:underline">12-26 seater tempo travellers</Link>, and <Link href="/bus-routes" className="text-amber-600 font-medium hover:underline">22-56 seater buses</Link>. Rated <strong>4.9 stars </strong>, we provide 24/7 support, instant WhatsApp booking, and complete pricing transparency. Popular routes: <Link href="/search?from=delhi&to=agra&type=oneway" className="text-amber-600 font-medium hover:underline">Delhi to Agra</Link> ({'\u20B9'}3,300), <Link href="/search?from=delhi&to=jaipur&type=oneway" className="text-amber-600 font-medium hover:underline">Delhi to Jaipur</Link> ({'\u20B9'}3,360), <Link href="/search?from=delhi&to=shimla&type=oneway" className="text-amber-600 font-medium hover:underline">Delhi to Shimla</Link> ({'\u20B9'}4,200). We also offer <Link href="/sightseeing" className="text-amber-600 font-medium hover:underline">sightseeing tours</Link> and <Link href="/tour-guide" className="text-amber-600 font-medium hover:underline">certified tour guides</Link>.
             </p>
           </div>
         </div>

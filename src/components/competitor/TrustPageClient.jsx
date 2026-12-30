@@ -52,7 +52,7 @@ export default function TrustPageClient({ title, subtitle, description, sections
             {/* Trust row */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-5 text-white/60 text-xs sm:text-sm font-medium">
               <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-[#FACF2D] fill-[#FACF2D]" /> 4.9&#9733; Rated</span>
-              <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-amber-300" /> 10,000+ Trips</span>
+              <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-amber-300" /> 46 Cities</span>
               <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-amber-300" /> Verified Drivers</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> No Advance Payment</span>
             </div>
@@ -65,7 +65,7 @@ export default function TrustPageClient({ title, subtitle, description, sections
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
             {[
-              { value: '10,000+', label: 'Happy Customers', icon: Users },
+              { value: '4.9★', label: 'Rated', icon: Users },
               { value: '4.9', label: 'Google Rating', icon: Star },
               { value: '24/7', label: 'Available', icon: Clock },
               { value: '100+', label: 'Cities', icon: MapPin },
@@ -197,7 +197,7 @@ export default function TrustPageClient({ title, subtitle, description, sections
 
       <FleetShowcase theme="light" accentColor="cyan" whatsappMessage="Hi, I want to know about Triveni Cabs™ services" title="Our Fleet" subtitle="Travel in comfort with our well-maintained vehicles" />
       <FaqAccordion faqs={faqs} />
-      <CTASection heading="Ready to Experience the Difference?" subheading="Join 10,000+ happy travelers who trust Triveni Cabs™ for safe, reliable, and affordable travel across India." />
+      <CTASection heading="Ready to Experience the Difference?" subheading="Join the travellers who trust Triveni Cabs™ for safe, reliable, and affordable travel across India." />
     </div>
   );
 }

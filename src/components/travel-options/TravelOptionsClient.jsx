@@ -120,7 +120,7 @@ export default function TravelOptionsClient({ route, relatedRoutes, corridorNote
               </div>
               <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
                 <div className="flex -space-x-1">{[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}</div>
-                <span className="text-[11px] text-white/70">4.9 · 10,000+ trips</span>
+                <span className="text-[11px] text-white/70">4.9 · 46 cities</span>
               </div>
             </div>
           </div>

@@ -104,7 +104,7 @@ export default function AirportServiceClient({ faqData, shortAnswer = null }) {
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
                 India’s most trusted airport transfer — <strong className="text-white">live flight tracking</strong>,
                 a driver waiting with your name, and a <strong className="text-white">fixed fare with zero surge</strong>.
-                Serving Delhi IGI, Jaipur, Chandigarh, Noida Jewar &amp; 50+ cities.
+                Serving Delhi IGI, Jaipur, Chandigarh, Noida Jewar &amp; 46 cities.
               </p>
 
               {/* trust ribbon */}

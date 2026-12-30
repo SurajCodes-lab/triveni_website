@@ -24,7 +24,7 @@ const PAGE_URL = `${BASE_URL}/trust`;
 export const metadata = {
   title: tightenTitle("Trust & Credentials | Triveni Cabs™ — Verified Since 2015"),
   description:
-    tightenDescription("Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, since 2015, 10,000+ trips, verified drivers, full insurance. Read who runs Triveni Cabs™ and why North India travellers trust us."),
+    tightenDescription("Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, since 2015, verified drivers, full insurance. Read who runs Triveni Cabs™ and why North India travellers trust us."),
   keywords: [
     "Triveni Cabs™ trust",
     "Triveni Cabs™ founder",
@@ -144,7 +144,7 @@ export default function TrustPage() {
   const articleSchema = getArticleSchema({
     slug: 'trust',
     headline: 'Trust & Credentials — Triveni Cabs™, Verified Since 2015',
-    description: 'Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, 10,000+ trips since 2015, verified drivers, RTO permits, and full insurance.',
+    description: 'Triveni Cabs™ trust signals: founder Pankaj Singh Gaur, serving since 2015, verified drivers, RTO permits, and full insurance.',
     image: '/images/about_page_hero_section.jpg',
     datePublished: '2015-01-01',
     authorName: 'editorial',
@@ -229,7 +229,7 @@ export default function TrustPage() {
               <li><strong>2022</strong> — Crossed 25,000 verified trips milestone.</li>
               <li><strong>2024</strong> — Added Char Dham Yatra circuit and wedding-decoration packages.</li>
               <li><strong>2025</strong> — Onboarded Jewar (Noida) International Airport transfers.</li>
-              <li><strong>2026</strong> — 50,000+ verified trips, 46 cities served.</li>
+              <li><strong>2026</strong> — 46 cities served, trusted since 2015.</li>
             </ul>
           </section>
 

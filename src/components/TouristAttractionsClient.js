@@ -180,7 +180,7 @@ const TouristAttractionsClient = ({ data, heroImage = null }) => {
             {/* Trust row */}
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-200">
               <span className="flex items-center gap-1.5"><Star className="w-4 h-4 text-yellow-400 fill-yellow-400" /> 4.9&#9733; Rated</span>
-              <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-yellow-400" /> 10,000+ Trips</span>
+              <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-yellow-400" /> 46 Cities</span>
               <span className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-yellow-400" /> Verified Drivers</span>
               <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-yellow-400" /> No Advance Payment</span>
             </div>

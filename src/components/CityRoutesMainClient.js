@@ -140,7 +140,7 @@ const serviceFeatures = [
   {
     icon: Award,
     title: "4.9 Rating",
-    description: "50,000+ happy customers. Trusted by families & corporates.",
+    description: "4.9★ rated. Trusted by families & corporates.",
     gradient: "from-yellow-500 to-yellow-600"
   }
 ];
@@ -855,7 +855,7 @@ export default function CityRoutesMainClient({ data }) {
               Why Triveni Cabs™?
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-              Trusted by 10,000+ customers for reliable outstation taxi service
+              Trusted across North India for reliable outstation taxi service
             </p>
           </div>
 

@@ -172,7 +172,7 @@ export default function PricingPage() {
               <div className="flex items-center gap-1 text-white/90 text-sm sm:text-base">
                 <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-[#FACF2D] text-[#FACF2D]" />
                 <span className="font-semibold">4.9</span>
-                <span className="text-white/60">• 10,000+ Happy Customers</span>
+                <span className="text-white/60">• 4.9★ Rated</span>
               </div>
             </div>
           </div>

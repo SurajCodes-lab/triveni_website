@@ -210,7 +210,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
                 </div>
                 <div className="flex items-center gap-2">
                   <Stars />
-                  <span className="text-sm text-white/65">4.9 · 10,000+ trips</span>
+                  <span className="text-sm text-white/65">4.9 · 46 cities</span>
                 </div>
               </div>
 
@@ -257,7 +257,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
                   <div className="font-display-serif text-3xl font-bold leading-none bg-gradient-to-br from-amber-300 to-orange-500 bg-clip-text text-transparent">4.9</div>
                   <div>
                     <Stars />
-                    <div className="mt-0.5 text-[11px] text-white/55">10,000+ trips</div>
+                    <div className="mt-0.5 text-[11px] text-white/55">46 cities</div>
                   </div>
                 </div>
               </div>
@@ -500,7 +500,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
       {/* ============================ TESTIMONIALS ============================ */}
       <section className="relative py-24 lg:py-32 bg-white/[0.025] border-y border-white/[0.07]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <SectionHeading kicker="What groups say" title="Trusted by 10,000+ group trips" desc="Families, wedding planners, corporate teams and pilgrimage groups — real feedback from real bookings." />
+          <SectionHeading kicker="What groups say" title="Trusted by 4.9★ rated" desc="Families, wedding planners, corporate teams and pilgrimage groups — real feedback from real bookings." />
           <div className="mt-14"><Testimonials accent={data.accent} /></div>
         </div>
       </section>
@@ -509,7 +509,7 @@ export default function VehicleTypeClient({ data, otherTypes, jsonLd }) {
       <section className="relative py-24 lg:py-32">
         <Aurora className="h-72 w-72" color={`${data.accent}33`} style={{ top: "12%", left: "-4%" }} />
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <SectionHeading kicker="Where we operate" title="Available across 50+ cities" desc="Tap any city or locality for its own fares, vehicles and routes. We run this coach across Delhi NCR and our major origin cities." />
+          <SectionHeading kicker="Where we operate" title="Available across 46 cities" desc="Tap any city or locality for its own fares, vehicles and routes. We run this coach across Delhi NCR and our major origin cities." />
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             {data.cities.map((c, i) => {
               // Week 49 (Workstream E): the hub links its city pages. The chips

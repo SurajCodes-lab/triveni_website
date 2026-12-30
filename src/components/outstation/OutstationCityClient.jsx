@@ -111,7 +111,7 @@ export default function OutstationCityClient({ cityData, relatedCities, oneWaySl
                 <div className="flex -space-x-1">
                   {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
                 </div>
-                <span className="text-[11px] text-white/70 font-medium">10,000+ happy travelers</span>
+                <span className="text-[11px] text-white/70 font-medium">4.9★-rated travel</span>
               </div>
             </div>
           </div>

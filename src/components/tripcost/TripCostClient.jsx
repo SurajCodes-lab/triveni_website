@@ -178,7 +178,7 @@ export default function TripCostClient({ data, media }) {
           {/* Trust row */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-amber-200/80">
             <span className="flex items-center gap-1.5"><Star className="w-4 h-4 text-yellow-300 fill-yellow-300" /> 4.9&#9733; Rated</span>
-            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> 10,000+ Trips</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> 46 Cities</span>
             <span className="flex items-center gap-1.5"><Shield className="w-4 h-4" /> Verified Drivers</span>
             <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> No Advance Payment</span>
           </div>
@@ -500,7 +500,7 @@ export default function TripCostClient({ data, media }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xl rounded-full px-4 py-2 border border-white/20 mb-6">
             <Star className="w-4 h-4 text-yellow-300 fill-yellow-300" />
-            <span className="text-sm text-white/90 font-medium">Rated 4.9/5 by 10,000+ Travelers</span>
+            <span className="text-sm text-white/90 font-medium">Rated 4.9/5 by our travellers</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-6xl font-black text-white tracking-tight mb-4">
             Book Your <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-yellow-200">{data.destination}</span> Cab

@@ -132,7 +132,7 @@ const FestivalTripClient = ({ festival }) => {
               {/* Trust row */}
               <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-white/60">
                 <span className="flex items-center gap-1.5"><Star className="h-3.5 w-3.5 text-amber-400" /> 4.9&#9733; rated</span>
-                <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-amber-400" /> 10,000+ trips</span>
+                <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-amber-400" /> 46 cities</span>
                 <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-amber-400" /> Verified drivers</span>
                 <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-amber-400" /> No advance</span>
               </div>

@@ -98,7 +98,7 @@ export default function FAQClient({ categories, heroImage = null }) {
               </div>
             </div>
             <p className="faq-answer speakable-faq-first text-gray-700 text-sm leading-relaxed">
-              Triveni Cabs™ offers affordable taxi services starting at ₹11/km for sedans across 50+ cities in North India. Book instantly by calling 7668570551 or WhatsApp. No advance payment required. All fares include fuel, driver, and AC. Available 24/7 with 4.9-star rated service and 10,000+ happy customers.
+              Triveni Cabs™ offers affordable taxi services starting at ₹11/km for sedans across 46 cities in North India. Book instantly by calling 7668570551 or WhatsApp. No advance payment required. All fares include fuel, driver, and AC. Available 24/7 with 4.9-star rated service and a 4.9★ rating.
             </p>
           </div>
         </div>

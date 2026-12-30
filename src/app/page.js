@@ -27,7 +27,7 @@ const companyZip = COMPANY_INFO.address.postalCode;
 // Server-side metadata for SEO
 export const metadata = {
   title: tightenTitle("Triveni Cabs™ — Cab ₹11/km | Delhi Agra Jaipur Shimla | 4.9★"),
-  description: tightenDescription("Triveni Cabs™ — cab service from ₹11/km across 50+ cities. Delhi, Agra, Jaipur, Shimla airport pickup, wedding cars, tempo traveller. 4.9★ rated, 10K+ trips. Call 7668570551"),
+  description: tightenDescription("Triveni Cabs™ — cab service from ₹11/km across 46 cities. Delhi, Agra, Jaipur, Shimla airport pickup, wedding cars, tempo traveller. 4.9★ rated, 10K+ trips. Call 7668570551"),
   keywords: [
     "taxi service india",
     "cab booking",
@@ -60,7 +60,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Triveni Cabs™ - India's #1 Travel Partner",
-    description: "Book wedding cars, airport taxis, tempo travellers & tour packages. 24/7 service across 500+ destinations.",
+    description: "Book wedding cars, airport taxis, tempo travellers & tour packages. 24/7 service across 750+ routes.",
     images: ["/images/HERO_SECTION_MAIN_PAGE.jpg"]
   },
   alternates: {
@@ -86,7 +86,7 @@ function generateStructuredData() {
     "@type": "LocalBusiness",
     "@id": "https://www.trivenicabs.in/#organization",
     name: companyName || "Triveni Cabs",
-    description: "India's leading taxi and travel service provider offering wedding car rentals, airport transfers, tempo traveller, tour packages, and professional tour guides across 500+ destinations.",
+    description: "India's leading taxi and travel service provider offering wedding car rentals, airport transfers, tempo traveller, tour packages, and professional tour guides across 750+ routes.",
     url: "https://www.trivenicabs.in",
     telephone: phoneNumber,
     email: companyEmail,

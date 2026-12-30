@@ -213,7 +213,7 @@ export default function ChardhamHubRedesign({
             <span className="w-1 h-1 rounded-full bg-white/30" />
             <span className="flex items-center gap-1.5"><Mountain className="w-4 h-4 text-amber-300" /> Experienced hill drivers</span>
             <span className="w-1 h-1 rounded-full bg-white/30" />
-            <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-400" /> 10,000+ pilgrims</span>
+            <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-400" /> 4.9★ rated</span>
             <span className="w-1 h-1 rounded-full bg-white/30" />
             <span className="flex items-center gap-1.5"><Flame className="w-4 h-4 text-rose-300" /> Oxygen-equipped</span>
           </div>

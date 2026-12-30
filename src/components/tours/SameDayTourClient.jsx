@@ -154,7 +154,7 @@ export default function SameDayTourClient({ tour, related = [] }) {
           {/* Trust row */}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-7 text-sm text-amber-200/70">
             <span className="flex items-center gap-1.5"><Star className="w-4 h-4 text-amber-300" /> 4.9&#9733; Rated</span>
-            <span className="flex items-center gap-1.5"><Users className="w-4 h-4 text-amber-300" /> 10,000+ trips</span>
+            <span className="flex items-center gap-1.5"><Users className="w-4 h-4 text-amber-300" /> 46 cities</span>
             <span className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-amber-300" /> Verified drivers</span>
             <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-amber-300" /> No advance payment</span>
           </div>

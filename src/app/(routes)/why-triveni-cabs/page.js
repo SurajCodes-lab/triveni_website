@@ -20,7 +20,7 @@ export const metadata = {
   metadataBase: new URL('https://www.trivenicabs.in'),
   alternates: { canonical: `/${slug}` },
   openGraph: {
-    title: 'Why 10,000+ Travelers Choose Triveni Cabs™ — Trust, Safety & Value',
+    title: 'Why Travellers Choose Triveni Cabs™ — Trust, Safety & Value',
     description: pageDesc,
     type: 'website',
     locale: 'en_IN',
@@ -77,7 +77,7 @@ export default function WhyTriveniCabsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <TrustPageClient
-        title="Why 10,000+ Travelers Choose Triveni Cabs™"
+        title="Why Travellers Choose Triveni Cabs™"
         subtitle="North India's Most Trusted Cab Service"
         description="Discover why families, solo travelers, corporate clients, and tourists consistently rate us 4.9 stars. From transparent pricing to verified drivers, here is what sets Triveni Cabs™ apart."
         sections={[
@@ -102,10 +102,10 @@ export default function WhyTriveniCabsPage() {
             badge: 'Numbers That Matter',
             centered: true,
             stats: [
-              { value: '10,000+', label: 'Happy Customers' },
+              { value: '4.9★', label: 'Rated' },
               { value: '4.9★', label: 'Google Rating' },
               { value: '100+', label: 'Cities Covered' },
-              { value: '10,000+', label: 'Trips Completed' },
+              { value: '750+', label: 'Routes' },
             ],
           },
           {

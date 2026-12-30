@@ -529,7 +529,7 @@ export default function ToursWithGuideHub() {
 
 function TrustMarquee() {
   const items = [
-    '10,000+ travellers served',
+    '46 cities served',
     'Ministry of Tourism · Licensed',
     'GST Registered',
     'No surprise fees',

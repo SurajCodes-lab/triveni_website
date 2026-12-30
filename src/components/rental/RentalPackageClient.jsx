@@ -123,7 +123,7 @@ const RentalPackageClient = ({ rental, heroImage, fleetImages, shortAnswer = nul
                 <span className="ml-1 text-white/80">4.9</span>
               </span>
               <span className="text-white/30">·</span>
-              <span className="font-medium">10,000+ trips</span>
+              <span className="font-medium">46 cities</span>
             </div>
           </div>
 

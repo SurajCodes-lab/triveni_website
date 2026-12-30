@@ -80,7 +80,7 @@ function TrustSeal({ compact = false }) {
       </div>
       <div className="min-w-0">
         <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200/90">Since 2015 · 4.9★</p>
-        <p className="mt-0.5 text-[11px] leading-snug text-white/60">Pay after trip · No hidden charges · 10,000+ happy travellers</p>
+        <p className="mt-0.5 text-[11px] leading-snug text-white/60">Pay after trip · No hidden charges · 4.9★-rated travel</p>
       </div>
     </div>
   );
@@ -243,7 +243,7 @@ export default function DistanceGuideClient({ route, relatedRoutes, corridorLink
                 </div>
                 <div className="mt-3 flex items-center gap-1.5">
                   {[1, 2, 3, 4, 5].map((i) => <Star key={i} className="h-3.5 w-3.5 fill-[#FACF2D] text-[#FACF2D]" />)}
-                  <span className="ml-1 text-[11px] font-medium text-slate-300">4.9 · 10,000+ trips</span>
+                  <span className="ml-1 text-[11px] font-medium text-slate-300">4.9 · 46 cities</span>
                 </div>
               </div>
               <TrustSeal />
@@ -865,7 +865,7 @@ export default function DistanceGuideClient({ route, relatedRoutes, corridorLink
           <div>
             <div className="mt-10 rounded-3xl border border-slate-200/70 bg-white p-7 shadow-[0_16px_50px_-30px_rgba(15,23,42,0.3)] sm:p-10">
               <h3 className="font-display-serif mb-8 text-center text-xl font-black text-slate-900 sm:text-2xl">
-                Why 10,000+ travellers choose <span className={FOIL}>Triveni Cabs™</span>
+                Why our travellers choose <span className={FOIL}>Triveni Cabs™</span>
               </h3>
               <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                 {[

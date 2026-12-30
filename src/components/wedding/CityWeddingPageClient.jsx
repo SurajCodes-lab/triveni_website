@@ -144,7 +144,7 @@ const CityWeddingHero = ({ city }) => {
           {/* Quick Stats — glass chips */}
           <div className="mt-7 grid grid-cols-3 gap-3 max-w-md">
             {/* Week 56 UX audit: this read "5000+ Vehicles" where the rest of
-                the site states a 500+ vehicle fleet, and "10000+ Happy Couples"
+                the site states a fleet from 4 to 56 seats, and "10000+ Happy Couples"
                 where this family's own description says 500+ weddings. Both were
                 unsupported and self-contradicting, and they were the only numbers
                 above the fold because no price appeared there at all. */}

@@ -193,7 +193,7 @@ export default function TajMahalTourFromDelhiPage() {
             {[
               { icon: Shield, label: "GPS Tracked", sub: "Real-time safety" },
               { icon: Star, label: "4.9 Rating", sub: "Google verified" },
-              { icon: Users, label: "10,000+ Trips", sub: "Delhi-Agra route" },
+              { icon: Users, label: "46 Cities", sub: "Delhi-Agra route" },
               { icon: Clock, label: "On Time", sub: "99.5% record" },
             ].map((t, i) => (
               <div key={i} className="flex items-center gap-3">
@@ -315,7 +315,7 @@ export default function TajMahalTourFromDelhiPage() {
                   { icon: Route, title: "Fastest Route", desc: "Yamuna Expressway -- 3 hours, not 5 like old NH-2" },
                   { icon: MapPin, title: "Local Expertise", desc: "Agra-based drivers who know every shortcut" },
                   { icon: Shield, title: "All Inclusive", desc: "Tolls, parking, driver allowance -- no surprises" },
-                  { icon: Star, title: "10,000+ Trips", desc: "Trusted by thousands on this exact route" },
+                  { icon: Star, title: "46 Cities", desc: "Trusted by thousands on this exact route" },
                 ].map((f, i) => (
                   <div key={i} className="bg-stone-50 rounded-2xl p-5 border border-stone-100">
                     <f.icon className="w-6 h-6 text-amber-500 mb-3" />

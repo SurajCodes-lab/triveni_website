@@ -184,7 +184,7 @@ export default function TravelByCarClient({
                 <div className="flex -space-x-1">
                   {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 text-[#FACF2D] fill-[#FACF2D]" />)}
                 </div>
-                <span className="text-[11px] text-white/40 font-medium">4.9 · 10,000+ trips</span>
+                <span className="text-[11px] text-white/40 font-medium">4.9 · 46 cities</span>
               </div>
             </div>
           </div>

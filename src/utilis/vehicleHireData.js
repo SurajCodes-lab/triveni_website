@@ -34,7 +34,7 @@ export const vehicleHirePages = {
     ],
     description: `The Toyota Innova Crysta is India's most trusted premium MPV for outstation travel and family trips. With 7 spacious seats, powerful 2.7L diesel engine, and legendary reliability, the Innova Crysta delivers unmatched comfort on long highway drives.
 
-Triveni Cabs™ offers Innova Crysta rentals with experienced, verified drivers across 50+ cities in India. Whether you need an airport transfer, a weekend getaway, or a multi-day outstation tour, our well-maintained Innova Crysta fleet ensures a premium travel experience at competitive rates.
+Triveni Cabs™ offers Innova Crysta rentals with experienced, verified drivers across 46 cities in India. Whether you need an airport transfer, a weekend getaway, or a multi-day outstation tour, our well-maintained Innova Crysta fleet ensures a premium travel experience at competitive rates.
 
 The Innova Crysta features captain seats in the second row, ample boot space for family luggage, powerful AC for Indian summers, and a smooth ride quality that makes even 500 km journeys comfortable. It is the top choice for families, corporate executives, and anyone who values space and reliability.
 

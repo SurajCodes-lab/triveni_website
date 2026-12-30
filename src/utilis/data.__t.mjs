@@ -807,7 +807,7 @@ import {
     {
       icon: Clock,
       title: "24/7 Service",
-      description: "Round-the-clock booking and customer support across 50+ cities, with instant WhatsApp confirmation and real-time driver tracking",
+      description: "Round-the-clock booking and customer support across 46 cities, with instant WhatsApp confirmation and real-time driver tracking",
     },
     {
       icon: MapPin,

@@ -463,7 +463,7 @@ export default function DestinationCompareClient({ data, images }) {
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-500 text-xs sm:text-sm font-medium">
               <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" /> 4.9&#9733; Rated</span>
-              <span className="flex items-center gap-1.5"><Car className="w-3.5 h-3.5 text-gray-400" /> 10,000+ Trips</span>
+              <span className="flex items-center gap-1.5"><Car className="w-3.5 h-3.5 text-gray-400" /> 46 Cities</span>
               <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-gray-400" /> Verified Drivers</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-500" /> No Advance Payment</span>
             </div>
@@ -534,7 +534,7 @@ export default function DestinationCompareClient({ data, images }) {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-white/50 text-sm">
             <span className="flex items-center gap-1.5"><Shield className="w-4 h-4" /> No Hidden Charges</span>
             <span className="flex items-center gap-1.5"><Star className="w-4 h-4" /> 4.9 Rated Service</span>
-            <span className="flex items-center gap-1.5"><Car className="w-4 h-4" /> 10,000+ Trips Done</span>
+            <span className="flex items-center gap-1.5"><Car className="w-4 h-4" /> Verified Drivers</span>
           </div>
         </div>
       </section>

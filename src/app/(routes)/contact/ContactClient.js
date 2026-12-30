@@ -164,7 +164,7 @@ const FAQS = [
   },
   {
     q: "Which cities does Triveni Cabs™ operate in?",
-    a: "We run across 50+ cities in North and Central India, including Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali, Amritsar, Dehradun, Rishikesh, Haridwar, Jodhpur, Udaipur, Ayodhya and Ahmedabad, plus outstation trips from all of them.",
+    a: "We run across 46 cities in North and Central India, including Delhi, Agra, Jaipur, Chandigarh, Shimla, Manali, Amritsar, Dehradun, Rishikesh, Haridwar, Jodhpur, Udaipur, Ayodhya and Ahmedabad, plus outstation trips from all of them.",
   },
   {
     q: "How quickly can I get a cab after booking?",
@@ -388,7 +388,7 @@ export default function ContactClient() {
               <p className="speakable-lead mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:mt-5 sm:text-lg">
                 One call, one WhatsApp message, one clear fare. The North India booking
                 desk answers round the clock and confirms most trips within minutes,
-                across 50+ cities.
+                across 46 cities.
               </p>
 
               {/* Primary CTAs */}
@@ -894,7 +894,7 @@ export default function ContactClient() {
           </div>
 
           <p className="mt-7 text-xs text-white/35 sm:text-sm">
-            4.9 star rated &middot; Serving travellers since 2015 &middot; 50+ cities
+            4.9 star rated &middot; Serving travellers since 2015 &middot; 46 cities
             &middot; No hidden charges
           </p>
         </div>
