@@ -89,6 +89,12 @@ const nextConfig = {
       // split five ways. See src/lib/seo/booking-canonical-redirects.mjs for the
       // Search Console evidence behind each entry.
       ...bookingCanonicalRedirects,
+      // 30 December 2026 — three addresses a third-party crawl audit found still
+      // being requested; none was ever a page here, each has an obvious live
+      // counterpart, so the request is sent there instead of to a 404.
+      { source: '/tour-packages', destination: '/tour-package', permanent: true },
+      { source: '/home', destination: '/', permanent: true },
+      { source: '/pilgrimage-tours', destination: '/pilgrimage-cabs', permanent: true },
       // Week 47 — URL shapes Googlebot was 404-ing on, from the server access log.
       // Place @ids used to be built as <page>/origin and <page>/destination; Google
       // strips the fragment and crawls the path. The ids are now fragments, and
