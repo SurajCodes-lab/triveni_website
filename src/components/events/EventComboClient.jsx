@@ -156,8 +156,8 @@ export default function EventComboClient({ data, jsonLd }) {
 
             <div className="mt-7 grid grid-cols-3 gap-3 max-w-lg">
               {[
-                [city.stats?.eventsHandled || "500+", "Events served"],
-                [city.stats?.happyClients || "2000+", "Happy clients"],
+                ["Since 2015", "Trusted"],
+                ["46", "Cities"],
                 ["4.9★", "Avg. rating"],
               ].map(([v, l], i) => (
                 <div

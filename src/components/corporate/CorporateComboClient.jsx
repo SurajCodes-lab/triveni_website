@@ -124,8 +124,8 @@ export default function CorporateComboClient({ data, jsonLd }) {
             </div>
             <div className="mt-8 grid grid-cols-3 gap-3 max-w-lg">
               {[
-                [stats.fleet || "500+", "Fleet"],
-                [stats.clients || stats.companies || "500+", "Companies"],
+                ["Since 2015", "Trusted"],
+                ["46", "Cities"],
                 ["4.9★", "Rated"],
               ].map(([v, l], i) => (
                 <div key={i} className="rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 px-3 py-3 text-center">
@@ -156,7 +156,7 @@ export default function CorporateComboClient({ data, jsonLd }) {
         <div className="relative border-t border-white/10 bg-white/[0.03]">
           <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
             {[
-              [Users, "500+ fleet"],
+              [Users, "AC fleet, 4–56 seats"],
               [Shield, "GPS + verified drivers"],
               [CheckCircle2, "GST invoice + MIS"],
               [Clock, "24/7 · 30-min backup"],

@@ -189,7 +189,7 @@ export default function AyodhyaRamMandirTourFromDelhi() {
                 {[
                   { icon: Shield, title: "Safe Journey", desc: "GPS tracked & verified" },
                   { icon: Clock, title: "24/7 Support", desc: "On-trip assistance" },
-                  { icon: Users, title: "15,000+", desc: "Pilgrims served" },
+                  { icon: Users, title: "Since 2015", desc: "Serving pilgrims" },
                   { icon: Heart, title: "Darshan Help", desc: "Queue & timing guide" }
                 ].map((f, i) => (
                   <div key={i} className="flex items-center gap-3">

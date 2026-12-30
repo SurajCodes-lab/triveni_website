@@ -392,7 +392,7 @@ export default async function EventCityPage({ params }) {
                 { icon: Shield, text: 'Verified Drivers', color: 'text-green-400' },
                 { icon: Clock, text: '24/7 Support', color: 'text-cyan-400' },
                 { icon: TrendingUp, text: 'GPS Tracking', color: 'text-blue-400' },
-                { icon: Car, text: '500+ Vehicles', color: 'text-yellow-400' }
+                { icon: Car, text: 'AC fleet, 4–56 seats', color: 'text-yellow-400' }
               ].map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2">
                   <item.icon className={`w-5 h-5 ${item.color}`} />

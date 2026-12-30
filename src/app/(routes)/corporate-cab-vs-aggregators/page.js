@@ -553,7 +553,7 @@ export default function ComparisonPage() {
             <div className="mt-10 flex items-center justify-center gap-6 text-white/80 flex-wrap">
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5" />
-                <span className="text-sm">500+ Vehicles</span>
+                <span className="text-sm">AC fleet, 4–56 seats</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5" />

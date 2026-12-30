@@ -59,6 +59,7 @@
 // and points at no distance page, which is the same rule HomeRedesign follows.
 
 import React from "react";
+import { VERIFIED } from '@/lib/seo/business-rating';
 import Link from '@/components/ui/CanonicalLink';
 import Image from "next/image";
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "@/components/ui/icons";
@@ -347,7 +348,7 @@ const Footer = ({ seasonLinks: seasonLinksProp = null }) => {
                   rel="noopener noreferrer"
                   className="text-brand/90 underline underline-offset-2 hover:text-brand"
                 >
-                  View on Google Maps (4.9★ · 365 reviews)
+                  View on Google Maps (4.9★ · {VERIFIED.reviewCount} reviews)
                 </a>
               </p>
               <p className="pl-[26px] mt-1 text-xs text-slate-500">

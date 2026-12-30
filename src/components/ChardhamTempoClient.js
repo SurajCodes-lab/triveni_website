@@ -767,7 +767,7 @@ export default function ChardhamTempoClient({ data, reviews = [], reviewCount = 
                         community pilgrimages.
                     </p>
                     <p className="text-stone-700 leading-relaxed">
-                        With 2500+ completed pilgrimages, experienced Uttarakhand road drivers, and 24/7 roadside assistance,
+                        With experienced Uttarakhand road drivers, and 24/7 roadside assistance,
                         Triveni Cabs™ ensures a safe and comfortable Chardham Yatra. View our full{' '}
                         <Link href="/tempo-traveller" className="text-blue-600 hover:underline">tempo traveller fleet</Link>,
                         explore <Link href="/religious-tours" className="text-blue-600 hover:underline">other pilgrimage tours</Link>,

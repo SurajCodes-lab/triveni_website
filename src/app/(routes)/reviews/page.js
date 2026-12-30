@@ -1,3 +1,4 @@
+// Review count below mirrors VERIFIED.reviewCount in src/lib/seo/business-rating.js (the single source of truth); keep in sync.
 import Link from '@/components/ui/CanonicalLink';
 import { Phone, Shield, Clock, Users, Star, ChevronRight, CheckCircle2, ArrowRight, Car, MapPin, ThumbsUp, Award, Quote } from '@/components/ui/icons';
 import { getSpeakableSchema, getArticleSchema } from '@/lib/seo/speakable-helpers';
@@ -7,8 +8,8 @@ import PageHeroImage from '@/components/content/PageHeroImage';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: tightenTitle('Triveni Cabs™ Reviews | 4.9★ from 365 Google Reviews 2026'),
-  description: 'Triveni Cabs™ is rated 4.9 from 365 reviews on its Google Business Profile. Customer feedback on outstation cabs, airport taxi, wedding cars & more.',
+  title: tightenTitle('Triveni Cabs™ Reviews | 4.9★ from 382 Google Reviews 2026'),
+  description: 'Triveni Cabs™ is rated 4.9 from 382 reviews on its Google Business Profile. Customer feedback on outstation cabs, airport taxi, wedding cars & more.',
   keywords: 'Triveni Cabs reviews, Triveni Cabs rating, cab service reviews, taxi service rating, customer feedback Triveni Cabs, Triveni Cabs testimonials, outstation cab reviews, airport taxi reviews, wedding car reviews, best cab service reviews India, Triveni Cabs customer experience, Triveni Cabs feedback, reliable cab reviews, safe cab service reviews',
   authors: [{ name: 'Triveni Cabs™' }],
   creator: 'Triveni Cabs™',
@@ -18,8 +19,8 @@ export const metadata = {
     canonical: '/reviews',
   },
   openGraph: {
-    title: 'Triveni Cabs™ Reviews | 4.9★ | 365 Happy Customers',
-    description: 'Read genuine customer reviews. 4.9/5 rating from 365 travelers. Outstation, airport, wedding, and local cab reviews.',
+    title: 'Triveni Cabs™ Reviews | 4.9★ | 382 Happy Customers',
+    description: 'Read genuine customer reviews. 4.9/5 rating from 382 travelers. Outstation, airport, wedding, and local cab reviews.',
     type: 'website',
     locale: 'en_IN',
     url: 'https://www.trivenicabs.in/reviews',
@@ -35,8 +36,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Triveni Cabs™ Reviews | 4.9★ | 365 Customers | Trusted Service',
-    description: 'Genuine customer reviews from 365 travelers. 4.9/5 rating for safety, punctuality, and value.',
+    title: 'Triveni Cabs™ Reviews | 4.9★ | 382 Customers | Trusted Service',
+    description: 'Genuine customer reviews from 382 travelers. 4.9/5 rating for safety, punctuality, and value.',
     creator: '@trivenicabs',
     site: '@trivenicabs',
     images: ['/images/about/about_banner.webp']
@@ -58,7 +59,7 @@ export default function ReviewsPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Customer Reviews - Triveni Cabs",
-    "description": "Read 365 genuine customer reviews for Triveni Cabs. 4.9/5 average rating across outstation, airport, wedding, and corporate cab services.",
+    "description": "Read 382 genuine customer reviews for Triveni Cabs. 4.9/5 average rating across outstation, airport, wedding, and corporate cab services.",
     "url": "https://www.trivenicabs.in/reviews"
   };
 
@@ -89,7 +90,7 @@ export default function ReviewsPage() {
 
   const articleSchema = getArticleSchema({
     slug: 'reviews',
-    headline: 'Triveni Cabs™ Reviews — 4.9/5 from 365 Verified Customers',
+    headline: 'Triveni Cabs™ Reviews — 4.9/5 from 382 Verified Customers',
     description: 'Genuine Triveni Cabs™ customer reviews. 4.9/5 average rating across outstation, airport, wedding, and corporate cab services.',
     image: '/images/about/about_banner.webp',
     speakableSelectors: ['.speakable-headline', '.speakable-lead', '.faq-section .speakable-faq-first']
@@ -109,7 +110,7 @@ export default function ReviewsPage() {
     },
     {
       question: "What is Triveni Cabs™ overall rating?",
-      answer: "Triveni Cabs™ has an overall rating of 4.9 out of 5 based on 365 customer reviews. Our highest-rated categories are driver behavior (4.9/5) and punctuality (4.9/5)."
+      answer: "Triveni Cabs™ has an overall rating of 4.9 out of 5 based on 382 customer reviews. Our highest-rated categories are driver behavior (4.9/5) and punctuality (4.9/5)."
     },
     {
       question: "How can I leave a review for Triveni Cabs™?",
@@ -257,7 +258,7 @@ export default function ReviewsPage() {
             </div>
 
             <h1 className="speakable-headline font-display-serif text-xl md:text-2xl font-medium text-rose-100/70 mb-4 max-w-2xl mx-auto">
-              Triveni Cabs™ is rated 4.9 out of 5 based on <strong className="text-white font-bold">365</strong> verified customer reviews
+              Triveni Cabs™ is rated 4.9 out of 5 based on <strong className="text-white font-bold">382</strong> verified customer reviews
             </h1>
             <PageHeroImage slug="reviews" />
 
@@ -281,7 +282,7 @@ export default function ReviewsPage() {
               Why Thousands of Travellers Trust Triveni Cabs™
             </h2>
             <div className="space-y-5 text-stone-600 text-lg leading-relaxed">
-              <p>With an overall rating of <strong className="text-[#1c1017]">4.9 out of 5 stars from 365 verified customer reviews</strong>, Triveni Cabs™ is one of the highest-rated cab services in North India. Our customers consistently praise driver professionalism, vehicle cleanliness, punctual pickups, and transparent billing — the four pillars that have earned us this reputation since 2015.</p>
+              <p>With an overall rating of <strong className="text-[#1c1017]">4.9 out of 5 stars from 382 verified customer reviews</strong>, Triveni Cabs™ is one of the highest-rated cab services in North India. Our customers consistently praise driver professionalism, vehicle cleanliness, punctual pickups, and transparent billing — the four pillars that have earned us this reputation since 2015.</p>
               <p>What makes <strong className="text-[#1c1017]">Triveni Cabs™ reviews</strong> stand out is the variety of travellers who vouch for us. Families booking outstation trips to Jaipur, corporate teams using our monthly cab packages, tourists visiting the Taj Mahal for the first time, couples renting luxury wedding cars, pilgrims heading to Haridwar and Varanasi — each segment reports high satisfaction across different service parameters.</p>
               <p>We believe that genuine customer feedback is the best quality control mechanism. After every completed trip, our team proactively collects feedback via WhatsApp. Positive reviews motivate our drivers, while constructive criticism drives real operational improvements — from vehicle upgrades to driver retraining. This feedback loop is why our satisfaction rate has improved year over year.</p>
               <p>Read the reviews below to hear directly from travellers who have experienced our outstation cabs, airport transfers, local taxi packages, wedding car services, and corporate transportation. Every review is from a verified customer — no fake testimonials, no paid endorsements. Your trust matters more than any marketing campaign.</p>
@@ -428,7 +429,7 @@ export default function ReviewsPage() {
             <div className="text-center mb-14">
               <span className="inline-block text-sm font-bold text-amber-300 bg-amber-500/10 px-4 py-1.5 rounded-full mb-4 tracking-wide uppercase border border-amber-400/20">Why Us</span>
               <h2 className="font-display-serif text-3xl md:text-4xl font-bold text-white mb-4">
-                Why 365 Customers <span className="text-gold-foil">Trust Triveni Cabs™</span>
+                Why 382 Customers <span className="text-gold-foil">Trust Triveni Cabs™</span>
               </h2>
             </div>
 
@@ -457,7 +458,7 @@ export default function ReviewsPage() {
             <h2 className="font-display-serif text-3xl md:text-4xl font-bold text-[#1c1017] mb-6 text-center">Why Customers Rate Triveni Cabs™ 4.9 Out of 5</h2>
             <div className="prose prose-lg max-w-none text-stone-700 space-y-4">
               <p>
-                Our <strong>4.9-star rating</strong> across 365 verified reviews reflects a relentless focus on three things: <Link href="/safety" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">passenger safety</Link>, transparent pricing, and genuine hospitality. Whether customers book an <Link href="/outstation-cabs" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">outstation cab</Link> for a family vacation, a <Link href="/one-way-cab" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">one-way cab</Link> to save 50% on intercity travel, or a <Link href="/wedding" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">wedding car</Link> for their special day — the consistent praise centers on driver behavior (4.9/5) and no-hidden-charges billing.
+                Our <strong>4.9-star rating</strong> across 382 verified reviews reflects a relentless focus on three things: <Link href="/safety" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">passenger safety</Link>, transparent pricing, and genuine hospitality. Whether customers book an <Link href="/outstation-cabs" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">outstation cab</Link> for a family vacation, a <Link href="/one-way-cab" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">one-way cab</Link> to save 50% on intercity travel, or a <Link href="/wedding" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">wedding car</Link> for their special day — the consistent praise centers on driver behavior (4.9/5) and no-hidden-charges billing.
               </p>
               <p>
                 From <Link href="/delhi" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">Delhi</Link> to <Link href="/agra" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">Agra</Link>, <Link href="/jaipur" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">Jaipur</Link> to <Link href="/shimla" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">Shimla</Link>, travelers appreciate our <Link href="/pricing" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">per-km pricing transparency</Link>, the <Link href="/vehicles" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">clean, well-maintained vehicles</Link>, and 24/7 support at <strong>7668570551</strong>. Our <Link href="/airport-service" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">airport transfer service</Link> scores an exceptional 4.9/5 for flight tracking and on-time arrivals. Explore our <Link href="/sightseeing/golden-triangle-tour-3-days" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">Golden Triangle tour</Link> or book a <Link href="/local-taxi" className="text-rose-600 hover:text-pink-600 underline underline-offset-2">local taxi</Link> — and see for yourself why thousands keep coming back.

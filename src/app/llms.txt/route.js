@@ -47,7 +47,7 @@ export async function GET() {
   const body = `# Triveni Cabs™
 
 > Chauffeur-driven cab, tempo traveller and luxury coach hire across North India,
-> operating since 2015 and based in Ghaziabad, Uttar Pradesh. Fixed all-inclusive fares
+> operating since 2015 and based in Ghaziabad, Uttar Pradesh. Transparent published rates (fuel and driver included; tolls, parking and state taxes extra)
 > with no surge pricing, covering Delhi NCR, Haryana, Punjab, Himachal Pradesh,
 > Uttarakhand, Uttar Pradesh, Rajasthan and Jammu & Kashmir / Ladakh.
 
