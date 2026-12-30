@@ -95,7 +95,7 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
               {/* Trust row */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-5 text-white/70 text-xs sm:text-sm font-medium">
                 <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-[#FACF2D] fill-[#FACF2D]" /> 4.9&#9733; Rated</span>
-                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-amber-300" /> Verified Drivers</span>
+                <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-amber-300" /> Trusted Since 2015</span>
                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-amber-300" /> Verified Drivers</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> No Advance Payment</span>
               </div>
@@ -103,7 +103,7 @@ export default function LocalTaxiCityClient({ city, relatedCities }) {
 
             <div className="w-full lg:w-72 flex-shrink-0 space-y-4">
             {/* Stat card */}
-            <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6">
+            <div className="bg-canvas-ink backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-[11px] text-white/60 uppercase tracking-widest font-semibold">Starting</p>
