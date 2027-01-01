@@ -305,7 +305,7 @@ export default function TajMahalTourFromDelhiPage() {
                   The journey via <strong className="text-stone-800">Yamuna Expressway</strong> is smooth and scenic -- a 165 km, 6-lane expressway that cuts travel time to just 3 hours. Our drivers make this trip daily and know every rest stop, shortcut, and the best entry points in Agra.
                 </p>
                 <p>
-                  Being an <strong className="text-stone-800">Agra-based company</strong>, we offer genuine local expertise. Your driver doubles as an informal guide, suggesting the best photography spots, authentic restaurants, and genuine marble inlay shops.
+                  With daily Agra operations, we offer genuine local expertise. Your driver doubles as an informal guide, suggesting the best photography spots, authentic restaurants, and genuine marble inlay shops.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -313,7 +313,7 @@ export default function TajMahalTourFromDelhiPage() {
                   { icon: Car, title: "Door to Door", desc: "Picked up and dropped at your exact location in Delhi" },
                   { icon: Clock, title: "Your Schedule", desc: "Start anytime, stay as long as you want at each stop" },
                   { icon: Route, title: "Fastest Route", desc: "Yamuna Expressway -- 3 hours, not 5 like old NH-2" },
-                  { icon: MapPin, title: "Local Expertise", desc: "Agra-based drivers who know every shortcut" },
+                  { icon: MapPin, title: "Local Expertise", desc: "Agra-route drivers who know every shortcut" },
                   { icon: Shield, title: "All Inclusive", desc: "Tolls, parking, driver allowance -- no surprises" },
                   { icon: Star, title: "46 Cities", desc: "Trusted by thousands on this exact route" },
                 ].map((f, i) => (

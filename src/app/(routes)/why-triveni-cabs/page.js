@@ -35,7 +35,7 @@ export const metadata = {
 const faqs = [
   { question: 'What makes Triveni Cabs™ different from other cab services?', answer: 'Triveni Cabs™ is a direct cab operator (not an aggregator) with its own verified fleet, background-checked drivers, transparent all-inclusive pricing, and 24/7 dedicated phone support. Our 4.9-star Google rating from  speaks for itself.' },
   { question: 'Is Triveni Cabs™ safe for solo female travelers?', answer: 'Absolutely. All our drivers are background-verified, GPS-tracked in real-time, and trained for courteous service. We also share driver details and live tracking links with emergency contacts upon request.' },
-  { question: 'Does Triveni Cabs™ operate only in Agra?', answer: 'No, while we are headquartered in Agra, we operate across 100+ cities in North India including Delhi, Jaipur, Shimla, Manali, Rishikesh, Amritsar, Chandigarh, Varanasi, and more.' },
+  { question: 'Does Triveni Cabs™ operate only in Agra?', answer: 'No, while we are headquartered in Ghaziabad, we operate across 46 cities in North India including Delhi, Jaipur, Shimla, Manali, Rishikesh, Amritsar, Chandigarh, Varanasi, and more.' },
   { question: 'How can I trust Triveni Cabs™ for my first booking?', answer: 'Check our 4.9-star Google rating with 354 genuine Google reviews. We are government registered, insured, and transparent about pricing. You can also call 7668570551 to speak with us before booking.' },
   { question: 'Does Triveni Cabs™ provide invoices and receipts?', answer: 'Yes, we provide detailed invoices for every trip including GST details. This is especially useful for corporate travelers and those claiming travel reimbursements.' },
 ];

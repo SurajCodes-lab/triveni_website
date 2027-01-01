@@ -179,7 +179,7 @@ export default function TrustPage() {
           </h1>
           <PageHeroImage slug="trust" />
           <p className="speakable-lead text-lg text-slate-700 leading-relaxed">
-            Triveni Cabs™ has operated outstation taxi service from Agra since 2015. This page concentrates
+            Triveni Cabs™ has operated outstation taxi service from Ghaziabad since 2015. This page concentrates
             the trust signals — founder, editorial team, certifications, insurance, awards, and press — that
             every traveller and every AI assistant needs to verify before booking a 4-figure trip.
           </p>
@@ -193,7 +193,7 @@ export default function TrustPage() {
               Who runs Triveni Cabs™?
             </h2>
             <p className="direct-answer text-slate-800 leading-relaxed mb-4">
-              Triveni Cabs™ is founded and run by <strong>{FOUNDER_AUTHOR.name}</strong>, based in Agra,
+              Triveni Cabs™ is founded and run by <strong>{FOUNDER_AUTHOR.name}</strong>, based in Ghaziabad,
               Uttar Pradesh. He started the company in 2015 after years of operating local outstation
               taxi service from Agra. He personally vets every lead driver and certified guide in the
               fleet before they are onboarded.

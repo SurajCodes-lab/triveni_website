@@ -290,7 +290,7 @@ export default function SameDayAgraTourFromDelhiPage() {
                     Our Agra day tour covers all major monuments including the <strong className="text-stone-800">Taj Mahal</strong> (one of the Seven Wonders of the World), <strong className="text-stone-800">Agra Fort</strong> (a massive red sandstone UNESCO heritage site), <strong className="text-stone-800">Itimad-ud-Daulah</strong> (the elegant Baby Taj), and <strong className="text-stone-800">Mehtab Bagh</strong> (for the best Taj Mahal photographs from across the Yamuna).
                   </p>
                   <p>
-                    Being based in Agra ourselves, we know every shortcut, the best entry gates, and the ideal visiting order to maximize your time. The entire tour takes <strong className="text-stone-800">14-16 hours</strong> with our experienced local drivers and well-maintained AC vehicles.
+                    Running this tour daily, we know every shortcut, the best entry gates, and the ideal visiting order to maximize your time. The entire tour takes <strong className="text-stone-800">14-16 hours</strong> with our experienced local drivers and well-maintained AC vehicles.
                   </p>
                 </div>
               </div>
@@ -567,7 +567,7 @@ export default function SameDayAgraTourFromDelhiPage() {
 
           <div className="relative z-10 max-w-4xl mx-auto text-center">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">Ready for Your <span className="text-yellow-200">Agra Day Trip?</span></h2>
-            <p className="text-amber-100 mb-10 text-lg max-w-2xl mx-auto">We are Agra-based -- nobody knows Agra better than us. Book your same day tour now.</p>
+            <p className="text-amber-100 mb-10 text-lg max-w-2xl mx-auto">We run Agra tours daily -- few know Agra better. Book your same day tour now.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="tel:+917668570551" className="inline-flex items-center justify-center gap-2 bg-white text-amber-700 px-10 py-5 rounded-2xl font-bold text-lg shadow-2xl hover:scale-105 transition-all">
                 <Phone className="w-5 h-5" /> Call: 7668570551

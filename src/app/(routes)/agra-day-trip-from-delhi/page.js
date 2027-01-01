@@ -209,7 +209,7 @@ export default function AgraDayTripFromDelhiPage() {
             <div className="space-y-5 text-stone-600 text-lg leading-relaxed">
               <p>Planning an <strong className="text-stone-800">Agra day trip from Delhi</strong>? The 233-kilometre journey via the Yamuna Expressway takes just 3 to 3.5 hours by car, making it the most popular same-day excursion from the capital. Whether you want a quick 6-hour Taj-only visit, a 10-hour full Agra exploration, or an extended 14-hour day covering Fatehpur Sikri and local markets, Triveni Cabs™ offers transparent, all-inclusive pricing with no hidden costs.</p>
               <p>The total cost of a <strong className="text-stone-800">Delhi to Agra one-day trip</strong> includes more than just the cab fare. You need to budget for Taj Mahal entry tickets (₹50 for Indians, ₹1,100 for foreigners), Agra Fort entry (₹50/₹650), Yamuna Expressway toll charges (₹735 return), meals, and optional shopping at Sadar Bazaar for marble inlay souvenirs. Our detailed cost breakdown below helps you plan an accurate budget so there are no surprises.</p>
-              <p>Triveni Cabs™ is <strong className="text-stone-800">headquartered in Agra</strong> — our drivers know every shortcut, the best parking spots near the Taj Mahal, which entry gate has the shortest queue, and where to find the most authentic Mughlai food. This local expertise makes your day trip smoother and more enjoyable than any generic tour operator from Delhi can offer. Sedan fares start at just ₹4,500 for the complete round trip.</p>
+              <p>Triveni Cabs™ is <strong className="text-stone-800">running Agra trips daily</strong> — our drivers know every shortcut, the best parking spots near the Taj Mahal, which entry gate has the shortest queue, and where to find the most authentic Mughlai food. This local expertise makes your day trip smoother and more enjoyable than any generic tour operator from Delhi can offer. Sedan fares start at just ₹4,500 for the complete round trip.</p>
             </div>
           </div>
         </section>
@@ -285,7 +285,7 @@ export default function AgraDayTripFromDelhiPage() {
                 The key is a <strong className="text-stone-800">private car with driver</strong>. Unlike trains (fixed schedules, auto-rickshaw hassles in Agra) or tour buses (rushed, set itineraries, waiting for others), a private car gives you total flexibility. Your driver waits while you explore, takes you between monuments, and suggests the best local spots.
               </p>
               <p>
-                As an <strong className="text-stone-800">Agra-based cab company</strong>, we do this trip every single day. This guide reflects real costs as of 2026, real tips from our drivers, and honest recommendations on where to eat and what to skip.
+                We do this trip every single day. This guide reflects real costs as of 2026, real tips from our drivers, and honest recommendations on where to eat and what to skip.
               </p>
             </div>
           </div>

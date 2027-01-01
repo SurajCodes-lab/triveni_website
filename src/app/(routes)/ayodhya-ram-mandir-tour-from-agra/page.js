@@ -48,7 +48,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
     { question: "How far is Ayodhya from Agra by road?", answer: "Ayodhya is approximately 400 km from Agra by road. The drive takes 7-8 hours via the Agra-Lucknow Expressway and NH27. The expressway makes the first half of the journey very smooth and fast." },
     { question: "What is the cab fare from Agra to Ayodhya?", answer: "Sedan cab from Agra to Ayodhya starts at ₹7,000 and SUV starts at ₹10,000. This includes AC vehicle, experienced driver, fuel, and tolls. Round-trip packages for 2-3 days are available at discounted rates." },
     { question: "What is the best route from Agra to Ayodhya?", answer: "The best route is Agra to Lucknow via Agra-Lucknow Expressway, then Lucknow to Ayodhya (400 km, 7-8 hours). The Agra-Lucknow Expressway covers about 300 km in just 3-4 hours." },
-    { question: "Can I combine Taj Mahal and Ayodhya in one trip?", answer: "Yes! Since Triveni Cabs™ is based in Agra, we can arrange a combined Taj Mahal + Ayodhya tour. Visit Taj Mahal and Agra Fort on Day 1, drive to Ayodhya on Day 2, Ram Mandir darshan on Day 3, and return to Agra on Day 4." },
+    { question: "Can I combine Taj Mahal and Ayodhya in one trip?", answer: "Yes! Since Triveni Cabs™ runs Agra tours daily, we can arrange a combined Taj Mahal + Ayodhya tour. Visit Taj Mahal and Agra Fort on Day 1, drive to Ayodhya on Day 2, Ram Mandir darshan on Day 3, and return to Agra on Day 4." },
     { question: "What are the Ram Mandir darshan timings?", answer: "Shri Ram Mandir is open from 7:00 AM to 11:30 AM and 2:00 PM to 7:00 PM. Aarti timings are 6:00 AM, 12:00 PM, and 7:30 PM. Arrive early for shorter queues." },
     { question: "Is Agra-Lucknow Expressway safe for night travel?", answer: "The Agra-Lucknow Expressway is well-lit and patrolled, making it safer than most highways. However, we recommend starting early morning rather than night travel for the best experience." },
     { question: "What other temples can I visit in Ayodhya?", answer: "Besides Ram Mandir, visit Hanuman Garhi, Kanak Bhawan, Dashrath Mahal, Nageshwarnath Temple, Treta Ke Thakur, Ram Ki Paidi Ghat, and Saryu Ghat for evening aarti." },
@@ -156,7 +156,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { icon: "🏠", title: "Agra HQ", desc: "We are headquartered in Agra — fastest pickup at your doorstep", gradient: "from-amber-500 to-orange-500" },
+                { icon: "🏠", title: "Local Agra Pickup", desc: "Doorstep pickup across Agra", gradient: "from-amber-500 to-orange-500" },
                 { icon: "🛣️", title: "Expressway Route", desc: "Agra-Lucknow Expressway covers 300 km in just 3-4 hours", gradient: "from-orange-500 to-red-500" },
                 { icon: "🔄", title: "Combo Trips", desc: "Add Taj Mahal, Mathura-Vrindavan, or Prayagraj easily", gradient: "from-amber-500 to-yellow-500" },
                 { icon: "💰", title: "Direct Pricing", desc: "No broker markup — best rates from Agra's trusted cab provider", gradient: "from-yellow-500 to-amber-500" }
@@ -303,7 +303,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
             </h2>
             <div className="prose prose-lg max-w-none text-stone-600 space-y-4">
               <p>
-                Triveni Cabs™ is <strong>headquartered in Agra</strong> at Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad — making us the most responsive and affordable option for booking an <Link href="/outstation-cabs" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">Agra to Ayodhya outstation cab</Link>. Unlike aggregator apps where drivers may cancel or arrive late, our vehicles are dispatched from our own garage within 30 minutes. We have been operating pilgrimage tours since 2015 and have completed <strong>800+ Ayodhya trips from Agra</strong> alone.
+                Triveni Cabs™ is <strong>headquartered in Ghaziabad</strong> at Khasra No. 2678, near Hanuman Mandir, Loni Industrial Area, Mohan Nagar, Sahibabad — making us the most responsive and affordable option for booking an <Link href="/outstation-cabs" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">Agra to Ayodhya outstation cab</Link>. Unlike aggregator apps where drivers may cancel or arrive late, our vehicles are confirmed with a driver name and number on booking. We have been operating pilgrimage tours since 2015 and run regular Ayodhya pilgrimage trips.
               </p>
               <p>
                 The 400 km journey from Agra to Ayodhya is significantly shorter than the Delhi route, thanks to the Agra-Lucknow Expressway covering 300 km in just 3-4 hours. Once you exit the expressway near Lucknow, it is another 135 km to Ayodhya via the well-maintained NH27. Our drivers take this route daily and know the best fuel stops, clean washroom facilities, and budget-friendly dhabas along the way.
@@ -319,7 +319,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
 
               <h3 className="text-xl font-bold text-stone-800 mt-8 mb-3">Local Expertise That Makes a Difference</h3>
               <p>
-                Being Agra-based means our drivers personally visit Ayodhya regularly and have up-to-date knowledge of road conditions, Ram Mandir darshan queue timings, and Ayodhya hotel availability. They will advise you on the best darshan slot (early morning 7 AM aarti has the shortest wait), help you find parking near Hanuman Garhi, and recommend the authentic Ayodhya prasad shops that locals trust.
+                Our drivers personally visit Ayodhya regularly and have up-to-date knowledge of road conditions, Ram Mandir darshan queue timings, and Ayodhya hotel availability. They will advise you on the best darshan slot (early morning 7 AM aarti has the shortest wait), help you find parking near Hanuman Garhi, and recommend the authentic Ayodhya prasad shops that locals trust.
               </p>
               <p>
                 Every vehicle in our fleet is <Link href="/safety" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">GPS-tracked and regularly serviced</Link>. We carry a first-aid kit, emergency contact numbers, and 24/7 dispatch support. Our <Link href="/pricing" className="text-amber-600 hover:text-orange-600 underline underline-offset-2">pricing is transparent</Link> — the quoted fare of ₹7,000 (sedan) includes fuel, tolls, expressway charges, and driver allowance. No hidden costs, no surge pricing.
@@ -492,7 +492,7 @@ export default function AyodhyaRamMandirTourFromAgra() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-4">
               Book Agra to Ayodhya Tour
             </h2>
-            <p className="text-amber-200/70 text-lg mb-8">Direct from our Agra headquarters — fastest pickup, best rates, most trusted</p>
+            <p className="text-amber-200/70 text-lg mb-8">Agra doorstep pickup — best rates, trusted service</p>
 
             <div className="inline-flex flex-wrap gap-6 justify-center mb-10">
               <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/15 min-w-[150px]">

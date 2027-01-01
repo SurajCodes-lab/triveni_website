@@ -115,7 +115,7 @@ export default function AgraTravelGuidePage() {
   ];
 
   const trustFeatures = [
-    { icon: MapPin, title: "Agra-Based Locals", desc: "Born & raised in Agra" },
+    { icon: MapPin, title: "Agra Route Experts", desc: "On Agra's roads daily" },
     { icon: Landmark, title: "6 UNESCO Sites Nearby", desc: "We know them all" },
     { icon: Users, title: "Trusted Since 2015", desc: "Through Agra&apos;s wonders" },
     { icon: Star, title: "4.9 Google Rating", desc: "Verified reviews" },
@@ -134,7 +134,7 @@ export default function AgraTravelGuidePage() {
   const cityName = "Agra";
   const cityTagline = "Everything you need to know about visiting Agra -- attractions, food, shopping, best time to visit, and local secrets. Written by people who call Agra home.";
   const welcomeTitle = "Welcome to Agra";
-  const welcomeText = "Agra is more than just the Taj Mahal. Once the capital of the mighty Mughal Empire, this city on the banks of the Yamuna River is home to <strong>three UNESCO World Heritage Sites</strong>, a vibrant food culture, centuries-old craftsmanship, and the warmth of Braj culture. As an Agra-based cab company, we have put together this guide from our local knowledge to help you make the most of your visit.";
+  const welcomeText = "Agra is more than just the Taj Mahal. Once the capital of the mighty Mughal Empire, this city on the banks of the Yamuna River is home to <strong>three UNESCO World Heritage Sites</strong>, a vibrant food culture, centuries-old craftsmanship, and the warmth of Braj culture. Running Agra tours daily, we have put together this guide from our drivers' local knowledge to help you make the most of your visit.";
   const stats = [{ value: "3", label: "UNESCO Sites" }, { value: "450+", label: "Years of History" }, { value: "2M+", label: "Visitors Yearly" }];
   const foodSubtitle = "A city with Mughal culinary heritage and unique local specialties";
   const bestTimeLegend = [{ color: "bg-emerald-500", label: "Best (Oct-Mar)" }, { color: "bg-amber-400", label: "Okay (Jul-Sep)" }, { color: "bg-red-400", label: "Avoid (May-Jun)" }];

@@ -642,7 +642,7 @@ Our itinerary is carefully timed so you can visit the Golden Temple in the morni
 
 This half-day trip from Agra takes you through one of the best-preserved examples of Mughal architecture. The Buland Darwaza (world's tallest gateway), the delicate tomb of Salim Chishti, and the unique Panch Mahal are architectural marvels that rival the Taj Mahal in craftsmanship.
 
-As an Agra-based cab service, we make this trip multiple times daily. Our drivers know the best parking spots and can recommend excellent local guides who bring the history of this ghost city alive.`,
+We make this trip multiple times daily. Our drivers know the best parking spots and can recommend excellent local guides who bring the history of this ghost city alive.`,
     faqs: [
       { question: "How far is Fatehpur Sikri from Agra?", answer: "Fatehpur Sikri is just 40 km from Agra, about 45 minutes to 1 hour by road on NH21 towards Jaipur." },
       { question: "What is the cost of Agra to Fatehpur Sikri cab?", answer: "An AC sedan costs Rs 1,800, SUV Rs 2,500, and Tempo Traveller Rs 5,000 for the round trip." },

@@ -187,7 +187,7 @@ ghaziabad: {
     description: [
       "Agra, the city of the Taj Mahal, is surrounded by some of the most historically significant and culturally rich destinations in India. From the abandoned Mughal city of Fatehpur Sikri just 40 km away to the royal Gwalior Fort 120 km south, Agra is at the heart of India's golden heritage triangle.",
       "Most visitors to Agra focus solely on the Taj Mahal and Agra Fort, missing out on incredible nearby destinations. The sacred twin cities of Mathura and Vrindavan are just an hour away, the bird paradise of Bharatpur is 55 km, and the stunning Chambal ravines offer a unique wildlife experience within 90 km.",
-      "Triveni Cabs™, headquartered in Agra, knows every route from the city like the back of our hand. Our drivers can guide you to hidden gems like Bateshwar temples, the glass bangles of Firozabad, and the Chambal boat safari. Book a cab from Agra and explore the real heart of North India."
+      "Triveni Cabs™, whose drivers run Agra daily, knows every route from the city like the back of our hand. Our drivers can guide you to hidden gems like Bateshwar temples, the glass bangles of Firozabad, and the Chambal boat safari. Book a cab from Agra and explore the real heart of North India."
     ],
     destinations: [
       { name: "Delhi", distance: "230 km", time: "3-4 hours", sedanFare: "2,530", suvFare: "3,450", bestFor: "Capital City, Monuments", description: "India's capital offers Red Fort, Qutub Minar, India Gate, and Chandni Chowk. A perfect contrast to Agra's Mughal heritage with bustling modern energy.", highlights: ["Red Fort", "India Gate", "Qutub Minar"], bestTime: "Oct-Mar", bookingSlug: "/agra-to-delhi" },
@@ -219,7 +219,7 @@ ghaziabad: {
       paragraphs: [
         "Agra sits at the crossroads of Uttar Pradesh, Rajasthan, and Madhya Pradesh, making it an outstanding base for road trips in multiple directions. The Yamuna Expressway northward connects Agra to Delhi in under 3 hours, while NH44 south takes you to Gwalior and the medieval wonders of Bundelkhand. Eastward, the Agra-Lucknow Expressway now makes the 330 km journey to Lucknow possible in just 4-5 hours.",
         "Most visitors underestimate how many incredible destinations lie within a 100 km radius of Agra. Fatehpur Sikri, Mathura, Vrindavan, Bharatpur, Bateshwar, and the Chambal ravines are all under 90 minutes by road. This makes Agra the perfect hub for a multi-day road trip where you explore one new destination each day without changing hotels.",
-        "Our Agra-based drivers are local experts who know every shortcut, the best road-side eateries for petha, chaat, and Mughlai food, and the ideal photography timings at each monument. Agra to Jaipur via NH21 passes through the golden Rajasthani landscape, while the Agra-Orchha-Khajuraho route offers one of India's most rewarding heritage drives through Madhya Pradesh."
+        "Our Agra-route drivers are local experts who know every shortcut, the best road-side eateries for petha, chaat, and Mughlai food, and the ideal photography timings at each monument. Agra to Jaipur via NH21 passes through the golden Rajasthani landscape, while the Agra-Orchha-Khajuraho route offers one of India's most rewarding heritage drives through Madhya Pradesh."
       ],
       highways: [
         { name: "Yamuna Expressway (to Delhi)", description: "230 km, 6-lane expressway. Speed limit 100 km/h. The fastest route north to Delhi, also connects to Mathura exit." },
