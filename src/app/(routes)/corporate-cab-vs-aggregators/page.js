@@ -356,6 +356,43 @@ export default function ComparisonPage() {
           </div>
         </section>
 
+                {/* Semantic comparison table (AEO: machine-extractable) */}
+        <section className="py-12 sm:py-16 px-4 bg-slate-50">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-2xl md:text-4xl font-black text-slate-900 mb-6 text-center">
+              Corporate cab vs Ola/Uber — at a glance
+            </h2>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <caption className="sr-only">Dedicated corporate cab service (Triveni Cabs) compared with ride aggregators (Ola/Uber) across pricing, drivers, reliability, business features and safety.</caption>
+                <thead className="bg-slate-900 text-white">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-bold">Feature</th>
+                    <th scope="col" className="px-4 py-3 font-bold">Triveni Cabs™ (dedicated)</th>
+                    <th scope="col" className="px-4 py-3 font-bold">Ola / Uber (aggregator)</th>
+                    <th scope="col" className="px-4 py-3 font-bold">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonData.flatMap((cat) => [
+                    <tr key={cat.category} className="bg-slate-100">
+                      <th scope="colgroup" colSpan={4} className="px-4 py-2 font-bold uppercase tracking-wide text-xs text-slate-700">{cat.category}</th>
+                    </tr>,
+                    ...cat.items.map((it) => (
+                      <tr key={cat.category + it.feature} className="border-t border-slate-200">
+                        <th scope="row" className="px-4 py-3 font-semibold text-slate-900">{it.feature}</th>
+                        <td className="px-4 py-3 font-semibold text-emerald-700">{it.triveni === true ? 'Yes' : it.triveni === false ? 'No' : it.triveni}</td>
+                        <td className="px-4 py-3 text-slate-600">{it.aggregators === true ? 'Yes' : it.aggregators === false ? 'No' : it.aggregators}</td>
+                        <td className="px-4 py-3 text-slate-500">{it.detail}</td>
+                      </tr>
+                    ))
+                  ])}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         {/* Comparison Tables */}
         <section className="py-12 sm:py-20 px-4 bg-white">
           <div className="max-w-6xl mx-auto">
