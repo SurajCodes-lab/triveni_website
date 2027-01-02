@@ -8,6 +8,8 @@ import { PHASE17_TEMPO_ROUTES, PHASE17_ROUTE_DESCRIPTIONS } from './tempoRoutesP
 import { PHASE19_TEMPO_ROUTES, PHASE19_ROUTE_DESCRIPTIONS } from './tempoRoutesPhase19';
 // Phase 20 (2 January 2027): thirty-three more corridors, merged the same way.
 import { PHASE20_TEMPO_ROUTES, PHASE20_ROUTE_DESCRIPTIONS } from './tempoRoutesPhase20';
+// Phase 21 (3 January 2027): more corridors, merged the same way.
+import { PHASE21_TEMPO_ROUTES, PHASE21_ROUTE_DESCRIPTIONS } from './tempoRoutesPhase21';
 // City metadata for tempo traveller service
 export const tempoCities = {
   Delhi: {
@@ -3129,3 +3131,8 @@ for (const [origin, dests] of Object.entries(PHASE20_TEMPO_ROUTES)) {
   for (const d of dests) if (!list.some((x) => x.name === d.name)) list.push(d);
 }
 for (const [slug, meta] of Object.entries(PHASE20_ROUTE_DESCRIPTIONS)) if (!routeDescriptions[slug]) routeDescriptions[slug] = meta;
+for (const [origin, dests] of Object.entries(PHASE21_TEMPO_ROUTES)) {
+  const list = tempoRoutes[origin] || (tempoRoutes[origin] = []);
+  for (const d of dests) if (!list.some((x) => x.name === d.name)) list.push(d);
+}
+for (const [slug, meta] of Object.entries(PHASE21_ROUTE_DESCRIPTIONS)) if (!routeDescriptions[slug]) routeDescriptions[slug] = meta;
