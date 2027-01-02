@@ -329,7 +329,7 @@ export default function CityRoutesMainClient({ data }) {
                     { icon: MapPin, value: `${cities.length}+`, label: 'Cities' },
                     { icon: Route, value: `${allRoutes.length}+`, label: 'Routes' },
                     { icon: Star, value: '4.9', label: 'Rating' },
-                    { icon: Users, value: '50K+', label: 'Trips' }
+                    { icon: Users, value: 'Since 2015', label: 'Trusted' }
                   ].map((stat, i) => (
                     <div key={i} className="bg-white/10 backdrop-blur-xl px-4 py-2.5 rounded-xl border border-white/10">
                       <div className="flex items-center gap-2">

@@ -234,7 +234,7 @@ export function generateTourMetadata({ tourName, city, price, duration, slug, de
     tourDesc ||
     (highlightText
       ? `${tourName} ₹${groupDigits(price)}: ${highlightText}. ${duration}, AC car, expert guide. 4.9★ rated. Book in 2 min.`
-      : `${tourName} at ₹${groupDigits(price)}. ${duration}, AC vehicle, expert driver. 4.9★ by 10K+ travellers. No hidden cost. Book in 2 min.`)
+      : `${tourName} at ₹${groupDigits(price)}. ${duration}, AC vehicle, expert driver. 4.9★ rated. No hidden cost. Book in 2 min.`)
   );
   const ogDescription = truncateDescription(
     highlightText
@@ -297,7 +297,7 @@ export function generateSightseeingCityMetadata({ city, tourCount, lowestPrice, 
   const ogTitle = truncateOGTitle(`Explore ${city} — ${tourCount}+ Sightseeing Tours from ₹${groupDigits(lowestPrice)} | Expert Guides | Triveni Cabs™`);
   const description = truncateDescription(
     `${city} sightseeing: ${tourCount}+ packages from ₹${groupDigits(lowestPrice)}. AC vehicle, expert guide. ` +
-    `4.9★ by 10K+ tourists. No hidden cost. Book in 2 min.`
+    `4.9★ rated. No hidden cost. Book in 2 min.`
   );
   const ogDescription = truncateDescription(
     `Discover ${tourCount}+ sightseeing tours in ${city} starting ₹${groupDigits(lowestPrice)}. ` +
@@ -486,7 +486,7 @@ export function generateAirportMetadata({ city, airportName, price, slug }) {
   const ogTitle = truncateOGTitle(`${city} Airport Cab ₹${groupDigits(price)} — Meet at Terminal Exit, AC Vehicle, No Hidden Charges | Triveni Cabs™`);
   const description = truncateDescription(
     `${city} airport cab ₹${groupDigits(price)}. ${airportName} terminal pickup, AC sedan/SUV. ` +
-    `No surge, fixed fare. 4.9★ by 10K+ travellers. Book in 2 min.`
+    `No surge, fixed fare. 4.9★ rated. Book in 2 min.`
   );
   const ogDescription = truncateDescription(
     `Book ${city} airport cab from ₹${groupDigits(price)}. ${airportName} terminal pickup, meet at exit gate. ` +

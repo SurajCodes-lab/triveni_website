@@ -43,7 +43,7 @@ export default function StickyPriceBar({
             <div className="flex items-center gap-1.5 text-[#FACF2D] text-xs whitespace-nowrap">
               <Star className="w-3 h-3 fill-[#FACF2D]" />
               <span className="font-semibold">4.9</span>
-              <span className="text-white/30">(10K+ trips)</span>
+              <span className="text-white/30">(Google rated)</span>
             </div>
           </div>
 

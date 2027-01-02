@@ -27,7 +27,7 @@ const companyZip = COMPANY_INFO.address.postalCode;
 // Server-side metadata for SEO
 export const metadata = {
   title: tightenTitle("Triveni Cabs™ — Cab ₹11/km | Delhi Agra Jaipur Shimla | 4.9★"),
-  description: tightenDescription("Triveni Cabs™ — cab service from ₹11/km across 46 cities. Delhi, Agra, Jaipur, Shimla airport pickup, wedding cars, tempo traveller. 4.9★ rated, 10K+ trips. Call 7668570551"),
+  description: tightenDescription("Triveni Cabs™ — cab service from ₹11/km across 46 cities. Delhi, Agra, Jaipur, Shimla airport pickup, wedding cars, tempo traveller. 4.9★ rated. Call 7668570551"),
   keywords: [
     "taxi service india",
     "cab booking",

@@ -508,7 +508,7 @@ export default function CityServiceClient({
                   {[
                     { icon: MapPin, value: '500+', label: 'Routes' },
                     { icon: Star, value: '4.9', label: 'Rating' },
-                    { icon: Users, value: '50K+', label: 'Trips' }
+                    { icon: Users, value: 'Since 2015', label: 'Trusted' }
                   ].map((stat, i) => (
                     <div key={i} className="bg-white/10 backdrop-blur-xl px-4 py-2 sm:px-5 sm:py-3 rounded-2xl border border-white/10">
                       <div className="flex items-center gap-3">
